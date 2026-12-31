@@ -306,6 +306,42 @@ test("les écrans du jeu se lisent en anglais : Entraînement, salon et tuto, Op
   await contexte.close();
 });
 
+test("un navigateur hispanophone arrive en espagnol, et joue des questions en espagnol", async ({ browser }, info) => {
+  test.setTimeout(120_000);
+  const contexte = await browser.newContext({ locale: "es-MX" });
+  const page = await contexte.newPage();
+  await page.addInitScript(() => {
+    localStorage.setItem("duel-master-volume", "0");
+    localStorage.setItem("duel-music-volume-full", "0");
+    localStorage.setItem("duel-fx", "off");
+    localStorage.setItem("duel-tuto-points-vu", "1");
+    Object.defineProperty(navigator, "getGamepads", { value: () => [], configurable: true });
+  });
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/es$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await page.screenshot({ path: `test-results/accueil-en-espagnol-${info.project.name}.png`, fullPage: true });
+  // D'une langue préfixée à une autre, sans repasser par le français.
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  await page.getByRole("link", { name: "Español", exact: true }).click();
+  await expect(page).toHaveURL(/\/es$/);
+
+  await page.goto("/login");
+  await page.getByRole("textbox").first().fill("Lucía");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("/", { timeout: 30_000 });
+  await page.goto("/multi");
+  await page.screenshot({ path: `test-results/salon-en-espagnol-${info.project.name}.png` });
+  await expect(page.locator("[data-code-du-salon]")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("radiogroup", { name: /Bots/ }).getByRole("radio", { name: "1", exact: true }).click();
+  await expect(page.getByText(/2\/8/)).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: /partida/ }).last().click();
+  await expect(page.getByText(/(Historia|Geografía|Ciencias) — pregunta \d+/).first()).toBeVisible({ timeout: 40_000 });
+  await page.screenshot({ path: `test-results/question-en-espagnol-${info.project.name}.png` });
+  await contexte.close();
+});
+
 /**
  * Une table, deux langues (Pierre, 31 décembre 2026) : la partie ouverte en
  * français, une invitée au navigateur anglophone lit les questions en anglais.

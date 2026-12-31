@@ -35,6 +35,7 @@ export function texteLlms(): string {
     "",
     page(adresseEn("/", "en"), "Home (English)", d.meta.description),
     page(adresseEn("/", "fr"), "Accueil (français)", fr.meta.description),
+    page(adresseEn("/", "es"), "Inicio (español)", dictionnaire("es").meta.description),
     page(adresseEn("/accessibilite", "en"), d.nav.titres.accessibilite, d.meta.pages.accessibilite),
     page(adresseEn("/a-propos", "en"), d.nav.titres.aPropos, d.meta.pages.aPropos),
     page(adresseEn("/nouveautes", "en"), d.nav.titres.nouveautes, d.meta.pages.nouveautes),

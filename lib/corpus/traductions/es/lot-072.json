@@ -1,0 +1,733 @@
+[
+  {
+    "id": "21de904c-3169-49e7-8fb6-011de048fb84",
+    "statut": "traduite",
+    "enonce": "¿Qué economista de origen austriaco, acérrimo defensor del liberalismo económico y crítico de la planificación centralizada, recibió el Nobel de Economía en 1974?",
+    "reponse": "Friedrich Hayek",
+    "choix": [
+      "Friedrich Hayek",
+      "John Maynard Keynes",
+      "Karl Marx",
+      "Joseph Schumpeter"
+    ],
+    "notesParChoix": null,
+    "explication": "Su obra Camino de servidumbre (1944) advierte de las posibles derivas totalitarias de toda planificación económica centralizada, aunque sea bienintencionada, y se convirtió en una referencia capital del liberalismo del siglo XX. El Nobel de Economía, que solo se concede desde 1969, nunca pudo recaer en Keynes (muerto en 1946) ni en Schumpeter (muerto en 1950).\n\nFuente: https://fr.wikipedia.org/wiki/Friedrich_Hayek",
+    "astuce": "Hayek comparte el Nobel 1974 con Myrdal, socialdemócrata: los dos bandos premiados juntos."
+  },
+  {
+    "id": "a9db8518-2cad-4f6c-aae5-e263fa24d702",
+    "statut": "traduite",
+    "enonce": "¿Qué economista del siglo XX teorizó la intervención del Estado en la economía para combatir las crisis y el desempleo, frente al laissez-faire clásico?",
+    "reponse": "John Maynard Keynes",
+    "choix": [
+      "John Maynard Keynes",
+      "Milton Friedman",
+      "Friedrich Hayek",
+      "Alfred Marshall"
+    ],
+    "notesParChoix": {
+      "Milton Friedman": "Estadounidense, líder del monetarismo y de la escuela de Chicago, crítico del intervencionismo keynesiano.",
+      "Friedrich Hayek": "Austriaco nacionalizado británico en 1938, pensador liberal opuesto a las políticas keynesianas.",
+      "Alfred Marshall": "Británico, maestro de Keynes en Cambridge, pero padre de la escuela neoclásica, muerto en 1924."
+    },
+    "explication": "Sus teorías, desarrolladas durante la Gran Depresión de los años 1930, inspiraron directamente las políticas de estímulo fiscal de muchos gobiernos occidentales tras la Segunda Guerra Mundial.\n\nFuente: https://fr.wikipedia.org/wiki/John_Maynard_Keynes",
+    "astuce": "KEY, llave en inglés, se esconde en KEYnes: para él, el Estado tiene la llave de la salida."
+  },
+  {
+    "id": "632558ac-7f57-48bd-b76d-7e126a4d1afa",
+    "statut": "traduite",
+    "enonce": "¿Qué economista de principios del siglo XIX formuló la «ley de los mercados», según la cual la oferta de bienes crea por sí misma la demanda que la absorbe?",
+    "reponse": "Jean-Baptiste Say",
+    "choix": [
+      "Jean-Baptiste Say",
+      "David Ricardo",
+      "Adam Smith",
+      "Thomas Malthus"
+    ],
+    "notesParChoix": {
+      "David Ricardo": "Economista británico de la escuela clásica; retomó las ideas de Say, pero no es autor de la ley de los mercados.",
+      "Adam Smith": "Economista escocés, autor de La riqueza de las naciones (1776), muerto en 1790: trece años antes del Tratado de Say (1803).",
+      "Thomas Malthus": "Economista británico, conocido por sus trabajos sobre la población; se opuso a Say defendiendo el papel de la demanda."
+    },
+    "explication": "Para Say, «es la producción la que abre salidas a los productos». La ley fue muy discutida en el siglo XX por John Maynard Keynes, quien muestra que una demanda insuficiente puede, al contrario, provocar una crisis económica duradera.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Baptiste_Say",
+    "astuce": "SAY es «decir» en inglés: la oferta dice «aquí estoy» y crea su propia demanda."
+  },
+  {
+    "id": "8f293356-bab6-4d6c-8d9d-8e20402f4610",
+    "statut": "traduite",
+    "enonce": "¿Qué economista del desarrollo propuso en 1993 la «teoría del eslabón débil» (O-ring theory) para explicar las diferencias de riqueza entre países?",
+    "reponse": "Michael Kremer",
+    "choix": [
+      "Michael Kremer",
+      "Jeffrey Sachs",
+      "William Easterly",
+      "Paul Romer"
+    ],
+    "notesParChoix": {
+      "Jeffrey Sachs": "Economista de la universidad de Columbia, asesor de la ONU para los Objetivos del Milenio contra la pobreza; la teoría del eslabón débil no es suya.",
+      "William Easterly": "Economista del desarrollo en la universidad de Nueva York, crítico de la ayuda internacional en «The White Man's Burden» (2006).",
+      "Paul Romer": "Nobel en 2018 por la teoría del crecimiento endógeno; fue economista jefe del Banco Mundial."
+    },
+    "explication": "Kremer formalizó en 1993 la «O-ring theory», por las juntas tóricas cuyo fallo causó el accidente del transbordador Challenger: la productividad de una producción compleja depende de su eslabón más débil. Compartió el Nobel de 2019 con Esther Duflo y Abhijit Banerjee.\n\nFuente: https://en.wikipedia.org/wiki/O-ring_theory_of_economic_development",
+    "astuce": "Romer las ideas, Sachs la terapia de choque, Easterly las dudas; la junta tórica, Kremer."
+  },
+  {
+    "id": "7521410e-2c60-45e7-8240-c100e6bd856c",
+    "statut": "traduite",
+    "enonce": "¿Qué economista y matemático francés publicó en 1838 «Investigaciones sobre los principios matemáticos de la teoría de las riquezas», donde traza la primera curva de demanda y plantea el modelo de duopolio que lleva su nombre?",
+    "reponse": "Antoine Augustin Cournot",
+    "choix": [
+      "Antoine Augustin Cournot",
+      "Jules Dupuit",
+      "Léon Walras",
+      "Jean-Baptiste Say"
+    ],
+    "notesParChoix": {
+      "Jules Dupuit": "Ingeniero y economista francés: sus diagramas de demanda son de 1844, seis años después del libro de Cournot.",
+      "Léon Walras": "Economista francés nacido en 1834, teórico del equilibrio general, de una generación posterior a Cournot.",
+      "Jean-Baptiste Say": "Economista clásico francés, autor del «Tratado de economía política» (1803) y de la «ley de los mercados»."
+    },
+    "explication": "Cournot (1801-1877) trata allí la economía con las matemáticas, más de treinta años antes de la revolución marginalista de los años 1870; ignorado mucho tiempo, su libro lo redescubre Jevons, que reconoce su valor en 1879.\n\nFuente: https://mathshistory.st-andrews.ac.uk/Biographies/Cournot/",
+    "astuce": "CoURnot trazó la primera cURva de demanda."
+  },
+  {
+    "id": "32466fee-08fe-4951-b516-0d39b42e0bc4",
+    "statut": "traduite",
+    "enonce": "¿Qué economista y matemático, ganador del Nobel de Economía 2005 junto con otro autor, es conocido por sus trabajos sobre juegos repetidos y la noción de «conocimiento común» (common knowledge)?",
+    "reponse": "Robert Aumann",
+    "choix": [
+      "Robert Aumann",
+      "Thomas Schelling",
+      "Lloyd Shapley",
+      "John Nash"
+    ],
+    "notesParChoix": {
+      "Thomas Schelling": "Compartió el Nobel 2005 con Aumann, pero por otros trabajos: a él se deben los «puntos focales» y un análisis del conflicto casi sin herramientas matemáticas.",
+      "Lloyd Shapley": "Estadounidense, Nobel en 2012 con Alvin Roth, por la teoría de los emparejamientos estables (algoritmo de Gale-Shapley).",
+      "John Nash": "Estadounidense, Nobel en 1994 por el equilibrio que lleva su nombre, en los juegos no cooperativos."
+    },
+    "explication": "El israelí-estadounidense Robert Aumann formalizó matemáticamente conceptos como el conocimiento común y los juegos repetidos, con un enfoque más deductivo que el de Schelling, con quien compartió el Nobel de 2005.\n\nFuente: https://www.nobelprize.org/prizes/economic-sciences/2005/popular-information/",
+    "astuce": "«Agreeing to disagree» (1976): con conocimiento común, Aumann prohíbe el desacuerdo."
+  },
+  {
+    "id": "d25e6b61-18e2-41ac-a54a-20bf9a3c2ccf",
+    "statut": "traduite",
+    "enonce": "¿Qué economista y filósofo escocés es considerado el padre de la economía moderna, autor de «La riqueza de las naciones» (1776)?",
+    "reponse": "Adam Smith",
+    "choix": [
+      "Adam Smith",
+      "David Ricardo",
+      "John Stuart Mill",
+      "David Hume"
+    ],
+    "notesParChoix": null,
+    "explication": "Profesor de filosofía moral en Glasgow, Smith dedica diez años de su vida a este libro, que inspira a los grandes economistas posteriores, los que Karl Marx llamaría los «clásicos».\n\nFuente: https://fr.wikipedia.org/wiki/Adam_Smith",
+    "astuce": "El padre de la economía moderna se llama como el primer hombre: ADAM Smith."
+  },
+  {
+    "id": "044d1cdc-adf5-47b8-9984-1932ae11e13a",
+    "statut": "traduite",
+    "enonce": "¿Qué economista y sociólogo italiano está en el origen del principio empírico según el cual alrededor del 80 % de los efectos proceden del 20 % de las causas?",
+    "reponse": "Vilfredo Pareto",
+    "choix": [
+      "Vilfredo Pareto",
+      "Thorstein Veblen",
+      "Joseph Schumpeter",
+      "John Maynard Keynes"
+    ],
+    "notesParChoix": null,
+    "explication": "Observó que alrededor del 80 % de las tierras italianas pertenecían al 20 % de la población; fue el experto en calidad Joseph Juran quien luego generalizó la observación como regla 80/20 y la bautizó «principio de Pareto».\n\nFuente: https://fr.wikipedia.org/wiki/Vilfredo_Pareto",
+    "astuce": "Veblen la ostentación, Schumpeter la destrucción creativa, Keynes el estímulo: el 80/20, Pareto."
+  },
+  {
+    "id": "b36526d4-7187-446c-a144-5a7afc5a1254",
+    "statut": "traduite",
+    "enonce": "¿Qué economista y estadístico, profesor en Oxford y mucho tiempo director del Economic Journal, introdujo la curva de indiferencia y el diagrama de intercambio entre dos agentes que hoy lleva su nombre?",
+    "reponse": "Francis Ysidro Edgeworth",
+    "choix": [
+      "Francis Ysidro Edgeworth",
+      "Vilfredo Pareto",
+      "John Hicks",
+      "Alfred Marshall"
+    ],
+    "notesParChoix": {
+      "Vilfredo Pareto": "Economista italiano de la escuela de Lausana: retomó las curvas de indiferencia de Edgeworth y dio al diagrama forma de caja en 1906.",
+      "John Hicks": "Nobel en 1972, ocupó a su vez la cátedra de economía política de Oxford (1952-1965) y amplió la teoría del consumidor en «Value and Capital» (1939).",
+      "Alfred Marshall": "Economista británico de Cambridge, donde ocupó la cátedra de economía política de 1885 a 1908, autor de los «Principios de economía política» (1890)."
+    },
+    "explication": "Edgeworth (1845-1926) presenta este diagrama ya en 1881 en «Mathematical Psychics»; Pareto le da en 1906 su forma de caja, hoy la herramienta estándar para representar el intercambio y el óptimo entre dos agentes con dos bienes.\n\nFuente: https://en.wikipedia.org/wiki/Edgeworth_box",
+    "astuce": "Su tía fue la novelista Maria Edgeworth: el sobrino convirtió el intercambio en curvas."
+  },
+  {
+    "id": "7a1559f2-bd4c-4ff3-999d-71db50a42ff6",
+    "statut": "traduite",
+    "enonce": "¿Qué economista expuso ya en 1933 una teoría del ciclo y de la demanda efectiva muy cercana a la que Keynes publicaría en 1936, sin lograr la misma fama?",
+    "reponse": "Michał Kalecki",
+    "choix": [
+      "Michał Kalecki",
+      "Oskar Lange",
+      "Ragnar Frisch",
+      "Nikolái Kondrátiev"
+    ],
+    "notesParChoix": {
+      "Oskar Lange": "También economista polaco, conocido por su «socialismo de mercado», en el debate abierto por Ludwig von Mises.",
+      "Ragnar Frisch": "Economista noruego, uno de los padres de la econometría, ganador del primer Nobel de Economía en 1969.",
+      "Nikolái Kondrátiev": "Economista soviético de los ciclos largos, los «ciclos de Kondrátiev», fusilado en 1938 en las Grandes Purgas."
+    },
+    "explication": "Escrito en polaco, su ensayo de 1933 apareció en 1935 en la Revue d'économie politique y en Econometrica sin apenas eco. Kalecki no reclamó la prioridad en vida; Joan Robinson la consideró, sin embargo, «incontestable».\n\nFuente: https://en.wikipedia.org/wiki/Micha%C5%82_Kalecki",
+    "astuce": "Dos K para la misma idea: Kalecki la halla en 1933, Keynes la hace famosa en 1936."
+  },
+  {
+    "id": "bb9cfb75-78ce-4f68-b8eb-2ab267c7b87e",
+    "statut": "traduite",
+    "enonce": "¿Qué economista francés actual es autor del superventas mundial «El capital en el siglo XXI», sobre las desigualdades de riqueza?",
+    "reponse": "Thomas Piketty",
+    "choix": [
+      "Thomas Piketty",
+      "Emmanuel Saez",
+      "Esther Duflo",
+      "Gabriel Zucman"
+    ],
+    "notesParChoix": {
+      "Emmanuel Saez": "Economista francés de Berkeley, coautor con Piketty de estudios sobre la desigualdad de ingresos en Estados Unidos, pero no de este libro.",
+      "Esther Duflo": "Economista franco-estadounidense, Nobel de Economía 2019 por sus trabajos contra la pobreza.",
+      "Gabriel Zucman": "Economista franco-estadounidense, especialista en paraísos fiscales, conocido por la «tasa Zucman» sobre el patrimonio de los más ricos."
+    },
+    "explication": "Sostiene que el rendimiento del capital tiende históricamente a superar el crecimiento económico, lo que acentúa las desigualdades.\n\nFuente: https://fr.wikipedia.org/wiki/Thomas_Piketty",
+    "astuce": "Marx escribió El capital en el XIX; Piketty retoma el título en el XXI, con impuestos en mano."
+  },
+  {
+    "id": "0ccb71a5-2b1a-4086-9a86-5d6c8b4a86dc",
+    "statut": "traduite",
+    "enonce": "¿Qué economista francés, Nobel de Economía en 1988, puso de relieve ya en 1953 una paradoja experimental que cuestionaba la teoría de la utilidad esperada?",
+    "reponse": "Maurice Allais",
+    "choix": [
+      "Maurice Allais",
+      "Jean Tirole",
+      "Gérard Debreu",
+      "Edmond Malinvaud"
+    ],
+    "notesParChoix": null,
+    "explication": "La «paradoja de Allais» muestra que las elecciones ante el riesgo violan a menudo los axiomas de la teoría de la utilidad esperada de von Neumann y Morgenstern, y sienta las bases de la economía del comportamiento ante el riesgo.\n\nFuente: https://fr.wikipedia.org/wiki/Paradoxe_d'Allais",
+    "astuce": "Hasta Savage, maestro de la utilidad esperada, cayó en la trampa de Allais, en París en 1952."
+  },
+  {
+    "id": "0f4eee4a-d8ad-47d5-a2ee-d4e196c34653",
+    "statut": "traduite",
+    "enonce": "¿Qué economista indio, Nobel de Economía en 1998, estudió las hambrunas y el desarrollo humano en relación con las libertades individuales?",
+    "reponse": "Amartya Sen",
+    "choix": [
+      "Amartya Sen",
+      "Abhijit Banerjee",
+      "Raghuram Rajan",
+      "Jagdish Bhagwati"
+    ],
+    "notesParChoix": null,
+    "explication": "Testigo de niño de la hambruna de Bengala de 1943, Sen demostró que una hambruna rara vez se debe a la simple falta de comida, sino sobre todo al derrumbe del acceso económico y político a ella; sus trabajos inspiraron directamente el índice de desarrollo humano de la ONU.\n\nFuente: https://fr.wikipedia.org/wiki/Amartya_Sen",
+    "astuce": null
+  },
+  {
+    "id": "c12b6945-38f2-43f4-a8ab-2a87e97c4fe2",
+    "statut": "traduite",
+    "enonce": "¿Qué economista italiano publicó en 1960 «Production of Commodities by Means of Commodities», obra clave de la «controversia de los dos Cambridge» sobre la medida del capital, entre la universidad de Cambridge, en Inglaterra, y el MIT, en Cambridge (Massachusetts)?",
+    "reponse": "Piero Sraffa",
+    "choix": [
+      "Piero Sraffa",
+      "Franco Modigliani",
+      "Nicholas Kaldor",
+      "Luigi Pasinetti"
+    ],
+    "notesParChoix": {
+      "Franco Modigliani": "Estaba en el otro bando, en el MIT, con Paul Samuelson y Robert Solow.",
+      "Nicholas Kaldor": "Economista de Cambridge, del mismo bando que Sraffa, pero no autor de este libro.",
+      "Luigi Pasinetti": "Economista italiano del bando de Cambridge, como Sraffa, pero no autor de este libro."
+    },
+    "explication": "Esta obra, subtitulada «preludio a una crítica de la teoría económica», determina precios y beneficios solo a partir de relaciones físicas de insumo-producto, sin recurrir a la productividad marginal del capital; aporta, con los trabajos de Joan Robinson, la base teórica de la controversia de los dos Cambridge sobre la naturaleza del capital.\n\nFuente: https://fr.wikipedia.org/wiki/Controverse_des_deux_Cambridge",
+    "astuce": "Un gesto napolitano de Sraffa, mano bajo la barbilla, habría sacudido el Tractatus de Wittgenstein."
+  },
+  {
+    "id": "b07aad9d-1429-4b78-ab88-f582f422da12",
+    "statut": "traduite",
+    "enonce": "¿Qué economista fisiócrata redactó en 1766 sus «Reflexiones sobre la formación y la distribución de las riquezas», antes de ser inspector general de finanzas de Luis XVI de 1774 a 1776?",
+    "reponse": "Anne Robert Jacques Turgot",
+    "choix": [
+      "Anne Robert Jacques Turgot",
+      "François Quesnay",
+      "Jacques Necker",
+      "Vincent de Gournay"
+    ],
+    "notesParChoix": null,
+    "explication": "Turgot redacta este texto en 1766 para dos estudiantes chinos de paso por París; conserva la idea fisiócrata de que la tierra es «la única fuente de toda riqueza», pero desarrolla, una década antes de «La riqueza de las naciones», un análisis de la división del trabajo y del papel del capital.\n\nFuente: https://fr.wikipedia.org/wiki/Anne_Robert_Jacques_Turgot",
+    "astuce": "Quesnay, el médico del Cuadro; Turgot, el ministro cesado por abolir la corvea y los gremios."
+  },
+  {
+    "id": "89e49a68-178e-4c9e-812e-4c7a53f82206",
+    "statut": "traduite",
+    "enonce": "¿Qué economista polaco respondió en 1936 a la crítica austriaca del cálculo socialista con un modelo de «socialismo de mercado» en el que los planificadores fijarían por tanteo precios cercanos al coste marginal, sin propiedad privada de las empresas?",
+    "reponse": "Oskar Lange",
+    "choix": [
+      "Oskar Lange",
+      "Michał Kalecki",
+      "Włodzimierz Brus",
+      "Henryk Grossman"
+    ],
+    "notesParChoix": {
+      "Michał Kalecki": "Economista polaco conocido por su teoría de los ciclos, a caballo entre Marx y Keynes.",
+      "Włodzimierz Brus": "Economista polaco también favorable al mercado en el socialismo, pero en 1961: había nacido en 1921.",
+      "Henryk Grossman": "Economista marxista nacido en Cracovia, conocido por su teoría del derrumbe del capitalismo (1929)."
+    },
+    "explication": "Frente a Mises y Hayek, Lange confía a una oficina central del plan la búsqueda de los precios de equilibrio por ensayo y error, mientras las empresas públicas producen hasta que el precio iguala el coste marginal; Abba Lerner ampliará este modelo, llamado desde entonces de Lange-Lerner.\n\nFuente: https://en.wikipedia.org/wiki/Socialist_calculation_debate",
+    "astuce": "Lange quería una estatua de Mises en la oficina del Plan, para agradecerle el problema."
+  },
+  {
+    "id": "a1959cb4-1026-431f-901c-f10fc9f11cc1",
+    "statut": "traduite",
+    "enonce": "¿Qué economista publicó en 1896 una crítica de Marx ya clásica, señalando una contradicción entre la teoría del valor-trabajo del libro I de El capital y la teoría de los precios de producción del libro III?",
+    "reponse": "Eugen von Böhm-Bawerk",
+    "choix": [
+      "Eugen von Böhm-Bawerk",
+      "Carl Menger",
+      "Ludwig von Mises",
+      "Vilfredo Pareto"
+    ],
+    "notesParChoix": {
+      "Carl Menger": "Fundador de la escuela austriaca («Principios de economía política», 1871), cuya enseñanza marcó a Böhm-Bawerk, pero no autor de esta crítica.",
+      "Ludwig von Mises": "Nacido en 1881, tenía quince años en 1896; su crítica del socialismo trata del cálculo económico (1920).",
+      "Vilfredo Pareto": "Economista italiano de la escuela de Lausana: en 1896 publica su «Curso de economía política», y analiza el marxismo en «Los sistemas socialistas»."
+    },
+    "explication": "Su ensayo, «Zum Abschluss des Marxschen Systems» (1896), traducido al inglés en 1898 como «Karl Marx and the Close of His System», sostiene que Marx contradice su propia ley del valor al admitir, en el libro III, que los precios de producción se apartan de los valores-trabajo. Pasa por ser la crítica «clásica» de El capital; Rudolf Hilferding le respondió defendiendo a Marx.\n\nFuente: https://en.wikipedia.org/wiki/Karl_Marx_and_the_Close_of_His_System",
+    "astuce": "Su retrato adornaba el billete austriaco de 100 chelines: el crítico de Marx en un billete."
+  },
+  {
+    "id": "b5c08962-bf04-45c1-9a7a-d419901f5439",
+    "statut": "traduite",
+    "enonce": "¿Qué economista sueco, en «Interés y precios» (1898), distinguió el tipo de interés «natural», que equilibra ahorro e inversión, del tipo monetario fijado por los bancos, cuya diferencia genera un «proceso acumulativo» inflacionista o deflacionista?",
+    "reponse": "Knut Wicksell",
+    "choix": [
+      "Knut Wicksell",
+      "Gustav Cassel",
+      "Bertil Ohlin",
+      "Erik Lindahl"
+    ],
+    "notesParChoix": null,
+    "explication": "Wicksell (1851-1926) publica este libro en alemán, con el título «Geldzins und Güterpreise»; su teoría influirá tanto en Keynes como en la escuela austriaca de Mises y Hayek.\n\nFuente: https://fr.wikipedia.org/wiki/Knut_Wicksell",
+    "astuce": "Cassel la paridad del poder adquisitivo, Ohlin el comercio; el tipo natural, Wicksell."
+  },
+  {
+    "id": "0266379f-be3b-4dc6-9844-1c7e9cd38528",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, autor en 2021 de un estudio encargado por el Tesoro británico sobre la economía de la biodiversidad, propone complementar el PIB con un indicador de riqueza que incluya el «capital natural»?",
+    "reponse": "Partha Dasgupta",
+    "choix": [
+      "Partha Dasgupta",
+      "Nicholas Stern",
+      "William Nordhaus",
+      "Jean Tirole"
+    ],
+    "notesParChoix": null,
+    "explication": "La «Dasgupta Review», publicada por el Tesoro británico (HM Treasury) el 2 de febrero de 2021, pide contabilizar la naturaleza como un capital económico de pleno derecho en las medidas de la riqueza de las naciones. El mismo Tesoro había encargado en 2006 a Nicholas Stern un estudio, este sobre la economía del clima.\n\nFuente: https://www.gov.uk/government/publications/final-report-the-economics-of-biodiversity-the-dasgupta-review",
+    "astuce": null
+  },
+  {
+    "id": "9df687ff-a4ee-406a-9392-ccb2289464a5",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, líder de los fisiócratas, publicó en 1758 el «Cuadro económico», primera representación sintética de los flujos de producción e intercambio de un reino?",
+    "reponse": "François Quesnay",
+    "choix": [
+      "François Quesnay",
+      "Anne Robert Jacques Turgot",
+      "Victor de Riqueti de Mirabeau",
+      "Pierre Samuel Dupont de Nemours"
+    ],
+    "notesParChoix": {
+      "Anne Robert Jacques Turgot": "Inspector general de finanzas de Luis XVI, partidario de las ideas de Quesnay, que intentó aplicar de 1774 a 1776.",
+      "Victor de Riqueti de Mirabeau": "El marqués, padre del revolucionario y cofundador de la fisiocracia, comentó el Cuadro en 1760 sin haberlo concebido.",
+      "Pierre Samuel Dupont de Nemours": "Discípulo de Quesnay y propagandista de la fisiocracia; su hijo funda en Estados Unidos la empresa DuPont."
+    },
+    "explication": "Cirujano y luego médico del rey, François Quesnay (1694-1774) hace circular las riquezas, en su Cuadro, entre tres clases: productiva (los agricultores, únicos que generan un producto neto), estéril (artesanos, comerciantes) y propietaria.\n\nFuente: https://www.universalis.fr/encyclopedie/tableau-economique/",
+    "astuce": "Dupont de Nemours bautizó la escuela, Turgot la aplicó en el ministerio: el maestro es Quesnay."
+  },
+  {
+    "id": "a2d81658-6d35-4912-a43d-c3fda76d16fc",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, Nobel en 1994 compartido, introdujo en 1965 el concepto de «equilibrio perfecto en subjuegos» (subgame perfect equilibrium)?",
+    "reponse": "Reinhard Selten",
+    "choix": [
+      "Reinhard Selten",
+      "John Harsanyi",
+      "John Nash",
+      "Robert Aumann"
+    ],
+    "notesParChoix": {
+      "John Harsanyi": "Premiado también en 1994, por mostrar cómo analizar los juegos con información incompleta.",
+      "John Nash": "Premiado también en 1994, autor del equilibrio que lleva su nombre y que Selten refinó.",
+      "Robert Aumann": "Nobel en 2005, por sus análisis del conflicto y la cooperación mediante la teoría de juegos."
+    },
+    "explication": "Selten refinó el equilibrio de Nash eliminando los equilibrios basados en amenazas no creíbles, un gran avance de la teoría de juegos dinámicos.\n\nFuente: https://www.nobelprize.org/prizes/economic-sciences/1994/press-release/",
+    "astuce": "Harsanyi la información incompleta, Selten la perfección en subjuegos: ambos premiados con Nash."
+  },
+  {
+    "id": "a715b652-7605-4260-b050-8c5561a96ec6",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, en sus «Nuevos principios de economía política» (1819), rompió con el optimismo de los clásicos al desarrollar una teoría de las crisis de sobreproducción ligada al desequilibrio entre producción y poder adquisitivo?",
+    "reponse": "Jean Charles Léonard de Sismondi",
+    "choix": [
+      "Jean Charles Léonard de Sismondi",
+      "Charles Fourier",
+      "Pierre-Joseph Proudhon",
+      "Robert Owen"
+    ],
+    "notesParChoix": {
+      "Charles Fourier": "Filósofo francés, fundador del fourierismo y de los falansterios, comunidades ideales de producción y vida.",
+      "Pierre-Joseph Proudhon": "Autor de «¿Qué es la propiedad?» (1840), que hace célebre la frase «¡La propiedad es un robo!».",
+      "Robert Owen": "Empresario y socialista británico, conocido por su hilandería modelo de New Lanark, en Escocia."
+    },
+    "explication": "Contra la ley de los mercados de Say, el ginebrino Sismondi muestra que la mecanización produce en masa lo que obreros mal pagados no pueden comprar: de ahí la sobreproducción y unas crisis que entonces golpean duramente a Inglaterra.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_de_Sismondi",
+    "astuce": "SISMondi suena a SÍSMico: notó venir las sacudidas de las crisis de sobreproducción."
+  },
+  {
+    "id": "ad780833-a5f9-4994-b2d8-e4227a3e2531",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, en «Exit, Voice, and Loyalty» (1970), opuso dos reacciones ante el declive de una empresa u organización, la salida y la voz, mostrando el papel que en ellas desempeña la lealtad?",
+    "reponse": "Albert Hirschman",
+    "choix": [
+      "Albert Hirschman",
+      "Mancur Olson",
+      "Douglass North",
+      "James Buchanan"
+    ],
+    "notesParChoix": {
+      "Mancur Olson": "Economista del problema del polizón en «La lógica de la acción colectiva» (1965).",
+      "Douglass North": "Economista de la historia económica y las instituciones, Nobel en 1993 con Robert Fogel.",
+      "James Buchanan": "Economista de la teoría de la elección pública, Nobel en 1986, sin relación con este libro."
+    },
+    "explication": "Nacido en Berlín en 1915 y ciudadano estadounidense desde 1943, Hirschman distingue a quien se va (exit) de quien protesta desde dentro (voice); la lealtad, en cambio, retiene.\n\nFuente: https://fr.wikipedia.org/wiki/Albert_Hirschman",
+    "astuce": "En 1940, en Marsella, Hirschman ayudó a Varian Fry a sacar artistas: el exit antes de la teoría."
+  },
+  {
+    "id": "5e2d2fcd-c173-4c0b-84d0-a2e664e75435",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, fallecido en 2017, dio nombre a un índice de desigualdad de ingresos basado en la teoría del bienestar?",
+    "reponse": "Anthony Atkinson",
+    "choix": [
+      "Anthony Atkinson",
+      "Simon Kuznets",
+      "Branko Milanovic",
+      "Nicholas Kaldor"
+    ],
+    "notesParChoix": {
+      "Simon Kuznets": "Economista estadounidense (1901-1985), Nobel en 1971, uno de los padres de la contabilidad nacional y del PIB.",
+      "Branko Milanovic": "Economista serbio-estadounidense nacido en 1953, ex del Banco Mundial, especialista en desigualdad mundial.",
+      "Nicholas Kaldor": "Economista británico de origen húngaro (1908-1986), poskeynesiano: da nombre al criterio de Kaldor-Hicks, no a un índice de desigualdad."
+    },
+    "explication": "Pionero británico del estudio de la desigualdad, Anthony Atkinson dio nombre a un índice que, a diferencia del coeficiente de Gini, permite ponderar de forma distinta la sensibilidad a la desigualdad según la parte de la distribución de ingresos observada.\n\nFuente: https://fr.wikipedia.org/wiki/Anthony_B._Atkinson",
+    "astuce": "Kuznets tiene su curva, Milanovic su elefante; el índice del bienestar es de Atkinson."
+  },
+  {
+    "id": "6ad20dc5-65f3-4388-b9a1-416978f23f1b",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, pionero de la utilidad marginal, defendió una teoría «de las manchas solares»: su ciclo actuaría sobre las cosechas y, por ellas, sobre toda la economía?",
+    "reponse": "William Stanley Jevons",
+    "choix": [
+      "William Stanley Jevons",
+      "Clément Juglar",
+      "Nikolái Kondrátiev",
+      "Joseph Schumpeter"
+    ],
+    "notesParChoix": {
+      "Clément Juglar": "Médico y economista francés, describió un ciclo de los negocios de unos 8 a 10 años, sin atribuirlo al Sol.",
+      "Nikolái Kondrátiev": "Economista soviético de los ciclos largos, de 30 a 60 años, muy posterior a la revolución marginalista.",
+      "Joseph Schumpeter": "Economista austriaco nacido en 1883, pensador de la innovación y la «destrucción creativa»: no un pionero del marginalismo."
+    },
+    "explication": "Jevons quería ligar los ciclos de los negocios al número de manchas solares, que modificarían el clima y por tanto las cosechas; ningún estudio ha confirmado desde entonces ese vínculo. Como guiño, en economía aún se llama «sunspots» (manchas solares) a los factores ajenos a los fundamentos.\n\nFuente: https://en.wikipedia.org/wiki/Sunspots_(economics)",
+    "astuce": "El de la paradoja del carbón veía también al Sol guiar la economía: Jevons."
+  },
+  {
+    "id": "ff3a8328-792c-4a98-b094-55246d8dc38c",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, Nobel en 1986, es considerado uno de los fundadores de la «teoría de la elección pública» (public choice), que aplica el análisis económico a las decisiones políticas?",
+    "reponse": "James M. Buchanan",
+    "choix": [
+      "James M. Buchanan",
+      "Gordon Tullock",
+      "Mancur Olson",
+      "Ronald Coase"
+    ],
+    "notesParChoix": null,
+    "explication": "Buchanan recibió en solitario el Nobel de 1986 «por desarrollar las bases contractuales y constitucionales de la teoría de la toma de decisiones políticas y económicas»; había escrito «The Calculus of Consent» (1962) con Gordon Tullock, que nunca recibió el Nobel.\n\nFuente: https://www.nobelprize.org/prizes/economic-sciences/1986/buchanan/facts/",
+    "astuce": "Tocayo de un presidente de Estados Unidos, James Buchanan estudia justo el cálculo político."
+  },
+  {
+    "id": "30ef7526-2766-4165-b3f0-adca152c5a77",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, Nobel en 1999, teorizó el «triángulo de la imposibilidad» (o trilema), según el cual un país no puede tener a la vez tipo de cambio fijo, libre circulación de capitales y política monetaria autónoma?",
+    "reponse": "Robert Mundell",
+    "choix": [
+      "Robert Mundell",
+      "Milton Friedman",
+      "John Maynard Keynes",
+      "Rudi Dornbusch"
+    ],
+    "notesParChoix": null,
+    "explication": "Mundell recibió el Nobel de 1999 por analizar las políticas monetaria y fiscal bajo distintos regímenes de cambio; este trilema, surgido del modelo Mundell-Fleming (Marcus Fleming había hecho por su lado trabajos parecidos, publicados en 1962), es un pilar de la macroeconomía internacional. Se le llama el «padre del euro»: la eurozona ilustra su triángulo, con cambio fijo y capitales libres, y por tanto sin política monetaria nacional.\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Mundell",
+    "astuce": "Dornbusch el sobreajuste del cambio, Friedman la moneda; el triángulo imposible, Mundell."
+  },
+  {
+    "id": "816adb05-fde6-4b14-831d-26d1f0e47ce4",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, Nobel de Economía en 1991, es autor del «teorema» según el cual unos derechos de propiedad bien definidos pueden resolver ciertas externalidades sin intervención del Estado?",
+    "reponse": "Ronald Coase",
+    "choix": [
+      "Ronald Coase",
+      "Milton Friedman",
+      "Friedrich Hayek",
+      "John Nash"
+    ],
+    "notesParChoix": {
+      "Milton Friedman": "Economista estadounidense, padre del monetarismo, Nobel en 1976.",
+      "Friedrich Hayek": "Economista austrobritánico de la escuela austriaca, Nobel en 1974.",
+      "John Nash": "Matemático estadounidense de la teoría de juegos, Nobel de Economía en 1994."
+    },
+    "explication": "Sin embargo, el teorema supone costes de transacción nulos, una condición que rara vez se cumple en la práctica.\n\nFuente: https://fr.wikipedia.org/wiki/Ronald_Coase",
+    "astuce": "En Chicago, en 1960, a Coase le bastó una cena para convencer a veinte economistas, hasta Friedman."
+  },
+  {
+    "id": "06dcb256-c816-49b6-b2d6-5cf3ebe7c594",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, titular de la cátedra de economía política de Lausana de 1870 a 1892, desarrolló en sus «Elementos de economía política pura» (1874) la teoría del equilibrio general y el «tanteo» por el que los precios se ajustan hasta igualar oferta y demanda en todos los mercados?",
+    "reponse": "Léon Walras",
+    "choix": [
+      "Léon Walras",
+      "Vilfredo Pareto",
+      "Antoine Augustin Cournot",
+      "Alfred Marshall"
+    ],
+    "notesParChoix": null,
+    "explication": "Walras es considerado el padre de la teoría del equilibrio general; su «tanteo» walrasiano describe el ajuste gradual de los precios hacia el equilibrio. Su teoría no hallaría su forma moderna hasta los trabajos de Kenneth Arrow y Gérard Debreu en los años 1950. Pareto, el otro gran nombre de la escuela de Lausana, no le sucede en la cátedra hasta 1893.\n\nFuente: https://www.universalis.fr/encyclopedie/leon-walras/",
+    "astuce": "El «subastador walrasiano» anuncia precios y va a tientas hasta el equilibrio."
+  },
+  {
+    "id": "f92ce0c3-b69d-4b54-94ce-be0e7f504747",
+    "statut": "traduite",
+    "enonce": "¿Qué economista de Cambridge, autora de «The Economics of Imperfect Competition» (1933), donde introduce el concepto de monopsonio, sonó en vano para el Nobel de Economía de 1975?",
+    "reponse": "Joan Robinson",
+    "choix": [
+      "Joan Robinson",
+      "Rosa Luxemburg",
+      "Barbara Wootton",
+      "Vera Smith"
+    ],
+    "notesParChoix": null,
+    "explication": "El monopsonio es el equivalente del monopolio del lado comprador: un empleador dominante puede pagar el trabajo por menos de lo que vale, algo que Robinson usaba para explicar la brecha salarial entre mujeres y hombres. A menudo se la llama la mejor ganadora del Nobel que nunca lo recibió.\n\nFuente: https://www.girton.cam.ac.uk/news/joan-robinson",
+    "astuce": "MONOpsonio, un solo comprador: solo como ROBINSON en su isla."
+  },
+  {
+    "id": "38887685-9bba-4dc1-8736-cef87a80b37c",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, antes en Goldman Sachs, publicó en 2009 «Dead Aid», un ensayo que critica la ayuda occidental al desarrollo destinada a África?",
+    "reponse": "Dambisa Moyo",
+    "choix": [
+      "Dambisa Moyo",
+      "Ngozi Okonjo-Iweala",
+      "Kate Raworth",
+      "Esther Duflo"
+    ],
+    "notesParChoix": {
+      "Ngozi Okonjo-Iweala": "Economista nigeriana, dos veces ministra de Finanzas de su país, directora general de la OMC desde 2021; no escribió «Dead Aid».",
+      "Kate Raworth": "Economista británica que pasó por Oxfam, autora de «La economía del dónut» (2017); no escribió «Dead Aid».",
+      "Esther Duflo": "Economista franco-estadounidense de la lucha contra la pobreza, Nobel de Economía 2019; no escribió «Dead Aid»."
+    },
+    "explication": "En «Dead Aid», la zambiana Dambisa Moyo sostiene que la ayuda pública masiva ha alimentado la dependencia y la corrupción en África, y aboga por más comercio e inversión privada.\n\nFuente: https://fr.wikipedia.org/wiki/Dambisa_Moyo",
+    "astuce": "Dambisa MOyo quiere MOver a África sin depender de la ayuda."
+  },
+  {
+    "id": "86b7cd59-03ca-464a-a266-4d4de329db1a",
+    "statut": "traduite",
+    "enonce": "¿Qué economista, primera mujer en ganar el Nobel de Economía, estudió cómo las comunidades pueden gestionar de forma duradera recursos compartidos sin privatización ni intervención estatal?",
+    "reponse": "Elinor Ostrom",
+    "choix": [
+      "Elinor Ostrom",
+      "Esther Duflo",
+      "Joan Robinson",
+      "Claudia Goldin"
+    ],
+    "notesParChoix": {
+      "Esther Duflo": "Segunda mujer premiada, en 2019, con Abhijit Banerjee y Michael Kremer, por su enfoque experimental contra la pobreza.",
+      "Joan Robinson": "Economista británica de la escuela de Cambridge, figura del poskeynesianismo; nunca recibió el premio.",
+      "Claudia Goldin": "Tercera mujer premiada, en 2023, por sus trabajos sobre las mujeres en el mercado laboral."
+    },
+    "explication": "Premiada en 2009, cuestionó con sus trabajos sobre la gobernanza de los «bienes comunes» la idea de una inevitable «tragedia de los comunes».\n\nFuente: https://fr.wikipedia.org/wiki/Elinor_Ostrom",
+    "astuce": "Ostrom 2009, Duflo 2019, Goldin 2023: las tres mujeres Nobel de Economía, en orden."
+  },
+  {
+    "id": "415b9f84-8f8c-4bd4-a59f-c784a64dc591",
+    "statut": "traduite",
+    "enonce": "¿Qué dúo de economistas del World Inequality Lab propuso, entre otras cosas, un impuesto progresivo sobre la riqueza en Estados Unidos en «The Triumph of Injustice» (2019)?",
+    "reponse": "Emmanuel Saez y Gabriel Zucman",
+    "choix": [
+      "Emmanuel Saez y Gabriel Zucman",
+      "Branko Milanovic y Tony Atkinson",
+      "Esther Duflo y Abhijit Banerjee",
+      "Joseph Stiglitz y Paul Krugman"
+    ],
+    "notesParChoix": {
+      "Branko Milanovic y Tony Atkinson": "Grandes especialistas en desigualdad (la «curva del elefante» de Milanovic, el índice de Atkinson), pero Atkinson murió en enero de 2017, antes de este libro.",
+      "Esther Duflo y Abhijit Banerjee": "Nobel de Economía 2019 por sus trabajos sobre la pobreza; su libro de 2019 es «Good Economics for Hard Times».",
+      "Joseph Stiglitz y Paul Krugman": "Dos Nobel de Economía estadounidenses (2001 y 2008), críticos de la desigualdad, pero no autores de este libro."
+    },
+    "explication": "Saez y Zucman, economistas franco-estadounidenses, ambos profesores en Berkeley cuando salió el libro (Zucman enseña sobre todo en París desde 2023), contribuyeron a documentar la concentración de las rentas altas y los patrimonios y a proponer reformas fiscales para reducirla.\n\nFuente: https://fr.wikipedia.org/wiki/Gabriel_Zucman",
+    "astuce": "La «tasa Zucman», debatida en Francia en 2025, lleva su nombre: Gabriel Zucman, con Saez."
+  },
+  {
+    "id": "5fc59ea3-fac4-4abe-b64a-df9414fba0ee",
+    "statut": "traduite",
+    "enonce": "¿Quién publicó en 1968, en la revista Science, el artículo «The Tragedy of the Commons», que marcó profundamente el pensamiento económico y medioambiental?",
+    "reponse": "Garrett Hardin",
+    "choix": [
+      "Garrett Hardin",
+      "Paul Ehrlich",
+      "Kenneth Boulding",
+      "Herman Daly"
+    ],
+    "notesParChoix": {
+      "Paul Ehrlich": "Biólogo estadounidense, autor de «La explosión demográfica» (1968): la otra alerta neomalthusiana de ese año.",
+      "Kenneth Boulding": "Economista, autor en 1966 de «The Economics of the Coming Spaceship Earth» (la «nave espacial Tierra»).",
+      "Herman Daly": "Economista de la «economía estacionaria», que elogió la influencia de Hardin en la economía ecológica."
+    },
+    "explication": "En Science (vol. 162, diciembre de 1968), Hardin sostenía que explotar recursos de libre acceso lleva inevitablemente a su sobreexplotación; Elinor Ostrom demostraría después que las instituciones comunitarias pueden evitar esta «tragedia».\n\nFuente: https://fr.wikipedia.org/wiki/Garrett_Hardin",
+    "astuce": "En HARDin se oye «hard», duro: su tragedia de los comunes es implacable."
+  },
+  {
+    "id": "83cd1b91-e918-4e4e-ae37-04bbfda910d9",
+    "statut": "traduite",
+    "enonce": "¿Quién se encargó, a partir de los manuscritos que el autor dejó al morir en 1883, de la edición póstuma de los libros II (1885) y III (1894) de «El capital»?",
+    "reponse": "Friedrich Engels",
+    "choix": [
+      "Friedrich Engels",
+      "Karl Kautsky",
+      "Rosa Luxemburg",
+      "Eduard Bernstein"
+    ],
+    "notesParChoix": {
+      "Karl Kautsky": "Publicó de 1905 a 1910 las «Teorías sobre la plusvalía», manuscritos de Marx considerados el libro IV de «El capital».",
+      "Rosa Luxemburg": "Teórica marxista, autora de «La acumulación del capital» (1913), pero no editora de los manuscritos de Marx.",
+      "Eduard Bernstein": "Teórico socialista alemán, figura del «revisionismo» que se alejó del marxismo ortodoxo; no editó «El capital»."
+    },
+    "explication": "Solo el primer libro de «El capital» apareció en vida de Marx, en 1867; su amigo y colaborador Friedrich Engels compiló sus borradores para publicar los libros II («El proceso de circulación del capital») en 1885 y III («El proceso global de la producción capitalista») en 1894.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Capital",
+    "astuce": "En alemán, Engel es «ángel»: ENGELS, el ángel de la guarda de los borradores de Marx."
+  },
+  {
+    "id": "7b3db166-690b-4284-80b3-c906be77deb5",
+    "statut": "traduite",
+    "enonce": "¿Quién desarrolló, en «El capital financiero» (Das Finanzkapital, 1910), el concepto de fusión entre capital bancario e industrial, que influyó directamente en los escritos de Lenin sobre el imperialismo?",
+    "reponse": "Rudolf Hilferding",
+    "choix": [
+      "Rudolf Hilferding",
+      "Rosa Luxemburg",
+      "Karl Kautsky",
+      "Nikolái Bujarin"
+    ],
+    "notesParChoix": {
+      "Rosa Luxemburg": "Teórica marxista del ala izquierda, a la que Hilferding se oponía; no escribió «El capital financiero».",
+      "Karl Kautsky": "Teórico marxista nacido en Praga, también alemán y austriaco, pero no es el autor de «El capital financiero».",
+      "Nikolái Bujarin": "Bolchevique cuyos escritos sobre el imperialismo derivan en gran medida de «El capital financiero» de Hilferding."
+    },
+    "explication": "Hilferding describe allí un «capital financiero»: capital bancario colocado en la industria, que empuja a los cárteles, los monopolios y la expansión imperialista de los Estados. Lenin retoma su definición en «El imperialismo, fase superior del capitalismo» (1916), aunque la juzga incompleta.\n\nFuente: https://fr.wikipedia.org/wiki/Rudolf_Hilferding",
+    "astuce": "El del «capital financiero» fue dos veces ministro de Finanzas de Weimar: Hilferding."
+  },
+  {
+    "id": "5ffe32c3-03b8-45b9-b3fc-e2c6c4bbf8fd",
+    "statut": "traduite",
+    "enonce": "¿Quién es uno de los dos autores de «Nudge» (2008), el libro que popularizó el «paternalismo libertario»?",
+    "reponse": "Cass Sunstein",
+    "choix": [
+      "Cass Sunstein",
+      "Daniel Kahneman",
+      "Robert Shiller",
+      "George Akerlof"
+    ],
+    "notesParChoix": {
+      "Daniel Kahneman": "Psicólogo, Nobel de Economía 2002, autor de «Pensar rápido, pensar despacio» (2011); Nudge se apoya en sus trabajos, pero no lo escribió.",
+      "Robert Shiller": "Economista, Nobel 2013, autor de «Exuberancia irracional» (2000).",
+      "George Akerlof": "Economista, Nobel 2001 por la información asimétrica; escribió con Shiller («Animal Spirits»), no con Thaler."
+    },
+    "explication": "Cass Sunstein, jurista de Harvard, escribió «Nudge» con el economista Richard Thaler en 2008; el título significa un pequeño codazo, y la obra defiende la idea de empujar suavemente a la gente hacia mejores decisiones sin restringir su libertad.\n\nFuente: https://en.wikipedia.org/wiki/Nudge_(book)",
+    "astuce": "Thaler el economista, Sunstein el jurista: Obama confió al segundo el control de las normas."
+  },
+  {
+    "id": "c31217aa-3643-4727-9ea3-3a510f5d01ed",
+    "statut": "traduite",
+    "enonce": "¿Quién mostró, en «La lógica de la acción colectiva» (1965), que a los grandes grupos les cuesta estructuralmente más organizarse por un objetivo común debido al problema del «polizón»?",
+    "reponse": "Mancur Olson",
+    "choix": [
+      "Mancur Olson",
+      "Elinor Ostrom",
+      "James Buchanan",
+      "Albert Hirschman"
+    ],
+    "notesParChoix": {
+      "Elinor Ostrom": "Economista, Nobel en 2009 por la gestión sostenible de recursos comunes sin privatización.",
+      "James Buchanan": "Economista de la teoría de la elección pública, Nobel en 1986, tema cercano pero otra obra.",
+      "Albert Hirschman": "Economista de «Exit, Voice, and Loyalty» (1970), sobre el descontento en las organizaciones, otro tema."
+    },
+    "explication": "Para sortear el problema, Olson destaca los «incentivos selectivos»: ventajas reservadas a los miembros, como los servicios que un sindicato reserva a quienes se afilian.\n\nFuente: https://fr.wikipedia.org/wiki/Mancur_Olson",
+    "astuce": "Ostrom salva los comunes, Hirschman habla de salida; el polizón es de Olson."
+  },
+  {
+    "id": "7ad92063-b27a-4410-8d14-35bbad533e4e",
+    "statut": "traduite",
+    "enonce": "¿Quién, Nobel de Economía en 1993 con Robert Fogel, teorizó el papel central de las instituciones (reglas formales e informales) para reducir los costes de transacción y en el crecimiento a largo plazo?",
+    "reponse": "Douglass North",
+    "choix": [
+      "Douglass North",
+      "Ronald Coase",
+      "Elinor Ostrom",
+      "Joseph Schumpeter"
+    ],
+    "notesParChoix": {
+      "Ronald Coase": "Economista británico, Nobel en solitario en 1991 por los costes de transacción y los derechos de propiedad: un precursor, no quien compartió el premio con Fogel.",
+      "Elinor Ostrom": "Economista, Nobel en 2009 por la gestión sostenible de recursos comunes, tema cercano pero distinto.",
+      "Joseph Schumpeter": "Economista austriaco de la «destrucción creativa», una teoría distinta sobre la innovación capitalista."
+    },
+    "explication": "North es, con Ronald Coase y Oliver Williamson, uno de los fundadores de la nueva economía institucional.\n\nFuente: https://fr.wikipedia.org/wiki/Douglass_North",
+    "astuce": "Para NORth, las instituciones son el NORte de la brújula: orientan el crecimiento."
+  },
+  {
+    "id": "261a062b-2157-4a17-87d5-56024ec16bec",
+    "statut": "traduite",
+    "enonce": "Según el economista Joseph Schumpeter, ¿qué autor del reino de Nápoles publicó en 1613 el «Breve trattato», considerado el primer tratado científico de economía política, que analiza la balanza de pagos antes incluso que los mercantilistas ingleses?",
+    "reponse": "Antonio Serra",
+    "choix": [
+      "Antonio Serra",
+      "Thomas Mun",
+      "Jean Bodin",
+      "Giovanni Botero"
+    ],
+    "notesParChoix": {
+      "Thomas Mun": "Mercantilista inglés (1571-1641): su «Discourse of Trade» sale en 1621, y «England's Treasure by Foreign Trade» solo en 1664, tras su muerte.",
+      "Jean Bodin": "Jurista y pensador político francés muerto en 1596, autor de «Los seis libros de la República» (1576) y de una primera teoría cuantitativa del dinero (1568).",
+      "Giovanni Botero": "Pensador político piamontés (1544-1617), autor de «Della ragion di Stato» (1589), sin relación con el «Breve trattato»."
+    },
+    "explication": "En su «Breve trattato delle cause che possono far abbondare li regni d'oro e d'argento dove non sono miniere» (1613), escrito en una cárcel de Nápoles, Antonio Serra, nacido en Cosenza, Calabria, analiza la escasez de moneda del reino de Nápoles y teoriza la balanza de intercambios visibles e invisibles; Schumpeter le atribuye el primer tratado científico, aún no sistemático, de principios y política económicos.\n\nFuente: https://fr.wikipedia.org/wiki/Antonio_Serra_(philosophe)",
+    "astuce": "SERRA, casi CERRAdo: escribe su tratado entre rejas, en una cárcel de Nápoles."
+  },
+  {
+    "id": "2a4710e3-c276-41de-a9c3-18f11f50a065",
+    "statut": "traduite",
+    "enonce": "¿A qué intendente de comercio francés se atribuye tradicionalmente la máxima «Laissez faire, laissez passer» («dejad hacer, dejad pasar»)?",
+    "reponse": "Vincent de Gournay",
+    "choix": [
+      "Vincent de Gournay",
+      "François Quesnay",
+      "Anne Robert Jacques Turgot",
+      "Jean-Baptiste Say"
+    ],
+    "notesParChoix": {
+      "François Quesnay": "Médico de Madame de Pompadour y líder de los fisiócratas; su escuela adoptó la máxima de Gournay, pero nunca fue intendente de comercio.",
+      "Anne Robert Jacques Turgot": "Discípulo de Gournay, a quien acompañó en sus giras de 1755 y 1756 y cuyo elogio escribió; fue intendente de Limoges y luego inspector general de finanzas.",
+      "Jean-Baptiste Say": "Economista liberal nacido en 1767, ocho años después de la muerte de Gournay; a él se debe la «ley de los mercados»."
+    },
+    "explication": "Vincent de Gournay (1712-1759), intendente de comercio desde 1751, la usa en un informe de 1753 sobre el contrabando. Prolongaba así el «Dejadnos hacer» que el mercader Le Gendre habría respondido a Colbert; los fisiócratas retomaron la fórmula. También fue él quien acuñó la palabra «burocracia», para denunciarla.\n\nFuente: https://fr.wikipedia.org/wiki/Vincent_de_Gournay",
+    "astuce": "Quesnay el Cuadro económico, Gournay el «laissez faire»: no confundas los dos -nay."
+  }
+]

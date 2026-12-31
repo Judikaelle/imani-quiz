@@ -52,7 +52,7 @@ une entrée sans anglais.
 **L'écran Nouveautés ne lit plus le journal** (décision de Pierre,
 14 décembre 2026). Les joueurs lisent [`lib/nouveautes.ts`](lib/nouveautes.ts) :
 par jour, sans numéro de version, une phrase courte par changement, en
-français et en anglais, écrite pour qui joue — pas un résumé du journal. Une
+français, en anglais et en espagnol, écrite pour qui joue — pas un résumé du journal. Une
 livraison qui a des entrées visibles demande donc aussi sa ligne là, à sa
 date ; `lib/nouveautes.test.ts` refuse un jour oublié. Le journal complet —
 versions, heures, coulisses — se lit dans l'onglet Journal du mode debug, et
@@ -142,10 +142,10 @@ couperait ces écritures, sans un mot.
   note de vérification qui dit ce qui a été contrôlé ;
 - **un dessin quand il aide** : un lot de `lib/dessins/lots/`, relié par
   l'identifiant de la question.
-- **sa traduction anglaise, prête** (`traductions.en`, au format des lots de
-  `lib/corpus/traductions/en/`) : sans elle, la question ne sortirait jamais
-  dans une partie en anglais, et rien ne le dirait. Elle s'écrit avec la
-  question.
+- **ses traductions anglaise et espagnole, prêtes** (`traductions.en` et
+  `traductions.es`, au format des lots de `lib/corpus/traductions/`) : sans
+  l'une d'elles, la question ne sortirait jamais dans une partie de cette
+  langue, et rien ne le dirait. Elles s'écrivent avec la question.
 
 [`lib/corpus/nouvelles.ts`](lib/corpus/nouvelles.ts) le vérifie, et un lot
 qui y manque n'écrit rien. Les lots sont dans `lib/corpus/nouvelles/`, avec

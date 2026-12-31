@@ -1,0 +1,801 @@
+[
+  {
+    "id": "a8a51a51-6923-43d8-85a1-d4c324b7614c",
+    "statut": "traduite",
+    "enonce": "¿En qué año publica Margaret Mitchell «Lo que el viento se llevó», la única novela que publicó en vida?",
+    "reponse": "1936",
+    "choix": [
+      "1936",
+      "1929",
+      "1945",
+      "1951"
+    ],
+    "notesParChoix": {
+      "1929": "Es el año del crac bursátil: la novela, empezada en 1926, aún se estaba escribiendo y no se había publicado.",
+      "1945": "Fecha muy posterior, tras el fin de la Segunda Guerra Mundial.",
+      "1951": "Fecha sin relación, varios años después de la muerte de la autora en 1949."
+    },
+    "explication": "Premiada con el Pulitzer ya en 1937, esta novela sobre la guerra de Secesión tuvo un éxito inmediato.\n\nFuente: https://fr.wikipedia.org/wiki/Autant_en_emporte_le_vent",
+    "astuce": "«Lo que el viento se llevó» sopla en 1936, año de las primeras vacaciones pagadas en Francia."
+  },
+  {
+    "id": "ffc2adde-4e03-4c75-9c40-285d3c1072ad",
+    "statut": "traduite",
+    "enonce": "¿En qué año se convirtió Marguerite Yourcenar en la primera mujer elegida para la Academia Francesa?",
+    "reponse": "1980",
+    "choix": [
+      "1980",
+      "1971",
+      "1985",
+      "1963"
+    ],
+    "notesParChoix": {
+      "1971": "Hacia 1970-1971 la elige la Real Academia de Bélgica, todavía no la Academia Francesa.",
+      "1985": "Fecha posterior; Yourcenar llevaba ya varios años en la Academia.",
+      "1963": "Fecha anterior a su elección real para la Academia Francesa."
+    },
+    "explication": "Elegida el 6 de marzo de 1980 para el sillón de Roger Caillois, fue la primera mujer admitida bajo la Cúpula.\n\nFuente: https://fr.wikipedia.org/wiki/Marguerite_Yourcenar",
+    "astuce": "Fundada en 1635, la Academia esperó 345 años para admitir a su primera mujer: 1980."
+  },
+  {
+    "id": "57262396-1d7c-4f83-9f2c-b05d449d0adc",
+    "statut": "traduite",
+    "enonce": "¿En qué año publica el escritor nigeriano Chinua Achebe en inglés «Things Fall Apart» («Todo se desmorona»), novela fundacional de la literatura africana en inglés?",
+    "reponse": "1958",
+    "choix": [
+      "1958",
+      "1960",
+      "1966",
+      "1975"
+    ],
+    "notesParChoix": {
+      "1960": "Es el año de la independencia de Nigeria y de «No Longer at Ease», la continuación de la novela.",
+      "1966": "Año de la primera traducción francesa, «Le Monde s'effondre» (Présence africaine), ocho años después del original, y de un golpe de Estado militar en Nigeria.",
+      "1975": "Año en que Achebe pronuncia su polémica conferencia acusando a Joseph Conrad de racismo («An Image of Africa»)."
+    },
+    "explication": "Publicada en junio de 1958 por Heinemann, la novela cuenta la historia de Okonkwo, cultivador de ñame, en los tiempos de la colonización de Nigeria.\n\nFuente: https://fr.wikipedia.org/wiki/Chinua_Achebe",
+    "astuce": "«Things Fall Apart» aparece en 1958, dos años antes de la independencia de Nigeria, en 1960."
+  },
+  {
+    "id": "f1ae3cfa-709a-496d-96ea-068dc1bf3bbd",
+    "statut": "traduite",
+    "enonce": "¿En qué año se publica en libro la novela «Madame Bovary», tras el juicio por ultraje a las buenas costumbres?",
+    "reponse": "1857",
+    "choix": [
+      "1857",
+      "1856",
+      "1862",
+      "1869"
+    ],
+    "notesParChoix": {
+      "1856": "«Madame Bovary» apareció por entregas en la Revue de Paris en 1856, pero el libro no salió hasta después del juicio de 1857.",
+      "1862": "La novela llevaba cinco años en las librerías: 1862 es solo el año de una reedición en la misma editorial.",
+      "1869": "Doce años tarde: 1869 es solo el año de otra reedición en la misma editorial."
+    },
+    "explication": "Absuelto el autor el 7 de febrero de 1857, la novela se publicó en dos volúmenes el 15 de abril de 1857 en Michel Lévy frères.\n\nFuente: https://fr.wikipedia.org/wiki/Madame_Bovary",
+    "astuce": "1857, el mismo fiscal Pinard: Flaubert absuelto en febrero, Baudelaire condenado en agosto."
+  },
+  {
+    "id": "a477ab25-61de-40cf-9ab9-fee5578dbdfc",
+    "statut": "traduite",
+    "enonce": "¿En qué año publican los hermanos Grimm el primer volumen de sus «Cuentos de la infancia y del hogar»?",
+    "reponse": "1812",
+    "choix": [
+      "1812",
+      "1697",
+      "1835",
+      "1857"
+    ],
+    "notesParChoix": {
+      "1697": "Es el año de los «Cuentos de Mamá Oca» de Charles Perrault, un siglo anteriores.",
+      "1835": "Año en que Hans Christian Andersen publica sus primeros cuentos.",
+      "1857": "Año de la última edición revisada de los cuentos de Grimm, no de la primera."
+    },
+    "explication": "El 20 de diciembre de 1812 apareció en Berlín el primer volumen, con 86 relatos.\n\nFuente: https://fr.wikipedia.org/wiki/Contes_de_l'enfance_et_du_foyer",
+    "astuce": "Los Grimm publican sus primeros cuentos el año de la retirada de Rusia: 1812."
+  },
+  {
+    "id": "69ba5e36-5209-45c7-b588-bfd008ed75db",
+    "statut": "traduite",
+    "enonce": "¿En qué lengua se redactó la primera versión unificada de la epopeya mesopotámica del rey de Uruk que busca la inmortalidad, uno de los textos literarios más antiguos que se conocen?",
+    "reponse": "El acadio",
+    "choix": [
+      "El acadio",
+      "El sumerio",
+      "El egipcio antiguo",
+      "El hebreo"
+    ],
+    "notesParChoix": {
+      "El sumerio": "Es la lengua de los primeros poemas sobre Gilgamesh, independientes entre sí, pero no la de la epopeya unificada.",
+      "El egipcio antiguo": "Lengua del Egipto faraónico, ajena a esta obra mesopotámica.",
+      "El hebreo": "Lengua de la Biblia, cuyo relato del diluvio, mucho más tardío, recuerda al de la epopeya."
+    },
+    "explication": "Es la Epopeya de Gilgamesh. Los primeros poemas sobre este héroe, en sumerio, datan de finales del III milenio a. C., pero son relatos independientes: la epopeya que los reúne se redacta en acadio en el siglo XVIII o XVII a. C., y su versión estándar data de hacia 1200 a. C. Su relato del diluvio se parece mucho al del Génesis bíblico, escrito bastante más tarde.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89pop%C3%A9e_de_Gilgamesh",
+    "astuce": "Gilgamesh: poemas sueltos en SUMERIO, una epopeya ensamblada en ACADIO."
+  },
+  {
+    "id": "4c6ea55f-7f08-4b4a-8b12-ccec4d13da09",
+    "statut": "traduite",
+    "enonce": "¿En qué lengua escribió primero el irlandés Samuel Beckett su obra de teatro «Esperando a Godot», en 1948-1949?",
+    "reponse": "El francés",
+    "choix": [
+      "El francés",
+      "El inglés",
+      "El irlandés (gaélico)",
+      "El alemán"
+    ],
+    "notesParChoix": {
+      "El inglés": "Lengua materna de Beckett, pero solo la usó para su propia traducción posterior.",
+      "El irlandés (gaélico)": "Lengua de su país natal, pero Beckett escribió su obra en inglés y en francés.",
+      "El alemán": "Lengua que Beckett dominaba, pero que no usó en esta obra."
+    },
+    "explication": "Instalado en Francia, Beckett eligió el francés para despojarse de un estilo demasiado virtuoso; la obra se estrenó en París en 1953, y el propio Beckett la tradujo al inglés («Waiting for Godot»).\n\nFuente: https://fr.wikipedia.org/wiki/En_attendant_Godot",
+    "astuce": null
+  },
+  {
+    "id": "ab080bd4-cf9e-4663-90de-c82521100e13",
+    "statut": "traduite",
+    "enonce": "¿Qué cuentista del siglo XIX es el autor de «La sirenita» (1837) y «El patito feo»?",
+    "reponse": "Hans Christian Andersen",
+    "choix": [
+      "Hans Christian Andersen",
+      "Jacob Grimm",
+      "Charles Perrault",
+      "Selma Lagerlöf"
+    ],
+    "notesParChoix": {
+      "Jacob Grimm": "Filólogo alemán, coautor con su hermano Wilhelm de los cuentos de Grimm, no de los de Andersen.",
+      "Charles Perrault": "Cuentista francés del siglo XVII, autor de «Cenicienta», más de un siglo anterior.",
+      "Selma Lagerlöf": "Novelista sueca, Nobel en 1909, autora de «El maravilloso viaje de Nils Holgersson»."
+    },
+    "explication": "El cuento aparece el 7 de abril de 1837 en el tercer cuaderno de los «Cuentos contados para niños», junto con «El traje nuevo del emperador».\n\nFuente: https://fr.wikipedia.org/wiki/La_Petite_Sir%C3%A8ne",
+    "astuce": "Perrault y los Grimm recogen cuentos antiguos; Andersen, en cambio, los inventa."
+  },
+  {
+    "id": "b6c09795-732a-4b1d-822f-d846dfd25e15",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo de la antigua Grecia es el autor de comedias satíricas como «Las ranas» y «Lisístrata»?",
+    "reponse": "Aristófanes",
+    "choix": [
+      "Aristófanes",
+      "Menandro",
+      "Sófocles",
+      "Eurípides"
+    ],
+    "notesParChoix": {
+      "Menandro": "También poeta cómico, pero de principios de la época helenística: el gran nombre de la Comedia nueva, no de la Antigua.",
+      "Sófocles": "Poeta trágico, uno de los tres grandes con Esquilo y Eurípides: no escribía comedias.",
+      "Eurípides": "Poeta trágico, precisamente burlado por Aristófanes en Las ranas."
+    },
+    "explication": "Es el principal representante conservado de la «Comedia antigua» ática.\n\nFuente: https://fr.wikipedia.org/wiki/Aristophane",
+    "astuce": "Ranas, avispas, aves: con Aristófanes, la comedia es un zoológico."
+  },
+  {
+    "id": "f74dd8cb-5311-4045-bec0-fe90eba220df",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo de la antigua Grecia es el autor de las tragedias «Edipo rey» y «Antígona»?",
+    "reponse": "Sófocles",
+    "choix": [
+      "Sófocles",
+      "Esquilo",
+      "Eurípides",
+      "Aristófanes"
+    ],
+    "notesParChoix": null,
+    "explication": "De las más de cien obras que habría escrito, solo siete nos han llegado íntegras.\n\nFuente: https://fr.wikipedia.org/wiki/Sophocle",
+    "astuce": "Esquilo, la Orestíada; Eurípides, Medea; Aristófanes, la risa: Edipo y Antígona son de Sófocles."
+  },
+  {
+    "id": "ce24782a-8307-4020-bc02-87e66913822e",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo español del Siglo de Oro es el autor de «La vida es sueño»?",
+    "reponse": "Pedro Calderón de la Barca",
+    "choix": [
+      "Pedro Calderón de la Barca",
+      "Lope de Vega",
+      "Tirso de Molina",
+      "Miguel de Cervantes"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta obra filosófica de 1635 cuestiona la frontera entre el sueño y la realidad.\n\nFuente: https://fr.wikipedia.org/wiki/Pedro_Calder%C3%B3n_de_la_Barca",
+    "astuce": "En la BARCA uno se deja mecer hasta el sueño: CALDERÓN DE LA BARCA."
+  },
+  {
+    "id": "5a0a7760-7229-49d0-b941-9ba396c345ac",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo es el autor de «Romeo y Julieta» y «Hamlet»?",
+    "reponse": "William Shakespeare",
+    "choix": [
+      "William Shakespeare",
+      "Christopher Marlowe",
+      "Oscar Wilde",
+      "George Bernard Shaw"
+    ],
+    "notesParChoix": {
+      "Christopher Marlowe": "Dramaturgo inglés nacido el mismo año que Shakespeare (1564), autor de «Doctor Fausto»; teorías marginales lo hacen el «verdadero» Shakespeare, sin fundamento reconocido.",
+      "Oscar Wilde": "Escritor irlandés (1854-1900), autor de «La importancia de llamarse Ernesto», tres siglos posterior.",
+      "George Bernard Shaw": "Dramaturgo irlandés (1856-1950), autor de «Pigmalión», Nobel de Literatura en 1925."
+    },
+    "explication": "Se sabe sorprendentemente poco de la vida privada de Shakespeare, lo que ha alimentado, sin pruebas serias, teorías que discuten que las obras que se le atribuyen sean suyas.\n\nFuente: https://fr.wikipedia.org/wiki/William_Shakespeare",
+    "astuce": null
+  },
+  {
+    "id": "7ffad942-d0f6-4bd1-ad39-73d0a0a9654e",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo francés escribió «Tartufo» y «El enfermo imaginario»?",
+    "reponse": "Molière",
+    "choix": [
+      "Molière",
+      "Pierre Corneille",
+      "Jean Racine",
+      "Beaumarchais"
+    ],
+    "notesParChoix": {
+      "Pierre Corneille": "Autor de «El Cid» (1637); también escribió comedias, como «La ilusión cómica», pero ni «Tartufo» ni «El enfermo imaginario».",
+      "Jean Racine": "Maestro de la tragedia («Andrómaca», «Fedra»); su única comedia es «Los litigantes» (1668).",
+      "Beaumarchais": "Dramaturgo del siglo XVIII, autor de la trilogía de Fígaro, como «Las bodas de Fígaro»."
+    },
+    "explication": "Molière murió poco después de interpretar el papel principal de «El enfermo imaginario» en 1673.\n\nFuente: https://fr.wikipedia.org/wiki/Moli%C3%A8re",
+    "astuce": null
+  },
+  {
+    "id": "ab852e29-105e-451f-8ff7-09789a9624ab",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo francés del siglo XVIII es el autor de «El juego del amor y del azar» (1730) y «Las falsas confidencias» (1737)?",
+    "reponse": "Marivaux",
+    "choix": [
+      "Marivaux",
+      "Beaumarchais",
+      "Crébillon hijo",
+      "Destouches"
+    ],
+    "notesParChoix": {
+      "Beaumarchais": "Dramaturgo del siglo XVIII, autor de «Las bodas de Fígaro», de estilo distinto.",
+      "Crébillon hijo": "Novelista libertino del siglo XVIII, autor de «Los extravíos del corazón y del ingenio», no de estas dos comedias.",
+      "Destouches": "Actor y dramaturgo contemporáneo de Marivaux, autor de «El glorioso», no de estas dos obras."
+    },
+    "explication": "Nacido como Pierre Carlet en 1688, Marivaux fue el autor habitual de los Comediantes italianos en París; también escribió novelas, como «La vida de Marianne».\n\nFuente: https://fr.wikipedia.org/wiki/Marivaux",
+    "astuce": "En francés, juguetear con el amor es MARIVAUDER: el verbo viene del nombre de MARIVAUX."
+  },
+  {
+    "id": "82f6d045-68e9-45bd-bef6-149a1c217350",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo francés del siglo XVII es el autor de «Fedra» y «Andrómaca»?",
+    "reponse": "Jean Racine",
+    "choix": [
+      "Jean Racine",
+      "Pierre Corneille",
+      "Molière",
+      "Jean de La Fontaine"
+    ],
+    "notesParChoix": {
+      "Pierre Corneille": "Mayor que Racine y su gran rival, autor de «El Cid» (1637) y «Cinna».",
+      "Molière": "Contemporáneo de Racine, pero autor de comedias como «El avaro» o «El misántropo».",
+      "Jean de La Fontaine": "Célebre por sus «Fábulas»; sus pocas obras de teatro quedaron en la sombra."
+    },
+    "explication": "Formado con los jansenistas de Port-Royal, Racine construyó una obra trágica basada en la pasión devoradora y la fatalidad, respetando estrictamente las reglas clásicas de unidad de tiempo, lugar y acción.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_Racine",
+    "astuce": "Fedra y Andrómaca, dos heroínas de Eurípides: RACINE tiene sus raíces en la tragedia griega."
+  },
+  {
+    "id": "7138744b-c52e-4387-bdb6-09b43a4a6a26",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo francés es el autor de «Cyrano de Bergerac», obra estrenada con un éxito clamoroso el 28 de diciembre de 1897?",
+    "reponse": "Edmond Rostand",
+    "choix": [
+      "Edmond Rostand",
+      "Victorien Sardou",
+      "Georges Feydeau",
+      "Alfred de Musset"
+    ],
+    "notesParChoix": {
+      "Victorien Sardou": "Dramaturgo de éxito contemporáneo de Rostand, autor de «La Tosca» (1887), de la que Puccini sacó su ópera.",
+      "Georges Feydeau": "Maestro del vodevil de la misma época, un género distinto.",
+      "Alfred de Musset": "Dramaturgo romántico anterior (primera mitad del siglo XIX)."
+    },
+    "explication": "La noche del estreno, en el teatro de la Porte-Saint-Martin, el ministro de Instrucción Pública prendió su propia Legión de Honor en el pecho de Rostand, entre el cuarto y el quinto acto: «Me permito adelantarme un poco».\n\nFuente: https://fr.wikipedia.org/wiki/Cyrano_de_Bergerac_(Rostand)",
+    "astuce": "El ROSTro de Cyrano, con su famosa nariz: ROSTand."
+  },
+  {
+    "id": "4d41b293-dacc-4e83-9021-574dbf9745a9",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo griego antiguo escribió la tragedia, representada en 431 a. C., en la que una esposa abandonada por Jasón mata a sus propios hijos para vengarse?",
+    "reponse": "Eurípides",
+    "choix": [
+      "Eurípides",
+      "Sófocles",
+      "Esquilo",
+      "Menandro"
+    ],
+    "notesParChoix": {
+      "Sófocles": "Trágico griego contemporáneo, pero «Medea» no es suya.",
+      "Esquilo": "También trágico griego, muerto más de veinte años antes del estreno de «Medea».",
+      "Menandro": "Autor griego de comedias, un siglo posterior, de un género distinto."
+    },
+    "explication": "En su Medea, Eurípides innova al presentar el infanticidio como un acto deliberado de la heroína, ya no accidental ni divino.\n\nFuente: https://fr.wikipedia.org/wiki/Médée_(Euripide)",
+    "astuce": null
+  },
+  {
+    "id": "b1e8b0e8-6cb3-4e8d-9e35-a9e20cc8b754",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo griego antiguo, el más veterano de los tres grandes trágicos áticos, es el autor de la trilogía de «la Orestíada» (458 a. C.)?",
+    "reponse": "Esquilo",
+    "choix": [
+      "Esquilo",
+      "Sófocles",
+      "Eurípides",
+      "Aristófanes"
+    ],
+    "notesParChoix": {
+      "Sófocles": "El segundo de los tres grandes trágicos, pero la Orestíada no es suya.",
+      "Eurípides": "El más joven de los tres grandes trágicos: la Orestíada no es suya.",
+      "Aristófanes": "Autor griego de comedias, no de tragedias."
+    },
+    "explication": "Obra testamento de Esquilo, muerto dos años después, la Orestíada («Agamenón», «Las coéforas», «Las euménides») ganó el primer premio en las Grandes Dionisias y es la única trilogía ligada del teatro ateniense que nos ha llegado.\n\nFuente: https://fr.wikipedia.org/wiki/Orestie",
+    "astuce": "El más veterano de los tres combatió en Maratón, única hazaña que cita su epitafio: Esquilo."
+  },
+  {
+    "id": "5bbbdf09-f28d-46d9-9e33-1b0eb3fe59da",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo, uno de los padres del teatro moderno escandinavo, es el autor de «La señorita Julia», tragedia naturalista escrita en 1888?",
+    "reponse": "August Strindberg",
+    "choix": [
+      "August Strindberg",
+      "Henrik Ibsen",
+      "Bjørnstjerne Bjørnson",
+      "Pär Lagerkvist"
+    ],
+    "notesParChoix": {
+      "Henrik Ibsen": "Dramaturgo noruego a menudo comparado con Strindberg, autor de «Casa de muñecas» (1879), no de esta obra.",
+      "Bjørnstjerne Bjørnson": "Novelista y dramaturgo noruego, Nobel de Literatura en 1903, contemporáneo de Strindberg, pero no autor de esta obra.",
+      "Pär Lagerkvist": "Escritor y dramaturgo sueco, Nobel de Literatura en 1951, nacido en 1891, tres años después de la obra."
+    },
+    "explication": "La obra del sueco August Strindberg muestra la atracción destructiva entre una aristócrata, hija de un conde, y un criado durante una noche de San Juan.\n\nFuente: https://fr.wikipedia.org/wiki/August_Strindberg",
+    "astuce": "NORa como NORuega: la Nora de Ibsen; Julia, en cambio, es la sueca de Strindberg."
+  },
+  {
+    "id": "c10abca1-d420-482a-b5f3-a93ec6be2112",
+    "statut": "traduite",
+    "enonce": "¿Qué dramaturgo, considerado a menudo el padre del teatro moderno, escribió «Casa de muñecas»?",
+    "reponse": "Henrik Ibsen",
+    "choix": [
+      "Henrik Ibsen",
+      "August Strindberg",
+      "Antón Chéjov",
+      "Bertolt Brecht"
+    ],
+    "notesParChoix": null,
+    "explication": "Estrenada en 1879, la obra del noruego causó escándalo: Nora abandona a su marido y a sus hijos, hasta el punto de que en Alemania Ibsen tuvo que escribir otro final.\n\nFuente: https://fr.wikipedia.org/wiki/Une_maison_de_poup%C3%A9e",
+    "astuce": "En NORa se oye NORuega: la casa de muñecas es obra del noruego Ibsen."
+  },
+  {
+    "id": "e6fa09b1-a425-423e-ab42-148b396c94ec",
+    "statut": "traduite",
+    "enonce": "¿Qué drama de Victor Hugo, estrenado en la Comédie-Française el 25 de febrero de 1830, desató una «batalla» entre clásicos y románticos?",
+    "reponse": "Hernani",
+    "choix": [
+      "Hernani",
+      "Ruy Blas",
+      "Lucrecia Borgia",
+      "Cromwell"
+    ],
+    "notesParChoix": {
+      "Ruy Blas": "Estrenado en 1838 en el teatro de la Renaissance, no en 1830 en la Comédie-Française.",
+      "Lucrecia Borgia": "Drama en prosa estrenado en 1833 en el teatro de la Porte-Saint-Martin.",
+      "Cromwell": "Escrito en 1827 y considerado irrepresentable, no se estrenó hasta 1956."
+    },
+    "explication": "Para el estreno, Hugo había sustituido la claque habitual del teatro por la suya: jóvenes artistas provistos de entradas rojas marcadas con «Hierro». La fórmula francesa «j'en passe et des meilleurs» («y me callo las mejores»), sacada de la obra, se volvió proverbial.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_d%27Hernani",
+    "astuce": "Ya en el 2.º verso, un encabalgamiento, «l'escalier / Dérobé»: los clásicos aullaron en Hernani."
+  },
+  {
+    "id": "ff559735-dccc-4089-94dc-000c18afb83e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la única novela de Alain-Fournier, publicada en 1913, un año antes de que su autor muriera en combate al comienzo de la Primera Guerra Mundial?",
+    "reponse": "El gran Meaulnes",
+    "choix": [
+      "El gran Meaulnes",
+      "El diablo en el cuerpo",
+      "René",
+      "Adolfo"
+    ],
+    "notesParChoix": {
+      "El diablo en el cuerpo": "Apareció en 1923, nueve años después de la muerte de Alain-Fournier.",
+      "René": "Apareció en 1802, más de un siglo antes.",
+      "Adolfo": "Apareció en 1816, casi un siglo antes."
+    },
+    "explication": "Alain-Fournier muere el 22 de septiembre de 1914 cerca de Saint-Remy-la-Calonne; su cuerpo, enterrado en una fosa común, no se encontró hasta 1991.\n\nFuente: https://fr.wikipedia.org/wiki/Alain-Fournier",
+    "astuce": "Alain-Fournier solo terminó una novela, pero GRANDE: El gran Meaulnes."
+  },
+  {
+    "id": "3fde55f5-d01f-4648-b86c-34a147f5050b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el pueblo ficticio donde transcurre la mayor parte de la novela «Cien años de soledad»?",
+    "reponse": "Macondo",
+    "choix": [
+      "Macondo",
+      "Comala",
+      "Santa María",
+      "Aracataca"
+    ],
+    "notesParChoix": {
+      "Comala": "Es el pueblo de «Pedro Páramo» (1955), novela del mexicano Juan Rulfo: Juan Preciado va allí a reclamar lo suyo a su padre y solo encuentra un pueblo desierto.",
+      "Santa María": "Ciudad imaginaria del uruguayo Juan Carlos Onetti, escenario de «La vida breve» (1950) y de todo un ciclo de novelas.",
+      "Aracataca": "Es el pueblo natal real de García Márquez, en Colombia, en el que se inspira Macondo: un lugar real, no de novela."
+    },
+    "explication": "García Márquez se inspiró en parte en Aracataca, su pueblo natal, para crear este pueblo ficticio, cuyo nombre tomó de una finca bananera que veía desde el tren, cerca de Aracataca: le gustaban sus «resonancias poéticas».\n\nFuente: https://fr.wikipedia.org/wiki/Macondo",
+    "astuce": null
+  },
+  {
+    "id": "2d0b29b2-c922-4cc3-a858-7a4be065894c",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el nombre de nacimiento del poeta Pablo Neruda?",
+    "reponse": "Ricardo Eliécer Neftalí Reyes Basoalto",
+    "choix": [
+      "Ricardo Eliécer Neftalí Reyes Basoalto",
+      "Ricardo Eliécer Neftalí Reyes Neruda",
+      "Pablo Ricardo Neftalí Reyes Basoalto",
+      "Neftalí Ricardo Eliécer Basoalto Reyes"
+    ],
+    "notesParChoix": {
+      "Ricardo Eliécer Neftalí Reyes Neruda": "Neruda no es uno de sus apellidos: es el seudónimo, adoptado en 1920; el apellido de su madre era Basoalto.",
+      "Pablo Ricardo Neftalí Reyes Basoalto": "Pablo solo aparece con el seudónimo, en 1920: no es uno de sus nombres de nacimiento.",
+      "Neftalí Ricardo Eliécer Basoalto Reyes": "Orden invertido: los nombres son Ricardo Eliécer Neftalí y, a la española, el apellido del padre, Reyes, precede al de la madre, Basoalto."
+    },
+    "explication": "El joven Neftalí Reyes firmó «Pablo Neruda» desde 1920, para no disgustar a un padre hostil a su vocación; el nombre rinde probablemente homenaje al poeta checo Jan Neruda, salvo que venga de la violinista Wilma Neruda, citada en Estudio en escarlata de Conan Doyle. Más tarde lo convirtió en su nombre legal. Su nombre de nacimiento lleva, en este orden, el apellido de su padre, Reyes, y el de su madre, Basoalto.\n\nFuente: https://fr.wikipedia.org/wiki/Pablo_Neruda",
+    "astuce": "Ricardo Eliécer Neftalí: R-E-N es NER al revés, como NERuda; y luego Reyes Basoalto."
+  },
+  {
+    "id": "cf79293d-6aa1-45e4-b408-d84a67eaba5a",
+    "statut": "traduite",
+    "enonce": "¿Quién es la única persona que ha recibido dos veces el premio Goncourt, la segunda bajo el seudónimo Émile Ajar?",
+    "reponse": "Romain Gary",
+    "choix": [
+      "Romain Gary",
+      "Michel Houellebecq",
+      "Patrick Modiano",
+      "Marguerite Yourcenar"
+    ],
+    "notesParChoix": {
+      "Michel Houellebecq": "Ganó el Goncourt en 2010 con «El mapa y el territorio», una sola vez.",
+      "Patrick Modiano": "Ganó el Goncourt en 1978, una sola vez.",
+      "Marguerite Yourcenar": "Nunca recibió el premio Goncourt."
+    },
+    "explication": "Romain Gary recibió el Goncourt en 1956 por «Las raíces del cielo» y en 1975 por «La vida ante sí», firmada como Émile Ajar, algo que el jurado ignoraba.\n\nFuente: https://fr.wikipedia.org/wiki/Prix_Goncourt",
+    "astuce": "En ruso, Gary significa «¡arde!» y Ajar «brasa»: un solo fuego tras los dos Goncourt."
+  },
+  {
+    "id": "f6097664-315c-464d-9d95-1d5daa1de63f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el título de la primera novela de Isabel Allende, publicada en 1982, que la revela como una gran figura del realismo mágico?",
+    "reponse": "La casa de los espíritus",
+    "choix": [
+      "La casa de los espíritus",
+      "Eva Luna",
+      "Paula",
+      "De amor y de sombra"
+    ],
+    "notesParChoix": {
+      "Eva Luna": "Novela posterior de Allende, publicada en 1987.",
+      "Paula": "Relato autobiográfico de Allende publicado en 1994, dirigido a su hija enferma.",
+      "De amor y de sombra": "Segunda novela de Allende, publicada en 1984."
+    },
+    "explication": "«La casa de los espíritus» recorre varias generaciones de una familia chilena y obtiene un enorme éxito internacional desde 1982.\n\nFuente: https://fr.wikipedia.org/wiki/La_Maison_aux_esprits_(roman)",
+    "astuce": "Una carta a su abuelo moribundo, empezada el 8 de enero de 1981, se volvió La casa de los espíritus."
+  },
+  {
+    "id": "b64daa5a-f537-4248-8a17-119fa792aa21",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el título del primer tomo del ciclo novelístico «En busca del tiempo perdido», publicado en 1913?",
+    "reponse": "Por el camino de Swann",
+    "choix": [
+      "Por el camino de Swann",
+      "A la sombra de las muchachas en flor",
+      "El mundo de Guermantes",
+      "El tiempo recobrado"
+    ],
+    "notesParChoix": {
+      "A la sombra de las muchachas en flor": "Segundo tomo del ciclo, publicado en 1919.",
+      "El mundo de Guermantes": "Tercer tomo de la obra, publicado en 1920-1921.",
+      "El tiempo recobrado": "Último tomo, publicado póstumamente en 1927."
+    },
+    "explication": "«Por el camino de Swann» abre el ciclo en 1913, publicado en Grasset por cuenta del autor tras el rechazo de varias editoriales, entre ellas Gallimard.\n\nFuente: https://fr.wikipedia.org/wiki/À_la_recherche_du_temps_perdu",
+    "astuce": "La magdalena mojada en el té está ya en el primer tomo: Por el camino de Swann."
+  },
+  {
+    "id": "a79c08fc-9d93-47c6-ae26-7f18492b9e72",
+    "statut": "traduite",
+    "enonce": "¿Qué moralista francés del siglo XVII es el autor de «Los caracteres», colección de retratos satíricos de la sociedad de su época?",
+    "reponse": "Jean de La Bruyère",
+    "choix": [
+      "Jean de La Bruyère",
+      "François de La Rochefoucauld",
+      "Blaise Pascal",
+      "Saint-Évremond"
+    ],
+    "notesParChoix": {
+      "François de La Rochefoucauld": "Autor de las «Máximas», una forma breve distinta de los retratos desarrollados.",
+      "Blaise Pascal": "Autor de los «Pensamientos», reflexión religiosa y filosófica, no de retratos satíricos.",
+      "Saint-Évremond": "Moralista y crítico libertino del siglo XVII, exiliado en Inglaterra, pero no autor de «Los caracteres»."
+    },
+    "explication": "Publicados a partir de 1688, «Los caracteres» trazan afilados retratos de las costumbres de la corte y la ciudad.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_de_La_Bruyère",
+    "astuce": "Las Máximas de La Rochefoucauld, los Pensamientos de Pascal, los Caracteres de La Bruyère."
+  },
+  {
+    "id": "0466dbcc-23c4-4401-b8f3-1311846daaf0",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento literario, encarnado por Émile Zola, busca representar la realidad social con un rigor cercano al método científico?",
+    "reponse": "El naturalismo",
+    "choix": [
+      "El naturalismo",
+      "El romanticismo",
+      "El surrealismo",
+      "El simbolismo"
+    ],
+    "notesParChoix": null,
+    "explication": "Zola teoriza el naturalismo en «La novela experimental» (1880), inspirándose en los métodos de las ciencias de su tiempo.\n\nFuente: https://fr.wikipedia.org/wiki/Naturalisme_(litt%C3%A9rature)",
+    "astuce": "Los Rougon-Macquart, «historia NATURAL y social de una familia»: el NATURALISMO."
+  },
+  {
+    "id": "61232d57-660f-4c10-ad81-5051dcb7ca32",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo de la Ilustración escribió «Cándido», cuento filosófico que se burla del optimismo?",
+    "reponse": "Voltaire",
+    "choix": [
+      "Voltaire",
+      "Denis Diderot",
+      "Jean-Jacques Rousseau",
+      "Montesquieu"
+    ],
+    "notesParChoix": {
+      "Denis Diderot": "Artífice de la Enciclopedia y autor de «Jacques el fatalista», no de «Cándido».",
+      "Jean-Jacques Rousseau": "Autor de «El contrato social»; veía en «Cándido» la respuesta de Voltaire a su carta sobre la Providencia.",
+      "Montesquieu": "Autor de las «Cartas persas» y «Del espíritu de las leyes», muerto en 1755, cuatro años antes de «Cándido»."
+    },
+    "explication": "Publicado en 1759, este cuento ridiculiza, a través de las desventuras absurdas de su protagonista, la tesis de que «todo va de la mejor manera en el mejor de los mundos posibles». Voltaire incluye el mortífero terremoto de Lisboa de 1755, que lo había conmocionado profundamente.\n\nFuente: https://fr.wikipedia.org/wiki/Candide,_ou_l%27Optimisme",
+    "astuce": null
+  },
+  {
+    "id": "215120d5-3a49-46c3-87d9-3fce601a04d7",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y escritor francés de la Ilustración dirigió la Enciclopedia hasta completarla, en 1772?",
+    "reponse": "Denis Diderot",
+    "choix": [
+      "Denis Diderot",
+      "Voltaire",
+      "Jean-Jacques Rousseau",
+      "Jean le Rond d'Alembert"
+    ],
+    "notesParChoix": null,
+    "explication": "Este proyecto titánico, que reunió los saberes de la época en 28 volúmenes publicados entre 1751 y 1772, fue prohibido y censurado varias veces por las autoridades reales y religiosas antes de completarse. D'Alembert, su codirector inicial, se había retirado a finales de los años 1750; Voltaire y Rousseau solo firmaron artículos.\n\nFuente: https://fr.wikipedia.org/wiki/Encyclop%C3%A9die_ou_Dictionnaire_raisonn%C3%A9_des_sciences,_des_arts_et_des_m%C3%A9tiers",
+    "astuce": null
+  },
+  {
+    "id": "e142cfa2-558b-45c9-8f6a-8831807c619d",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y escritor francés, figura del existencialismo, es el autor de «La náusea»?",
+    "reponse": "Jean-Paul Sartre",
+    "choix": [
+      "Jean-Paul Sartre",
+      "Albert Camus",
+      "Simone de Beauvoir",
+      "Maurice Merleau-Ponty"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicado en 1938, el libro es el diario de Antoine Roquentin, un historiador instalado en Bouville —un Le Havre apenas disfrazado— que siente que el mundo se vuelve pegajoso y sobrante. La escena más conocida lo sorprende en un parque ante la raíz de un castaño: nada obliga a esa cosa a existir, y de ahí sube la náusea. Sartre sacará de esta intuición toda una filosofía, y rechazará el premio Nobel en 1964.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Paul_Sartre",
+    "astuce": "Camus tiene El extranjero, Sartre La náusea: ajeno al mundo o asqueado por él."
+  },
+  {
+    "id": "0ac8963b-fc69-42d4-b687-239960ab2d62",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y escritor francés, figura del existencialismo, rechaza en 1964 el premio Nobel de Literatura que se le concede?",
+    "reponse": "Jean-Paul Sartre",
+    "choix": [
+      "Jean-Paul Sartre",
+      "Albert Camus",
+      "Simone de Beauvoir",
+      "André Malraux"
+    ],
+    "notesParChoix": {
+      "Albert Camus": "Recibió y aceptó el Nobel de Literatura en 1957.",
+      "Simone de Beauvoir": "Filósofa y novelista, premio Goncourt 1954 por «Los mandarines», nunca ganó el Nobel.",
+      "André Malraux": "Escritor y ministro francés, nunca ganó el Nobel de Literatura."
+    },
+    "explication": "Sartre justificó su negativa por su empeño en no dejarse «transformar en institución».\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Paul_Sartre",
+    "astuce": null
+  },
+  {
+    "id": "75425f4d-0f0b-4130-be1d-1cd33f354aca",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta inglés medieval es el autor de los «Cuentos de Canterbury», colección de relatos en inglés medio compuesta entre 1387 y 1400?",
+    "reponse": "Geoffrey Chaucer",
+    "choix": [
+      "Geoffrey Chaucer",
+      "John Gower",
+      "William Langland",
+      "Thomas Malory"
+    ],
+    "notesParChoix": {
+      "John Gower": "Poeta inglés contemporáneo de Chaucer, autor de «Confessio Amantis».",
+      "William Langland": "Poeta inglés del siglo XIV, autor de «Piers Plowman», alegoría religiosa.",
+      "Thomas Malory": "Autor inglés del siglo XV, conocido por «La muerte de Arturo»."
+    },
+    "explication": "Sus veinticuatro relatos los cuentan peregrinos que van de Southwark a la tumba de Thomas Becket, en Canterbury; figuran entre las primeras grandes obras de la literatura inglesa.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Contes_de_Canterbury",
+    "astuce": "Al partir hacia Canterbury, los peregrinos dicen ¡CHAU!: CHAUcer."
+  },
+  {
+    "id": "b27a5f80-49a9-4174-ab6f-90a28399c6da",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y diplomático francés, premio Nobel de Literatura 1960, escribió con el seudónimo de Saint-John Perse?",
+    "reponse": "Alexis Leger",
+    "choix": [
+      "Alexis Leger",
+      "Paul Valéry",
+      "Henri Michaux",
+      "Blaise Cendrars"
+    ],
+    "notesParChoix": null,
+    "explication": "Alto funcionario del Ministerio de Exteriores francés, adoptó este seudónimo para separar su carrera diplomática de su obra poética.\n\nFuente: https://fr.wikipedia.org/wiki/Saint-John_Perse",
+    "astuce": "Antes de Saint-John Perse firmaba SAINT-Leger Leger: bajo el «Saint» se esconde Alexis LEGER."
+  },
+  {
+    "id": "ea5cc0e3-8b77-4b5c-abb8-73d776afa958",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y dramaturgo alemán es el autor de «Fausto», una de las grandes obras de la literatura alemana?",
+    "reponse": "Johann Wolfgang von Goethe",
+    "choix": [
+      "Johann Wolfgang von Goethe",
+      "Friedrich Schiller",
+      "Thomas Mann",
+      "Heinrich Heine"
+    ],
+    "notesParChoix": null,
+    "explication": "Goethe trabajó en Fausto buena parte de su vida y publicó la primera parte en 1808; la segunda, terminada poco antes de su muerte en marzo de 1832, apareció póstumamente.\n\nFuente: https://fr.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe",
+    "astuce": null
+  },
+  {
+    "id": "a598a18a-d8df-4022-b098-809f376f8752",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y dramaturgo irlandés, premio Nobel de Literatura 1923, es una figura clave del renacimiento literario irlandés?",
+    "reponse": "William Butler Yeats",
+    "choix": [
+      "William Butler Yeats",
+      "James Joyce",
+      "Seamus Heaney",
+      "Oscar Wilde"
+    ],
+    "notesParChoix": {
+      "James Joyce": "Novelista irlandés de «Ulises» (1922), nunca recibió el Nobel.",
+      "Seamus Heaney": "También poeta irlandés, pero Nobel de Literatura en 1995.",
+      "Oscar Wilde": "Dramaturgo irlandés muerto en 1900, antes del primer Nobel de Literatura (1901)."
+    },
+    "explication": "Yeats también fue senador del nuevo Estado Libre Irlandés en los años 1920.\n\nFuente: https://fr.wikipedia.org/wiki/William_Butler_Yeats",
+    "astuce": "Dos Nobel irlandeses poetas: Yeats en 1923, Heaney en 1995; Joyce y Wilde, nunca."
+  },
+  {
+    "id": "27add604-9ec8-4878-ab25-f382e405385f",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y ensayista mexicano, premio Nobel de Literatura 1990, es el autor del ensayo «El laberinto de la soledad» (1950) sobre la identidad mexicana?",
+    "reponse": "Octavio Paz",
+    "choix": [
+      "Octavio Paz",
+      "Carlos Fuentes",
+      "Juan Rulfo",
+      "Carlos Monsiváis"
+    ],
+    "notesParChoix": {
+      "Carlos Fuentes": "Novelista mexicano, autor de «La región más transparente», no ganó el Nobel.",
+      "Juan Rulfo": "Novelista mexicano, autor de «Pedro Páramo», no ganó el Nobel.",
+      "Carlos Monsiváis": "Ensayista y cronista mexicano, no ganó el Nobel."
+    },
+    "explication": "Octavio Paz recibió el Nobel de Literatura en 1990; su ensayo de 1950 sigue siendo su obra en prosa más conocida.\n\nFuente: https://fr.wikipedia.org/wiki/Octavio_Paz",
+    "astuce": "En su laberinto de soledad, uno busca la PAZ: Octavio PAZ."
+  },
+  {
+    "id": "c2295c9a-aef8-444b-815d-e4e2607f5bb5",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y novelista francés del siglo XIX es el autor de «Nuestra Señora de París» y «Las contemplaciones»?",
+    "reponse": "Victor Hugo",
+    "choix": [
+      "Victor Hugo",
+      "Honoré de Balzac",
+      "Gustave Flaubert",
+      "Émile Zola"
+    ],
+    "notesParChoix": null,
+    "explication": "Figura central del romanticismo francés, Hugo fue también un político comprometido, exiliado casi veinte años en Jersey y luego en Guernsey por oponerse a Napoleón III.\n\nFuente: https://fr.wikipedia.org/wiki/Victor_Hugo",
+    "astuce": "«Mañana, al alba» está en Las contemplaciones: Hugo escribe a Léopoldine, su hija ahogada."
+  },
+  {
+    "id": "36adee91-2a93-43ab-924f-06f72ab9861e",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y novelista francés, autor de «El principito», fue también aviador antes de desaparecer en vuelo en 1944?",
+    "reponse": "Antoine de Saint-Exupéry",
+    "choix": [
+      "Antoine de Saint-Exupéry",
+      "Blaise Cendrars",
+      "Jean Giono",
+      "André Malraux"
+    ],
+    "notesParChoix": {
+      "Blaise Cendrars": "Poeta y novelista («La prosa del Transiberiano», «El oro»), suizo nacionalizado francés tras perder un brazo en 1915; muere en 1961, en París.",
+      "Jean Giono": "Novelista de la Provenza («Cosecha», «El húsar en el tejado»), muerto en 1970 en su ciudad natal de Manosque.",
+      "André Malraux": "Combatió desde el aire en la guerra de España, al frente de la escuadrilla España, pero sin pilotar nunca; muerto en 1976, es el autor de «La condición humana»."
+    },
+    "explication": "El principito es, después de la Biblia, uno de los libros más traducidos del mundo, disponible en más de 600 lenguas y dialectos; su narrador, un aviador varado en el Sáhara, se parece al autor, que se había estrellado él mismo en el desierto en 1935. Saint-Exupéry desapareció en una misión de reconocimiento sobre el Mediterráneo, y su avión no se localizó hasta 2000.\n\nFuente: https://fr.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry",
+    "astuce": null
+  },
+  {
+    "id": "d1f139f0-bf40-4ffe-8a23-2ece6ec1ed2b",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y escritor portugués del siglo XX, conocido por escribir con numerosos heterónimos, es el autor del «Libro del desasosiego»?",
+    "reponse": "Fernando Pessoa",
+    "choix": [
+      "Fernando Pessoa",
+      "José Saramago",
+      "Luís de Camões",
+      "Eça de Queiroz"
+    ],
+    "notesParChoix": null,
+    "explication": "Firmó con decenas de nombres ficticios; sus grandes heterónimos tienen cada uno su biografía y su estilo, y el «Libro del desasosiego» se atribuye a Bernardo Soares, su «semiheterónimo».\n\nFuente: https://fr.wikipedia.org/wiki/Fernando_Pessoa",
+    "astuce": "PESSOA significa «persona» en portugués: inventó decenas."
+  },
+  {
+    "id": "191a7a8a-71e7-419d-a0a9-6d88d91c6962",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta florentino escribió «La Divina Comedia» en el siglo XIV?",
+    "reponse": "Dante Alighieri",
+    "choix": [
+      "Dante Alighieri",
+      "Petrarca",
+      "Boccaccio",
+      "Maquiavelo"
+    ],
+    "notesParChoix": null,
+    "explication": "Este largo poema, que describe un viaje por el Infierno, el Purgatorio y el Paraíso, marcó profundamente la lengua italiana: Dante escribe en toscano vernáculo y no en latín culto.\n\nFuente: https://fr.wikipedia.org/wiki/Dante_Alighieri",
+    "astuce": "Una visión «dantesca» es el Infierno de Dante, primera etapa de su Divina Comedia."
+  },
+  {
+    "id": "c3e72134-37e2-4544-9a6f-b83a63ca9336",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta francés de la Edad Media, de agitada vida de bandido, es el autor del «Testamento»?",
+    "reponse": "François Villon",
+    "choix": [
+      "François Villon",
+      "Christine de Pizan",
+      "Carlos de Orleans",
+      "Rutebeuf"
+    ],
+    "notesParChoix": null,
+    "explication": "Su rastro desaparece para siempre en 1463, tras una condena conmutada por el destierro.\n\nFuente: https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Villon",
+    "astuce": "«Mas ¿dónde están las nieves de antaño?»: ese estribillo de Villon está en su Testamento."
+  },
+  {
+    "id": "26ff5532-cf33-4e2c-8f98-3a4bb2278a03",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta francés del siglo XIX dejó de escribir poesía hacia los 20 años, antes de convertirse en explorador y traficante de armas en África?",
+    "reponse": "Arthur Rimbaud",
+    "choix": [
+      "Arthur Rimbaud",
+      "Paul Verlaine",
+      "Stéphane Mallarmé",
+      "Tristan Corbière"
+    ],
+    "notesParChoix": null,
+    "explication": "Tras una juventud literaria fulgurante marcada por una relación tormentosa con Verlaine, Rimbaud abandonó de golpe la escritura para llevar una vida de aventurero y comerciante, sin volver jamás a ella.\n\nFuente: https://fr.wikipedia.org/wiki/Arthur_Rimbaud",
+    "astuce": "RIMbaud deja de RIMar hacia los 20 años, y para siempre."
+  },
+  {
+    "id": "e676cda2-5b09-4945-b3e1-3e07bd8fc352",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta francés del siglo XIX es el autor de «Las flores del mal», colección censurada al publicarse en 1857?",
+    "reponse": "Charles Baudelaire",
+    "choix": [
+      "Charles Baudelaire",
+      "Arthur Rimbaud",
+      "Paul Verlaine",
+      "Stéphane Mallarmé"
+    ],
+    "notesParChoix": null,
+    "explication": "Seis poemas del libro fueron prohibidos por ultraje a la moral pública y a las buenas costumbres en un sonado juicio; hubo que esperar hasta 1949 para que el Tribunal de Casación anulara esa condena.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Fleurs_du_mal",
+    "astuce": "1857, dos juicios: Flaubert salva a su Bovary, Baudelaire es condenado por Las flores del mal."
+  }
+]

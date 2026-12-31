@@ -1,0 +1,823 @@
+[
+  {
+    "id": "7421419e-2373-40a5-9730-9685f98a76a3",
+    "statut": "traduite",
+    "enonce": "¿Qué químico descubrió por accidente, en 1938, el PTFE, comercializado más tarde con el nombre de teflón?",
+    "reponse": "Roy Plunkett",
+    "choix": [
+      "Roy Plunkett",
+      "Wallace Carothers",
+      "Leo Baekeland",
+      "Felix Hoffmann"
+    ],
+    "notesParChoix": {
+      "Wallace Carothers": "Inventó el nailon en 1935, en la misma empresa, DuPont, pero no fue quien descubrió el PTFE.",
+      "Leo Baekeland": "Inventó la baquelita en 1907, sin relación con el PTFE.",
+      "Felix Hoffmann": "Sintetizó la aspirina en 1897, sin relación con el PTFE."
+    },
+    "explication": "El 6 de abril de 1938, en DuPont, de una bombona de tetrafluoroetileno dejó de salir nada: el gas se había polimerizado dentro en un polvo blanco que no se adhiere a las paredes, el PTFE.\n\nFuente: https://fr.wikipedia.org/wiki/Roy_Plunkett",
+    "astuce": "Carothers el nailon, Baekeland la baquelita, Hoffmann la aspirina: el teflón es de Plunkett."
+  },
+  {
+    "id": "c1997cf7-c928-424c-9936-bca088df9347",
+    "statut": "traduite",
+    "enonce": "¿Qué químico y mineralogista sueco descubrió y aisló el níquel en 1751, a partir de un mineral apodado «Kupfernickel» por los mineros, que creían que contenía cobre?",
+    "reponse": "Axel Fredrik Cronstedt",
+    "choix": [
+      "Axel Fredrik Cronstedt",
+      "Jöns Jacob Berzelius",
+      "Carl Wilhelm Scheele",
+      "Johan Gottlieb Gahn"
+    ],
+    "notesParChoix": {
+      "Jöns Jacob Berzelius": "Berzelius, otro químico sueco, identificó el boro como elemento en 1824, varias décadas después del descubrimiento del níquel.",
+      "Carl Wilhelm Scheele": "Scheele descubrió sobre todo el oxígeno y el cloro, pero no el níquel.",
+      "Johan Gottlieb Gahn": "Gahn descubrió el manganeso en 1774, más de veinte años después de que Cronstedt descubriera el níquel."
+    },
+    "explication": "El nombre del metal abrevia ese Kupfernickel, el «cobre del diablo»: los mineros acusaban a unos duendes maliciosos, los nickels, de embrujar un mineral del que no sacaban nada de cobre.\n\nFuente: https://fr.wikipedia.org/wiki/Nickel",
+    "astuce": "Scheele el cloro, Gahn el manganeso, Berzelius el selenio; el níquel es de Cronstedt."
+  },
+  {
+    "id": "ef460040-afeb-44e7-aa15-e37331b9ddd1",
+    "statut": "traduite",
+    "enonce": "¿Qué químico francés estableció la ley de conservación de la masa, sentando las bases de la química moderna?",
+    "reponse": "Antoine Lavoisier",
+    "choix": [
+      "Antoine Lavoisier",
+      "Louis Pasteur",
+      "Marcelin Berthelot",
+      "Claude Berthollet"
+    ],
+    "notesParChoix": null,
+    "explication": "La estableció en los años 1770-1780 pesando con cuidado todo lo que entra y sale de una reacción, gases incluidos. La máxima que se le atribuye, «nada se pierde, nada se crea, todo se transforma», no es de su pluma: resume este principio.\n\nFuente: https://fr.wikipedia.org/wiki/Antoine_Lavoisier",
+    "astuce": "LAVOISIER, cobrador de impuestos, guillotinado en 1794: por los impuestos, no por la química."
+  },
+  {
+    "id": "fe9bd9f2-df15-4f95-9251-2ba6cfaac1e5",
+    "statut": "traduite",
+    "enonce": "¿Qué químico francés descubrió el cromo en 1797, al analizar el plomo rojo de Siberia (crocoíta), y lo aisló en forma metálica al año siguiente?",
+    "reponse": "Louis-Nicolas Vauquelin",
+    "choix": [
+      "Louis-Nicolas Vauquelin",
+      "Antoine Lavoisier",
+      "Joseph Louis Proust",
+      "Nicolas Leblanc"
+    ],
+    "notesParChoix": {
+      "Antoine Lavoisier": "También químico francés, pero murió antes del descubrimiento del cromo.",
+      "Joseph Louis Proust": "También químico francés, pero el cromo no es suyo.",
+      "Nicolas Leblanc": "También químico francés, pero ajeno al descubrimiento del cromo."
+    },
+    "explication": "El nombre del elemento viene del griego khrôma, «color»: sus compuestos tienen colores variados, como el amarillo de cromo de los pintores.\n\nFuente: https://fr.wikipedia.org/wiki/Chrome",
+    "astuce": "Vauquelin halló el cromo en 1797 y el berilio ya en 1798: dos elementos en dos años."
+  },
+  {
+    "id": "63e72b94-8995-4721-87f5-c32dda151497",
+    "statut": "traduite",
+    "enonce": "¿Qué químico recibió en 1901 el primer premio Nobel de Química, por sus trabajos sobre la dinámica química y la presión osmótica en disolución?",
+    "reponse": "Jacobus van 't Hoff",
+    "choix": [
+      "Jacobus van 't Hoff",
+      "Svante Arrhenius",
+      "Wilhelm Ostwald",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Svante Arrhenius": "Recibió el Nobel de Química en 1903, dos años después de van 't Hoff.",
+      "Wilhelm Ostwald": "Recibió el Nobel de Química en 1909.",
+      "Emil Fischer": "Recibió el Nobel de Química en 1902, un año después de van 't Hoff."
+    },
+    "explication": "Químico neerlandés, van 't Hoff también había fundado la estereoquímica en 1874, al orientar los enlaces del carbono hacia los vértices de un tetraedro, una idea propuesta al mismo tiempo por el francés Joseph Le Bel.\n\nFuente: https://fr.wikipedia.org/wiki/Jacobus_Henricus_van_%27t_Hoff",
+    "astuce": "1901 van 't Hoff, 1902 Fischer, 1903 Arrhenius: los tres primeros Nobel de Química, en orden."
+  },
+  {
+    "id": "c8f6dbc8-f320-4653-842b-b0d2ea08ac5b",
+    "statut": "traduite",
+    "enonce": "¿Qué químico sueco, Nobel de Química 1903 por su teoría de la disociación electrolítica, estimó ya en 1896 que duplicar el CO2 atmosférico causaría un calentamiento de unos 5 °C?",
+    "reponse": "Svante Arrhenius",
+    "choix": [
+      "Svante Arrhenius",
+      "Wilhelm Ostwald",
+      "Jacobus van 't Hoff",
+      "Walther Nernst"
+    ],
+    "notesParChoix": {
+      "Wilhelm Ostwald": "Químico nacido en Riga, Nobel de Química 1909: ni sueco ni premiado en 1903.",
+      "Jacobus van 't Hoff": "Químico neerlandés, nacido en Róterdam: ni sueco ni premiado en 1903.",
+      "Walther Nernst": "Químico alemán, Nobel de Química 1920: ni sueco ni premiado en 1903."
+    },
+    "explication": "Su cifra apenas supera el extremo alto de la horquilla de 2 a 4,5 °C que daría el IPCC más de un siglo después, en 2007.\n\nFuente: https://fr.wikipedia.org/wiki/Svante_Arrhenius",
+    "astuce": "El padre de Greta Thunberg se llama Svante en homenaje a ese pariente lejano: Arrhenius."
+  },
+  {
+    "id": "39229ba6-724c-4b73-a3d8-d0cfc1890b6e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el número atómico del oro?",
+    "reponse": "79",
+    "choix": [
+      "79",
+      "47",
+      "82",
+      "92"
+    ],
+    "notesParChoix": {
+      "47": "Es el número atómico de la plata (Ag), justo encima del oro en la tabla periódica.",
+      "82": "Es el número atómico del plomo (Pb), el metal que los alquimistas soñaban con convertir en oro.",
+      "92": "Es el número atómico del uranio (U)."
+    },
+    "explication": "El oro (símbolo Au, del latín aurum) tiene 79 protones; su rareza y su inercia química lo han convertido en un metal precioso desde la Antigüedad. El plomo, sueño de los alquimistas, solo tiene tres más (82): el CERN ha medido esa transmutación en su colisionador, durante una fracción de segundo.\n\nFuente: https://fr.wikipedia.org/wiki/Or",
+    "astuce": "Cobre 29, plata 47, oro 79: la columna de los metales de moneda, sumando 18 y luego 32."
+  },
+  {
+    "id": "68156947-abdb-4c9c-87bc-fe6ba9746d94",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el pH medio del jugo gástrico, el líquido digestivo que segrega el estómago?",
+    "reponse": "Alrededor de 2",
+    "choix": [
+      "Alrededor de 2",
+      "Alrededor de 5",
+      "Alrededor de 7",
+      "Alrededor de 9"
+    ],
+    "notesParChoix": {
+      "Alrededor de 5": "Es un valor demasiado alto (poco ácido) para el jugo gástrico.",
+      "Alrededor de 7": "Es el valor de un pH neutro, muy alejado del del jugo gástrico.",
+      "Alrededor de 9": "Es un valor básico, lo contrario de la acidez del jugo gástrico."
+    },
+    "explication": "El jugo gástrico tiene un pH medio cercano a 2, una acidez que permite descomponer los alimentos y eliminar muchos agentes patógenos.\n\nFuente: https://fr.wikipedia.org/wiki/Suc_gastrique",
+    "astuce": "El estómago es ácido como el zumo de limón: un pH de unos 2."
+  },
+  {
+    "id": "159358d5-f2d9-4619-9b5f-567d8f2ba629",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del estaño, heredado del latín «stannum»?",
+    "reponse": "Sn",
+    "choix": [
+      "Sn",
+      "Et",
+      "St",
+      "Es"
+    ],
+    "notesParChoix": {
+      "Et": "No es el símbolo de ningún elemento químico reconocido.",
+      "St": "No es el símbolo de ningún elemento químico reconocido.",
+      "Es": "Es el símbolo del einstenio, no del estaño."
+    },
+    "explication": "El estaño, elemento de número atómico 50, lleva el símbolo Sn, del latín stannum. En francés antiguo se escribía «estain»: la S abandonó la palabra francesa, pero no el símbolo.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89tain",
+    "astuce": "Sn, SueNa: al doblarlo, el estaño cruje; es el «grito del estaño»."
+  },
+  {
+    "id": "86d3ca36-e3db-41b3-ab9b-c671e31042dc",
+    "statut": "traduite",
+    "enonce": "¿Qué gas es el principal responsable del efecto invernadero adicional causado por las actividades humanas?",
+    "reponse": "El dióxido de carbono",
+    "choix": [
+      "El dióxido de carbono",
+      "El metano",
+      "El óxido nitroso",
+      "El ozono"
+    ],
+    "notesParChoix": {
+      "El metano": "Segundo en contribución (cerca del 17 %): calienta mucho más que el CO2 a igual masa, pero dura menos de diez años en la atmósfera.",
+      "El óxido nitroso": "Gas de efecto invernadero emitido sobre todo por la agricultura y sus abonos nitrogenados, pero muy por detrás del CO2.",
+      "El ozono": "El ozono troposférico, el de baja altitud, sí es un gas de efecto invernadero, pero de peso secundario."
+    },
+    "explication": "El CO2 atrapa la radiación infrarroja que reemite la Tierra y supone casi dos tercios del efecto invernadero adicional, muy por delante del metano. Su concentración atmosférica ha pasado de unas 280 ppm antes de la era industrial a más de 420 ppm hoy.\n\nFuente: https://fr.wikipedia.org/wiki/Gaz_%C3%A0_effet_de_serre",
+    "astuce": "Quemar carbono da CO2: coches, calderas, centrales; el volumen hace el resto."
+  },
+  {
+    "id": "592449ea-397c-43d5-8d8c-9ecbd5a2a997",
+    "statut": "traduite",
+    "enonce": "¿Qué gas representa cerca del 21 % de la atmósfera terrestre?",
+    "reponse": "El oxígeno",
+    "choix": [
+      "El oxígeno",
+      "El nitrógeno",
+      "El dióxido de carbono",
+      "El hidrógeno"
+    ],
+    "notesParChoix": {
+      "El nitrógeno": "El nitrógeno (N₂) es el gas mayoritario del aire: cerca del 78 % del volumen, casi cuatro veces más que el oxígeno.",
+      "El dióxido de carbono": "Es un gas traza: unas 420 ppm, es decir, el 0,04 % del aire seco.",
+      "El hidrógeno": "El hidrógeno solo está en el aire como traza, unas 0,5 ppm."
+    },
+    "explication": "El dioxígeno (O₂), llamado comúnmente oxígeno, forma el 20,95 % del aire seco, muy por detrás del nitrógeno (cerca del 78 %). Lo producen las plantas y las algas mediante la fotosíntesis, y lo consume la respiración de casi todos los seres vivos complejos.\n\nFuente: https://fr.wikipedia.org/wiki/Dioxyg%C3%A8ne",
+    "astuce": "El aire es sobre todo nitrógeno (78 %) y luego una quinta parte de oxígeno (21 %)."
+  },
+  {
+    "id": "d1f2008a-7f70-4e59-8f14-338879b6fbd8",
+    "statut": "traduite",
+    "enonce": "¿Qué gas, producido por fermentación, da sus burbujas al champán y a la cerveza?",
+    "reponse": "El dióxido de carbono",
+    "choix": [
+      "El dióxido de carbono",
+      "El nitrógeno",
+      "El oxígeno",
+      "El hidrógeno"
+    ],
+    "notesParChoix": null,
+    "explication": "Este CO2 es un subproducto de la fermentación alcohólica de las levaduras, que transforman el azúcar en alcohol y dióxido de carbono.\n\nFuente: https://fr.wikipedia.org/wiki/Fermentation_alcoolique",
+    "astuce": "El gas de las burbujas es el que exhalas: el carbónico, CO2."
+  },
+  {
+    "id": "fd292562-73e7-4714-8163-f2102ccc11c6",
+    "statut": "traduite",
+    "enonce": "¿Qué gas, casi ausente de la atmósfera de la Tierra joven, empezó a acumularse en ella hace unos 2,4 mil millones de años por efecto de las cianobacterias?",
+    "reponse": "El dioxígeno",
+    "choix": [
+      "El dioxígeno",
+      "El dinitrógeno",
+      "El metano",
+      "El dihidrógeno"
+    ],
+    "notesParChoix": {
+      "El dinitrógeno": "Ya era uno de los principales gases de la atmósfera de la Tierra joven, mucho antes de las cianobacterias.",
+      "El metano": "Estaba en el aire de la Tierra joven y, al contrario, retrocedió, consumido por el gas recién llegado.",
+      "El dihidrógeno": "Ya estaba presente, en pequeñas cantidades, en la atmósfera de la Tierra joven."
+    },
+    "explication": "Las cianobacterias lo expulsaban desde hacía tiempo, pero el hierro disuelto en los océanos y el metano lo capturaban. Cuando esos «sumideros» se saturaron, se extendió por el aire: fue la Gran Oxidación, una crisis para los organismos anaerobios, para quienes este gas era sin duda un veneno.\n\nFuente: https://fr.wikipedia.org/wiki/Grande_Oxydation",
+    "astuce": "El dioxígeno oxidó primero el hierro marino: las formaciones bandeadas guardan franjas rojas."
+  },
+  {
+    "id": "63d8645b-0adc-4f0f-9b60-d0a7010232d7",
+    "statut": "traduite",
+    "enonce": "¿Qué mineralogista descubrió el titanio en 1791 al analizar arena negra (ilmenita) recogida en un río de Cornualles?",
+    "reponse": "William Gregor",
+    "choix": [
+      "William Gregor",
+      "Martin Heinrich Klaproth",
+      "Jöns Jacob Berzelius",
+      "Johan Gahn"
+    ],
+    "notesParChoix": {
+      "Martin Heinrich Klaproth": "El químico prusiano identificó el mismo metal por su cuenta en 1795, en el rutilo, y le dio nombre; pero Gregor lo había hallado cuatro años antes.",
+      "Jöns Jacob Berzelius": "El químico sueco aisló el titanio en 1825, aún impuro (el metal puro llegaría en 1910 con Matthew Hunter); no lo descubrió.",
+      "Johan Gahn": "Químico sueco, descubridor del manganeso en 1774: un elemento distinto del titanio."
+    },
+    "explication": "William Gregor, mineralogista y pastor británico, descubrió el titanio en 1791 (1790 según algunas fuentes) al analizar ilmenita; Martin Heinrich Klaproth lo identificó por su cuenta en 1795 y le dio su nombre, en referencia a los Titanes de la mitología griega.\n\nFuente: https://fr.wikipedia.org/wiki/Titane",
+    "astuce": "Gregor lo llamó menacanita, por la aldea de Manaccan; el nombre de titanio es de Klaproth."
+  },
+  {
+    "id": "eddeac1f-ff8d-428f-8f8d-6d2f0397e03d",
+    "statut": "traduite",
+    "enonce": "¿Qué metal alcalino reacciona con el agua con tal violencia que se inflama al instante, con una llama de color lila?",
+    "reponse": "El potasio",
+    "choix": [
+      "El potasio",
+      "El litio",
+      "El sodio",
+      "El cesio"
+    ],
+    "notesParChoix": {
+      "El litio": "Reacciona suavemente con el agua, sin calentarse siquiera lo bastante para fundirse.",
+      "El sodio": "Solo puede inflamarse si queda atrapado contra la pared del recipiente, y no con llama lila.",
+      "El cesio": "No arde con llama lila: explota al tocar el agua."
+    },
+    "explication": "Como todo metal alcalino, cede muy fácilmente su único electrón de valencia: la reacción con el agua libera calor suficiente para inflamar el hidrógeno producido, y los compuestos de potasio tiñen esa llama de lila.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9tal_alcalin",
+    "astuce": "Llama roja del litio, amarilla del sodio, azul del cesio: la lila es del potasio."
+  },
+  {
+    "id": "b4ee3dda-2b7f-4c5e-ac4c-74391691fe87",
+    "statut": "traduite",
+    "enonce": "¿Qué metal radiactivo sirvió de referencia para definir la unidad de radiactividad llamada curio (la actividad de un gramo de este elemento)?",
+    "reponse": "El radio",
+    "choix": [
+      "El radio",
+      "El polonio",
+      "El uranio",
+      "El plutonio"
+    ],
+    "notesParChoix": null,
+    "explication": "El curio equivale a 37 mil millones de desintegraciones por segundo (37 GBq), aproximadamente la actividad de un gramo de radio 226. Ha sido sustituido por el becquerel, la unidad del Sistema Internacional.\n\nFuente: https://fr.wikipedia.org/wiki/Curie_(unit%C3%A9)",
+    "astuce": "El curio se mide con el RADIO, como en RADIOactividad: ambos vienen de radius, el rayo."
+  },
+  {
+    "id": "b35ec2c2-9dfe-411a-a4e4-c00ae9d55ed7",
+    "statut": "traduite",
+    "enonce": "¿Qué metal, con un punto de fusión cercano a 30 °C, se derrite literalmente en la mano?",
+    "reponse": "El galio",
+    "choix": [
+      "El galio",
+      "El sodio",
+      "El plomo",
+      "El estaño"
+    ],
+    "notesParChoix": null,
+    "explication": "El galio se funde a 29,76 °C, por debajo de la temperatura del cuerpo humano: hay magos que hacen con él cucharas que «doblan» solo con el calor de los dedos.\n\nFuente: https://www.lanl.gov/science-engineering/periodic-table/element/gallium",
+    "astuce": "GALio por la Galia… o por Lecoq (gallus, gallo), su descubridor, sospechoso de un guiño."
+  },
+  {
+    "id": "80d43362-4523-4c37-9860-aa35b5abefd8",
+    "statut": "traduite",
+    "enonce": "¿Qué físico descubrió el electrón en 1897 con experimentos sobre los rayos catódicos?",
+    "reponse": "J.J. Thomson",
+    "choix": [
+      "J.J. Thomson",
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": {
+      "Ernest Rutherford": "Físico neozelandés, alumno y luego sucesor de Thomson en Cambridge: puso de manifiesto el núcleo atómico en 1911.",
+      "Niels Bohr": "Físico danés: su modelo de 1913 hace girar los electrones alrededor del núcleo, no los descubre.",
+      "James Chadwick": "Físico británico, pero descubridor del neutrón, en 1932."
+    },
+    "explication": "Thomson hablaba de «corpúsculos» salidos del interior de los átomos: el átomo no era, pues, indivisible. Sus investigaciones sobre la conducción de la electricidad en los gases le valieron el Nobel de Física en 1906.\n\nFuente: https://fr.wikipedia.org/wiki/Joseph_John_Thomson",
+    "astuce": "Thomson padre mostró que el electrón es una partícula; su hijo, Nobel 1937, que es una onda."
+  },
+  {
+    "id": "5f7e9830-5310-4fba-9cb6-cbb6aaca29e1",
+    "statut": "traduite",
+    "enonce": "¿Qué físico recibió en 1908 un premio Nobel… de Química?",
+    "reponse": "Ernest Rutherford",
+    "choix": [
+      "Ernest Rutherford",
+      "J. J. Thomson",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": {
+      "J. J. Thomson": "Recibió el Nobel de Física de 1906 por sus investigaciones sobre la conducción eléctrica en gases, que lo llevaron al electrón.",
+      "Niels Bohr": "Recibió el Nobel de Física de 1922 por su modelo atómico.",
+      "James Chadwick": "Recibió el Nobel de Física de 1935 por el descubrimiento del neutrón."
+    },
+    "explication": "Rutherford recibió el Nobel de Química de 1908 «por sus investigaciones sobre la desintegración de los elementos y la química de las sustancias radiactivas»: un premio de química para un físico. Bromeó en el banquete Nobel: de todas las transformaciones que había visto, la más rápida era la suya, de físico a químico.\n\nFuente: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
+    "astuce": "Thomson, el maestro, tiene la física en 1906; Rutherford, el alumno, la química en 1908."
+  },
+  {
+    "id": "6167dcc3-5055-4cdb-aac6-520c8b6190a7",
+    "statut": "traduite",
+    "enonce": "¿Qué físico francés recibió junto con Marie Curie, por sus investigaciones comunes sobre las radiaciones, la mitad del premio Nobel de Física de 1903?",
+    "reponse": "Pierre Curie",
+    "choix": [
+      "Pierre Curie",
+      "Henri Becquerel",
+      "Paul Langevin",
+      "Jean Perrin"
+    ],
+    "notesParChoix": {
+      "Henri Becquerel": "Recibió la otra mitad de ese mismo Nobel de 1903, él solo, por descubrir la radiactividad espontánea.",
+      "Paul Langevin": "Antiguo alumno de Pierre Curie y amigo de la familia, nunca recibió el premio Nobel.",
+      "Jean Perrin": "Amigo íntimo de los Curie, recibió el Nobel de Física mucho después, en 1926."
+    },
+    "explication": "La pareja descubrió junta el polonio y el radio en 1898, antes de que Pierre Curie muriera prematuramente en un accidente de tráfico en 1906.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_Curie",
+    "astuce": null
+  },
+  {
+    "id": "005b2d30-4da0-432f-9eb4-6fe7a22947de",
+    "statut": "traduite",
+    "enonce": "¿Qué físico neozelandés propuso en 1911 el modelo atómico de un núcleo denso rodeado de electrones, a partir de su experimento de la lámina de oro?",
+    "reponse": "Ernest Rutherford",
+    "choix": [
+      "Ernest Rutherford",
+      "J.J. Thomson",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": null,
+    "explication": "En su laboratorio de Mánchester, Hans Geiger y Ernest Marsden bombardearon una fina lámina de oro con partículas alfa: la mayoría la atravesaban, pero una ínfima parte rebotaba, prueba para Rutherford de que la masa del átomo se concentra en un núcleo diminuto. El neozelandés figura en el billete de 100 dólares de su país.\n\nFuente: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
+    "astuce": "Thomson el electrón, Rutherford el núcleo, Bohr las órbitas, Chadwick el neutrón."
+  },
+  {
+    "id": "6c7dd773-69d6-4a1e-97f8-f8f34b974b27",
+    "statut": "traduite",
+    "enonce": "¿Qué proceso industrial de principios del siglo XX permite sintetizar amoníaco a partir de dinitrógeno y dihidrógeno, revolucionando la producción de abonos?",
+    "reponse": "El proceso Haber-Bosch",
+    "choix": [
+      "El proceso Haber-Bosch",
+      "El proceso Solvay",
+      "El proceso de contacto",
+      "El craqueo catalítico"
+    ],
+    "notesParChoix": null,
+    "explication": "Desarrollado por Fritz Haber e industrializado por Carl Bosch hacia 1910, este proceso habría permitido alimentar, según algunas estimaciones, a casi la mitad de la población mundial actual gracias a los abonos nitrogenados.\n\nFuente: https://fr.wikipedia.org/wiki/Proc%C3%A9d%C3%A9_Haber-Bosch",
+    "astuce": null
+  },
+  {
+    "id": "43169bc0-e543-4ea5-8379-fbe9119f1a71",
+    "statut": "traduite",
+    "enonce": "¿Qué proceso electrolítico, desarrollado en 1886, abarató muchísimo la producción industrial de aluminio?",
+    "reponse": "El proceso Héroult-Hall",
+    "choix": [
+      "El proceso Héroult-Hall",
+      "El proceso Haber-Bosch",
+      "El proceso Solvay",
+      "El proceso Bessemer"
+    ],
+    "notesParChoix": {
+      "El proceso Haber-Bosch": "Este proceso, desarrollado a principios del siglo XX, sirve para sintetizar amoníaco a partir de nitrógeno e hidrógeno, sin relación con el aluminio.",
+      "El proceso Solvay": "Este proceso industrial del siglo XIX sirve para producir carbonato de sodio, no aluminio.",
+      "El proceso Bessemer": "Este proceso del siglo XIX sirve para producir acero a partir de arrabio, no aluminio."
+    },
+    "explication": "En 1886, el francés Paul Héroult y el estadounidense Charles Martin Hall desarrollaron por separado el mismo proceso de electrólisis de la alúmina disuelta, que permite producir aluminio a gran escala. Ambos nacidos en 1863 y muertos en 1914, se les apoda los «gemelos del aluminio».\n\nFuente: https://fr.wikipedia.org/wiki/Aluminium",
+    "astuce": "Al, el símbolo del aluminio, se esconde en HALl: Héroult-Hall. Haber-Bosch es el abono."
+  },
+  {
+    "id": "9b27e318-035a-4f75-a29a-0295020b7f7b",
+    "statut": "traduite",
+    "enonce": "¿Qué científico publicó en 1870 una clasificación periódica con una curva de volúmenes atómicos, y compartió en 1882 la medalla Davy con su rival ruso?",
+    "reponse": "Lothar Meyer",
+    "choix": [
+      "Lothar Meyer",
+      "John Newlands",
+      "Alexandre-Émile Béguyer de Chancourtois",
+      "Johann Wolfgang Döbereiner"
+    ],
+    "notesParChoix": {
+      "John Newlands": "Químico inglés de la «ley de las octavas» (1865); la Royal Society le concedió la medalla Davy, a él solo, en 1887.",
+      "Alexandre-Émile Béguyer de Chancourtois": "Geólogo francés cuyo «tornillo telúrico» ordenaba ya en 1862 los elementos por masa atómica, ignorado por los químicos.",
+      "Johann Wolfgang Döbereiner": "Químico alemán de las «tríadas» de elementos parecidos, muerto en 1849, veinte años antes de la tabla de Mendeléyev."
+    },
+    "explication": "Ya había esbozado una clasificación en 1864, pero publicó su versión completa unos meses después de la de Mendeléyev, cuya prioridad reconoció.\n\nFuente: https://en.wikipedia.org/wiki/Lothar_Meyer",
+    "astuce": "Döbereiner las tríadas, Newlands las octavas, Chancourtois el tornillo; los volúmenes, Meyer."
+  },
+  {
+    "id": "7c6d5098-7cfa-4e84-a730-bb5858fc9c8b",
+    "statut": "traduite",
+    "enonce": "¿Qué científico introdujo la escala de pH en 1909 para medir la acidez de una disolución?",
+    "reponse": "Søren Sørensen",
+    "choix": [
+      "Søren Sørensen",
+      "Niels Bohr",
+      "Johannes Brønsted",
+      "Svante Arrhenius"
+    ],
+    "notesParChoix": {
+      "Niels Bohr": "Físico danés, Nobel de Física 1922 por su aporte a la mecánica cuántica, no por el pH.",
+      "Johannes Brønsted": "Químico también danés, pero conocido por la teoría de ácidos y bases de Brønsted-Lowry, formulada en 1923.",
+      "Svante Arrhenius": "Químico sueco, Nobel de Química 1903, autor de una teoría de los ácidos que Brønsted amplió, pero no del pH."
+    },
+    "explication": "Químico danés, Sørensen dirigía el departamento de química del laboratorio Carlsberg, financiado por la cervecera del mismo nombre; allí estudiaba las proteínas y definió el pH como el cologaritmo de la concentración de iones hidrógeno.\n\nFuente: https://fr.wikipedia.org/wiki/S%C3%B8ren_S%C3%B8rensen",
+    "astuce": "Arrhenius y Brønsted definen el ácido; Sørensen lo mide, con su pH de 1909."
+  },
+  {
+    "id": "595a519a-d198-44f2-998c-c49af02c82ee",
+    "statut": "traduite",
+    "enonce": "¿Qué científico propuso en 1911 un modelo «planetario» del átomo con un núcleo central?",
+    "reponse": "Ernest Rutherford",
+    "choix": [
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "John Dalton",
+      "J. J. Thomson"
+    ],
+    "notesParChoix": {
+      "Niels Bohr": "Físico danés que después adaptó el modelo de Rutherford a la teoría cuántica de Planck para explicar su estabilidad.",
+      "John Dalton": "Químico británico cuya teoría atómica data de 1808, un siglo antes del descubrimiento del núcleo.",
+      "J. J. Thomson": "Descubridor del electrón (Nobel 1906); en su modelo, que Rutherford sustituyó, la carga positiva se reparte por todo el átomo, sin núcleo."
+    },
+    "explication": "En su laboratorio, Geiger y Marsden lanzaron partículas alfa contra una fina lámina de oro, y algunas rebotaron. Al interpretar esos disparos, Rutherford comprendió que el átomo está casi vacío, con un núcleo diminuto pero muy denso en el centro.\n\nFuente: https://fr.wikipedia.org/wiki/Ernest_Rutherford",
+    "astuce": "Thomson veía un pudin; Rutherford halla un Sol, el núcleo; Bohr llega en 1913."
+  },
+  {
+    "id": "c43af009-6b5f-48e8-a058-dd28a063268b",
+    "statut": "traduite",
+    "enonce": "¿Qué científico publicó en 1789 el «Tratado elemental de química», manual fundador de la química moderna?",
+    "reponse": "Antoine Lavoisier",
+    "choix": [
+      "Antoine Lavoisier",
+      "Isaac Newton",
+      "Louis Pasteur",
+      "Robert Boyle"
+    ],
+    "notesParChoix": {
+      "Isaac Newton": "Físico y matemático inglés, muerto en 1727, más de sesenta años antes de este tratado.",
+      "Louis Pasteur": "Químico y biólogo francés nacido en 1822, una generación después de este tratado.",
+      "Robert Boyle": "Químico irlandés del siglo XVII, autor de «El químico escéptico» (1661), muerto en 1691."
+    },
+    "explication": "Su lista de 33 sustancias simples aún incluye la luz y el «calórico», el calor concebido como un principio sin peso; las láminas son de Marie-Anne Paulze, su esposa y colaboradora.\n\nFuente: https://fr.wikipedia.org/wiki/Traité_élémentaire_de_chimie",
+    "astuce": "Su Tratado sale en 1789, su cabeza cae en 1794: Lavoisier, el químico de la Revolución."
+  },
+  {
+    "id": "408d1a1c-29a7-4610-a66d-d14ecf2d4df9",
+    "statut": "traduite",
+    "enonce": "¿Qué científico del siglo XVII formuló la ley que relaciona la presión y el volumen de un gas a temperatura constante?",
+    "reponse": "Robert Boyle",
+    "choix": [
+      "Robert Boyle",
+      "Isaac Newton",
+      "Robert Hooke",
+      "Edmond Halley"
+    ],
+    "notesParChoix": {
+      "Isaac Newton": "Físico inglés de la gravitación universal («Principia», 1687); la ley de los gases no es suya.",
+      "Robert Hooke": "Ayudante de Boyle en Oxford, diseñó la bomba de aire de sus experimentos; pero la ley lleva el nombre de Boyle. La de Hooke trata de la elasticidad de los muelles.",
+      "Edmond Halley": "Astrónomo inglés, conocido por predecir el regreso del cometa que lleva su nombre; ajeno a esta ley."
+    },
+    "explication": "Debida al sabio angloirlandés Robert Boyle, la ley de Boyle-Mariotte (el físico francés Edme Mariotte la formuló por su cuenta) dice que el producto presión × volumen se mantiene constante a temperatura fija.\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Boyle",
+    "astuce": "Hooke el muelle, Halley el cometa, Newton la manzana: el gas comprimido es de Boyle."
+  },
+  {
+    "id": "d698b4d8-f992-4a85-a92e-f9b47aca2835",
+    "statut": "traduite",
+    "enonce": "¿Qué tipo de enlace químico une el sodio y el cloro en la sal de cocina, una vez que el sodio ha cedido un electrón al cloro?",
+    "reponse": "El enlace iónico",
+    "choix": [
+      "El enlace iónico",
+      "El enlace covalente",
+      "El enlace de hidrógeno",
+      "El enlace metálico"
+    ],
+    "notesParChoix": {
+      "El enlace covalente": "Une sobre todo a no metales entre sí, sin que un átomo ceda su electrón al otro.",
+      "El enlace de hidrógeno": "Interviene un átomo de hidrógeno, que la sal de cocina no contiene.",
+      "El enlace metálico": "Une átomos de metal entre sí; el cloro no es un metal."
+    },
+    "explication": "El sodio se convierte en un ion positivo, el cloro en un ion negativo, y la atracción entre esas cargas opuestas es la que mantiene el cristal de sal.\n\nFuente: https://fr.wikipedia.org/wiki/Liaison_ionique",
+    "astuce": "COvalente: se pone en COmún; iónico: uno da, otro toma."
+  },
+  {
+    "id": "adf46f16-fe98-45ab-8859-b2ea2397ee04",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico tiene el número atómico 1?",
+    "reponse": "El hidrógeno",
+    "choix": [
+      "El hidrógeno",
+      "El helio",
+      "El carbono",
+      "El oxígeno"
+    ],
+    "notesParChoix": null,
+    "explication": "Es el elemento más ligero y abundante del universo: la fusión del hidrógeno da su energía al Sol y a la mayoría de las estrellas.\n\nFuente: https://fr.wikipedia.org/wiki/Hydrog%C3%A8ne",
+    "astuce": "En H2O, la H va antes que la O: un solo protón, el número 1 de la tabla."
+  },
+  {
+    "id": "b0041394-70cd-418b-a3c2-80730a6f409d",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico se usó para envenenar al exespía ruso Alexander Litvinenko, muerto en Londres en noviembre de 2006?",
+    "reponse": "El polonio",
+    "choix": [
+      "El polonio",
+      "El talio",
+      "El radio",
+      "El uranio"
+    ],
+    "notesParChoix": {
+      "El talio": "Metal tóxico del matarratas: los médicos lo sospecharon al principio, antes de descartarlo.",
+      "El radio": "Elemento radiactivo, pero ajeno al caso.",
+      "El uranio": "Elemento radiactivo, pero ajeno al caso."
+    },
+    "explication": "Se trataba de polonio 210, muy radiactivo, servido en una taza de té en el hotel Millennium; sus síntomas habían hecho sospechar primero del talio, componente del matarratas.\n\nFuente: https://fr.wikipedia.org/wiki/Alexandre_Litvinenko",
+    "astuce": "El veneno lleva el nombre de Polonia, que Marie Curie quiso honrar en 1898: el polonio."
+  },
+  {
+    "id": "46f9b961-4122-480d-a1da-05d0e3db2931",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico tiene la mayor electronegatividad de todos, con un valor de 3,98 en la escala de Pauling?",
+    "reponse": "El flúor",
+    "choix": [
+      "El flúor",
+      "El oxígeno",
+      "El cloro",
+      "El nitrógeno"
+    ],
+    "notesParChoix": {
+      "El oxígeno": "El oxígeno es el segundo elemento más electronegativo, con 3,44 en la escala de Pauling, por detrás del flúor.",
+      "El cloro": "El cloro, otro halógeno muy electronegativo, tiene un valor de 3,16, inferior al del flúor.",
+      "El nitrógeno": "El nitrógeno tiene una electronegatividad de 3,04 en la escala de Pauling, muy inferior a la del flúor."
+    },
+    "explication": "La electronegatividad, la fuerza con la que un átomo atrae los electrones de un enlace, aumenta al subir en la tabla periódica y al ir hacia la derecha. El flúor, pequeño y casi saturado, es el último elemento antes de los gases nobles en su fila: por eso está en la cima, con 3,98 en la escala de Pauling, por delante del oxígeno (3,44), el cloro (3,16) y el nitrógeno (3,04). También por eso el enlace carbono-flúor cuesta tanto romperlo: el teflón de la sartén le debe no reaccionar casi con nada.\n\nFuente: https://fr.wikipedia.org/wiki/Électronégativité",
+    "astuce": "Tan ávido de electrones que los arranca hasta al xenón, un gas noble: el flúor."
+  },
+  {
+    "id": "56cdd73a-cfce-43c6-a824-f6dd087ca063",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico sintético, de número atómico 101, lleva desde 1955 el nombre del padre de la tabla periódica?",
+    "reponse": "El mendelevio",
+    "choix": [
+      "El mendelevio",
+      "El seaborgio",
+      "El curio",
+      "El nobelio"
+    ],
+    "notesParChoix": {
+      "El seaborgio": "Se llama así por Glenn Seaborg, miembro precisamente del equipo que descubrió el mendelevio.",
+      "El curio": "Se llama así por Pierre y Marie Curie.",
+      "El nobelio": "Se llama así por Alfred Nobel."
+    },
+    "explication": "El mendelevio se sintetizó en 1955 en Berkeley por un equipo que incluía a Glenn Seaborg, y se nombró en honor a Dmitri Mendeléyev por su aportación a la tabla periódica.\n\nFuente: https://fr.wikipedia.org/wiki/Mend%C3%A9l%C3%A9vium",
+    "astuce": "Casilla 101 para Mendeléyev, 102 para Nobel: primero la tabla, luego el premio."
+  },
+  {
+    "id": "bf6536f8-3c79-4bb7-ac89-ecd74333be43",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico muy reactivo se usa tradicionalmente para desinfectar el agua de las piscinas?",
+    "reponse": "El cloro",
+    "choix": [
+      "El cloro",
+      "El flúor",
+      "El bromo",
+      "El yodo"
+    ],
+    "notesParChoix": {
+      "El bromo": "También sirve para desinfectar piscinas y spas, pero como alternativa al cloro, que usa la mayoría de las piscinas públicas en Francia."
+    },
+    "explication": "El cloro destruye bacterias y microorganismos al oxidar sus membranas celulares. El olor característico de las piscinas viene en realidad de las cloraminas, que forma al reaccionar con el sudor y la orina de quienes se bañan.\n\nFuente: https://fr.wikipedia.org/wiki/Chlore",
+    "astuce": "Cloro viene del griego khlôros, verde pálido: el color del gas, como en clorofila."
+  },
+  {
+    "id": "c3c6ad5f-c64c-455b-8846-ad07a8ef6d8b",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico, con cerca de 22,6 g/cm³, es el más denso de todos los elementos naturales?",
+    "reponse": "El osmio",
+    "choix": [
+      "El osmio",
+      "El iridio",
+      "El platino",
+      "El oro"
+    ],
+    "notesParChoix": {
+      "El iridio": "Le pisa los talones al osmio (22,56 g/cm³ frente a 22,59) y durante mucho tiempo pasó por el más denso de los dos.",
+      "El platino": "Su densidad (unos 21,5 g/cm³) es notable, pero inferior a la del osmio.",
+      "El oro": "Su densidad (unos 19,3 g/cm³) es muy inferior a la del osmio."
+    },
+    "explication": "El osmio (22,59 g/cm³) solo supera al iridio (22,56 g/cm³) por un pelo: según el método de medida, uno u otro pasó durante mucho tiempo por el más denso, hasta que mediciones con rayos X zanjaron a favor del osmio en los años 1990.\n\nFuente: https://fr.wikipedia.org/wiki/Osmium",
+    "astuce": "Iridio viene de iris, el arcoíris; osmio de osmê, el olor: en la balanza, gana la nariz."
+  },
+  {
+    "id": "c4c3f761-ca45-40b8-bd9b-2fc6693e3aa9",
+    "statut": "traduite",
+    "enonce": "¿Qué pieza del escape de un coche convierte el monóxido de carbono, los hidrocarburos sin quemar y los óxidos de nitrógeno en dióxido de carbono, agua y nitrógeno, con finas capas de platino, paladio y rodio?",
+    "reponse": "El catalizador",
+    "choix": [
+      "El catalizador",
+      "El filtro de partículas",
+      "La sonda lambda",
+      "El silenciador"
+    ],
+    "notesParChoix": {
+      "El filtro de partículas": "Retiene las partículas finas de los gases de escape, sobre todo de los motores diésel, sin transformar los gases tóxicos.",
+      "La sonda lambda": "Sensor que mide el oxígeno de los gases de escape para dosificar el combustible: ayuda al catalizador, sin transformar los gases.",
+      "El silenciador": "Atenúa el ruido de los gases de escape, sin descontaminarlos."
+    },
+    "explication": "El plomo «envenena» sus metales preciosos: es una de las razones por las que se retiró de la gasolina. Además, el catalizador solo es eficaz una vez caliente, de ahí que rinda poco en trayectos cortos.\n\nFuente: https://fr.wikipedia.org/wiki/Pot_catalytique",
+    "astuce": "CATÁLISIS: los metales hacen reaccionar los gases sin gastarse; de ahí su nombre."
+  },
+  {
+    "id": "bc2a3a3c-b346-4ec5-9210-7db454e52157",
+    "statut": "traduite",
+    "enonce": "¿Cuál es aproximadamente la semivida del polonio-210, el isótopo más común de este elemento radiactivo?",
+    "reponse": "138 días",
+    "choix": [
+      "138 días",
+      "138 minutos",
+      "138 años",
+      "5 730 años"
+    ],
+    "notesParChoix": {
+      "138 minutos": "Es una duración demasiado corta; la semivida real del polonio-210 se cuenta en días, no en minutos.",
+      "138 años": "Es una duración muy exagerada; el polonio-210 es mucho más radiactivo y se desintegra en unos meses.",
+      "5 730 años": "Es la semivida del carbono-14, usado en datación arqueológica, sin relación con el polonio-210."
+    },
+    "explication": "Exactamente 138 días y 9 horas: emisor alfa, el polonio-210 pierde la mitad de sus átomos en unos cuatro meses y medio, de ahí su intensa radiactividad.\n\nFuente: https://fr.wikipedia.org/wiki/Polonium",
+    "astuce": "138 días, las cifras de la constante de Boltzmann (1,38 × 10⁻²³): ni minutos ni años."
+  },
+  {
+    "id": "80a1a79c-7b37-473f-891c-05b5deaa9e2e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de medida de la energía en el Sistema Internacional?",
+    "reponse": "El julio",
+    "choix": [
+      "El julio",
+      "El vatio",
+      "El newton",
+      "El pascal"
+    ],
+    "notesParChoix": {
+      "El vatio": "Es la unidad de potencia: un vatio equivale a un julio por segundo.",
+      "El newton": "Es la unidad de fuerza, no de energía.",
+      "El pascal": "Es la unidad de presión: un newton por metro cuadrado."
+    },
+    "explication": "El julio, por el físico James Prescott Joule, corresponde al trabajo realizado por una fuerza de un newton que desplaza un objeto un metro.\n\nFuente: https://fr.wikipedia.org/wiki/Joule",
+    "astuce": null
+  },
+  {
+    "id": "63bcecf3-a735-4ba0-9905-d67e3fff688d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la composición química principal del óxido que se forma en el hierro expuesto al aire húmedo?",
+    "reponse": "Óxido de hierro hidratado",
+    "choix": [
+      "Óxido de hierro hidratado",
+      "Óxido de hierro puro anhidro",
+      "Sulfuro de hierro",
+      "Carbonato de hierro"
+    ],
+    "notesParChoix": {
+      "Óxido de hierro puro anhidro": "La herrumbre no es anhidra: es una mezcla de óxidos e hidróxidos hidratados, formada con agua en cada etapa.",
+      "Sulfuro de hierro": "Es la composición de la pirita, no de la herrumbre, que resulta de una oxidación, no de una sulfuración.",
+      "Carbonato de hierro": "No es el compuesto principal de la herrumbre formada por corrosión en aire húmedo."
+    },
+    "explication": "La herrumbre es una mezcla de óxidos e hidróxidos de hierro(III) más o menos hidratados y mal cristalizados: el agua interviene en cada etapa de su formación, de ahí la necesidad de humedad. Frágil y porosa, ocupa más volumen que el hierro del que procede.\n\nFuente: https://fr.wikipedia.org/wiki/Rouille_(oxyde)",
+    "astuce": "AN-hidro es «sin agua»: imposible para una herrumbre nacida del aire húmedo."
+  },
+  {
+    "id": "4c4a17cc-33ee-4599-b715-6c64b0e02216",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la semivida (periodo radiactivo) del carbono-14, isótopo usado en la datación arqueológica?",
+    "reponse": "Unos 5 730 años",
+    "choix": [
+      "Unos 5 730 años",
+      "Unos 500 años",
+      "Unos 50 000 años",
+      "Alrededor de 1 millón de años"
+    ],
+    "notesParChoix": {
+      "Unos 500 años": "Es una cifra demasiado baja para la semivida del carbono-14.",
+      "Unos 50 000 años": "Es demasiado alta: es más bien el orden del límite práctico de datación, no la semivida en sí.",
+      "Alrededor de 1 millón de años": "Es una cifra muchísimo más alta que la semivida del carbono-14."
+    },
+    "explication": "El carbono-14 tiene un periodo radiactivo de 5 730 ± 40 años, lo que permite datar materia orgánica de varias decenas de miles de años.\n\nFuente: https://fr.wikipedia.org/wiki/Carbone-14",
+    "astuce": null
+  },
+  {
+    "id": "0bc0bdf6-791a-4ae4-a2da-83f246f4a04b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula química del amoníaco, precursor de los abonos nitrogenados mediante el proceso Haber-Bosch?",
+    "reponse": "NH3",
+    "choix": [
+      "NH3",
+      "N2H4",
+      "HNO3",
+      "NH4OH"
+    ],
+    "notesParChoix": {
+      "N2H4": "Es la fórmula de la hidracina, un compuesto distinto del amoníaco.",
+      "HNO3": "Es la fórmula del ácido nítrico, que se obtiene al oxidar el amoníaco.",
+      "NH4OH": "Es la fórmula del hidróxido de amonio, la disolución acuosa de amoníaco, no el gas NH3."
+    },
+    "explication": "El amoníaco tiene la fórmula NH3; su síntesis industrial a partir de dinitrógeno y dihidrógeno (proceso Haber-Bosch) revolucionó la producción de abonos en el siglo XX. Los abonos derivados alimentarían a casi la mitad de la humanidad.\n\nFuente: https://fr.wikipedia.org/wiki/Ammoniac",
+    "astuce": null
+  },
+  {
+    "id": "3129a259-a243-47f8-872a-7433f7be2c28",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula química del metano, principal componente del gas natural?",
+    "reponse": "CH₄",
+    "choix": [
+      "CH₄",
+      "CO₂",
+      "C₂H₆",
+      "NH₃"
+    ],
+    "notesParChoix": null,
+    "explication": "Este gas de efecto invernadero, aunque menos abundante en la atmósfera que el CO2, calienta mucho más, molécula por molécula, a corto plazo. En los nombres de alcanos, «met-» indica 1 carbono y «et-» 2: el metano es CH₄, el etano C₂H₆; y un carbono forma 4 enlaces, de ahí sus 4 hidrógenos.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9thane",
+    "astuce": null
+  },
+  {
+    "id": "40966aab-61d2-479b-bf55-cd8206f759e6",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la única sustancia que existe de forma natural en los tres estados de la materia (sólido, líquido y gas) en las condiciones corrientes de la superficie terrestre?",
+    "reponse": "El agua",
+    "choix": [
+      "El agua",
+      "El dióxido de carbono",
+      "El nitrógeno",
+      "El metano"
+    ],
+    "notesParChoix": {
+      "El dióxido de carbono": "Es gas en el aire; a presión atmosférica nunca es líquido y solo se solidifica (hielo seco) a −78,5 °C.",
+      "El nitrógeno": "Como gas, forma el 78 % del aire; solo se licúa a −196 °C.",
+      "El metano": "Es gas en la Tierra; donde llueve metano es en Titán, la luna de Saturno."
+    },
+    "explication": "Que coexistan los tres estados a temperaturas ordinarias (hielo, agua líquida, vapor) es en realidad una particularidad poco común entre las sustancias químicas.\n\nFuente: https://fr.wikipedia.org/wiki/Eau",
+    "astuce": "Cubito, vaso de agua, vapor del hervidor: el agua, única en los tres estados."
+  },
+  {
+    "id": "ab311d95-5e67-40dd-9a89-a64628130574",
+    "statut": "traduite",
+    "enonce": "¿Qué experimento, realizado por Robert Millikan desde 1909 y publicado en 1913, permitió medir con precisión la carga eléctrica elemental del electrón?",
+    "reponse": "El experimento de la gota de aceite",
+    "choix": [
+      "El experimento de la gota de aceite",
+      "El experimento de la lámina de oro",
+      "El experimento del tubo de Crookes",
+      "El espectrómetro de masas"
+    ],
+    "notesParChoix": {
+      "El experimento de la lámina de oro": "Realizado por Rutherford, Geiger y Marsden, reveló la existencia de un núcleo atómico denso, no la carga del electrón.",
+      "El experimento del tubo de Crookes": "Estos tubos de rayos catódicos permitieron a J.J. Thomson descubrir el electrón en 1897, antes de que Millikan midiera su carga con precisión.",
+      "El espectrómetro de masas": "Este instrumento mide la relación masa/carga de iones, una técnica distinta del experimento de Millikan."
+    },
+    "explication": "Millikan y su estudiante Harvey Fletcher rociaban gotitas de aceite cargadas entre las dos placas de un condensador: sus cargas eran todas múltiplos enteros de un mismo valor, la carga elemental. Estos trabajos, junto con los del efecto fotoeléctrico, cuentan en su Nobel de Física de 1923.\n\nFuente: https://fr.wikipedia.org/wiki/Expérience_de_la_goutte_d%27huile_de_Millikan ; https://www.britannica.com/science/Millikan-oil-drop-experiment",
+    "astuce": "Las gotas de agua se evaporaban muy rápido: Millikan pasó al aceite, el de los relojes."
+  },
+  {
+    "id": "5d6e2dfa-f047-436d-8066-c629f75ae4d7",
+    "statut": "traduite",
+    "enonce": "¿Qué forma del carbono, con moléculas de 60 átomos que dibujan un balón de fútbol, descubrieron en 1985 Kroto, Curl y Smalley, Nobel de Química 1996?",
+    "reponse": "El buckminsterfullereno",
+    "choix": [
+      "El buckminsterfullereno",
+      "El grafeno",
+      "El nanotubo de carbono",
+      "El grafito"
+    ],
+    "notesParChoix": {
+      "El grafeno": "Esta lámina de carbono de un átomo de grosor no se aisló hasta 2004, y valió a sus autores un Nobel de Física, no de Química.",
+      "El nanotubo de carbono": "Observados ya en 1952, estos tubos solo entusiasmaron tras los trabajos de Sumio Iijima en 1991: cilindros, no balones.",
+      "El grafito": "El grafito es una forma alotrópica del carbono conocida desde la Antigüedad, sin relación con el hallazgo de 1985."
+    },
+    "explication": "Harold Kroto, Robert Curl y Richard Smalley descubrieron en 1985 el fullereno C60, una molécula esférica de 60 átomos de carbono, que les valió el Nobel de Química 1996. Sus 12 pentágonos y 20 hexágonos reproducen el dibujo de un balón de fútbol y las cúpulas geodésicas del arquitecto Richard Buckminster Fuller, de ahí su nombre.\n\nFuente: https://fr.wikipedia.org/wiki/Fullerène",
+    "astuce": "Lámina plana: grafeno; enrollada: nanotubo; cerrada en balón: fullereno."
+  }
+]

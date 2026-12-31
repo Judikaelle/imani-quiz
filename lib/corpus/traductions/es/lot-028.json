@@ -1,0 +1,825 @@
+[
+  {
+    "id": "4615d093-9d42-4682-9695-42a721325a78",
+    "statut": "traduite",
+    "enonce": "¿Qué película de terror estrenada en 1960 es famosa por su escena del asesinato en la ducha?",
+    "reponse": "Psicosis",
+    "choix": [
+      "Psicosis",
+      "Los pájaros",
+      "Vértigo",
+      "La ventana indiscreta"
+    ],
+    "notesParChoix": {
+      "Los pájaros": "Hitchcock, 1963: unos pájaros atacan a los habitantes de Bodega Bay, un pueblo de California.",
+      "Vértigo": "Hitchcock, 1958: un policía con vértigo, interpretado por James Stewart, frente a Kim Novak.",
+      "La ventana indiscreta": "Hitchcock, 1954: James Stewart, fotógrafo inmovilizado con una pierna escayolada, espía a sus vecinos."
+    },
+    "explication": "La película de Alfred Hitchcock mata a su estrella, Janet Leigh, a los tres cuartos de hora: para proteger esa sorpresa —quien llegara tarde la habría esperado en vano—, Hitchcock exigió que los cines no dejaran entrar a nadie una vez empezada la sesión, cuando lo normal era entrar a mitad de película. La norma contribuyó al éxito promocional.\n\nFuente: https://fr.wikipedia.org/wiki/Psychose_(film,_1960)",
+    "astuce": null
+  },
+  {
+    "id": "98e9b025-c58c-41d5-bb4d-7fc59889115c",
+    "statut": "traduite",
+    "enonce": "¿Qué película de 1975, dirigida por Miloš Forman, ganó los cinco Óscar principales (película, dirección, actor, actriz y guion)?",
+    "reponse": "One Flew Over the Cuckoo's Nest",
+    "choix": [
+      "One Flew Over the Cuckoo's Nest",
+      "El padrino",
+      "Rocky",
+      "Network"
+    ],
+    "notesParChoix": {
+      "El padrino": "Película de Francis Ford Coppola (1972): mejor película, actor y guion, pero ni dirección ni actriz.",
+      "Rocky": "Película de John G. Avildsen (1976): mejor película y dirección, pero ni actor ni actriz.",
+      "Network": "Película de Sidney Lumet (1976): actor, actriz y guion, pero ni mejor película ni dirección."
+    },
+    "explication": "Esta película, protagonizada por Jack Nicholson, fue apenas la segunda de la historia en lograr ese «grand slam» de los Óscar, una hazaña que solo tres películas han conseguido hasta hoy.\n\nFuente: https://fr.wikipedia.org/wiki/Vol_au-dessus_d%27un_nid_de_coucou_(film)",
+    "astuce": "Cinco huevos de oro en un nido (NEST) de CUCKOO: los cinco grandes Óscar de Forman."
+  },
+  {
+    "id": "2bbab6d4-c555-45ed-8a15-b476509454fb",
+    "statut": "traduite",
+    "enonce": "¿Qué película de 2008, con Robert Downey Jr., inauguró el Universo Cinematográfico de Marvel (MCU)?",
+    "reponse": "Iron Man",
+    "choix": [
+      "Iron Man",
+      "Guardianes de la galaxia",
+      "Capitán América: El primer vengador",
+      "Thor"
+    ],
+    "notesParChoix": {
+      "Guardianes de la galaxia": "Estrenada en 2014, mucho después del arranque del MCU.",
+      "Capitán América: El primer vengador": "Estrenada en 2011, tres años después de «Iron Man».",
+      "Thor": "También estrenada en 2011, no es la primera del MCU."
+    },
+    "explication": "Estrenada el 30 de abril de 2008 en Francia (el 2 de mayo en Estados Unidos), «Iron Man», de Jon Favreau, puso la primera piedra del MCU, que hoy cuenta con varias decenas de películas. Tras los créditos, Nick Fury ya le anuncia a Tony Stark que forma «parte de un universo mayor».\n\nFuente: https://fr.wikipedia.org/wiki/Iron_Man_(film,_2008)",
+    "astuce": null
+  },
+  {
+    "id": "8590ad86-dd3c-48b3-9965-77ee7d8a3e41",
+    "statut": "traduite",
+    "enonce": "¿Qué película de Barry Jenkins, sobre un chico negro y gay que crece en Miami, ganó el Óscar a la mejor película en 2017, tras el anuncio erróneo de «La La Land»?",
+    "reponse": "Moonlight",
+    "choix": [
+      "Moonlight",
+      "Fences",
+      "Hidden Figures",
+      "Manchester by the Sea"
+    ],
+    "notesParChoix": {
+      "Fences": "Película de Denzel Washington, nominada el mismo año; Viola Davis ganó con ella el Óscar a la mejor actriz de reparto.",
+      "Hidden Figures": "Película de Theodore Melfi sobre matemáticas negras de la NASA, nominada a mejor película en 2017 sin ganar.",
+      "Manchester by the Sea": "Película de Kenneth Lonergan, nominada el mismo año; Casey Affleck ganó con ella el Óscar al mejor actor."
+    },
+    "explication": "Adaptada de «In Moonlight Black Boys Look Blue», obra de Tarell Alvin McCraney, la película sigue a Chiron en tres edades, con tres actores. El error vino de un sobre: Warren Beatty y Faye Dunaway habían recibido el de mejor actriz, Emma Stone por «La La Land». Mahershala Ali fue allí el primer actor musulmán premiado con un Óscar.\n\nFuente: https://fr.wikipedia.org/wiki/Moonlight_(film,_2016) ; https://www.aljazeera.com/amp/features/2017/2/27/moonlight-wins-best-picture-oscar-after-onstage-gaffe",
+    "astuce": "MOONLIGHT: la luz de la luna acabó eclipsando la «City of Stars» de La La Land."
+  },
+  {
+    "id": "9d96bffe-7f7e-452f-afcc-901e737e02cf",
+    "statut": "traduite",
+    "enonce": "¿Qué película de Chen Kaige, Palma de Oro 1993 compartida con «El piano», sigue siendo hasta hoy la única china que la ha ganado?",
+    "reponse": "Adiós a mi concubina",
+    "choix": [
+      "Adiós a mi concubina",
+      "La linterna roja",
+      "La maldición de la flor dorada",
+      "Hero"
+    ],
+    "notesParChoix": {
+      "La linterna roja": "Película china de Zhang Yimou (1991), nominada al Óscar pero sin Palma de Oro.",
+      "La maldición de la flor dorada": "Película de Zhang Yimou (2006), sin Palma de Oro.",
+      "Hero": "Película de artes marciales de Zhang Yimou (2002), sin Palma de Oro."
+    },
+    "explication": "Coproducción de Hong Kong y China, la película sigue a dos actores de la ópera de Pekín desde los años 1920 hasta la Revolución Cultural. Otras películas chinas han sido premiadas en Cannes, como «¡Vivir!», de Zhang Yimou, Gran Premio del Jurado en 1994, pero ninguna otra ha logrado la Palma.\n\nFuente: https://fr.wikipedia.org/wiki/Adieu_ma_concubine_(film)",
+    "astuce": "Venecia premia la linterna de Zhang Yimou; Cannes, el ADIÓS de Chen Kaige."
+  },
+  {
+    "id": "5eb2b100-1de5-46f1-b10c-2ef3bf5173f8",
+    "statut": "traduite",
+    "enonce": "¿Qué película de Jonathan Glazer, sobre el comandante de Auschwitz Rudolf Höss y su familia, que vive junto al campo, ganó el Óscar a la mejor película internacional en 2024?",
+    "reponse": "La zona de interés",
+    "choix": [
+      "La zona de interés",
+      "Anatomía de una caída",
+      "La sociedad de la nieve",
+      "Perfect Days"
+    ],
+    "notesParChoix": {
+      "Anatomía de una caída": "Película francesa de Justine Triet, Palma de Oro 2023: fuera de la categoría internacional, ganó en 2024 el Óscar al mejor guion original.",
+      "La sociedad de la nieve": "Película española de J. A. Bayona nominada a mejor película internacional en 2024, sin ganar.",
+      "Perfect Days": "Película germano-japonesa de Wim Wenders nominada a mejor película internacional en 2024, sin ganar."
+    },
+    "explication": "«La zona de interés» (2023), de Jonathan Glazer, un drama escalofriante sobre el día a día de la familia del comandante de Auschwitz, ganó el Óscar a la mejor película internacional en 2024, una primicia para el Reino Unido en esta categoría.\n\nFuente: https://fr.wikipedia.org/wiki/La_Zone_d'intérêt",
+    "astuce": "La «zona de interés» es el perímetro de Auschwitz donde vive la familia Höss."
+  },
+  {
+    "id": "0a9e12e3-e397-4d54-8566-a4987f76cf41",
+    "statut": "traduite",
+    "enonce": "¿Qué película de Ryan Coogler, de 2025, fijó en los Óscar 2026 un nuevo récord de 16 nominaciones, superando el compartido por «All About Eve», «Titanic» y «La La Land»?",
+    "reponse": "Sinners",
+    "choix": [
+      "Sinners",
+      "Una batalla tras otra",
+      "Wicked: For Good",
+      "Avatar: Fire and Ash"
+    ],
+    "notesParChoix": {
+      "Una batalla tras otra": "Película de Paul Thomas Anderson, ganadora a mejor película 2026, pero con menos nominaciones que «Sinners».",
+      "Wicked: For Good": "Secuela del musical «Wicked», estrenada en 2025, que no obtuvo ninguna nominación al Óscar.",
+      "Avatar: Fire and Ash": "Tercera entrega de la saga «Avatar», estrenada en 2025, sin tantas nominaciones al Óscar."
+    },
+    "explication": "«Sinners» (2025), de Ryan Coogler, logró 16 nominaciones a los Óscar 2026, un récord absoluto que supera las 14 compartidas hasta entonces por «All About Eve», «Titanic» y «La La Land».\n\nFuente: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": "Sinners, «pecadores»: 16 nominaciones al Óscar, como 16 pecados de golpe."
+  },
+  {
+    "id": "d2d6d051-2925-4efe-9fbf-619562563ca5",
+    "statut": "traduite",
+    "enonce": "¿Qué película de Steven Spielberg, de 1982, cuenta la amistad entre un niño y un extraterrestre atrapado en la Tierra?",
+    "reponse": "E.T., el extraterrestre",
+    "choix": [
+      "E.T., el extraterrestre",
+      "Close Encounters of the Third Kind",
+      "La guerra de los mundos",
+      "Super 8"
+    ],
+    "notesParChoix": null,
+    "explication": "La escena en que la bicicleta de Elliott vuela ante la Luna se convirtió en el logotipo de Amblin Entertainment, la productora que Spielberg cofundó.\n\nFuente: https://fr.wikipedia.org/wiki/Amblin_Entertainment",
+    "astuce": "«E.T., mi casa, teléfono»: atrapado en la Tierra, solo piensa en volver a casa."
+  },
+  {
+    "id": "1b69388f-3c71-4292-941e-379ea4b4cfdb",
+    "statut": "traduite",
+    "enonce": "¿Qué película de Steven Spielberg, de 1993 y adaptada de la novela de Michael Crichton, muestra un parque de atracciones lleno de dinosaurios resucitados con ingeniería genética?",
+    "reponse": "Jurassic Park",
+    "choix": [
+      "Jurassic Park",
+      "King Kong",
+      "Godzilla",
+      "La guerra de los mundos"
+    ],
+    "notesParChoix": null,
+    "explication": "La película fue pionera al combinar efectos digitales y animatrónicos a tamaño real: las imágenes de síntesis de ILM sirven para los planos amplios, los animatrónicos de Stan Winston para los primeros planos.\n\nFuente: https://fr.wikipedia.org/wiki/Jurassic_Park_(film)",
+    "astuce": null
+  },
+  {
+    "id": "91bd01b8-6d3f-4e1f-babf-ac620cec08a7",
+    "statut": "traduite",
+    "enonce": "¿Qué película bélica de Sam Mendes, de 2019, parece rodada en una sola toma continua, salvo un único corte?",
+    "reponse": "1917",
+    "choix": [
+      "1917",
+      "Dunkerque",
+      "Black Hawk Down",
+      "Salvar al soldado Ryan"
+    ],
+    "notesParChoix": {
+      "Dunkerque": "Película bélica de Christopher Nolan (2017), con montaje fragmentado entre varias líneas temporales.",
+      "Black Hawk Down": "Película bélica de Ridley Scott (2001), de montaje clásico, sin plano secuencia continuo.",
+      "Salvar al soldado Ryan": "Película bélica de Spielberg (1998), famosa por su escena inicial, pero no un plano secuencia único."
+    },
+    "explication": "«1917» (2019), de Sam Mendes, fotografiada por Roger Deakins, encadena largas tomas unidas de forma invisible: un solo corte, cuando el protagonista pierde el conocimiento, la divide en dos largos planos secuencia aparentes.\n\nFuente: https://fr.wikipedia.org/wiki/1917_(film)",
+    "astuce": null
+  },
+  {
+    "id": "98b65b84-7118-473f-8e00-cfa6951dce18",
+    "statut": "traduite",
+    "enonce": "¿Qué película de ciencia ficción alemana de 1927, de Fritz Lang, muestra una ciudad futurista dividida entre una élite que vive arriba y obreros explotados bajo tierra?",
+    "reponse": "Metrópolis",
+    "choix": [
+      "Metrópolis",
+      "Nosferatu",
+      "M",
+      "El gabinete del doctor Caligari"
+    ],
+    "notesParChoix": {
+      "Nosferatu": "Otra película expresionista alemana, de Murnau (1922), sobre un vampiro, no una ciudad futurista.",
+      "M": "Thriller del propio Fritz Lang (1931), sobre un asesino de niños, no es ciencia ficción.",
+      "El gabinete del doctor Caligari": "Película expresionista de Robert Wiene (1920), no de Fritz Lang."
+    },
+    "explication": "«Metrópolis» (1927), de Fritz Lang, rodada con un presupuesto colosal para la época, fue en 2001 la primera película inscrita en el Registro Memoria del Mundo de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/Metropolis_(film,_1927)",
+    "astuce": "Metrópolis es la METRÓPOLI: el título de Fritz Lang ya lleva su ciudad gigante."
+  },
+  {
+    "id": "409a821f-6b18-4d9b-86c3-67b40e7dc379",
+    "statut": "traduite",
+    "enonce": "¿Qué película del director iraní Jafar Panahi ganó la Palma de Oro en el Festival de Cannes 2025?",
+    "reponse": "Un simple accidente",
+    "choix": [
+      "Un simple accidente",
+      "Sirât",
+      "Valor sentimental",
+      "Sound of Falling"
+    ],
+    "notesParChoix": {
+      "Sirât": "Película que recibió el Premio del Jurado (compartido) en Cannes 2025, no la Palma de Oro.",
+      "Valor sentimental": "Película noruega de Joachim Trier, Gran Premio en Cannes 2025, no la Palma de Oro.",
+      "Sound of Falling": "Película que recibió el Premio del Jurado (compartido) en Cannes 2025, no la Palma de Oro."
+    },
+    "explication": "Jafar Panahi ganó la Palma de Oro 2025 por «Un simple accidente», tras años con prohibición de hacer películas y de salir de Irán. Todo arranca con un perro atropellado de noche y una avería: un mecánico cree reconocer a su antiguo torturador por el chirrido de una prótesis.\n\nFuente: https://fr.wikipedia.org/wiki/Jafar_Panahi",
+    "astuce": null
+  },
+  {
+    "id": "77949daa-831c-4865-93f3-d2c3d38d2e2e",
+    "statut": "traduite",
+    "enonce": "¿Qué película tiene, en octubre de 2026, el récord de mayor recaudación mundial en cines (sin ajustar la inflación)?",
+    "reponse": "Avengers: Endgame",
+    "choix": [
+      "Avengers: Endgame",
+      "Avatar",
+      "Titanic",
+      "Avatar: The Way of Water"
+    ],
+    "notesParChoix": {
+      "Avatar": "Récord de 2010 a 2019 y luego de 2021 a 2026: ahora segunda, por poco.",
+      "Titanic": "Récord de 1998 a 2010, hasta que la superó «Avatar», del mismo James Cameron.",
+      "Avatar: The Way of Water": "Secuela de Avatar estrenada en 2022, muy por detrás de las dos primeras."
+    },
+    "explication": "«Avengers: Endgame» (2019) recuperó el primer puesto a principios de octubre de 2026 gracias a un reestreno, con unos 2,93 mil millones de dólares de recaudación mundial: unos millones más que «Avatar». Las dos se disputan este récord desde 2019.\n\nFuente: https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+    "astuce": "Avatar lo recuperó en 2021 con un reestreno en China: Endgame le devuelve la jugada."
+  },
+  {
+    "id": "7afe236e-d59c-4916-b49f-efd83a6aca7a",
+    "statut": "traduite",
+    "enonce": "¿Qué película expresionista alemana de 1922 es una adaptación no autorizada de «Drácula», de Bram Stoker, que llevó a sus productores a juicio?",
+    "reponse": "Nosferatu, el vampiro",
+    "choix": [
+      "Nosferatu, el vampiro",
+      "El gabinete del doctor Caligari",
+      "Metrópolis",
+      "M"
+    ],
+    "notesParChoix": {
+      "El gabinete del doctor Caligari": "Película expresionista de Robert Wiene (1920), sobre un hipnotizador, no un vampiro.",
+      "Metrópolis": "Película de ciencia ficción de Fritz Lang (1927), no adapta Drácula.",
+      "M": "Thriller de Fritz Lang (1931) sobre un asesino de niños."
+    },
+    "explication": "«Nosferatu, el vampiro» (1922), de F. W. Murnau, al no haber conseguido los derechos de la novela de Bram Stoker, cambió los nombres de los personajes; aun así, la viuda del autor logró en los tribunales que se destruyeran las copias, varias de las cuales sobrevivieron.\n\nFuente: https://fr.wikipedia.org/wiki/Nosferatu_le_vampire",
+    "astuce": null
+  },
+  {
+    "id": "1d7193d5-62c8-42cf-b880-2b5fb48c4b74",
+    "statut": "traduite",
+    "enonce": "¿Qué película francesa de 2001, de Jean-Pierre Jeunet, cuenta las pequeñas aventuras de una joven camarera parisina que decide mejorar en secreto la vida de quienes la rodean?",
+    "reponse": "El fabuloso destino de Amélie Poulain",
+    "choix": [
+      "El fabuloso destino de Amélie Poulain",
+      "Delicatessen",
+      "La ciudad de los niños perdidos",
+      "Largo domingo de noviazgo"
+    ],
+    "notesParChoix": null,
+    "explication": "La acción transcurre en el barrio parisino de Montmartre, donde Amélie es camarera en el Café des 2 Moulins; las sillas de este café real fueron robadas con frecuencia tras el estreno.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Fabuleux_Destin_d%27Am%C3%A9lie_Poulain",
+    "astuce": "AMÉLIE suena a «ameliorar», mejorar: su nombre anuncia su plan."
+  },
+  {
+    "id": "d3cbabe1-d007-43df-adaa-2f178e16dd39",
+    "statut": "traduite",
+    "enonce": "¿Qué película francesa de 2024, adaptada de la novela de Alexandre Dumas y con Pierre Niney, superó los nueve millones de entradas en Francia?",
+    "reponse": "El conde de Montecristo",
+    "choix": [
+      "El conde de Montecristo",
+      "Los tres mosqueteros: D'Artagnan",
+      "Cyrano de Bergerac",
+      "Nuestra Señora de París"
+    ],
+    "notesParChoix": {
+      "Los tres mosqueteros: D'Artagnan": "Otra exitosa adaptación literaria francesa (2023), con François Civil, pero con menos entradas que «Montecristo».",
+      "Cyrano de Bergerac": "Una obra de teatro, y no de Dumas.",
+      "Nuestra Señora de París": "Una novela, pero no de Dumas."
+    },
+    "explication": "Supera a la versión con Jean Marais (7,8 millones de entradas) y entra en el top 20 de las películas francesas más vistas en cines.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Comte_de_Monte-Cristo_(film,_2024)",
+    "astuce": null
+  },
+  {
+    "id": "383fa8cb-a839-4fe3-a246-1a6534b0cc79",
+    "statut": "traduite",
+    "enonce": "¿Qué película francesa, de Justine Triet y Palma de Oro en 2023, muestra a una escritora sospechosa de haber matado a su marido?",
+    "reponse": "Anatomía de una caída",
+    "choix": [
+      "Anatomía de una caída",
+      "Sibyl",
+      "La Bataille de Solférino",
+      "Victoria"
+    ],
+    "notesParChoix": {
+      "Sibyl": "Película anterior de Justine Triet (2019), seleccionada en Cannes pero sin premio.",
+      "La Bataille de Solférino": "Primer largometraje de Justine Triet (2013), muy anterior a su reconocimiento en Cannes.",
+      "Victoria": "Otra película de Justine Triet (2016), con Virginie Efira, sin premio en Cannes."
+    },
+    "explication": "«Anatomía de una caída», con Sandra Hüller, ganó la Palma de Oro 2023 y luego el Óscar al mejor guion original en 2024.\n\nFuente: https://fr.wikipedia.org/wiki/Anatomie_d'une_chute",
+    "astuce": "La caída es la del marido, hallado muerto al pie del chalé: el juicio hace su anatomía."
+  },
+  {
+    "id": "5803e91d-76a2-400e-a277-20751c397c17",
+    "statut": "traduite",
+    "enonce": "¿Qué película francesa, rodada bajo la ocupación alemana y estrenada en 1945, de Marcel Carné con guion de Jacques Prévert, se cita a menudo como una cumbre del cine francés?",
+    "reponse": "Los niños del paraíso",
+    "choix": [
+      "Los niños del paraíso",
+      "Le Jour se lève",
+      "El muelle de las brumas",
+      "La regla del juego"
+    ],
+    "notesParChoix": {
+      "Le Jour se lève": "Otra película de Marcel Carné (1939), con Jean Gabin, anterior a la guerra.",
+      "El muelle de las brumas": "Película de Carné de 1938, también con Jean Gabin.",
+      "La regla del juego": "Película de Jean Renoir (1939), no de Marcel Carné."
+    },
+    "explication": "«Los niños del paraíso» (1945), rodada en condiciones difíciles durante la Ocupación, suele calificarse de obra maestra absoluta del cine francés; François Truffaut, severo con Carné durante mucho tiempo, le dijo en 1984 que daría todas sus películas por haber firmado esa. El «paraíso» del título es el gallinero, las localidades más baratas del teatro.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Enfants_du_paradis ; https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut",
+    "astuce": "Tras el infierno de la Ocupación, el paraíso: «Los niños del paraíso» llega en 1945."
+  },
+  {
+    "id": "2c8d9bf0-8b29-45a7-bb3a-23617c6ac3be",
+    "statut": "traduite",
+    "enonce": "¿Qué película muda estadounidense de 1927 ganó el primer Óscar a la mejor película, en 1929?",
+    "reponse": "Alas",
+    "choix": [
+      "Alas",
+      "El cantor de jazz",
+      "Luces de la ciudad",
+      "Metrópolis"
+    ],
+    "notesParChoix": {
+      "El cantor de jazz": "Película de 1927 en parte hablada y cantada: en la primera gala valió a Warner Bros. un Óscar honorífico como pionera del sonoro, no el de mejor película.",
+      "Luces de la ciudad": "Película de Charlie Chaplin estrenada en 1931, demasiado tarde para la primera gala, que premiaba el cine de 1927-1928.",
+      "Metrópolis": "Película muda de 1927, pero alemana, de Fritz Lang: ausente del palmarés de la primera gala."
+    },
+    "explication": "Esta película sobre pilotos de la Primera Guerra Mundial ganó el primer Óscar a la mejor película, entregado el 16 de mayo de 1929 en una gala aún casi confidencial comparada con el acontecimiento mediático que sería después. «Amanecer» recibió allí un premio distinto, a la mejor producción artística, otorgado solo ese año.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Ailes_(film,_1927)",
+    "astuce": "«Alas», cine de aviadores, despegó primero: el primer Óscar a la mejor película."
+  },
+  {
+    "id": "94852123-1e38-4278-b020-9c0b4107718f",
+    "statut": "traduite",
+    "enonce": "¿Qué película muda francesa, estrenada en 1902, es famosa por su imagen de un cohete clavado en el ojo de la Luna?",
+    "reponse": "Viaje a la Luna",
+    "choix": [
+      "Viaje a la Luna",
+      "La llegada de un tren a la estación de La Ciotat",
+      "La salida de la fábrica Lumière en Lyon",
+      "El hombre de la cabeza de goma"
+    ],
+    "notesParChoix": {
+      "La llegada de un tren a la estación de La Ciotat": "Vista rodada por Louis Lumière en el verano de 1895: un tren que entra en la estación, sin trucos ni cohete.",
+      "La salida de la fábrica Lumière en Lyon": "Película de Louis Lumière estrenada en 1895: el personal de la fábrica sale del trabajo.",
+      "El hombre de la cabeza de goma": "Otra película de trucos de Méliès, de 1901: una cabeza que se infla con un fuelle hasta explotar."
+    },
+    "explication": "Considerado uno de los primeros filmes de ciencia ficción de la historia, este cortometraje de Méliès, pionero de los efectos especiales y los trucajes, influyó mucho en el imaginario visual del naciente cine fantástico.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Voyage_dans_la_Lune",
+    "astuce": "Un cohete a la Luna ya en 1902: sesenta y siete años antes del Apolo 11, y por un ilusionista."
+  },
+  {
+    "id": "36214351-71ec-4a15-be03-f800ec964d6a",
+    "statut": "traduite",
+    "enonce": "¿Qué película musical de Damien Chazelle, de 2016 y con Ryan Gosling, rinde homenaje a los musicales clásicos de Hollywood?",
+    "reponse": "La La Land",
+    "choix": [
+      "La La Land",
+      "Whiplash",
+      "Molly's Game",
+      "Babylon"
+    ],
+    "notesParChoix": {
+      "Whiplash": "Película de Damien Chazelle de 2014: un joven baterista de jazz frente a un profesor tiránico. Un drama, no un musical.",
+      "Molly's Game": "Película de Aaron Sorkin (2017) con Jessica Chastain, sobre una organizadora de partidas de póquer.",
+      "Babylon": "Película de Damien Chazelle de 2022, con Brad Pitt y Margot Robbie, sobre el Hollywood que pasa del mudo al sonoro."
+    },
+    "explication": "La película vivió uno de los fallos más memorables de la historia de los Óscar en 2017, al ser anunciada por error como mejor película antes de que se corrigiera en directo a favor de Moonlight. Su título designa, en argot estadounidense, Los Ángeles y el país de quienes sueñan sin contacto con la realidad.\n\nFuente: https://fr.wikipedia.org/wiki/La_La_Land",
+    "astuce": "Chazelle hizo Whiplash para la batería y La La Land para el piano: Gosling toca jazz."
+  },
+  {
+    "id": "c3e5cd03-3bbb-470c-9043-5000a94af4fd",
+    "statut": "traduite",
+    "enonce": "¿Qué película musical de Jacques Audiard, de 2024, valió un premio colectivo de interpretación femenina a sus cuatro protagonistas en el Festival de Cannes?",
+    "reponse": "Emilia Pérez",
+    "choix": [
+      "Emilia Pérez",
+      "Anatomía de una caída",
+      "Le Deuxième Acte",
+      "Une famille"
+    ],
+    "notesParChoix": {
+      "Anatomía de una caída": "Película francesa de Justine Triet, Palma de Oro el año anterior, en 2023.",
+      "Le Deuxième Acte": "Película francesa de Quentin Dupieux, que abrió Cannes 2024, sin premio colectivo de interpretación.",
+      "Une famille": "Documental de Christine Angot de 2024, presentado en la Berlinale y no en Cannes."
+    },
+    "explication": "El premio lo comparten Zoe Saldaña, Karla Sofía Gascón, Selena Gomez y Adriana Paz, y la película se llevó además el Premio del Jurado.\n\nFuente: https://fr.wikipedia.org/wiki/Emilia_Pérez",
+    "astuce": null
+  },
+  {
+    "id": "1aa72504-7fd0-4e53-8ee7-47748e84f952",
+    "statut": "traduite",
+    "enonce": "¿Qué musical francés de Jacques Demy, con Catherine Deneuve, íntegramente cantado y Gran Premio en Cannes en 1964, transcurre con la guerra de Argelia de fondo?",
+    "reponse": "Los paraguas de Cherburgo",
+    "choix": [
+      "Los paraguas de Cherburgo",
+      "Las señoritas de Rochefort",
+      "Piel de asno",
+      "Una habitación en la ciudad"
+    ],
+    "notesParChoix": {
+      "Las señoritas de Rochefort": "Otro musical de Jacques Demy (1967), sin Palma de Oro.",
+      "Piel de asno": "Película de Jacques Demy de 1970, con Catherine Deneuve, un cuento de hadas no cantado por completo.",
+      "Una habitación en la ciudad": "También íntegramente cantada, pero de 1982: un drama sobre las huelgas de Nantes en 1955, sin Catherine Deneuve, que rechazó el papel."
+    },
+    "explication": "«Los paraguas de Cherburgo» (1964), de Jacques Demy, con todos los diálogos cantados sobre música de Michel Legrand, ganó el Gran Premio de Cannes 1964: de 1964 a 1974, el máximo galardón del festival llevaba ese nombre, en lugar de la Palma de Oro.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Parapluies_de_Cherbourg",
+    "astuce": "Bajo Los paraguas de Cherburgo llueven canciones: todo se canta."
+  },
+  {
+    "id": "c12c308f-b368-46a0-bf6e-80669ca9b5b8",
+    "statut": "traduite",
+    "enonce": "¿Qué película soviética de 1925, de Serguéi Eisenstein, es famosa por su masacre en la escalinata de Odesa, referencia del montaje cinematográfico?",
+    "reponse": "El acorazado Potemkin",
+    "choix": [
+      "El acorazado Potemkin",
+      "El hombre de la cámara",
+      "Octubre",
+      "La línea general"
+    ],
+    "notesParChoix": {
+      "El hombre de la cámara": "Película experimental soviética de Dziga Vértov (1929), sin actores ni guion.",
+      "Octubre": "Otra película de Eisenstein (1928), sobre la Revolución de Octubre, sin la escena de la escalinata.",
+      "La línea general": "Película de Eisenstein de 1929 sobre la colectivización agraria soviética."
+    },
+    "explication": "La masacre en esos peldaños nunca ocurrió: Eisenstein la inventó para dramatizar la represión de 1905, aunque la tropa sí disparó contra la multitud en otros puntos de Odesa. El cochecito de bebé que rueda escaleras abajo lo retomó Brian De Palma en «Los intocables».\n\nFuente: https://fr.wikipedia.org/wiki/Le_Cuirass%C3%A9_Potemkine",
+    "astuce": "La gran escalinata de Odesa se apoda la «escalera POTEMKIN»."
+  },
+  {
+    "id": "87d88c46-aecc-4537-bf4a-ab806ca0ff65",
+    "statut": "traduite",
+    "enonce": "¿Qué película, destronada en 1998, tenía hasta entonces el récord de recaudación mundial en cines, con más de 900 millones de dólares?",
+    "reponse": "Jurassic Park",
+    "choix": [
+      "Jurassic Park",
+      "E.T., el extraterrestre",
+      "Star Wars",
+      "El rey león"
+    ],
+    "notesParChoix": {
+      "E.T., el extraterrestre": "Película de Steven Spielberg (1982), récord mundial de 1983 a 1993: fue la que Jurassic Park destronó.",
+      "Star Wars": "Película de George Lucas (1977), récord mundial de 1978 a 1983, antes de E.T.",
+      "El rey león": "Película de Disney de 1994, segunda tras Jurassic Park en su primer estreno (763,5 millones de dólares), sin tener nunca el récord."
+    },
+    "explication": "Estrenada en 1993, la película de Steven Spielberg recaudó unos 912 millones de dólares y mantuvo el récord cinco años, hasta la primera película en superar los mil millones.\n\nFuente: https://fr.wikipedia.org/wiki/Jurassic_Park_(film)",
+    "astuce": "Los dinosaurios de JURASSIC PARK devoraron el récord de E.T.: Spielberg se destronó a sí mismo."
+  },
+  {
+    "id": "2347dd4e-27b4-4d65-866d-2e754a506b82",
+    "statut": "traduite",
+    "enonce": "¿Qué película, dirigida por James Cameron en 1997, tuvo mucho tiempo el récord de mayor éxito de taquilla mundial?",
+    "reponse": "Titanic",
+    "choix": [
+      "Titanic",
+      "Avatar",
+      "Jurassic Park",
+      "Star Wars"
+    ],
+    "notesParChoix": null,
+    "explication": "Ganó 11 Óscar, igualando el récord de «Ben-Hur»; en la taquilla mundial la destronó «Avatar», dirigida por el mismo James Cameron en 2009.\n\nFuente: https://fr.wikipedia.org/wiki/Titanic_(film,_1997)",
+    "astuce": "«¡Soy el rey del mundo!»: la frase de Titanic, largo tiempo rey de la taquilla."
+  },
+  {
+    "id": "4b2f727b-1c99-4fa8-b79e-3025c4047f73",
+    "statut": "traduite",
+    "enonce": "¿En qué película, estrenada en 1968, aparece la computadora HAL 9000?",
+    "reponse": "2001: Una odisea del espacio",
+    "choix": [
+      "2001: Una odisea del espacio",
+      "La naranja mecánica",
+      "El resplandor",
+      "Dr. Strangelove"
+    ],
+    "notesParChoix": {
+      "La naranja mecánica": "Película de anticipación de Kubrick, de 1971, adaptada de la novela de Anthony Burgess.",
+      "El resplandor": "Película de terror de Kubrick, de 1980, adaptada de la novela de Stephen King.",
+      "Dr. Strangelove": "Comedia satírica de Kubrick sobre la amenaza nuclear, estrenada en 1964."
+    },
+    "explication": "Esta película de Stanley Kubrick, estrenada un año antes de los primeros pasos de la humanidad en la Luna, impresionó con un realismo técnico tal que algunas teorías de la conspiración acusaron a Kubrick de ayudar a falsear las imágenes del Apolo 11. Desplazadas una letra en el alfabeto, las de HAL dan IBM: pura coincidencia, afirmaron siempre Clarke y Kubrick.\n\nFuente: https://fr.wikipedia.org/wiki/2001,_l%27Odyss%C3%A9e_de_l%27espace",
+    "astuce": null
+  },
+  {
+    "id": "d253aa59-aa82-4a9e-ad58-98b9228a8c56",
+    "statut": "traduite",
+    "enonce": "¿Qué formato de sonido digital multicanal se estrenó en los cines en 1992 con «Batman Returns»?",
+    "reponse": "El Dolby Digital",
+    "choix": [
+      "El Dolby Digital",
+      "El THX",
+      "El DTS",
+      "El SDDS"
+    ],
+    "notesParChoix": null,
+    "explication": "Diseñado para las copias de 35 mm, su codificación llegó después a los DVD, los Blu-ray y la televisión HD; las salas digitales de hoy emiten en cambio sonido PCM de 24 bits.\n\nFuente: https://fr.wikipedia.org/wiki/Dolby_Digital",
+    "astuce": "El logotipo de Dolby es una doble D, como Dolby Digital."
+  },
+  {
+    "id": "f60e0012-e053-44f7-8674-7ec2b08f0cf6",
+    "statut": "traduite",
+    "enonce": "¿Qué humorista y presentador estadounidense condujo la 98.ª gala de los Óscar, en marzo de 2026, por segundo año consecutivo?",
+    "reponse": "Conan O'Brien",
+    "choix": [
+      "Conan O'Brien",
+      "Jimmy Kimmel",
+      "Jimmy Fallon",
+      "Trevor Noah"
+    ],
+    "notesParChoix": {
+      "Jimmy Kimmel": "Ha presentado cuatro galas (2017, 2018, 2023 y 2024); en 2026 solo entregó premios.",
+      "Jimmy Fallon": "Presentador estadounidense de late-night, nunca ha presentado los Óscar.",
+      "Trevor Noah": "Humorista sudafricano, expresentador del Daily Show, nunca ha presentado los Óscar."
+    },
+    "explication": "La gala se celebró el 15 de marzo de 2026 en el Dolby Theatre de Los Ángeles; Conan O'Brien, expresentador de late-night, ya había conducido la de marzo de 2025, como sucesor de Jimmy Kimmel.\n\nFuente: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": "Kimmel en 2023 y 2024, luego Conan O'Brien en 2025 y 2026: dos seguidas cada uno."
+  },
+  {
+    "id": "4b8f44fe-885e-432e-a0e1-8f8b9f28fd3c",
+    "statut": "traduite",
+    "enonce": "¿Qué largometraje se convirtió en 2025 en la primera película de animación en superar los 2 mil millones de dólares de recaudación mundial?",
+    "reponse": "Ne Zha 2",
+    "choix": [
+      "Ne Zha 2",
+      "Frozen 2",
+      "Zootopia 2",
+      "Inside Out 2"
+    ],
+    "notesParChoix": {
+      "Frozen 2": "Película estadounidense (2019), muy por detrás: unos 1,45 mil millones de dólares.",
+      "Zootopia 2": "Película de Disney de finales de 2025, la animación de Hollywood más taquillera, pero por debajo de 2 mil millones (unos 1,87 mil millones).",
+      "Inside Out 2": "Película de Pixar de 2024, récord de animación con unos 1,7 mil millones de dólares, hasta que Ne Zha 2 la superó."
+    },
+    "explication": "Estrenada en China el 29 de enero de 2025, esta película de animación china superó los 2,2 mil millones de dólares, siendo la de animación y la de habla no inglesa más taquillera de la historia, y el primer largometraje de habla no inglesa en entrar en el top 5 mundial de todas las categorías.\n\nFuente: https://en.wikipedia.org/wiki/Ne_Zha_2",
+    "astuce": null
+  },
+  {
+    "id": "3b5b1df2-feac-4351-ba29-d78aeefbadc4",
+    "statut": "traduite",
+    "enonce": "¿Qué manifiesto cinematográfico, presentado como un «voto de castidad», impone reglas estrictas de rodaje (cámara al hombro, luz natural, sin música añadida…)?",
+    "reponse": "El Dogma 95",
+    "choix": [
+      "El Dogma 95",
+      "La Nouvelle Vague",
+      "El Free Cinema",
+      "El cinéma vérité"
+    ],
+    "notesParChoix": {
+      "La Nouvelle Vague": "Movimiento del cine francés de finales de los años 1950 (Godard, Truffaut, Rohmer…): una generación de cineastas, no un manifiesto con reglas juradas.",
+      "El Free Cinema": "Corriente documental británica de mediados de los años 1950 (Lindsay Anderson, Karel Reisz, Tony Richardson), que filmaba a la clase obrera sin adornos.",
+      "El cinéma vérité": "Nombre dado en Francia hacia 1960 al cine directo («Crónica de un verano», de Jean Rouch y Edgar Morin, 1961): un enfoque documental, sin lista de reglas juradas."
+    },
+    "explication": "Redactado en Copenhague por Lars von Trier y Thomas Vinterberg y fechado el 13 de marzo de 1995, este manifiesto quiere volver a un cine despojado de artificios técnicos; «Festen» (1998) es la primera película con su sello.\n\nFuente: https://fr.wikipedia.org/wiki/Dogme_95",
+    "astuce": "Voto de castidad, reglas que no se discuten: vocabulario de iglesia, el del DOGMA."
+  },
+  {
+    "id": "f5a5ef11-76fd-4faf-a163-e42e76af88a0",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento cinematográfico francés de finales de los años 1950, impulsado por jóvenes críticos de Cahiers du cinéma pasados a la dirección, revolucionó los códigos clásicos del cine?",
+    "reponse": "La Nouvelle Vague",
+    "choix": [
+      "La Nouvelle Vague",
+      "El Dogma 95",
+      "El cinéma vérité",
+      "El realismo poético"
+    ],
+    "notesParChoix": null,
+    "explication": "Este movimiento prefiere rodar en escenarios reales, con presupuestos bajos y mayor libertad narrativa.\n\nFuente: https://fr.wikipedia.org/wiki/Nouvelle_Vague",
+    "astuce": "1959-1960: «Los 400 golpes» y «Al final de la escapada»; rompe la ola, VAGUE en francés."
+  },
+  {
+    "id": "b9afce45-f71e-4d4b-8d93-5bab60fc08cb",
+    "statut": "traduite",
+    "enonce": "¿Qué premio distingue a la mejor película del Festival de Berlín, uno de los tres grandes festivales de cine de Europa?",
+    "reponse": "El Oso de Oro",
+    "choix": [
+      "El Oso de Oro",
+      "El León de Oro",
+      "La Palma de Oro",
+      "El Leopardo de Oro"
+    ],
+    "notesParChoix": null,
+    "explication": "El oso es el emblema de la ciudad de Berlín, de ahí el símbolo del trofeo.\n\nFuente: https://fr.wikipedia.org/wiki/Ours_d%27or",
+    "astuce": "BERlín suena como BÄR, «oso» en alemán: en Berlín se entrega un Oso de Oro."
+  },
+  {
+    "id": "2c9607b9-8aac-4b73-b81a-2e43d94b5fee",
+    "statut": "traduite",
+    "enonce": "¿Qué premio distingue a la mejor película del Festival de Venecia, el festival de cine más antiguo del mundo?",
+    "reponse": "El León de Oro",
+    "choix": [
+      "El León de Oro",
+      "La Palma de Oro",
+      "El Oso de Oro",
+      "La Concha de Oro"
+    ],
+    "notesParChoix": null,
+    "explication": "El festival, creado en 1932, se celebra cada año en la isla del Lido.\n\nFuente: https://fr.wikipedia.org/wiki/Mostra_de_Venise",
+    "astuce": "Venecia, la ciudad del león alado de san Marcos: lógico que su premio sea el León de Oro."
+  },
+  {
+    "id": "66b2d76e-afa0-423a-bdb7-f6de53fb6cb2",
+    "statut": "traduite",
+    "enonce": "¿Qué director ganó dos veces la Palma de Oro, por «La cinta blanca» (2009) y «Amor» (2012)?",
+    "reponse": "Michael Haneke",
+    "choix": [
+      "Michael Haneke",
+      "Ken Loach",
+      "Emir Kusturica",
+      "Ruben Östlund"
+    ],
+    "notesParChoix": {
+      "Ken Loach": "También tiene dos, pero por «El viento que agita la cebada» (2006) y «Yo, Daniel Blake» (2016).",
+      "Emir Kusturica": "También tiene dos, pero por «Papá está en viaje de negocios» (1985) y «Underground» (1995).",
+      "Ruben Östlund": "Tiene dos, pero por «The Square» (2017) y «El triángulo de la tristeza» (2022)."
+    },
+    "explication": "Michael Haneke forma parte del reducido grupo de cineastas que han ganado dos veces la Palma de Oro, con «La cinta blanca» en 2009 y «Amor» en 2012.\n\nFuente: https://fr.wikipedia.org/wiki/Michael_Haneke",
+    "astuce": null
+  },
+  {
+    "id": "abd10405-c2b9-4c71-8535-abfb587c2865",
+    "statut": "traduite",
+    "enonce": "¿Qué director ganó el Óscar a la mejor película en lengua extranjera en 2005 por «Mar adentro», con Javier Bardem?",
+    "reponse": "Alejandro Amenábar",
+    "choix": [
+      "Alejandro Amenábar",
+      "Pedro Almodóvar",
+      "Guillermo del Toro",
+      "Carlos Saura"
+    ],
+    "notesParChoix": {
+      "Pedro Almodóvar": "No dirigió «Mar adentro», aunque también ganó ese Óscar («Todo sobre mi madre», 2000).",
+      "Guillermo del Toro": "Director mexicano: «El laberinto del fauno» fue nominada a ese Óscar en 2007, sin ganarlo.",
+      "Carlos Saura": "Reconocido director español, nominado tres veces a ese Óscar, pero nunca ganador."
+    },
+    "explication": "«Mar adentro» (2004) narra la lucha de Ramón Sampedro por el derecho a morir con dignidad. Nacido en Santiago de Chile en 1972 y criado en Madrid, Alejandro Amenábar es un cineasta hispanochileno.\n\nFuente: https://fr.wikipedia.org/wiki/Alejandro_Amenábar",
+    "astuce": "AMenábar: lee al revés su AM y empieza el MAr de «Mar adentro»."
+  },
+  {
+    "id": "8dc31d61-00d5-4b65-8df0-f33c198e5af1",
+    "statut": "traduite",
+    "enonce": "¿Qué director ganó el Óscar al mejor director en 2018 por «La forma del agua», que mezcla romance y criatura fantástica?",
+    "reponse": "Guillermo del Toro",
+    "choix": [
+      "Guillermo del Toro",
+      "Alfonso Cuarón",
+      "Alejandro González Iñárritu",
+      "Denis Villeneuve"
+    ],
+    "notesParChoix": {
+      "Alfonso Cuarón": "También mexicano, recibió este Óscar en 2014 («Gravity») y en 2019 («Roma»).",
+      "Alejandro González Iñárritu": "También mexicano, premiado dos años seguidos: 2015 («Birdman») y 2016 («The Revenant»).",
+      "Denis Villeneuve": "El quebequés solo ha sido nominado una vez, en 2017, por «La llegada», sin ganar."
+    },
+    "explication": "Fascinado por los monstruos desde la infancia, el mexicano Guillermo del Toro recibió además por esta película el León de Oro en Venecia y el Óscar a la mejor película. Sus amigos y compatriotas Alfonso Cuarón y Alejandro González Iñárritu también ganaron este Óscar, en otros años.\n\nFuente: https://fr.wikipedia.org/wiki/Guillermo_del_Toro",
+    "astuce": "Del TORO: la criatura ya está en el nombre del cineasta."
+  },
+  {
+    "id": "b02254af-24fb-44cf-812c-636358695edb",
+    "statut": "traduite",
+    "enonce": "¿Qué director ganó el Gran Premio del Festival de Cannes en 2018 y luego el Óscar al mejor guion adaptado en 2019 por «BlacKkKlansman»?",
+    "reponse": "Spike Lee",
+    "choix": [
+      "Spike Lee",
+      "John Singleton",
+      "Steve McQueen",
+      "Barry Jenkins"
+    ],
+    "notesParChoix": {
+      "John Singleton": "Director afroamericano de «Boyz n the Hood» (1991), nominado por ella a los Óscar de mejor director y mejor guion original.",
+      "Steve McQueen": "Director británico, premiado por «12 Years a Slave», no por este guion.",
+      "Barry Jenkins": "Director de «Moonlight»; en 2019 competía por el mismo Óscar de guion adaptado con «If Beale Street Could Talk»."
+    },
+    "explication": "«BlacKkKlansman» valió a Spike Lee el Gran Premio en Cannes en 2018 y, en 2019, su primer Óscar competitivo (mejor guion adaptado, compartido con sus tres coguionistas): hasta entonces solo tenía uno honorífico.\n\nFuente: https://fr.wikipedia.org/wiki/Spike_Lee",
+    "astuce": "El protagonista es hijo de Denzel Washington, el Malcolm X de Spike Lee."
+  },
+  {
+    "id": "43f068dd-bc3e-4756-804c-2dc29e3cf38f",
+    "statut": "traduite",
+    "enonce": "¿Qué director recibió el Gran Premio del Festival de Cannes 2025 por un drama familiar que después ganó el Óscar a la mejor película internacional?",
+    "reponse": "Joachim Trier",
+    "choix": [
+      "Joachim Trier",
+      "Ruben Östlund",
+      "Lars von Trier",
+      "Thomas Vinterberg"
+    ],
+    "notesParChoix": {
+      "Ruben Östlund": "Director sueco, dos Palmas de Oro («The Square» en 2017, «El triángulo de la tristeza» en 2022), pero no el Gran Premio 2025.",
+      "Lars von Trier": "Director danés, pariente lejano de Joachim Trier: sí tuvo el Gran Premio en Cannes, pero en 1996, por «Breaking the Waves».",
+      "Thomas Vinterberg": "Director danés, cofundador del Dogma 95: sí ganó el Óscar a mejor película internacional, pero en 2021, con «Another Round»."
+    },
+    "explication": "Joachim Trier recibió el Gran Premio en Cannes 2025 por «Valor sentimental», que después ganó el Óscar a la mejor película internacional en 2026 para Noruega.\n\nFuente: https://fr.wikipedia.org/wiki/Valeur_sentimentale",
+    "astuce": "Lars Trier se añadió él mismo el «von»; Joachim Trier, el noruego, no lo tiene."
+  },
+  {
+    "id": "18ccd058-5154-4177-b262-41d5a8e10de0",
+    "statut": "traduite",
+    "enonce": "¿Qué director alemán ganó la Palma de Oro en Cannes 1984 por «París, Texas», road movie rodada en Estados Unidos y protagonizada por Harry Dean Stanton?",
+    "reponse": "Wim Wenders",
+    "choix": [
+      "Wim Wenders",
+      "Rainer Werner Fassbinder",
+      "Werner Herzog",
+      "Volker Schlöndorff"
+    ],
+    "notesParChoix": {
+      "Rainer Werner Fassbinder": "Prolífico director alemán muerto en 1982, antes del estreno de «París, Texas».",
+      "Werner Herzog": "Director alemán de «Aguirre» y «Fitzcarraldo», no autor de «París, Texas».",
+      "Volker Schlöndorff": "Director alemán de «El tambor de hojalata», Palma de Oro 1979, pero no de «París, Texas»."
+    },
+    "explication": "Wim Wenders ganó la Palma de Oro 1984 por «París, Texas», road movie melancólica rodada en Estados Unidos con Harry Dean Stanton y Nastassja Kinski. Incluso bautizó Road Movies a su productora, coproductora de la película.\n\nFuente: https://fr.wikipedia.org/wiki/Paris,_Texas",
+    "astuce": "En WENDERS suena «wander», vagar en inglés: el cineasta de la road movie."
+  },
+  {
+    "id": "416117b3-da01-4d9f-b7e4-5fda378800cd",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense realizó «La naranja mecánica», «El resplandor» y «Full Metal Jacket»?",
+    "reponse": "Stanley Kubrick",
+    "choix": [
+      "Stanley Kubrick",
+      "Steven Spielberg",
+      "David Fincher",
+      "Martin Scorsese"
+    ],
+    "notesParChoix": {
+      "Steven Spielberg": "Director de «Tiburón» y «E.T.»; rodó «A.I. Inteligencia artificial» (2001), un proyecto que Kubrick había acariciado largo tiempo.",
+      "David Fincher": "Director de «Seven» (1995) y «Fight Club» (1999), nacido en 1962: tenía nueve años cuando se estrenó «La naranja mecánica».",
+      "Martin Scorsese": "Director de «Taxi Driver» y «Goodfellas», neoyorquino como Kubrick."
+    },
+    "explication": "Conocido por su perfeccionismo extremo, solía pedir varias decenas de tomas de un mismo plano; las «más de cien tomas» que se atribuyen a algunas escenas de «El resplandor», en cambio, se discuten.\n\nFuente: https://fr.wikipedia.org/wiki/Stanley_Kubrick",
+    "astuce": null
+  },
+  {
+    "id": "9299fe60-ce58-4742-9d67-d39739b4a44f",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense ganó la Palma de Oro 1990 por «Corazón salvaje» (Wild at Heart), con Nicolas Cage y Laura Dern?",
+    "reponse": "David Lynch",
+    "choix": [
+      "David Lynch",
+      "Quentin Tarantino",
+      "David Fincher",
+      "Joel y Ethan Coen"
+    ],
+    "notesParChoix": {
+      "Quentin Tarantino": "Director estadounidense, Palma de Oro 1994 por «Pulp Fiction», no de 1990.",
+      "David Fincher": "Director estadounidense, en competición en Cannes en 2007 con «Zodiac», pero nunca ganó la Palma de Oro.",
+      "Joel y Ethan Coen": "Directores estadounidenses, Palma de Oro 1991 por «Barton Fink», no de 1990."
+    },
+    "explication": "Adaptada de una novela de Barry Gifford, esta road movie, recibida al principio con tibieza, se considera hoy un clásico y es una de las películas más famosas de Lynch.\n\nFuente: https://fr.wikipedia.org/wiki/Sailor_et_Lula",
+    "astuce": "Lula, Laura Dern y Lynch: en 1990, la Palma de Oro se escribe con L."
+  },
+  {
+    "id": "a09fb0db-7568-4ebb-aaa9-255438b4a16b",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense tiene el récord de más Óscar al mejor director ganados (cuatro)?",
+    "reponse": "John Ford",
+    "choix": [
+      "John Ford",
+      "William Wyler",
+      "Frank Capra",
+      "Billy Wilder"
+    ],
+    "notesParChoix": {
+      "William Wyler": "Ganó 3 Óscar al mejor director, por «Ben-Hur» entre otras.",
+      "Frank Capra": "Ganó 3 Óscar al mejor director en los años 1930.",
+      "Billy Wilder": "Ganó 2 Óscar al mejor director."
+    },
+    "explication": "John Ford ganó cuatro Óscar al mejor director, por «El delator» (1935), «Las uvas de la ira» (1940), «¡Qué verde era mi valle!» (1941) y «El hombre tranquilo» (1952).\n\nFuente: https://en.wikipedia.org/wiki/Academy_Award_for_Best_Director",
+    "astuce": "Como un FORD tiene cuatro ruedas, John FORD tiene cuatro Óscar de dirección."
+  },
+  {
+    "id": "60dcab89-96c2-4335-8a42-7f051022e50f",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense es conocido por sus películas no lineales y a menudo violentas, como «Pulp Fiction» y «Kill Bill»?",
+    "reponse": "Quentin Tarantino",
+    "choix": [
+      "Quentin Tarantino",
+      "Martin Scorsese",
+      "David Fincher",
+      "Oliver Stone"
+    ],
+    "notesParChoix": {
+      "Martin Scorsese": "Director estadounidense de «Taxi Driver» y «Goodfellas», a quien Tarantino cuenta entre sus modelos.",
+      "David Fincher": "Director estadounidense de «Seven» y «Fight Club», conocido sobre todo por sus thrillers psicológicos.",
+      "Oliver Stone": "Director estadounidense de «Platoon»; rodó «Asesinos natos» (1994) a partir de un guion de Tarantino."
+    },
+    "explication": "Antiguo dependiente de un videoclub, Tarantino ha creado un estilo ecléctico nutrido de referencias al cine de género asiático e italiano, mezclando diálogos brillantes y violencia gráfica estilizada.\n\nFuente: https://fr.wikipedia.org/wiki/Quentin_Tarantino",
+    "astuce": null
+  },
+  {
+    "id": "bacdde80-a3e5-4621-9c84-0c78ab3d12b3",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense es autor de «Fight Club», «Seven» y «The Social Network»?",
+    "reponse": "David Fincher",
+    "choix": [
+      "David Fincher",
+      "David Lynch",
+      "Darren Aronofsky",
+      "Christopher Nolan"
+    ],
+    "notesParChoix": {
+      "David Lynch": "Cineasta estadounidense de «Mulholland Drive» (2001) y de la serie «Twin Peaks».",
+      "Darren Aronofsky": "Director estadounidense de «Requiem for a Dream» y «Black Swan».",
+      "Christopher Nolan": "Director británico-estadounidense de «Memento», «Inception» y «Oppenheimer»."
+    },
+    "explication": "Famoso por su perfeccionismo, Fincher multiplica las tomas: más de setenta en algunas escenas de «Zodiac», para desesperación de Jake Gyllenhaal, y noventa y nueve para una escena de «The Social Network».\n\nFuente: https://fr.wikipedia.org/wiki/David_Fincher",
+    "astuce": "F de Fight Club, F de Fincher."
+  }
+]

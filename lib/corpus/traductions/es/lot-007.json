@@ -1,0 +1,809 @@
+[
+  {
+    "id": "78fdd88a-9112-4e97-a632-df3540ac1e78",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Argentina",
+    "choix": [
+      "Argentina",
+      "Grecia",
+      "Israel",
+      "Uruguay"
+    ],
+    "notesParChoix": {
+      "Grecia": "Nueve franjas azules y blancas, con cruz blanca en el cantón.",
+      "Israel": "Blanca, con dos franjas azules y la estrella de David.",
+      "Uruguay": "Nueve franjas blancas y azules, con el Sol de Mayo en el cantón."
+    },
+    "explication": "El general Manuel Belgrano la crea en Rosario a partir de los colores de la escarapela argentina. Se izó por primera vez el 27 de febrero de 1812.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Argentine ; https://en.wikipedia.org/wiki/Flag_of_Argentina",
+    "astuce": "Celeste, blanca y celeste en horizontal, con el Sol de Mayo de rostro humano al centro: Argentina."
+  },
+  {
+    "id": "f4d71f22-3ab0-4d87-b361-2e00df52e56e",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Austria",
+    "choix": [
+      "Austria",
+      "Canadá",
+      "Letonia",
+      "Perú"
+    ],
+    "notesParChoix": {
+      "Canadá": "Roja, blanca y roja, pero en vertical, con una hoja de arce.",
+      "Letonia": "Rojo carmín, cortado por una franja blanca más fina.",
+      "Perú": "Roja, blanca y roja, pero en franjas verticales."
+    },
+    "explication": "Según la leyenda, el duque Leopoldo V salió de un combate del sitio de Acre, en 1191, con la túnica blanca empapada de sangre, salvo bajo el cinturón. Su primer uso documentado es de 1230.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Autriche ; https://en.wikipedia.org/wiki/Flag_of_Austria",
+    "astuce": "Roja, blanca y roja en franjas iguales: Austria. Letonia tiene un rojo oscuro y un blanco más fino."
+  },
+  {
+    "id": "bb729ea8-3e00-4f69-97d6-c4663df863ba",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Portugal",
+    "choix": [
+      "Portugal",
+      "Sudáfrica",
+      "España",
+      "Zimbabue"
+    ],
+    "notesParChoix": {
+      "Sudáfrica": "Una Y verde bordeada de blanco y amarillo, con rojo, azul y un triángulo negro.",
+      "España": "Roja, amarilla y roja en horizontal, con el escudo junto al asta.",
+      "Zimbabue": "Franjas verdes, amarillas, rojas y negras, triángulo blanco con el ave de Zimbabue."
+    },
+    "explication": "Nacida de la revolución republicana del 5 de octubre de 1910, se hace oficial el 30 de junio de 1911. Sustituye a la bandera azul y blanca de la monarquía.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Portugal ; https://en.wikipedia.org/wiki/Flag_of_Portugal",
+    "astuce": "Verde y roja, con la esfera armilar en la unión: Portugal y su instrumento de navegantes."
+  },
+  {
+    "id": "c8b5ce9b-8deb-4aec-97ec-3adb86233b35",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Suecia",
+    "choix": [
+      "Suecia",
+      "Finlandia",
+      "Islandia",
+      "Noruega"
+    ],
+    "notesParChoix": {
+      "Finlandia": "La bandera de Finlandia: una cruz azul sobre fondo blanco.",
+      "Islandia": "La bandera de Islandia: una cruz roja bordeada de blanco sobre fondo azul.",
+      "Noruega": "La bandera de Noruega: una cruz azul bordeada de blanco sobre fondo rojo."
+    },
+    "explication": "El azul y el amarillo son los del escudo del reino, tres coronas de oro sobre campo de azur, y designan a Suecia al menos desde 1275. La forma de cruz, símbolo del cristianismo, aparece en el siglo XVI, con el rey Gustavo I Vasa.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Su%C3%A8de ; https://en.wikipedia.org/wiki/Flag_of_Sweden",
+    "astuce": "Cruz amarilla sobre azul: la cruz escandinava, con los colores del escudo del reino. Suecia."
+  },
+  {
+    "id": "3422f613-2cda-4644-9001-d6867a700e9d",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Vietnam",
+    "choix": [
+      "Vietnam",
+      "Marruecos",
+      "Somalia",
+      "República Popular China"
+    ],
+    "notesParChoix": {
+      "Marruecos": "La bandera de Marruecos: una estrella verde de cinco puntas, entrelazada, sobre fondo rojo.",
+      "Somalia": "La bandera de Somalia: una estrella blanca sobre fondo celeste.",
+      "República Popular China": "La bandera de China: una estrella amarilla grande y cuatro pequeñas sobre fondo rojo."
+    },
+    "explication": "El rojo recuerda la sangre derramada y las cinco puntas de la estrella, las grandes clases de la sociedad unidas. Ho Chi Minh la hizo emblema nacional por decreto en septiembre de 1945.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Vietnam ; https://en.wikipedia.org/wiki/Flag_of_Vietnam",
+    "astuce": "Una sola estrella amarilla grande sobre rojo: Vietnam. China tiene cinco."
+  },
+  {
+    "id": "21991dfa-f008-4d5f-8544-4a666798c5cf",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Pakistán",
+    "choix": [
+      "Pakistán",
+      "Argelia",
+      "Azerbaiyán",
+      "Bangladés"
+    ],
+    "notesParChoix": null,
+    "explication": "La Asamblea Constituyente adoptó esta bandera el 11 de agosto de 1947, tres días antes de la independencia: es la de la Liga Musulmana, con una franja blanca añadida junto al asta. La media luna representa el progreso, y la estrella, la luz y el saber. Su nombre en urdu, Parcham-e-Sitara-o-Hilal, significa «la bandera de la estrella y la media luna».",
+    "astuce": "Verde del islam, franja blanca al asta por las minorías: el Estado nacido de la partición de 1947."
+  },
+  {
+    "id": "2fbc5a92-4a64-4bcb-ba9c-b30cab866c57",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Croacia",
+    "choix": [
+      "Croacia",
+      "Rusia",
+      "Serbia",
+      "Eslovaquia"
+    ],
+    "notesParChoix": null,
+    "explication": "Las tres franjas roja, blanca y azul llevan en el centro la šahovnica, un damero de veinticinco casillas rojas y blancas, presente en las armas croatas desde fines del siglo XV. Sobre el damero, cinco pequeños escudos representan a Croacia, Dubrovnik, Dalmacia, Istria y Eslavonia. La bandera tomó esta forma en diciembre de 1990, unos meses antes de la independencia.",
+    "astuce": "El damero rojo y blanco es la camiseta de la selección croata de fútbol: Croacia."
+  },
+  {
+    "id": "4d78177c-1b70-464c-beab-1bdfed38b9fb",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Islandia",
+    "choix": [
+      "Islandia",
+      "Finlandia",
+      "Noruega",
+      "Suecia"
+    ],
+    "notesParChoix": {
+      "Finlandia": "Fondo blanco, cruz azul.",
+      "Noruega": "Fondo rojo, cruz azul bordeada de blanco.",
+      "Suecia": "Fondo azul, cruz amarilla."
+    },
+    "explication": "La ley la describe azul cielo, con cruz blanco nieve y rojo fuego. Su diseño data de 1915, bajo la corona danesa; pasó a ser la de la república el 17 de junio de 1944.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Islande ; https://en.wikipedia.org/wiki/Flag_of_Iceland",
+    "astuce": "Cruz roja bordeada de blanco sobre azul: los colores noruegos, invertidos. Islandia."
+  },
+  {
+    "id": "aacfb30d-6758-46fa-8d71-192c49deadf4",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Chequia",
+    "choix": [
+      "Chequia",
+      "Croacia",
+      "Estonia",
+      "Islandia"
+    ],
+    "notesParChoix": {
+      "Croacia": "La bandera de Croacia: roja, blanca y azul en franjas horizontales, con un escudo ajedrezado.",
+      "Estonia": "La bandera de Estonia: tres franjas horizontales, azul, negra y blanca.",
+      "Islandia": "La bandera de Islandia: una cruz roja bordeada de blanco sobre fondo azul."
+    },
+    "explication": "El blanco y el rojo son los colores de Bohemia; la cuña azul, adoptada el 30 de marzo de 1920, la convirtió en la bandera de Checoslovaquia. Al desaparecer esta, Chequia la conservó.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Tch%C3%A9quie ; https://en.wikipedia.org/wiki/Flag_of_the_Czech_Republic",
+    "astuce": "Blanca sobre roja, con cuña azul al asta: Chequia. Sin la cuña, sería Polonia."
+  },
+  {
+    "id": "befba5e1-f939-4281-9698-fbd76ffd3a5e",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Georgia",
+    "choix": [
+      "Georgia",
+      "Dominica",
+      "Grecia",
+      "Suiza"
+    ],
+    "notesParChoix": {
+      "Dominica": "Fondo verde, cruz amarilla, negra y blanca y un loro en un disco rojo.",
+      "Grecia": "Nueve franjas azules y blancas, con cruz blanca en el cantón.",
+      "Suiza": "Una cruz blanca sobre un cuadrado rojo."
+    },
+    "explication": "Se la llama la «bandera de las cinco cruces»; su modelo se remonta a la Edad Media. Símbolo de la revolución de las Rosas, volvió a ser la bandera nacional en enero de 2004.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Géorgie ; https://en.wikipedia.org/wiki/Flag_of_Georgia_(country)",
+    "astuce": "Una gran cruz de san Jorge y cuatro cruces de Bolnisi, rojas sobre blanco: Georgia."
+  },
+  {
+    "id": "0c68a844-74be-4940-b028-90a7fd18e101",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Etiopía",
+    "choix": [
+      "Etiopía",
+      "Bolivia",
+      "Ghana",
+      "Lituania"
+    ],
+    "notesParChoix": null,
+    "explication": "El verde, el amarillo y el rojo de Etiopía —uno de los dos únicos países de África nunca colonizados, con Liberia, dejando aparte la ocupación italiana de 1936 a 1941— pasaron a ser los colores panafricanos: Ghana los retoma al independizarse, en 1957, y muchos otros países después. El disco azul con su estrella de cinco puntas radiante se añadió en 1996; la estrella expresa la igualdad y la unidad de los pueblos del país.",
+    "astuce": "Verde arriba y estrella en disco azul: Etiopía, mientras Bolivia y Ghana ponen rojo arriba."
+  },
+  {
+    "id": "3ba36894-36b5-4d80-911c-bf3b6541364a",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Rumanía",
+    "choix": [
+      "Rumanía",
+      "Colombia",
+      "Moldavia",
+      "Venezuela"
+    ],
+    "notesParChoix": null,
+    "explication": "El azul, el amarillo y el rojo vienen de la revolución de 1848 y de la unión de los principados de Valaquia y Moldavia, que forma Rumanía en 1859. Chad usa la misma tricolor vertical, con un azul algo más oscuro, y la cuestión nunca se ha zanjado entre ambos países. En diciembre de 1989, las banderas de la revolución rumana tenían un agujero en el centro: la multitud había recortado el escudo del régimen comunista.",
+    "astuce": "Franjas verticales azul, amarilla y roja, sin nada en el centro: Rumanía; con escudo, Moldavia."
+  },
+  {
+    "id": "0366ea27-f611-4c61-afeb-3933bf4ab7ac",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Bosnia y Herzegovina",
+    "choix": [
+      "Bosnia y Herzegovina",
+      "Islas Salomón",
+      "Nauru",
+      "San Vicente y las Granadinas"
+    ],
+    "notesParChoix": null,
+    "explication": "Al no haber acuerdo entre representantes bosnios, serbios y croatas, esta bandera la impuso en 1998 el Alto Representante internacional, Carlos Westendorp: evita todo símbolo propio de uno de los tres pueblos. El triángulo amarillo evoca a la vez la forma del país y sus tres pueblos constituyentes; el fondo azul y las estrellas blancas remiten a Europa. Las estrellas, alineadas a lo largo de la diagonal, están cortadas arriba y abajo: se supone que continúan sin fin.",
+    "astuce": "Triángulo amarillo, forma del país, bordeado de estrellas europeas cortadas: Bosnia y Herzegovina."
+  },
+  {
+    "id": "18647821-0f0a-40fe-bcef-082c1ab5300a",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Irlanda",
+    "choix": [
+      "Irlanda",
+      "Francia",
+      "Italia",
+      "México"
+    ],
+    "notesParChoix": null,
+    "explication": "La tricolor irlandesa pone el verde del bando católico y nacionalista junto al asta, el naranja del bando protestante, fiel a Guillermo de Orange, en el borde opuesto, y el blanco entre ambos por la paz que se espera entre ellos. Thomas Francis Meagher la presentó en 1848; solo fue la bandera del Estado con la Constitución de 1937. También se confunde con la de Costa de Marfil, que tiene las mismas franjas en orden inverso.",
+    "astuce": "Como Italia, pero la franja roja se vuelve NARANJA: verde, blanca y naranja es Irlanda."
+  },
+  {
+    "id": "774e06dc-1510-4ab8-95f1-01ae5ce98492",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Eslovaquia",
+    "choix": [
+      "Eslovaquia",
+      "Croacia",
+      "Rusia",
+      "Serbia"
+    ],
+    "notesParChoix": {
+      "Croacia": "Roja, blanca y azul, con un escudo ajedrezado rojo y blanco.",
+      "Rusia": "Las mismas franjas blanca, azul y roja, sin escudo.",
+      "Serbia": "Roja, azul y blanca, con un escudo de águila bicéfala."
+    },
+    "explication": "Sus franjas retoman los colores paneslavos, ya enarbolados en la revolución de 1848. El escudo junto al asta lo añadió en 1992 la Constitución.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Slovaquie ; https://en.wikipedia.org/wiki/Flag_of_Slovakia",
+    "astuce": "Blanca, azul y roja con escudo de doble cruz: Eslovaquia. Rusia tiene las franjas sin escudo."
+  },
+  {
+    "id": "01bd2159-6061-4ffa-b1d4-4ba6c770d95c",
+    "statut": "traduite",
+    "enonce": "¿Qué país de Centroamérica está atravesado por un gran canal interoceánico, terminado en 1914, que une el Atlántico con el Pacífico?",
+    "reponse": "Panamá",
+    "choix": [
+      "Panamá",
+      "Costa Rica",
+      "Nicaragua",
+      "Honduras"
+    ],
+    "notesParChoix": null,
+    "explication": "Este canal ahorra a los barcos un rodeo de varias semanas por el cabo de Hornos, en la punta sur de Sudamérica; Estados Unidos conservó su control hasta 1999, cuando lo devolvió por completo a Panamá.\n\nFuente: https://fr.wikipedia.org/wiki/Canal_de_Panama",
+    "astuce": "«A man, a plan, a canal: Panama»: el palíndromo se lee en ambos sentidos, como el canal."
+  },
+  {
+    "id": "1a4c3edc-1ad6-439d-948d-bcd0db795b61",
+    "statut": "traduite",
+    "enonce": "¿Qué país de Sudamérica tiene una capital totalmente planificada y construida en los años 1950-60, en el interior y no en la costa?",
+    "reponse": "Brasil",
+    "choix": [
+      "Brasil",
+      "Argentina",
+      "Chile",
+      "Colombia"
+    ],
+    "notesParChoix": null,
+    "explication": "Brasilia reemplazó a Río de Janeiro como capital en 1960, diseñada por el urbanista Lúcio Costa —en planta de cruz, a menudo comparada con un avión— y el arquitecto Oscar Niemeyer, para impulsar el desarrollo del interior del país.\n\nFuente: https://fr.wikipedia.org/wiki/Bras%C3%ADlia",
+    "astuce": "BRASilia, la capital trazada tierra adentro, lleva el nombre de su país: BRASil."
+  },
+  {
+    "id": "fe9ff3c7-90be-4c69-a6cf-b7e3c140b52f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país más poblado de todos los que no tienen salida al mar?",
+    "reponse": "Etiopía",
+    "choix": [
+      "Etiopía",
+      "Uganda",
+      "Afganistán",
+      "Nepal"
+    ],
+    "notesParChoix": {
+      "Uganda": "También sin salida al mar, pero con menos de la mitad de población.",
+      "Afganistán": "También sin litoral, pero mucho menos poblado.",
+      "Nepal": "También sin litoral, pero con unas cuatro veces menos habitantes."
+    },
+    "explication": "Perdió toda su costa en el mar Rojo en 1993, cuando Eritrea se independizó.\n\nFuente: https://fr.wikipedia.org/wiki/Pays_sans_littoral",
+    "astuce": "Etiopía: más de 120 millones de habitantes, casi dos Francias, y ni un metro de costa."
+  },
+  {
+    "id": "3dbda568-c48b-479d-9993-4c8f31dd2d92",
+    "statut": "traduite",
+    "enonce": "¿Cuántos aminoácidos estándar especifica directamente el código genético?",
+    "reponse": "20",
+    "choix": [
+      "20",
+      "22",
+      "16",
+      "64"
+    ],
+    "notesParChoix": {
+      "22": "Es el número de aminoácidos proteinogénicos: a los 20 estándar se suman la selenocisteína y la pirrolisina, insertadas recodificando un codón de parada, o sea, no directamente.",
+      "16": "16 = 4², el número de «palabras» de dos nucleótidos: demasiado pocas para 20 aminoácidos; los codones tienen tres.",
+      "64": "Es el número total de codones posibles (4³), no el de aminoácidos que codifican."
+    },
+    "explication": "El código genético especifica directamente 20 aminoácidos estándar, usados universalmente para sintetizar proteínas en todos los seres vivos conocidos.\n\nFuente: https://fr.wikipedia.org/wiki/Acide_aminé",
+    "astuce": "20 aminoácidos estándar: uno por cada dedo de manos y pies, ni uno más."
+  },
+  {
+    "id": "e1ae6a3e-3ca1-41db-aebe-505904086af9",
+    "statut": "traduite",
+    "enonce": "¿Cuántas grandes extinciones masivas se reconocen generalmente en la historia de la Tierra, contando la que acabó con los dinosaurios no avianos?",
+    "reponse": "5",
+    "choix": [
+      "5",
+      "3",
+      "10",
+      "2"
+    ],
+    "notesParChoix": {
+      "3": "Subestima la cifra reconocida: los «Big Five» son cinco grandes eventos, no tres.",
+      "10": "Sobrestima mucho: solo cinco eventos alcanzan la categoría de gran extinción masiva reconocida.",
+      "2": "Muy por debajo de la cifra de los paleontólogos, que cuentan cinco grandes."
+    },
+    "explication": "La paleontología suele reconocer cinco grandes extinciones masivas en la historia de la Tierra, desde el Ordovícico-Silúrico (~445 Ma) hasta el Cretácico-Paleógeno (~66 Ma, extinción de los dinosaurios no avianos).\n\nFuente: https://fr.wikipedia.org/wiki/Extinction_massive",
+    "astuce": "Se les apoda los «Big FIVE»: five es cinco en inglés."
+  },
+  {
+    "id": "b7cecabf-db19-4398-b902-295f1da51ac4",
+    "statut": "traduite",
+    "enonce": "¿Cuántos brazos y tentáculos tiene en total un calamar?",
+    "reponse": "10: 8 brazos y 2 tentáculos",
+    "choix": [
+      "10: 8 brazos y 2 tentáculos",
+      "8: 8 brazos, como el pulpo",
+      "6: 4 brazos y 2 tentáculos",
+      "12: 10 brazos y 2 tentáculos"
+    ],
+    "notesParChoix": {
+      "8: 8 brazos, como el pulpo": "Olvida los dos tentáculos propios del calamar; es el pulpo el que solo tiene ocho brazos.",
+      "6: 4 brazos y 2 tentáculos": "Subestima los brazos del calamar, que tiene ocho, no cuatro.",
+      "12: 10 brazos y 2 tentáculos": "Sobrestima: los diez apéndices del calamar ya incluyen sus dos tentáculos."
+    },
+    "explication": "El calamar tiene ocho brazos que trabajan por pares y dos largos tentáculos retráctiles terminados en «mazas»; el pulpo, en cambio, solo tiene ocho brazos y ningún tentáculo.\n\nFuente: https://fr.wikipedia.org/wiki/Calmar",
+    "astuce": "Calamar DECÁpodo, pulpo OCTÓpodo: diez apéndices contra ocho, como DECAtlón y OCTÓgono."
+  },
+  {
+    "id": "44d0fd6e-a2e8-4eb0-9356-f80057c4d1c4",
+    "statut": "traduite",
+    "enonce": "¿Cuántas cavidades tiene el corazón de un anfibio como la rana?",
+    "reponse": "3 (dos aurículas, un ventrículo)",
+    "choix": [
+      "3 (dos aurículas, un ventrículo)",
+      "2 (una aurícula, un ventrículo)",
+      "4 (dos aurículas, dos ventrículos)",
+      "1 (una sola cavidad)"
+    ],
+    "notesParChoix": {
+      "2 (una aurícula, un ventrículo)": "Es el corazón de los peces, de una sola aurícula; los anfibios tienen dos, para un solo ventrículo.",
+      "4 (dos aurículas, dos ventrículos)": "Es el corazón de mamíferos, aves y cocodrilos; en los anfibios, el ventrículo sigue siendo único.",
+      "1 (una sola cavidad)": "Subestima mucho: hasta el corazón de los peces, el más simple de los vertebrados, tiene dos cavidades."
+    },
+    "explication": "Los anfibios tienen un corazón con dos aurículas pero un solo ventrículo sin tabique, lo que mezcla en parte la sangre oxigenada y la desoxigenada: una circulación doble pero incompleta, a medio camino entre peces y mamíferos.\n\nFuente: https://fr.wikipedia.org/wiki/Cœur",
+    "astuce": "Pez 2, rana 3, humano 4: entre agua y tierra, la rana tiene un corazón intermedio."
+  },
+  {
+    "id": "3dcce270-a3c7-49be-8050-302f01e0eea6",
+    "statut": "traduite",
+    "enonce": "¿Cuántas cavidades principales tiene el corazón de un pez (como la trucha)?",
+    "reponse": "2 (una aurícula, un ventrículo)",
+    "choix": [
+      "2 (una aurícula, un ventrículo)",
+      "3 (dos aurículas, un ventrículo)",
+      "4 (dos aurículas, dos ventrículos)",
+      "1 (una sola cavidad)"
+    ],
+    "notesParChoix": {
+      "3 (dos aurículas, un ventrículo)": "Es la configuración de los anfibios y la mayoría de los reptiles, no de los peces.",
+      "4 (dos aurículas, dos ventrículos)": "Es la de mamíferos, aves y cocodrilos. Las cuatro cámaras que a veces se atribuyen a los peces van en fila (seno venoso, aurícula, ventrículo, cono arterial), sin dos aurículas ni dos ventrículos.",
+      "1 (una sola cavidad)": "El corazón de los peces sí tiene dos cavidades distintas, una aurícula y un ventrículo."
+    },
+    "explication": "El corazón de los peces es el más simple de los vertebrados: solo tiene dos cavidades principales, una aurícula y un ventrículo, y bombea sangre pobre en oxígeno directamente a las branquias para reoxigenarla. El seno venoso previo a la aurícula y la cámara de salida tras el ventrículo a veces se cuentan como cámaras, de ahí los corazones descritos con tres o cuatro, siempre en fila.\n\nFuente: https://fr.wikipedia.org/wiki/Cœur",
+    "astuce": "Al salir del agua, se gana una cavidad en cada escalón: pez 2, rana 3, humano 4."
+  },
+  {
+    "id": "2f9553ef-07e7-48d4-acca-cfd028e46953",
+    "statut": "traduite",
+    "enonce": "¿Cuántas células hijas, y de qué tipo (haploides o diploides), produce una meiosis completa a partir de una célula madre diploide?",
+    "reponse": "4 células haploides",
+    "choix": [
+      "4 células haploides",
+      "2 células haploides",
+      "4 células diploides",
+      "2 células diploides"
+    ],
+    "notesParChoix": {
+      "2 células haploides": "Cuenta la mitad; la meiosis tiene dos divisiones sucesivas y produce 4 células, no 2.",
+      "4 células diploides": "Error en la ploidía; la meiosis reduce justamente a la mitad los cromosomas y da células haploides.",
+      "2 células diploides": "Describe el resultado de una mitosis, no de una meiosis."
+    },
+    "explication": "La meiosis encadena dos divisiones sucesivas a partir de una sola célula diploide y produce 4 células hijas haploides (origen de los gametos en los animales), frente a las 2 células diploides idénticas de una mitosis.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9iose",
+    "astuce": "Meiosis, del griego «disminución»: los cromosomas se reducen a la mitad, 4 células haploides."
+  },
+  {
+    "id": "647f7ed0-d230-41cf-89db-1b6e339dae3d",
+    "statut": "traduite",
+    "enonce": "¿Cuántos cromosomas tiene el núcleo de una célula humana, excluyendo óvulos y espermatozoides?",
+    "reponse": "46",
+    "choix": [
+      "46",
+      "44",
+      "48",
+      "23"
+    ],
+    "notesParChoix": {
+      "44": "Es el número de autosomas: 22 pares, sin el par de cromosomas sexuales (XX o XY).",
+      "48": "Es el de los demás grandes simios (24 pares): en el ser humano, dos cromosomas ancestrales se fusionaron en uno, el cromosoma 2.",
+      "23": "Es el número de pares, y el de óvulos y espermatozoides, que solo tienen una copia de cada cromosoma."
+    },
+    "explication": "Estos 46 cromosomas se organizan en 23 pares, la mitad heredada de cada progenitor; las células reproductoras (óvulos y espermatozoides) solo tienen 23.\n\nFuente: https://fr.wikipedia.org/wiki/Chromosome",
+    "astuce": "46 cromosomas = 23 pares de calcetines, un calcetín de cada progenitor."
+  },
+  {
+    "id": "408b8a3f-eb8c-4460-b15a-c62910aeb451",
+    "statut": "traduite",
+    "enonce": "¿Cuántos codones de parada hay en el código genético estándar?",
+    "reponse": "3 codones de parada",
+    "choix": [
+      "3 codones de parada",
+      "1 solo codón de parada",
+      "6 codones de parada",
+      "64 codones de parada"
+    ],
+    "notesParChoix": {
+      "1 solo codón de parada": "Uno solo es el codón de inicio más común, AUG; para parar, el código tiene tres.",
+      "6 codones de parada": "El doble del número real: solo tres de los 64 codones cumplen este papel.",
+      "64 codones de parada": "Es el número total de codones posibles, no el de los de parada."
+    },
+    "explication": "De los 64 codones posibles, 3 son de parada (UAA, UAG, UGA) e indican el fin de la traducción; no codifican ningún aminoácido.\n\nFuente: https://fr.wikipedia.org/wiki/Codon-stop",
+    "astuce": "Un codón para arrancar, tres para parar: ámbar, ocre y ópalo."
+  },
+  {
+    "id": "178cef95-a9fa-4560-ab8e-ae2c00d4451a",
+    "statut": "traduite",
+    "enonce": "¿Cuántos compartimentos tiene el estómago de rumiantes como la vaca?",
+    "reponse": "4 (panza, redecilla, libro, cuajar)",
+    "choix": [
+      "4 (panza, redecilla, libro, cuajar)",
+      "3 (panza, redecilla, cuajar)",
+      "2 (panza y cuajar)",
+      "5 (panza, redecilla, libro, cuajar, ciego)"
+    ],
+    "notesParChoix": {
+      "3 (panza, redecilla, cuajar)": "Omite el libro (omaso), tercer compartimento intermedio.",
+      "2 (panza y cuajar)": "Omite la redecilla y el libro, dos de los cuatro compartimentos reales.",
+      "5 (panza, redecilla, libro, cuajar, ciego)": "El ciego pertenece al intestino grueso, no al estómago, que solo tiene cuatro compartimentos."
+    },
+    "explication": "El aparato digestivo de los rumiantes tiene antes del intestino cuatro órganos distintos: rumen (panza), retículo (redecilla), omaso (libro) y abomaso (cuajar).\n\nFuente: https://fr.wikipedia.org/wiki/Rumination_(zoologie)",
+    "astuce": "Cuatro compartimentos en el estómago de la vaca, tantos como pezones en su ubre."
+  },
+  {
+    "id": "41a4dc93-5adc-4559-adc6-fb9019e53c24",
+    "statut": "traduite",
+    "enonce": "¿Cuántos cotiledones (hojas embrionarias) tiene la semilla del trigo o del maíz?",
+    "reponse": "1",
+    "choix": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "notesParChoix": {
+      "2": "Es el número de las dicotiledóneas, como la judía o el guisante; los cereales solo tienen uno.",
+      "3": "Ningún grupo de plantas con flores se caracteriza por tres cotiledones; son las coníferas las que suelen tener más de dos, hasta 24.",
+      "0": "El grano de trigo o de maíz sí tiene uno, muy transformado: el escutelo, que absorbe las reservas de la semilla."
+    },
+    "explication": "El número de cotiledones de la semilla (uno en las monocotiledóneas como el trigo o el maíz, dos en las dicotiledóneas como la judía) es uno de los criterios básicos para clasificar las plantas con flores.\n\nFuente: https://fr.wikipedia.org/wiki/Cotylédon",
+    "astuce": "Trigo y maíz son MONOcotiledóneas: mono, «un solo» cotiledón."
+  },
+  {
+    "id": "1a828407-3cb1-4ccc-86bd-60d0b4b64ca4",
+    "statut": "traduite",
+    "enonce": "¿Cuántos dientes tiene la dentadura definitiva de una persona adulta, incluidas las muelas del juicio?",
+    "reponse": "32",
+    "choix": [
+      "32",
+      "28",
+      "20",
+      "36"
+    ],
+    "notesParChoix": {
+      "28": "Es la dentadura sin las cuatro muelas del juicio, que algunas personas no tienen; completa, tiene 32.",
+      "20": "Es el número de dientes de leche infantiles, sustituidos y completados luego por los 32 definitivos.",
+      "36": "Cuatro de más: 36 dientes es la fórmula de la mayoría de los monos del Nuevo Mundo, con un premolar más por media mandíbula."
+    },
+    "explication": "La dentadura infantil tiene 20 dientes temporales, sustituidos poco a poco por los 32 de la dentadura adulta definitiva (incisivos, caninos, premolares, molares, incluidas las muelas del juicio).\n\nFuente: https://fr.wikipedia.org/wiki/Dent_(anatomie_humaine)",
+    "astuce": "La odontología numera cada cuarto de boca del 1 al 8, con la muela del juicio: 4 × 8 = 32."
+  },
+  {
+    "id": "f6c5dde6-e27a-49a3-bf6b-cb870977f2f0",
+    "statut": "traduite",
+    "enonce": "¿Cuántos genes que codifican proteínas tiene el genoma humano, según las estimaciones actuales?",
+    "reponse": "Unos 20 000",
+    "choix": [
+      "Unos 20 000",
+      "Unos 100 000",
+      "Unos 2000",
+      "Unos 200 000"
+    ],
+    "notesParChoix": {
+      "Unos 100 000": "Antigua estimación, anterior a la secuenciación completa, revisada muy a la baja desde entonces.",
+      "Unos 2000": "Demasiado pocos para codificar la diversidad conocida de proteínas humanas.",
+      "Unos 200 000": "Diez veces demasiado alta: ninguna estimación seria actual llega a esa cifra."
+    },
+    "explication": "Estimado durante mucho tiempo en unos 100 000, el número de genes que codifican proteínas en el genoma humano se revisó a la baja: las estimaciones actuales rondan los 20 000.\n\nFuente: https://fr.wikipedia.org/wiki/Génome_humain",
+    "astuce": "Unos 20 000 genes: más o menos como el diminuto gusano C. elegans."
+  },
+  {
+    "id": "4b85c3ee-9a86-446e-a881-7f5d011e8f27",
+    "statut": "traduite",
+    "enonce": "¿Cuántos pares de alas tiene una abeja?",
+    "reponse": "2 pares (4 alas)",
+    "choix": [
+      "2 pares (4 alas)",
+      "1 par (2 alas)",
+      "3 pares (6 alas)",
+      "4 pares (8 alas)"
+    ],
+    "notesParChoix": {
+      "1 par (2 alas)": "Es el número de alas de las moscas y otros dípteros, no de las abejas (himenópteros).",
+      "3 pares (6 alas)": "Sobrestima; ningún insecto alado común tiene tres pares de alas funcionales.",
+      "4 pares (8 alas)": "Ningún insecto tiene tantas: las alas solo nacen en el segundo y tercer segmento del tórax."
+    },
+    "explication": "Las cuatro alas de la abeja, unidas de dos en dos por pequeños ganchos (hámulos), la distinguen de las moscas, que solo tienen un par.\n\nFuente: https://fr.wikipedia.org/wiki/Abeille",
+    "astuce": "La mosca es DÍPTERA, «dos alas» en griego; la abeja tiene el doble: 2 pares."
+  },
+  {
+    "id": "305bdd46-0414-472d-b132-d55c4e4aabae",
+    "statut": "traduite",
+    "enonce": "¿Cuántos pares de glándulas salivales principales tiene el ser humano?",
+    "reponse": "3 (parótidas, submandibulares, sublinguales)",
+    "choix": [
+      "3 (parótidas, submandibulares, sublinguales)",
+      "2 (parótidas, submandibulares)",
+      "4, contando las glándulas linguales",
+      "Solo 1 par"
+    ],
+    "notesParChoix": {
+      "2 (parótidas, submandibulares)": "Omite las glándulas sublinguales, tercer par de glándulas salivales principales.",
+      "4, contando las glándulas linguales": "Añade por error un cuarto par; solo tres pares se consideran glándulas salivales principales.",
+      "Solo 1 par": "Subestima mucho; las glándulas salivales principales forman tres pares distintos."
+    },
+    "explication": "Los tres pares de glándulas salivales principales son las parótidas (las más grandes, delante de las orejas), las submandibulares y las sublinguales, además de cientos de glándulas salivales menores.\n\nFuente: https://fr.wikipedia.org/wiki/Glande_salivaire",
+    "astuce": "Junto al OÍDO, bajo la MANDÍBULA, bajo la LENGUA: tres vecinas, tres pares de glándulas."
+  },
+  {
+    "id": "eedfee4f-a283-438e-9e6b-7f33e6af92c2",
+    "statut": "traduite",
+    "enonce": "¿Cuántos pares de patas tiene la mayoría de los segmentos del cuerpo de los diplópodos (milpiés)?",
+    "reponse": "2 pares por segmento",
+    "choix": [
+      "2 pares por segmento",
+      "1 par por segmento",
+      "3 pares por segmento",
+      "4 pares por segmento"
+    ],
+    "notesParChoix": {
+      "1 par por segmento": "Es la cuenta de los quilópodos (ciempiés), y en los diplópodos solo la de los primeros segmentos.",
+      "3 pares por segmento": "Sobrestima; el propio nombre «diplópodo» indica dos pares, no tres.",
+      "4 pares por segmento": "Sobrestima mucho las patas por segmento de los diplópodos."
+    },
+    "explication": "Solo los primeros segmentos son la excepción; los siguientes, fruto de la fusión de dos segmentos, llevan cada uno dos pares de patas.\n\nFuente: https://fr.wikipedia.org/wiki/Diplopoda",
+    "astuce": "DIPLÓpodo, como DIPLOpía, la visión doble: patas por duplicado, dos pares por segmento."
+  },
+  {
+    "id": "52d9c361-540b-4dd1-bcaa-514226f9b3fc",
+    "statut": "traduite",
+    "enonce": "¿Cuántos pares de «corazones» (arcos aórticos pulsátiles) tiene una lombriz de tierra, según la especie?",
+    "reponse": "Entre 5 y 7 pares",
+    "choix": [
+      "Entre 5 y 7 pares",
+      "Exactamente 1 par",
+      "Entre 15 y 20 pares",
+      "Ninguno: su sangre circula sin ningún órgano pulsátil"
+    ],
+    "notesParChoix": {
+      "Exactamente 1 par": "Subestima mucho: la lombriz tiene varios pares, agrupados en la parte delantera, en torno al esófago.",
+      "Entre 15 y 20 pares": "Sobrestima mucho el número real de arcos aórticos pulsátiles de la lombriz.",
+      "Ninguno: su sangre circula sin ningún órgano pulsátil": "Inexacto; la lombriz tiene un sistema circulatorio cerrado, con un vaso dorsal contráctil y arcos aórticos pulsátiles."
+    },
+    "explication": "Estos arcos aórticos laterales impulsan la sangre del vaso dorsal contráctil al vaso ventral, en un sistema circulatorio cerrado.\n\nFuente: https://fr.wikipedia.org/wiki/Lumbricina",
+    "astuce": "La lombriz tiene corazones de sobra: entre 5 y 7 pares, como una familia numerosa."
+  },
+  {
+    "id": "a2bc4f75-bb82-4ebd-ac25-2fff309ac0b0",
+    "statut": "traduite",
+    "enonce": "¿Cuántas patas tiene un insecto adulto típico?",
+    "reponse": "6 (tres pares)",
+    "choix": [
+      "6 (tres pares)",
+      "8 (cuatro pares)",
+      "4 (dos pares)",
+      "10 (cinco pares)"
+    ],
+    "notesParChoix": {
+      "8 (cuatro pares)": "Es el número de patas de los arácnidos (arañas, escorpiones...), no de los insectos.",
+      "4 (dos pares)": "Subestima las patas del tórax de un insecto.",
+      "10 (cinco pares)": "Sobrestima; ningún insecto adulto tiene cinco pares de patas locomotoras."
+    },
+    "explication": "El tórax de un insecto lleva tres pares de patas articuladas, seis en total: un número común a todos los hexápodos, que distingue a los insectos de los arácnidos.\n\nFuente: https://fr.wikipedia.org/wiki/Insecte",
+    "astuce": "HEXÁpodo: hexa es seis en griego, como las seis patas del insecto."
+  },
+  {
+    "id": "16e498cd-b9f7-4714-b50b-c675c5fe39b5",
+    "statut": "traduite",
+    "enonce": "¿Cuántas patas tiene una araña adulta?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "6",
+      "10",
+      "4"
+    ],
+    "notesParChoix": {
+      "6": "Es el número de patas de los insectos; los arácnidos, como la araña, tienen dos más.",
+      "10": "Es el número de patas de ciertos crustáceos como el cangrejo, no de las arañas.",
+      "4": "Es solo el número de pares de patas de la araña, no el total."
+    },
+    "explication": "Las arañas, como casi todos los arácnidos, tienen cuatro pares de patas locomotoras, ocho en total: un rasgo que las distingue de los insectos, que solo tienen seis.\n\nFuente: https://fr.wikipedia.org/wiki/Araneae",
+    "astuce": "Cuatro patas a cada lado de la araña, como dos manos sin pulgares: 8."
+  },
+  {
+    "id": "2ff5802a-e563-4047-97ef-145ff6084c94",
+    "statut": "traduite",
+    "enonce": "¿Cuántas patas, pinzas incluidas, tiene un cangrejo típico?",
+    "reponse": "10",
+    "choix": [
+      "10",
+      "8",
+      "6",
+      "12"
+    ],
+    "notesParChoix": {
+      "8": "Es el número de patas para caminar, sin las pinzas; también es el de las arañas.",
+      "6": "Es el número de patas de los insectos.",
+      "12": "Un par de más: el cangrejo tiene cinco, pinzas incluidas."
+    },
+    "explication": "El cangrejo tiene cinco pares de patas, el primero de los cuales forma las pinzas. En los «falsos cangrejos» (Anomura), como el cangrejo de los cocoteros, el quinto par está atrofiado y sirve para limpiar las branquias.\n\nFuente: https://fr.wikipedia.org/wiki/Crabe",
+    "astuce": "El cangrejo es un DECÁpodo: DECA, diez, como en DECAtlón."
+  },
+  {
+    "id": "25de2fb2-3255-4f6b-8da1-200dc3d7d75b",
+    "statut": "traduite",
+    "enonce": "¿Cuántos sabores básicos reconoce en general la fisiología del gusto?",
+    "reponse": "5 (dulce, salado, ácido, amargo, umami)",
+    "choix": [
+      "5 (dulce, salado, ácido, amargo, umami)",
+      "4 (dulce, salado, ácido, amargo)",
+      "6, contando el picante",
+      "3 (dulce, salado, amargo)"
+    ],
+    "notesParChoix": {
+      "4 (dulce, salado, ácido, amargo)": "Omite el umami, quinto sabor básico identificado en 1908 por Kikunae Ikeda.",
+      "6, contando el picante": "El picante es una sensación térmica/dolorosa (receptores de capsaicina), no un sabor en sentido estricto.",
+      "3 (dulce, salado, amargo)": "Omite el ácido y el umami, dos de los cinco sabores básicos reconocidos."
+    },
+    "explication": "El umami, identificado en 1908 por Kikunae Ikeda en un caldo de algas, se suma a los cuatro sabores clásicos para formar los cinco sabores básicos reconocidos; a veces se propone la grasa («oleogustus») como sexto, sin consenso.\n\nFuente: https://fr.wikipedia.org/wiki/Goût",
+    "astuce": "Los sabores se cuentan con una mano: dulce, salado, ácido, amargo… y el pulgar para el umami."
+  },
+  {
+    "id": "f696af7c-8feb-4d44-be8e-b3761eccd2c3",
+    "statut": "traduite",
+    "enonce": "¿Cuántas vértebras cervicales tiene una jirafa?",
+    "reponse": "7",
+    "choix": [
+      "7",
+      "14",
+      "19",
+      "9"
+    ],
+    "notesParChoix": {
+      "14": "El doble que el ser humano: el largo cuello de la jirafa viene de vértebras más largas, no más numerosas.",
+      "19": "Muy exagerado; ningún mamífero terrestre común llega a ese número de cervicales.",
+      "9": "Algo exagerado; la jirafa tiene 7, como casi todos los mamíferos."
+    },
+    "explication": "Pese a su largo cuello, la jirafa tiene 7 vértebras cervicales, como casi todos los mamíferos; cada una es simplemente mucho más larga (más de 25 cm).\n\nFuente: https://fr.wikipedia.org/wiki/Girafe",
+    "astuce": "Siete, como tú: tu cuello tiene tantas vértebras como el de la jirafa."
+  },
+  {
+    "id": "10ef7e49-8228-4af2-939a-a6d56aff33b4",
+    "statut": "traduite",
+    "enonce": "¿Cuántas vértebras suele tener la columna vertebral humana, contando una a una las que se sueldan para formar el sacro y el cóccix?",
+    "reponse": "33",
+    "choix": [
+      "33",
+      "26",
+      "24",
+      "37"
+    ],
+    "notesParChoix": {
+      "26": "Es el número de huesos distintos de la columna adulta: 24 vértebras libres más el sacro y el cóccix, contados como uno cada uno.",
+      "24": "Es solo el número de vértebras móviles (cervicales + torácicas + lumbares), sin sacro ni cóccix.",
+      "37": "Demasiado: de una persona a otra, la cuenta rara vez se aleja en más de una vértebra de 33, sobre todo en el cóccix."
+    },
+    "explication": "7 cervicales, 12 torácicas, 5 lumbares, 5 sacras soldadas en el sacro y, lo más habitual, 4 coccígeas soldadas en el cóccix: 33 en total. El cóccix a veces tiene 3 o 5, de ahí columnas de 32 o 34 vértebras.\n\nFuente: https://en.wikipedia.org/wiki/Spinal_column",
+    "astuce": "«¡Diga 33!»: como si el médico que te palpa la espalda contara tus vértebras."
+  },
+  {
+    "id": "32707bef-1b0b-4198-afbc-d439bb955b36",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la afección por falta de hierro —una de las carencias nutricionales más extendidas del mundo— que provoca cansancio crónico y palidez?",
+    "reponse": "La anemia ferropénica",
+    "choix": [
+      "La anemia ferropénica",
+      "La hemocromatosis",
+      "La leucemia",
+      "La trombocitopenia"
+    ],
+    "notesParChoix": null,
+    "explication": "Como el hierro es imprescindible para fabricar hemoglobina, su falta reduce la capacidad de la sangre para transportar oxígeno a los tejidos.\n\nFuente: https://fr.wikipedia.org/wiki/An%C3%A9mie_ferriprive",
+    "astuce": "FERROpénica: ferro es hierro y penía, «pobreza» en griego: pobreza de hierro."
+  },
+  {
+    "id": "1aa6d6c5-d7d7-435b-bf8e-2433bb8a152b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la asociación simbiótica entre un hongo y las raíces de una planta, que favorece la absorción de agua y minerales?",
+    "reponse": "La micorriza",
+    "choix": [
+      "La micorriza",
+      "El liquen",
+      "El endófito",
+      "El rizobio"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta asociación beneficia a ambos socios: la planta recibe agua y minerales, y el hongo recibe a cambio azúcares de la fotosíntesis.\n\nFuente: https://fr.wikipedia.org/wiki/Mycorhize",
+    "astuce": "Micorriza es MICO, hongo, y RIZA, raíz."
+  },
+  {
+    "id": "270bb5b2-78f0-4057-8a97-08b80416c2b8",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el conjunto de microorganismos que viven en el intestino humano?",
+    "reponse": "La microbiota intestinal",
+    "choix": [
+      "La microbiota intestinal",
+      "El sistema linfático",
+      "El mesenterio",
+      "El epitelio"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta microbiota reúne decenas de billones de bacterias, con un papel clave en la digestión y la inmunidad; investigaciones recientes le atribuyen además una influencia sobre el ánimo, aún por confirmar.\n\nFuente: https://fr.wikipedia.org/wiki/Microbiote_intestinal_humain",
+    "astuce": "Microbiota, del griego mikrós, «pequeño», y bíos, «vida»: toda la vida pequeña de tu intestino."
+  },
+  {
+    "id": "f7d19af2-156b-4dd3-92da-d13d3d96fe8e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la envoltura que rodea toda célula viva y controla el intercambio de materia con el medio exterior?",
+    "reponse": "La membrana plasmática",
+    "choix": [
+      "La membrana plasmática",
+      "La pared celular",
+      "El citoesqueleto",
+      "El retículo endoplasmático"
+    ],
+    "notesParChoix": null,
+    "explication": "Su doble capa de lípidos, con proteínas insertadas (el modelo del «mosaico fluido»), deja pasar selectivamente unas moléculas y bloquea otras.\n\nFuente: https://fr.wikipedia.org/wiki/Membrane_plasmique",
+    "astuce": "La membrana PLASMática envuelve el citoPLASMa."
+  },
+  {
+    "id": "7887cd18-d584-4f0e-bdab-3e4350fde0be",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la unidad básica de todo ser vivo?",
+    "reponse": "La célula",
+    "choix": [
+      "La célula",
+      "La molécula",
+      "El átomo",
+      "El tejido"
+    ],
+    "notesParChoix": {
+      "La molécula": "Un conjunto de al menos dos átomos, que no está vivo por sí mismo: una célula contiene innumerables.",
+      "El átomo": "La unidad básica de la materia, viva o no: el átomo no está vivo.",
+      "El tejido": "Un conjunto de células parecidas, nivel intermedio entre la célula y el órgano."
+    },
+    "explication": "Descubierta en 1665 por Robert Hooke al observar corcho al microscopio, la célula es la estructura más pequeña capaz de reproducirse sola: una persona adulta tiene unos 37 billones.\n\nFuente: https://fr.wikipedia.org/wiki/Cellule_(biologie)",
+    "astuce": "CÉLULA viene del latín cellula, «cuartito»: lo vivo está hecho de cuartitos."
+  }
+]

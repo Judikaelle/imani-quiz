@@ -1,0 +1,809 @@
+[
+  {
+    "id": "a3a444a4-cc99-4214-a922-c445b31e3467",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de simulación espacial, desarrollado por el estudio mexicano Squad, permite diseñar cohetes con una física orbital realista?",
+    "reponse": "Kerbal Space Program",
+    "choix": [
+      "Kerbal Space Program",
+      "Space Engineers",
+      "Elite Dangerous",
+      "No Man's Sky"
+    ],
+    "notesParChoix": {
+      "Space Engineers": "Juego de mundo abierto y construcción del estudio checo Keen Software House.",
+      "Elite Dangerous": "Simulador espacial de combate, comercio y exploración, obra de Frontier Developments y David Braben.",
+      "No Man's Sky": "Juego de ciencia ficción de mundo abierto del estudio Hello Games, lanzado en 2016."
+    },
+    "explication": "En 2014, la NASA colaboró con Squad en una actualización, «Asteroid Redirect Mission», inspirada en su propio proyecto de captura de un asteroide. Sus personajes, los Kerbals, son unos humanoides verdes, torpes y metepatas.\n\nFuente: https://fr.wikipedia.org/wiki/Kerbal_Space_Program",
+    "astuce": null
+  },
+  {
+    "id": "0ae6b97b-c5f1-4d7b-bc10-c1509fbbf680",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de estrategia en línea, desarrollado por Valve y secuela de una modificación de aficionados de Warcraft III, es uno de los pilares históricos del género MOBA?",
+    "reponse": "Dota 2",
+    "choix": [
+      "Dota 2",
+      "League of Legends",
+      "Heroes of the Storm",
+      "Smite"
+    ],
+    "notesParChoix": null,
+    "explication": "Su torneo anual, «The International», ofreció durante mucho tiempo una de las mayores bolsas de premios de toda la historia de los deportes electrónicos.\n\nFuente: https://fr.wikipedia.org/wiki/Dota_2",
+    "astuce": "El 2 de Dota 2 indica que hubo un primero: DotA, el mod de Warcraft III."
+  },
+  {
+    "id": "8e878a51-924e-4ad2-851e-3d7b0cb55b24",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de estrategia en tiempo real, lanzado en 1998, enfrenta a Terran, Zerg y Protoss en un escenario de ciencia ficción?",
+    "reponse": "StarCraft",
+    "choix": [
+      "StarCraft",
+      "Warcraft",
+      "Command & Conquer",
+      "Age of Empires"
+    ],
+    "notesParChoix": {
+      "Warcraft": "Otra saga de estrategia de Blizzard, pero de fantasía medieval (orcos y humanos), iniciada en 1994.",
+      "Command & Conquer": "Saga de estrategia de Westwood Studios, iniciada en 1995 con la guerra del Tiberio.",
+      "Age of Empires": "Estrategia histórica de Ensemble Studios (1997), de la Edad de Piedra a la Edad del Hierro."
+    },
+    "explication": "El juego de Blizzard se convirtió en un gran fenómeno cultural en Corea del Sur, donde contribuyó directamente al nacimiento de los deportes electrónicos profesionales televisados, con participantes seguidos como auténticas estrellas nacionales.\n\nFuente: https://fr.wikipedia.org/wiki/StarCraft",
+    "astuce": "WARcraft hace la guerra en tierras de fantasía; STARcraft, entre las estrellas."
+  },
+  {
+    "id": "4b8a1067-ca82-4364-9796-5f3bf948dad5",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de supervivencia y construcción en mundo abierto, desarrollado por Facepunch Studios, enfrenta a jugadores que deben aliarse o traicionarse para sobrevivir?",
+    "reponse": "Rust",
+    "choix": [
+      "Rust",
+      "ARK: Survival Evolved",
+      "DayZ",
+      "Conan Exiles"
+    ],
+    "notesParChoix": {
+      "ARK: Survival Evolved": "Juego de supervivencia de Studio Wildcard, lanzado en 2017, en un mundo poblado de dinosaurios.",
+      "DayZ": "Nació como mod de ArmA II y luego lo editó Bohemia Interactive: de hecho, Rust empezó como un clon de DayZ.",
+      "Conan Exiles": "Juego de supervivencia de Funcom (2018), en el mundo de Conan el Bárbaro."
+    },
+    "explication": "Famoso por su ambiente despiadado, donde la traición entre jugadores es moneda corriente, Rust tuvo un éxito especialmente fuerte entre los streamers: su carácter imprevisible y social se presta muy bien al directo en vídeo.\n\nFuente: https://fr.wikipedia.org/wiki/Rust_(jeu_vid%C3%A9o)",
+    "astuce": "Rust, el óxido: se nace sin ropa, con una piedra en la mano, y lo demás se arranca a otros."
+  },
+  {
+    "id": "937fcbd3-a38f-4162-a486-3c061144ad29",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de supervivencia multijugador en línea, lanzado en acceso anticipado en marzo de 2017, fue el primero en popularizar a gran escala el género «battle royale»?",
+    "reponse": "PUBG: Battlegrounds",
+    "choix": [
+      "PUBG: Battlegrounds",
+      "Fortnite",
+      "Apex Legends",
+      "Call of Duty: Warzone"
+    ],
+    "notesParChoix": {
+      "Fortnite": "Su modo Battle Royale no llega hasta septiembre de 2017, seis meses después del lanzamiento de PUBG.",
+      "Apex Legends": "Battle royale de Respawn Entertainment, lanzado en febrero de 2019.",
+      "Call of Duty: Warzone": "Battle royale de Activision, lanzado en marzo de 2020."
+    },
+    "explication": "Unas cien personas, lanzadas en paracaídas sin equipo, se enfrentan hasta que solo queda una en una zona que se va reduciendo; la idea viene de la película japonesa Battle Royale (2000), de la que el género tomó el nombre.\n\nFuente: https://fr.wikipedia.org/wiki/PUBG:_Battlegrounds",
+    "astuce": "Fortnite no abrió su battle royale hasta septiembre de 2017: PUBG llevaba seis meses de ventaja."
+  },
+  {
+    "id": "746ad5bc-465d-4b8f-9b45-3f03bfd33e32",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de disparos por equipos, desarrollado por Valve, fue uno de los primeros grandes títulos de los deportes electrónicos en torno al año 2000?",
+    "reponse": "Counter-Strike",
+    "choix": [
+      "Counter-Strike",
+      "Team Fortress",
+      "Half-Life",
+      "Day of Defeat"
+    ],
+    "notesParChoix": {
+      "Team Fortress": "Nació como mod de Quake y Valve lo retomó en 1999 como Team Fortress Classic, sin llegar a ser el juego estrella de las competiciones como Counter-Strike.",
+      "Half-Life": "Es el juego de Valve (1998) del que Counter-Strike era un mod: ante todo una aventura para una persona, no un juego por equipos.",
+      "Day of Defeat": "Otro mod de Half-Life retomado por Valve, sobre la Segunda Guerra Mundial (2001): no tuvo el peso de Counter-Strike en las competiciones."
+    },
+    "explication": "Nacido como una modificación gratuita de aficionados («mod») del juego Half-Life, Counter-Strike se hizo tan popular que Valve acabó comprando el proyecto y contratando a sus creadores voluntarios.\n\nFuente: https://fr.wikipedia.org/wiki/Counter-Strike",
+    "astuce": null
+  },
+  {
+    "id": "2d8bdaa1-1261-4a6a-878e-5def0cd1098f",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de disparos por equipos, lanzado en 2016, presenta una amplia galería de héroes con habilidades muy variadas?",
+    "reponse": "Overwatch",
+    "choix": [
+      "Overwatch",
+      "Valorant",
+      "Apex Legends",
+      "Team Fortress 2"
+    ],
+    "notesParChoix": null,
+    "explication": "A su salida se elogió la diversidad de su elenco de personajes jugables. En él se les llama héroes, mientras que Valorant habla de agentes, Apex Legends de leyendas y Team Fortress 2 de clases.\n\nFuente: https://en.wikipedia.org/wiki/Overwatch_(2016_video_game)",
+    "astuce": "Overwatch es la brigada de héroes del juego, encargada de velar por el mundo."
+  },
+  {
+    "id": "98e30080-7c68-4245-bcf2-7d934a033b02",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de disparos en primera persona de 1992, en el que se escapa de una fortaleza nazi, se considera uno de los grandes precursores del género?",
+    "reponse": "Wolfenstein 3D",
+    "choix": [
+      "Wolfenstein 3D",
+      "Duke Nukem 3D",
+      "Hexen",
+      "Rise of the Triad"
+    ],
+    "notesParChoix": {
+      "Duke Nukem 3D": "Juego de disparos de 3D Realms lanzado en 1996, algo más de dos años después de Doom.",
+      "Hexen": "Juego de disparos desarrollado por Raven Software y lanzado en 1995; id Software solo fue su editora.",
+      "Rise of the Triad": "Juego de disparos de Apogee lanzado en 1994, pensado al principio como secuela de Wolfenstein 3D."
+    },
+    "explication": "Desarrollado por id Software, se inspira en los «Castle Wolfenstein» de Muse Software (1981 y 1984); el estudio seguiría con «Doom» en 1993.\n\nFuente: https://fr.wikipedia.org/wiki/Wolfenstein_3D ; https://en.wikipedia.org/wiki/Duke_Nukem_3D ; https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
+    "astuce": "WOLF + STEIN, la «piedra del lobo»: un castillo nazi. Hexen, en cambio, quiere decir «brujas»."
+  },
+  {
+    "id": "c2dbc5da-1439-47d1-914e-06fed313aaa0",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de disparos en primera persona de 1998, desarrollado por Valve, está protagonizado por el físico Gordon Freeman tras un experimento científico que sale catastróficamente mal?",
+    "reponse": "Half-Life",
+    "choix": [
+      "Half-Life",
+      "Doom",
+      "Quake",
+      "Portal"
+    ],
+    "notesParChoix": null,
+    "explication": "A su salida se elogió su manera inédita de integrar la narración en el propio desarrollo del juego, sin cinemáticas clásicas.\n\nFuente: https://fr.wikipedia.org/wiki/Half-Life_(jeu_vid%C3%A9o)",
+    "astuce": "Half-Life es la «semivida» de la física: un título de física para un héroe físico."
+  },
+  {
+    "id": "a19e2b6c-621d-4425-b034-7d8a961c1831",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de disparos en primera persona, lanzado en 2001 por Bungie y continuado por 343 Industries, está protagonizado por el Spartan John-117, el Jefe Maestro («Master Chief»)?",
+    "reponse": "Halo",
+    "choix": [
+      "Halo",
+      "Destiny",
+      "Titanfall",
+      "Gears of War"
+    ],
+    "notesParChoix": {
+      "Destiny": "Otro juego de disparos de Bungie, pero salido en 2014 y editado por Activision.",
+      "Titanfall": "Saga de Respawn Entertainment, iniciada en 2014.",
+      "Gears of War": "Juego de disparos en tercera persona de Epic Games, salido en 2006 para Xbox 360."
+    },
+    "explication": "Halo iba a salir primero para Mac y PC: Steve Jobs lo presentó en julio de 1999 en la Macworld Expo. Microsoft compra Bungie en junio de 2000 y lo convierte en la exclusiva de lanzamiento de su primera Xbox, salida el 15 de noviembre de 2001 en Estados Unidos.\n\nFuente: https://fr.wikipedia.org/wiki/Halo:_Combat_Evolved",
+    "astuce": "Halo significa aureola: el juego transcurre en un mundo en forma de anillo que ciñe el cielo."
+  },
+  {
+    "id": "9551276e-0cd8-4c12-b7f1-f07ea18617ff",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego independiente estadounidense de construcción y supervivencia, lanzado en 2006 y actualizado durante casi dos décadas, inspiró al creador de Minecraft?",
+    "reponse": "Dwarf Fortress",
+    "choix": [
+      "Dwarf Fortress",
+      "Terraria",
+      "Roblox",
+      "Garry's Mod"
+    ],
+    "notesParChoix": {
+      "Terraria": "Salió en 2011 con Re-Logic, dos años después de Minecraft: no pudo inspirarlo.",
+      "Roblox": "Plataforma en línea de creación de juegos, abierta al público en 2006: un servicio multijugador, no un juego de supervivencia.",
+      "Garry's Mod": "Juego libre de Facepunch Studios, nacido en 2004 como mod del motor Source de Valve: se manipulan objetos sin tener que sobrevivir."
+    },
+    "explication": "Obra de los hermanos Tarn y Zach Adams, este juego de gestión de enanos, célebre por su complejidad y su austera imagen en caracteres ASCII, se distribuye gratis desde 2006; en 2022 salió en Steam una versión de pago.\n\nFuente: https://fr.wikipedia.org/wiki/Dwarf_Fortress",
+    "astuce": "Antes de MINEcraft, unos enanos mineros: DWARF Fortress, la fortaleza enana, ya excavaba montañas."
+  },
+  {
+    "id": "df70af56-2559-4e32-82ca-a2590bb3927a",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego independiente de plataformas y metroidvania, desarrollado por Team Cherry en Australia y lanzado en 2017, sigue a un pequeño insecto caballero por un reino subterráneo en ruinas?",
+    "reponse": "Hollow Knight",
+    "choix": [
+      "Hollow Knight",
+      "Ori and the Blind Forest",
+      "Axiom Verge",
+      "Blasphemous"
+    ],
+    "notesParChoix": null,
+    "explication": "Desarrollado por solo tres personas, más quien compuso la música, tras una modesta campaña de micromecenazgo, este juego se ha convertido en un gran referente del metroidvania independiente, elogiado por la inesperada amplitud de su mundo y su arte dibujado a mano.\n\nFuente: https://fr.wikipedia.org/wiki/Hollow_Knight",
+    "astuce": "Hollow Knight, el «caballero hueco»: KNIGHT significa caballero y HOLLOW, hueco."
+  },
+  {
+    "id": "fa448542-52fa-41b7-abaf-4299167b853b",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de rol japonés, lanzado en 1997, sigue al mercenario Cloud Strife en su lucha contra la organización Shinra?",
+    "reponse": "Final Fantasy VII",
+    "choix": [
+      "Final Fantasy VII",
+      "Chrono Trigger",
+      "Dragon Quest",
+      "Xenogears"
+    ],
+    "notesParChoix": null,
+    "explication": "Este juego marcó un antes y un después para el rol japonés en Occidente, sobre todo gracias a sus cinemáticas pregrabadas, espectaculares para la época, y a la impactante y muy comentada muerte de uno de sus personajes principales.\n\nFuente: https://fr.wikipedia.org/wiki/Final_Fantasy_VII",
+    "astuce": "Cloud, la nube, contra Sefirot: el VII de FINAL FANTASY, en la primera PlayStation."
+  },
+  {
+    "id": "8d38539d-d93c-4713-b039-1b46d5aa60d2",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego para móviles de tipo «match-3», lanzado en 2012, consiste en alinear caramelos del mismo color para hacerlos desaparecer?",
+    "reponse": "Candy Crush Saga",
+    "choix": [
+      "Candy Crush Saga",
+      "Bejeweled",
+      "Bubble Witch Saga",
+      "Farm Heroes Saga"
+    ],
+    "notesParChoix": {
+      "Bejeweled": "Es el modelo del género, salido en 2001 como «Diamond Mine»: en él se alinean piedras preciosas.",
+      "Bubble Witch Saga": "Otro juego de King, pero de disparar burbujas, no de alinear caramelos.",
+      "Farm Heroes Saga": "Otro juego de alinear de King, sobre los cultivos, lanzado en 2013 en Facebook y en 2014 en móviles."
+    },
+    "explication": "Su estudio, King, fue comprado por Activision Blizzard en 2016 por casi seis mil millones de dólares.\n\nFuente: https://fr.wikipedia.org/wiki/Candy_Crush_Saga",
+    "astuce": "CANDY, «caramelo», y CRUSH, «aplastar»: el nombre ya cuenta el juego."
+  },
+  {
+    "id": "5b212b6f-fed7-4bc3-bd60-1df378074a9f",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego para móviles, lanzado en 2009, consiste en catapultar pájaros para destruir las construcciones fortificadas de unos cerdos verdes?",
+    "reponse": "Angry Birds",
+    "choix": [
+      "Angry Birds",
+      "Cut the Rope",
+      "Fruit Ninja",
+      "Plants vs. Zombies"
+    ],
+    "notesParChoix": {
+      "Cut the Rope": "Juego de ingenio del estudio ZeptoLab (2010): se cortan cuerdas para que un caramelo caiga en la boca del monstruito Om Nom.",
+      "Fruit Ninja": "Juego del estudio australiano Halfbrick (2010): se cortan con el dedo las frutas lanzadas al aire, evitando las bombas.",
+      "Plants vs. Zombies": "Juego de defensa de PopCap Games (2009), salido primero en ordenador: se plantan vegetales para frenar oleadas de zombis."
+    },
+    "explication": "El juego dio lugar a una película de animación y a un enorme universo de productos derivados. Los pájaros tienen motivos para estar enfadados: los cerdos verdes les han robado los huevos.\n\nFuente: https://fr.wikipedia.org/wiki/Angry_Birds",
+    "astuce": "Angry Birds: los pájaros están enfadados, los cerdos les robaron los huevos."
+  },
+  {
+    "id": "2da7a36b-fcb2-4f26-af67-06437572a348",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego multijugador gratuito, lanzado en 2009 por Riot Games, se ha convertido en uno de los títulos de deportes electrónicos más vistos del mundo?",
+    "reponse": "League of Legends",
+    "choix": [
+      "League of Legends",
+      "Dota 2",
+      "Overwatch",
+      "Valorant"
+    ],
+    "notesParChoix": null,
+    "explication": "La final de su campeonato mundial anual se juega a veces en un estadio, como un evento deportivo tradicional: 40 000 personas en el estadio del Mundial de Seúl en 2014. League of Legends y Dota 2 descienden ambos de DotA, un mod de Warcraft III: Riot Games lanza el primero en 2009 y Valve el segundo en 2013.\n\nFuente: https://fr.wikipedia.org/wiki/League_of_Legends",
+    "astuce": null
+  },
+  {
+    "id": "8747115b-91a3-4dc8-a905-e09b95ad9c8e",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego multijugador, lanzado en 2018 pero convertido en fenómeno viral en 2020, presenta a la tripulación de una nave espacial en la que se ocultan uno o varios «impostores»?",
+    "reponse": "Among Us",
+    "choix": [
+      "Among Us",
+      "Fall Guys",
+      "Goose Goose Duck",
+      "Town of Salem"
+    ],
+    "notesParChoix": {
+      "Fall Guys": "Juego de plataformas tipo «battle royale» salido en 2020: pruebas eliminatorias, sin impostores.",
+      "Goose Goose Duck": "Juego de deducción salido en 2021, a menudo comparado con Among Us: unos gansos dan caza a unos patos.",
+      "Town of Salem": "Juego de deducción en línea salido en 2014, versión del Hombre lobo que transcurre en un pueblo, no en una nave."
+    },
+    "explication": "El juego, casi desconocido a su salida, disparó su popularidad casi dos años después gracias a los streamers.\n\nFuente: https://fr.wikipedia.org/wiki/Among_Us",
+    "astuce": "AMONG US significa «entre nosotros»: ahí es donde se esconde quien finge."
+  },
+  {
+    "id": "0d355dff-deb0-4c4a-b207-c69390ed302a",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego narrativo posapocalíptico, desarrollado por Naughty Dog y lanzado en 2013, sigue a Joel y Ellie por unos Estados Unidos arrasados por una pandemia de hongos?",
+    "reponse": "The Last of Us",
+    "choix": [
+      "The Last of Us",
+      "Days Gone",
+      "Dying Light",
+      "State of Decay"
+    ],
+    "notesParChoix": null,
+    "explication": "El hongo ficticio responsable de la infección se inspira directamente en el hongo real Ophiocordyceps unilateralis, que parasita y manipula el comportamiento de ciertas hormigas en la naturaleza.\n\nFuente: https://fr.wikipedia.org/wiki/The_Last_of_Us",
+    "astuce": "The LAST of Us: Joel y Ellie, entre los últimos humanos frente al hongo."
+  },
+  {
+    "id": "79cccb86-56c7-4200-a712-b28bc0f4e0c0",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego narrativo, desarrollado por el estudio francés Dontnod Entertainment, está protagonizado por Max Caulfield, una estudiante estadounidense capaz de retroceder en el tiempo?",
+    "reponse": "Life is Strange",
+    "choix": [
+      "Life is Strange",
+      "Beyond: Two Souls",
+      "Detroit: Become Human",
+      "Heavy Rain"
+    ],
+    "notesParChoix": {
+      "Beyond: Two Souls": "Juego narrativo de otro estudio de París (2013), donde la heroína, Jodie, está unida a un ente invisible, Aiden.",
+      "Detroit: Become Human": "Juego narrativo de otro estudio de París (2018), que sigue a tres androides en el Detroit de 2038.",
+      "Heavy Rain": "Thriller interactivo de otro estudio de París (2010), tras la pista del Asesino del origami."
+    },
+    "explication": "Publicado en cinco episodios en 2015, el juego se basa en el efecto mariposa: cada vuelta atrás de Max cambia el resto de la historia. La crítica elogió su tratamiento de temas tabú, del acoso en línea al suicidio adolescente.\n\nFuente: https://fr.wikipedia.org/wiki/Life_is_Strange",
+    "astuce": "Los otros tres son de Quantic Dream; en Dontnod, Max rebobina una vida EXTRAÑA (Strange)."
+  },
+  {
+    "id": "ee573d7d-cd68-4986-a81c-1f37b7efbb57",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego de mundo abierto sobre gánsteres ha vendido más de 200 millones de copias desde su salida en 2013?",
+    "reponse": "Grand Theft Auto V",
+    "choix": [
+      "Grand Theft Auto V",
+      "Red Dead Redemption 2",
+      "Saints Row",
+      "Watch Dogs"
+    ],
+    "notesParChoix": null,
+    "explication": "Su presupuesto, desarrollo y marketing incluidos, se calcula en más de 265 millones de dólares, lo que lo convertía a su salida en el videojuego más caro jamás producido. En junio de 2026 superaba los 230 millones de copias distribuidas.\n\nFuente: https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
+    "astuce": "Los Santos, el Los Ángeles de GTA V: tres personajes jugables, una novedad en la saga."
+  },
+  {
+    "id": "0335d567-043f-49c0-91bf-a0029cd385be",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego, lanzado en 1996 por Capcom, popularizó el género del «survival horror» con sus zombis y su mansión infestada?",
+    "reponse": "Resident Evil",
+    "choix": [
+      "Resident Evil",
+      "Silent Hill",
+      "Alone in the Dark",
+      "Dead Space"
+    ],
+    "notesParChoix": null,
+    "explication": "Aunque Alone in the Dark (1992) suele citarse como precursor del género, fue Resident Evil el que popularizó la fórmula en todo el mundo y dio origen a una de las franquicias de terror más rentables del videojuego, adaptada después al cine.\n\nFuente: https://fr.wikipedia.org/wiki/Resident_Evil",
+    "astuce": "RESIDENT EVIL es el mal (evil) que RESIDE en un lugar: aquí, una mansión infestada de zombis."
+  },
+  {
+    "id": "d5ba80b7-4ba8-4b12-81aa-424120be861f",
+    "statut": "traduite",
+    "enonce": "¿Qué videojuego, lanzado en 1996, sigue a la aventurera Lara Croft mientras explora tumbas y templos antiguos?",
+    "reponse": "Tomb Raider",
+    "choix": [
+      "Tomb Raider",
+      "Uncharted",
+      "Prince of Persia",
+      "Indiana Jones"
+    ],
+    "notesParChoix": null,
+    "explication": "Lara Croft se convierte en una de las primeras heroínas de videojuego famosas mucho más allá de la comunidad jugadora, hasta que Angelina Jolie y luego Alicia Vikander la encarnan en el cine.\n\nFuente: https://fr.wikipedia.org/wiki/Tomb_Raider_(jeu_vid%C3%A9o,_1996)",
+    "astuce": "TOMB Raider, la saqueadora de TUMBAs: el título dice el oficio de Lara Croft."
+  },
+  {
+    "id": "35d5f8f1-f801-4843-afe1-cb8dbaa44726",
+    "statut": "traduite",
+    "enonce": "¿Qué periodista y presentador creó en 2014 la gran ceremonia anual de premios del videojuego, que presenta cada mes de diciembre?",
+    "reponse": "Geoff Keighley",
+    "choix": [
+      "Geoff Keighley",
+      "Greg Miller",
+      "Jeff Gerstmann",
+      "Adam Sessler"
+    ],
+    "notesParChoix": {
+      "Greg Miller": "Presentador estadounidense salido de IGN y cofundador de Kinda Funny; ha presentado otra ceremonia, los D.I.C.E. Awards de Las Vegas.",
+      "Jeff Gerstmann": "Periodista estadounidense que pasó por GameSpot y cofundó la web Giant Bomb: no creó los Game Awards.",
+      "Adam Sessler": "Periodista y presentador estadounidense, rostro del programa X-Play en TechTV y luego G4; no fundó los Game Awards."
+    },
+    "explication": "El canadiense Geoff Keighley cubre el videojuego desde los años 1990. Tras producir los Spike Video Game Awards, lanza en 2014 su propia ceremonia, los Game Awards, que presenta desde entonces cada diciembre, y después el Summer Game Fest en 2020.\n\nFuente: https://fr.wikipedia.org/wiki/Geoff_Keighley",
+    "astuce": "Una foto de 2012, sentado entre Doritos y Mountain Dew, lo convirtió en meme: Geoff Keighley."
+  },
+  {
+    "id": "e7322f05-417a-457d-b68a-28fc3ee3fe8b",
+    "statut": "traduite",
+    "enonce": "¿Qué motor de videojuegos, desarrollado por Epic Games, usan muchísimos estudios para crear juegos en 3D, en especial por sus capacidades gráficas avanzadas?",
+    "reponse": "Unreal Engine",
+    "choix": [
+      "Unreal Engine",
+      "Unity Engine",
+      "CryEngine",
+      "Frostbite Engine"
+    ],
+    "notesParChoix": null,
+    "explication": "Su primera versión debutó en 1998 en «Unreal», el juego de disparos de Epic que dio nombre al motor.\n\nFuente: https://fr.wikipedia.org/wiki/Unreal_Engine",
+    "astuce": "Unreal, «irreal»: el motor de Epic, que también mueve su propio Fortnite."
+  },
+  {
+    "id": "c63d5998-d187-488d-9c5f-bc192712569b",
+    "statut": "traduite",
+    "enonce": "¿Qué organismo celebró el 25 de febrero de 2004 su primera ceremonia dedicada exclusivamente a los videojuegos?",
+    "reponse": "La British Academy of Film and Television Arts (BAFTA)",
+    "choix": [
+      "La British Academy of Film and Television Arts (BAFTA)",
+      "La Academy of Interactive Arts & Sciences",
+      "La Entertainment Software Association",
+      "El British Film Institute"
+    ],
+    "notesParChoix": {
+      "La Academy of Interactive Arts & Sciences": "Organismo estadounidense que entrega los D.I.C.E. Awards, no los BAFTA.",
+      "La Entertainment Software Association": "Organización responsable del E3, no de los BAFTA Games Awards.",
+      "El British Film Institute": "Otra institución cultural británica, distinta de la BAFTA."
+    },
+    "explication": "Aquella noche nacieron los BAFTA Games Awards: la academia, que ya premiaba juegos entre sus galardones de entretenimiento interactivo, pasó a dedicarles una ceremonia propia.\n\nFuente: https://fr.wikipedia.org/wiki/British_Academy_Games_Awards",
+    "astuce": "Lleva «Film and Television» en el nombre y, aun así, premia juegos: la BAFTA."
+  },
+  {
+    "id": "b7f7e1bf-0b24-438f-8d13-ae75e383776c",
+    "statut": "traduite",
+    "enonce": "¿Qué personaje de videojuego, cazarrecompensas con casco creado por Nintendo, apareció por primera vez en «Metroid» en 1986?",
+    "reponse": "Samus Aran",
+    "choix": [
+      "Samus Aran",
+      "Ridley",
+      "Kraid",
+      "Mother Brain"
+    ],
+    "notesParChoix": {
+      "Ridley": "Jefe de los piratas espaciales y jefe intermedio del primer Metroid; mató a los padres de Samus.",
+      "Kraid": "Pirata espacial, otro enemigo al que Samus se enfrenta en el primer Metroid.",
+      "Mother Brain": "Jefe final del primer Metroid, al que Samus debe vencer."
+    },
+    "explication": "Una de las grandes sorpresas del juego original era revelar, solo al final y a quienes lo terminaban más rápido, que ese cazarrecompensas con armadura era en realidad una mujer, un giro poco común para la época.\n\nFuente: https://fr.wikipedia.org/wiki/Samus_Aran",
+    "astuce": "Samus ARAN debe su nombre a Pelé, Edson ARANtes do Nascimento: la heroína, no un monstruo."
+  },
+  {
+    "id": "530b7dc7-7d86-4df8-a4d9-4435f45e8821",
+    "statut": "traduite",
+    "enonce": "¿Qué personaje ultrarrápido, estrenado en 1991 en Mega Drive, fue concebido como mascota para competir con el fontanero de Nintendo?",
+    "reponse": "Sonic",
+    "choix": [
+      "Sonic",
+      "Knuckles",
+      "Tails",
+      "Shadow"
+    ],
+    "notesParChoix": {
+      "Knuckles": "Equidna rojo aparecido en 1994 en «Sonic the Hedgehog 3»: primero rival de Sonic y luego aliado, nunca la mascota.",
+      "Tails": "Zorro de dos colas aparecido en 1992 en «Sonic the Hedgehog 2»: el compañero de Sonic, no la mascota.",
+      "Shadow": "Erizo negro aparecido en 2001 en «Sonic Adventure 2», en Dreamcast: un rival de Sonic llegado diez años después."
+    },
+    "explication": "Sega diseñó a propósito a Sonic con una actitud más rebelde y más velocidad que Mario para atraer al público adolescente, en clara oposición a la imagen más familiar de la mascota de Nintendo.\n\nFuente: https://fr.wikipedia.org/wiki/Sonic_(personnage)",
+    "astuce": "SONIC, como «supersónico»: el nombre lleva la velocidad."
+  },
+  {
+    "id": "464e455e-8af7-446c-a719-979c43c6d8bd",
+    "statut": "traduite",
+    "enonce": "¿Qué personaje, fontanero vestido de verde y hermano menor de la mascota de Nintendo, es jugable en numerosos juegos desde 1983?",
+    "reponse": "Luigi",
+    "choix": [
+      "Luigi",
+      "Wario",
+      "Toad",
+      "Bowser"
+    ],
+    "notesParChoix": {
+      "Wario": "Doble malvado y rival avaricioso de Mario, vestido de amarillo y morado, aparecido en 1992 en «Super Mario Land 2»: no es su hermano.",
+      "Toad": "Champiñón antropomorfo del Reino Champiñón, al servicio de la princesa Peach, aparecido en «Super Mario Bros.» (1985).",
+      "Bowser": "Rey de los Koopas y enemigo jurado de Mario desde «Super Mario Bros.» (1985)."
+    },
+    "explication": "Relegado durante mucho tiempo al papel de «jugador 2», a la sombra de su hermano más famoso, Luigi acabó teniendo su propia franquicia de éxito con la saga Luigi's Mansion, centrada en la caza de fantasmas.\n\nFuente: https://fr.wikipedia.org/wiki/Luigi",
+    "astuce": null
+  },
+  {
+    "id": "ab339d33-99d2-4e01-b915-4f6df6bf5e84",
+    "statut": "traduite",
+    "enonce": "¿Qué programador, que presidió Nintendo durante muchos años, había trabajado en la saga «Kirby» y en «EarthBound» antes de dirigir la empresa?",
+    "reponse": "Satoru Iwata",
+    "choix": [
+      "Satoru Iwata",
+      "Shigeru Miyamoto",
+      "Hiroshi Yamauchi",
+      "Reggie Fils-Aimé"
+    ],
+    "notesParChoix": {
+      "Shigeru Miyamoto": "Cocreador de Mario y Zelda: un diseñador de juegos, no el programador que presidió Nintendo de 2002 a 2015.",
+      "Hiroshi Yamauchi": "Presidente de Nintendo de 1949 a 2002, antecesor de Iwata: un empresario, no un programador.",
+      "Reggie Fils-Aimé": "Presidente de Nintendo of America, la filial norteamericana, de 2006 a 2019, no de Nintendo."
+    },
+    "explication": "Fue presidente de Nintendo desde 2002 hasta su prematura muerte en 2015.\n\nFuente: https://fr.wikipedia.org/wiki/Satoru_Iwata",
+    "astuce": "Presidente en su tarjeta, desarrollador en su mente, jugador en su corazón: Satoru Iwata."
+  },
+  {
+    "id": "55e94565-7383-4960-b134-867305a2a8c7",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio desarrolló Apex Legends, juego de disparos de tipo battle royale lanzado el 4 de febrero de 2019?",
+    "reponse": "Respawn Entertainment",
+    "choix": [
+      "Respawn Entertainment",
+      "Infinity Ward",
+      "Treyarch",
+      "Bungie"
+    ],
+    "notesParChoix": {
+      "Infinity Ward": "Estudio creador de Call of Duty en 2003, propiedad de Activision: sus dos fundadores, despedidos en 2010, crearon entonces Respawn.",
+      "Treyarch": "Estudio responsable de la subsaga Black Ops de Call of Duty.",
+      "Bungie": "Estudio creador de Halo y luego de Destiny, sin relación con Apex Legends."
+    },
+    "explication": "Respawn Entertainment fue fundado en 2010 por Jason West y Vince Zampella, cofundadores de Infinity Ward, el estudio de Call of Duty. Comprado por Electronic Arts en 2017, Respawn situó Apex Legends en el universo de su saga Titanfall.\n\nFuente: https://fr.wikipedia.org/wiki/Apex_Legends",
+    "astuce": "En Apex Legends se hace reaparecer a tus aliados, un «respawn»: el propio nombre del estudio."
+  },
+  {
+    "id": "515b621c-01bf-4058-bd13-1af8f9801a42",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio desarrolló Kingdom Come: Deliverance II, lanzado el 4 de febrero de 2025?",
+    "reponse": "Warhorse Studios",
+    "choix": [
+      "Warhorse Studios",
+      "Amanita Design",
+      "Bohemia Interactive",
+      "CD Projekt Red"
+    ],
+    "notesParChoix": {
+      "Amanita Design": "Estudio checo independiente conocido por Machinarium, sin relación con Kingdom Come.",
+      "Bohemia Interactive": "Estudio checo creador de ArmA y DayZ, sin relación con Kingdom Come.",
+      "CD Projekt Red": "Estudio polaco, no checo, conocido por The Witcher."
+    },
+    "explication": "Kingdom Come: Deliverance II fue desarrollado por el estudio checo Warhorse Studios y publicado por Deep Silver el 4 de febrero de 2025.\n\nFuente: https://fr.wikipedia.org/wiki/Kingdom_Come:_Deliverance_II",
+    "astuce": "Warhorse, «caballo de guerra»: nombre de corcel para el estudio de un juego medieval."
+  },
+  {
+    "id": "c8edc3a6-2fae-4945-8432-636d66577c61",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio desarrolló Slay the Spire, juego que combina construcción de mazos y rogue-like, cuya versión completa salió el 23 de enero de 2019?",
+    "reponse": "Mega Crit",
+    "choix": [
+      "Mega Crit",
+      "Motion Twin",
+      "Klei Entertainment",
+      "Team17"
+    ],
+    "notesParChoix": {
+      "Motion Twin": "Estudio francés, especializado al principio en juegos en línea.",
+      "Klei Entertainment": "Estudio canadiense conocido por Don't Starve.",
+      "Team17": "Estudio británico conocido por Worms."
+    },
+    "explication": "Antes de su versión completa, el juego había salido en acceso anticipado a finales de 2017; sus autores citan como principal inspiración el juego de cartas Dominion.\n\nFuente: https://fr.wikipedia.org/wiki/Slay_the_Spire",
+    "astuce": "Para derribar la Spire hace falta un MEGA golpe CRÍTico: Mega Crit."
+  },
+  {
+    "id": "256700b6-3576-4669-b7aa-9fa51cb179b0",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio dirigió al principio el desarrollo del remake de Resident Evil 4 (lanzado el 24 de marzo de 2023), antes de que Capcom retomara el proyecto internamente a principios de 2021?",
+    "reponse": "M-Two",
+    "choix": [
+      "M-Two",
+      "PlatinumGames",
+      "Tango Gameworks",
+      "Ninja Theory"
+    ],
+    "notesParChoix": {
+      "PlatinumGames": "Estudio japonés conocido por Bayonetta, sin relación con este remake.",
+      "Tango Gameworks": "Estudio fundado por Shinji Mikami, autor de The Evil Within.",
+      "Ninja Theory": "Estudio británico conocido por Hellblade, sin relación con Resident Evil."
+    },
+    "explication": "Según Video Games Chronicle, M-Two, estudio de Osaka dirigido por el antiguo productor de Capcom Tatsuya Minami, ex director ejecutivo de PlatinumGames, llevaba el remake desde 2018, pero su versión, demasiado fiel al original, no convenció a Capcom, que la retomó internamente a principios de 2021 con muchos miembros del equipo del remake de Resident Evil 2.\n\nFuente: https://fr.wikipedia.org/wiki/Resident_Evil_4_(jeu_vidéo,_2023) ; https://gematsu.com/2021/01/rumor-resident-evil-4-remake-overhauled-as-capcom-development-division-1-takes-over",
+    "astuce": "M-TWO suena a «me too» (yo también): según VGC, su remake quería ser fiel al original."
+  },
+  {
+    "id": "de611f48-cf09-4ccc-81d5-5f4fc9351768",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio estadounidense creó el juego de disparos en primera persona «Quake», lanzado en 1996?",
+    "reponse": "id Software",
+    "choix": [
+      "id Software",
+      "Epic Games",
+      "3D Realms",
+      "Raven Software"
+    ],
+    "notesParChoix": {
+      "Epic Games": "También es un estudio estadounidense, pero «Quake» no es suyo.",
+      "3D Realms": "También tiene sede en Texas, pero no creó «Quake».",
+      "Raven Software": "Desarrolló «Quake 4» en 2005, no la primera entrega de 1996."
+    },
+    "explication": "«Quake» es uno de los primeros juegos totalmente en 3D, y su modo multijugador conquistó a los primeros internautas; el estudio, con sede en Texas, pertenece desde 2009 a ZeniMax Media.\n\nFuente: https://fr.wikipedia.org/wiki/Id_Software",
+    "astuce": "id, el «ello» de Freud: el estudio de Doom y Quake se llamó primero Ideas from the Deep."
+  },
+  {
+    "id": "17e5dcb8-fa7e-4646-9a75-c44dcc324c3e",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio estadounidense desarrolló Call of Duty: Black Ops III, lanzado en 2015?",
+    "reponse": "Treyarch",
+    "choix": [
+      "Treyarch",
+      "Infinity Ward",
+      "Sledgehammer Games",
+      "Raven Software"
+    ],
+    "notesParChoix": {
+      "Infinity Ward": "Estudio creador de la franquicia, autor de Modern Warfare.",
+      "Sledgehammer Games": "Estudio que desarrolló Advanced Warfare y WWII.",
+      "Raven Software": "Estudio de apoyo en varios CoD, incluido Black Ops III, pero el juego es de Treyarch."
+    },
+    "explication": "Call of Duty: Black Ops III, lanzado el 6 de noviembre de 2015, fue desarrollado por Treyarch, el estudio que dio origen a la saga Black Ops, iniciada en 2010.\n\nFuente: https://fr.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_III",
+    "astuce": "¿Black Ops III? Piensa en «trey», el tres de los naipes en inglés: TREYarch."
+  },
+  {
+    "id": "32b8d268-dc6b-4968-90ab-47a8208dad46",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio estadounidense, fundado en 1991, es el creador de las sagas Warcraft, Diablo y Overwatch?",
+    "reponse": "Blizzard Entertainment",
+    "choix": [
+      "Blizzard Entertainment",
+      "Bethesda Softworks",
+      "id Software",
+      "Valve"
+    ],
+    "notesParChoix": null,
+    "explication": "Su empresa matriz, Vivendi Games, se fusionó con la editora Activision en 2008 para formar Activision Blizzard, comprada por Microsoft en 2023.\n\nFuente: https://fr.wikipedia.org/wiki/Activision_Blizzard",
+    "astuce": "id hace Doom, Valve Half-Life, Bethesda Fallout; Blizzard, StarCraft y World of Warcraft."
+  },
+  {
+    "id": "acda225c-3f48-4bf7-ae44-5053af123a36",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio de Burdeos, organizado como cooperativa sin jerarquía donde todo el equipo cobra el mismo sueldo, está detrás de Dead Cells?",
+    "reponse": "Motion Twin",
+    "choix": [
+      "Motion Twin",
+      "Asobo Studio",
+      "BlueTwelve Studio",
+      "Don't Nod"
+    ],
+    "notesParChoix": {
+      "Asobo Studio": "Estudio de Burdeos clásico, no organizado como cooperativa, autor de A Plague Tale.",
+      "BlueTwelve Studio": "Pequeño estudio francés responsable de Stray, no de Dead Cells.",
+      "Don't Nod": "Estudio de París (antes Dontnod Entertainment) conocido por Life is Strange, no una cooperativa de Burdeos."
+    },
+    "explication": "Salido del acceso anticipado el 7 de agosto de 2018, Dead Cells ganó el premio al mejor juego de acción en los Game Awards 2018; sus actualizaciones pasaron después a Evil Empire, estudio fundado en 2019 por antiguos miembros de Motion Twin.\n\nFuente: https://fr.wikipedia.org/wiki/Motion_Twin",
+    "astuce": "En Motion TWIN parecen gemelos: todo el mundo cobra el mismo sueldo."
+  },
+  {
+    "id": "0f461fe2-6365-4b38-8166-3229ef3e8f70",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio de Burdeos, autor también de Microsoft Flight Simulator, desarrolló A Plague Tale: Requiem, lanzado el 18 de octubre de 2022?",
+    "reponse": "Asobo Studio",
+    "choix": [
+      "Asobo Studio",
+      "Ubisoft Bordeaux",
+      "Don't Nod",
+      "Motion Twin"
+    ],
+    "notesParChoix": {
+      "Ubisoft Bordeaux": "Estudio también con sede en Burdeos, pero trabaja en franquicias de Ubisoft, no en A Plague Tale.",
+      "Don't Nod": "Estudio francés con sede en París (Dontnod hasta 2022), conocido por Life is Strange, no por A Plague Tale.",
+      "Motion Twin": "Cooperativa de Burdeos responsable de Dead Cells, no de A Plague Tale."
+    },
+    "explication": "A Plague Tale: Requiem, lanzado el 18 de octubre de 2022, fue desarrollado por Asobo Studio, con sede en Burdeos y conocido también por Microsoft Flight Simulator.\n\nFuente: https://fr.wikipedia.org/wiki/A_Plague_Tale:_Requiem",
+    "astuce": "A Plague Tale empieza por A, como Asobo."
+  },
+  {
+    "id": "724c3fd8-a6a3-4057-86a0-3fd9abf5c779",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio británico desarrolló Fall Guys, lanzado el 4 de agosto de 2020 y convertido en fenómeno viral?",
+    "reponse": "Mediatonic",
+    "choix": [
+      "Mediatonic",
+      "Curve Digital",
+      "Team17",
+      "Sumo Digital"
+    ],
+    "notesParChoix": {
+      "Curve Digital": "Editora británica con sede en Londres, sin relación con Fall Guys, que editó Devolver Digital.",
+      "Team17": "Estudio británico conocido por Worms, sin relación con Fall Guys.",
+      "Sumo Digital": "Otro estudio británico, conocido por sus adaptaciones a otras plataformas, no por Fall Guys."
+    },
+    "explication": "Editado al principio por Devolver Digital, Fall Guys superó los 1,5 millones de jugadores en menos de 24 horas. Epic Games compró Mediatonic en marzo de 2021 y luego hizo gratuito el juego en junio de 2022.\n\nFuente: https://fr.wikipedia.org/wiki/Fall_Guys",
+    "astuce": "Fenómeno MEDIÁtico del verano de 2020, Fall Guys es obra de MEDIAtonic."
+  },
+  {
+    "id": "14322db0-9fed-463b-be5a-6dd9a8ac40ff",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio canadiense fundó en 2019 el equipo del juego de plataformas Celeste (2018), encabezado por Maddy Thorson y Noel Berry?",
+    "reponse": "Extremely OK Games",
+    "choix": [
+      "Extremely OK Games",
+      "Team Meat",
+      "Moon Studios",
+      "Playdead"
+    ],
+    "notesParChoix": {
+      "Team Meat": "Estudio responsable de Super Meat Boy, otro juego de plataformas exigente.",
+      "Moon Studios": "Estudio responsable de Ori and the Blind Forest.",
+      "Playdead": "Estudio danés responsable de Limbo e Inside."
+    },
+    "explication": "Celeste salió el 25 de enero de 2018 con el sello de Maddy Thorson, Maddy Makes Games (entonces llamado Matt Makes Games), que sigue siendo su editora. En 2019, el equipo del juego fundó en Vancouver una nueva empresa para sus siguientes proyectos: Extremely OK Games.\n\nFuente: https://en.wikipedia.org/wiki/Maddy_Thorson",
+    "astuce": null
+  },
+  {
+    "id": "97239e35-7e1d-49aa-8747-868f88a52ac7",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio chino desarrolló Genshin Impact, lanzado el 28 de septiembre de 2020?",
+    "reponse": "miHoYo",
+    "choix": [
+      "miHoYo",
+      "Tencent Games",
+      "NetEase",
+      "Bilibili"
+    ],
+    "notesParChoix": {
+      "Tencent Games": "Gigante chino del videojuego, editor de otros títulos, no de Genshin Impact.",
+      "NetEase": "Otra gran editora china, sobre todo de juegos para móviles, sin relación con Genshin Impact.",
+      "Bilibili": "Plataforma china de streaming y juegos, no la desarrolladora del juego."
+    },
+    "explication": "Genshin Impact fue desarrollado por el estudio chino miHoYo, cuya filial Cognosphere lo publica fuera de China con la marca HoYoverse; salió el 28 de septiembre de 2020 para PS4, PC y móviles.\n\nFuente: https://fr.wikipedia.org/wiki/Genshin_Impact",
+    "astuce": "Fundado por tres estudiantes de Shanghái, miHoYo tiene por lema «Tech Otakus Save the World»."
+  },
+  {
+    "id": "5cd98c44-5bf2-456e-a47f-1203a5b23c22",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio de Sony desarrolló el juego lanzado el 9 de noviembre de 2022 en el que Kratos y su hijo Atreus afrontan el fin del mundo de la mitología nórdica?",
+    "reponse": "Santa Monica Studio",
+    "choix": [
+      "Santa Monica Studio",
+      "Naughty Dog",
+      "Guerrilla Games",
+      "Bend Studio"
+    ],
+    "notesParChoix": {
+      "Naughty Dog": "Estudio responsable de The Last of Us y Uncharted, no de God of War.",
+      "Guerrilla Games": "Estudio responsable de Horizon Zero Dawn, sin relación con God of War.",
+      "Bend Studio": "Estudio responsable de Days Gone, no de God of War Ragnarök."
+    },
+    "explication": "God of War Ragnarök, donde Kratos y Atreus se enfrentan al Ragnarök, fue desarrollado por Santa Monica Studio, filial de Sony Interactive Entertainment, y salió el 9 de noviembre de 2022 para PS4 y PS5.\n\nFuente: https://fr.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k",
+    "astuce": "Un dios de la guerra con una santa: God of War lo desarrolla Santa Monica Studio."
+  },
+  {
+    "id": "7e8447e9-9cd3-45ce-bf95-3c8e2988f381",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio de desarrollo francés, fundado por David Cage, es conocido por juegos narrativos cinematográficos como «Heavy Rain» y «Detroit: Become Human»?",
+    "reponse": "Quantic Dream",
+    "choix": [
+      "Quantic Dream",
+      "Dontnod Entertainment",
+      "Asobo Studio",
+      "Amplitude Studios"
+    ],
+    "notesParChoix": {
+      "Dontnod Entertainment": "Estudio de París fundado en 2008 (hoy Don't Nod), también autor de juegos narrativos, pero sin David Cage.",
+      "Asobo Studio": "Estudio de Burdeos fundado en 2002, conocido por A Plague Tale: Innocence, sin relación con David Cage.",
+      "Amplitude Studios": "Estudio de París fundado en 2010 por dos antiguos empleados de Ubisoft, especialista en estrategia, como Endless Legend."
+    },
+    "explication": "Estos juegos apuestan por la captura de movimiento de intérpretes profesionales y por decisiones narrativas con múltiples ramificaciones, en un estilo que a menudo se califica de «película interactiva» más que de juego de acción tradicional.\n\nFuente: https://fr.wikipedia.org/wiki/Quantic_Dream",
+    "astuce": "No es Dontnod (Life is Strange): el SUEÑO de cine jugable de David Cage es Quantic DREAM."
+  },
+  {
+    "id": "6502420c-6a7b-40e2-a1fa-64109ba7f016",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio español codesarrolló con Nintendo Metroid Dread, lanzado el 8 de octubre de 2021?",
+    "reponse": "MercurySteam",
+    "choix": [
+      "MercurySteam",
+      "Tequila Works",
+      "The Game Kitchen",
+      "Deconstructeam"
+    ],
+    "notesParChoix": {
+      "Tequila Works": "Otro estudio español, conocido por Rime, sin relación con Metroid.",
+      "The Game Kitchen": "Estudio español autor del metroidvania Blasphemous (2019), pero no de Metroid Dread.",
+      "Deconstructeam": "Pequeño estudio español independiente, sin relación con Metroid Dread."
+    },
+    "explication": "Ideado para Nintendo DS a mediados de los años 2000 y luego aparcado, el proyecto se confió a MercurySteam tras su remake Metroid: Samus Returns (2017), y se codesarrolló con Nintendo EPD.\n\nFuente: https://en.wikipedia.org/wiki/Metroid_Dread",
+    "astuce": "Blasphemous es de The Game Kitchen, Rime de Tequila Works; Samus, dos veces, de MercurySteam."
+  },
+  {
+    "id": "ab36eecc-960c-4979-975f-1d25c74053e0",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio finlandés, conocido también por Max Payne y Control, desarrolló Alan Wake 2, lanzado el 27 de octubre de 2023?",
+    "reponse": "Remedy Entertainment",
+    "choix": [
+      "Remedy Entertainment",
+      "Housemarque",
+      "Frozenbyte",
+      "Supercell"
+    ],
+    "notesParChoix": {
+      "Housemarque": "Estudio finlandés conocido por Returnal, comprado por Sony, no es Remedy.",
+      "Frozenbyte": "Estudio finlandés creador de la saga Trine, sin relación con Alan Wake.",
+      "Supercell": "Estudio finlandés especializado en juegos para móviles (Clash of Clans), no en grandes juegos narrativos."
+    },
+    "explication": "Secuela de «Alan Wake» (2010), el juego transcurre trece años después de la primera entrega; lo editó Epic Games.\n\nFuente: https://fr.wikipedia.org/wiki/Alan_Wake_2",
+    "astuce": "Suena a remedio contra el dolor: Max PAYNE («pain») encuentra su REMEDY («remedio»)."
+  }
+]

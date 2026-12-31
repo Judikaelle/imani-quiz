@@ -1,0 +1,805 @@
+[
+  {
+    "id": "35e63786-3bcb-4818-8faf-222de244087a",
+    "statut": "traduite",
+    "enonce": "¿Qué enfermedad, causada por una carencia grave de vitamina C, era especialmente temida por los marinos en las largas travesías?",
+    "reponse": "El escorbuto",
+    "choix": [
+      "El escorbuto",
+      "El beriberi",
+      "El raquitismo",
+      "La pelagra"
+    ],
+    "notesParChoix": {
+      "El beriberi": "Carencia de vitamina B1, ligada a dietas a base de arroz blanco; afecta al corazón y a los nervios.",
+      "El raquitismo": "Carencia de vitamina D y calcio en la primera infancia: los huesos, mal calcificados, se deforman.",
+      "La pelagra": "Carencia de vitamina B3, ligada a dietas a base de maíz: dermatitis, diarrea, demencia."
+    },
+    "explication": "En 1747, el médico escocés James Lind comparó seis remedios en doce marineros enfermos: quienes recibieron naranjas y limones se recuperaron antes. Es uno de los primeros ensayos clínicos controlados de la historia, aunque los marinos conocían las virtudes de los cítricos desde comienzos del siglo XVII.\n\nFuente: https://fr.wikipedia.org/wiki/Scorbut",
+    "astuce": "La vitamina C es el ácido «a-SCÓRBico», literalmente «anti-eSCORButo»."
+  },
+  {
+    "id": "d712b74d-ed38-4e20-98f6-e9d56f8a7a24",
+    "statut": "traduite",
+    "enonce": "¿Qué molécula lleva la información genética en las células?",
+    "reponse": "El ADN",
+    "choix": [
+      "El ADN",
+      "El ATP",
+      "Las proteínas",
+      "Los lípidos"
+    ],
+    "notesParChoix": null,
+    "explication": "Su estructura en doble hélice, descrita en 1953, permite al ADN replicarse fielmente en cada división celular.\n\nFuente: https://fr.wikipedia.org/wiki/Acide_d%C3%A9soxyribonucl%C3%A9ique",
+    "astuce": "Lo que una marca lleva «en su ADN» la define: la imagen viene de la molécula de la herencia."
+  },
+  {
+    "id": "45a616e8-c6c0-496c-be30-9d7c323ab4b6",
+    "statut": "traduite",
+    "enonce": "¿Qué molécula transporta el oxígeno en la sangre?",
+    "reponse": "La hemoglobina",
+    "choix": [
+      "La hemoglobina",
+      "La insulina",
+      "El colágeno",
+      "La melanina"
+    ],
+    "notesParChoix": {
+      "La insulina": "Hormona del páncreas que hace bajar el azúcar en la sangre (glucemia).",
+      "El colágeno": "Proteína estructural que da a los tejidos resistencia al estiramiento.",
+      "La melanina": "Pigmento que colorea la piel, el pelo y los ojos."
+    },
+    "explication": "Contenida en los glóbulos rojos, la hemoglobina capta oxígeno en los pulmones y lo libera en los tejidos. También da a la sangre su color rojo, no por el hierro solo, como suele creerse, sino por el hemo, el anillo de porfirina que sostiene ese hierro.\n\nFuente: https://fr.wikipedia.org/wiki/H%C3%A9moglobine",
+    "astuce": "Hemo-, del griego haîma, «sangre»: la hemoglobina es el taxi del oxígeno en la sangre."
+  },
+  {
+    "id": "3d813259-cbf8-4087-b55f-426c231bb51a",
+    "statut": "traduite",
+    "enonce": "¿Qué pareja reúne dos grupos de animales sin parentesco cercano que desarrollaron, cada uno por su lado, la ecolocalización para orientarse y cazar?",
+    "reponse": "Los murciélagos y los delfines",
+    "choix": [
+      "Los murciélagos y los delfines",
+      "Las águilas y los tiburones",
+      "Las hormigas y los pulpos",
+      "Las ranas y las mariposas"
+    ],
+    "notesParChoix": {
+      "Las águilas y los tiburones": "Estos dos depredadores se apoyan sobre todo en la vista y el olfato o la electrorrecepción, no en la ecolocalización.",
+      "Las hormigas y los pulpos": "Ni las hormigas ni los pulpos usan la ecolocalización para orientarse.",
+      "Las ranas y las mariposas": "Ninguno de estos dos grupos usa la ecolocalización; recurren a otros sentidos (vista, vibraciones, feromonas)."
+    },
+    "explication": "Los murciélagos (mamíferos voladores) y los delfines (mamíferos marinos) desarrollaron por separado la ecolocalización (emitir sonidos y analizar su eco), un ejemplo clásico de convergencia evolutiva, visible incluso en sus genes de la audición. Otros animales también la usan, como algunas musarañas o el guácharo, un ave de las cavernas.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89cholocalisation",
+    "astuce": "Dos sonares vivientes: el murciélago en la oscuridad, el delfín en el agua turbia."
+  },
+  {
+    "id": "e715728a-6779-4bbe-86b5-5570e857d52b",
+    "statut": "traduite",
+    "enonce": "¿Qué parte del cerebro se asocia principalmente a la memoria y el aprendizaje?",
+    "reponse": "El hipocampo",
+    "choix": [
+      "El hipocampo",
+      "El cerebelo",
+      "La amígdala",
+      "El tronco encefálico"
+    ],
+    "notesParChoix": null,
+    "explication": "Una lesión del hipocampo puede impedir formar nuevos recuerdos a largo plazo y dejar intactos los antiguos, un fenómeno estudiado en casos clínicos célebres, como el del paciente H.M.\n\nFuente: https://fr.wikipedia.org/wiki/Hippocampe_(cerveau)",
+    "astuce": "Curvo como un caballito de mar, el HIPOCAMPO tomó su nombre: el caballito de tu memoria."
+  },
+  {
+    "id": "b0243e30-c933-4f68-b15b-00686819d9f4",
+    "statut": "traduite",
+    "enonce": "¿Qué parte del cerebro humano es la principal responsable de coordinar los movimientos y el equilibrio?",
+    "reponse": "El cerebelo",
+    "choix": [
+      "El cerebelo",
+      "El hipotálamo",
+      "El hipocampo",
+      "La corteza prefrontal"
+    ],
+    "notesParChoix": null,
+    "explication": "Aunque solo representa en torno al 10 % del volumen cerebral, el cerebelo contiene más de la mitad de las neuronas.\n\nFuente: https://fr.wikipedia.org/wiki/Cervelet",
+    "astuce": "CEREBELO quiere decir «cerebrito»: el pequeño cerebro que te mantiene en equilibrio."
+  },
+  {
+    "id": "44a604c2-9779-4084-aec9-d55e4ee10585",
+    "statut": "traduite",
+    "enonce": "¿Qué parte del sistema nervioso prepara al organismo para actuar («lucha o huida») acelerando el corazón y subiendo la presión arterial?",
+    "reponse": "El sistema nervioso simpático",
+    "choix": [
+      "El sistema nervioso simpático",
+      "El sistema nervioso parasimpático",
+      "El sistema nervioso somático",
+      "El sistema nervioso entérico"
+    ],
+    "notesParChoix": {
+      "El sistema nervioso parasimpático": "Se encarga, al contrario, del reposo y la digestión, y frena el ritmo cardíaco.",
+      "El sistema nervioso somático": "Controla los movimientos voluntarios de los músculos esqueléticos, no las respuestas automáticas al estrés.",
+      "El sistema nervioso entérico": "Red nerviosa propia del tubo digestivo, a veces llamada «segundo cerebro», distinta de la respuesta de lucha o huida."
+    },
+    "explication": "Rama del sistema nervioso autónomo, el sistema simpático moviliza al organismo ante el estrés o una urgencia (corazón acelerado, pupilas dilatadas), mientras que el parasimpático favorece el reposo y la digestión.\n\nFuente: https://fr.wikipedia.org/wiki/Système_nerveux_sympathique",
+    "astuce": "¿Una Serpiente? Simpático: lucha o huida. ¿Un Pícnic? Parasimpático: reposo y digestión."
+  },
+  {
+    "id": "628f7aeb-019a-4ff4-ae3e-732edcde2990",
+    "statut": "traduite",
+    "enonce": "¿Qué planta carnívora, originaria de humedales de América del Norte, captura a sus presas cerrando rápidamente sus dos lóbulos foliares?",
+    "reponse": "La venus atrapamoscas",
+    "choix": [
+      "La venus atrapamoscas",
+      "La sarracenia",
+      "El nepentes",
+      "La drosera"
+    ],
+    "notesParChoix": {
+      "La sarracenia": "También es norteamericana y de turberas, pero su trampa es una urna inmóvil donde los insectos resbalan y se ahogan.",
+      "El nepentes": "Planta de los trópicos del Viejo Mundo, sobre todo del Sudeste Asiático: sus urnas colgantes atrapan por caída, sin movimiento.",
+      "La drosera": "Sus hojas cubiertas de pelos pegajosos enredan a las presas y luego se enrollan despacio: no hay lóbulos que se cierren de golpe."
+    },
+    "explication": "El cierre, uno de los movimientos más rápidos del reino vegetal (en torno a una décima de segundo), se activa cuando se tocan dos veces unos diminutos pelos sensitivos en unos veinte segundos.\n\nFuente: https://fr.wikipedia.org/wiki/Dionaea_muscipula",
+    "astuce": "La venus ATRAPAmoscas lleva el gesto en el nombre: sus dos lóbulos se cierran sobre la presa."
+  },
+  {
+    "id": "7f5c1bad-8f44-4ff4-9dc0-e0b458b0f433",
+    "statut": "traduite",
+    "enonce": "¿Qué proporción aproximada de especies marinas desapareció en la extinción del Pérmico-Triásico, la peor de las cinco grandes extinciones masivas?",
+    "reponse": "Cerca del 81 %",
+    "choix": [
+      "Cerca del 81 %",
+      "Cerca del 20 %",
+      "Cerca del 50 %",
+      "Cerca del 5 %"
+    ],
+    "notesParChoix": {
+      "Cerca del 20 %": "Muy por debajo de la realidad: es la extinción más severa de las cinco, no la más moderada.",
+      "Cerca del 50 %": "Subestima la magnitud real de esta extinción, la peor registrada en el mar.",
+      "Cerca del 5 %": "Demasiado bajo para la extinción más devastadora de la historia de la vida marina."
+    },
+    "explication": "Ocurrida hace unos 252 millones de años, también se llevó el 70 % de las especies de vertebrados terrestres. Durante mucho tiempo se citó entre un 90 y un 96 % de especies marinas desaparecidas, pero esas cifras mezclaban dos crisis sucesivas del Pérmico. En inglés la llaman «Great Dying», la Gran Mortandad.\n\nFuente: https://en.wikipedia.org/wiki/Permian%E2%80%93Triassic_extinction_event",
+    "astuce": "La peor de las CINCO extinciones se llevó cuatro de cada CINCO especies marinas, cerca del 81 %."
+  },
+  {
+    "id": "adbecc8e-8b0c-4640-8d5d-2907e57c7d69",
+    "statut": "traduite",
+    "enonce": "¿Qué proteína fibrosa da resistencia y estructura al pelo, las uñas y la capa superficial de la piel?",
+    "reponse": "La queratina",
+    "choix": [
+      "La queratina",
+      "El colágeno",
+      "La elastina",
+      "La miosina"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta misma proteína forma también las plumas de las aves, las escamas de los reptiles y los cuernos de muchos mamíferos.\n\nFuente: https://fr.wikipedia.org/wiki/K%C3%A9ratine",
+    "astuce": "QUERAtina y rinoCERonte vienen del griego kéras, «cuerno»: el cuerno del rino está hecho de ella."
+  },
+  {
+    "id": "d8e5918a-84e0-4f6b-ab5c-58717ae49a42",
+    "statut": "traduite",
+    "enonce": "¿Qué proteína, secretada por las células infectadas por un virus, ayuda a alertar y proteger a las células vecinas de la infección?",
+    "reponse": "El interferón",
+    "choix": [
+      "El interferón",
+      "La insulina",
+      "La hemoglobina",
+      "La queratina"
+    ],
+    "notesParChoix": null,
+    "explication": "Descubierta en 1957, esta familia de proteínas es una de las primeras líneas de defensa de la inmunidad innata contra las infecciones virales.\n\nFuente: https://fr.wikipedia.org/wiki/Interf%C3%A9ron",
+    "astuce": "El INTERFERón se llama así porque INTERFIERE en la multiplicación de los virus."
+  },
+  {
+    "id": "bd37b686-ea4d-44e5-bd48-b92cb7679363",
+    "statut": "traduite",
+    "enonce": "¿Qué estructura permite a los peces extraer el oxígeno disuelto directamente del agua?",
+    "reponse": "Las branquias",
+    "choix": [
+      "Las branquias",
+      "Los pulmones",
+      "La piel",
+      "La vejiga natatoria"
+    ],
+    "notesParChoix": {
+      "Los pulmones": "Toman oxígeno del aire; solo unos pocos peces, como los dipnoos, los tienen.",
+      "La piel": "No es el órgano respiratorio del pez: las branquias son su principal superficie de intercambio de gases.",
+      "La vejiga natatoria": "Bolsa llena de gas que sirve de lastre y regula la flotabilidad del pez."
+    },
+    "explication": "El agua circula entre finos filamentos muy irrigados de sangre, que permiten el intercambio de gases sin que el pez tenga que salir a la superficie.\n\nFuente: https://fr.wikipedia.org/wiki/Branchie",
+    "astuce": "BRANQUIAS como ramitas bañadas en agua: allí el pez toma el oxígeno."
+  },
+  {
+    "id": "fcbb0d59-6ad4-4dc7-9f01-19a9118c5f36",
+    "statut": "traduite",
+    "enonce": "¿Qué estructura rígida rodea las células vegetales y les da solidez?",
+    "reponse": "La pared celular",
+    "choix": [
+      "La pared celular",
+      "La membrana plasmática",
+      "El núcleo",
+      "El citoplasma"
+    ],
+    "notesParChoix": null,
+    "explication": "Ausente en las células animales, más flexibles, da a las vegetales una forma fija y frena su hinchazón cuando entra agua.\n\nFuente: https://fr.wikipedia.org/wiki/Paroi_cellulaire",
+    "astuce": "El apio cruje al morderlo: son las PAREDES rígidas de sus células las que ceden."
+  },
+  {
+    "id": "25d6d126-dde7-4722-b085-e4641c4d8ceb",
+    "statut": "traduite",
+    "enonce": "¿Qué estructura en espiral del oído interno convierte las vibraciones sonoras en señales nerviosas que van al cerebro?",
+    "reponse": "La cóclea",
+    "choix": [
+      "La cóclea",
+      "El tímpano",
+      "El estribo",
+      "El pabellón"
+    ],
+    "notesParChoix": null,
+    "explication": "Llena de líquido y tapizada de células ciliadas sensibles a distintas frecuencias, es la base de los implantes cocleares para personas con discapacidad auditiva.\n\nFuente: https://fr.wikipedia.org/wiki/Cochl%C3%A9e",
+    "astuce": "Cóclea, del latín cochlea, «caracol»: está enrollada en espiral, igual que su concha."
+  },
+  {
+    "id": "2b94cee6-ab1c-43bb-b2cf-af2f15f6045d",
+    "statut": "traduite",
+    "enonce": "¿Qué teoría explica que las mitocondrias y los cloroplastos descienden de bacterias engullidas por una célula ancestral hace más de mil millones de años?",
+    "reponse": "La teoría endosimbiótica",
+    "choix": [
+      "La teoría endosimbiótica",
+      "La teoría sintética de la evolución",
+      "La teoría celular",
+      "La teoría de la selección de grupo"
+    ],
+    "notesParChoix": null,
+    "explication": "Popularizada por la bióloga estadounidense Lynn Margulis en los años sesenta, hoy es ampliamente aceptada, sobre todo porque estos orgánulos tienen su propio ADN, distinto del del núcleo.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9orie_endosymbiotique",
+    "astuce": "ENDO, «dentro»: la bacteria tragada vive ahora dentro de la célula."
+  },
+  {
+    "id": "18ee891f-84e0-43e3-8d62-2186ad0d27ce",
+    "statut": "traduite",
+    "enonce": "¿Qué vitamina, sintetizada por la piel con los rayos UV del sol, es esencial para fijar el calcio en los huesos?",
+    "reponse": "La vitamina D",
+    "choix": [
+      "La vitamina D",
+      "La vitamina C",
+      "La vitamina A",
+      "La vitamina K"
+    ],
+    "notesParChoix": null,
+    "explication": "Su carencia, más frecuente en invierno o en latitudes con poco sol, se asocia a un mayor riesgo de fragilidad ósea.\n\nFuente: https://fr.wikipedia.org/wiki/Vitamine_D",
+    "astuce": "Vitamina D como «Día de sol»: tu piel la fabrica al sol."
+  },
+  {
+    "id": "dce0c034-704f-4465-9b72-19bbe51fa4fd",
+    "statut": "traduite",
+    "enonce": "¿Qué ecuación global simplificada resume cómo las plantas verdes fabrican glucosa gracias a la luz?",
+    "reponse": "6 CO2 + 6 H2O + luz → C6H12O6 + 6 O2",
+    "choix": [
+      "6 CO2 + 6 H2O + luz → C6H12O6 + 6 O2",
+      "6 O2 + 6 H2O + luz → C6H12O6 + 6 CO2",
+      "C6H12O6 + 6 O2 → 6 CO2 + 6 H2O + energía",
+      "6 CO2 + 6 O2 + luz → C6H12O6 + 6 H2O"
+    ],
+    "notesParChoix": {
+      "6 O2 + 6 H2O + luz → C6H12O6 + 6 CO2": "Invierte los reactivos: es el CO2 (no el O2) lo que se absorbe para fabricar glucosa.",
+      "C6H12O6 + 6 O2 → 6 CO2 + 6 H2O + energía": "Es el balance inverso: consume glucosa en vez de fabricarla.",
+      "6 CO2 + 6 O2 + luz → C6H12O6 + 6 H2O": "El oxígeno no es un reactivo de la fotosíntesis, sino su producto final."
+    },
+    "explication": "Es el balance de la fotosíntesis. El oxígeno liberado viene del agua, que la planta descompone, y no del dióxido de carbono.\n\nFuente: https://fr.wikipedia.org/wiki/Photosynthèse",
+    "astuce": "La planta traga lo que exhalas y suelta lo que inhalas: CO2 a la izquierda, O2 a la derecha."
+  },
+  {
+    "id": "ec839ae9-84bc-4504-a916-64beaec57f74",
+    "statut": "traduite",
+    "enonce": "¿Qué células gliales forman la vaina de mielina alrededor de los axones en el sistema nervioso periférico?",
+    "reponse": "Las células de Schwann",
+    "choix": [
+      "Las células de Schwann",
+      "Los oligodendrocitos",
+      "Los astrocitos",
+      "La microglía"
+    ],
+    "notesParChoix": {
+      "Los oligodendrocitos": "Cumplen esa función en el sistema nervioso central, no en el periférico.",
+      "Los astrocitos": "Células gliales del sistema nervioso central que dan apoyo metabólico y forman la barrera hematoencefálica, no la mielina.",
+      "La microglía": "Células inmunitarias residentes del sistema nervioso central, sin papel en la mielinización."
+    },
+    "explication": "Una célula de Schwann mieliniza un solo axón del sistema nervioso periférico, mientras que los oligodendrocitos, su equivalente en el sistema nervioso central, pueden mielinizar varios axones a la vez.\n\nFuente: https://fr.wikipedia.org/wiki/Cellule_de_Schwann",
+    "astuce": "COPS: Central = Oligodendrocitos, Periférico = Schwann."
+  },
+  {
+    "id": "07170d62-5662-41fb-8758-f0d757027ace",
+    "statut": "traduite",
+    "enonce": "¿Qué células, derivadas de los linfocitos B activados, producen los anticuerpos?",
+    "reponse": "Los plasmocitos",
+    "choix": [
+      "Los plasmocitos",
+      "Los linfocitos T citotóxicos",
+      "Los macrófagos",
+      "Las células NK (natural killer)"
+    ],
+    "notesParChoix": {
+      "Los linfocitos T citotóxicos": "Destruyen directamente las células infectadas o cancerosas, pero no producen anticuerpos.",
+      "Los macrófagos": "Células fagocíticas de la inmunidad innata que ingieren patógenos sin producir anticuerpos.",
+      "Las células NK (natural killer)": "Células de la inmunidad innata que destruyen células infectadas o tumorales sin secretar anticuerpos."
+    },
+    "explication": "Tras activarse con un antígeno, un linfocito B se diferencia en plasmocito, una célula especializada en secretar masivamente anticuerpos específicos.\n\nFuente: https://fr.wikipedia.org/wiki/Plasmocyte",
+    "astuce": "PLASMOcitos suena a PLASMA: sus anticuerpos circulan justamente por el plasma de la sangre."
+  },
+  {
+    "id": "60e17c1d-8672-4fa9-8ecb-eded2247234a",
+    "statut": "traduite",
+    "enonce": "¿Qué elementos de la sangre se encargan principalmente de la coagulación cuando hay una herida?",
+    "reponse": "Las plaquetas",
+    "choix": [
+      "Las plaquetas",
+      "Los glóbulos rojos",
+      "Los linfocitos",
+      "Los monocitos"
+    ],
+    "notesParChoix": {
+      "Los glóbulos rojos": "Transportan oxígeno; en un coágulo quedan atrapados en la red de fibrina sin formarlo.",
+      "Los linfocitos": "Glóbulos blancos de la defensa inmunitaria (linfocitos B, T y NK).",
+      "Los monocitos": "Glóbulos blancos que se vuelven macrófagos en los tejidos para digerir intrusos."
+    },
+    "explication": "También llamadas trombocitos, no son células completas, sino fragmentos de megacariocitos, grandes células de la médula ósea. Se agregan en el lugar de una herida para formar un coágulo y detener la hemorragia.\n\nFuente: https://fr.wikipedia.org/wiki/Plaquette_sanguine",
+    "astuce": "Las PLAQUEtas son PLAQUitas que tapan la herida, como un parche improvisado."
+  },
+  {
+    "id": "6e9afcea-bf67-4e4e-bd18-c2a16383b4fd",
+    "statut": "traduite",
+    "enonce": "¿Quién descubrió la penicilina en 1928?",
+    "reponse": "Alexander Fleming",
+    "choix": [
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "Robert Koch",
+      "Joseph Lister"
+    ],
+    "notesParChoix": {
+      "Louis Pasteur": "Murió en 1895, más de treinta años antes del descubrimiento; célebre por la vacuna contra la rabia.",
+      "Robert Koch": "Murió en 1910; descubrió el bacilo de la tuberculosis, que lleva su nombre.",
+      "Joseph Lister": "Murió en 1912; cirujano británico, pionero de la antisepsia."
+    },
+    "explication": "Fleming hizo el descubrimiento casi por accidente, al notar que un moho había destruido colonias de bacterias en una placa de cultivo olvidada: el comienzo de los antibióticos modernos.\n\nFuente: https://fr.wikipedia.org/wiki/Alexander_Fleming",
+    "astuce": "A Fleming le sobraba FLEMa para ordenar el laboratorio: la penicilina nació de ese desorden."
+  },
+  {
+    "id": "23076a37-5256-466c-8192-8e9acd8f8bff",
+    "statut": "traduite",
+    "enonce": "¿Quién formuló la teoría de la evolución por selección natural?",
+    "reponse": "Charles Darwin",
+    "choix": [
+      "Charles Darwin",
+      "Gregor Mendel",
+      "Louis Pasteur",
+      "Jean-Baptiste Lamarck"
+    ],
+    "notesParChoix": null,
+    "explication": "Darwin formalizó la teoría en 1859 en El origen de las especies, un año después de presentarla junto con Alfred Russel Wallace, que había llegado por su cuenta a la misma idea. En las Galápagos le llamaron sobre todo la atención los sinsontes, distintos en cada isla: el papel decisivo de los «pinzones de Darwin» tiene algo de leyenda.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_Darwin",
+    "astuce": "DarWIN lleva «win», «ganar» en inglés: el gran ganador de la selección natural."
+  },
+  {
+    "id": "fd2be894-ceef-4c7b-bac2-b36e4aff8f37",
+    "statut": "traduite",
+    "enonce": "Según la estimación más habitual, ¿cuánto tiempo puede sobrevivir un ser humano sin agua?",
+    "reponse": "De 3 a 4 días",
+    "choix": [
+      "De 3 a 4 días",
+      "1 día",
+      "2 semanas",
+      "1 mes"
+    ],
+    "notesParChoix": null,
+    "explication": "La cifra vendría de un experimento de 1944, en el que dos científicos se privaron de agua, uno tres días y otro cuatro. Varía mucho: con calor intenso, unas horas pueden bastar para matar; en un lugar fresco y en reposo, a menudo se aguanta más.\n\nFuente: https://en.wikipedia.org/wiki/Rule_of_threes_(survival)",
+    "astuce": "Regla del 3: 3 minutos sin aire, 3 días sin agua, 3 semanas sin comer."
+  },
+  {
+    "id": "6f30d890-6895-401f-aa78-de2a401972b3",
+    "statut": "traduite",
+    "enonce": "Según la regla empírica derivada del ecólogo Raymond Lindeman (1942), ¿qué parte de la energía de un nivel trófico suele pasar al nivel superior?",
+    "reponse": "Cerca del 10 %",
+    "choix": [
+      "Cerca del 10 %",
+      "Cerca del 50 %",
+      "Cerca del 90 %",
+      "Casi toda, sin pérdidas notables"
+    ],
+    "notesParChoix": {
+      "Cerca del 50 %": "Muy por encima de la realidad: la mayor parte de la energía se pierde como calor en cada nivel.",
+      "Cerca del 90 %": "Es al revés: cerca del 90 % de la energía se pierde y solo un 10 % se transmite.",
+      "Casi toda, sin pérdidas notables": "Siempre hay grandes pérdidas de energía (calor, movimiento, excreción) en cada nivel trófico."
+    },
+    "explication": "Llamada «ley del 10 %», esta regla empírica estima que solo un 10 % de la energía disponible en un nivel trófico llega a los consumidores del nivel siguiente; el resto se disipa, sobre todo en forma de calor, lo que limita la longitud de las cadenas alimentarias. El propio Lindeman no la consideraba una ley: sus estimaciones variaban mucho de un ecosistema a otro.\n\nFuente: https://fr.wikipedia.org/wiki/Efficience_écologique",
+    "astuce": "Cada piso de la cadena alimentaria solo paga al siguiente un DIEZMO: un décimo de su energía."
+  },
+  {
+    "id": "9c76b241-bb36-4c19-b16e-afe4e0d1e400",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en la mitología nórdica, el puente arcoíris que une el mundo de los dioses con el de los humanos?",
+    "reponse": "Bifröst",
+    "choix": [
+      "Bifröst",
+      "Yggdrasil",
+      "Ginnungagap",
+      "Naglfar"
+    ],
+    "notesParChoix": {
+      "Yggdrasil": "El árbol del mundo (un fresno o un tejo), cuyas raíces unen varios mundos: un árbol, no un puente.",
+      "Ginnungagap": "El abismo sin fondo que separaba Niflheim y Muspellheim, el frío y el fuego, antes de la creación del mundo.",
+      "Naglfar": "El barco que, en el Ragnarök, llevará a los gigantes al combate."
+    },
+    "explication": "Este puente une Midgard, la Tierra, con Ásgard, la fortaleza de los dioses, y Heimdall es su guardián. Se derrumbará en el Ragnarök, cuando los hijos de Muspellheim lo crucen a caballo.\n\nFuente: https://fr.wikipedia.org/wiki/Bifr%C3%B6st",
+    "astuce": "El puente arcoíris de las películas de Thor de Marvel se llama igual: el Bifröst."
+  },
+  {
+    "id": "5db77eb1-9664-47ca-9152-8d696cb6c6ee",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman las mujeres condenadas en el Hades a llenar sin fin un tonel agujereado por haber matado a sus maridos en la noche de bodas?",
+    "reponse": "Las danaides",
+    "choix": [
+      "Las danaides",
+      "Las helíades",
+      "Las pléyades",
+      "Las amazonas"
+    ],
+    "notesParChoix": {
+      "Las helíades": "Hijas del Sol (Helios), convertidas en álamos que lloran ámbar.",
+      "Las pléyades": "Siete hijas de Atlas, convertidas en estrellas.",
+      "Las amazonas": "Pueblo de guerreras, sin relación con este castigo."
+    },
+    "explication": "Por orden de su padre Dánao, cuarenta y nueve de las cincuenta danaides mataron a sus esposos, hijos de Egipto, en la noche de bodas; fueron condenadas en el Hades a llenar un tonel sin fondo.\n\nFuente: https://fr.wikipedia.org/wiki/Danaïdes",
+    "astuce": "El «tonel de las danaides» lo dice todo: una tarea sin fin, llenar un tonel agujereado."
+  },
+  {
+    "id": "4b3b5a13-d693-4a2d-a4d8-b690968edc1b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el arma del dios nórdico del trueno, capaz de volver sola a su mano tras ser lanzada?",
+    "reponse": "Mjöllnir",
+    "choix": [
+      "Mjöllnir",
+      "Gungnir",
+      "Gram",
+      "Tyrfing"
+    ],
+    "notesParChoix": {
+      "Gungnir": "La lanza de Odín, no el arma de Thor: forjada por los hijos de Ivaldi, nunca falla su blanco.",
+      "Gram": "La espada de Sigmund y después de su hijo Sigurd (Sigfrido), que con ella mata al dragón Fáfnir.",
+      "Tyrfing": "Espada maldita forjada por los enanos Dvalin y Durin: cada vez que se desenvaina, debe matar a alguien."
+    },
+    "explication": "El martillo de Thor lo forjaron los enanos Eitri y Brokk, con quienes Loki había apostado la cabeza a que no harían objetos tan valiosos; solo tenía un defecto: un mango demasiado corto, porque Loki, convertido en mosca, había picado a Brokk, que manejaba el fuelle. Aun así, los dioses lo juzgaron el más valioso de los tesoros.\n\nFuente: https://fr.wikipedia.org/wiki/Mj%C3%B6llnir",
+    "astuce": "M de martillo, M de Mjöllnir: el arma de Thor."
+  },
+  {
+    "id": "5796aadb-3ff2-4373-91ac-8bdfdbfebaf0",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la moira griega encargada de cortar el hilo de la vida y fijar así el momento de la muerte?",
+    "reponse": "Átropos",
+    "choix": [
+      "Átropos",
+      "Cloto",
+      "Láquesis",
+      "Némesis"
+    ],
+    "notesParChoix": {
+      "Cloto": "Hila el hilo de la vida en el nacimiento.",
+      "Láquesis": "Devana y mide la longitud del hilo.",
+      "Némesis": "Diosa de la venganza, distinta de las moiras."
+    },
+    "explication": "Las tres moiras se reparten el destino humano: Cloto hila, Láquesis mide y Átropos, «la inflexible», corta el hilo y marca el final de la vida.\n\nFuente: https://fr.wikipedia.org/wiki/Moires",
+    "astuce": "ÁTROPOS, «la que no se puede desviar»: cuando corta el hilo, no hay vuelta atrás."
+  },
+  {
+    "id": "1e556337-4498-410f-8a15-e8f644adc7f0",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la atadura mágica, hecha por los enanos con cosas imposibles como el ruido de los pasos de un gato o la barba de una mujer, que encadenó al lobo Fenrir?",
+    "reponse": "Gleipnir",
+    "choix": [
+      "Gleipnir",
+      "Mjöllnir",
+      "Draupnir",
+      "Andvaranaut"
+    ],
+    "notesParChoix": {
+      "Mjöllnir": "Martillo del dios Thor, capaz de volver a su mano, sin relación con Fenrir.",
+      "Draupnir": "Anillo mágico de Odín, del que cada nueve noches caen ocho anillos del mismo peso: un objeto distinto.",
+      "Andvaranaut": "Anillo maldito del enano Andvari en otra leyenda nórdica, sin relación con Fenrir."
+    },
+    "explication": "Fabricada por los enanos en su reino subterráneo con seis ingredientes imposibles, la atadura Gleipnir, ligera como una cinta de seda, logró sujetar firmemente al lobo Fenrir, no sin que el dios Tyr perdiera una mano.\n\nFuente: https://fr.wikipedia.org/wiki/Gleipnir",
+    "astuce": "Mjöllnir golpea, Draupnir gotea, Gleipnir ata: es la que retiene al lobo Fenrir."
+  },
+  {
+    "id": "8730c947-2dde-45c4-9e52-9f15132d240d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman las tres erinias griegas, nacidas de la sangre de Urano mutilado y encargadas de castigar los crímenes contra la familia?",
+    "reponse": "Alecto, Megera y Tisífone",
+    "choix": [
+      "Alecto, Megera y Tisífone",
+      "Cloto, Láquesis y Átropos",
+      "Áglae, Eufrósine y Talía",
+      "Esteno, Euríale y Medusa"
+    ],
+    "notesParChoix": {
+      "Cloto, Láquesis y Átropos": "Son las moiras, diosas del destino, no de la venganza.",
+      "Áglae, Eufrósine y Talía": "Son las tres cárites (las Gracias).",
+      "Esteno, Euríale y Medusa": "Son las tres gorgonas."
+    },
+    "explication": "Nacidas de la sangre de Urano, castrado por Crono, Alecto, Megera y Tisífone perseguían sin descanso a los criminales, en especial a parricidas y matricidas, hasta volverlos locos.\n\nFuente: https://fr.wikipedia.org/wiki/Érinyes",
+    "astuce": "La palabra «megera» viene de una erinia: MEGERA, hermana de Alecto y Tisífone."
+  },
+  {
+    "id": "b226740d-ed4e-4616-a3c5-1b92e045001b",
+    "statut": "traduite",
+    "enonce": "En la leyenda galesa, ¿qué joven sirviente de la bruja Cerridwen probó sin querer tres gotas de la poción de la inspiración (el Awen) destinada a otro, antes de renacer como el bardo Taliesin?",
+    "reponse": "Gwion Bach",
+    "choix": [
+      "Gwion Bach",
+      "Morvran",
+      "Elffin",
+      "Morda"
+    ],
+    "notesParChoix": {
+      "Morvran": "Hijo poco agraciado de Cerridwen, a quien estaba destinada la poción.",
+      "Elffin": "Hijo de Gwyddno Garanhir: recoge al niño en la pesquería de su padre y le da el nombre de Taliesin.",
+      "Morda": "Anciano ciego que vigilaba el caldero con Gwion: no probó la poción, pero Cerridwen arremetió primero contra él."
+    },
+    "explication": "Cerridwen había hecho hervir la poción un año y un día para su hijo Morvran. Perseguido de metamorfosis en metamorfosis, Gwion, convertido en grano de trigo, es tragado por Cerridwen, que lo vuelve a traer al mundo y lo abandona en el mar; recogido por Elffin, el niño recibe el nombre de Taliesin, «frente radiante».\n\nFuente: https://fr.wikipedia.org/wiki/Taliesin",
+    "astuce": "Gwion BACH es «Gwion el Pequeño»: el pequeño sirviente, antes del gran bardo Taliesin."
+  },
+  {
+    "id": "cbf891f6-fdb8-40c6-9dba-b5ec0a76b06d",
+    "statut": "traduite",
+    "enonce": "En la mitología nórdica, ¿cuál de los nueve mundos es aquel donde reina Odín?",
+    "reponse": "Asgard",
+    "choix": [
+      "Asgard",
+      "Midgard",
+      "Valhalla",
+      "Vanaheim"
+    ],
+    "notesParChoix": {
+      "Midgard": "El mundo de los humanos, el «recinto del medio».",
+      "Valhalla": "El salón de Odín para los guerreros muertos: está en Asgard, no es uno de los nueve mundos.",
+      "Vanaheim": "El mundo de los vanes, la otra familia de dioses nórdicos (Njörd, Freyr, Freyja)."
+    },
+    "explication": "El Valhalla, donde son acogidos los guerreros muertos en combate, es en realidad solo uno de los muchos palacios que hay dentro de Asgard.\n\nFuente: https://fr.wikipedia.org/wiki/Asgard_(mythologie)",
+    "astuce": "ASgard es el «recinto de los ASES», la familia de dioses de Odín y Thor."
+  },
+  {
+    "id": "2bd2e944-3f08-4094-9667-a52a24c8954c",
+    "statut": "traduite",
+    "enonce": "En la mitología nórdica, ¿qué dios está asociado al trueno y empuña el martillo Mjöllnir?",
+    "reponse": "Thor",
+    "choix": [
+      "Thor",
+      "Odín",
+      "Loki",
+      "Balder"
+    ],
+    "notesParChoix": null,
+    "explication": "Este martillo, forjado por enanos, siempre vuelve a la mano de Thor tras ser lanzado; el dios del trueno lo usa para proteger Asgard de los gigantes.\n\nFuente: https://fr.wikipedia.org/wiki/Thor",
+    "astuce": "Thor es el trueno: su nombre viene del germánico Þunraz, «trueno»."
+  },
+  {
+    "id": "1b2dfe8e-9d6b-45be-a184-a607b2ba84d1",
+    "statut": "traduite",
+    "enonce": "En la religión yoruba, ¿qué orisha del trueno y la justicia tiene como emblema un hacha doble?",
+    "reponse": "Changó",
+    "choix": [
+      "Changó",
+      "Ogún",
+      "Eshu",
+      "Obatalá"
+    ],
+    "notesParChoix": {
+      "Ogún": "Orisha yoruba del hierro, la forja y la guerra, distinto de Changó.",
+      "Eshu": "Orisha mensajero y guardián de las encrucijadas, asociado a la astucia más que al trueno.",
+      "Obatalá": "Orisha creador, asociado a la sabiduría y la pureza, sin relación con el rayo."
+    },
+    "explication": "Changó (Shangó) es el orisha yoruba del rayo, el trueno y la justicia; su emblema característico es un hacha doble, símbolo de su poder y su autoridad.\n\nFuente: https://fr.wikipedia.org/wiki/Shangô",
+    "astuce": "En Cuba, Changó se esconde tras santa Bárbara, patrona del rayo."
+  },
+  {
+    "id": "803a3c20-263d-46d1-bc59-2721689910be",
+    "statut": "traduite",
+    "enonce": "En el Mabinogion galés, ¿qué mujer, acusada en falso de matar a su hijo recién nacido, fue condenada a cargar a las visitas del palacio como bestia de carga hasta que se supo la verdad?",
+    "reponse": "Rhiannon",
+    "choix": [
+      "Rhiannon",
+      "Branwen",
+      "Arianrhod",
+      "Olwen"
+    ],
+    "notesParChoix": {
+      "Branwen": "Princesa galesa casada con el rey de Irlanda, cuyo maltrato desata una guerra.",
+      "Arianrhod": "Madre de Lleu Llaw Gyffes, a quien rechaza y maldice, ajena a este episodio.",
+      "Olwen": "Hija del gigante Ysbaddaden, cuya mano obtiene Culhwch tras pruebas imposibles, sin relación con Rhiannon."
+    },
+    "explication": "Acusada en falso del infanticidio de su hijo Pryderi, en realidad raptado, Rhiannon fue condenada a sentarse a las puertas del palacio y a cargar a las visitas sobre la espalda mientras contaba su historia; el castigo se levantó cuando se supo la verdad, cuatro años después.\n\nFuente: https://fr.wikipedia.org/wiki/Rhiannon",
+    "astuce": "Rhiannon, la amazona a quien nadie alcanzaba, condenada a servir ella misma de montura."
+  },
+  {
+    "id": "e9526801-3e2e-41bc-9764-9c239d00cdf3",
+    "statut": "traduite",
+    "enonce": "En el Ramayana, ¿qué rey de los rakshasas, representado con diez cabezas, gobierna Lanka y rapta a la esposa del héroe?",
+    "reponse": "Ravana",
+    "choix": [
+      "Ravana",
+      "Kumbhakarna",
+      "Vibhishana",
+      "Indrajit"
+    ],
+    "notesParChoix": {
+      "Kumbhakarna": "Hermano gigante de Ravana, famoso por sus largos sueños.",
+      "Vibhishana": "Hermano de Ravana, se pasa al bando contrario y solo llega a ser rey de Lanka tras la guerra.",
+      "Indrajit": "Hijo de Ravana, poderoso guerrero muerto en combate a manos de Lakshmana."
+    },
+    "explication": "Con sus austeridades había obtenido de Brahma que ni dioses ni demonios pudieran matarlo; pero, por orgullo, había descuidado protegerse de los humanos, y será un dios venido en forma humana quien lo mate.\n\nFuente: https://en.wikipedia.org/wiki/Ravana",
+    "astuce": "RAvana RApta, es decir, se lleva por la fuerza, a la esposa del héroe."
+  },
+  {
+    "id": "c8f9b7ef-1842-45c7-9d95-c9ad79f339be",
+    "statut": "traduite",
+    "enonce": "En el mito babilónico de la creación (el Enuma Elish), ¿qué dios mató a la diosa primordial Tiamat y formó el cielo y la tierra con las dos mitades de su cuerpo?",
+    "reponse": "Marduk",
+    "choix": [
+      "Marduk",
+      "Enlil",
+      "Anu",
+      "Ea"
+    ],
+    "notesParChoix": {
+      "Enlil": "Dios mesopotámico del viento y la autoridad, pero no el vencedor de Tiamat.",
+      "Anu": "Dios del cielo: enviado contra Tiamat, da media vuelta, aterrado por su ejército de monstruos.",
+      "Ea": "Dios de la sabiduría y las aguas dulces, padre de Marduk, no el vencedor de Tiamat."
+    },
+    "explication": "Ante la amenaza de Tiamat, diosa de las aguas primordiales, y su ejército de monstruos, Marduk aceptó combatirla a cambio de la realeza sobre los dioses. Tras vencerla, cortó su cuerpo en dos para crear el cielo y la tierra, y luego organizó el cosmos.\n\nFuente: https://fr.wikipedia.org/wiki/Marduk",
+    "astuce": "Poema de Babilonia, héroe de Babilonia: el Enuma Elish corona a Marduk, el dios de la ciudad."
+  },
+  {
+    "id": "2787efba-8847-4c86-96af-e7e4fda776a9",
+    "statut": "traduite",
+    "enonce": "Al batir el océano de leche, cuando devas y asuras usan el monte Mandara como batidor y la serpiente Vasuki como cuerda, ¿qué precioso néctar acaba saliendo?",
+    "reponse": "El amrita",
+    "choix": [
+      "El amrita",
+      "El halahala",
+      "El agua del Ganges",
+      "La propia leche primordial"
+    ],
+    "notesParChoix": {
+      "El halahala": "Veneno violento que también salió del batido y que Shiva bebió para salvar al mundo: por eso tiene la garganta azul.",
+      "El agua del Ganges": "Ligada a un mito distinto, el descenso del río celestial.",
+      "La propia leche primordial": "Es la sustancia batida, no el tesoro final obtenido."
+    },
+    "explication": "Este batido colosal, realizado con el monte Mandara y la serpiente Vasuki, hizo surgir el amrita, néctar de inmortalidad, además de otros tesoros, como la diosa Lakshmi o el elefante Airavata, y un veneno, el halahala, que Shiva bebió para salvar al mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Barattage_de_la_Mer_de_lait",
+    "astuce": "AMRITA y AMBROSÍA comparten raíz, «no muerte»: el néctar de la inmortalidad."
+  },
+  {
+    "id": "6ac5c7ea-31b5-4a90-9f91-be11606d2c45",
+    "statut": "traduite",
+    "enonce": "¿Qué titán de la mitología griega está condenado a cargar el cielo sobre los hombros por toda la eternidad?",
+    "reponse": "Atlas",
+    "choix": [
+      "Atlas",
+      "Prometeo",
+      "Crono",
+      "Tifón"
+    ],
+    "notesParChoix": {
+      "Prometeo": "También titán y hermano de Atlas, pero castigado por robar el fuego: encadenado en el Cáucaso, con un águila devorándole el hígado.",
+      "Crono": "Rey de los titanes y padre de Zeus, armado con su hoz: no carga el cielo.",
+      "Tifón": "Monstruo serpentino nacido de Gea y Tártaro, que desafió a Zeus y fue fulminado: no carga el cielo."
+    },
+    "explication": "Zeus le impuso este castigo tras la derrota de los titanes en su guerra contra los dioses del Olimpo. Más tarde Perseo lo convirtió en piedra con la cabeza de Medusa: se volvió la cordillera del Atlas, en el norte de África.\n\nFuente: https://fr.wikipedia.org/wiki/Atlas_(mythologie)",
+    "astuce": "Tu primera vértebra se llama atlas: sostiene tu cabeza como el titán Atlas sostiene el cielo."
+  },
+  {
+    "id": "561de78e-9271-4f36-980e-acd8a66e03e3",
+    "statut": "traduite",
+    "enonce": "¿Qué animal, salido del mar por voluntad de Poseidón, tuvo que capturar vivo Heracles en el séptimo de sus doce trabajos?",
+    "reponse": "El toro de Creta",
+    "choix": [
+      "El toro de Creta",
+      "El jabalí de Erimanto",
+      "Las yeguas de Diomedes",
+      "El león de Nemea"
+    ],
+    "notesParChoix": {
+      "El jabalí de Erimanto": "También lo trajo vivo, pero en el cuarto trabajo según Apolodoro (el tercero según Diodoro).",
+      "Las yeguas de Diomedes": "Yeguas devoradoras de hombres, objeto del octavo trabajo, justo después del toro.",
+      "El león de Nemea": "El primer trabajo: Heracles trae su piel impenetrable, no lo trae vivo."
+    },
+    "explication": "Enviado por Poseidón al rey Minos, este toro se unió a la reina Pasífae y engendró al Minotauro, antes de ser domado por Heracles y liberado en la Grecia continental.\n\nFuente: https://fr.wikipedia.org/wiki/Taureau_de_Cr%C3%A8te",
+    "astuce": "MINO-TAURO, «toro de Minos»: hijo del toro de Creta, el que Heracles captura."
+  },
+  {
+    "id": "a23a94b0-9544-4aeb-842d-ff613c40a5a2",
+    "statut": "traduite",
+    "enonce": "¿Qué avatar del dios hindú Vishnu, príncipe de Ayodhya, se venera como modelo de virtud y deber?",
+    "reponse": "Rama",
+    "choix": [
+      "Rama",
+      "Krishna",
+      "Narasimha",
+      "Parashurama"
+    ],
+    "notesParChoix": {
+      "Krishna": "Octavo avatar de Vishnu, nacido en Mathura; enseña el dharma a Arjuna en el Bhagavad Gita.",
+      "Narasimha": "Cuarto avatar de Vishnu, mitad hombre y mitad león, que vino a matar al demonio Hiranyakashipu.",
+      "Parashurama": "Sexto avatar de Vishnu, «Rama con el hacha», brahmán que combate a la casta guerrera."
+    },
+    "explication": "Su epopeya, una de las más largas de la literatura mundial, cuenta entre otras cosas el rapto de su esposa Sita por un rey demonio.\n\nFuente: https://fr.wikipedia.org/wiki/R%C4%81ma",
+    "astuce": "Su epopeya lleva su nombre: el RAMAyana, «la gesta de RAMA»."
+  },
+  {
+    "id": "1a97bee0-c516-4800-bf9d-8af4bf7f4f75",
+    "statut": "traduite",
+    "enonce": "¿Qué jefe de los fomorianos, con un ojo único capaz de fulminar ejércitos enteros, murió según la profecía a manos de su propio nieto?",
+    "reponse": "Balor",
+    "choix": [
+      "Balor",
+      "Bres",
+      "Elatha",
+      "Indech"
+    ],
+    "notesParChoix": {
+      "Bres": "Rey mitad fomoriano, mitad Tuatha Dé Danann, depuesto por tirano, pero Lug no lo mata así.",
+      "Elatha": "Rey fomoriano, padre de Bres.",
+      "Indech": "Otro jefe fomoriano muerto en la misma batalla."
+    },
+    "explication": "Temiendo una profecía que anunciaba su muerte a manos de su nieto, Balor intentó en vano aislar a su hija Ethniu; en la segunda batalla de Mag Tured, Lug le reventó el ojo destructor con una piedra de honda, lo que causó su muerte y la derrota de los fomorianos.\n\nFuente: https://fr.wikipedia.org/wiki/Balor",
+    "astuce": "Una BALa de honda en pleno ojo: así cae BALor, el fomoriano de la mirada que fulmina."
+  },
+  {
+    "id": "b0cad667-4b08-4e23-ade4-6dbb42a76c87",
+    "statut": "traduite",
+    "enonce": "¿Qué pareja divina egipcia, dios de la tierra y diosa del cielo, engendró a los cuatro últimos dioses de la Enéada de Heliópolis?",
+    "reponse": "Geb y Nut",
+    "choix": [
+      "Geb y Nut",
+      "Shu y Tefnut",
+      "Atum y Iusas",
+      "Ra y Hathor"
+    ],
+    "notesParChoix": {
+      "Shu y Tefnut": "Padres de Geb y Nut, la generación anterior de la Enéada.",
+      "Atum y Iusas": "Otra pareja creadora primordial, asociada a Heliópolis.",
+      "Ra y Hathor": "Dios solar y diosa del amor, sin vínculo directo con estos hermanos."
+    },
+    "explication": "Hijos de Shu y Tefnut, Geb (la tierra) y Nut (el cielo) formaban la tercera generación de la Enéada heliopolitana y engendraron a Osiris, Isis, Seth y Neftis, completando las nueve divinidades fundadoras.\n\nFuente: https://fr.wikipedia.org/wiki/Ennéade",
+    "astuce": "GEb suena a GEo, la tierra; NUt, a NUbe, el cielo."
+  },
+  {
+    "id": "f930fe99-d39f-439b-9be4-7c46b703c99c",
+    "statut": "traduite",
+    "enonce": "¿Qué pareja, superviviente del diluvio enviado por Zeus, repobló la tierra lanzando piedras hacia atrás, que se convertían en hombres y mujeres?",
+    "reponse": "Deucalión y Pirra",
+    "choix": [
+      "Deucalión y Pirra",
+      "Urano y Gea",
+      "Cadmo y Harmonía",
+      "Perseo y Andrómeda"
+    ],
+    "notesParChoix": {
+      "Urano y Gea": "Pareja primordial, padres de los titanes, sin relación con el diluvio.",
+      "Cadmo y Harmonía": "Pareja mítica, pero ajena al diluvio.",
+      "Perseo y Andrómeda": "Pareja heroica, pero ajena al diluvio."
+    },
+    "explication": "Avisado por su padre Prometeo, Deucalión escapó del diluvio con su esposa Pirra. En Ovidio, el oráculo de Temis les ordena lanzar hacia atrás «los huesos de su gran madre»: las piedras de la Tierra, Gea.\n\nFuente: https://fr.wikipedia.org/wiki/Déluge_de_Deucalion ; https://www.thelatinlibrary.com/ovid/ovid.met1.shtml",
+    "astuce": "PIrra, como PIedra: con Deucalión lanza las piedras que se vuelven personas."
+  },
+  {
+    "id": "c8d7b908-b57f-45a0-a2fa-a35457f2d6fc",
+    "statut": "traduite",
+    "enonce": "¿Qué dios azteca del sol y la guerra exigía, según la creencia, sacrificios humanos regulares para seguir su recorrido por el cielo cada día?",
+    "reponse": "Huitzilopochtli",
+    "choix": [
+      "Huitzilopochtli",
+      "Tláloc",
+      "Tezcatlipoca",
+      "Xipe Tótec"
+    ],
+    "notesParChoix": null,
+    "explication": "Según el mito, este dios había anunciado a su pueblo la señal que marcaría el lugar de su futura capital: un águila posada sobre un nopal, devorando una serpiente.\n\nFuente: https://fr.wikipedia.org/wiki/Huitzilopochtli",
+    "astuce": "HUITZILOpochtli, «colibrí de la izquierda»: sus guerreros muertos renacían como colibríes."
+  }
+]

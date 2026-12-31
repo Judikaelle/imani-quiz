@@ -1,0 +1,849 @@
+[
+  {
+    "id": "98049231-55be-4695-b906-0428e28cd49d",
+    "statut": "traduite",
+    "enonce": "¿En qué año la derrota francesa de Sedán provocó la captura de Napoleón III y precipitó la caída del Segundo Imperio?",
+    "reponse": "1870",
+    "choix": [
+      "1870",
+      "1871",
+      "1866",
+      "1873"
+    ],
+    "notesParChoix": {
+      "1871": "Año de la proclamación del Imperio alemán y de la Comuna de París, el año siguiente.",
+      "1866": "Año de la guerra austro-prusiana, que debilita a Austria antes del conflicto franco-prusiano.",
+      "1873": "Año de la salida de las últimas tropas de ocupación alemanas de Francia."
+    },
+    "explication": "El 1 de septiembre de 1870, el ejército francés fue aplastado en Sedán; al día siguiente capituló y Napoleón III cayó prisionero. La República se proclamó en París el 4 de septiembre.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Sedan",
+    "astuce": "Sedán pertenece a la «guerra de 1870»: el año está en el nombre mismo del conflicto."
+  },
+  {
+    "id": "6c9c813d-70be-4315-8be7-85f9d1e712b9",
+    "statut": "traduite",
+    "enonce": "¿En qué año venció la flota griega, impulsada por Temístocles, a la flota persa en la batalla de Salamina?",
+    "reponse": "480 a. C.",
+    "choix": [
+      "480 a. C.",
+      "490 a. C.",
+      "479 a. C.",
+      "483 a. C."
+    ],
+    "notesParChoix": {
+      "490 a. C.": "Es el año de la batalla de Maratón, diez años antes, durante la primera invasión persa.",
+      "479 a. C.": "Es el año de la batalla de Platea, que sigue a Salamina y completa la victoria griega.",
+      "483 a. C.": "Hacia ese año Temístocles consigue que la plata de las minas de Laurión financie los trirremes que vencerán en Salamina."
+    },
+    "explication": "Atraída por Temístocles a ese estrecho demasiado angosto para maniobrar, la flota de Jerjes I perdió allí gran número de naves: fue el giro de las guerras médicas, el mismo año que las Termópilas.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Salamine",
+    "astuce": "Maratón 490, Salamina 480, Platea 479: diez años de tregua y luego dos victorias seguidas."
+  },
+  {
+    "id": "fbc418e8-3621-4aeb-816b-a2c1d9a9d4ea",
+    "statut": "traduite",
+    "enonce": "¿En qué año fue destruida la flota otomana por una coalición franco-ruso-británica en la batalla naval de Navarino, durante la guerra de independencia griega?",
+    "reponse": "1827",
+    "choix": [
+      "1827",
+      "1821",
+      "1830",
+      "1815"
+    ],
+    "notesParChoix": {
+      "1821": "Año del estallido de la guerra de independencia griega, seis años antes de Navarino.",
+      "1830": "Año del reconocimiento internacional de la independencia de Grecia.",
+      "1815": "Seis años antes incluso del comienzo de la guerra de independencia griega."
+    },
+    "explication": "El 20 de octubre de 1827, en la bahía de Navarino, la flota otomana y egipcia fue aniquilada por una coalición europea, lo que aceleró la independencia de Grecia.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Navarin",
+    "astuce": "1821 el levantamiento, 1830 la independencia reconocida; Navarino, en 1827, queda entre las dos."
+  },
+  {
+    "id": "52fa5733-1b83-459c-83c5-096b1a8e12d7",
+    "statut": "traduite",
+    "enonce": "¿En qué año termina la guerra de los Siete Años con un tratado por el que Francia cede, entre otras cosas, Canadá a Gran Bretaña?",
+    "reponse": "1763",
+    "choix": [
+      "1763",
+      "1756",
+      "1783",
+      "1713"
+    ],
+    "notesParChoix": {
+      "1756": "Año del comienzo de la guerra de los Siete Años, siete años antes de su final.",
+      "1783": "Año del tratado de París que reconoce, en cambio, la independencia de Estados Unidos.",
+      "1713": "Año de los tratados de Utrecht, medio siglo antes."
+    },
+    "explication": "Firmado el 10 de febrero de 1763, el tratado de París puso fin a la guerra de los Siete Años; Francia perdió la mayor parte de su imperio colonial norteamericano en favor de Gran Bretaña.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_de_Sept_Ans",
+    "astuce": "Guerra de los SIETE Años: 1756 + 7 = 1763."
+  },
+  {
+    "id": "ce0b7c02-6b6d-485b-98c0-9b2f5c30c40b",
+    "statut": "traduite",
+    "enonce": "¿En qué año se promulgó en Francia la ley que abrió el matrimonio a las parejas del mismo sexo?",
+    "reponse": "2013",
+    "choix": [
+      "2013",
+      "1999",
+      "2004",
+      "2017"
+    ],
+    "notesParChoix": {
+      "1999": "1999 es el PACS, abierto a todas las parejas por la ley del 15 de noviembre de 1999.",
+      "2004": "El 5 de junio de 2004, Noël Mamère casa a dos hombres en Bègles, pero la justicia anula ese matrimonio.",
+      "2017": "2017 es Alemania: el Bundestag aprueba el matrimonio igualitario el 30 de junio de 2017."
+    },
+    "explication": "Impulsada por la ministra de Justicia Christiane Taubira, la ley se promulgó el 17 de mayo de 2013, tras meses de debates y manifestaciones; la primera boda se celebró en Montpellier el 29 de mayo. El PACS, abierto a todas las parejas, existía desde 1999.\n\nFuente: https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_en_France ; https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027414540",
+    "astuce": "17 de mayo de 2013: la ley nace el día contra la homofobia y la transfobia."
+  },
+  {
+    "id": "3f6544d5-7487-4050-9cef-1e6d66188a78",
+    "statut": "traduite",
+    "enonce": "¿En qué año la cuarta cruzada, desviada de su objetivo inicial, saqueó Constantinopla?",
+    "reponse": "1204",
+    "choix": [
+      "1204",
+      "1187",
+      "1453",
+      "1099"
+    ],
+    "notesParChoix": {
+      "1187": "Año en que Saladino recupera Jerusalén, sin relación con el saqueo de Constantinopla.",
+      "1453": "Año de la toma de Constantinopla por los otomanos, dos siglos y medio después.",
+      "1099": "Año de la toma de Jerusalén por la primera cruzada, un siglo antes."
+    },
+    "explication": "En abril de 1204, los cruzados de la cuarta cruzada, destinada en principio a Egipto, tomaron y saquearon Constantinopla y fundaron un efímero Imperio latino de Oriente.\n\nFuente: https://fr.wikipedia.org/wiki/Quatrième_croisade",
+    "astuce": "Cuarta cruzada, año que acaba en 4: 1204, el saqueo de Constantinopla."
+  },
+  {
+    "id": "34046817-7a5d-447a-b558-778b4a0bed7d",
+    "statut": "traduite",
+    "enonce": "¿En qué año la restauración Meiji puso fin al shogunato en Japón e inició su modernización acelerada?",
+    "reponse": "1868",
+    "choix": [
+      "1868",
+      "1853",
+      "1889",
+      "1905"
+    ],
+    "notesParChoix": {
+      "1853": "Año de la llegada del comodoro Perry, que fuerza la apertura de Japón, quince años antes de la restauración.",
+      "1889": "Año de la promulgación de la Constitución del Imperio del Japón, ya en la era Meiji.",
+      "1905": "Año de la victoria japonesa sobre Rusia, mucho después de la restauración."
+    },
+    "explication": "El 3 de enero de 1868, la restauración Meiji devolvió el poder efectivo al emperador, puso fin al shogunato Tokugawa e inició en Japón una profunda modernización política e industrial; la era Meiji, «gobierno ilustrado», no se proclamó hasta octubre de 1868.\n\nFuente: https://fr.wikipedia.org/wiki/Restauration_de_Meiji",
+    "astuce": "Meiji, 1868: un siglo justo antes de mayo del 68, el emperador le quita el poder al shogun."
+  },
+  {
+    "id": "424730e1-cb69-4f68-8d13-243794c3a2f0",
+    "statut": "traduite",
+    "enonce": "¿En qué año se inauguró la torre Eiffel, con motivo de la Exposición Universal de París?",
+    "reponse": "1889",
+    "choix": [
+      "1889",
+      "1900",
+      "1878",
+      "1855"
+    ],
+    "notesParChoix": {
+      "1900": "Año de otra Exposición Universal en París, durante la cual abre la primera línea de metro.",
+      "1878": "Año de una Exposición Universal anterior en París, antes de construirse la torre.",
+      "1855": "Año de la primerísima Exposición Universal organizada en París."
+    },
+    "explication": "Construida en dos años por Gustave Eiffel, la torre se inauguró el 31 de marzo de 1889, para la Exposición Universal que celebraba el centenario de la Revolución francesa.\n\nFuente: https://fr.wikipedia.org/wiki/Tour_Eiffel",
+    "astuce": "1889 = 1789 + 100: la torre se inaugura para la Exposición del centenario de la Revolución."
+  },
+  {
+    "id": "a6b076f2-2a02-41d5-a43d-3b2f43d55c49",
+    "statut": "traduite",
+    "enonce": "¿En qué año se aprobó el Bill of Rights, que limita de forma duradera los poderes del monarca inglés, tras la Revolución Gloriosa?",
+    "reponse": "1689",
+    "choix": [
+      "1689",
+      "1649",
+      "1215",
+      "1707"
+    ],
+    "notesParChoix": {
+      "1649": "Año de la ejecución de Carlos I, cuarenta años antes del Bill of Rights.",
+      "1215": "Año de la Carta Magna, un primer límite al poder real inglés, muy anterior.",
+      "1707": "Año del Acta de Unión entre Inglaterra y Escocia, que forma Gran Bretaña."
+    },
+    "explication": "En febrero de 1689, al término de la Revolución Gloriosa que había expulsado a Jacobo II, Guillermo III y María II aceptaron la Declaración de Derechos, que limita estrictamente el poder real; el Parlamento la convirtió en ley, el Bill of Rights, en diciembre de 1689.\n\nFuente: https://fr.wikipedia.org/wiki/Charte_des_droits_de_1689",
+    "astuce": "Un siglo justo separa el Bill of Rights (1689) de la Declaración de derechos del hombre (1789)."
+  },
+  {
+    "id": "6f97d439-a504-4357-a9a9-3ab4b426d1c7",
+    "statut": "traduite",
+    "enonce": "¿En qué año adoptó el Congreso Continental la declaración de independencia de las trece colonias americanas?",
+    "reponse": "1776",
+    "choix": [
+      "1776",
+      "1783",
+      "1789",
+      "1763"
+    ],
+    "notesParChoix": {
+      "1783": "Año del tratado de París, que reconoce formalmente la independencia estadounidense, siete años después.",
+      "1789": "Año en que George Washington asume como primer presidente y en que empieza la Revolución francesa.",
+      "1763": "Año del tratado de París que pone fin a la guerra de los Siete Años, antes de la Revolución estadounidense."
+    },
+    "explication": "Adoptada el 4 de julio de 1776 por el Congreso Continental reunido en Filadelfia, la declaración de independencia proclamó la separación de las trece colonias de la Corona británica.\n\nFuente: https://fr.wikipedia.org/wiki/Déclaration_d'indépendance_des_États-Unis",
+    "astuce": "Trece colonias, trece años antes de 1789: 1776."
+  },
+  {
+    "id": "c40eb5a8-fee5-492e-a7c9-fd7990ac0c59",
+    "statut": "traduite",
+    "enonce": "¿En qué año concedió el Senado romano a Octavio el título de Augusto, convirtiéndolo en el primer emperador romano?",
+    "reponse": "27 a. C.",
+    "choix": [
+      "27 a. C.",
+      "31 a. C.",
+      "44 a. C.",
+      "14 d. C."
+    ],
+    "notesParChoix": {
+      "31 a. C.": "Año de la batalla de Accio, que asegura la victoria de Octavio sin darle aún ese título.",
+      "44 a. C.": "Año del asesinato de Julio César, su padre adoptivo.",
+      "14 d. C.": "Año de la muerte de Augusto, tras más de 40 años de reinado."
+    },
+    "explication": "El 16 de enero de 27 a. C., el Senado le otorgó ese título inédito, derivado del verbo augere y traducible como «el más ilustre»; la fecha marca convencionalmente el comienzo del Imperio romano.\n\nFuente: https://fr.wikipedia.org/wiki/Auguste",
+    "astuce": "44 muere César, 31 Accio, 27 el nombre de Augusto, 14 d. C. su muerte: un hito cada uno."
+  },
+  {
+    "id": "5a4ae5d9-6a78-4a66-a418-895085498b13",
+    "statut": "traduite",
+    "enonce": "¿En qué año fue arrestado y luego condenado por traición el capitán Alfred Dreyfus, lo que desató un caso que dividiría a Francia?",
+    "reponse": "1894",
+    "choix": [
+      "1894",
+      "1898",
+      "1906",
+      "1871"
+    ],
+    "notesParChoix": {
+      "1898": "Año del célebre «¡Yo acuso!» de Émile Zola, publicado en pleno caso.",
+      "1906": "Año de la rehabilitación oficial de Dreyfus por el Tribunal de Casación.",
+      "1871": "Año de la Comuna de París, más de veinte años antes del arresto de Dreyfus."
+    },
+    "explication": "Arrestado en octubre de 1894 y condenado en diciembre de ese año por un delito que no había cometido, el capitán Dreyfus fue deportado al penal de la isla del Diablo; no sería rehabilitado definitivamente hasta 1906.\n\nFuente: https://fr.wikipedia.org/wiki/Affaire_Dreyfus",
+    "astuce": "Zola acusa en 1898, cuatro años después del arresto; 1871 es la Comuna."
+  },
+  {
+    "id": "1e009934-79fd-47e3-a179-ecd6cf138e5a",
+    "statut": "traduite",
+    "enonce": "¿En qué año cayó el muro de Berlín?",
+    "reponse": "1989",
+    "choix": [
+      "1989",
+      "1991",
+      "1985",
+      "1961"
+    ],
+    "notesParChoix": null,
+    "explication": "La caída del muro, el 9 de noviembre de 1989, se precipitó por un anuncio oficial mal formulado sobre la apertura inmediata de las fronteras: miles de berlineses se lanzaron entonces a los puestos de paso.\n\nFuente: https://fr.wikipedia.org/wiki/Chute_du_mur_de_Berlin",
+    "astuce": "1789 la Bastilla, 1989 el Muro: dos siglos justos entre ambas caídas."
+  },
+  {
+    "id": "897fdb4f-09bb-431a-bab5-7acce1fbed9c",
+    "statut": "traduite",
+    "enonce": "¿En qué año fue juzgado y ejecutado el rey Carlos I de Inglaterra, tras su derrota en la guerra civil inglesa?",
+    "reponse": "1649",
+    "choix": [
+      "1649",
+      "1642",
+      "1688",
+      "1660"
+    ],
+    "notesParChoix": {
+      "1642": "Año del comienzo de la guerra civil inglesa entre realistas y parlamentarios.",
+      "1688": "Año de la Revolución Gloriosa, que derroca a Jacobo II casi cuarenta años después.",
+      "1660": "Año de la restauración de la monarquía inglesa, con el regreso de Carlos II."
+    },
+    "explication": "El 30 de enero de 1649, Carlos I fue decapitado en Londres tras ser juzgado por alta traición, un episodio único en la historia inglesa.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_Ier_(roi_d'Angleterre)",
+    "astuce": "Doce veces doce años antes de Luis XVI (1793): 1649, Carlos I pierde la cabeza."
+  },
+  {
+    "id": "1cfd9ee8-b746-43e2-ade0-4b3fdcdc5fb9",
+    "statut": "traduite",
+    "enonce": "¿En qué año fue asesinado en París el rey Enrique IV por François Ravaillac?",
+    "reponse": "1610",
+    "choix": [
+      "1610",
+      "1598",
+      "1589",
+      "1572"
+    ],
+    "notesParChoix": {
+      "1598": "Año en que Enrique IV firma el edicto de Nantes, doce años antes de su asesinato.",
+      "1589": "Año en que Enrique IV se convierte en rey de Francia, a la muerte de Enrique III.",
+      "1572": "Año de la matanza de San Bartolomé, cuando Enrique IV aún era solo rey de Navarra."
+    },
+    "explication": "El 14 de mayo de 1610, Enrique IV fue apuñalado en la rue de la Ferronnerie de París por Ravaillac, cuando preparaba una campaña militar contra España.\n\nFuente: https://fr.wikipedia.org/wiki/Henri_IV_(roi_de_France)",
+    "astuce": "El edicto de Nantes en 1598, el cuchillo de Ravaillac doce años después: 1610."
+  },
+  {
+    "id": "c6df5284-0233-47ea-9f63-9b574df553d9",
+    "statut": "traduite",
+    "enonce": "¿En qué año murió de enfermedad el rey Luis IX ante Túnez, durante la octava cruzada?",
+    "reponse": "1270",
+    "choix": [
+      "1270",
+      "1250",
+      "1291",
+      "1214"
+    ],
+    "notesParChoix": {
+      "1250": "Año en que Luis IX, capturado en Egipto durante la séptima cruzada, es retenido un mes y luego liberado.",
+      "1291": "Año de la caída de Acre, último bastión cruzado en Tierra Santa.",
+      "1214": "Año de la batalla de Bouvines y del nacimiento de Luis IX."
+    },
+    "explication": "El 25 de agosto de 1270, Luis IX murió ante Túnez, víctima de la epidemia que asolaba a su ejército. Se ha hablado de peste, disentería o tifus; el examen de su mandíbula, publicado en 2019, revela un escorbuto grave.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_IX",
+    "astuce": "Nacido en 1214, cautivo en 1250, muerto en 1270: 1291 es la caída de Acre, ya sin él."
+  },
+  {
+    "id": "f15eabae-9d85-49f3-9a5e-b890cf536c4a",
+    "statut": "traduite",
+    "enonce": "¿En qué año fundó el zar Pedro el Grande la ciudad de San Petersburgo, su nueva capital abierta a Europa?",
+    "reponse": "1703",
+    "choix": [
+      "1703",
+      "1682",
+      "1721",
+      "1689"
+    ],
+    "notesParChoix": {
+      "1682": "Año en que Pedro el Grande se convierte en zar, todavía niño, más de veinte años antes de la fundación.",
+      "1721": "Año en que Rusia, vencedora de Suecia, adopta oficialmente el título de imperio.",
+      "1689": "Año en que Pedro el Grande empieza a ejercer personalmente el poder, apartando a su hermanastra Sofía."
+    },
+    "explication": "El 16 de mayo de 1703 (27 de mayo en nuestro calendario) se colocó la primera piedra de la fortaleza de Pedro y Pablo en la isla de las Liebres, en el delta del Nevá: es la fecha oficial de la fundación de San Petersburgo, que sería la capital de Rusia.\n\nFuente: https://fr.wikipedia.org/wiki/Saint-Pétersbourg",
+    "astuce": "1682 zar, 1689 aparta a Sofía, 1703 la ciudad, 1721 emperador: la vida de Pedro en cuatro fechas."
+  },
+  {
+    "id": "5be13a8c-8f6d-4fbd-be6b-c249cd79352a",
+    "statut": "traduite",
+    "enonce": "¿En qué año los parisinos sublevados formaron la Comuna de París, aplastada durante la «Semana sangrienta»?",
+    "reponse": "1871",
+    "choix": [
+      "1871",
+      "1848",
+      "1870",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1848": "Año de la Primavera de los pueblos y de una insurrección obrera anterior en París (jornadas de Junio).",
+      "1870": "Año de la derrota de Sedán y del asedio de París, justo antes de la Comuna.",
+      "1789": "Año del inicio de la Revolución francesa, casi un siglo antes de la Comuna."
+    },
+    "explication": "Del 18 de marzo al 28 de mayo de 1871, la Comuna de París gobernó la capital sublevada antes de ser aplastada por las tropas de Versalles durante la Semana sangrienta.\n\nFuente: https://fr.wikipedia.org/wiki/Commune_de_Paris",
+    "astuce": null
+  },
+  {
+    "id": "12b7193b-bb88-4080-8248-696f05c0f058",
+    "statut": "traduite",
+    "enonce": "¿En qué año las Tres Gloriosas derrocaron a Carlos X y llevaron al poder en Francia a Luis Felipe I?",
+    "reponse": "1830",
+    "choix": [
+      "1830",
+      "1848",
+      "1815",
+      "1871"
+    ],
+    "notesParChoix": {
+      "1848": "Año de una nueva revolución que derroca a su vez a Luis Felipe I, dieciocho años después.",
+      "1815": "Año de Waterloo y de la segunda abdicación de Napoleón, seguida del regreso de Luis XVIII.",
+      "1871": "Año de la Comuna de París, varias décadas después."
+    },
+    "explication": "Los días 27, 28 y 29 de julio de 1830, una insurrección parisina, las Tres Gloriosas, obligó a Carlos X a abdicar e instaló a Luis Felipe I, inaugurando la monarquía de Julio.\n\nFuente: https://fr.wikipedia.org/wiki/Trois_Glorieuses",
+    "astuce": "La Libertad guiando al pueblo lleva la fecha en su título completo: «El 28 de julio de 1830»."
+  },
+  {
+    "id": "769c76b8-afe6-484c-a05b-72a175a2da16",
+    "statut": "traduite",
+    "enonce": "¿En qué año asaltaron los vikingos el monasterio de Lindisfarne, en Inglaterra, hecho que suele considerarse el comienzo de la era vikinga?",
+    "reponse": "793",
+    "choix": [
+      "793",
+      "800",
+      "843",
+      "911"
+    ],
+    "notesParChoix": {
+      "800": "Año de la coronación imperial de Carlomagno, sin relación directa con este asalto.",
+      "843": "Año del tratado de Verdún, medio siglo después del asalto a Lindisfarne.",
+      "911": "Año del tratado de Saint-Clair-sur-Epte, más de un siglo después."
+    },
+    "explication": "El 8 de junio de 793, guerreros escandinavos saquearon el monasterio de Lindisfarne, una conmoción para la cristiandad occidental que marca convencionalmente el inicio de la era vikinga.\n\nFuente: https://fr.wikipedia.org/wiki/Lindisfarne",
+    "astuce": "793: Carlomagno aún no es emperador (800) ni Rollón normando (911)."
+  },
+  {
+    "id": "2bbc9fca-d348-4aeb-a191-1f08a5017236",
+    "statut": "traduite",
+    "enonce": "¿En qué año tomaron Jerusalén los cruzados de la primera cruzada?",
+    "reponse": "1099",
+    "choix": [
+      "1099",
+      "1187",
+      "1096",
+      "1204"
+    ],
+    "notesParChoix": {
+      "1187": "Año en que Saladino recupera Jerusalén a los cruzados, casi 90 años después.",
+      "1096": "Año en que la primera cruzada parte de Europa, antes de tomar la ciudad.",
+      "1204": "Año del saqueo de Constantinopla por la cuarta cruzada, sin relación directa con Jerusalén."
+    },
+    "explication": "Tras un asedio de varias semanas, los cruzados se apoderaron de Jerusalén el 15 de julio de 1099 y fundaron el reino latino de Jerusalén.\n\nFuente: https://fr.wikipedia.org/wiki/Première_croisade",
+    "astuce": "Salida en 1096, Jerusalén en 1099: el 6 de la salida, girado, da el 9 de la llegada."
+  },
+  {
+    "id": "9f38411c-c3a1-4668-a868-44ade3df2277",
+    "statut": "traduite",
+    "enonce": "¿En qué año tomaron los Reyes Católicos Fernando e Isabel Granada, último bastión musulmán de España, completando la Reconquista?",
+    "reponse": "1492",
+    "choix": [
+      "1492",
+      "1453",
+      "1469",
+      "1512"
+    ],
+    "notesParChoix": {
+      "1453": "Año de la caída de Constantinopla, sin relación con la Reconquista española.",
+      "1469": "Año de la boda de Fernando e Isabel, que une las coronas de Castilla y Aragón.",
+      "1512": "Año de la anexión de Navarra por España, veinte años después de la toma de Granada."
+    },
+    "explication": "El 2 de enero de 1492, Granada capituló ante los ejércitos de los Reyes Católicos, poniendo fin a casi 800 años de presencia musulmana en la península ibérica, el mismo año del primer viaje de Cristóbal Colón.\n\nFuente: https://fr.wikipedia.org/wiki/Reconquista",
+    "astuce": "1453, los otomanos toman Constantinopla; 1492, España toma Granada: los dos extremos de Europa."
+  },
+  {
+    "id": "61f44958-50fc-4bac-a109-2583d7ca4993",
+    "statut": "traduite",
+    "enonce": "¿En qué año se firman los tratados de Utrecht, que ponen fin a la guerra de Sucesión española?",
+    "reponse": "1713",
+    "choix": [
+      "1713",
+      "1763",
+      "1648",
+      "1701"
+    ],
+    "notesParChoix": {
+      "1763": "Año del tratado de París, que pone fin a la guerra de los Siete Años, medio siglo después.",
+      "1648": "Año de los tratados de Westfalia, que ponen fin a la guerra de los Treinta Años.",
+      "1701": "Año del estallido de la guerra de Sucesión española, doce años antes de los tratados de Utrecht."
+    },
+    "explication": "Firmados en 1713, los tratados de Utrecht pusieron fin a la guerra de Sucesión española, que los tratados de Rastatt y Baden remataron en 1714 con el emperador: Felipe V conservó el trono de España pero renunció a sus derechos a la corona de Francia.\n\nFuente: https://fr.wikipedia.org/wiki/Traités_d'Utrecht",
+    "astuce": "1713, dos años antes de morir Luis XIV: la paz deja a su nieto reinar en España."
+  },
+  {
+    "id": "4ff45bb8-7b07-4a63-8d5d-980fc160ff02",
+    "statut": "traduite",
+    "enonce": "¿En qué año una oleada de revoluciones, llamada la «Primavera de los pueblos», sacudió gran parte de Europa?",
+    "reponse": "1848",
+    "choix": [
+      "1848",
+      "1830",
+      "1871",
+      "1815"
+    ],
+    "notesParChoix": {
+      "1830": "Año de una oleada revolucionaria anterior, más limitada geográficamente (Francia, Bélgica).",
+      "1871": "Año de la Comuna de París y de la proclamación del Imperio alemán.",
+      "1815": "Año del Congreso de Viena, que restaura el orden monárquico en Europa."
+    },
+    "explication": "Entre febrero y julio de 1848, levantamientos revolucionarios alcanzaron Francia, los Estados alemanes, el Imperio austriaco e Italia, reclamando libertades políticas y unidades nacionales.\n\nFuente: https://fr.wikipedia.org/wiki/Printemps_des_peuples",
+    "astuce": "A los revolucionarios franceses de 1848 se los llamó «cuarentayochistas»."
+  },
+  {
+    "id": "9e9ac74f-20bb-4600-8481-e823e55261f8",
+    "statut": "traduite",
+    "enonce": "¿En qué año una erupción volcánica sepultó las ciudades de Pompeya y Herculano?",
+    "reponse": "79 d. C.",
+    "choix": [
+      "79 d. C.",
+      "62 d. C.",
+      "96 d. C.",
+      "117 d. C."
+    ],
+    "notesParChoix": {
+      "62 d. C.": "Año de un violento terremoto que ya daña Pompeya, diecisiete años antes de la erupción.",
+      "96 d. C.": "Año de la muerte del emperador Domiciano, sin relación con la erupción.",
+      "117 d. C.": "Año de la muerte de Trajano, casi 40 años después de la erupción."
+    },
+    "explication": "En 79 d. C., bajo el reinado de Tito, la erupción del Vesubio sepultó Pompeya y Herculano bajo cenizas, piedra pómez y flujos piroclásticos. Fechada durante mucho tiempo el 24 de agosto por una carta de Plinio el Joven, lo más probable es que ocurriera el 24 de octubre: en 2018 se descubrió en Pompeya una inscripción a carbón fechada el 17 de octubre.\n\nFuente: https://fr.wikipedia.org/wiki/Éruption_du_Vésuve_en_79",
+    "astuce": "Un terremoto sacude Pompeya en 62; el Vesubio no la sepulta hasta diecisiete años después, en 79."
+  },
+  {
+    "id": "9aa8a905-5cde-47f4-801f-a51e1a1eb4f5",
+    "statut": "traduite",
+    "enonce": "¿En qué año, a la muerte de Teodosio I, se dividió el Imperio romano entre sus dos hijos?",
+    "reponse": "395",
+    "choix": [
+      "395",
+      "476",
+      "330",
+      "410"
+    ],
+    "notesParChoix": {
+      "476": "Año de la caída del Imperio romano de Occidente, 81 años después.",
+      "330": "Año de la inauguración de Constantinopla por Constantino I, más de medio siglo antes.",
+      "410": "Año del saqueo de Roma por los visigodos de Alarico, después del reparto."
+    },
+    "explication": "A la muerte de Teodosio I en enero de 395, el Imperio se repartió entre sus hijos Honorio (Occidente) y Arcadio (Oriente): Teodosio fue el último emperador en gobernar solo todo el Imperio.\n\nFuente: https://fr.wikipedia.org/wiki/Théodose_Ier",
+    "astuce": "330 Constantinopla, 395 el reparto, 410 el saqueo de Roma, 476 la caída de Occidente."
+  },
+  {
+    "id": "4a04a70f-6f21-4c7e-84df-28e70b5c7435",
+    "statut": "traduite",
+    "enonce": "¿Entre qué años se libró la guerra de Crimea, que enfrentó sobre todo a Rusia con una coalición franco-británico-otomana?",
+    "reponse": "1853-1856",
+    "choix": [
+      "1853-1856",
+      "1870-1871",
+      "1877-1878",
+      "1904-1905"
+    ],
+    "notesParChoix": {
+      "1870-1871": "Periodo de la guerra franco-prusiana, sin relación con Crimea.",
+      "1877-1878": "Periodo de una guerra ruso-turca posterior, en los Balcanes.",
+      "1904-1905": "Periodo de la guerra ruso-japonesa, medio siglo después."
+    },
+    "explication": "De 1853 a 1856, la guerra de Crimea enfrentó al Imperio ruso con una coalición formada por Francia, el Reino Unido, el Imperio otomano y el reino de Cerdeña, sobre todo en torno al asedio de Sebastopol. En París, el puente del Alma y su Zuavo, que mide las crecidas del Sena, celebran la victoria del Alma, lograda en 1854.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_de_Crimée",
+    "astuce": "Al comienzo del Segundo Imperio, Crimea (1853-1856); a su final, Sedán (1870)."
+  },
+  {
+    "id": "489f9a44-9295-49ad-9d51-b7a3e372cabd",
+    "statut": "traduite",
+    "enonce": "¿Entre qué años se libró la guerra ruso-japonesa, que Japón ganó al Imperio ruso?",
+    "reponse": "1904-1905",
+    "choix": [
+      "1904-1905",
+      "1894-1895",
+      "1899-1902",
+      "1914-1918"
+    ],
+    "notesParChoix": {
+      "1894-1895": "Periodo de la guerra sino-japonesa, diez años antes, entre Japón y China.",
+      "1899-1902": "Periodo de la segunda guerra de los bóeres, en Sudáfrica, sin relación con Japón.",
+      "1914-1918": "Periodo de la Primera Guerra Mundial, casi diez años después."
+    },
+    "explication": "De febrero de 1904 a septiembre de 1905, Japón infligió a Rusia una serie de derrotas navales y terrestres, una victoria de una potencia asiática sobre una europea que causó gran impresión.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_russo-japonaise",
+    "astuce": "La revolución rusa de 1905 estalla en plena guerra perdida contra Japón: 1904-1905."
+  },
+  {
+    "id": "f537c7df-5e6b-49e4-99e3-224281044049",
+    "statut": "traduite",
+    "enonce": "¿Entre qué años se desarrolló la rebelión Taiping, guerra civil liderada por Hong Xiuquan contra la dinastía Qing en China?",
+    "reponse": "1851-1864",
+    "choix": [
+      "1851-1864",
+      "1839-1842",
+      "1900-1901",
+      "1911-1912"
+    ],
+    "notesParChoix": {
+      "1839-1842": "Demasiado pronto: la rebelión no estalla hasta 1851.",
+      "1900-1901": "Demasiado tarde: la rebelión es aplastada en 1864.",
+      "1911-1912": "Mucho más tarde: la rebelión fue aplastada casi medio siglo antes."
+    },
+    "explication": "De 1851 a 1864, Hong Xiuquan, que se proclamaba hermano menor de Jesucristo, dirigió contra la dinastía Qing una guerra civil que causó varias decenas de millones de muertos.\n\nFuente: https://fr.wikipedia.org/wiki/Révolte_des_Taiping",
+    "astuce": "Opio 1839, Taiping 1851, bóxers 1900, República 1911: los Qing en cuatro crisis."
+  },
+  {
+    "id": "cff0621e-ce02-42b7-8603-2e322e813d7a",
+    "statut": "traduite",
+    "enonce": "¿Entre qué años se libró la segunda guerra de los bóeres, que enfrentó al Imperio británico con las repúblicas bóeres de Sudáfrica?",
+    "reponse": "1899-1902",
+    "choix": [
+      "1899-1902",
+      "1880-1881",
+      "1904-1905",
+      "1914-1915"
+    ],
+    "notesParChoix": {
+      "1880-1881": "Periodo de la primera guerra de los bóeres, más corta y anterior.",
+      "1904-1905": "Demasiado tarde: los últimos bóeres se rinden en mayo de 1902.",
+      "1914-1915": "Muy tarde: las repúblicas bóeres perdieron su independencia ya en 1902."
+    },
+    "explication": "De 1899 a 1902, la segunda guerra de los bóeres enfrentó a los colonos de habla neerlandesa del Transvaal y del Estado Libre de Orange con el Imperio británico, que acabó anexionando esos territorios.\n\nFuente: https://fr.wikipedia.org/wiki/Seconde_guerre_des_Boers",
+    "astuce": "La segunda guerra de los bóeres salta por encima de 1900: empieza en 1899 y acaba en 1902."
+  },
+  {
+    "id": "a3a1fb62-d288-421e-9988-7b1b2d5aca0b",
+    "statut": "traduite",
+    "enonce": "¿Entre qué años se celebró el concilio de Trento, respuesta de la Iglesia católica a la Reforma protestante?",
+    "reponse": "1545-1563",
+    "choix": [
+      "1545-1563",
+      "1517-1521",
+      "1555-1560",
+      "1600-1610"
+    ],
+    "notesParChoix": {
+      "1517-1521": "Periodo que va de la publicación de las tesis de Lutero a su destierro en Worms, antes del concilio.",
+      "1555-1560": "Periodo posterior al comienzo del concilio, que se abre ya en 1545.",
+      "1600-1610": "Muy posterior a la clausura del concilio, terminado hacía casi 40 años."
+    },
+    "explication": "Repartido en tres etapas a lo largo de dieciocho años, el concilio de Trento se celebró de 1545 a 1563 y sentó las bases de la Contrarreforma católica.\n\nFuente: https://fr.wikipedia.org/wiki/Concile_de_Trente",
+    "astuce": "Unos TREINTA años tras las tesis de Lutero (1517), se abre el concilio de TREnto, a fines de 1545."
+  },
+  {
+    "id": "ea760fc8-a5ba-47b0-bb0c-668daf8b6fed",
+    "statut": "traduite",
+    "enonce": "¿Entre qué años se celebró el Congreso de Viena, que redibujó el mapa de Europa tras las guerras napoleónicas?",
+    "reponse": "1814-1815",
+    "choix": [
+      "1814-1815",
+      "1789-1799",
+      "1815-1820",
+      "1804-1815"
+    ],
+    "notesParChoix": {
+      "1789-1799": "Periodo de la Revolución francesa, antes incluso del Imperio napoleónico.",
+      "1815-1820": "Periodo algo posterior; el congreso termina ya en junio de 1815.",
+      "1804-1815": "Periodo del Primer Imperio, de la coronación a los Cien Días: el congreso solo ocupa el final."
+    },
+    "explication": "Reunido de septiembre de 1814 a junio de 1815 bajo el impulso de Metternich, el Congreso de Viena reorganizó Europa e instauró un nuevo equilibrio entre las grandes potencias.\n\nFuente: https://fr.wikipedia.org/wiki/Congrès_de_Vienne",
+    "astuce": "Se abre con Napoleón en la isla de ELBA y se cierra durante sus Cien Días: 1814-1815."
+  },
+  {
+    "id": "2a9ad322-8b19-46e1-9ba4-b97ce7cfab6a",
+    "statut": "traduite",
+    "enonce": "¿El soberano de qué imperio de África occidental, Mansa Musa, repartió tanto oro en su peregrinación a La Meca, en 1324, que habría desestabilizado la economía de El Cairo?",
+    "reponse": "El Imperio de Malí",
+    "choix": [
+      "El Imperio de Malí",
+      "El Imperio songhai",
+      "El Imperio de Ghana",
+      "El reino de Benín"
+    ],
+    "notesParChoix": {
+      "El Imperio songhai": "Imperio surgido del antiguo reino de Gao, que se emancipa de Malí y lo suplanta en el siglo XV (1464-1591), muy después de Mansa Musa.",
+      "El Imperio de Ghana": "Reino de África occidental anterior, en declive desde el siglo XI y luego bajo tutela de Malí.",
+      "El reino de Benín": "Reino de África occidental en la actual Nigeria, sin relación con esta peregrinación."
+    },
+    "explication": "En 1324, el emperador de Malí Mansa Musa peregrinó a La Meca con una caravana cargada de oro. Según el cronista al-Umari, sus dádivas en El Cairo hicieron bajar el valor del oro durante unos doce años —una caída que el historiador Warren Schultz considera dentro de las fluctuaciones normales de la época— y dieron a conocer la riqueza de Malí en todo el mundo musulmán.\n\nFuente: https://en.wikipedia.org/wiki/Musa_I_of_Mali",
+    "astuce": "Tres M: Mansa Musa, de Malí."
+  },
+  {
+    "id": "eb39ea40-e648-4068-9c78-d3a5ec95c572",
+    "statut": "traduite",
+    "enonce": "En la guerra de Sucesión española, ¿en qué batalla de 1704 el duque de Marlborough y el príncipe Eugenio de Saboya aplastaron a las tropas franco-bávaras, salvando a Viena de una invasión?",
+    "reponse": "La batalla de Höchstädt",
+    "choix": [
+      "La batalla de Höchstädt",
+      "La batalla de Malplaquet",
+      "La batalla de Fontenoy",
+      "La batalla de Ramillies"
+    ],
+    "notesParChoix": {
+      "La batalla de Malplaquet": "Otra batalla de la guerra de Sucesión española, pero librada en 1709, lejos del Danubio.",
+      "La batalla de Fontenoy": "Victoria francesa de 1745, durante la guerra de Sucesión austriaca.",
+      "La batalla de Ramillies": "Victoria de Marlborough sobre los franceses en 1706, dos años después de Höchstädt."
+    },
+    "explication": "El 13 de agosto de 1704, en Höchstädt (Blenheim), el ejército franco-bávaro del mariscal Tallard fue aplastado por la Gran Alianza; el electorado de Baviera quedó fuera del conflicto y Viena se libró de la invasión.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Höchstädt_(1704)",
+    "astuce": "El palacio de Blenheim, donde nació Churchill, lleva el nombre inglés de la batalla de Höchstädt."
+  },
+  {
+    "id": "636edd0e-a65a-40c5-9607-2013e8fca3ec",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla de 331 a. C. venció Alejandro Magno de forma decisiva al rey persa Darío III, precipitando el hundimiento del Imperio aqueménida?",
+    "reponse": "La batalla de Gaugamela",
+    "choix": [
+      "La batalla de Gaugamela",
+      "La batalla de Issos",
+      "La batalla del Gránico",
+      "La batalla de Queronea"
+    ],
+    "notesParChoix": {
+      "La batalla de Issos": "Victoria anterior (333 a. C.) de Alejandro sobre Darío III, pero no la batalla final.",
+      "La batalla del Gránico": "Primera victoria de Alejandro sobre los persas, en 334 a. C.",
+      "La batalla de Queronea": "Enfrentó a Filipo II de Macedonia con Atenas y Tebas en 338 a. C."
+    },
+    "explication": "El 1 de octubre de 331 a. C., cerca de Gaugamela (actual Irak), Alejandro Magno aplastó al ejército mucho más numeroso de Darío III, que huyó; esta victoria abrió el camino a la conquista de todo el Imperio persa.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Gaugamèles",
+    "astuce": "Gránico 334, Issos 333, Gaugamela 331: la última, «casa del camello» según Plutarco."
+  },
+  {
+    "id": "80882af4-172a-4caf-9182-f4eb3e440cc9",
+    "statut": "traduite",
+    "enonce": "¿Qué acuerdo de 1494 repartió las tierras recién descubiertas del Nuevo Mundo entre España y Portugal?",
+    "reponse": "El tratado de Tordesillas",
+    "choix": [
+      "El tratado de Tordesillas",
+      "El tratado de Zaragoza",
+      "El tratado de Alcáçovas",
+      "El tratado de Madrid"
+    ],
+    "notesParChoix": {
+      "El tratado de Zaragoza": "Firmado en 1529, completa el de Tordesillas al fijar la línea divisoria en el Pacífico, al este de las Molucas.",
+      "El tratado de Alcáçovas": "Firmado en 1479, pone fin a la guerra de Sucesión castellana y reparte el Atlántico y África, antes del descubrimiento de América.",
+      "El tratado de Madrid": "El de 1750 deroga el tratado de Tordesillas en Sudamérica y reconoce la expansión de Brasil hacia el oeste."
+    },
+    "explication": "Firmado el 7 de junio de 1494, el tratado desplazó a 370 leguas al oeste de las islas de Cabo Verde la línea divisoria que el papa Alejandro VI había fijado a 100 leguas en 1493. Es en parte la razón de que Brasil hable hoy portugués, mientras la mayor parte de América Latina habla español.\n\nFuente: https://fr.wikipedia.org/wiki/Traité_de_Tordesillas",
+    "astuce": "En TORdesillas se TORció la línea del papa."
+  },
+  {
+    "id": "3adc405d-38ba-43f9-82f6-d7c73c1a975f",
+    "statut": "traduite",
+    "enonce": "¿Qué acuerdo, firmado en un vagón en el bosque de Compiègne, puso fin a los combates de la Primera Guerra Mundial?",
+    "reponse": "El armisticio de noviembre de 1918",
+    "choix": [
+      "El armisticio de noviembre de 1918",
+      "El tratado de paz de Versalles",
+      "El armisticio de junio de 1940",
+      "El tratado de paz de Sèvres"
+    ],
+    "notesParChoix": {
+      "El tratado de paz de Versalles": "Tratado de paz firmado el 28 de junio de 1919 en la Galería de los Espejos del palacio de Versalles, más de siete meses después del alto el fuego.",
+      "El armisticio de junio de 1940": "Firmado el 22 de junio de 1940 en el mismo vagón, devuelto al mismo lugar por voluntad de Hitler: consagra la derrota de Francia en la Segunda Guerra Mundial.",
+      "El tratado de paz de Sèvres": "Firmado el 10 de agosto de 1920 entre los Aliados y el Imperio otomano, y nunca ratificado por el Parlamento turco: nada que ver con el vagón de Compiègne."
+    },
+    "explication": "Firmado el 11 de noviembre de 1918 a las 5:15 en el vagón restaurante del tren del mariscal Foch, en Rethondes, el armisticio silenció las armas a las 11; la paz no se firmó hasta junio de 1919, en Versalles. Por afán de revancha, Hitler haría firmar el armisticio de 1940 en ese mismo vagón, en el mismo sitio.\n\nFuente: https://fr.wikipedia.org/wiki/Armistice_du_11_novembre_1918",
+    "astuce": "El once del mes once, a las once: el armisticio de 1918 hace callar las armas."
+  },
+  {
+    "id": "4c1a586d-9470-4da0-ad3f-cdf47fdb97b5",
+    "statut": "traduite",
+    "enonce": "¿Qué autor romano escribió en griego las «Meditaciones», uno de los grandes textos del estoicismo?",
+    "reponse": "Marco Aurelio",
+    "choix": [
+      "Marco Aurelio",
+      "Séneca",
+      "Trajano",
+      "Adriano"
+    ],
+    "notesParChoix": {
+      "Séneca": "Estoico romano del siglo I, preceptor y luego consejero de Nerón: sus Cartas a Lucilio están escritas en latín.",
+      "Trajano": "Emperador de 98 a 117, conquistador de Dacia, sin obra filosófica conocida.",
+      "Adriano": "Emperador culto (117-138): sus «Memorias» son una novela de Marguerite Yourcenar (1951), dirigida al joven Marco Aurelio."
+    },
+    "explication": "El emperador Marco Aurelio (reinado 161-180) escribió este texto en griego, en parte durante sus campañas militares; no estaba destinado a publicarse sino a su propia disciplina interior. Es el último gran monumento del estoicismo antiguo, escuela fundada hacia 300 a. C. por Zenón de Citio.\n\nFuente: https://fr.wikipedia.org/wiki/Marc_Aur%C3%A8le",
+    "astuce": "El emperador del comienzo de Gladiator es él: Marco Aurelio, filósofo en el trono."
+  },
+  {
+    "id": "6721eb67-bf92-4e29-a015-4119ca831a6b",
+    "statut": "traduite",
+    "enonce": "¿Qué jefe galo se rindió a Julio César al final del asedio de Alesia, en 52 a. C.?",
+    "reponse": "Vercingétorix",
+    "choix": [
+      "Vercingétorix",
+      "Ambiórix",
+      "Breno",
+      "Ariovisto"
+    ],
+    "notesParChoix": {
+      "Ambiórix": "Jefe eburón que derrota a las legiones romanas en 54 a. C., antes de Alesia.",
+      "Breno": "Jefe galo legendario que habría tomado Roma hacia 390 a. C., mucho antes.",
+      "Ariovisto": "Jefe germano vencido por César en la Galia ya en 58 a. C."
+    },
+    "explication": "Sitiado en el oppidum de Alesia, Vercingétorix se rindió a César en 52 a. C., sellando la conquista romana de la Galia.\n\nFuente: https://fr.wikipedia.org/wiki/Vercingétorix",
+    "astuce": "Alesia, 52 a. C.: Vercingétorix arroja sus armas a los pies de César."
+  },
+  {
+    "id": "de8e41fe-be5c-4fd3-b093-ee37f236d5e6",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador bizantino mandó redactar, en el siglo VI, el Corpus Juris Civilis, un código de leyes que influyó largamente en el derecho europeo?",
+    "reponse": "Justiniano I",
+    "choix": [
+      "Justiniano I",
+      "Constantino I",
+      "Teodosio II",
+      "Heraclio"
+    ],
+    "notesParChoix": {
+      "Constantino I": "Emperador del siglo IV, dos siglos antes de Justiniano.",
+      "Teodosio II": "Emperador del siglo V, autor de un código anterior, el Código Teodosiano.",
+      "Heraclio": "Emperador bizantino del siglo VII, posterior a Justiniano."
+    },
+    "explication": "Justiniano I encargó a una comisión de juristas, dirigida por Triboniano, compilar el derecho romano; el conjunto, conocido como Corpus Juris Civilis, se publicó en la década de 530.\n\nFuente: https://fr.wikipedia.org/wiki/Justinien_Ier",
+    "astuce": "En JUSTiniano se oye JUSTicia: el emperador del gran código de leyes."
+  },
+  {
+    "id": "ebfb9d02-0ca4-48f4-98e0-36b617d57ad6",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador bizantino fue capturado por los turcos selyúcidas en la batalla de Manzikert, en 1071, una derrota que abrió Anatolia a la conquista turca?",
+    "reponse": "Romano IV Diógenes",
+    "choix": [
+      "Romano IV Diógenes",
+      "Basilio II",
+      "Justiniano I",
+      "Constantino XI Paleólogo"
+    ],
+    "notesParChoix": {
+      "Basilio II": "Emperador bizantino muerto en 1025, casi medio siglo antes de Manzikert.",
+      "Justiniano I": "Emperador bizantino del siglo VI, muerto más de cinco siglos antes de Manzikert.",
+      "Constantino XI Paleólogo": "Emperador bizantino del siglo XV, casi cuatro siglos después de Manzikert."
+    },
+    "explication": "El 26 de agosto de 1071, el sultán Alp Arslan capturó a Romano IV Diógenes y pronto lo liberó a cambio de un acuerdo bastante benigno. Las bajas bizantinas fueron reducidas: fueron la caída del emperador, derrocado por los Ducas, y las guerras civiles posteriores las que entregaron Anatolia a los turcos.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Manzikert",
+    "astuce": "Liberado por el sultán, Romano IV Diógenes fue cegado por sus propios súbditos, y murió por ello."
+  },
+  {
+    "id": "e366f1ee-4c1f-4d46-90a2-7eeae5caaf3d",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador maurya se convirtió al budismo tras la sangrienta conquista de Kalinga e hizo grabar edictos morales en rocas y columnas por todo su imperio?",
+    "reponse": "Ashoka",
+    "choix": [
+      "Ashoka",
+      "Chandragupta Maurya",
+      "Bimbisara",
+      "Akbar"
+    ],
+    "notesParChoix": {
+      "Chandragupta Maurya": "Su abuelo: no libró la guerra de Kalinga, que dirigió su nieto.",
+      "Bimbisara": "Rey del reino de Magadha, varios siglos antes del Imperio maurya.",
+      "Akbar": "Emperador mogol del siglo XVI, muy posterior y de otra dinastía."
+    },
+    "explication": "Conmovido por las matanzas de la guerra de Kalinga (hacia 260 a. C.), el emperador Ashoka se convirtió al budismo y difundió edictos que predicaban la no violencia y la tolerancia.\n\nFuente: https://fr.wikipedia.org/wiki/Ashoka",
+    "astuce": "La rueda azul de la bandera india sale de una de sus columnas grabadas: es la rueda de ASHOKA."
+  },
+  {
+    "id": "5784471f-8982-4130-963c-d97a15658957",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador mongol fundó la dinastía Yuan en China en 1271?",
+    "reponse": "Kublai Kan",
+    "choix": [
+      "Kublai Kan",
+      "Gengis Kan",
+      "Ogodéi Kan",
+      "Tamerlán"
+    ],
+    "notesParChoix": {
+      "Gengis Kan": "Su abuelo, fundador del Imperio mongol, muerto en 1227, antes de la fundación de la dinastía Yuan.",
+      "Ogodéi Kan": "Hijo de Gengis Kan y gran kan mongol en el siglo XIII, antes de Kublai.",
+      "Tamerlán": "Conquistador turco-mongol del siglo XIV, de otro linaje y otra época."
+    },
+    "explication": "En 1271, Kublai Kan, nieto de Gengis Kan, proclamó la dinastía Yuan; en 1276 recibió el sello imperial de los Song y en 1279 completó la conquista de toda China.\n\nFuente: https://fr.wikipedia.org/wiki/Kubilai_Khan",
+    "astuce": "Marco Polo dice haber servido diecisiete años en su corte, y Coleridge canta a su Xanadú."
+  },
+  {
+    "id": "1187a8b3-b9df-40b5-ba94-7bdc4617495b",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador romano instauró la tetrarquía en 293, repartiendo el poder imperial entre dos Augustos y dos Césares?",
+    "reponse": "Diocleciano",
+    "choix": [
+      "Diocleciano",
+      "Constantino I",
+      "Aureliano",
+      "Galerio"
+    ],
+    "notesParChoix": {
+      "Constantino I": "Pone fin a la tetrarquía al reunificar el Imperio bajo su solo poder, a comienzos del siglo IV.",
+      "Aureliano": "Emperador que reunifica el Imperio hacia 270-275, antes de instaurarse la tetrarquía.",
+      "Galerio": "Nombrado César por Diocleciano en 293, pero no es el impulsor del sistema."
+    },
+    "explication": "En 293, Diocleciano completó el sistema de la tetrarquía: cada uno de los dos Augustos recibió un César, Galerio para el propio Diocleciano y Constancio Cloro para Maximiano, a fin de administrar y defender mejor el Imperio.\n\nFuente: https://fr.wikipedia.org/wiki/Dioclétien",
+    "astuce": "DIocleciano DIvide: su nombre parece anunciar el reparto del poder en cuatro."
+  },
+  {
+    "id": "f57a2f9c-13cc-4555-bfe4-09dfe5f08477",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador romano legalizó el cristianismo en el Imperio con el edicto de Milán, en 313?",
+    "reponse": "Constantino I",
+    "choix": [
+      "Constantino I",
+      "Nerón",
+      "Augusto",
+      "Diocleciano"
+    ],
+    "notesParChoix": null,
+    "explication": "Firmado junto con su coemperador Licinio, el edicto puso el culto cristiano en pie de igualdad con los demás y mandó devolver a las Iglesias sus bienes confiscados; renovaba el edicto de tolerancia dictado por Galerio en 311.\n\nFuente: https://fr.wikipedia.org/wiki/Constantin_Ier_(empereur_romain)",
+    "astuce": "CONSTANTINo dejó su nombre a CONSTANTINopla, su nueva capital, en 330."
+  }
+]

@@ -1,0 +1,777 @@
+[
+  {
+    "id": "65029a17-6210-49da-91e5-7592b02c5774",
+    "statut": "traduite",
+    "enonce": "¿Qué científico formuló la ley de la gravitación universal en el siglo XVII?",
+    "reponse": "Isaac Newton",
+    "choix": [
+      "Isaac Newton",
+      "Galileo",
+      "Johannes Kepler",
+      "René Descartes"
+    ],
+    "notesParChoix": {
+      "Galileo": "Sus trabajos sobre la inercia le sirvieron a Newton, que luego formuló la gravitación universal.",
+      "Johannes Kepler": "Sus leyes del movimiento planetario sirvieron de base a Newton para la gravitación.",
+      "René Descartes": "Sus seguidores, los cartesianos, se opusieron largo tiempo a la gravitación newtoniana."
+    },
+    "explication": "Publicada en 1687 en los Principia Mathematica, esta ley dice que dos masas se atraen con una fuerza proporcional a su producto e inversamente proporcional al cuadrado de la distancia que las separa.\n\nFuente: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": "La manzana que cae es la de Newton: la leyenda dice que le sopló la gravitación."
+  },
+  {
+    "id": "2fdeae7a-a213-4745-a505-390f54772994",
+    "statut": "traduite",
+    "enonce": "¿Qué científico unificó en el siglo XIX la electricidad, el magnetismo y la luz en una sola teoría?",
+    "reponse": "James Clerk Maxwell",
+    "choix": [
+      "James Clerk Maxwell",
+      "Michael Faraday",
+      "André-Marie Ampère",
+      "Nikola Tesla"
+    ],
+    "notesParChoix": null,
+    "explication": "Sus ecuaciones, publicadas en las décadas de 1860 y 1870, mostraron que la propia luz es una onda electromagnética, una de las mayores unificaciones de la historia de la física.\n\nFuente: https://fr.wikipedia.org/wiki/James_Clerk_Maxwell",
+    "astuce": "MAXwell va al MÁXimo: electricidad, magnetismo y luz reunidos en una sola teoría."
+  },
+  {
+    "id": "f39844bf-2a49-40b4-860c-c312027ce99e",
+    "statut": "traduite",
+    "enonce": "¿Qué científico italiano inventó en 1800 la pila eléctrica, primer generador de corriente continua estable de la historia?",
+    "reponse": "Alessandro Volta",
+    "choix": [
+      "Alessandro Volta",
+      "Luigi Galvani",
+      "Guglielmo Marconi",
+      "Enrico Fermi"
+    ],
+    "notesParChoix": null,
+    "explication": "Su pila apila alternadamente discos de dos metales distintos separados por fieltro empapado: de ese apilamiento viene la palabra «pila».\n\nFuente: https://fr.wikipedia.org/wiki/Pile_%C3%A9lectrique",
+    "astuce": "El VOLTio escrito en tus pilas lleva el nombre de VOLTa."
+  },
+  {
+    "id": "cc15892d-3166-4916-9d8c-5a4e182774fe",
+    "statut": "traduite",
+    "enonce": "¿Qué telescopio espacial, lanzado en 2021, se diseñó como sucesor del Hubble?",
+    "reponse": "El telescopio James Webb",
+    "choix": [
+      "El telescopio James Webb",
+      "El telescopio Kepler",
+      "El telescopio Spitzer",
+      "El telescopio Chandra"
+    ],
+    "notesParChoix": null,
+    "explication": "Observa sobre todo en infrarrojo y permite ver galaxias mucho más lejanas y antiguas que el Hubble, remontándose casi hasta los primeros cientos de millones de años tras el Big Bang.\n\nFuente: https://fr.wikipedia.org/wiki/T%C3%A9lescope_spatial_James-Webb",
+    "astuce": null
+  },
+  {
+    "id": "2beb2438-3f36-4f86-80af-1cc9c4b49fae",
+    "statut": "traduite",
+    "enonce": "¿Qué astronauta se convirtió en 1983 en la primera mujer estadounidense en volar al espacio?",
+    "reponse": "Sally Ride",
+    "choix": [
+      "Sally Ride",
+      "Judith Resnik",
+      "Eileen Collins",
+      "Mae Jemison"
+    ],
+    "notesParChoix": {
+      "Judith Resnik": "La segunda estadounidense en el espacio, en 1984 a bordo del Discovery; Judith Resnik murió en la explosión del Challenger en 1986.",
+      "Eileen Collins": "Primera mujer que pilotó un transbordador, en 1995 (STS-63), y primera comandante de una misión, en 1999 (STS-93).",
+      "Mae Jemison": "Primera afroamericana en el espacio, nueve años después: en septiembre de 1992, a bordo del Endeavour (STS-47)."
+    },
+    "explication": "Doctora en física, Sally Ride vuela el 18 de junio de 1983 en el transbordador Challenger (misión STS-7), veinte años después de la soviética Valentina Tereshkova, primera mujer en el espacio. A su muerte, en 2012, fue su necrológica la que dio a conocer al público sus 27 años de vida en común con Tam O'Shaughnessy, su pareja desde 1985.\n\nFuente: https://fr.wikipedia.org/wiki/Sally_Ride ; https://physicstoday.aip.org/obituaries/obituary-of-sally-ride-1951-2012",
+    "astuce": "RIDE significa «dar una vuelta» en inglés: la de la Tierra, a bordo del Challenger."
+  },
+  {
+    "id": "e30b3e52-8900-4e9d-9b3f-17d757a85ea0",
+    "statut": "traduite",
+    "enonce": "¿Qué constante, de unos 96 485 C/mol, designa la carga que lleva un mol de electrones?",
+    "reponse": "La constante de Faraday",
+    "choix": [
+      "La constante de Faraday",
+      "La constante de Coulomb",
+      "La constante de Boltzmann",
+      "La constante de Planck"
+    ],
+    "notesParChoix": {
+      "La constante de Coulomb": "Pese a su nombre, no es la carga de un mol de electrones.",
+      "La constante de Boltzmann": "Relaciona energía y temperatura, no una carga con una cantidad de materia.",
+      "La constante de Planck": "Relaciona energía y frecuencia, no una carga con una cantidad de materia."
+    },
+    "explication": "Es el producto del número de Avogadro por la carga elemental. Se usa sobre todo en electroquímica, para relacionar una cantidad de electricidad con una cantidad de materia.\n\nFuente: https://fr.wikipedia.org/wiki/Constante_de_Faraday",
+    "astuce": "Faraday puso ion, ánodo y cátodo en el idioma: su constante reina en la electrólisis."
+  },
+  {
+    "id": "cf160224-d635-4ad8-a45e-51575b19669c",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de inductancia eléctrica, en homenaje a un físico estadounidense contemporáneo de Faraday?",
+    "reponse": "El henrio",
+    "choix": [
+      "El henrio",
+      "El faradio",
+      "El tesla",
+      "El weber"
+    ],
+    "notesParChoix": null,
+    "explication": "Joseph Henry descubrió la inducción casi al mismo tiempo que Faraday, al otro lado del Atlántico, pero Faraday publicó primero; la autoinducción suele atribuirse a Henry.\n\nFuente: https://fr.wikipedia.org/wiki/Henry_(unité)",
+    "astuce": "Faradio para el condensador, henrio para la bobina: a cada cual su pionero de la electricidad."
+  },
+  {
+    "id": "7190d294-7259-49b6-bced-56d19acb1fa9",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de carga eléctrica en el Sistema Internacional?",
+    "reponse": "El culombio",
+    "choix": [
+      "El culombio",
+      "El amperio",
+      "El voltio",
+      "El faradio"
+    ],
+    "notesParChoix": {
+      "El amperio": "Unidad de intensidad de la corriente: un amperio es un culombio que pasa cada segundo.",
+      "El voltio": "Unidad de tensión eléctrica o diferencia de potencial.",
+      "El faradio": "Unidad de capacidad eléctrica, la de un condensador."
+    },
+    "explication": "Un culombio equivale aproximadamente a la carga que transportan 6,24 trillones de electrones.\n\nFuente: https://fr.wikipedia.org/wiki/Coulomb_(unit%C3%A9)",
+    "astuce": null
+  },
+  {
+    "id": "d3cf458d-a434-40bc-ac07-c7a2f16d3a89",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de fuerza en el Sistema Internacional?",
+    "reponse": "El newton",
+    "choix": [
+      "El newton",
+      "El julio",
+      "El vatio",
+      "El pascal"
+    ],
+    "notesParChoix": null,
+    "explication": "Un newton es la fuerza necesaria para acelerar una masa de un kilogramo a un metro por segundo al cuadrado. La unidad lleva el nombre de Isaac Newton.\n\nFuente: https://fr.wikipedia.org/wiki/Newton_(unit%C3%A9)",
+    "astuce": "La manzana cae: newton la fuerza. Julio la energía, vatio la potencia, pascal la presión."
+  },
+  {
+    "id": "0d3671cc-4ce2-40fa-a4d4-f293268c823b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de presión en el Sistema Internacional?",
+    "reponse": "El pascal",
+    "choix": [
+      "El pascal",
+      "El newton",
+      "El bar",
+      "La atmósfera"
+    ],
+    "notesParChoix": null,
+    "explication": "Un pascal equivale a una fuerza de un newton aplicada sobre una superficie de un metro cuadrado. La presión atmosférica normal al nivel del mar es de unos 101 325 pascales.\n\nFuente: https://fr.wikipedia.org/wiki/Pascal_(unit%C3%A9)",
+    "astuce": "P de presión, P de pascal: la unidad del SI para la presión."
+  },
+  {
+    "id": "87920f23-ab8d-42cf-92b1-44687dca0e22",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de potencia eléctrica?",
+    "reponse": "El vatio",
+    "choix": [
+      "El vatio",
+      "El voltio",
+      "El amperio",
+      "El ohmio"
+    ],
+    "notesParChoix": {
+      "El voltio": "Unidad de tensión eléctrica; la potencia es tensión × intensidad, voltios por amperios.",
+      "El amperio": "Unidad de intensidad de la corriente, una de las siete unidades básicas del Sistema Internacional.",
+      "El ohmio": "Unidad de resistencia eléctrica."
+    },
+    "explication": "El vatio, por el ingeniero escocés James Watt, que contribuyó al desarrollo de la máquina de vapor, mide la energía transferida por segundo: una bombilla de 60 W consume 60 julios cada segundo.\n\nFuente: https://fr.wikipedia.org/wiki/Watt",
+    "astuce": "Voltio por amperio es vatio: la potencia es el producto de la tensión por la corriente."
+  },
+  {
+    "id": "ccf11bb8-78a6-4e15-bcf0-d637656a76fe",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de resistencia eléctrica en el Sistema Internacional?",
+    "reponse": "El ohmio",
+    "choix": [
+      "El ohmio",
+      "El voltio",
+      "El amperio",
+      "El vatio"
+    ],
+    "notesParChoix": null,
+    "explication": "Lleva el nombre del físico alemán Georg Ohm (1789-1854).\n\nFuente: https://fr.wikipedia.org/wiki/Ohm_(unit%C3%A9)",
+    "astuce": "Se eligió el símbolo Ω porque OMega suena parecido a OHM."
+  },
+  {
+    "id": "1c98b78c-299c-4afe-8d17-2ccdbabc5073",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de corriente eléctrica?",
+    "reponse": "El amperio",
+    "choix": [
+      "El amperio",
+      "El voltio",
+      "El vatio",
+      "El ohmio"
+    ],
+    "notesParChoix": null,
+    "explication": "Llamada así por el físico francés André-Marie Ampère, mide el caudal de cargas eléctricas que circula por un conductor cada segundo; el voltio mide la tensión, la presión que empuja esas cargas.\n\nFuente: https://fr.wikipedia.org/wiki/Amp%C3%A8re_(unit%C3%A9)",
+    "astuce": "Amperio para la corriente, voltio para la tensión: el caudal y la presión de una manguera."
+  },
+  {
+    "id": "af530155-3c6d-4347-be59-414f8262b171",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de flujo luminoso, es decir, de la luz que emite una fuente en todas las direcciones?",
+    "reponse": "El lumen",
+    "choix": [
+      "El lumen",
+      "El lux",
+      "La candela",
+      "El vatio"
+    ],
+    "notesParChoix": {
+      "El lux": "Unidad de iluminancia: un lux es un lumen recibido por metro cuadrado de superficie.",
+      "La candela": "Unidad de intensidad luminosa en una dirección dada; el lumen deriva de ella.",
+      "El vatio": "Unidad de potencia: mide el flujo de energía, que el flujo luminoso pondera según la sensibilidad del ojo."
+    },
+    "explication": "No hay que confundirlo con el lux, que mide la iluminación recibida en una superficie, ni con la candela, que mide la intensidad luminosa en una dirección concreta.\n\nFuente: https://fr.wikipedia.org/wiki/Lumen_(unit%C3%A9)",
+    "astuce": "En la caja de una bombilla, la luz que emite se lee en LÚMENES (lm)."
+  },
+  {
+    "id": "0e8eb65b-cd1e-49ac-a54e-f1a2c511a610",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la estrella más cercana a la Tierra después del Sol?",
+    "reponse": "Próxima Centauri",
+    "choix": [
+      "Próxima Centauri",
+      "Sirio",
+      "Alfa Centauri A",
+      "Betelgeuse"
+    ],
+    "notesParChoix": null,
+    "explication": "A unos 4,2 años luz, esta enana roja forma parte del sistema triple de Alfa Centauri. En su zona habitable orbita un exoplaneta, Próxima b, descubierto en 2016.\n\nFuente: https://fr.wikipedia.org/wiki/Proxima_du_Centaure",
+    "astuce": "PRÓXIMA, «la más cercana»; Sirio, en cambio, solo es la más brillante."
+  },
+  {
+    "id": "0baa2062-f00f-4b56-a659-c575d71e6cb6",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la diferencia fundamental entre la masa y el peso de un objeto?",
+    "reponse": "La masa es igual en todas partes; el peso, una fuerza, varía",
+    "choix": [
+      "La masa es igual en todas partes; el peso, una fuerza, varía",
+      "Son dos términos estrictamente sinónimos en física",
+      "La masa varía según el lugar, el peso se mantiene constante",
+      "El peso se mide en kilogramos, la masa en newtons"
+    ],
+    "notesParChoix": {
+      "Son dos términos estrictamente sinónimos en física": "En física son dos magnitudes distintas: una es una masa invariable, la otra una fuerza que depende del lugar.",
+      "La masa varía según el lugar, el peso se mantiene constante": "Es al revés: la masa es idéntica en todas partes, mientras que el peso cambia con la intensidad de la gravedad local.",
+      "El peso se mide en kilogramos, la masa en newtons": "Es al revés: la masa se mide en kilogramos, y el peso, que es una fuerza, en newtons."
+    },
+    "explication": "La masa (en kg) es una propiedad intrínseca e invariable de un objeto, mientras que el peso (P = m×g, en newtons) es la fuerza gravitatoria que actúa sobre él y cambia según el lugar (la Tierra, la Luna...).\n\nFuente: https://fr.wikipedia.org/wiki/Poids",
+    "astuce": "En la Luna, la masa no cambia, pero se pesa unas seis veces menos."
+  },
+  {
+    "id": "5745ab9b-1e22-4d53-b15b-44a85b5be347",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la gran galaxia espiral más cercana a la nuestra, visible a simple vista?",
+    "reponse": "La galaxia de Andrómeda",
+    "choix": [
+      "La galaxia de Andrómeda",
+      "La Gran Nube de Magallanes",
+      "La galaxia del Triángulo",
+      "La galaxia del Remolino"
+    ],
+    "notesParChoix": {
+      "La Gran Nube de Magallanes": "Mucho más cercana (unos 160 000 años luz) y visible a simple vista desde el hemisferio sur, pero es una galaxia enana, satélite de la Vía Láctea.",
+      "La galaxia del Triángulo": "Espiral del Grupo Local (M33), más pequeña y algo más lejana que Andrómeda, visible a simple vista solo con un cielo muy oscuro.",
+      "La galaxia del Remolino": "Espiral famosa (M51), pero a unos 23 millones de años luz: hacen falta como mínimo prismáticos para verla."
+    },
+    "explication": "A 2,5 millones de años luz, se acerca a la Vía Láctea. Su choque, anunciado durante mucho tiempo para dentro de unos 4500 millones de años, hoy se considera menos seguro y más lejano.\n\nFuente: https://fr.wikipedia.org/wiki/Galaxie_d%27Andromède",
+    "astuce": null
+  },
+  {
+    "id": "2507e452-08fb-4a1b-9a2d-e9cec301ea3d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el planeta más cercano al Sol?",
+    "reponse": "Mercurio",
+    "choix": [
+      "Mercurio",
+      "Venus",
+      "Marte",
+      "La Tierra"
+    ],
+    "notesParChoix": null,
+    "explication": "Mercurio orbita tan cerca del Sol que completa un año en solo 88 días terrestres, pero su día solar (el tiempo entre dos amaneceres) dura unos 176 días terrestres.\n\nFuente: https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)",
+    "astuce": "Mercurio, el mensajero alado de los dioses: el más veloz corre más cerca del Sol."
+  },
+  {
+    "id": "db52d899-2390-48fa-a351-4800cd445274",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el planeta más grande del sistema solar?",
+    "reponse": "Júpiter",
+    "choix": [
+      "Júpiter",
+      "Saturno",
+      "Neptuno",
+      "Urano"
+    ],
+    "notesParChoix": null,
+    "explication": "Júpiter es más voluminoso que todos los demás planetas juntos, y dos veces y media más masivo que ellos. Su Gran Mancha Roja, una tormenta gigante, se observa al menos desde 1831, quizá desde 1665.\n\nFuente: https://fr.wikipedia.org/wiki/Jupiter_(plan%C3%A8te)",
+    "astuce": "Júpiter lleva el nombre del rey de los dioses: el planeta más grande, el padrino más grande."
+  },
+  {
+    "id": "954a2511-8c15-48d5-b6c4-496ee52bc105",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el planeta más pequeño del sistema solar?",
+    "reponse": "Mercurio",
+    "choix": [
+      "Mercurio",
+      "Marte",
+      "Venus",
+      "Plutón"
+    ],
+    "notesParChoix": {
+      "Marte": "Unas dos veces más pequeño que la Tierra (3390 km de radio), pero más grande que Mercurio (2440 km).",
+      "Venus": "Casi tan grande como la Tierra, hasta el punto de que se le llama su gemelo.",
+      "Plutón": "Más pequeño que Mercurio, pero reclasificado como planeta enano por la Unión Astronómica Internacional en 2006: ya no es un planeta."
+    },
+    "explication": "Mercurio mide apenas 4879 km de diámetro, algo más que la Luna. Demasiado cerca del Sol y sin atmósfera apreciable, sufre cambios de temperatura extremos, de -180 °C de noche a más de 400 °C de día.\n\nFuente: https://fr.wikipedia.org/wiki/Mercure_(plan%C3%A8te)",
+    "astuce": "Una GOTA de mercurio, pequeña y redonda: MERCURIO es el planeta más pequeño."
+  },
+  {
+    "id": "5f4c7022-6de6-4f9d-b691-2a19d04f7c02",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la temperatura del cero absoluto en grados Celsius?",
+    "reponse": "-273,15 °C",
+    "choix": [
+      "-273,15 °C",
+      "-100 °C",
+      "-200 °C",
+      "0 °C"
+    ],
+    "notesParChoix": {
+      "-100 °C": "Todavía 173,15 grados por encima del cero absoluto, es decir, 173,15 K.",
+      "-200 °C": "Algo más frío que el nitrógeno líquido (−195,79 °C), pero aún 73,15 grados por encima del cero absoluto.",
+      "0 °C": "El cero de la escala Celsius (el hielo que se funde), que ya son 273,15 K."
+    },
+    "explication": "A esta temperatura teórica cesaría toda agitación térmica de las partículas. Es físicamente inalcanzable, aunque algunos laboratorios se acercan a unas milmillonésimas de grado. Es el cero de la escala Kelvin: los kelvin son los grados Celsius más 273,15.\n\nFuente: https://fr.wikipedia.org/wiki/Z%C3%A9ro_absolu",
+    "astuce": null
+  },
+  {
+    "id": "a3a1bdef-9fad-43b9-9e3d-54b31346d44b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el valor exacto (sin redondear) de la velocidad de la luz en el vacío, fijado por la definición del metro desde 1983?",
+    "reponse": "299 792 458 m/s",
+    "choix": [
+      "299 792 458 m/s",
+      "300 000 000 m/s",
+      "299 999 999 m/s",
+      "298 792 458 m/s"
+    ],
+    "notesParChoix": {
+      "300 000 000 m/s": "Es el redondeo habitual para cálculos rápidos, no el valor exacto definido.",
+      "299 999 999 m/s": "Valor inventado, cercano pero incorrecto.",
+      "298 792 458 m/s": "Valor inventado, a un millón del valor verdadero."
+    },
+    "explication": "Desde 1983, el metro se define a partir de este valor exacto de la velocidad de la luz en el vacío, fijado por convención y ya no medido.\n\nFuente: https://fr.wikipedia.org/wiki/Système_international_d'unités",
+    "astuce": "Cuenta las letras: «La velocidad imbatible seguirá brillando en todo vasto universo»."
+  },
+  {
+    "id": "c14b291e-9cf0-4ade-8198-41024a723721",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el valor normalizado internacional de la aceleración de la gravedad (g₀), definido en 1901?",
+    "reponse": "9,80665 m/s²",
+    "choix": [
+      "9,80665 m/s²",
+      "10,0 m/s²",
+      "9,78033 m/s²",
+      "9,83219 m/s²"
+    ],
+    "notesParChoix": {
+      "10,0 m/s²": "Valor redondeado práctico para cálculos rápidos, no el valor normalizado oficial.",
+      "9,78033 m/s²": "Es más o menos la gravedad normal en el ecuador (9,780 327 m/s² en la fórmula del sistema GRS 80), donde es más débil.",
+      "9,83219 m/s²": "Es más o menos la gravedad normal en los polos, donde es más fuerte; el valor normalizado toma el de 45° de latitud."
+    },
+    "explication": "La Conferencia General de Pesas y Medidas fijó en 1901 este valor normal de g, que corresponde a la gravedad al nivel del mar a 45° de latitud; servía además de referencia para el kilogramo-fuerza, unidad hoy en desuso.\n\nFuente: https://fr.wikipedia.org/wiki/Pesanteur",
+    "astuce": "Ecuador 9,78, polos 9,83: el valor normal, 9,80665, queda en medio, a 45° de latitud."
+  },
+  {
+    "id": "718b8a5c-abaf-48a0-8b50-1d2ba5b39b41",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el valor, en masas solares, del límite de Chandrasekhar, por encima del cual una enana blanca ya no puede mantenerse estable?",
+    "reponse": "Unas 1,4 masas solares",
+    "choix": [
+      "Unas 1,4 masas solares",
+      "Unas 0,5 masas solares",
+      "Unas 3 masas solares",
+      "Unas 10 masas solares"
+    ],
+    "notesParChoix": {
+      "Unas 0,5 masas solares": "Masa muy inferior al límite real; una enana blanca así se mantiene estable.",
+      "Unas 3 masas solares": "Este valor se acerca más al límite de Tolman-Oppenheimer-Volkoff (estrellas de neutrones), no al de Chandrasekhar.",
+      "Unas 10 masas solares": "Masa típica de una estrella que puede acabar en supernova por colapso del núcleo, no el límite de Chandrasekhar."
+    },
+    "explication": "Para una enana blanca de carbono y oxígeno, es de 1,44 masas solares. Por encima, la presión de degeneración de los electrones ya no basta para frenar la gravedad, lo que puede provocar una supernova termonuclear de tipo Ia.\n\nFuente: https://fr.wikipedia.org/wiki/Masse_de_Chandrasekhar",
+    "astuce": "Una enana blanca tiene de tope 1,44 masas solares, como el viejo disquete de «1,44 MB»."
+  },
+  {
+    "id": "f5db0594-750c-4b7d-b05b-17d1477cf3c2",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la velocidad de la luz en el vacío, redondeada?",
+    "reponse": "300 000 km/s",
+    "choix": [
+      "300 000 km/s",
+      "150 000 km/s",
+      "3000 km/s",
+      "1 000 000 km/s"
+    ],
+    "notesParChoix": null,
+    "explication": "Se escribe c, del latín celeritas, «rapidez»; a esta velocidad, la luz del Sol nos llega en unos 8 minutos y 19 segundos.\n\nFuente: https://fr.wikipedia.org/wiki/Vitesse_de_la_lumi%C3%A8re",
+    "astuce": "En un segundo, la luz da siete vueltas y media a la Tierra: 7,5 × 40 000 = 300 000 km."
+  },
+  {
+    "id": "be317fb2-e83c-4310-9a28-fdb4509b7b3d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la velocidad de escape en la superficie de la Tierra, es decir, la mínima para librarse para siempre de su atracción gravitatoria?",
+    "reponse": "Unos 11,2 km/s",
+    "choix": [
+      "Unos 11,2 km/s",
+      "Unos 7,9 km/s",
+      "Unos 3,4 km/s",
+      "Unos 25 km/s"
+    ],
+    "notesParChoix": {
+      "Unos 7,9 km/s": "Este valor corresponde a ponerse en órbita baja alrededor de la Tierra, no a escapar.",
+      "Unos 3,4 km/s": "Valor demasiado bajo para la Tierra: está entre la velocidad de escape de la Luna (unos 2,4 km/s) y la de Marte (unos 5 km/s).",
+      "Unos 25 km/s": "Este valor es más del doble de la velocidad de escape terrestre real."
+    },
+    "explication": "Son unos 40 320 km/h: la sonda soviética Luna 1, lanzada en 1959, fue el primer objeto artificial en superar esta velocidad.\n\nFuente: https://fr.wikipedia.org/wiki/Vitesse_de_libération",
+    "astuce": "Para huir de la Tierra de urgencia, marca el 112: 11,2 km/s."
+  },
+  {
+    "id": "966202cd-dd53-4f2a-8153-b53373e28317",
+    "statut": "traduite",
+    "enonce": "¿Cuál es, aproximadamente, la velocidad del sonido en el aire al nivel del mar?",
+    "reponse": "340 m/s",
+    "choix": [
+      "340 m/s",
+      "1000 m/s",
+      "3000 m/s",
+      "100 m/s"
+    ],
+    "notesParChoix": {
+      "1000 m/s": "Tres veces demasiado para el aire: es el orden de magnitud del sonido en los líquidos, unos 1500 m/s en el agua.",
+      "3000 m/s": "Velocidad del sonido en un sólido como el hormigón, unos 3100 m/s, no en el aire.",
+      "100 m/s": "Tres veces demasiado lento: 360 km/h, cuando el sonido supera los 1200 km/h en el aire."
+    },
+    "explication": "Estos 340 m/s, o sea, 1224 km/h, valen para aire a 15 °C: en un gas, la velocidad del sonido depende sobre todo de la temperatura. En el agua, el sonido va más de cuatro veces más rápido, y aún más en sólidos como el acero.\n\nFuente: https://fr.wikipedia.org/wiki/Vitesse_du_son",
+    "astuce": "Entre el rayo y el trueno, 3 segundos por kilómetro: el sonido recorre 340 m cada segundo."
+  },
+  {
+    "id": "3e2f0474-f84f-4313-8c0c-82a229059076",
+    "statut": "traduite",
+    "enonce": "¿Qué expedición de 1919, al observar un eclipse solar, permitió confirmar la teoría de la relatividad general de Einstein?",
+    "reponse": "La expedición de Eddington",
+    "choix": [
+      "La expedición de Eddington",
+      "La expedición de Maupertuis",
+      "La expedición de Janssen",
+      "La expedición de Cook"
+    ],
+    "notesParChoix": {
+      "La expedición de Maupertuis": "Enviada a Laponia en 1736-1737, mostró que la Tierra está achatada en los polos, como preveía Newton.",
+      "La expedición de Janssen": "Fue a observar el eclipse total del 18 de agosto de 1868; Janssen detecta con el espectroscopio una línea amarilla que llevaría al descubrimiento del helio.",
+      "La expedición de Cook": "El primer viaje de James Cook (1768-1771) debía observar el paso de Venus ante el Sol, en 1769."
+    },
+    "explication": "Eddington fotografió el cielo alrededor del Sol durante el eclipse total del 29 de mayo de 1919 desde la isla de Príncipe; un segundo equipo observaba desde Sobral, en Brasil. Las estrellas cercanas al Sol aparecían ligeramente desplazadas, tal como predecía la relatividad general, lo que hizo famoso a Einstein en todo el mundo de la noche a la mañana.\n\nFuente: https://fr.wikipedia.org/wiki/Éclipse_solaire_du_29_mai_1919",
+    "astuce": "Einstein, Eddington, Eclipse: en 1919, la relatividad confirmada con tres E."
+  },
+  {
+    "id": "a58f80fa-2b70-49e0-b5b0-6aa9e3980dd0",
+    "statut": "traduite",
+    "enonce": "¿Qué experimento de óptica de 1887 no logró detectar el «éter luminífero» y preparó el terreno para la relatividad especial?",
+    "reponse": "El experimento de Michelson-Morley",
+    "choix": [
+      "El experimento de Michelson-Morley",
+      "El experimento de Young",
+      "El experimento de Rutherford",
+      "El experimento de Millikan"
+    ],
+    "notesParChoix": {
+      "El experimento de Young": "En 1801, Thomas Young hace interferir dos haces de luz que pasan por dos rendijas: muestra la naturaleza ondulatoria de la luz.",
+      "El experimento de Rutherford": "En 1909, la lámina de oro bombardeada por el equipo de Rutherford revela el núcleo atómico.",
+      "El experimento de Millikan": "A principios del siglo XX, sus gotas de aceite electrizadas miden la carga elemental, la del electrón."
+    },
+    "explication": "Michelson y Morley buscaban con un interferómetro una diferencia en la velocidad de la luz entre dos direcciones perpendiculares, causada por el movimiento de la Tierra en el éter: no hallaron ninguna. La relatividad especial de Einstein, que prescinde del éter, explicaría ese resultado nulo en 1905.\n\nFuente: https://fr.wikipedia.org/wiki/Exp%C3%A9rience_de_Michelson-Morley",
+    "astuce": "Michelson, primer Nobel científico estadounidense (1907), es famoso por un resultado… nulo."
+  },
+  {
+    "id": "096aecd4-7476-4081-ae0e-66f73b7c46f4",
+    "statut": "traduite",
+    "enonce": "¿Qué experimento mental ilustra la paradoja de la superposición cuántica con un animal encerrado en una caja?",
+    "reponse": "El gato de Schrödinger",
+    "choix": [
+      "El gato de Schrödinger",
+      "El demonio de Maxwell",
+      "La paradoja de los gemelos",
+      "La navaja de Ockham"
+    ],
+    "notesParChoix": null,
+    "explication": "Schrödinger imaginaba un gato a la vez «muerto y vivo» mientras la caja no se abre, para subrayar lo absurdo que parece aplicar la superposición cuántica a un objeto macroscópico.\n\nFuente: https://fr.wikipedia.org/wiki/Chat_de_Schr%C3%B6dinger",
+    "astuce": null
+  },
+  {
+    "id": "fee664e4-a8b4-4d03-86bb-581f085bb4e9",
+    "statut": "traduite",
+    "enonce": "¿Qué fuerza hace que los objetos caigan en la Tierra?",
+    "reponse": "La gravedad",
+    "choix": [
+      "La gravedad",
+      "El magnetismo",
+      "La fuerza nuclear fuerte",
+      "La fuerza eléctrica"
+    ],
+    "notesParChoix": null,
+    "explication": "La gravedad es una de las cuatro fuerzas fundamentales de la física, pero, paradójicamente, la más débil a escala de las partículas: solo la enorme masa de la Tierra hace que se note en el día a día.\n\nFuente: https://fr.wikipedia.org/wiki/Gravitation",
+    "astuce": "GRAVEDAD viene del latín gravis, «pesado»: la fuerza que da peso a las cosas."
+  },
+  {
+    "id": "42cfcbf4-bfbd-4f6a-b9a2-cac13564b177",
+    "statut": "traduite",
+    "enonce": "¿Qué magnitud física caracteriza la agitación térmica media de las partículas de un sistema?",
+    "reponse": "La temperatura",
+    "choix": [
+      "La temperatura",
+      "El calor",
+      "La entropía",
+      "La presión"
+    ],
+    "notesParChoix": {
+      "El calor": "Energía que pasa de un cuerpo caliente a otro más frío, medida en julios: un intercambio, no un estado.",
+      "La entropía": "Magnitud termodinámica ligada al número de estados microscópicos posibles de un sistema, que suele presentarse como medida del desorden; se expresa en julios por kelvin.",
+      "La presión": "Fuerza por unidad de superficie, en pascales; en un gas nace de los choques de las partículas contra las paredes y depende también de cuántas hay."
+    },
+    "explication": "A diferencia del calor, que es una transferencia de energía, la temperatura mide el estado de agitación térmica en un momento dado; en el Sistema Internacional se mide en kelvin.\n\nFuente: https://fr.wikipedia.org/wiki/Temp%C3%A9rature",
+    "astuce": "Cuanto más se agitan, más caliente: la temperatura mide la agitación de las partículas."
+  },
+  {
+    "id": "77711691-2b32-4256-93ef-7317da75aede",
+    "statut": "traduite",
+    "enonce": "¿Qué magnitud física mide la capacidad de un sistema para producir trabajo?",
+    "reponse": "La energía",
+    "choix": [
+      "La energía",
+      "La potencia",
+      "La fuerza",
+      "La presión"
+    ],
+    "notesParChoix": {
+      "La potencia": "El ritmo al que se produce trabajo (en vatios), no la capacidad de producirlo.",
+      "La fuerza": "La acción que pone en movimiento o deforma (en newtons); el trabajo es una fuerza aplicada a lo largo de un desplazamiento.",
+      "La presión": "Una fuerza repartida sobre una superficie (en pascales)."
+    },
+    "explication": "Se mide en julios; no se crea ni se destruye, sino que se transforma de una forma a otra (cinética, potencial, térmica, etc.), según el principio de conservación de la energía.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89nergie",
+    "astuce": "EnERGía encierra el griego ergon, «trabajo»: es la capacidad de producirlo."
+  },
+  {
+    "id": "a2a2c7c3-6b43-4be3-91ae-d86a204439f1",
+    "statut": "traduite",
+    "enonce": "¿Qué magnitud física mide la cantidad de energía eléctrica consumida o producida por unidad de tiempo?",
+    "reponse": "La potencia eléctrica",
+    "choix": [
+      "La potencia eléctrica",
+      "La tensión eléctrica",
+      "La carga eléctrica",
+      "La resistencia eléctrica"
+    ],
+    "notesParChoix": {
+      "La tensión eléctrica": "Se mide en voltios: es uno de los dos factores de la potencia (P = U × I), no la potencia misma.",
+      "La carga eléctrica": "Se mide en culombios: es una cantidad de electricidad, no un flujo de energía.",
+      "La resistencia eléctrica": "Se mide en ohmios: indica cuánto se opone un conductor al paso de la corriente."
+    },
+    "explication": "Se expresa en vatios y, en corriente continua, es la tensión multiplicada por la intensidad: P = U × I. La factura, en cambio, cuenta energía en kilovatios hora: una potencia multiplicada por un tiempo.\n\nFuente: https://fr.wikipedia.org/wiki/Puissance_%C3%A9lectrique",
+    "astuce": "P = U × I: la P de Potencia sale de multiplicar tensión por intensidad."
+  },
+  {
+    "id": "b83dbf1a-40cc-4697-8981-aa6e9a6d7ce1",
+    "statut": "traduite",
+    "enonce": "¿Qué magnitud física, expresada en voltios, mide la diferencia de potencial eléctrico entre dos puntos de un circuito?",
+    "reponse": "La tensión eléctrica",
+    "choix": [
+      "La tensión eléctrica",
+      "La intensidad eléctrica",
+      "La resistencia eléctrica",
+      "La potencia eléctrica"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta diferencia de potencial es la que «empuja» a los electrones a circular por un circuito cerrado, un poco como una diferencia de presión empuja el agua por una tubería.\n\nFuente: https://fr.wikipedia.org/wiki/Tension_%C3%A9lectrique",
+    "astuce": "De VOLTios, VOLTaje: otro nombre de la TENSIÓN."
+  },
+  {
+    "id": "2f2b0db9-c1fb-40a5-963c-d10b5f7279b5",
+    "statut": "traduite",
+    "enonce": "¿Qué interacción fundamental mantiene unidos a los protones y neutrones en el núcleo atómico?",
+    "reponse": "La interacción fuerte",
+    "choix": [
+      "La interacción fuerte",
+      "La interacción débil",
+      "La gravitación",
+      "El electromagnetismo"
+    ],
+    "notesParChoix": null,
+    "explication": "Es la más intensa de las cuatro interacciones fundamentales de la física, pero solo actúa a muy corta distancia: a escala del núcleo, supera con creces la repulsión eléctrica entre protones.\n\nFuente: https://fr.wikipedia.org/wiki/Interaction_forte",
+    "astuce": "Hace falta una fuerza FUERTE para pegar protones que se repelen: la interacción fuerte."
+  },
+  {
+    "id": "1592467d-9fe5-41fd-82b3-fd91dfab1bb5",
+    "statut": "traduite",
+    "enonce": "¿Qué ley física dice que, a temperatura constante, la presión y el volumen de un gas son inversamente proporcionales?",
+    "reponse": "La ley de Boyle-Mariotte",
+    "choix": [
+      "La ley de Boyle-Mariotte",
+      "La ley de Coulomb",
+      "La ley de Ohm",
+      "La ley de Snell-Descartes"
+    ],
+    "notesParChoix": {
+      "La ley de Coulomb": "Da la fuerza entre dos partículas con carga eléctrica (Coulomb, 1785).",
+      "La ley de Ohm": "Relaciona la tensión en los extremos de un dipolo eléctrico con la intensidad de la corriente que lo atraviesa (Ohm, 1827).",
+      "La ley de Snell-Descartes": "Describe la reflexión y la refracción de la luz en la frontera entre dos medios."
+    },
+    "explication": "Robert Boyle la publica en 1662 y Edme Mariotte la redescubre en 1676: el producto P × V se mantiene constante mientras no cambie la temperatura. Solo vale bien a bajas presiones, en general por debajo de 10 bares.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Boyle-Mariotte",
+    "astuce": "Coulomb las cargas, Ohm los circuitos, Snell la luz: para los gases, Boyle-Mariotte."
+  },
+  {
+    "id": "222a2249-ccdf-47d7-a4ce-0a2211d8d43a",
+    "statut": "traduite",
+    "enonce": "¿Qué ley física dice que, en un circuito, la intensidad de la corriente es proporcional a la tensión aplicada e inversamente proporcional a la resistencia?",
+    "reponse": "La ley de Ohm",
+    "choix": [
+      "La ley de Ohm",
+      "La ley de Coulomb",
+      "La ley de Faraday",
+      "La ley de Joule"
+    ],
+    "notesParChoix": null,
+    "explication": "Formulada por Georg Ohm en 1827, esta ley fundamental de la electricidad se escribe U = R × I.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_d%27Ohm",
+    "astuce": "Ohm da nombre a la unidad de resistencia (Ω): la ley de la resistencia es la suya."
+  },
+  {
+    "id": "adc70279-d94b-4e46-b99c-ef59f11a3d1a",
+    "statut": "traduite",
+    "enonce": "¿Qué ley física, enunciada en 1785, relaciona la fuerza eléctrica entre dos cargas puntuales con la distancia que las separa?",
+    "reponse": "La ley de Coulomb",
+    "choix": [
+      "La ley de Coulomb",
+      "La ley de Gauss",
+      "La ley de Lenz",
+      "La ley de Kirchhoff"
+    ],
+    "notesParChoix": null,
+    "explication": "El físico francés Charles-Augustin Coulomb la estableció con una balanza de torsión de su invención: la fuerza es proporcional al producto de las cargas e inversa al cuadrado de la distancia, como la gravitación de Newton.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Coulomb_(%C3%A9lectrostatique)",
+    "astuce": "¿Una fuerza entre dos CARGAS? Piensa en la unidad de carga eléctrica: el CULOMBIO."
+  },
+  {
+    "id": "54c6a073-8ad2-42d4-ab8b-0f51ef2cd232",
+    "statut": "traduite",
+    "enonce": "¿Qué ley dice que la presión de una mezcla de gases ideales es la suma de las presiones parciales de sus componentes?",
+    "reponse": "La ley de Dalton",
+    "choix": [
+      "La ley de Dalton",
+      "La ley de Raoult",
+      "La ley de Henry",
+      "La ley de Avogadro"
+    ],
+    "notesParChoix": {
+      "La ley de Raoult": "Relaciona, en una disolución ideal, la presión parcial de un componente en fase vapor con su fracción molar en el líquido.",
+      "La ley de Henry": "Relaciona la cantidad de gas disuelto en un líquido con la presión parcial de ese gas sobre el líquido.",
+      "La ley de Avogadro": "Dice que volúmenes iguales de gas, a igual temperatura y presión, contienen el mismo número de moléculas."
+    },
+    "explication": "La presión parcial de un gas es la que tendría si ocupara él solo todo el volumen: en el aire, cerca del 78 % de la presión viene así del nitrógeno y el 21 % del oxígeno. John Dalton descubrió esta ley en 1801.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Dalton",
+    "astuce": "Como los hermanos DALTON, siempre en pandilla, los gases de una mezcla suman sus presiones."
+  },
+  {
+    "id": "08f1b405-3ec9-40e7-8de0-2db1ad6b612c",
+    "statut": "traduite",
+    "enonce": "¿Qué misión permitió dar los primeros pasos humanos en la Luna, en 1969?",
+    "reponse": "Apolo 11",
+    "choix": [
+      "Apolo 11",
+      "Apolo 13",
+      "Sputnik 1",
+      "Gemini 4"
+    ],
+    "notesParChoix": null,
+    "explication": "Neil Armstrong y Buzz Aldrin caminaron sobre la Luna el 21 de julio de 1969, mientras Michael Collins seguía en órbita lunar en el módulo de mando: una hazaña que siguieron en directo unos 600 millones de telespectadores.\n\nFuente: https://fr.wikipedia.org/wiki/Apollo_11",
+    "astuce": "El «11» del Apolo 11 son dos siluetas de pie sobre la Luna: Armstrong y Aldrin."
+  },
+  {
+    "id": "7ca52067-5420-440b-82b9-bd0f5ad9b19e",
+    "statut": "traduite",
+    "enonce": "¿Qué misión espacial hizo aterrizar en 2014 la primera sonda sobre un cometa?",
+    "reponse": "Rosetta",
+    "choix": [
+      "Rosetta",
+      "Voyager 1",
+      "Cassini-Huygens",
+      "New Horizons"
+    ],
+    "notesParChoix": {
+      "Voyager 1": "Sonda de la NASA lanzada en 1977 para estudiar los planetas exteriores, como Júpiter y Saturno, no los cometas.",
+      "Cassini-Huygens": "Su módulo europeo Huygens se posó en 2005 en Titán, una luna de Saturno, y no en un cometa.",
+      "New Horizons": "Sonda de la NASA que sobrevoló Plutón en 2015 sin posarse."
+    },
+    "explication": "El módulo Philae, soltado por la sonda Rosetta de la Agencia Espacial Europea, se posó en el cometa Churiúmov-Guerasimenko tras un viaje de más de diez años.\n\nFuente: https://fr.wikipedia.org/wiki/Rosetta_(sonde_spatiale)",
+    "astuce": "Como la piedra de ROSETTA descifró los jeroglíficos, ROSETTA debía descifrar los cometas."
+  },
+  {
+    "id": "a7aad8de-c172-4923-8a05-9ed5ee8e2601",
+    "statut": "traduite",
+    "enonce": "¿Qué partícula subatómica sin carga eléctrica forma el núcleo atómico junto con los protones?",
+    "reponse": "El neutrón",
+    "choix": [
+      "El neutrón",
+      "El electrón",
+      "El fotón",
+      "El positrón"
+    ],
+    "notesParChoix": {
+      "El electrón": "Partícula con carga negativa que está alrededor del núcleo, no dentro.",
+      "El fotón": "Partícula de luz, también sin carga, pero que no forma parte del núcleo.",
+      "El positrón": "Antipartícula del electrón, con carga positiva, emitida en la desintegración β+."
+    },
+    "explication": "Descubierto por James Chadwick en 1932, el neutrón tiene una masa muy parecida a la del protón pero no tiene carga; su número en el núcleo determina el isótopo de un elemento. Formado por tres quarks, no es una partícula elemental.\n\nFuente: https://fr.wikipedia.org/wiki/Neutron",
+    "astuce": "NEUTRón, como NEUTRO: la partícula del núcleo que no lleva ninguna carga."
+  },
+  {
+    "id": "1d6c5e28-a2f2-4523-b09e-86734625650b",
+    "statut": "traduite",
+    "enonce": "¿Qué partícula, predicha en 1964 y descubierta en el CERN en 2012, explica por qué algunas partículas elementales tienen masa?",
+    "reponse": "El bosón de Higgs",
+    "choix": [
+      "El bosón de Higgs",
+      "El bosón W",
+      "El quark cima",
+      "El neutrino"
+    ],
+    "notesParChoix": null,
+    "explication": "Su descubrimiento en el Gran Colisionador de Hadrones confirmó la predicción de François Englert y Peter Higgs, premiados con el Nobel de Física de 2013. También se le llama bosón BEH, por Brout, Englert y Higgs, que lo postularon en 1964.\n\nFuente: https://fr.wikipedia.org/wiki/Boson_de_Higgs",
+    "astuce": null
+  },
+  {
+    "id": "5e1f7a04-0504-45e4-bd1f-e28b029b20d9",
+    "statut": "traduite",
+    "enonce": "¿Qué planeta del sistema solar gira «de lado», con el eje de rotación casi tumbado?",
+    "reponse": "Urano",
+    "choix": [
+      "Urano",
+      "Neptuno",
+      "Venus",
+      "Marte"
+    ],
+    "notesParChoix": {
+      "Neptuno": "Su vecino, otro gigante de hielo, tiene un eje inclinado unos 28°, parecido al de la Tierra (23°): gira «de pie».",
+      "Venus": "Eje inclinado unos 177°: Venus gira casi «al revés», en sentido retrógrado, pero no tumbado de lado.",
+      "Marte": "Eje inclinado unos 25°, parecido al de la Tierra: por eso tiene estaciones, como nosotros."
+    },
+    "explication": "Su eje está inclinado unos 98 grados, probablemente por una gran colisión en el pasado: casi acostado en el plano de su órbita, el planeta apunta hacia el Sol ora un polo, ora el otro, y cada uno vive unos 42 años de día continuo y otros tantos de noche.\n\nFuente: https://fr.wikipedia.org/wiki/Uranus_(plan%C3%A8te)",
+    "astuce": "La rareza de Venus es girar al revés; la de Urano, girar acostado."
+  }
+]

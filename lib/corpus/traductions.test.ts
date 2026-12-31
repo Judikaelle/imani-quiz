@@ -49,20 +49,22 @@ describe("un lot de traductions", () => {
   });
 });
 
-describe("les lots du dépôt", () => {
-  // Ce qui part en base, c'est ce qui est commité : un lot retouché à la main
-  // qui casserait une règle doit se voir avant l'import, pas pendant.
-  const dossier = join("lib", "corpus", "traductions", "en");
-  const fichiers = readdirSync(dossier).filter((f) => /^lot-\d{3}\.json$/.test(f));
+for (const [langue, attendus] of [["en", 65], ["es", 72]] as const) {
+  describe(`les lots du dépôt — ${langue}`, () => {
+    // Ce qui part en base, c'est ce qui est commité : un lot retouché à la main
+    // qui casserait une règle doit se voir avant l'import, pas pendant.
+    const dossier = join("lib", "corpus", "traductions", langue);
+    const fichiers = readdirSync(dossier).filter((f) => /^lot-\d{3}\.json$/.test(f));
 
-  it("existent", () => assert.ok(fichiers.length >= 65, `${fichiers.length} lots`));
+    it("existent", () => assert.ok(fichiers.length >= attendus, `${fichiers.length} lots`));
 
-  for (const f of fichiers) {
-    it(`${f} entre tel quel`, () => {
-      assert.deepEqual(defautsDuLotTraduit(JSON.parse(readFileSync(join(dossier, f), "utf8"))), []);
-    });
-  }
-});
+    for (const f of fichiers) {
+      it(`${f} entre tel quel`, () => {
+        assert.deepEqual(defautsDuLotTraduit(JSON.parse(readFileSync(join(dossier, f), "utf8"))), []);
+      });
+    }
+  });
+}
 
 describe("l'écriture en base", () => {
   let contentDb: DrizzleDb;

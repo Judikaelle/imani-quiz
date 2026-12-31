@@ -1,5 +1,5 @@
 /** Les langues de l'interface, et le choix de celle qu'on sert. */
-export const LANGUES = ["fr", "en"] as const;
+export const LANGUES = ["fr", "en", "es"] as const;
 export type Langue = (typeof LANGUES)[number];
 
 /** Ce qu'on sert quand rien n'est demandé, ou rien de connu. */
@@ -9,6 +9,7 @@ export const LANGUE_DE_REPLI: Langue = "en";
 export const NOMS_DES_LANGUES: Record<Langue, string> = {
   fr: "Français",
   en: "English",
+  es: "Español",
 };
 
 export const COOKIE_LANGUE = "tq-langue";
@@ -17,7 +18,11 @@ export const COOKIE_LANGUE = "tq-langue";
 export const LOCALE_INTL: Record<Langue, string> = {
   fr: "fr-FR",
   en: "en",
+  es: "es",
 };
+
+/** « 1,5 » en français et en espagnol, « 1.5 » en anglais. */
+export const separateurDecimal = (langue: Langue): string => (langue === "en" ? "." : ",");
 
 export function estLangue(x: unknown): x is Langue {
   return typeof x === "string" && (LANGUES as readonly string[]).includes(x);

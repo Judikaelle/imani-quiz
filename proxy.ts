@@ -37,8 +37,8 @@ function aiguillage(request: NextRequest): NextResponse {
   entetes.delete(ENTETE_LANGUE);
   // Seulement sans choix enregistré, et pour un navigateur qui dit sa langue : un robot d'indexation n'en dit aucune, et garde le français.
   const accept = request.headers.get("accept-language");
-  const navigateurAnglais = !request.cookies.has(COOKIE_LANGUE) && !!accept && choisirLangue(undefined, accept) === "en";
-  const a = aiguiller(pathname, !!session, sorteDHote(request.nextUrl.hostname), navigateurAnglais);
+  const langueDuNavigateur = !request.cookies.has(COOKIE_LANGUE) && accept ? choisirLangue(undefined, accept) : undefined;
+  const a = aiguiller(pathname, !!session, sorteDHote(request.nextUrl.hostname), langueDuNavigateur);
   // Une adresse qu'aucune page ne porte : Next répond par sa page 404.
   if (a.type === "introuvable") return NextResponse.rewrite(new URL("/_introuvable", request.url));
   if (a.type === "connexion") {

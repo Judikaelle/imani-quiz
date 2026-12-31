@@ -1,0 +1,821 @@
+[
+  {
+    "id": "2d2da0db-5e89-4d5f-a57e-9ac05061be40",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático alemán del siglo XIX desarrolló la teoría de conjuntos y demostró que hay distintos «tamaños» de infinito?",
+    "reponse": "Georg Cantor",
+    "choix": [
+      "Georg Cantor",
+      "David Hilbert",
+      "Richard Dedekind",
+      "Bernhard Riemann"
+    ],
+    "notesParChoix": null,
+    "explication": "Nacido en San Petersburgo pero instalado en Alemania desde la infancia, Cantor vio sus trabajos, polémicos en su época, rechazados por algunos contemporáneos como Kronecker; hoy, sin embargo, son uno de los cimientos de las matemáticas modernas. Hilbert salió en su defensa: «Nadie podrá expulsarnos del paraíso que Cantor ha creado».\n\nFuente: https://fr.wikipedia.org/wiki/Georg_Cantor",
+    "astuce": "El infinito se cuenta en álefs, la letra hebrea que eligió el propio Cantor."
+  },
+  {
+    "id": "0e44cb0e-5161-4530-8f52-c1719717ae5a",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático alemán del siglo XIX, apodado el «príncipe de los matemáticos», hizo aportaciones en campos tan variados como el álgebra, la teoría de números y el magnetismo?",
+    "reponse": "Carl Friedrich Gauss",
+    "choix": [
+      "Carl Friedrich Gauss",
+      "Leonhard Euler",
+      "Bernhard Riemann",
+      "David Hilbert"
+    ],
+    "notesParChoix": null,
+    "explication": "Niño prodigio, se cuenta que Gauss sumó de cabeza los números del 1 al 100 en unos segundos en la escuela primaria, al ver que se podían agrupar en parejas que sumaban 101 cada una. Tras su muerte, el rey de Hannover mandó acuñar en su honor medallas con la leyenda «Mathematicorum Principi», «al príncipe de los matemáticos».\n\nFuente: https://fr.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+    "astuce": "El gauss, unidad de magnetismo, lleva su nombre: el «príncipe de los matemáticos» es Gauss."
+  },
+  {
+    "id": "64018e08-b5cc-4dc2-9f5a-54b17fd61a42",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático inglés del siglo XIX, precursor de la informática, diseñó una máquina de calcular mecánica programable, la máquina analítica?",
+    "reponse": "Charles Babbage",
+    "choix": [
+      "Charles Babbage",
+      "Alan Turing",
+      "George Boole",
+      "Augustus De Morgan"
+    ],
+    "notesParChoix": {
+      "Alan Turing": "Matemático británico del siglo XX (1912-1954), cuyos trabajos dan base científica a la informática.",
+      "George Boole": "Matemático británico del siglo XIX, creador de la lógica algebraica que lleva su nombre: el álgebra de Boole.",
+      "Augustus De Morgan": "Matemático y lógico británico del siglo XIX (leyes de De Morgan), tutor de Ada Lovelace en matemáticas."
+    },
+    "explication": "Su colaboradora Ada Lovelace, que escribió para esta máquina (nunca terminada) lo que suele considerarse el primer programa informático de la historia, es reconocida hoy como pionera de la programación.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_Babbage",
+    "astuce": null
+  },
+  {
+    "id": "62b6bd64-2df1-45d3-b2f6-e9bae9d1825c",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático británico del siglo XX publicó en 1940 «Apología de un matemático», una defensa de la belleza de las matemáticas puras estudiadas por sí mismas?",
+    "reponse": "G. H. Hardy",
+    "choix": [
+      "G. H. Hardy",
+      "Bertrand Russell",
+      "John Edensor Littlewood",
+      "Alan Turing"
+    ],
+    "notesParChoix": {
+      "Bertrand Russell": "Filósofo y lógico británico contemporáneo, autor de otras obras, no de este ensayo.",
+      "John Edensor Littlewood": "Colaborador de Hardy durante años, encargado un tiempo de enseñar rigor a Ramanujan antes de que la guerra lo llamara; pero el ensayo de 1940 no es suyo.",
+      "Alan Turing": "Matemático británico de una generación posterior, sin relación con este ensayo de 1940."
+    },
+    "explication": "Hardy contrapone las matemáticas «puras», que consideraba estéticamente superiores, a las aplicadas; para él, haber descubierto a Ramanujan fue su mayor aportación a las matemáticas.\n\nFuente: https://fr.wikipedia.org/wiki/Godfrey_Harold_Hardy",
+    "astuce": "Orgulloso de sus matemáticas inútiles, Hardy dio nombre a una ley de genética: Hardy-Weinberg."
+  },
+  {
+    "id": "cf6988ff-0943-4fbe-9ad4-a542fe225f74",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático del siglo XVII introdujo el símbolo ∞ para representar el infinito?",
+    "reponse": "John Wallis",
+    "choix": [
+      "John Wallis",
+      "Isaac Newton",
+      "John Napier",
+      "Brook Taylor"
+    ],
+    "notesParChoix": null,
+    "explication": "Se cree que eligió esta forma, parecida a un «8» tumbado, inspirándose quizá en un número romano usado para representar cantidades muy grandes.\n\nFuente: https://fr.wikipedia.org/wiki/John_Wallis",
+    "astuce": "WALLIS firmó además la Arithmetica INFINITorum: el infinito hasta en sus títulos."
+  },
+  {
+    "id": "3df188ac-4660-43e9-980d-de39d018b470",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático de principios del siglo XVII inventó los logaritmos, que simplificaron enormemente los cálculos de astronomía y navegación de su época?",
+    "reponse": "John Napier",
+    "choix": [
+      "John Napier",
+      "James Gregory",
+      "Colin Maclaurin",
+      "John Wallis"
+    ],
+    "notesParChoix": {
+      "James Gregory": "Matemático y astrónomo escocés (1638-1675), nacido después de publicarse los logaritmos; se le debe el telescopio gregoriano.",
+      "Colin Maclaurin": "Matemático escocés del siglo XVIII (1698-1746), conocido por la serie que lleva su nombre.",
+      "John Wallis": "Matemático inglés (1616-1703), nacido dos años después de publicarse los logaritmos; se le debe el símbolo ∞."
+    },
+    "explication": "Antes de las calculadoras, las tablas de logaritmos que este matemático escocés publicó en 1614 permitieron convertir multiplicaciones complicadas en simples sumas.\n\nFuente: https://fr.wikipedia.org/wiki/John_Napier",
+    "astuce": "El logaritmo «neperiano» lleva su nombre: Neper es John Napier a la española."
+  },
+  {
+    "id": "eed0c68b-0371-4814-b0eb-3fa0b893aa5c",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático y lógico británico fundó, en su obra de 1854 «Las leyes del pensamiento», el álgebra binaria que hoy lleva su nombre y es la base de la electrónica digital?",
+    "reponse": "George Boole",
+    "choix": [
+      "George Boole",
+      "Augustus De Morgan",
+      "Charles Babbage",
+      "Alan Turing"
+    ],
+    "notesParChoix": {
+      "Augustus De Morgan": "Contemporáneo y corresponsal de Boole, conocido por las leyes de De Morgan, pero no autor de esta álgebra.",
+      "Charles Babbage": "Matemático británico contemporáneo de Boole, pero esta álgebra no es suya.",
+      "Alan Turing": "Nacido en 1912, mucho después de publicarse la obra de 1854."
+    },
+    "explication": "El álgebra de Boole, que maneja valores verdadero/falso con operadores como Y, O y NO, no encontró aplicaciones electrónicas hasta casi un siglo después, con los trabajos de Claude Shannon.\n\nFuente: https://fr.wikipedia.org/wiki/George_Boole",
+    "astuce": "El BOOLeano de quienes programan, verdadero o falso, debe su nombre a George BOOLE."
+  },
+  {
+    "id": "a4407ef8-09df-4f29-8223-dcbaa9c76f3e",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático y físico sentó las bases de la teoría de juegos moderna (teorema minimax, 1928) y describió la arquitectura lógica que aún usan la mayoría de las computadoras actuales?",
+    "reponse": "John von Neumann",
+    "choix": [
+      "John von Neumann",
+      "Alan Turing",
+      "Claude Shannon",
+      "Norbert Wiener"
+    ],
+    "notesParChoix": {
+      "Alan Turing": "Formalizó la computabilidad (máquina de Turing), en la que se inspiraba von Neumann, pero no fundó la teoría de juegos.",
+      "Claude Shannon": "Padre de la teoría de la información, un campo cercano pero distinto.",
+      "Norbert Wiener": "Fundador de la cibernética, disciplina afín pero ajena a estas dos aportaciones concretas."
+    },
+    "explication": "Nacido en Budapest en 1903 y nacionalizado estadounidense en 1937, von Neumann escribió también con Oskar Morgenstern la obra fundacional «Theory of Games and Economic Behavior» (1944). La arquitectura que lleva su nombre unifica la memoria de instrucciones y de datos.\n\nFuente: https://fr.wikipedia.org/wiki/John_von_Neumann",
+    "astuce": null
+  },
+  {
+    "id": "c895d59a-5920-4ab9-9a85-b90acd29b240",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático francés del Renacimiento introdujo, en su obra In artem analyticem isagoge (1591), el uso sistemático de letras para representar tanto las incógnitas como los parámetros de una ecuación?",
+    "reponse": "François Viète",
+    "choix": [
+      "François Viète",
+      "René Descartes",
+      "Nicolas Chuquet",
+      "Blaise Pascal"
+    ],
+    "notesParChoix": {
+      "René Descartes": "Perfeccionó y simplificó la notación de Viète en el siglo siguiente, pero no fue quien la inició.",
+      "Nicolas Chuquet": "Matemático francés del siglo XV, anterior a esta notación simbólica sistemática.",
+      "Blaise Pascal": "Nacido en 1623, veinte años después de morir Viète: no puede ser autor de una obra de 1591."
+    },
+    "explication": "Esta «logística especiosa» marca el inicio de la notación algebraica simbólica moderna; Descartes simplificaría después sus convenciones (x, y para las incógnitas; a, b para los parámetros).\n\nFuente: https://fr.wikipedia.org/wiki/François_Viète",
+    "astuce": "Con VIÈTE, las incógnitas son Vocales y los parámetros, consonantes."
+  },
+  {
+    "id": "d2aa8eec-0770-4a5a-a9df-70c3d1b12bec",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático francés del siglo XVII enunció el principio óptico «del tiempo mínimo», según el cual la luz va de un punto a otro por el trayecto más rápido?",
+    "reponse": "Pierre de Fermat",
+    "choix": [
+      "Pierre de Fermat",
+      "Blaise Pascal",
+      "René Descartes",
+      "Girard Desargues"
+    ],
+    "notesParChoix": {
+      "Blaise Pascal": "También matemático francés del siglo XVII, pero este principio óptico no es suyo.",
+      "René Descartes": "Contemporáneo de Fermat, que discutía sus ideas sobre la luz: este principio no es suyo.",
+      "Girard Desargues": "Geómetra y arquitecto de Lyon del siglo XVII, ajeno a este principio óptico."
+    },
+    "explication": "Con este «principio de Fermat» dedujo de nuevo la ley de la refracción de la luz en una memoria de 1662, la «Synthèse pour les réfractions».\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_de_Fermat",
+    "astuce": "Mínima ACCIÓN es Maupertuis; mínimo TIEMPO es Fermat, un siglo antes."
+  },
+  {
+    "id": "e22658de-6d21-4e42-8330-ab03d110cf6f",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático francés, autor del «Curso de análisis» (1821), donde define con rigor la convergencia de las series, publicó cerca de 800 trabajos y es uno de los más prolíficos de la historia?",
+    "reponse": "Augustin-Louis Cauchy",
+    "choix": [
+      "Augustin-Louis Cauchy",
+      "Joseph-Louis Lagrange",
+      "Pierre-Simon de Laplace",
+      "Siméon Denis Poisson"
+    ],
+    "notesParChoix": {
+      "Joseph-Louis Lagrange": "Murió en 1813, así que no puede ser autor de este curso de 1821.",
+      "Pierre-Simon de Laplace": "Contemporáneo de Cauchy, pero este curso de 1821 no es suyo.",
+      "Siméon Denis Poisson": "También contemporáneo de Cauchy, pero no autor de este curso."
+    },
+    "explication": "El criterio de Cauchy, que caracteriza la convergencia de una sucesión sin conocer de antemano su límite, lleva su nombre; también se le debe una definición rigurosa de la integral.\n\nFuente: https://fr.wikipedia.org/wiki/Augustin_Louis_Cauchy",
+    "astuce": "CAUCHY, nacido en 1789, año de la Revolución, firmó 789 artículos: su año de nacimiento sin el 1."
+  },
+  {
+    "id": "4db70688-5ead-4f1d-bc48-ec437aca0816",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático francés, muerto en un duelo a los 20 años, sentó las bases de la teoría de grupos al intentar resolver las ecuaciones de grado mayor que 4?",
+    "reponse": "Évariste Galois",
+    "choix": [
+      "Évariste Galois",
+      "Augustin Louis Cauchy",
+      "Joseph-Louis Lagrange",
+      "Siméon Denis Poisson"
+    ],
+    "notesParChoix": {
+      "Augustin Louis Cauchy": "Fue ponente en la Academia de las memorias que Galois le envió en 1829, que quedaron sin respuesta; murió en 1857, a los 67 años.",
+      "Joseph-Louis Lagrange": "Fue un precursor, con sus «Reflexiones sobre la resolución algebraica de las ecuaciones» (1771), pero murió en 1813, cuando Galois tenía un año.",
+      "Siméon Denis Poisson": "En 1831 emitió, con Lacroix, un informe desfavorable sobre la memoria de Galois, que juzgó poco clara; murió en 1840, a los 58 años."
+    },
+    "explication": "La víspera de su duelo fatal, en mayo de 1832, resume sus descubrimientos en una carta a su amigo Auguste Chevalier, que ha quedado como su testamento matemático; sus trabajos, publicados por Liouville en 1846, no se comprendieron ni reconocieron del todo hasta décadas después de su muerte.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89variste_Galois",
+    "astuce": "Aún hablamos de «grupos de GALOIS»: su nombre quedó pegado a lo que fundó."
+  },
+  {
+    "id": "c9058de9-0268-49e9-9270-500756288fdc",
+    "statut": "traduite",
+    "enonce": "¿A qué matemático griego de la Antigüedad se considera el padre de la geometría axiomática por su obra Los Elementos?",
+    "reponse": "Euclides",
+    "choix": [
+      "Euclides",
+      "Pitágoras",
+      "Arquímedes",
+      "Tales"
+    ],
+    "notesParChoix": null,
+    "explication": "Su obra, compuesta hacia el 300 a. C., fue manual de referencia durante más de dos mil años y organiza la geometría a partir de unos pocos axiomas básicos.\n\nFuente: https://fr.wikipedia.org/wiki/Euclide",
+    "astuce": "La geometría de la escuela se llama «euclidiana»: sale de Los Elementos de EUCLIDES."
+  },
+  {
+    "id": "7da230a6-3096-4f36-a130-bf63523e4400",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático griego de la Antigüedad, considerado uno de los mayores científicos de su época, calculó un valor aproximado de π y halló la fórmula del volumen de la esfera?",
+    "reponse": "Arquímedes",
+    "choix": [
+      "Arquímedes",
+      "Euclides",
+      "Pitágoras",
+      "Eratóstenes"
+    ],
+    "notesParChoix": {
+      "Euclides": "Autor de «Los Elementos», uno de los tratados de geometría demostrada más antiguos, hacia el 300 a. C.",
+      "Pitágoras": "Filósofo del siglo VI a. C., cuyo nombre sigue unido al teorema del triángulo rectángulo.",
+      "Eratóstenes": "Director de la biblioteca de Alejandría, célebre por calcular la circunferencia de la Tierra; mantenía correspondencia con Arquímedes."
+    },
+    "explication": "Según una anécdota que cuenta Vitruvio, corrió desnudo por las calles de Siracusa gritando «¡Eureka!» («¡Lo encontré!») al comprender, en el baño, cómo comprobar que la corona del tirano Hierón II era de oro puro. La historia es dudosa y no tiene que ver con el empuje que lleva su nombre.\n\nFuente: https://fr.wikipedia.org/wiki/Archim%C3%A8de",
+    "astuce": "En la tumba de ARQUÍMEDES, una esfera en un cilindro: el volumen de la esfera es cosa suya."
+  },
+  {
+    "id": "cecbbacb-f7b7-4bd4-b493-b0d2651e8c32",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático griego es famoso por su teorema que relaciona las longitudes de los tres lados de un triángulo rectángulo?",
+    "reponse": "Pitágoras",
+    "choix": [
+      "Pitágoras",
+      "Euclides",
+      "Arquímedes",
+      "Tales"
+    ],
+    "notesParChoix": null,
+    "explication": "El teorema dice que el cuadrado de la hipotenusa es igual a la suma de los cuadrados de los otros dos lados; aunque lleva el nombre de Pitágoras, los babilonios ya conocían la relación más de mil años antes.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Pythagore",
+    "astuce": "Tales para las paralelas; Pitágoras para el ángulo recto y sus cuadrados."
+  },
+  {
+    "id": "5384dfe0-1f4c-4d8d-b506-3cfe28fe7513",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático indio del siglo VII tiene el mérito de haber sido el primero en formalizar el cero como un número de pleno derecho, con sus propias reglas de cálculo?",
+    "reponse": "Brahmagupta",
+    "choix": [
+      "Brahmagupta",
+      "Aryabhata",
+      "Bhāskara II",
+      "Madhava"
+    ],
+    "notesParChoix": {
+      "Aryabhata": "Astrónomo y matemático indio nacido en 476, autor del Āryabhaṭīya: es un siglo largo anterior a Brahmagupta.",
+      "Bhāskara II": "Matemático indio del siglo XII (1114-1185): continuó la obra de Brahmagupta cinco siglos después y dijo que un número dividido entre cero es infinito.",
+      "Madhava": "Madhava de Sangamagrama (1350-1425), fundador de la escuela de Kerala, conocido por sus series infinitas, incluida la de π: más de siete siglos después de Brahmagupta."
+    },
+    "explication": "En su tratado de 628 define, entre otras cosas, las reglas para sumar y restar con el cero y los números negativos.\n\nFuente: https://fr.wikipedia.org/wiki/Brahmagupta",
+    "astuce": "Brahmagupta llegó a afirmar que 0 ÷ 0 = 0: regla falsa, pero el cero pasaba a ser un número."
+  },
+  {
+    "id": "e85cb941-5189-4ac9-aff4-748932f22a46",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático italiano formalizó en 1889, con un sistema de axiomas, una construcción rigurosa de los números naturales a partir de la noción de sucesor?",
+    "reponse": "Giuseppe Peano",
+    "choix": [
+      "Giuseppe Peano",
+      "Richard Dedekind",
+      "Gottlob Frege",
+      "Georg Cantor"
+    ],
+    "notesParChoix": {
+      "Richard Dedekind": "Propuso una construcción parecida y anterior (1888), pero los axiomas llevan el nombre de Peano.",
+      "Gottlob Frege": "Lógico alemán, no italiano: estos axiomas no son suyos.",
+      "Georg Cantor": "Matemático alemán, no italiano: estos axiomas no son suyos."
+    },
+    "explication": "Publicados en «Arithmetices principia, nova methodo exposita», estos axiomas se presentan hoy en cinco enunciados, a partir del 0 y de una función sucesor.\n\nFuente: https://fr.wikipedia.org/wiki/Axiomes_de_Peano",
+    "astuce": "PEANO suena como PIANO: los enteros salen tecla tras tecla, cada uno sucesor del anterior."
+  },
+  {
+    "id": "446392d5-ee13-4506-a3d1-0ca45b7dc79e",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático italiano publicó en 1545, en su obra Ars Magna, el método para resolver las ecuaciones de tercer grado, que un colega le había confiado bajo una promesa de secreto que rompió?",
+    "reponse": "Gerolamo Cardano",
+    "choix": [
+      "Gerolamo Cardano",
+      "Niccolò Tartaglia",
+      "Scipione del Ferro",
+      "Rafael Bombelli"
+    ],
+    "notesParChoix": {
+      "Niccolò Tartaglia": "Había redescubierto el método y se lo confió a Cardano bajo juramento de secreto, pero no fue el primero en publicarlo.",
+      "Scipione del Ferro": "Se cree que lo descubrió primero, pero no lo publicó en vida.",
+      "Rafael Bombelli": "Matemático italiano posterior, conocido por sus trabajos sobre los números complejos aplicados a las ecuaciones cúbicas."
+    },
+    "explication": "Gerolamo Cardano obtuvo el método de Niccolò Tartaglia, que se lo confió en 1539 a cambio del juramento de no publicarlo nunca. Al saber que Scipione del Ferro lo había hallado antes que Tartaglia, se consideró libre de su promesa y lo publicó; siguió una violenta disputa con Tartaglia.\n\nFuente: https://fr.wikipedia.org/wiki/Jérôme_Cardan",
+    "astuce": "Las «fórmulas de Cardano» llevan el nombre de quien las publicó, no de quien las halló."
+  },
+  {
+    "id": "fcabaaff-a74b-4ab2-9336-5a6e1961dba0",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático persa del siglo IX dio origen a la palabra «algoritmo»?",
+    "reponse": "Al-Juarismi",
+    "choix": [
+      "Al-Juarismi",
+      "Al-Kindi",
+      "Ibn Sina",
+      "Omar Jayam"
+    ],
+    "notesParChoix": null,
+    "explication": "Su tratado sobre la resolución de ecuaciones dio también la palabra «álgebra» (del árabe al-jabr). Y fue sobre todo gracias a las traducciones latinas, en el siglo XII, de su libro sobre el cálculo indio como las cifras indoarábigas y el cero se difundieron por Europa.\n\nFuente: https://fr.wikipedia.org/wiki/Al-Khwarizmi",
+    "astuce": "Al-Juarismi, latinizado ALGORITMI: ahí ya se oye el ALGORITMO."
+  },
+  {
+    "id": "c936f3ad-61af-4dda-a18b-a8a4aacfe357",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático, uno de los más prolíficos de la historia, introdujo la notación «e» para la base del logaritmo natural?",
+    "reponse": "Leonhard Euler",
+    "choix": [
+      "Leonhard Euler",
+      "Carl Friedrich Gauss",
+      "Blaise Pascal",
+      "Isaac Newton"
+    ],
+    "notesParChoix": null,
+    "explication": "Nacido en Basilea en 1707, Euler se quedó casi completamente ciego en la última parte de su vida; ayudado por sus hijos y asistentes, siguió produciendo trabajos de primer orden, casi sin bajar el ritmo.\n\nFuente: https://fr.wikipedia.org/wiki/Leonhard_Euler",
+    "astuce": "La letra e no se eligió por su inicial, pero el truco encaja: e de EULER."
+  },
+  {
+    "id": "82fcd18a-11d7-4df8-b95e-6ccc0a499053",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático, nacido en Berlín en 1928, apátrida durante años y nacionalizado francés en 1971, revolucionó la geometría algebraica y rechazó después el premio Crafoord en 1988?",
+    "reponse": "Alexandre Grothendieck",
+    "choix": [
+      "Alexandre Grothendieck",
+      "André Weil",
+      "Jean-Pierre Serre",
+      "Laurent Schwartz"
+    ],
+    "notesParChoix": {
+      "André Weil": "Matemático francés, miembro fundador del grupo Bourbaki, pero sin esta trayectoria ni este rechazo.",
+      "Jean-Pierre Serre": "Matemático francés que en 1954, con 27 años, fue el ganador más joven de la medalla Fields; muy cercano a Grothendieck, pero nacido en Francia.",
+      "Laurent Schwartz": "Matemático francés conocido por la teoría de distribuciones, sin relación con este rechazo."
+    },
+    "explication": "Grothendieck consideraba que su sueldo de profesor le bastaba de sobra, denunciaba la caída del nivel ético de la comunidad científica y reprochaba al premio que recompensara trabajos de hacía 25 años; se había alejado del mundo científico ya en 1970.\n\nFuente: https://fr.wikipedia.org/wiki/Alexandre_Grothendieck",
+    "astuce": "Aquel Crafoord de 1988 Grothendieck lo compartía con su alumno Deligne, que sí lo aceptó."
+  },
+  {
+    "id": "1db6d8bc-5c16-4a7a-af8d-83202226e87d",
+    "statut": "traduite",
+    "enonce": "¿Qué número entero gigantesco, definido con la notación de flechas de Knuth y ligado a un problema de Ramsey sobre colorear los segmentos que unen los vértices de un hipercubo, fue durante mucho tiempo el mayor usado en una demostración?",
+    "reponse": "El número de Graham",
+    "choix": [
+      "El número de Graham",
+      "El número de Skewes",
+      "El gúgolplex",
+      "El álef-cero de Cantor"
+    ],
+    "notesParChoix": {
+      "El número de Skewes": "Otro número enorme, ligado a la distribución de los primos, no a la teoría de Ramsey.",
+      "El gúgolplex": "Vale 10 elevado a un gúgol: una curiosidad bautizada, sin relación con la teoría de Ramsey y mucho menor que el número de Graham.",
+      "El álef-cero de Cantor": "Es un cardinal infinito, mientras que el número de Graham es un entero finito, aunque inmenso."
+    },
+    "explication": "Este número es tan gigantesco que sería imposible escribirlo siquiera con la notación exponencial habitual en el universo observable; la notación de flechas de Knuth permite, aun así, definirlo con precisión en un número finito de pasos, 64 en total.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_de_Graham",
+    "astuce": "Se sabe que el número de Graham acaba en 7, pero nadie conoce su primera cifra."
+  },
+  {
+    "id": "942cb523-d8fb-4411-a644-fcb1a6f09ab0",
+    "statut": "traduite",
+    "enonce": "¿Qué paradoja matemática, publicada en 1924 y basada en el axioma de elección, dice que se puede cortar una bola en un número finito de trozos y volver a unirlos para formar dos bolas idénticas a la original?",
+    "reponse": "La paradoja de Banach-Tarski",
+    "choix": [
+      "La paradoja de Banach-Tarski",
+      "La paradoja de Zenón",
+      "La paradoja de Russell",
+      "La paradoja de Hilbert (el hotel infinito)"
+    ],
+    "notesParChoix": {
+      "La paradoja de Zenón": "Trata del movimiento y el infinito en la Antigüedad griega, un tema totalmente distinto.",
+      "La paradoja de Russell": "Trata del «conjunto de los conjuntos que no pertenecen a sí mismos», contradictorio en la teoría ingenua de conjuntos.",
+      "La paradoja de Hilbert (el hotel infinito)": "Ilustra las propiedades contraintuitivas de los conjuntos infinitos numerables, sin cortes geométricos."
+    },
+    "explication": "Este resultado solo es posible con trozos no medibles (sin un volumen definible), una consecuencia sorprendente pero lógicamente válida del axioma de elección.\n\nFuente: https://fr.wikipedia.org/wiki/Paradoxe_de_Banach-Tarski",
+    "astuce": "Chiste clásico de mates: el anagrama de «Banach-Tarski» es «Banach-Tarski Banach-Tarski»."
+  },
+  {
+    "id": "11b64084-198b-4414-89dd-bd1fe7edd36e",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y matemático francés inventó en el siglo XVII una de las primeras máquinas de calcular mecánicas?",
+    "reponse": "Blaise Pascal",
+    "choix": [
+      "Blaise Pascal",
+      "René Descartes",
+      "Pierre de Fermat",
+      "Nicolas de Condorcet"
+    ],
+    "notesParChoix": null,
+    "explication": "Pascal ideó su «pascalina» hacia 1642, con apenas 19 años, para ayudar a su padre, recaudador de impuestos en Normandía, con sus cálculos repetitivos.\n\nFuente: https://fr.wikipedia.org/wiki/Pascaline",
+    "astuce": null
+  },
+  {
+    "id": "9c417abf-b8db-4793-a102-ec6b091171d2",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo griego del siglo V a. C. es el autor de la paradoja según la cual Aquiles, por rápido que sea, nunca alcanzaría a una tortuga que sale con ventaja, pues antes debe llegar a donde ella estaba, y mientras tanto ella ha avanzado?",
+    "reponse": "Zenón de Elea",
+    "choix": [
+      "Zenón de Elea",
+      "Parménides de Elea",
+      "Pitágoras de Samos",
+      "Heráclito de Éfeso"
+    ],
+    "notesParChoix": {
+      "Parménides de Elea": "Fue el maestro de Zenón, cuyas tesis sobre la inmovilidad del ser inspiraron estas paradojas, pero no es su autor.",
+      "Pitágoras de Samos": "Matemático y filósofo anterior, fundador de otra escuela.",
+      "Heráclito de Éfeso": "Filósofo griego conocido justo por su doctrina del cambio perpetuo, opuesta a la de Parménides."
+    },
+    "explication": "Zenón desarrolló esta paradoja, junto con otras, para defender las tesis de su maestro Parménides sobre la imposibilidad del movimiento, un problema que no se resolvió con rigor hasta el concepto moderno de suma infinita convergente.\n\nFuente: https://fr.wikipedia.org/wiki/Paradoxes_de_Zénon",
+    "astuce": "ZeNÓn le dice NO al movimiento: Aquiles nunca alcanzará a la tortuga."
+  },
+  {
+    "id": "3151087a-2d67-44e1-87d4-58a3065e14f4",
+    "statut": "traduite",
+    "enonce": "¿Qué premio, considerado a menudo el Nobel de las matemáticas, se entrega cada cuatro años a investigadores menores de 40 años?",
+    "reponse": "La medalla Fields",
+    "choix": [
+      "La medalla Fields",
+      "El premio Abel",
+      "El premio Turing",
+      "El premio Wolf"
+    ],
+    "notesParChoix": null,
+    "explication": "No existe un premio Nobel de matemáticas: la medalla Fields, que se concede desde 1936, hace sus veces junto con el premio Abel, anual desde 2003, que premia más bien toda una trayectoria; tiene la estricta particularidad de concederse solo a matemáticos menores de 40 años, cuatro como máximo, cada cuatro años.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9daille_Fields",
+    "astuce": null
+  },
+  {
+    "id": "d8406390-c52e-4b14-941d-b720ceee3841",
+    "statut": "traduite",
+    "enonce": "¿Qué célebre problema geométrico, con más de 2000 años, zanjó definitivamente como imposible la demostración de Ferdinand von Lindemann en 1882 de que π es trascendente?",
+    "reponse": "La cuadratura del círculo",
+    "choix": [
+      "La cuadratura del círculo",
+      "La trisección del ángulo",
+      "La duplicación del cubo",
+      "La construcción del heptágono regular"
+    ],
+    "notesParChoix": {
+      "La trisección del ángulo": "Este problema antiguo se resolvió de otro modo, con argumentos de teoría de cuerpos sobre el grado de las extensiones.",
+      "La duplicación del cubo": "Otro problema clásico resuelto con la teoría de cuerpos, sin relación directa con la trascendencia de π.",
+      "La construcción del heptágono regular": "Lo resolvió el teorema de Gauss-Wantzel sobre los polígonos construibles, un tema distinto."
+    },
+    "explication": "Construir con regla y compás un cuadrado con la misma área que un círculo dado equivaldría a construir un segmento de longitud raíz de π, un número trascendente y por tanto no construible: Lindemann puso fin así a siglos de intentos.\n\nFuente: https://fr.wikipedia.org/wiki/Quadrature_du_cercle",
+    "astuce": "π solo toca el CÍRCULO: lo del cubo y el ángulo Wantzel ya lo demostró imposible en 1837."
+  },
+  {
+    "id": "1c212805-8b65-4209-bed9-6830de6c166a",
+    "statut": "traduite",
+    "enonce": "¿Qué resultado, conjeturado en 1845 tras comprobarlo hasta 6 millones y demostrado por Pafnuti Chebyshev en 1850, garantiza que siempre hay al menos un número primo entre un entero n > 1 y su doble 2n?",
+    "reponse": "El postulado de Bertrand",
+    "choix": [
+      "El postulado de Bertrand",
+      "El teorema de los números primos",
+      "La conjetura de Legendre",
+      "La conjetura de Goldbach"
+    ],
+    "notesParChoix": {
+      "El teorema de los números primos": "Da una estimación asintótica global de la densidad de los primos, un resultado más fino pero distinto.",
+      "La conjetura de Legendre": "Trata de si hay un primo entre dos cuadrados perfectos consecutivos, aún sin demostrar.",
+      "La conjetura de Goldbach": "Trata de descomponer los números pares como suma de dos primos."
+    },
+    "explication": "Enunciado en 1845 por Joseph Bertrand, este «postulado» es un teorema desde que Chebyshev lo demostró, de ahí su otro nombre de teorema de Chebyshev.\n\nFuente: https://fr.wikipedia.org/wiki/Postulat_de_Bertrand",
+    "astuce": "Bertrand, entre n y 2n, está demostrado; Legendre, entre n² y (n+1)², todavía no."
+  },
+  {
+    "id": "5f4e2812-ad82-4297-895e-f88f6e020347",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema afirma que una subálgebra que contiene las constantes y separa los puntos de un compacto es densa en el espacio de funciones continuas?",
+    "reponse": "El teorema de Stone-Weierstrass",
+    "choix": [
+      "El teorema de Stone-Weierstrass",
+      "El teorema de Baire",
+      "El teorema de los residuos",
+      "El teorema de Abel"
+    ],
+    "notesParChoix": {
+      "El teorema de Baire": "Este teorema trata de la densidad de intersecciones numerables de abiertos densos, no de aproximar funciones.",
+      "El teorema de los residuos": "Este teorema permite calcular integrales complejas a partir de los residuos en los puntos singulares.",
+      "El teorema de Abel": "Este teorema trata de la convergencia radial de las series de potencias en el borde de su disco de convergencia."
+    },
+    "explication": "El caso inicial, de Weierstrass en 1885, muestra que toda función continua en un intervalo [a, b] es límite uniforme de polinomios; Marshall Stone lo extendió a las funciones continuas sobre un espacio compacto.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Stone-Weierstrass",
+    "astuce": "Weierstrass halló una función continua sin derivada en ningún punto y la aproximó con polinomios."
+  },
+  {
+    "id": "74b900a2-7039-4807-86d3-bb952e0597b1",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de álgebra lineal dice que toda matriz cuadrada anula su propio polinomio característico?",
+    "reponse": "El teorema de Cayley-Hamilton",
+    "choix": [
+      "El teorema de Cayley-Hamilton",
+      "El teorema espectral",
+      "El teorema de Perron-Frobenius",
+      "El teorema de la base incompleta"
+    ],
+    "notesParChoix": {
+      "El teorema espectral": "Trata de la diagonalización de las matrices simétricas o normales.",
+      "El teorema de Perron-Frobenius": "Trata de los valores propios de las matrices con coeficientes positivos.",
+      "El teorema de la base incompleta": "Trata de ampliar una familia libre hasta una base, un tema distinto."
+    },
+    "explication": "Nombrado por Arthur Cayley y William Rowan Hamilton, este teorema se usa sobre todo para calcular la inversa o las potencias de una matriz.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Cayley-Hamilton",
+    "astuce": "Cayley lo comprobó en 2×2 y 3×3, y luego juzgó inútil demostrarlo en general."
+  },
+  {
+    "id": "dccecad8-d31b-4d64-9876-cdd9ec7a58a1",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de álgebra, tema de la tesis doctoral de Carl Friedrich Gauss en 1799, dice que todo polinomio no constante con coeficientes complejos tiene al menos una raíz compleja?",
+    "reponse": "El teorema fundamental del álgebra",
+    "choix": [
+      "El teorema fundamental del álgebra",
+      "El teorema de Sturm",
+      "El teorema de Bézout",
+      "La regla de los signos de Descartes"
+    ],
+    "notesParChoix": {
+      "El teorema de Sturm": "No garantiza que un polinomio no constante tenga una raíz compleja.",
+      "El teorema de Bézout": "No dice que un polinomio no constante tenga siempre una raíz.",
+      "La regla de los signos de Descartes": "No garantiza que exista ninguna raíz."
+    },
+    "explication": "También llamado teorema de d'Alembert-Gauss, equivale a decir que el cuerpo de los números complejos es algebraicamente cerrado. La prueba de Gauss de 1799 tenía lagunas; el suizo Jean-Robert Argand publicó una más sólida en 1814.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_fondamental_de_l'algèbre",
+    "astuce": null
+  },
+  {
+    "id": "12a242fd-e90d-43f9-990d-c0d11afc0078",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de análisis complejo dice que toda función entera (holomorfa en todo el plano complejo) y acotada es necesariamente constante?",
+    "reponse": "El teorema de Liouville",
+    "choix": [
+      "El teorema de Liouville",
+      "El teorema de los residuos",
+      "El teorema fundamental del álgebra",
+      "El teorema de Abel"
+    ],
+    "notesParChoix": {
+      "El teorema de los residuos": "Este teorema calcula integrales de contorno a partir de los residuos en los puntos singulares de una función.",
+      "El teorema fundamental del álgebra": "Este teorema garantiza que un polinomio no constante con coeficientes complejos tiene una raíz; el de Liouville lo demuestra en pocas líneas.",
+      "El teorema de Abel": "Este teorema trata de la convergencia radial de las series de potencias en el borde de su disco de convergencia."
+    },
+    "explication": "Su demostración se apoya en las desigualdades de Cauchy; permite además volver a demostrar con elegancia el teorema fundamental del álgebra.\n\nFuente: https://fr.wikipedia.org/wiki/Fonction_entière",
+    "astuce": "Acotada, la función no sale de su VILLA: LiouVILLE la condena a ser constante."
+  },
+  {
+    "id": "0fac4dde-5163-4dd9-ba9d-7afd6b3833f8",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de análisis complejo, debido a Augustin-Louis Cauchy, reduce la integral de una función holomorfa a lo largo de un contorno cerrado a una suma sobre los puntos singulares que encierra?",
+    "reponse": "El teorema de los residuos",
+    "choix": [
+      "El teorema de los residuos",
+      "El teorema de Liouville",
+      "El teorema de Rouché",
+      "La fórmula integral de Cauchy"
+    ],
+    "notesParChoix": {
+      "El teorema de Liouville": "Este teorema dice que una función entera acotada en todo el plano complejo es necesariamente constante.",
+      "El teorema de Rouché": "Este teorema compara el número de ceros de dos funciones holomorfas cercanas sobre un contorno, sin sumar residuos.",
+      "La fórmula integral de Cauchy": "Esta fórmula expresa el valor de una función holomorfa en un punto mediante una integral sobre un contorno que lo rodea."
+    },
+    "explication": "Generaliza el teorema integral de Cauchy y la fórmula integral de Cauchy, y sirve sobre todo para calcular integrales reales impropias.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_des_résidus",
+    "astuce": "Residuo, del latín residuum, «lo que queda»: alrededor de un polo, la integral solo conserva eso."
+  },
+  {
+    "id": "e0c0419a-3bad-4161-9f0a-0b577faed4db",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de análisis dice que si una serie de potencias ∑aₙzⁿ converge en un punto z₀ de su circunferencia de convergencia, converge uniformemente en el segmento [0, z₀], y así la función suma es continua en él?",
+    "reponse": "El teorema de Abel",
+    "choix": [
+      "El teorema de Abel",
+      "El teorema de Liouville",
+      "El teorema de Abel-Ruffini",
+      "El teorema de Stone-Weierstrass"
+    ],
+    "notesParChoix": {
+      "El teorema de Liouville": "Otro resultado de análisis complejo, pero no dice nada de la convergencia de una serie en el borde de su disco.",
+      "El teorema de Abel-Ruffini": "Del mismo Abel, pero es un resultado de álgebra: no trata de series de potencias.",
+      "El teorema de Stone-Weierstrass": "No trata de las series de potencias ni de su comportamiento en el borde del disco de convergencia."
+    },
+    "explication": "Permite, por ejemplo, calcular la suma de la serie armónica alternada estudiando el comportamiento en el borde de la serie logarítmica asociada.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_d'Abel_(analyse)",
+    "astuce": "Abel-Ruffini hace irresoluble el 5.º grado; Abel solo mantiene continua la serie hasta el borde."
+  },
+  {
+    "id": "84f61421-312a-447a-8ad1-8bc8f1736bfd",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de análisis dice que toda función continua en un intervalo [a, b] toma al menos una vez cada valor comprendido entre f(a) y f(b)?",
+    "reponse": "El teorema de los valores intermedios",
+    "choix": [
+      "El teorema de los valores intermedios",
+      "El teorema de Rolle",
+      "El teorema de Bolzano-Weierstrass",
+      "El teorema de Weierstrass"
+    ],
+    "notesParChoix": {
+      "El teorema de Rolle": "Trata de cuándo se anula la derivada, no de los valores que toma la función.",
+      "El teorema de Bolzano-Weierstrass": "Se refiere a sucesiones acotadas, no a funciones continuas en un intervalo. Lo que a veces se llama «teorema de Bolzano» es el de los valores intermedios.",
+      "El teorema de Weierstrass": "El teorema de los valores extremos garantiza un máximo y un mínimo, no un valor intermedio."
+    },
+    "explication": "Este teorema es la base del método de bisección para aproximar las raíces de una función continua.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_des_valeurs_intermédiaires",
+    "astuce": null
+  },
+  {
+    "id": "c2c23be3-329b-45ac-8a67-36cd8009642f",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de análisis dice que toda sucesión real acotada tiene al menos una subsucesión convergente?",
+    "reponse": "El teorema de Bolzano-Weierstrass",
+    "choix": [
+      "El teorema de Bolzano-Weierstrass",
+      "El teorema de Rolle",
+      "El teorema de los valores intermedios",
+      "El teorema de Cauchy"
+    ],
+    "notesParChoix": {
+      "El teorema de Rolle": "Trata de la anulación de la derivada entre dos puntos con la misma imagen, no de sucesiones.",
+      "El teorema de los valores intermedios": "Trata de funciones continuas en un intervalo, no de sucesiones acotadas.",
+      "El teorema de Cauchy": "Designa varios resultados distintos, ninguno sobre subsucesiones convergentes."
+    },
+    "explication": "Con los nombres de Bernard Bolzano y Karl Weierstrass, este teorema fundamental del análisis real garantiza que una sucesión acotada, aunque no converja, siempre contiene una subsucesión que sí lo hace.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Bolzano-Weierstrass",
+    "astuce": "Parte en dos, quédate con la mitad con infinitos términos y repite: Bolzano-Weierstrass."
+  },
+  {
+    "id": "f37fa4ab-5afe-4757-ad82-553890b2107b",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de análisis dice que, en un espacio métrico completo, toda intersección numerable de abiertos densos sigue siendo densa?",
+    "reponse": "El teorema de Baire",
+    "choix": [
+      "El teorema de Baire",
+      "El teorema de Stone-Weierstrass",
+      "El teorema del punto fijo de Banach",
+      "El teorema de Heine-Borel"
+    ],
+    "notesParChoix": {
+      "El teorema de Stone-Weierstrass": "No dice nada de una intersección numerable de abiertos densos.",
+      "El teorema del punto fijo de Banach": "Trata de puntos fijos, no de la densidad de una intersección de abiertos.",
+      "El teorema de Heine-Borel": "Este teorema caracteriza los compactos de R^n como los cerrados y acotados."
+    },
+    "explication": "Una consecuencia es que un espacio métrico completo no vacío y sin puntos aislados es necesariamente no numerable.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Baire",
+    "astuce": "Heine-Borel para compactos, Banach para contracciones; los abiertos densos son de Baire."
+  },
+  {
+    "id": "cb946cf3-3261-4c29-8c4b-940aa1607755",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de análisis, enunciado por un matemático francés en 1691, afirma que si una función derivable toma el mismo valor en dos puntos, su derivada se anula al menos una vez entre ellos?",
+    "reponse": "El teorema de Rolle",
+    "choix": [
+      "El teorema de Rolle",
+      "El teorema del valor medio",
+      "El teorema de Bolzano-Weierstrass",
+      "El teorema de los valores intermedios"
+    ],
+    "notesParChoix": {
+      "El teorema del valor medio": "Generaliza el de Rolle a valores distintos en a y b; Rolle es el caso f(a)=f(b).",
+      "El teorema de Bolzano-Weierstrass": "No dice nada sobre la derivada de una función.",
+      "El teorema de los valores intermedios": "Tampoco dice nada sobre la derivada de una función."
+    },
+    "explication": "Michel Rolle enunció este resultado en 1691 en un marco algebraico; más tarde se reformuló en el lenguaje moderno del análisis. Es un caso particular del teorema del valor medio.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Rolle",
+    "astuce": "ROLLE, como ROLLER: una pista que sale de una altura y vuelve a ella tiene forzosamente un llano."
+  },
+  {
+    "id": "1e2b1ff5-2bca-43e2-af5f-571470dbaeae",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de aritmética dice que un entero p > 1 es primo si y solo si (p − 1)! + 1 es divisible entre p?",
+    "reponse": "El teorema de Wilson",
+    "choix": [
+      "El teorema de Wilson",
+      "El pequeño teorema de Fermat",
+      "El teorema de Wolstenholme",
+      "El teorema de Euclides"
+    ],
+    "notesParChoix": {
+      "El pequeño teorema de Fermat": "Trata de a^p-a y no caracteriza exactamente los números primos.",
+      "El teorema de Wolstenholme": "Se refiere a una congruencia sobre coeficientes binomiales, no al factorial.",
+      "El teorema de Euclides": "Afirma que hay infinitos números primos, sin dar un modo de reconocerlos."
+    },
+    "explication": "Este teorema da un criterio de primalidad, pero poco eficaz en la práctica porque calcular el factorial resulta muy costoso con números grandes.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Wilson",
+    "astuce": "El mismo p − 1 para ambos: Fermat hace una potencia; Wilson, un factorial, el «!»."
+  },
+  {
+    "id": "f382f558-feba-479d-a110-0aac01bad1fe",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de combinatoria dice que, en todo grafo completo lo bastante grande cuyas aristas se colorean con dos colores, siempre hay un subgrafo completo de un solo color de un tamaño dado?",
+    "reponse": "El teorema de Ramsey",
+    "choix": [
+      "El teorema de Ramsey",
+      "El teorema de Erdős-Ko-Rado",
+      "El teorema de Sylvester-Gallai",
+      "El teorema de Helly"
+    ],
+    "notesParChoix": {
+      "El teorema de Erdős-Ko-Rado": "Trata del tamaño máximo de familias de subconjuntos que se cortan dos a dos.",
+      "El teorema de Sylvester-Gallai": "Un resultado de geometría: no colorea ninguna arista de un grafo.",
+      "El teorema de Helly": "También un resultado de geometría, sin grafos ni colores."
+    },
+    "explication": "Este teorema formaliza la idea de que en una estructura lo bastante grande es imposible el desorden total: por ejemplo, entre 6 personas siempre hay 3 que se conocen entre sí o 3 que no se conocen entre sí.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Ramsey",
+    "astuce": "Frank Ramsey, muerto a los 26 años, dio nombre al orden que ningún desorden puede evitar."
+  },
+  {
+    "id": "8c31c24f-586a-4e8b-b464-426eddc75909",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría algebraica dice que dos curvas planas proyectivas de grados m y n, sin componentes comunes, se cortan en exactamente m × n puntos contados con multiplicidad?",
+    "reponse": "El teorema de Bézout",
+    "choix": [
+      "El teorema de Bézout",
+      "La identidad de Bézout",
+      "El teorema de Pick",
+      "El teorema de Ptolomeo"
+    ],
+    "notesParChoix": {
+      "La identidad de Bézout": "Este resultado de aritmética trata de las combinaciones lineales enteras iguales al máximo común divisor de dos enteros.",
+      "El teorema de Pick": "Este teorema calcula el área de un polígono de vértices enteros a partir de los puntos interiores y del borde.",
+      "El teorema de Ptolomeo": "Este teorema relaciona las diagonales y los lados de un cuadrilátero inscrito en una circunferencia."
+    },
+    "explication": "Conjeturado por Maclaurin ya en 1720, lleva el nombre de Étienne Bézout, que lo demostró en 1764 en el caso de intersecciones simples. Vale sobre un cuerpo algebraicamente cerrado; sin contar multiplicidades, el número de puntos solo queda acotado por m × n.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Bézout",
+    "astuce": "La identidad de Bézout habla de divisores; curvas que se cortan en m × n puntos, el teorema."
+  },
+  {
+    "id": "2d6a9da0-aadd-4bf6-be31-b3e306da74a3",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría combinatoria, planteado como problema en 1893, dice que en todo conjunto finito de puntos del plano no alineados siempre hay una recta que pasa exactamente por dos de ellos?",
+    "reponse": "El teorema de Sylvester-Gallai",
+    "choix": [
+      "El teorema de Sylvester-Gallai",
+      "El teorema de Helly",
+      "El teorema de Radon",
+      "El teorema de Carathéodory"
+    ],
+    "notesParChoix": {
+      "El teorema de Helly": "Trata de la intersección no vacía de convexos, no de puntos alineados.",
+      "El teorema de Radon": "Dice que todo conjunto de d + 2 puntos en dimensión d (cuatro puntos del plano) se divide en dos partes cuyas envolturas convexas se cortan.",
+      "El teorema de Carathéodory": "Trata de expresar un punto de una envoltura convexa como combinación de otros puntos."
+    },
+    "explication": "Planteada por Sylvester en 1893 en el Educational Times, la cuestión esperó casi medio siglo su primera demostración publicada: Eberhard Melchior la probó en 1941 en una forma equivalente (dual), y Tibor Gallai publicó la suya en 1944.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Sylvester-Gallai",
+    "astuce": "Dos nombres, dos puntos: Sylvester-Gallai es la recta que pasa exactamente por dos puntos."
+  },
+  {
+    "id": "dc338865-0183-4bc7-a8b6-7438816ba06f",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría convexa, probado en 1913 por un matemático austriaco, dice que, en un espacio de n dimensiones, si cada n+1 convexos de una familia finita tienen un punto común, toda la familia tiene un punto común?",
+    "reponse": "El teorema de Helly",
+    "choix": [
+      "El teorema de Helly",
+      "El teorema de Radon",
+      "El teorema de Carathéodory",
+      "El teorema de Sylvester-Gallai"
+    ],
+    "notesParChoix": {
+      "El teorema de Radon": "Trata de dividir un conjunto de puntos, no directamente de la intersección de convexos dados.",
+      "El teorema de Carathéodory": "Trata de cómo se representan los puntos de una envoltura convexa.",
+      "El teorema de Sylvester-Gallai": "Trata de puntos alineados, no de convexos."
+    },
+    "explication": "Eduard Helly no publicó su propia demostración hasta 1923: mientras tanto, Johann Radon publicó otra en 1921, apoyada en el lema que lleva su nombre. El resultado es un pilar de la geometría convexa combinatoria.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Helly",
+    "astuce": "Helly pide uno más: en dimensión n se comprueban los grupos de n+1, nunca de n."
+  },
+  {
+    "id": "bdf1e8e0-1774-47ff-b216-84f25f68ea5b",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría del triángulo dice que la circunferencia de los nueve puntos (circunferencia de Euler) es tangente a la inscrita y a las tres exinscritas?",
+    "reponse": "El teorema de Feuerbach",
+    "choix": [
+      "El teorema de Feuerbach",
+      "El teorema de Morley",
+      "El teorema de Napoleón",
+      "El teorema de Varignon"
+    ],
+    "notesParChoix": {
+      "El teorema de Morley": "Este teorema dice que las trisectrices de los ángulos de un triángulo forman siempre un triángulo equilátero.",
+      "El teorema de Napoleón": "Este teorema trata de los centros de los triángulos equiláteros construidos sobre los lados de un triángulo cualquiera.",
+      "El teorema de Varignon": "Este teorema dice que los puntos medios de los lados de un cuadrilátero cualquiera forman un paralelogramo."
+    },
+    "explication": "El geómetra alemán Karl Feuerbach lo publicó en 1822; los cuatro puntos de tangencia se llaman puntos de Feuerbach del triángulo.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Feuerbach",
+    "astuce": "El círculo de EULER lleva a FEUERbach: EULER y FEUER tienen casi las mismas letras."
+  },
+  {
+    "id": "82b07f43-2b55-4063-93c9-84130998601d",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría permite calcular el área de un polígono con todos sus vértices en una retícula regular solo a partir del número de puntos interiores y del borde?",
+    "reponse": "El teorema de Pick",
+    "choix": [
+      "El teorema de Pick",
+      "El teorema de Ceva",
+      "El teorema de Varignon",
+      "El teorema de Morley"
+    ],
+    "notesParChoix": {
+      "El teorema de Ceva": "Trata de la concurrencia de cevianas en un triángulo, no de áreas.",
+      "El teorema de Varignon": "Trata del paralelogramo que forman los puntos medios de un cuadrilátero.",
+      "El teorema de Morley": "Trata de las trisectrices de los ángulos de un triángulo."
+    },
+    "explication": "Enunciado por el austriaco Georg Pick en 1899, este teorema da la fórmula A = i + b/2 − 1, donde i es el número de puntos interiores y b el de puntos del borde.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Pick",
+    "astuce": "PICK, en inglés «recoger»: recoges los puntos de la retícula, dentro y en el borde, y sale el área."
+  }
+]

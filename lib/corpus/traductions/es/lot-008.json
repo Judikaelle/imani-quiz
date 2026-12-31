@@ -1,0 +1,813 @@
+[
+  {
+    "id": "d0c860a7-d56f-45bb-ba75-c65f388a78bd",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el intercambio de fragmentos entre cromosomas homólogos que ocurre en la meiosis y baraja los alelos heredados de los dos progenitores?",
+    "reponse": "El entrecruzamiento",
+    "choix": [
+      "El entrecruzamiento",
+      "La translocación",
+      "La no disyunción",
+      "La replicación"
+    ],
+    "notesParChoix": {
+      "La translocación": "Intercambio entre cromosomas no homólogos: una anomalía cromosómica, no la recombinación normal de la meiosis.",
+      "La no disyunción": "Fallo en la separación de los cromosomas durante la división: no se intercambia nada.",
+      "La replicación": "Copia del ADN antes de la división: duplica la información sin intercambiar nada."
+    },
+    "explication": "En la primera división de la meiosis, los dos cromosomas de un mismo par se cruzan e intercambian fragmentos de cromátidas: así cada gameto recibe una combinación de alelos inédita.\n\nFuente: https://fr.wikipedia.org/wiki/Enjambement_(génétique)",
+    "astuce": "Dos cromosomas que se CRUZan y se cambian un trozo: es el entreCRUZamiento."
+  },
+  {
+    "id": "065f13f6-1492-4f5c-9506-98c63e462ea5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la capacidad de un organismo de mantener un medio interno estable pese a los cambios del exterior?",
+    "reponse": "La homeostasis",
+    "choix": [
+      "La homeostasis",
+      "La homología",
+      "La homeopatía",
+      "El homeostato"
+    ],
+    "notesParChoix": null,
+    "explication": "La regulación de la temperatura corporal humana en torno a los 37 °C, sea cual sea la temperatura ambiente, es su ejemplo más conocido.\n\nFuente: https://fr.wikipedia.org/wiki/Hom%C3%A9ostasie",
+    "astuce": "HOMEO, «semejante», STASIS, «mantenerse»: seguir igual pase lo que pase fuera."
+  },
+  {
+    "id": "fc15dbc2-1ec8-421a-b8b5-699218145c34",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la parte del sistema nervioso que regula funciones involuntarias, como el ritmo cardíaco y la digestión?",
+    "reponse": "El sistema nervioso autónomo",
+    "choix": [
+      "El sistema nervioso autónomo",
+      "El sistema nervioso central",
+      "El sistema nervioso somático",
+      "El sistema nervioso periférico sensitivo"
+    ],
+    "notesParChoix": null,
+    "explication": "También llamado sistema neurovegetativo, controla los músculos lisos de vísceras y vasos, el músculo cardíaco y la mayoría de las glándulas exocrinas, las de la digestión y las del sudor.\n\nFuente: https://fr.wikipedia.org/wiki/Syst%C3%A8me_nerveux_autonome",
+    "astuce": "AUTÓnomo: lo gestiona todo solo, sin que lo pienses: corazón y digestión en piloto automático."
+  },
+  {
+    "id": "48819235-0d2e-483c-b81f-9085e6dbdec0",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la fase del ciclo cardíaco en la que el corazón se contrae para expulsar la sangre?",
+    "reponse": "La sístole",
+    "choix": [
+      "La sístole",
+      "La diástole",
+      "La despolarización",
+      "La perístole"
+    ],
+    "notesParChoix": {
+      "La diástole": "Al contrario, es la fase de relajación del corazón, cuando las cavidades se llenan de sangre.",
+      "La despolarización": "Describe un fenómeno eléctrico de las células cardíacas, no la fase mecánica de contracción.",
+      "La perístole": "Término antiguo de fisiología digestiva: la acción peristáltica del intestino, según Littré. Nada que ver con el ciclo cardíaco."
+    },
+    "explication": "La sístole (contracción y expulsión de sangre) alterna con la diástole (relajación y llenado de las cavidades) para formar el ciclo cardíaco completo.\n\nFuente: https://fr.wikipedia.org/wiki/Systole",
+    "astuce": "DIÁstole se DIlata; SÍStole, lo contrario: Se contrae."
+  },
+  {
+    "id": "f9c05174-0e7d-444c-9746-78fd6c1668cd",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la reproducción de un organismo a partir de un óvulo sin fecundar, sin intervención de un espermatozoide?",
+    "reponse": "La partenogénesis",
+    "choix": [
+      "La partenogénesis",
+      "La fecundación cruzada",
+      "La conjugación",
+      "La esporulación"
+    ],
+    "notesParChoix": {
+      "La fecundación cruzada": "Al contrario, designa una reproducción sexual entre dos individuos distintos, justo lo opuesto.",
+      "La conjugación": "Mecanismo de intercambio genético entre bacterias, sin relación con la reproducción sin fecundación en animales.",
+      "La esporulación": "Modo de reproducción o resistencia mediante esporas, usado por hongos y algunas bacterias, no por un óvulo sin fecundar."
+    },
+    "explication": "Ciertas especies de lagartijas de Norteamérica solo tienen hembras, los pulgones recurren a ella en primavera y verano, y hembras de dragón de Komodo aisladas en zoológicos han tenido así crías.\n\nFuente: https://fr.wikipedia.org/wiki/Parth%C3%A9nogen%C3%A8se",
+    "astuce": "PARTENOgénesis como PARTENÓN, el templo de Atenea Partenos: parthenos significa «virgen»."
+  },
+  {
+    "id": "46759d63-60a7-40ba-a860-9162b58f687f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la respuesta fisiológica de las plantas a la duración relativa del día y la noche, que provoca, entre otras cosas, la floración?",
+    "reponse": "El fotoperiodismo",
+    "choix": [
+      "El fotoperiodismo",
+      "El fototropismo",
+      "La fotosíntesis",
+      "La vernalización"
+    ],
+    "notesParChoix": {
+      "El fototropismo": "Describe el crecimiento orientado de una planta hacia la luz (mediante la auxina), no su respuesta a la duración del día.",
+      "La fotosíntesis": "Conversión de la energía luminosa en energía química, azúcares a partir de CO₂ y agua: nada que ver con medir el día.",
+      "La vernalización": "Designa la necesidad de un período de frío prolongado para florecer en ciertas plantas, un mecanismo distinto del fotoperiodismo."
+    },
+    "explication": "El fotoperiodismo permite a una planta «medir» la duración del día (o de la noche) para florecer en la estación adecuada; es distinto del fototropismo, que es un crecimiento orientado hacia la fuente de luz.\n\nFuente: https://fr.wikipedia.org/wiki/Photopériodisme",
+    "astuce": "Fotoperiodismo = luz + PERIODO: la planta mide la duración del día para florecer."
+  },
+  {
+    "id": "d3f7e722-f456-43d3-983b-9309f964269d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la ciencia que describe a los seres vivos y luego los nombra y clasifica por rangos (especie, género, familia...)?",
+    "reponse": "La taxonomía",
+    "choix": [
+      "La taxonomía",
+      "La filogenia",
+      "La ecología",
+      "La cladística"
+    ],
+    "notesParChoix": null,
+    "explication": "El naturalista sueco Carlos Linneo la formalizó en gran parte en el siglo XVIII, generalizando el nombre latino de dos palabras. Cada especie encaja en rangos cada vez más amplios: el lobo, Canis lupus, pertenece al género Canis, a la familia de los cánidos y a la clase de los mamíferos.\n\nFuente: https://fr.wikipedia.org/wiki/Taxonomie",
+    "astuce": "TAXOnomía, del griego taxis, «orden», y nomos, «ley»: la ley para ordenar lo vivo."
+  },
+  {
+    "id": "0b248c56-1fde-415c-9ddb-031f68e31ae5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la estrategia evolutiva por la que una especie inofensiva imita el aspecto de una especie tóxica o peligrosa para engañar a sus depredadores?",
+    "reponse": "El mimetismo",
+    "choix": [
+      "El mimetismo",
+      "El camuflaje",
+      "El aposematismo",
+      "La convergencia evolutiva"
+    ],
+    "notesParChoix": null,
+    "explication": "Se habla más precisamente de mimetismo batesiano, por el naturalista británico Henry Walter Bates, que lo describió primero en mariposas inofensivas de la Amazonia que imitaban especies tóxicas; no confundir con el camuflaje, que consiste en fundirse con el entorno más que en imitar a otra especie.\n\nFuente: https://fr.wikipedia.org/wiki/Mim%C3%A9tisme_animal",
+    "astuce": "MIMEtismo: la especie inofensiva hace el MIMO de la peligrosa."
+  },
+  {
+    "id": "c6aa8b4a-9ac6-466d-9674-29642d585beb",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la teoría del siglo XX que combina la genética mendeliana y la selección natural darwiniana en un marco unificado?",
+    "reponse": "La teoría sintética de la evolución",
+    "choix": [
+      "La teoría sintética de la evolución",
+      "La teoría endosimbiótica",
+      "La teoría celular",
+      "La epigenética"
+    ],
+    "notesParChoix": null,
+    "explication": "Elaborada en los años 1930-1940 por varios genetistas de poblaciones, resolvió una aparente contradicción entre las leyes de la herencia de Mendel y la teoría de la evolución de Darwin.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9orie_synth%C3%A9tique_de_l%27%C3%A9volution",
+    "astuce": "Combinar dos teorías es hacer su SÍNTESIS: la teoría SINTÉTICA de la evolución."
+  },
+  {
+    "id": "8ca6a096-9874-4193-b10a-54fb9859c510",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el grupo de vertebrados de sangre fría que incluye serpientes, lagartos, tortugas y cocodrilos?",
+    "reponse": "Los reptiles",
+    "choix": [
+      "Los reptiles",
+      "Los anfibios",
+      "Los arcosaurios",
+      "Los escamosos"
+    ],
+    "notesParChoix": {
+      "Los anfibios": "Antes llamados batracios, suelen empezar la vida como larvas acuáticas.",
+      "Los arcosaurios": "Este clado reúne cocodrilos y aves (y dinosaurios extintos), pero ni serpientes, ni lagartos, ni tortugas.",
+      "Los escamosos": "Este orden reúne lagartos y serpientes, pero excluye tortugas y cocodrilos."
+    },
+    "explication": "A diferencia de mamíferos y aves, estos animales no regulan activamente su temperatura corporal y dependen del calor exterior. Para la cladística, sin embargo, el grupo no es natural: los cocodrilos son parientes más cercanos de las aves que de los lagartos.\n\nFuente: https://fr.wikipedia.org/wiki/Reptilia",
+    "astuce": "REPTIL viene del latín reptare, «arrastrarse»: el nombre ya dice que reptan."
+  },
+  {
+    "id": "374c2869-94fd-418f-a48e-08edfec9c96c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la reproducción asexual por la que una hidra de agua dulce produce un nuevo individuo a partir de un abultamiento de su cuerpo?",
+    "reponse": "La gemación",
+    "choix": [
+      "La gemación",
+      "La fragmentación",
+      "La escisiparidad",
+      "La esporogénesis"
+    ],
+    "notesParChoix": {
+      "La fragmentación": "Un trozo desprendido del organismo se regenera como individuo completo, distinto de la gemación controlada.",
+      "La escisiparidad": "División de un organismo en dos partes casi iguales (p. ej., bacterias), distinta del crecimiento de una yema localizada.",
+      "La esporogénesis": "Producción de esporas de resistencia o dispersión, distinta de la gemación animal."
+    },
+    "explication": "En la hidra, un pequeño abultamiento (yema) crece en el cuerpo del progenitor, aumenta de tamaño y se desprende para formar un nuevo organismo genéticamente idéntico.\n\nFuente: https://fr.wikipedia.org/wiki/Gemmiparit%C3%A9",
+    "astuce": "Como una rama que echa yemas, la hidra hace brotar en su costado una mini-hidra que se suelta."
+  },
+  {
+    "id": "b45b1a75-f9ed-415f-ad1c-690b3725295b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno por el que las bacterias intercambian material genético entre sí sin reproducirse, contribuyendo a propagar la resistencia a los antibióticos?",
+    "reponse": "La transferencia horizontal de genes",
+    "choix": [
+      "La transferencia horizontal de genes",
+      "La mutación puntual",
+      "La recombinación meiótica",
+      "La deriva genética"
+    ],
+    "notesParChoix": null,
+    "explication": "Este mecanismo permite que una resistencia surgida en una sola bacteria se propague rápidamente a otras especies bacterianas, incluso no emparentadas.\n\nFuente: https://fr.wikipedia.org/wiki/Transfert_horizontal_de_g%C3%A8nes",
+    "astuce": "Transferencia HORIZONTAL: de vecina a vecina; la vertical pasa de madre a hijas."
+  },
+  {
+    "id": "f5c47aa5-ceed-4a72-b7da-d2abda0a4968",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno por el que dos especies no emparentadas desarrollan rasgos parecidos ante presiones ambientales comparables?",
+    "reponse": "La convergencia evolutiva",
+    "choix": [
+      "La convergencia evolutiva",
+      "La especiación",
+      "La coevolución",
+      "La deriva genética"
+    ],
+    "notesParChoix": null,
+    "explication": "Las alas de murciélagos, aves e insectos son un ejemplo clásico: una misma función (volar) evolucionó varias veces por separado.\n\nFuente: https://fr.wikipedia.org/wiki/Convergence_%C3%A9volutive",
+    "astuce": "Dos linajes que parten de lejos y CONVERGEN en la misma forma: la CONVERGENCIA evolutiva."
+  },
+  {
+    "id": "e2398c5f-d9ea-4ebe-bd4f-75c7dd32bbcb",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el proceso de degradación de la glucosa sin oxígeno, que produce por ejemplo ácido láctico en los músculos durante un esfuerzo intenso?",
+    "reponse": "La fermentación",
+    "choix": [
+      "La fermentación",
+      "La respiración celular",
+      "La fotosíntesis",
+      "La hidrólisis"
+    ],
+    "notesParChoix": null,
+    "explication": "El músculo recurre a ella cuando el oxígeno que trae la sangre ya no basta, por ejemplo en un sprint: es la fermentación láctica. El lactato producido lo recicla luego el hígado en glucosa.\n\nFuente: https://fr.wikipedia.org/wiki/Fermentation",
+    "astuce": "Sin oxígeno, tu músculo FERMENTA como la leche del yogur: mismo ácido láctico al final."
+  },
+  {
+    "id": "c0cc81a2-d9cf-4d34-81dc-5a910ddc6e04",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el proceso por el que las plantas pierden agua en forma de vapor a través de sus hojas?",
+    "reponse": "La transpiración vegetal",
+    "choix": [
+      "La transpiración vegetal",
+      "La fotosíntesis",
+      "La germinación",
+      "La ósmosis"
+    ],
+    "notesParChoix": null,
+    "explication": "Este fenómeno crea una succión que ayuda a la savia bruta a subir de las raíces a las hojas, a veces decenas de metros en los árboles grandes.\n\nFuente: https://fr.wikipedia.org/wiki/Transpiration_v%C3%A9g%C3%A9tale",
+    "astuce": "La planta TRANSPIRA como tú al esforzarte, pero por las hojas y en vapor."
+  },
+  {
+    "id": "39a30fd5-78e7-4451-bce9-e4638653ffef",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el proceso por el que una célula absorbe partículas sólidas envolviéndolas por invaginación de su membrana?",
+    "reponse": "La fagocitosis",
+    "choix": [
+      "La fagocitosis",
+      "La ósmosis",
+      "La difusión",
+      "La exocitosis"
+    ],
+    "notesParChoix": {
+      "La ósmosis": "Paso de agua a través de una membrana semipermeable hacia la solución más concentrada: no se traga ninguna partícula sólida.",
+      "La difusión": "Transporte pasivo que homogeneiza un medio: las moléculas disueltas van de las zonas más concentradas a las menos.",
+      "La exocitosis": "El movimiento inverso: unas vesículas se funden con la membrana y expulsan su contenido fuera de la célula (exo = «fuera de»)."
+    },
+    "explication": "Este mecanismo lo usan, entre otros, algunos glóbulos blancos para capturar y destruir agentes patógenos o restos celulares.\n\nFuente: https://fr.wikipedia.org/wiki/Phagocytose",
+    "astuce": "FAGOcitosis: en griego, «fago», comer, y «cito», célula: es la célula que come."
+  },
+  {
+    "id": "fe24e0aa-83bb-4a91-baf2-f64310d471a3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el proceso por el que una semilla se convierte en una nueva planta?",
+    "reponse": "La germinación",
+    "choix": [
+      "La germinación",
+      "La polinización",
+      "La fotosíntesis",
+      "La fecundación"
+    ],
+    "notesParChoix": null,
+    "explication": "Suele requerir agua, temperatura adecuada y oxígeno para que el embrión de la semilla reanude su desarrollo.\n\nFuente: https://fr.wikipedia.org/wiki/Germination",
+    "astuce": "La semilla GERMINA: es la GERMINación."
+  },
+  {
+    "id": "5980f8a7-8be9-4b4f-ac5c-0061df29f2f7",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el tejido conjuntivo fibroso que une un músculo a un hueso?",
+    "reponse": "El tendón",
+    "choix": [
+      "El tendón",
+      "El ligamento",
+      "El cartílago",
+      "La membrana sinovial"
+    ],
+    "notesParChoix": {
+      "El ligamento": "Banda fibrosa que une dos huesos en una articulación, no un músculo a un hueso.",
+      "El cartílago": "Tejido conjuntivo flexible que recubre, entre otras, las superficies articulares de los huesos; no sujeta el músculo.",
+      "La membrana sinovial": "Membrana serosa que tapiza el interior de la cápsula articular: no une nada."
+    },
+    "explication": "A diferencia del ligamento, que une un hueso con otro, el tendón transmite la fuerza de contracción del músculo al hueso que mueve.\n\nFuente: https://fr.wikipedia.org/wiki/Tendon",
+    "astuce": "El LIGAmento LIGA dos huesos; el TENDón, cuerda TENsa, sujeta el músculo al hueso."
+  },
+  {
+    "id": "3b9b134a-9bde-402c-9991-b5e740ee0121",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el transporte de las semillas lejos de la planta madre por el viento, el agua o los animales?",
+    "reponse": "La diseminación",
+    "choix": [
+      "La diseminación",
+      "La polinización",
+      "La germinación",
+      "La fructificación"
+    ],
+    "notesParChoix": {
+      "La polinización": "Transporte del polen de los órganos masculinos a los femeninos de las flores, antes de la fecundación: también ayudan el viento y los animales, pero con el polen, no con semillas.",
+      "La germinación": "Inicio del desarrollo de una nueva planta a partir de una semilla, no su transporte.",
+      "La fructificación": "Transformación de las flores en frutos tras la fecundación: forma los frutos que encierran las semillas, sin transportarlas."
+    },
+    "explication": "Este mecanismo evita que la planta madre y su descendencia compitan directamente por la luz, el agua y los nutrientes del suelo.\n\nFuente: https://fr.wikipedia.org/wiki/Diss%C3%A9mination_des_graines",
+    "astuce": "En diseminación está el latín seminare, «sembrar»: la planta siembra lejos sus semillas."
+  },
+  {
+    "id": "7eb3a357-09d3-4473-805e-b6138a4d1dfc",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman las bacterias y los virus que provocan enfermedades?",
+    "reponse": "Agentes patógenos",
+    "choix": [
+      "Agentes patógenos",
+      "Probióticos",
+      "Antígenos",
+      "Anticuerpos"
+    ],
+    "notesParChoix": {
+      "Probióticos": "Microorganismos vivos añadidos a alimentos como el yogur y vendidos como buenos para la salud: todo lo contrario.",
+      "Antígenos": "Sustancias que el sistema inmunitario reconoce como extrañas; un microbio puede serlo, pero la palabra no dice nada de la enfermedad.",
+      "Anticuerpos": "Proteínas fabricadas por el sistema inmunitario para neutralizar patógenos: los defensores, no los agresores."
+    },
+    "explication": "El término abarca cualquier microorganismo capaz de causar una enfermedad en su huésped: bacterias, virus, hongos o parásitos.\n\nFuente: https://fr.wikipedia.org/wiki/Agent_pathog%C3%A8ne",
+    "astuce": "PATÓgeno: del griego pathos, enfermedad, y -geno, que engendra: lo que origina la enfermedad."
+  },
+  {
+    "id": "d6730be6-2ded-4eff-a1ac-4112048e1af1",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los extremos protectores de los cromosomas, que se acortan en cada división celular y se asocian al envejecimiento?",
+    "reponse": "Los telómeros",
+    "choix": [
+      "Los telómeros",
+      "Los centrómeros",
+      "Las histonas",
+      "Los nucleosomas"
+    ],
+    "notesParChoix": null,
+    "explication": "El descubrimiento de la enzima telomerasa, capaz de reconstruir estos extremos, valió el Nobel de Medicina 2009 a tres investigadores estadounidenses.\n\nFuente: https://fr.wikipedia.org/wiki/T%C3%A9lom%C3%A8re",
+    "astuce": "TELÓmero, del griego telos, fin: la punta del cromosoma, como el herrete de un cordón."
+  },
+  {
+    "id": "6115fc97-c03b-4195-a50f-979919266155",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los organismos, como las plantas, capaces de producir su propia materia orgánica a partir de materia mineral?",
+    "reponse": "Autótrofos",
+    "choix": [
+      "Autótrofos",
+      "Heterótrofos",
+      "Saprófitos",
+      "Descomponedores"
+    ],
+    "notesParChoix": {
+      "Heterótrofos": "Lo contrario: animales y hongos deben tomar materia orgánica de su medio.",
+      "Saprófitos": "Se alimentan de materia orgánica muerta o en descomposición: son heterótrofos.",
+      "Descomponedores": "Degradan la materia orgánica muerta y devuelven sus elementos minerales al medio: el camino inverso."
+    },
+    "explication": "En cambio, los heterótrofos (entre ellos el ser humano) deben obtener su materia orgánica consumiendo otros seres vivos.\n\nFuente: https://fr.wikipedia.org/wiki/Autotrophie",
+    "astuce": "AUTÓtrofo: autos, «uno mismo», y trophé, «alimento»: se fabrica su propia comida."
+  },
+  {
+    "id": "49225bb7-1a1b-4682-84b2-a92f3ccbc2e9",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama científicamente el estudio de los hongos?",
+    "reponse": "La micología",
+    "choix": [
+      "La micología",
+      "La botánica",
+      "La bacteriología",
+      "La liquenología"
+    ],
+    "notesParChoix": {
+      "La botánica": "La ciencia de las plantas: durante mucho tiempo incluyó a los hongos, que hoy forman un reino aparte, más cercano a los animales.",
+      "La bacteriología": "El estudio de las bacterias, microorganismos sin núcleo, muy distintos de los hongos.",
+      "La liquenología": "Rama de la micología dedicada a los líquenes, asociaciones de un hongo y un alga o cianobacteria: solo estudia parte de los hongos."
+    },
+    "explication": "Ligados durante mucho tiempo a la botánica, los hongos forman en realidad un reino propio, genéticamente más cercano a los animales que a las plantas.\n\nFuente: https://fr.wikipedia.org/wiki/Mycologie",
+    "astuce": "MICOlogía como MICOsis, la infección por hongos: del griego mykés, «hongo»."
+  },
+  {
+    "id": "bdc0634d-c534-419d-99ba-f5ff23eb8789",
+    "statut": "traduite",
+    "enonce": "¿Cómo hace la auxina que un tallo iluminado por un solo lado se curve hacia la luz?",
+    "reponse": "Va al lado en sombra, cuyas células se alargan más rápido",
+    "choix": [
+      "Va al lado en sombra, cuyas células se alargan más rápido",
+      "Va al lado en sombra, cuyas células dejan de alargarse",
+      "Va al lado iluminado, cuyas células se alargan más rápido",
+      "Va al lado iluminado, cuyas células dejan de alargarse"
+    ],
+    "notesParChoix": {
+      "Va al lado en sombra, cuyas células dejan de alargarse": "La auxina estimula el alargamiento de las células del tallo: el lado que la recibe crece más, no se detiene.",
+      "Va al lado iluminado, cuyas células se alargan más rápido": "Es al revés: la auxina abandona el lado iluminado; si se acumulara allí, el tallo se curvaría alejándose de la luz.",
+      "Va al lado iluminado, cuyas células dejan de alargarse": "La auxina no va hacia la luz y estimula el alargamiento en vez de frenarlo: crece el lado en sombra."
+    },
+    "explication": "La luz la captan sobre todo en el lado iluminado unos fotorreceptores, las fototropinas; la auxina se transporta entonces lateralmente hacia el lado oscuro mediante proteínas PIN, y ese lado, al crecer más, inclina el tallo hacia la luz.\n\nFuente: https://fr.wikipedia.org/wiki/Auxine",
+    "astuce": "AUXINA viene del griego auxein, crecer: se va a la sombra y allí hace CRECER el tallo."
+  },
+  {
+    "id": "10086f9e-492d-4ea3-87f1-e45f01f54d53",
+    "statut": "traduite",
+    "enonce": "En la doble hélice de ADN descrita por Watson y Crick, ¿con qué base se empareja siempre la adenina?",
+    "reponse": "La timina",
+    "choix": [
+      "La timina",
+      "La guanina",
+      "La citosina",
+      "El uracilo"
+    ],
+    "notesParChoix": {
+      "La guanina": "Se empareja siempre con la citosina, no con la adenina.",
+      "La citosina": "Se empareja con la guanina en el ADN; la adenina no se une a ella.",
+      "El uracilo": "Sustituye a la timina en el ARN (donde sí se une a la adenina), pero no existe en el ADN."
+    },
+    "explication": "La adenina se empareja siempre con la timina (2 puentes de hidrógeno) y la guanina con la citosina (3 puentes): el emparejamiento complementario que hace posible la replicación semiconservativa. Las reglas de Chargaff constatan que un ADN tiene tanta adenina como timina, y tanta guanina como citosina.\n\nFuente: https://fr.wikipedia.org/wiki/Paire_de_bases",
+    "astuce": "Letras rectas juntas, letras redondas juntas: A con T, G con C."
+  },
+  {
+    "id": "74d9812f-f261-4e44-a872-8b902b464400",
+    "statut": "traduite",
+    "enonce": "En el sistema ABO/Rh, ¿qué grupo sanguíneo se considera donante universal de glóbulos rojos?",
+    "reponse": "O-",
+    "choix": [
+      "O-",
+      "AB+",
+      "O+",
+      "AB-"
+    ],
+    "notesParChoix": {
+      "AB+": "Es el receptor universal (puede recibir de todos los grupos), no el donante universal.",
+      "O+": "Lleva el factor Rh positivo, que lo hace incompatible con receptores Rh negativos.",
+      "AB-": "Lleva los antígenos A y B, incompatibles con la mayoría de receptores que no sean AB."
+    },
+    "explication": "Los glóbulos rojos O- no llevan antígeno A, ni B, ni factor Rh, así que son compatibles con todos los receptores; en cambio, AB+ es el receptor universal.\n\nFuente: https://fr.wikipedia.org/wiki/Groupe_sanguin",
+    "astuce": "O- es un cero y un menos: cero antígeno A o B (en Alemania se escribe 0) y sin Rh."
+  },
+  {
+    "id": "75d08aa1-6946-4e5b-a902-195b48ff7102",
+    "statut": "traduite",
+    "enonce": "¿En qué sentido sintetiza la ADN polimerasa la nueva hebra de ADN durante la replicación?",
+    "reponse": "Siempre en sentido 5' a 3'",
+    "choix": [
+      "Siempre en sentido 5' a 3'",
+      "Siempre en sentido 3' a 5'",
+      "En cualquiera de los dos sentidos según la hebra",
+      "No sintetiza nada, solo lee la hebra molde"
+    ],
+    "notesParChoix": {
+      "Siempre en sentido 3' a 5'": "Es el sentido en que la ADN polimerasa lee la hebra molde, no en el que sintetiza la nueva.",
+      "En cualquiera de los dos sentidos según la hebra": "La síntesis va siempre en el mismo sentido (5' a 3'); lo que cambia es la orientación del molde, lo que impone una síntesis continua o discontinua.",
+      "No sintetiza nada, solo lee la hebra molde": "Inexacto; la ADN polimerasa es justamente la enzima que añade los nuevos nucleótidos de la hebra complementaria."
+    },
+    "explication": "Solo sabe añadir un nucleótido en el extremo 3' libre de la hebra en curso, y por eso lee el molde de 3' a 5': una hebra se copia de un tirón y la otra a trozos, los fragmentos de Okazaki.\n\nFuente: https://fr.wikipedia.org/wiki/ADN_polym%C3%A9rase",
+    "astuce": "Como una cuenta atrás: de 5 a 3, nunca al revés."
+  },
+  {
+    "id": "9c2837bd-392f-4219-b196-95d65e093dd1",
+    "statut": "traduite",
+    "enonce": "¿En cuántas partes (tagmas) se divide el cuerpo de un insecto?",
+    "reponse": "3 (cabeza, tórax, abdomen)",
+    "choix": [
+      "3 (cabeza, tórax, abdomen)",
+      "2 (cefalotórax, abdomen)",
+      "4 (cabeza, cuello, tórax, abdomen)",
+      "5 segmentos distintos"
+    ],
+    "notesParChoix": {
+      "2 (cefalotórax, abdomen)": "Describe el plan corporal de los arácnidos, con cabeza y tórax fusionados, no el de los insectos.",
+      "4 (cabeza, cuello, tórax, abdomen)": "Los insectos no tienen un tagma «cuello» distinto en esta división en tres partes.",
+      "5 segmentos distintos": "Sobrestima los tagmas; el plan corporal de un insecto solo tiene tres."
+    },
+    "explication": "El cuerpo de un insecto tiene tres tagmas: cabeza, tórax (con patas y alas) y abdomen, a diferencia de los arácnidos, cuya cabeza y tórax están fusionados en un cefalotórax.\n\nFuente: https://fr.wikipedia.org/wiki/Insecte",
+    "astuce": "En el insecto todo va de tres en tres: tres partes del cuerpo, tres pares de patas."
+  },
+  {
+    "id": "7c5783f3-2228-4f7c-b6f5-bcb1ab2685b5",
+    "statut": "traduite",
+    "enonce": "¿En qué año se anunció oficialmente la finalización del Proyecto Genoma Humano (Human Genome Project)?",
+    "reponse": "2003",
+    "choix": [
+      "2003",
+      "1996",
+      "1953",
+      "2010"
+    ],
+    "notesParChoix": {
+      "1996": "Es el año de la clonación de la oveja Dolly, sin relación con la secuenciación del genoma.",
+      "1953": "Es el año del descubrimiento de la doble hélice del ADN, no de la finalización del genoma.",
+      "2010": "La finalización ya se había anunciado siete años antes, en 2003."
+    },
+    "explication": "Anunciado el 14 de abril de 2003, este genoma llamado «completo» solo cubría en realidad un 92 % del ADN: la primera secuencia sin ningún hueco no se publicó hasta 2022, por el consorcio Telomere-to-Telomere.\n\nFuente: https://fr.wikipedia.org/wiki/Projet_Génome_humain",
+    "astuce": "El genoma humano celebra los 50 años de la doble hélice: 1953 + 50 = 2003."
+  },
+  {
+    "id": "1e4239b4-6bd6-4caf-9fde-122ef39c043f",
+    "statut": "traduite",
+    "enonce": "La drepanocitosis (anemia falciforme) resulta de una mutación puntual que afecta a ¿qué proteína?",
+    "reponse": "La hemoglobina de la sangre",
+    "choix": [
+      "La hemoglobina de la sangre",
+      "La queratina de la piel",
+      "La insulina pancreática",
+      "El colágeno de los huesos"
+    ],
+    "notesParChoix": {
+      "La queratina de la piel": "La queratina no interviene en la drepanocitosis, que afecta a la hemoglobina de los glóbulos rojos.",
+      "La insulina pancreática": "La insulina interviene en la diabetes, no en la drepanocitosis, que afecta a la hemoglobina.",
+      "El colágeno de los huesos": "El colágeno interviene en otras enfermedades genéticas, no en la drepanocitosis."
+    },
+    "explication": "La drepanocitosis se debe a una mutación puntual del gen HBB que sustituye un ácido glutámico por una valina en la cadena beta de la hemoglobina; esta hemoglobina anómala (HbS) se polimeriza y deforma los glóbulos rojos en forma de hoz cuando hay poco oxígeno.\n\nFuente: https://fr.wikipedia.org/wiki/Drépanocytose",
+    "astuce": "AnEMia y HEMoglobina, misma raíz griega haima, «sangre»: la hemoglobina es la mutada."
+  },
+  {
+    "id": "6350b43a-b997-47be-a867-b2c7d57a248e",
+    "statut": "traduite",
+    "enonce": "¿El páncreas es una glándula exocrina, endocrina o ambas?",
+    "reponse": "Ambas a la vez",
+    "choix": [
+      "Ambas a la vez",
+      "Solo exocrina",
+      "Solo endocrina",
+      "Ni una ni otra"
+    ],
+    "notesParChoix": {
+      "Solo exocrina": "Omite su función endocrina: la secreción de insulina y glucagón directamente a la sangre por los islotes de Langerhans.",
+      "Solo endocrina": "Omite su función exocrina: la producción del jugo pancreático que vierte en el duodeno.",
+      "Ni una ni otra": "Inexacto; el páncreas cumple, al contrario, dos funciones glandulares distintas."
+    },
+    "explication": "El páncreas produce el jugo pancreático (función exocrina, mediante los acinos) y segrega hormonas como la insulina y el glucagón directamente a la sangre (función endocrina, mediante los islotes de Langerhans). Una glándula así se llama anfícrina; su parte endocrina, sin embargo, es solo cerca del 1 % del órgano.\n\nFuente: https://fr.wikipedia.org/wiki/Pancréas",
+    "astuce": "PÁNcreas, «toda carne» en griego; recuerda PAN, «todo»: lo hace todo, exocrino Y endocrino."
+  },
+  {
+    "id": "1a3d3fca-39f2-4429-a141-a6f261e822bd",
+    "statut": "traduite",
+    "enonce": "El síndrome de Down se debe a un cromosoma de más ¿en qué par?",
+    "reponse": "El par 21 de cromosomas",
+    "choix": [
+      "El par 21 de cromosomas",
+      "El par de cromosomas sexuales (X o Y)",
+      "El par 13 de cromosomas",
+      "El primer par de cromosomas"
+    ],
+    "notesParChoix": {
+      "El par de cromosomas sexuales (X o Y)": "Una anomalía de los cromosomas sexuales da otros síndromes, como el de Klinefelter (XXY), no la trisomía 21.",
+      "El par 13 de cromosomas": "Existe una trisomía del cromosoma 13 (síndrome de Patau), pero es una enfermedad distinta y más rara.",
+      "El primer par de cromosomas": "Una trisomía del par más grande de cromosomas no es viable en el ser humano."
+    },
+    "explication": "El síndrome de Down, o trisomía 21, se caracteriza por tres copias del cromosoma 21 en vez de dos, es decir, en su forma más frecuente (cerca del 95 % de los casos), 47 cromosomas en total en lugar de 46.\n\nFuente: https://fr.wikipedia.org/wiki/Trisomie_21",
+    "astuce": "Día Mundial el 21/3: el 21 dice el par, el 3 dice la trisomía."
+  },
+  {
+    "id": "ab12fbb5-127f-4a16-94c3-bb7d70bd6e84",
+    "statut": "traduite",
+    "enonce": "Durante el blanqueamiento de los corales, ¿qué socios simbióticos expulsan los corales constructores de arrecifes?",
+    "reponse": "Las zooxantelas",
+    "choix": [
+      "Las zooxantelas",
+      "Bacterias fijadoras de nitrógeno",
+      "Los peces payaso",
+      "Las medusas"
+    ],
+    "notesParChoix": {
+      "Bacterias fijadoras de nitrógeno": "El blanqueamiento se debe específicamente a la pérdida de las zooxantelas, no de bacterias fijadoras de nitrógeno.",
+      "Los peces payaso": "Los peces payaso viven en simbiosis con las anémonas de mar, no en los tejidos del coral.",
+      "Las medusas": "Las medusas son cnidarios, primas de los corales, pero no viven en sus tejidos."
+    },
+    "explication": "Estas microalgas viven en los tejidos del coral: lo alimentan por fotosíntesis y le dan color. Ante un estrés (agua demasiado caliente, contaminación), el coral las expulsa y aparece su esqueleto calcáreo blanco; si el estrés dura, muere.\n\nFuente: https://fr.wikipedia.org/wiki/Corail",
+    "astuce": "ZooXANTEla significa «amarillo de los animales»: sin ese amarillo, el coral se blanquea."
+  },
+  {
+    "id": "add18077-a7bf-4151-a202-9265f9aa78e1",
+    "statut": "traduite",
+    "enonce": "¿Dónde se produce principalmente la adrenalina en el cuerpo?",
+    "reponse": "En la médula suprarrenal (parte interna)",
+    "choix": [
+      "En la médula suprarrenal (parte interna)",
+      "En la corteza suprarrenal (parte externa)",
+      "En la hipófisis",
+      "En la tiroides"
+    ],
+    "notesParChoix": {
+      "En la corteza suprarrenal (parte externa)": "Esa parte produce sobre todo cortisol y aldosterona, no adrenalina.",
+      "En la hipófisis": "Glándula endocrina cerebral que regula otras glándulas, pero no produce adrenalina.",
+      "En la tiroides": "Regula el metabolismo con las hormonas tiroideas, sin relación con la adrenalina."
+    },
+    "explication": "Corazón de la glándula suprarrenal, la médula suprarrenal segrega sobre todo adrenalina y algo de noradrenalina; la corteza que la rodea produce el cortisol y la aldosterona.\n\nFuente: https://fr.wikipedia.org/wiki/Glande_surrénale",
+    "astuce": "El CORTisol sale de la CORTeza; la adrenalina, de la MÉDULA suprarrenal."
+  },
+  {
+    "id": "77a79e10-8174-4485-974e-00a6fca6675e",
+    "statut": "traduite",
+    "enonce": "¿Qué tiene de particular la vena porta hepática respecto a la mayoría de las venas del cuerpo?",
+    "reponse": "Une dos redes capilares: la del intestino y la del hígado",
+    "choix": [
+      "Une dos redes capilares: la del intestino y la del hígado",
+      "Lleva la única sangre arterial que circula por una vena",
+      "Es la única vena del cuerpo que no tiene paredes",
+      "Une el corazón con los pulmones, como la arteria pulmonar"
+    ],
+    "notesParChoix": {
+      "Lleva la única sangre arterial que circula por una vena": "La vena porta lleva sangre venosa, procedente de los órganos digestivos, no sangre arterial.",
+      "Es la única vena del cuerpo que no tiene paredes": "Como toda vena, tiene pared; su particularidad es unir dos redes capilares, no carecer de ella.",
+      "Une el corazón con los pulmones, como la arteria pulmonar": "Es la descripción de la arteria pulmonar, un vaso totalmente distinto de la vena porta."
+    },
+    "explication": "Formada por la unión de las venas esplénica y mesentérica superior, la vena porta lleva la sangre rica en nutrientes del intestino, el páncreas y el bazo directamente al hígado para procesarla antes de volver a la circulación general.\n\nFuente: https://fr.wikipedia.org/wiki/Veine_porte",
+    "astuce": "La vena PORTA cruza la «puerta» del hígado: une los capilares del intestino con los del hígado."
+  },
+  {
+    "id": "2faca9ea-0539-4592-9798-1da55f56c94f",
+    "statut": "traduite",
+    "enonce": "¿Qué distingue químicamente los lípidos de membrana de las arqueas de los de bacterias y eucariotas?",
+    "reponse": "Enlaces éter en las arqueas; enlaces éster en los demás",
+    "choix": [
+      "Enlaces éter en las arqueas; enlaces éster en los demás",
+      "Solo las arqueas poseen una membrana lipídica",
+      "Las bacterias usan enlaces éter; las arqueas, enlaces éster",
+      "Los lípidos de las arqueas no contienen glicerol"
+    ],
+    "notesParChoix": {
+      "Solo las arqueas poseen una membrana lipídica": "Todas las células, arqueas, bacterias y eucariotas, tienen membrana lipídica.",
+      "Las bacterias usan enlaces éter; las arqueas, enlaces éster": "Es justo lo contrario de la realidad bioquímica de estos organismos.",
+      "Los lípidos de las arqueas no contienen glicerol": "Los lípidos de las arqueas sí contienen glicerol; difieren el enlace y las cadenas, isoprénicas."
+    },
+    "explication": "Las cadenas también difieren: alcoholes isoprénicos ramificados en lugar de ácidos grasos. Y algunas arqueas tienen una membrana en monocapa, mientras bacterias y eucariotas siempre tienen bicapa.\n\nFuente: https://fr.wikipedia.org/wiki/Archaea",
+    "astuce": "Como si las arqueas fueran ÉTERnas: sus lípidos se sujetan con enlaces éter."
+  },
+  {
+    "id": "65862375-32a5-485a-a913-9111b703ca8f",
+    "statut": "traduite",
+    "enonce": "¿Qué distingue el transporte activo de la difusión simple a través de una membrana celular?",
+    "reponse": "El activo gasta ATP para mover moléculas contra gradiente",
+    "choix": [
+      "El activo gasta ATP para mover moléculas contra gradiente",
+      "El transporte activo nunca usa energía; la difusión, sí",
+      "La difusión simple mueve moléculas contra su gradiente",
+      "La difusión simple requiere una proteína; el activo, no"
+    ],
+    "notesParChoix": {
+      "El transporte activo nunca usa energía; la difusión, sí": "Invierte la realidad: es el transporte activo el que gasta energía; la difusión es pasiva.",
+      "La difusión simple mueve moléculas contra su gradiente": "Es la definición del transporte activo; la difusión simple, al contrario, sigue el gradiente de concentración.",
+      "La difusión simple requiere una proteína; el activo, no": "Al revés: la difusión simple atraviesa directamente la bicapa lipídica, mientras que el transporte activo pasa por proteínas (bombas, transportadores)."
+    },
+    "explication": "La difusión simple es un movimiento pasivo: las moléculas van del medio más concentrado al menos concentrado, sin gastar energía. El transporte activo, en cambio, hace remontar el gradiente a iones o moléculas con energía que suele aportar el ATP, como en la bomba de sodio y potasio.\n\nFuente: https://fr.wikipedia.org/wiki/Transport_actif",
+    "astuce": "El transporte ACTIVO remonta su gradiente como un salmón la corriente: cuesta energía."
+  },
+  {
+    "id": "06883c6e-ed70-40e1-8d62-b161480de8ef",
+    "statut": "traduite",
+    "enonce": "¿Qué distingue a los monotremas (ornitorrinco, equidna) de todos los demás mamíferos?",
+    "reponse": "Son los únicos mamíferos que ponen huevos",
+    "choix": [
+      "Son los únicos mamíferos que ponen huevos",
+      "Son los únicos mamíferos totalmente sin pelo",
+      "Son los únicos mamíferos de sangre fría",
+      "Son los únicos mamíferos sin glándulas mamarias"
+    ],
+    "notesParChoix": {
+      "Son los únicos mamíferos totalmente sin pelo": "Inexacto; el ornitorrinco y el equidna están cubiertos de pelos o púas.",
+      "Son los únicos mamíferos de sangre fría": "Producen calor como los demás mamíferos, pero a una temperatura más baja (unos 32 °C) y menos estable: se habla de homeotermia imperfecta.",
+      "Son los únicos mamíferos sin glándulas mamarias": "Tienen glándulas mamarias (campos mamarios), simplemente sin pezones para mamar."
+    },
+    "explication": "Los monotremas ponen huevos telolecitos y luego amamantan a sus crías por campos mamarios sin pezones; además tienen una cloaca única que reúne las funciones digestiva, urinaria y reproductora, como reptiles y aves.\n\nFuente: https://fr.wikipedia.org/wiki/Monotremata",
+    "astuce": "MONOtrema, «un solo orificio», como las aves: por ese único orificio salen los huevos."
+  },
+  {
+    "id": "fb8214b5-94c5-484e-9ba6-27e836244e16",
+    "statut": "traduite",
+    "enonce": "¿Qué distingue principalmente, en la pared, a una bacteria Gram positiva de una Gram negativa?",
+    "reponse": "Las Gram+ tienen una capa de peptidoglicano mucho más gruesa",
+    "choix": [
+      "Las Gram+ tienen una capa de peptidoglicano mucho más gruesa",
+      "Las Gram- tienen una capa de peptidoglicano mucho más gruesa",
+      "Solo las bacterias Gram negativas tienen pared celular",
+      "Solo las Gram+ tienen membrana externa, no las Gram-"
+    ],
+    "notesParChoix": {
+      "Las Gram- tienen una capa de peptidoglicano mucho más gruesa": "Es al revés: las Gram positivas tienen la pared más rica en peptidoglicano.",
+      "Solo las bacterias Gram negativas tienen pared celular": "Los dos tipos de bacterias tienen pared celular, simplemente de distinta composición.",
+      "Solo las Gram+ tienen membrana externa, no las Gram-": "Es al revés: la membrana externa es propia de las Gram negativas."
+    },
+    "explication": "La pared de las bacterias Gram positivas tiene entre un 50 y un 90 % de peptidoglicano, que retiene el colorante violeta en la tinción de Gram; la de las Gram negativas solo contiene un 10 %, y además tienen una membrana externa.\n\nFuente: https://fr.wikipedia.org/wiki/Coloration_de_Gram",
+    "astuce": "Gram +: MÁS peptidoglicano, o sea, una pared mucho más gruesa."
+  },
+  {
+    "id": "c25f5a08-baea-4a6c-95cf-c8455b5fdd48",
+    "statut": "traduite",
+    "enonce": "¿Qué distingue estructuralmente la mayoría de las venas de las arterias?",
+    "reponse": "Las venas tienen válvulas antirretorno; las arterias, no",
+    "choix": [
+      "Las venas tienen válvulas antirretorno; las arterias, no",
+      "Las arterias tienen válvulas antirretorno; las venas, no",
+      "Las venas tienen paredes más gruesas y musculosas",
+      "Las venas tienen una sola túnica; las arterias, tres"
+    ],
+    "notesParChoix": {
+      "Las arterias tienen válvulas antirretorno; las venas, no": "Invierte la realidad anatómica: son las venas las que tienen válvulas.",
+      "Las venas tienen paredes más gruesas y musculosas": "Es al revés: las arterias tienen paredes más gruesas y elásticas para resistir la alta presión.",
+      "Las venas tienen una sola túnica; las arterias, tres": "Falso: venas y arterias tienen ambas una pared de tres túnicas (íntima, media y externa)."
+    },
+    "explication": "La sangre venosa circula a baja presión, a menudo contra la gravedad hacia el corazón; las válvulas impiden que retroceda, algo que las arterias no necesitan porque la alta presión mantiene el sentido de la circulación.\n\nFuente: https://fr.wikipedia.org/wiki/Veine",
+    "astuce": "Dos V que van juntas: las Venas tienen Válvulas; las arterias, no."
+  },
+  {
+    "id": "957aebf6-6fd2-415c-9214-a26fe9559e56",
+    "statut": "traduite",
+    "enonce": "¿Qué bioquímico desarrolló la reacción en cadena de la polimerasa (PCR), lo que le valió el Nobel de Química en 1993?",
+    "reponse": "Kary Mullis",
+    "choix": [
+      "Kary Mullis",
+      "James Watson",
+      "Francis Crick",
+      "Frederick Sanger"
+    ],
+    "notesParChoix": {
+      "James Watson": "Codescubridor de la estructura del ADN con Francis Crick, pero no inventor de la PCR.",
+      "Francis Crick": "Codescubridor de la estructura del ADN con James Watson, sin relación con la invención de la PCR.",
+      "Frederick Sanger": "Pionero de la secuenciación del ADN, doble ganador del Nobel, pero no inventor de la PCR."
+    },
+    "explication": "Kary Mullis desarrolló y popularizó la PCR, una técnica que permite amplificar rápidamente ADN en el laboratorio, lo que le valió el Nobel de Química en 1993.\n\nFuente: https://fr.wikipedia.org/wiki/Réaction_en_chaîne_par_polymérase",
+    "astuce": "Kary MULlis MULtiplica el ADN: su PCR lo copia en cadena."
+  },
+  {
+    "id": "53d00b6c-723a-4f43-b9f8-74021c8d5650",
+    "statut": "traduite",
+    "enonce": "¿Qué biólogo alemán formuló, junto con Matthias Schleiden, la teoría celular moderna en el siglo XIX, según la cual toda vida está compuesta de células?",
+    "reponse": "Theodor Schwann",
+    "choix": [
+      "Theodor Schwann",
+      "Rudolf Virchow",
+      "Ernst Haeckel",
+      "Robert Koch"
+    ],
+    "notesParChoix": {
+      "Rudolf Virchow": "Completó la teoría más tarde: toda célula nace de otra célula («omnis cellula e cellula»). No la formuló con Schleiden.",
+      "Ernst Haeckel": "Biólogo darwinista, contribuyó a introducir la palabra «ecología»; la teoría celular no es suya.",
+      "Robert Koch": "Médico, descubridor del bacilo de la tuberculosis que lleva su nombre y uno de los fundadores de la bacteriología, no de la teoría celular."
+    },
+    "explication": "Esta teoría, uno de los pilares de la biología moderna, la completará más tarde Rudolf Virchow con el principio de que toda célula procede de otra célula.\n\nFuente: https://fr.wikipedia.org/wiki/Theodor_Schwann",
+    "astuce": "SCHleiden y SCHwann: la teoría celular es cosa de un dúo en SCH."
+  },
+  {
+    "id": "63d93370-b4f7-403d-b071-b2bdeba03064",
+    "statut": "traduite",
+    "enonce": "¿Qué filo del reino animal, que agrupa insectos, arácnidos y crustáceos, tiene más especies descritas?",
+    "reponse": "Los artrópodos",
+    "choix": [
+      "Los artrópodos",
+      "Los moluscos",
+      "Los vertebrados",
+      "Los anélidos"
+    ],
+    "notesParChoix": {
+      "Los moluscos": "Segundo filo animal por número de especies (más de 117 000: caracoles, mejillones, pulpos…), muy por detrás de los artrópodos.",
+      "Los vertebrados": "Animales con columna vertebral: un subfilo de los cordados, con algo más de 70 000 especies descritas.",
+      "Los anélidos": "Filo de los gusanos segmentados (lombrices, sanguijuelas): anillos, pero sin patas articuladas."
+    },
+    "explication": "Con más de un millón de especies descritas, la mayoría insectos, los artrópodos representan por sí solos más del 80 % de todas las especies animales conocidas en la Tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Arthropoda",
+    "astuce": "ARTRÓpodo como ARTROsis: arthron, articulación, y pous, pie. Patas articuladas."
+  },
+  {
+    "id": "89c7a4e2-e535-41eb-a486-02c67610cc6f",
+    "statut": "traduite",
+    "enonce": "¿Qué órgano filtra la sangre y produce la orina en el ser humano?",
+    "reponse": "El riñón",
+    "choix": [
+      "El riñón",
+      "El hígado",
+      "El bazo",
+      "El páncreas"
+    ],
+    "notesParChoix": {
+      "El hígado": "También depura la sangre, pero no produce orina.",
+      "El bazo": "Interviene en la inmunidad y la renovación de las células sanguíneas, no en la orina.",
+      "El páncreas": "Glándula digestiva y hormonal: produce el jugo pancreático y la insulina."
+    },
+    "explication": "Los dos riñones filtran entre ambos unos 180 litros de plasma al día, reabsorbiendo el agua y los nutrientes útiles para eliminar solo los desechos en forma de orina: al final, apenas 1 o 2 litros.\n\nFuente: https://fr.wikipedia.org/wiki/Rein",
+    "astuce": "El RIÑÓN aclara la sangre, y el agua del aclarado sale como orina."
+  },
+  {
+    "id": "0d668aab-5019-4362-93c5-edae585b2a94",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el coeficiente de sedimentación del ribosoma bacteriano, comparado con el del ribosoma eucariota (80S)?",
+    "reponse": "70S",
+    "choix": [
+      "70S",
+      "80S, como en los eucariotas",
+      "60S",
+      "50S"
+    ],
+    "notesParChoix": {
+      "80S, como en los eucariotas": "Es el coeficiente del ribosoma eucariota; el de las bacterias es menor.",
+      "60S": "Es la subunidad grande del ribosoma eucariota, no un ribosoma bacteriano entero.",
+      "50S": "Es el de la subunidad grande sola, no el del ribosoma entero."
+    },
+    "explication": "El ribosoma procariota (bacteriano) tiene un coeficiente de sedimentación de 70S, frente a 80S en los eucariotas; algunos antibióticos aprovechan la diferencia y bloquean los ribosomas 70S de las bacterias sin afectar a los 80S de nuestras células. Sus dos subunidades, 50S y 30S, no suman 80: los coeficientes de sedimentación no se suman.\n\nFuente: https://fr.wikipedia.org/wiki/Ribosome",
+    "astuce": "Los cloroplastos, antiguas bacterias, conservan ribosomas 70S: la huella de su origen."
+  }
+]

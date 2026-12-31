@@ -1,0 +1,829 @@
+[
+  {
+    "id": "208a8a78-bfd8-4578-bf62-4c7f61c6ab52",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el isótopo del hidrógeno cuyo núcleo tiene un protón y un neutrón?",
+    "reponse": "El deuterio",
+    "choix": [
+      "El deuterio",
+      "El tritio",
+      "El protio",
+      "El helio 3"
+    ],
+    "notesParChoix": {
+      "El tritio": "Un protón y dos neutrones: es el isótopo radiactivo del hidrógeno.",
+      "El protio": "Un protón y ningún neutrón: es el hidrógeno común, con mucho el más abundante.",
+      "El helio 3": "Dos protones y un neutrón: ya no es hidrógeno, sino helio."
+    },
+    "explication": "Descubierto por Harold Urey, que lo publicó en 1932 y recibió por ello el Premio Nobel de Química en 1934, el deuterio forma el «agua pesada». En el agua de mar hay cerca de un átomo por cada 6 400 átomos de hidrógeno.\n\nFuente: https://fr.wikipedia.org/wiki/Deut%C3%A9rium ; https://www.nobelprize.org/prizes/chemistry/1934/summary/",
+    "astuce": "DEUTerio viene del griego deúteros, «segundo»: dos partículas en el núcleo, protón y neutrón."
+  },
+  {
+    "id": "11e755c0-20fa-4349-8f55-6e0ff8e76212",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman dos átomos del mismo elemento químico con distinto número de neutrones?",
+    "reponse": "Isótopos",
+    "choix": [
+      "Isótopos",
+      "Isómeros",
+      "Iones",
+      "Alótropos"
+    ],
+    "notesParChoix": null,
+    "explication": "El carbono 12 y el carbono 14 son dos isótopos del carbono: tienen prácticamente las mismas propiedades químicas, pero el carbono 14, radiactivo, permite datar materiales orgánicos antiguos.\n\nFuente: https://fr.wikipedia.org/wiki/Isotope",
+    "astuce": "Isótopo significa «en el mismo lugar» en griego: misma casilla de la tabla, mismo elemento."
+  },
+  {
+    "id": "32c3074d-0ca2-4d95-a58e-bd832c4a412c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la capa atmosférica, nombrada por las moléculas O3 que concentra, que protege la Tierra de los rayos ultravioleta?",
+    "reponse": "La capa de ozono",
+    "choix": [
+      "La capa de ozono",
+      "La estratosfera",
+      "La ionosfera",
+      "La troposfera"
+    ],
+    "notesParChoix": {
+      "La estratosfera": "Segunda capa de la atmósfera: alberga la capa de ozono, pero allí el ozono es solo un gas muy diluido, a unas pocas millonésimas del aire.",
+      "La ionosfera": "Alta atmósfera, entre unos 60 y 1 000 km de altitud, con gases parcialmente ionizados; refleja ondas de radio. El ozono protector está más abajo.",
+      "La troposfera": "Capa más baja de la atmósfera, hasta 8 a 15 km de altitud; el ozono que se forma en ella es un contaminante, no un escudo."
+    },
+    "explication": "Situada en la estratosfera, esta capa absorbe la mayor parte de los rayos ultravioleta nocivos del Sol; su destrucción parcial por los CFC en los años ochenta llevó al Protocolo de Montreal.\n\nFuente: https://fr.wikipedia.org/wiki/Couche_d%27ozone",
+    "astuce": "OZONO, como «O-zona»: la zona de las moléculas O3, que filtra los UV."
+  },
+  {
+    "id": "98a4e94d-bcce-4efd-9ebf-ad7348bef52e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la descomposición química de una sustancia por efecto de una corriente eléctrica?",
+    "reponse": "La electrólisis",
+    "choix": [
+      "La electrólisis",
+      "La destilación",
+      "La cromatografía",
+      "La cristalización"
+    ],
+    "notesParChoix": {
+      "La destilación": "Separa los líquidos de una mezcla por ebullición y condensación: actúa el calor, no la corriente.",
+      "La cromatografía": "Separa las sustancias de una mezcla según cómo migran en un soporte, sin corriente ni descomposición.",
+      "La cristalización": "Paso de una sustancia a sólido cristalino ordenado, sin descomponerla."
+    },
+    "explication": "Este proceso permite, entre otras cosas, producir hidrógeno y oxígeno a partir del agua o extraer aluminio de su mineral.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89lectrolyse",
+    "astuce": "ELECTRO-LISIS: electricidad + lýsis, «disolución» en griego: la corriente que deshace la materia."
+  },
+  {
+    "id": "a21b5d48-1098-4147-b730-f6bb448339ab",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la familia de elementos químicos muy poco reactivos que incluye el helio, el neón y el argón?",
+    "reponse": "Los gases nobles",
+    "choix": [
+      "Los gases nobles",
+      "Los halógenos",
+      "Los metales alcalinos",
+      "Los metaloides"
+    ],
+    "notesParChoix": {
+      "Los halógenos": "Grupo 17 (flúor, cloro, bromo, yodo): elementos, al contrario, muy reactivos.",
+      "Los metales alcalinos": "Grupo 1 (litio, sodio, potasio...): tan reactivos que se conservan en aceite, lejos del aire.",
+      "Los metaloides": "Elementos con propiedades intermedias entre metales y no metales, como el boro o el silicio."
+    },
+    "explication": "Su capa electrónica externa, ya completa, los hace químicamente casi inertes. También se los llama «gases raros», un nombre impropio: el argón forma cerca del 1 % de la atmósfera.\n\nFuente: https://fr.wikipedia.org/wiki/Gaz_noble",
+    "astuce": "NOBLES como el oro, el metal noble: gases demasiado orgullosos para unirse a otros."
+  },
+  {
+    "id": "db82f854-65cc-4968-a0a2-44b90ccd1f24",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el enlace químico formado al compartir dos átomos uno o varios pares de electrones?",
+    "reponse": "El enlace covalente",
+    "choix": [
+      "El enlace covalente",
+      "El enlace iónico",
+      "El enlace metálico",
+      "El enlace de hidrógeno"
+    ],
+    "notesParChoix": null,
+    "explication": "Este enlace, típico de moléculas como el agua (H2O) o el metano (CH4), también puede ser doble o triple: entonces los dos átomos comparten dos o tres pares de electrones.\n\nFuente: https://fr.wikipedia.org/wiki/Liaison_covalente",
+    "astuce": "COvalente, con el CO- de COmpartir: los átomos comparten sus electrones."
+  },
+  {
+    "id": "40f4ca2a-7c65-4851-ae3d-565e15183295",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la reacción química entre una grasa y una base fuerte que produce jabón y glicerina?",
+    "reponse": "La saponificación",
+    "choix": [
+      "La saponificación",
+      "La esterificación",
+      "La hidrogenación",
+      "La polimerización"
+    ],
+    "notesParChoix": {
+      "La esterificación": "Forma un éster a partir de un ácido y un alcohol: su inverso exacto es la hidrólisis ácida del éster.",
+      "La hidrogenación": "Fija hidrógeno en los aceites para volverlos sólidos, como en algunas margarinas: no da jabón ni glicerina.",
+      "La polimerización": "Es la reacción que ensambla monómeros en una cadena, sin relación con el jabón."
+    },
+    "explication": "La saponificación es la reacción entre un éster de ácido graso (una grasa) y una base fuerte como la sosa, que produce un jabón (sal de ácido graso) y glicerina.\n\nFuente: https://fr.wikipedia.org/wiki/Saponification ; https://en.wikipedia.org/wiki/Ester_hydrolysis",
+    "astuce": "SAPOnificación, del latín sapo, «jabón»: la reacción que hace el jabón."
+  },
+  {
+    "id": "860abab1-b7bd-49b3-b425-970a59ec9b49",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el cambio de estado directo de un sólido a gas, sin pasar por líquido?",
+    "reponse": "La sublimación",
+    "choix": [
+      "La sublimación",
+      "La condensación",
+      "La fusión",
+      "La deposición"
+    ],
+    "notesParChoix": {
+      "La condensación": "El camino inverso: de gas a un estado condensado, líquido o sólido, como el vaho en un espejo.",
+      "La fusión": "De sólido a líquido: justo la etapa que la sublimación se salta.",
+      "La deposición": "El inverso exacto: de gas directamente a sólido, como la escarcha."
+    },
+    "explication": "El hielo seco (CO2 sólido) y la naftalina se subliman así a temperatura ambiente y presión atmosférica normal.\n\nFuente: https://fr.wikipedia.org/wiki/Sublimation_(physique)",
+    "astuce": "SUBLIMación, del latín sublimare, «elevar»: el sólido se eleva directo en forma de vapor."
+  },
+  {
+    "id": "43f4d823-7a62-486e-a162-f1086063887e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el paso de líquido a gas que ocurre en la superficie de un líquido, a cualquier temperatura?",
+    "reponse": "La evaporación",
+    "choix": [
+      "La evaporación",
+      "La ebullición",
+      "La sublimación",
+      "La condensación"
+    ],
+    "notesParChoix": {
+      "La ebullición": "Ocurre en toda la masa del líquido, con burbujas, a una temperatura fija para cada presión (100 °C para el agua a presión atmosférica normal).",
+      "La sublimación": "Paso directo de sólido a gas sin pasar por líquido, como el hielo seco.",
+      "La condensación": "El paso inverso: de gas a un estado condensado, líquido (también se dice licuefacción) o sólido, como el vaho en un espejo frío."
+    },
+    "explication": "A diferencia de la ebullición, que se da en toda la masa del líquido a una temperatura precisa, la evaporación solo ocurre en la superficie y puede darse a cualquier temperatura, incluso fría.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89vaporation",
+    "astuce": "La ropa se seca en el tendedero sin hervir nunca: es la evaporación."
+  },
+  {
+    "id": "2581222f-7b66-4728-883c-95f955d867b2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno químico por el que el hierro, en contacto con el aire húmedo, se convierte en herrumbre?",
+    "reponse": "La corrosión",
+    "choix": [
+      "La corrosión",
+      "La fermentación",
+      "La combustión",
+      "La sublimación"
+    ],
+    "notesParChoix": null,
+    "explication": "La corrosión del hierro resulta de una reacción de oxidorreducción con el oxígeno y el agua que forma óxido de hierro hidratado; a diferencia del óxido de aluminio, la herrumbre se descascarilla y no protege el metal.\n\nFuente: https://fr.wikipedia.org/wiki/Corrosion",
+    "astuce": "Corrosión viene del latín corrodere, «roer»: la herrumbre ROE el hierro."
+  },
+  {
+    "id": "f503595e-db4f-4f54-8caf-474af01c97d7",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una especie química que, como el agua, puede comportarse unas veces como ácido y otras como base?",
+    "reponse": "Un anfolito",
+    "choix": [
+      "Un anfolito",
+      "Una disolución tampón",
+      "Un indicador de color",
+      "Un catalizador"
+    ],
+    "notesParChoix": {
+      "Una disolución tampón": "Es una mezcla, no una especie: mantiene el pH casi constante al añadir un poco de ácido o base.",
+      "Un indicador de color": "Es un par de dos especies, una ácida y otra básica, de colores distintos: indica el pH.",
+      "Un catalizador": "Acelera una reacción sin consumirse, sin relación con el carácter ácido o básico."
+    },
+    "explication": "Una molécula de agua puede ceder un protón H⁺ y actuar como ácido, o captar uno y actuar como base; dos moléculas de agua incluso se intercambian uno: es la autoprotólisis, 2 H₂O ⇌ H₃O⁺ + HO⁻. Una especie así se llama anfótera.\n\nFuente: https://fr.wikipedia.org/wiki/Ampholyte",
+    "astuce": "ANFOlito, del griego amphís, «a ambos lados»: ácido por un lado, base por el otro."
+  },
+  {
+    "id": "6fdb85a3-827a-4462-902b-9ebe4143281e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se denomina la disposición cristalina del cloruro de sodio, donde cada ion está rodeado de seis iones de carga opuesta en octaedro?",
+    "reponse": "Cúbica centrada en las caras",
+    "choix": [
+      "Cúbica centrada en las caras",
+      "Hexagonal compacta",
+      "Cúbica centrada en el cuerpo",
+      "En cadena lineal"
+    ],
+    "notesParChoix": {
+      "Hexagonal compacta": "Es más bien la estructura de metales como el magnesio o el cinc, no la del NaCl.",
+      "Cúbica centrada en el cuerpo": "Un ion en el centro de un cubo tiene ocho vecinos en los vértices: es la disposición del cloruro de cesio, no la de la sal.",
+      "En cadena lineal": "No es la estructura tridimensional real del cristal de NaCl."
+    },
+    "explication": "El cloruro de sodio forma dos subredes cúbicas centradas en las caras entrelazadas, con coordinación 6:6 entre iones sodio y cloruro.\n\nFuente: https://fr.wikipedia.org/wiki/Chlorure_de_sodium",
+    "astuce": "Seis vecinos, como las seis CARAS de un cubo: la sal es cúbica centrada en las CARAS."
+  },
+  {
+    "id": "6a0611f0-a6ec-436f-ba53-aba430e5e779",
+    "statut": "traduite",
+    "enonce": "Davy, Gay-Lussac y Thénard aislaron boro impuro ya en 1808: ¿qué químico sueco lo identificó como elemento químico en 1824?",
+    "reponse": "Jöns Jacob Berzelius",
+    "choix": [
+      "Jöns Jacob Berzelius",
+      "Anders Gustaf Ekeberg",
+      "Axel Fredrik Cronstedt",
+      "Carl Wilhelm Scheele"
+    ],
+    "notesParChoix": {
+      "Anders Gustaf Ekeberg": "Químico sueco, descubridor del tantalio en 1802; murió en 1813 y no conoció la identificación del boro.",
+      "Axel Fredrik Cronstedt": "Cronstedt descubrió el níquel en 1751, más de setenta años antes de que Berzelius identificara el boro.",
+      "Carl Wilhelm Scheele": "Scheele, otro químico sueco, descubrió el oxígeno y el cloro, pero no el boro."
+    },
+    "explication": "El boro obtenido en 1808 solo tenía un 50 % de pureza; la primera muestra de boro puro no se logró hasta 1909, gracias al químico estadounidense Ezekiel Weintraub.\n\nFuente: https://fr.wikipedia.org/wiki/Bore",
+    "astuce": "B de Boro y de Berzelius, quien propuso los símbolos químicos que aún usamos."
+  },
+  {
+    "id": "e6456da2-c461-4ed9-9f0a-7a6968aede67",
+    "statut": "traduite",
+    "enonce": "Desde 1982, la IUPAC define las condiciones normales de los gases a 0 °C y 100 kPa, en vez de 1 atm: ¿cuál es entonces el volumen molar de un gas ideal?",
+    "reponse": "22,7 L/mol",
+    "choix": [
+      "22,7 L/mol",
+      "22,4 L/mol",
+      "24,5 L/mol",
+      "20,0 L/mol"
+    ],
+    "notesParChoix": {
+      "22,4 L/mol": "Este valor corresponde a la antigua definición, con una presión de referencia de 1 atm (101 325 Pa), abandonada por la IUPAC en 1982.",
+      "24,5 L/mol": "Es el volumen molar a 25 °C y 1 atm (101,3 kPa), una convención de temperatura ambiente, no las condiciones normales a 0 °C.",
+      "20,0 L/mol": "Este valor no corresponde a ninguna convención estándar de volumen molar de un gas ideal."
+    },
+    "explication": "El cálculo V = RT/P a 273,15 K y 100 kPa da 22,71 L/mol, valor que el NIST publica entre las constantes CODATA. Sin embargo, las «condiciones normales» sin más precisión aún suelen referirse a 0 °C y 1 atm, de ahí los 22,4 L/mol de los manuales.\n\nFuente: https://fr.wikipedia.org/wiki/Conditions_normales_de_température_et_de_pression",
+    "astuce": "Un poco menos de presión, un poco más de volumen: a 100 kPa, los 22,4 L/mol pasan a 22,7."
+  },
+  {
+    "id": "c8db0127-022a-4cae-a737-b919be0b63dd",
+    "statut": "traduite",
+    "enonce": "Desde que se fijó por convención, ¿cuál es el valor exacto del número de Avogadro?",
+    "reponse": "6,022 140 76 × 10²³",
+    "choix": [
+      "6,022 140 76 × 10²³",
+      "6,022 140 76 × 10²²",
+      "6,022 140 76 × 10²⁴",
+      "1,380 649 × 10²³"
+    ],
+    "notesParChoix": {
+      "6,022 140 76 × 10²²": "Las cifras correctas, pero una potencia de diez demasiado pequeña: debe ser 10²³.",
+      "6,022 140 76 × 10²⁴": "Las cifras correctas, pero una potencia de diez demasiado grande: debe ser 10²³.",
+      "1,380 649 × 10²³": "Son las cifras de la constante de Boltzmann, fijada en 1,380 649 × 10⁻²³ J/K."
+    },
+    "explication": "Antes se definía como el número de átomos contenidos en 12 gramos de carbono 12, y por tanto se medía; ahora está fijado exactamente, en mol⁻¹, y es él quien define el mol.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_d%27Avogadro",
+    "astuce": "Día del mol: el 23 de octubre (10/23), de 6:02 a 18:02, por 6,02 × 10²³."
+  },
+  {
+    "id": "0d9f35d7-03a3-4720-97a2-4f543b6d2510",
+    "statut": "traduite",
+    "enonce": "¿Por sus trabajos sobre la síntesis de qué familias de moléculas recibió Emil Fischer el Premio Nobel de Química de 1902?",
+    "reponse": "Los azúcares y las purinas",
+    "choix": [
+      "Los azúcares y las purinas",
+      "Los ácidos grasos y los esteroides",
+      "Los alcaloides y los terpenos",
+      "Los polímeros y las resinas"
+    ],
+    "notesParChoix": {
+      "Los ácidos grasos y los esteroides": "No es el tema premiado con el Nobel de Fischer en 1902.",
+      "Los alcaloides y los terpenos": "No es el campo que le valió el Nobel a Fischer.",
+      "Los polímeros y las resinas": "La química de polímeros se desarrolló sobre todo en el siglo XX, después de Fischer."
+    },
+    "explication": "Fischer recibió el Nobel de Química de 1902 por sus trabajos sobre la síntesis de los hidratos de carbono (azúcares) y las purinas (adenina, xantina, cafeína, ácido úrico).\n\nFuente: https://fr.wikipedia.org/wiki/Emil_Fischer",
+    "astuce": "Fischer es azúcar y café: los azúcares, y las purinas de la cafeína."
+  },
+  {
+    "id": "2395f88c-ea4d-4c69-977b-11cd92cc3548",
+    "statut": "traduite",
+    "enonce": "En 1848, ¿qué científico separó a mano dos formas cristalinas del tartrato, imágenes especulares entre sí, sentando las bases de la quiralidad molecular?",
+    "reponse": "Louis Pasteur",
+    "choix": [
+      "Louis Pasteur",
+      "Justus von Liebig",
+      "August Kekulé",
+      "Jacobus van 't Hoff"
+    ],
+    "notesParChoix": {
+      "Justus von Liebig": "Es conocido por sus trabajos en química agrícola, no por la quiralidad molecular.",
+      "August Kekulé": "Propuso la estructura cíclica del benceno en 1865, después de los trabajos de Pasteur.",
+      "Jacobus van 't Hoff": "Profundizó la estereoquímica tridimensional en los años 1870, después de Pasteur."
+    },
+    "explication": "En 1848, Pasteur separó a mano dos formas cristalinas del tartrato, una levógira y otra dextrógira, y dedujo que la asimetría del cristal reflejaba una asimetría interna de la molécula, fundando así la estereoquímica. La palabra «quiralidad» viene del griego kheír, «mano»: como nuestras dos manos, las dos formas son imágenes especulares.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_Pasteur",
+    "astuce": "El TÁRTARO de las cubas de vino da el tartrato, y el vino es cosa de PASTEUR."
+  },
+  {
+    "id": "21787ce4-81c4-4532-a930-bf7a1b857e4d",
+    "statut": "traduite",
+    "enonce": "¿En qué año aisló Humphry Davy el sodio y el potasio por electrólisis?",
+    "reponse": "1807",
+    "choix": [
+      "1807",
+      "1774",
+      "1898",
+      "1932"
+    ],
+    "notesParChoix": {
+      "1774": "Es el año del descubrimiento del oxígeno por Priestley.",
+      "1898": "Es el año del descubrimiento del radio y el polonio por los Curie.",
+      "1932": "Es el año del descubrimiento del neutrón por Chadwick."
+    },
+    "explication": "Humphry Davy aisló por electrólisis el potasio, sacado de la potasa, y el sodio, sacado de la sosa, en 1807, y luego, en 1808, el bario, el estroncio, el calcio y el magnesio.\n\nFuente: https://fr.wikipedia.org/wiki/Humphry_Davy",
+    "astuce": "La pila de Volta es de 1800: ya en 1807 Davy la usa para aislar sodio y potasio."
+  },
+  {
+    "id": "6969f790-b0dd-4126-b289-995262d5a810",
+    "statut": "traduite",
+    "enonce": "¿En qué año aisló Joseph Priestley el oxígeno calentando óxido de mercurio con luz solar concentrada?",
+    "reponse": "1774",
+    "choix": [
+      "1774",
+      "1786",
+      "1798",
+      "1804"
+    ],
+    "notesParChoix": {
+      "1786": "Año en que termina de publicar sus «Experiments and Observations on Different Kinds of Air» (1774-1786).",
+      "1798": "Priestley vivía entonces en Pensilvania, adonde emigró en 1794.",
+      "1804": "Año de la muerte de Priestley, en Pensilvania."
+    },
+    "explication": "En agosto de 1774, Joseph Priestley aisló un «aire» desconocido, el oxígeno, que describió como mejor que el aire común para respirar y arder.\n\nFuente: https://fr.wikipedia.org/wiki/Joseph_Priestley",
+    "astuce": "1774: el oxígeno de Priestley llega dos años antes de la independencia de EE. UU. (1776)."
+  },
+  {
+    "id": "5e262de6-ebe6-4a0b-be11-430307e15eba",
+    "statut": "traduite",
+    "enonce": "¿En qué año descubrió la química francesa Marguerite Perey el francio?",
+    "reponse": "1939",
+    "choix": [
+      "1939",
+      "1898",
+      "1921",
+      "1952"
+    ],
+    "notesParChoix": {
+      "1898": "Es el año del descubrimiento del radio y el polonio por el matrimonio Curie.",
+      "1921": "Es el año del Nobel de Química de Frederick Soddy por sus trabajos sobre los isótopos.",
+      "1952": "Año del einsteinio, elemento artificial hallado en los restos de la primera bomba H estadounidense; el francio, en cambio, existe en la naturaleza."
+    },
+    "explication": "En 1939, en el Instituto del Radio, Marguerite Perey identificó el elemento 87 al purificar una muestra de actinio. Más tarde lo llamó francio por su país (nombre adoptado en 1949): es el último elemento descubierto en la naturaleza.\n\nFuente: https://fr.wikipedia.org/wiki/Marguerite_Perey",
+    "astuce": "1939, en vísperas de la guerra: Marguerite Perey descubre el francio."
+  },
+  {
+    "id": "9293d743-cf34-41d2-a854-f6d86cc4fa9a",
+    "statut": "traduite",
+    "enonce": "¿En qué año se publicó la ecuación que relaciona la velocidad de una reacción química con la temperatura y la energía de activación?",
+    "reponse": "1889",
+    "choix": [
+      "1889",
+      "1903",
+      "1896",
+      "1913"
+    ],
+    "notesParChoix": {
+      "1903": "Catorce años demasiado tarde.",
+      "1896": "Siete años demasiado tarde: la ecuación es de 1889.",
+      "1913": "Veinticuatro años demasiado tarde."
+    },
+    "explication": "Svante Arrhenius propuso en 1889 la ecuación que lleva su nombre, que describe cómo la velocidad de una reacción química aumenta con la temperatura en función de la energía de activación.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_d%27Arrhenius",
+    "astuce": "La ley de Arrhenius tiene la edad de la torre Eiffel: 1889."
+  },
+  {
+    "id": "05770092-4e40-49af-8d95-a4372571be9d",
+    "statut": "traduite",
+    "enonce": "Fritz Haber recibió el Nobel de Química de 1918 por la síntesis del amoníaco, polémico por su papel en la Primera Guerra Mundial. ¿Qué ayudó a desarrollar?",
+    "reponse": "Las armas químicas",
+    "choix": [
+      "Las armas químicas",
+      "Los explosivos nitrados",
+      "Los combustibles sintéticos",
+      "Las municiones perforantes"
+    ],
+    "notesParChoix": {
+      "Los explosivos nitrados": "El proceso Haber-Bosch permitió indirectamente producirlos, pero la polémica personal se centra en los gases de combate.",
+      "Los combustibles sintéticos": "No es el papel histórico atribuido a Haber.",
+      "Las municiones perforantes": "No es el papel histórico atribuido a Haber."
+    },
+    "explication": "Haber supervisó en 1915 el primer ataque con gas cloro del ejército alemán en Ypres, lo que le valió el apodo de «padre del arma química»; la ceremonia del Nobel de 1920 en la que recibió el premio se celebró entre las protestas de los Aliados.\n\nFuente: https://fr.wikipedia.org/wiki/Fritz_Haber",
+    "astuce": "Haber, Nobel de QUÍMICA y padre del arma QUÍMICA: abonar campos y gasear trincheras."
+  },
+  {
+    "id": "a8839bbf-6b9e-4072-91b0-f6424b130559",
+    "statut": "traduite",
+    "enonce": "Aislado en 2004 por Andre Geim y Konstantin Novoselov, el grafeno (una lámina de carbono de un átomo de grosor) les valió un Nobel en 2010. ¿En qué disciplina se concedió?",
+    "reponse": "La física",
+    "choix": [
+      "La física",
+      "La química",
+      "La fisiología o medicina",
+      "Las ciencias económicas"
+    ],
+    "notesParChoix": {
+      "La química": "A diferencia del fullereno (Nobel de Química de 1996), el grafeno se distinguió con un Nobel de Física, no de Química.",
+      "La fisiología o medicina": "El grafeno no ha recibido ningún Nobel de Medicina; su hallazgo se premió con el Nobel de Física de 2010.",
+      "Las ciencias económicas": "El «Nobel de Economía», premio del Banco de Suecia, reconoce a economistas: nada que ver con un material."
+    },
+    "explication": "El grupo de Andre Geim lo obtuvo en el departamento de física de la Universidad de Mánchester, arrancando al grafito capas cada vez más finas con cinta adhesiva: el premio reconoce esos experimentos, no un descubrimiento químico.\n\nFuente: https://fr.wikipedia.org/wiki/Graphène",
+    "astuce": "Geim hizo levitar una rana: Ig Nobel de FÍSICA en 2000, y diez años después, el Nobel de verdad."
+  },
+  {
+    "id": "4bbabae2-0a84-4fde-96bc-2b115f63967e",
+    "statut": "traduite",
+    "enonce": "Además del hierro, ¿qué otros dos elementos químicos comunes son ferromagnéticos a temperatura ambiente?",
+    "reponse": "El cobalto y el níquel",
+    "choix": [
+      "El cobalto y el níquel",
+      "El cobre y el cinc",
+      "El aluminio y el titanio",
+      "El plomo y el estaño"
+    ],
+    "notesParChoix": {
+      "El cobre y el cinc": "Ambos diamagnéticos: un imán los repele muy débilmente en lugar de atraerlos.",
+      "El aluminio y el titanio": "Estos metales son paramagnéticos, no ferromagnéticos.",
+      "El plomo y el estaño": "El plomo es diamagnético y el estaño blanco débilmente paramagnético: ninguno es ferromagnético."
+    },
+    "explication": "El hierro, el cobalto y el níquel, y la mayoría de sus aleaciones, son ferromagnéticos a temperatura ambiente; el gadolinio, una tierra rara, solo lo es por debajo de unos 20 °C.\n\nFuente: https://fr.wikipedia.org/wiki/Ferromagn%C3%A9tisme",
+    "astuce": "Hierro, cobalto y níquel van seguidos en la tabla (26, 27, 28): el trío que se pega al imán."
+  },
+  {
+    "id": "26ea5ee4-6ee9-46ea-91d3-7ea57ec9fefe",
+    "statut": "traduite",
+    "enonce": "Paul Sabatier compartió el Nobel de Química de 1912 con Victor Grignard por un método para hidrogenar compuestos orgánicos. ¿En presencia de qué?",
+    "reponse": "Metales finamente divididos",
+    "choix": [
+      "Metales finamente divididos",
+      "Ácidos fuertes concentrados",
+      "Rayos ultravioleta",
+      "Sales fundidas"
+    ],
+    "notesParChoix": {
+      "Ácidos fuertes concentrados": "Los ácidos fuertes catalizan otras reacciones, como la esterificación; la hidrogenación de Sabatier se hace sobre un metal, sobre todo níquel.",
+      "Rayos ultravioleta": "Los UV inician reacciones fotoquímicas; en Sabatier es un metal finamente dividido lo que ayuda al hidrógeno a fijarse en las moléculas.",
+      "Sales fundidas": "Las sales fundidas sirven de baño en la electrólisis industrial (sodio, aluminio); el método de Sabatier usa un catalizador metálico, el níquel en cabeza."
+    },
+    "explication": "Sabatier desarrolló un método de hidrogenación catalítica de compuestos orgánicos en presencia de metales finamente divididos, sobre todo níquel, lo que le valió el Nobel de Química de 1912.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Sabatier_(chimiste)",
+    "astuce": "Con Sabatier, el metal va en polvo fino: más superficie para que el hidrógeno se agarre."
+  },
+  {
+    "id": "ea9e2d5f-533e-4473-86af-41aa1bd1bbeb",
+    "statut": "traduite",
+    "enonce": "¿Qué ácido orgánico es el principal responsable del sabor agrio del vinagre?",
+    "reponse": "El ácido acético",
+    "choix": [
+      "El ácido acético",
+      "El ácido cítrico",
+      "El ácido láctico",
+      "El ácido tartárico"
+    ],
+    "notesParChoix": null,
+    "explication": "El vinagre corriente suele tener entre un 4 y un 8 %; puro, el ácido acético se solidifica hacia los 16 o 17 °C en cristales parecidos al hielo, de ahí su nombre de ácido acético «glacial».\n\nFuente: https://fr.wikipedia.org/wiki/Acide_ac%C3%A9tique",
+    "astuce": "ACÉTico viene de ACETUM, «vinagre» en latín."
+  },
+  {
+    "id": "6457d755-5782-45be-958f-c674d5d44edb",
+    "statut": "traduite",
+    "enonce": "¿Qué ácido se llamaba antiguamente «espíritu de sal»?",
+    "reponse": "El ácido clorhídrico",
+    "choix": [
+      "El ácido clorhídrico",
+      "El ácido sulfúrico",
+      "El ácido nítrico",
+      "El ácido acético"
+    ],
+    "notesParChoix": {
+      "El ácido sulfúrico": "Su nombre antiguo es «aceite de vitriolo».",
+      "El ácido nítrico": "Los alquimistas lo llamaban «espíritu de nitro» y los grabadores, «aguafuerte».",
+      "El ácido acético": "Es el ácido del vinagre: su nombre viene del latín acetum, «vinagre»."
+    },
+    "explication": "Presente de forma natural en el jugo gástrico humano, este ácido fuerte también se produce industrialmente para decapar metales y en síntesis química.\n\nFuente: https://fr.wikipedia.org/wiki/Acide_chlorhydrique",
+    "astuce": "Espíritu de SAL: se sacaba de la sal, CLORuro de sodio, de ahí el ácido CLORhídrico."
+  },
+  {
+    "id": "0287d7b9-cd73-4140-ad0f-a3e578057ad7",
+    "statut": "traduite",
+    "enonce": "¿Qué biopolímero, principal componente de la pared de las células vegetales, se considera la materia orgánica más abundante de la Tierra?",
+    "reponse": "La celulosa",
+    "choix": [
+      "La celulosa",
+      "El almidón",
+      "La quitina",
+      "La queratina"
+    ],
+    "notesParChoix": {
+      "El almidón": "También es un polisacárido vegetal, pero mucho menos abundante en conjunto que la celulosa.",
+      "La quitina": "Es el polisacárido estructural de los caparazones de artrópodos y las paredes de hongos, menos abundante que la celulosa.",
+      "La queratina": "Es una proteína estructural (pelo, uñas, cuernos), no un polisacárido."
+    },
+    "explication": "La celulosa y la hemicelulosa son la materia orgánica más abundante de la Tierra y representan por sí solas la mayor parte de la biomasa vegetal producida cada año.\n\nFuente: https://fr.wikipedia.org/wiki/Cellulose",
+    "astuce": "CELULOSA = CÉLULA + -osa, el sufijo de los azúcares: levanta la pared de las células vegetales."
+  },
+  {
+    "id": "53c485ce-9e15-41fa-b10e-c0dc0f2cfc11",
+    "statut": "traduite",
+    "enonce": "¿Qué químico alemán del siglo XIX, autor en 1840 de una obra sobre química aplicada a la agricultura y la fisiología, se considera fundador de la química agrícola moderna?",
+    "reponse": "Justus von Liebig",
+    "choix": [
+      "Justus von Liebig",
+      "Robert Bunsen",
+      "Friedrich Wöhler",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Robert Bunsen": "Es conocido por el mechero Bunsen y la espectroscopia, no por la química agrícola.",
+      "Friedrich Wöhler": "Es conocido por sintetizar la urea en 1828, el nacimiento de la química orgánica.",
+      "Emil Fischer": "Es conocido por sus trabajos sobre azúcares y purinas, no por la química agrícola."
+    },
+    "explication": "Liebig publicó en 1840 «Die organische Chemie in ihrer Anwendung auf Agricultur und Physiologie», obra fundadora de la química agrícola que tuvo ocho ediciones hasta 1865.\n\nFuente: https://fr.wikipedia.org/wiki/Justus_von_Liebig",
+    "astuce": "Como el extracto de carne LIEBIG: la marca viene de él, que también alimentaba los campos."
+  },
+  {
+    "id": "32f4bd80-53ca-47dd-8a6a-67eb1d81649a",
+    "statut": "traduite",
+    "enonce": "¿Qué químico británico descubrió el argón, el neón, el kriptón y el xenón, lo que le valió el Premio Nobel de Química en 1904?",
+    "reponse": "William Ramsay",
+    "choix": [
+      "William Ramsay",
+      "Humphry Davy",
+      "Frederick Soddy",
+      "John Dalton"
+    ],
+    "notesParChoix": {
+      "Humphry Davy": "Aisló el sodio y el potasio por electrólisis, no los gases nobles.",
+      "Frederick Soddy": "Trabajó con Ramsay en 1903 y mostró que el radio produce helio; su Nobel de Química de 1921 premia sus trabajos sobre radiactividad e isótopos.",
+      "John Dalton": "Formuló la teoría atómica moderna a comienzos del siglo XIX."
+    },
+    "explication": "William Ramsay descubrió el argón, el neón, el kriptón y el xenón (y participó en la identificación del helio en la Tierra), lo que le valió el Premio Nobel de Química de 1904.\n\nFuente: https://fr.wikipedia.org/wiki/William_Ramsay",
+    "astuce": "Ramsay, como el chef Gordon: William puso los gases raros en la mesa... periódica."
+  },
+  {
+    "id": "1ee84fb7-600a-4819-833f-e6019446e827",
+    "statut": "traduite",
+    "enonce": "¿Qué químico italiano formuló la hipótesis de que volúmenes iguales de gases distintos, a igual temperatura y presión, contienen el mismo número de moléculas?",
+    "reponse": "Amedeo Avogadro",
+    "choix": [
+      "Amedeo Avogadro",
+      "Antoine Lavoisier",
+      "Joseph Gay-Lussac",
+      "John Dalton"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta hipótesis de 1811, ignorada durante mucho tiempo en vida de su autor, dio nombre a la constante de Avogadro, base de la definición moderna del mol.\n\nFuente: https://fr.wikipedia.org/wiki/Amedeo_Avogadro",
+    "astuce": "A igual VOlumen, igual número de moléculas: la hipótesis de AVOgadro."
+  },
+  {
+    "id": "c7627e04-9a5b-4b70-87d2-9a84f248ba8d",
+    "statut": "traduite",
+    "enonce": "¿Qué complejo estable se forma en los glóbulos rojos cuando el gas tóxico de una combustión incompleta se une a la hemoglobina en lugar del oxígeno?",
+    "reponse": "La carboxihemoglobina",
+    "choix": [
+      "La carboxihemoglobina",
+      "La carbaminohemoglobina",
+      "La metahemoglobina",
+      "La oxihemoglobina"
+    ],
+    "notesParChoix": {
+      "La carbaminohemoglobina": "Es la hemoglobina que transporta dióxido de carbono, unido a la globina y no al hierro como el oxígeno.",
+      "La metahemoglobina": "Hemoglobina cuyo hierro ha pasado a estado férrico, por ejemplo por nitritos: ya no fija oxígeno, sin que ningún gas lo haya desplazado.",
+      "La oxihemoglobina": "Es la hemoglobina cargada de oxígeno, la que el gas tóxico desplaza."
+    },
+    "explication": "Su nivel en sangre sirve para confirmar una intoxicación. Los pulsioxímetros de dedo no la distinguen de la hemoglobina cargada de oxígeno: marcan entonces una saturación falsamente tranquilizadora.\n\nFuente: https://fr.wikipedia.org/wiki/Carboxyhémoglobine",
+    "astuce": "CARBOxihemoglobina: un CARBOno delante de la OXIhemoglobina, como el CO que echa al oxígeno."
+  },
+  {
+    "id": "5425d944-5077-41ea-8567-970860cf0a4a",
+    "statut": "traduite",
+    "enonce": "¿Qué compuesto orgánico, secretado por bacterias del suelo (actinomicetos), causa el olor característico de la tierra tras la lluvia?",
+    "reponse": "La geosmina",
+    "choix": [
+      "La geosmina",
+      "El limoneno",
+      "El metanal",
+      "El etanol"
+    ],
+    "notesParChoix": {
+      "El limoneno": "Terpeno con olor a naranja, típico de los cítricos: nada que ver con la tierra mojada.",
+      "El metanal": "Otro nombre del formaldehído, o formol, un gas que surge sobre todo de combustiones incompletas, no de bacterias del suelo.",
+      "El etanol": "El alcohol de las bebidas, de la fermentación de azúcares por levaduras, no el olor de la lluvia."
+    },
+    "explication": "La nariz humana es extraordinariamente sensible a esta molécula, detectable en concentraciones de unas pocas partes por billón. Participa en el olor de la lluvia sobre suelo seco, llamado «petricor».\n\nFuente: https://fr.wikipedia.org/wiki/G%C3%A9osmine",
+    "astuce": "GEOsmina, del griego gê (tierra) y osmḗ (olor): el olor a tierra tras la lluvia."
+  },
+  {
+    "id": "b6e3e063-fcc3-4473-9573-8b88e7a1329d",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto, que designa átomos de un mismo elemento químico con masas atómicas distintas, introdujo Frederick Soddy, lo que le valió el Nobel de Química de 1921?",
+    "reponse": "El concepto de isótopo",
+    "choix": [
+      "El concepto de isótopo",
+      "El concepto de alotropía",
+      "El concepto de valencia",
+      "El concepto de mol"
+    ],
+    "notesParChoix": {
+      "El concepto de alotropía": "Designa las distintas formas estructurales de un mismo elemento, no las variantes de masa atómica.",
+      "El concepto de valencia": "Describe la capacidad de enlace de un átomo, formulada antes de Soddy.",
+      "El concepto de mol": "Es la unidad de cantidad de sustancia, sin relación con los trabajos de Soddy."
+    },
+    "explication": "Soddy acuñó la palabra en 1913, a sugerencia de la médica Margaret Todd, y recibió el Nobel de Química de 1921 «por sus aportaciones al conocimiento de la química de las sustancias radiactivas y sus investigaciones sobre el origen y la naturaleza de los isótopos».\n\nFuente: https://fr.wikipedia.org/wiki/Frederick_Soddy",
+    "astuce": "ISÓTOPO, «mismo lugar» en griego: misma casilla de la tabla, masas distintas."
+  },
+  {
+    "id": "506ac891-9bb6-4f33-ada5-c93f0b33b96e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el nombre del mineral natural del cloruro de sodio?",
+    "reponse": "La halita",
+    "choix": [
+      "La halita",
+      "La calcita",
+      "El cuarzo",
+      "El yeso"
+    ],
+    "notesParChoix": {
+      "La calcita": "Carbonato de calcio (CaCO3), muy presente en rocas carbonatadas como la caliza.",
+      "El cuarzo": "Dióxido de silicio (SiO2), el mineral más común de la corteza terrestre, presente en el granito y la arena.",
+      "El yeso": "Sulfato de calcio hidratado: una evaporita como la halita, a menudo asociada a ella, pero sin sodio."
+    },
+    "explication": "La halita se forma por evaporación de agua salada y constituye vastos yacimientos subterráneos, explotados como sal gema desde la Antigüedad.\n\nFuente: https://fr.wikipedia.org/wiki/Halite",
+    "astuce": "La HALita viene del griego «hals», la sal."
+  },
+  {
+    "id": "5e6090b0-534e-4789-a695-63b0d2b63130",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el número atómico del uranio, el elemento natural más pesado presente en cantidad notable en la Tierra?",
+    "reponse": "92",
+    "choix": [
+      "92",
+      "82",
+      "79",
+      "94"
+    ],
+    "notesParChoix": {
+      "82": "Es el número atómico del plomo.",
+      "79": "Es el número atómico del oro.",
+      "94": "Es el número atómico del plutonio, un elemento transuránico sintético."
+    },
+    "explication": "El uranio tiene número atómico 92; lo descubrió en 1789 Martin Heinrich Klaproth, que lo nombró por el planeta Urano.\n\nFuente: https://fr.wikipedia.org/wiki/Uranium",
+    "astuce": "Uranio 92, neptunio 93, plutonio 94: se siguen como Urano, Neptuno y Plutón."
+  },
+  {
+    "id": "0b1d24be-57ff-4abc-bd51-35d38658b077",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el pH de una disolución neutra a 25 °C?",
+    "reponse": "7",
+    "choix": [
+      "7",
+      "0",
+      "14",
+      "1"
+    ],
+    "notesParChoix": null,
+    "explication": "La escala de pH va en la práctica de 0 (muy ácido) a 14 (muy básico); 7 corresponde al agua pura, donde las concentraciones de iones H+ y OH- son iguales.\n\nFuente: https://fr.wikipedia.org/wiki/Potentiel_hydrog%C3%A8ne",
+    "astuce": "Neutro es el justo medio: pH 7, en pleno centro de la escala 0-14."
+  },
+  {
+    "id": "59d6cc73-5da4-4415-b37b-4ee991044336",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el pH normal de la sangre humana, que el organismo mantiene en un margen muy estrecho?",
+    "reponse": "Entre 7,35 y 7,45",
+    "choix": [
+      "Entre 7,35 y 7,45",
+      "Entre 6,0 y 6,5",
+      "Entre 5,0 y 5,5",
+      "Entre 8,5 y 9,0"
+    ],
+    "notesParChoix": {
+      "Entre 6,0 y 6,5": "Este rango es demasiado ácido para el pH normal de la sangre.",
+      "Entre 5,0 y 5,5": "Este rango es muchísimo más ácido que el pH normal de la sangre.",
+      "Entre 8,5 y 9,0": "Este rango es demasiado básico para el pH normal de la sangre."
+    },
+    "explication": "La sangre es ligeramente básica: su pH se mantiene entre 7,35 y 7,45, en torno a 7,40. Un pH más bajo es una acidosis y uno más alto, una alcalosis; estos desequilibrios señalan un trastorno grave, pues una pequeña desviación basta para dañar muchos órganos.\n\nFuente: https://www.msdmanuals.com/fr/accueil/troubles-hormonaux-et-métaboliques/équilibre-acidobasique/présentation-de-l-équilibre-acidobasique",
+    "astuce": "La sangre roza el neutro (7) por arriba: pH en torno a 7,4, entre 7,35 y 7,45."
+  },
+  {
+    "id": "51598a41-c0ca-4799-b6e5-30266bad636b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el punto de fusión del mercurio?",
+    "reponse": "Unos −39 °C",
+    "choix": [
+      "Unos −39 °C",
+      "Unos 0 °C",
+      "Unos −100 °C",
+      "Unos 30 °C"
+    ],
+    "notesParChoix": {
+      "Unos 0 °C": "Es el punto de fusión del hielo, no del mercurio.",
+      "Unos −100 °C": "Demasiado frío: a −100 °C el mercurio lleva mucho tiempo congelado; para esos fríos se usa un termómetro de alcohol.",
+      "Unos 30 °C": "Es más bien el punto de fusión del galio (29,76 °C), un metal que se funde en la mano."
+    },
+    "explication": "El mercurio funde hacia −38,8 °C, lo que explica que sea líquido en condiciones ambiente: es el único metal en ese caso.\n\nFuente: https://fr.wikipedia.org/wiki/Mercure_(chimie)",
+    "astuce": "El mercurio se congela hacia −39 °C, casi a −40 °C, donde Celsius y Fahrenheit coinciden."
+  },
+  {
+    "id": "61bad35e-e3aa-4d80-8d10-43f5e2c45e5b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el único no metal líquido a temperatura ambiente?",
+    "reponse": "El bromo",
+    "choix": [
+      "El bromo",
+      "El cloro",
+      "El yodo",
+      "El azufre"
+    ],
+    "notesParChoix": {
+      "El cloro": "Es un gas a temperatura ambiente, no un líquido.",
+      "El yodo": "Es un sólido a temperatura ambiente, que se sublima con facilidad.",
+      "El azufre": "Es un sólido amarillo a temperatura ambiente."
+    },
+    "explication": "El dibromo es, con el mercurio, el único elemento simple líquido a temperatura ambiente; es un líquido pardo rojizo que desprende vapores sofocantes.\n\nFuente: https://fr.wikipedia.org/wiki/Brome",
+    "astuce": "Entre los halógenos, el cloro es gas y el yodo sólido: el bromo, en medio, es líquido."
+  },
+  {
+    "id": "bd269d55-4515-4e45-a0f2-f7f42909e5b7",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del antimonio, heredado del latín «stibium»?",
+    "reponse": "Sb",
+    "choix": [
+      "Sb",
+      "Sn",
+      "At",
+      "Sm"
+    ],
+    "notesParChoix": {
+      "Sn": "Es el símbolo del estaño, del latín stannum, no del antimonio.",
+      "At": "Es el símbolo del astato, no del antimonio.",
+      "Sm": "Es el símbolo del samario, no del antimonio."
+    },
+    "explication": "El símbolo Sb, elegido por Berzelius, remite al latín stibium, a su vez del griego stímmi, que designaba los minerales de antimonio.\n\nFuente: https://fr.wikipedia.org/wiki/Antimoine",
+    "astuce": "Sb: la S y la B de stibium, el afeite negro con que la Antigüedad resaltaba los ojos."
+  },
+  {
+    "id": "c1273991-65b7-441f-ab9e-b16ad70915ae",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico de la plata?",
+    "reponse": "Ag",
+    "choix": [
+      "Ag",
+      "Ar",
+      "Au",
+      "Al"
+    ],
+    "notesParChoix": {
+      "Ar": "Símbolo del argón, un gas noble.",
+      "Au": "Símbolo del oro, por su nombre latino aurum.",
+      "Al": "Símbolo del aluminio."
+    },
+    "explication": "La plata, elemento 47, debe su símbolo al latín argentum, de una raíz indoeuropea, *arg-, que evoca el blanco brillante: el color mismo del metal.\n\nFuente: https://fr.wikipedia.org/wiki/Argent_(m%C3%A9tal)",
+    "astuce": "Ag: la A y la G de ArGentum, el nombre latino de la plata."
+  },
+  {
+    "id": "ea577370-eb01-4067-8718-274b7565341f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del oro?",
+    "reponse": "Au",
+    "choix": [
+      "Au",
+      "Ag",
+      "Or",
+      "Go"
+    ],
+    "notesParChoix": null,
+    "explication": "El símbolo Au viene del latín aurum. El oro no se oxida ni en el aire ni en el agua: se encuentra en estado nativo, en pepitas o pajuelas, lo que lo convirtió en uno de los primeros metales trabajados.\n\nFuente: https://fr.wikipedia.org/wiki/Or",
+    "astuce": "Au como AUrífero: un terreno aurífero contiene oro."
+  },
+  {
+    "id": "a17e9358-674b-45c3-b49a-8d99a496d78d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del cobre?",
+    "reponse": "Cu",
+    "choix": [
+      "Cu",
+      "Co",
+      "Cr",
+      "Ce"
+    ],
+    "notesParChoix": {
+      "Co": "Es el símbolo del cobalto, no del cobre.",
+      "Cr": "Es el símbolo del cromo, no del cobre.",
+      "Ce": "Es el símbolo del cerio, no del cobre."
+    },
+    "explication": "El símbolo Cu viene del latín cuprum, de la expresión romana «aes cyprium» (metal de Chipre), isla que era una gran fuente de cobre en la Antigüedad.\n\nFuente: https://fr.wikipedia.org/wiki/Cuivre",
+    "astuce": "Cu y no Co: viene de CUprum, su nombre latino, el metal de Chipre."
+  },
+  {
+    "id": "473d9ffe-ca55-4e3a-a8ad-2243d3630199",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del hierro?",
+    "reponse": "Fe",
+    "choix": [
+      "Fe",
+      "Fr",
+      "Ir",
+      "F"
+    ],
+    "notesParChoix": {
+      "Fr": "Símbolo del francio, metal alcalino radiactivo descubierto en 1939 por Marguerite Perey y llamado así en homenaje a Francia.",
+      "Ir": "Símbolo del iridio, un metal del grupo del platino: recuerda al inglés «iron», pero el símbolo del hierro viene del latín ferrum.",
+      "F": "Símbolo del flúor, el primero de los halógenos; el hierro toma las dos primeras letras de su nombre latino, ferrum."
+    },
+    "explication": "El símbolo Fe viene del latín ferrum. El hierro es el elemento más abundante de la Tierra en masa, concentrado sobre todo en el núcleo terrestre.\n\nFuente: https://fr.wikipedia.org/wiki/Fer",
+    "astuce": "Fe, como FErrum en latín y FErretería en español."
+  }
+]

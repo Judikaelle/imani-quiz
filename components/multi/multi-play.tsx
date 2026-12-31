@@ -3,6 +3,7 @@
 import { useEtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
 import { useLangue, useT } from "@/components/i18n/fournisseur-de-langue";
 import Link from "next/link";
+import { separateurDecimal } from "@/lib/i18n/langues";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import {
@@ -719,7 +720,7 @@ function Classement({
                 {l.correct}/{etat.totalQuestions}
               </td>
               <td className="px-4 py-2.5 text-right font-mono text-muted-foreground">
-                {l.averageMs === null ? "—" : m.secondes((l.averageMs / 1000).toFixed(1).replace(".", langue === "fr" ? "," : "."))}
+                {l.averageMs === null ? "—" : m.secondes((l.averageMs / 1000).toFixed(1).replace(".", separateurDecimal(langue)))}
               </td>
             </tr>
           ))}

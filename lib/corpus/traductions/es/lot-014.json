@@ -1,0 +1,801 @@
+[
+  {
+    "id": "a2e01011-d476-44bb-b57d-1f95b2244da6",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor barroco, padre de una veintena de hijos, varios de ellos compositores, es autor de los «Conciertos de Brandeburgo»?",
+    "reponse": "Johann Sebastian Bach",
+    "choix": [
+      "Johann Sebastian Bach",
+      "Georg Friedrich Haendel",
+      "Antonio Vivaldi",
+      "Georg Philipp Telemann"
+    ],
+    "notesParChoix": {
+      "Georg Friedrich Haendel": "Nacido el mismo año que Bach, 1685, hizo la mayor parte de su carrera en Londres, donde murió.",
+      "Antonio Vivaldi": "Sacerdote veneciano apodado «el cura rojo», autor de «Las cuatro estaciones».",
+      "Georg Philipp Telemann": "Contemporáneo alemán de Bach, uno de los compositores más prolíficos de la historia (unas 3 700 partituras conservadas)."
+    },
+    "explication": "Los dedicó en 1721 al margrave Christian Ludwig de Brandeburgo, de ahí su nombre. Pasado de moda tras su muerte, Bach fue redescubierto en el siglo XIX, sobre todo gracias a Mendelssohn.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-S%C3%A9bastien_Bach",
+    "astuce": "B de Bach, B de Brandeburgo."
+  },
+  {
+    "id": "31e47f46-f645-4baf-a943-aaaa09cb10c3",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor es autor del poema sinfónico «Así habló Zaratustra» (1896), inspirado en Nietzsche y famoso por sonar en una película de Stanley Kubrick?",
+    "reponse": "Richard Strauss",
+    "choix": [
+      "Richard Strauss",
+      "Gustav Mahler",
+      "Richard Wagner",
+      "Max Reger"
+    ],
+    "notesParChoix": {
+      "Gustav Mahler": "Compositor austriaco contemporáneo, sinfonista, no autor de esta obra.",
+      "Richard Wagner": "Compositor alemán anterior, autor de El anillo del nibelungo.",
+      "Max Reger": "Compositor alemán contemporáneo, más de música de órgano y de cámara."
+    },
+    "explication": "El alemán Richard Strauss (1864-1949) compuso Así habló Zaratustra en 1896; su tema inicial lo popularizó la película 2001: una odisea del espacio (1968) de Stanley Kubrick.\n\nFuente: https://fr.wikipedia.org/wiki/Richard_Strauss",
+    "astuce": "ZaratuSTRA acaba con las letras con que empieza STRAuss: el título lleva a Richard Strauss."
+  },
+  {
+    "id": "2297971f-a97e-41ce-a3f8-ac87ac081b08",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor francés del barroco, teórico de la armonía con su «Tratado de armonía» (1722), es autor de las óperas «Las Indias galantes» e «Hipólito y Aricia»?",
+    "reponse": "Jean-Philippe Rameau",
+    "choix": [
+      "Jean-Philippe Rameau",
+      "Jean-Baptiste Lully",
+      "François Couperin",
+      "Marc-Antoine Charpentier"
+    ],
+    "notesParChoix": {
+      "Jean-Baptiste Lully": "Compositor italofrancés anterior, fundador de la tragedia lírica francesa.",
+      "François Couperin": "Compositor francés contemporáneo, sobre todo clavecinista.",
+      "Marc-Antoine Charpentier": "Compositor francés anterior, sobre todo de música sacra."
+    },
+    "explication": "Jean-Philippe Rameau (1683-1764), teórico de la armonía clásica con su Tratado de 1722, compuso Hipólito y Aricia (1733) y Las Indias galantes (1735).\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Philippe_Rameau",
+    "astuce": "RAMeau, como un RAMo: una de las partes de «Las Indias galantes» se llama «Las flores»."
+  },
+  {
+    "id": "845e7514-2c17-4d2e-a812-e90b1803168e",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor italiano del siglo XIX, autor de las óperas «Nabucco», «La Traviata» y «Aida», sigue siendo de los más representados del mundo?",
+    "reponse": "Giuseppe Verdi",
+    "choix": [
+      "Giuseppe Verdi",
+      "Giacomo Puccini",
+      "Gioachino Rossini",
+      "Vincenzo Bellini"
+    ],
+    "notesParChoix": {
+      "Giacomo Puccini": "Autor de «La bohème», «Tosca» y «Madama Butterfly», nacido en 1858.",
+      "Gioachino Rossini": "Autor de «El barbero de Sevilla» y «Guillermo Tell», fallecido en 1868.",
+      "Vincenzo Bellini": "Autor de «Norma» y «La sonámbula», fallecido en 1835."
+    },
+    "explication": "En Italia su nombre se convirtió además, en el siglo XIX, en símbolo político de la unidad nacional.\n\nFuente: https://fr.wikipedia.org/wiki/Giuseppe_Verdi",
+    "astuce": "«¡Viva VERDI!», gritaban los patriotas italianos: Vittorio Emanuele Re D'Italia."
+  },
+  {
+    "id": "1fa7d068-6d36-47e3-8de1-30e93b7b2c5a",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor ruso del siglo XX es autor del cuento musical «Pedro y el lobo», pensado para que la infancia conozca los instrumentos de la orquesta?",
+    "reponse": "Serguéi Prokófiev",
+    "choix": [
+      "Serguéi Prokófiev",
+      "Dmitri Shostakóvich",
+      "Ígor Stravinski",
+      "Aram Jachaturián"
+    ],
+    "notesParChoix": null,
+    "explication": "En él, cada personaje del cuento se asocia a un instrumento y un tema propios: la flauta para el pájaro, el oboe para el pato, las trompas para el lobo.\n\nFuente: https://fr.wikipedia.org/wiki/Sergue%C3%AF_Prokofiev",
+    "astuce": "PROkófiev, el «PROfe» de la orquesta: con «Pedro y el lobo» enseña sus instrumentos."
+  },
+  {
+    "id": "5f34823e-5a64-4338-82f3-43486aa8c681",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor, impulsor de una reforma de la ópera en favor de más naturalidad y verdad dramática, es autor de «Orfeo y Eurídice» (1762)?",
+    "reponse": "Christoph Willibald Gluck",
+    "choix": [
+      "Christoph Willibald Gluck",
+      "Jean-Philippe Rameau",
+      "Joseph Haydn",
+      "Antonio Salieri"
+    ],
+    "notesParChoix": {
+      "Jean-Philippe Rameau": "Compositor francés de la generación anterior (1683-1764), figura mayor de la ópera francesa; la reforma iniciada en Viena en 1762 no es suya.",
+      "Joseph Haydn": "Compositor austriaco más joven (1732-1809): su propio Orfeo ed Euridice (L'anima del filosofo) es de 1791, sin relación con esta reforma.",
+      "Antonio Salieri": "Compositor veneciano (1750-1825), amigo de Gluck e influido por él, pero en 1762 solo tenía doce años."
+    },
+    "explication": "Christoph Willibald Gluck (1714-1787) emprendió una reforma de la ópera en busca de fluidez y verdad dramática; Orfeo y Eurídice (1762) es su punto de partida.\n\nFuente: https://fr.wikipedia.org/wiki/Christoph_Willibald_Gluck",
+    "astuce": "GLUCK, casi Glück, «dicha» en alemán: su Orfeo acaba bien, el Amor devuelve a Eurídice."
+  },
+  {
+    "id": "07b0adaa-c82a-4fae-8d67-d0de08cce833",
+    "statut": "traduite",
+    "enonce": "¿Qué crítico, en Le Charivari, se burló de «Impresión, sol naciente» en 1874 y dio sin querer nombre al impresionismo?",
+    "reponse": "Louis Leroy",
+    "choix": [
+      "Louis Leroy",
+      "Théodore Duret",
+      "Émile Zola",
+      "Charles Baudelaire"
+    ],
+    "notesParChoix": null,
+    "explication": "El 25 de abril de 1874, en el diario satírico Le Charivari, Louis Leroy tituló su reseña de la primera exposición del grupo «La exposición de los impresionistas», un juego de palabras burlón sobre el título del cuadro de Monet. Unos días después, el crítico Jules Castagnary retomó el término en sentido positivo; acabaría designando a todo el movimiento.\n\nFuente: https://fr.wikipedia.org/wiki/Impression,_soleil_levant",
+    "astuce": "Leroy se burla de Monet; Fénéon bautizará el neoimpresionismo y Fry el postimpresionismo."
+  },
+  {
+    "id": "438fb3b2-aaf5-4dee-acd8-f4a8987e1dc3",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "Los nenúfares",
+    "choix": [
+      "Los nenúfares",
+      "La noche estrellada",
+      "Impresión, sol naciente",
+      "El almuerzo sobre la hierba"
+    ],
+    "notesParChoix": {
+      "La noche estrellada": "Cuadro de Vincent van Gogh, pintado en Saint-Rémy-de-Provence en 1889.",
+      "Impresión, sol naciente": "También de Monet, pero es el puerto de El Havre al amanecer, expuesto en la primera muestra impresionista de 1874.",
+      "El almuerzo sobre la hierba": "Cuadro de Édouard Manet, terminado en 1863 y expuesto en el Salón de los Rechazados."
+    },
+    "explication": "Claude Monet pintó cerca de 250 lienzos de nenúfares en su jardín de Giverny durante los últimos treinta años de su vida. Este detalle es de un lienzo pintado hacia 1915, conservado en la Neue Pinakothek de Múnich.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Nymphéas",
+    "astuce": "El nenúfar blanco es NYMPHAEA en botánica: la flor de las NINFAS de lagos y fuentes."
+  },
+  {
+    "id": "8dba156d-38af-4528-98e0-440a359398cc",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "Las meninas",
+    "choix": [
+      "Las meninas",
+      "La balsa de la Medusa",
+      "La gran odalisca",
+      "La ronda de noche"
+    ],
+    "notesParChoix": {
+      "La balsa de la Medusa": "Lienzo de Géricault (1818-1819): náufragos amontonados en una balsa, no una escena de corte.",
+      "La gran odalisca": "Cuadro de Ingres (1814): una mujer desnuda recostada, vista de espaldas.",
+      "La ronda de noche": "Otro gran retrato de grupo del siglo XVII, pero de Rembrandt (1642): una compañía de la milicia de Ámsterdam."
+    },
+    "explication": "Diego Velázquez se representa a sí mismo pintando, junto a la infanta Margarita de España y su séquito: un juego de espejos y perspectivas que se ha hecho célebre.\n\nFuente: https://fr.wikipedia.org/wiki/Les_M%C3%A9nines",
+    "astuce": "Las MENINAS son las damas de honor que rodean a la pequeña infanta, en el centro del lienzo."
+  },
+  {
+    "id": "772dc496-6032-46d5-92a8-d910618817e0",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "La ronda de noche",
+    "choix": [
+      "La ronda de noche",
+      "Las meninas",
+      "La lección de anatomía del doctor Tulp",
+      "Los síndicos de los pañeros"
+    ],
+    "notesParChoix": {
+      "Las meninas": "Velázquez, 1656, en el Prado: la familia de Felipe IV, una escena de corte y no una milicia.",
+      "La lección de anatomía del doctor Tulp": "Otro retrato de grupo de Rembrandt (1632): una demostración de anatomía, no una compañía en armas.",
+      "Los síndicos de los pañeros": "Último gran retrato de grupo de Rembrandt (1662): notables del gremio de pañeros, sin armas."
+    },
+    "explication": "Rembrandt pinta una compañía de la guardia cívica de Ámsterdam en plena acción, y no en pose rígida: una ruptura radical con los retratos de grupo de la época.\n\nFuente: https://fr.wikipedia.org/wiki/La_Ronde_de_nuit",
+    "astuce": "Un cuadro tan oscuro que se creyó de NOCHE: es La ronda de noche."
+  },
+  {
+    "id": "0e1b5458-c4e3-4f83-aa87-dbcffb0c518a",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "El jardín de las delicias",
+    "choix": [
+      "El jardín de las delicias",
+      "La caída de Ícaro",
+      "Composición VIII",
+      "La ronda de noche"
+    ],
+    "notesParChoix": null,
+    "explication": "Este tríptico de El Bosco, poblado de criaturas fantásticas, se lee de izquierda a derecha: el Paraíso, los placeres terrenales y el Infierno.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Jardin_des_d%C3%A9lices",
+    "astuce": "Frutos gigantes y cuerpos desnudos por doquier: es El jardín de las DELICIAS de El Bosco."
+  },
+  {
+    "id": "7794489b-be27-48f8-bb7a-f9cb99919ea0",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "El juramento de los Horacios",
+    "choix": [
+      "El juramento de los Horacios",
+      "El juramento del Juego de Pelota",
+      "La muerte de Sócrates",
+      "La balsa de la Medusa"
+    ],
+    "notesParChoix": {
+      "El juramento del Juego de Pelota": "Cuadro inacabado de David (1791-1792): el juramento de los diputados en Versalles, sin romanos ni espadas.",
+      "La muerte de Sócrates": "Cuadro de David (1787): el filósofo griego, condenado, va a beber la cicuta.",
+      "La balsa de la Medusa": "Cuadro de Théodore Géricault (1818-1819): náufragos amontonados en una balsa."
+    },
+    "explication": "Jacques-Louis David pinta a tres hermanos romanos que juran ante su padre vencer o morir por Roma: una obra convertida en manifiesto del estilo neoclásico.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Serment_des_Horaces",
+    "astuce": "Todo va de tres en tres (tres arcos, tres hermanos, tres espadas): el juramento de los HORACIOS."
+  },
+  {
+    "id": "7659ff71-9d89-40c0-a1b2-5dadca4b1d6a",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "Composición VIII",
+    "choix": [
+      "Composición VIII",
+      "Broadway Boogie-Woogie",
+      "Cuadrado negro sobre fondo blanco",
+      "Prismas eléctricos"
+    ],
+    "notesParChoix": {
+      "Broadway Boogie-Woogie": "Último cuadro terminado de Piet Mondrian (1942-1943): una cuadrícula de líneas amarillas salpicadas de cuadritos de color, en el MoMA.",
+      "Cuadrado negro sobre fondo blanco": "Kazimir Malévich, 1915: un solo cuadrado negro en el lienzo.",
+      "Prismas eléctricos": "Sonia Delaunay, 1914: los halos de color de las farolas eléctricas de París, obra del simultaneísmo."
+    },
+    "explication": "Vasili Kandinsky, pionero del arte abstracto, organiza en él círculos, líneas y triángulos sin ninguna referencia a un tema reconocible.\n\nFuente: https://fr.wikipedia.org/wiki/Composition_VIII",
+    "astuce": "Un 8 son dos círculos uno sobre otro: la Composición VIII de Kandinsky está sembrada de ellos."
+  },
+  {
+    "id": "666737e4-6581-478e-84a5-c9081b8ad81a",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "La gran odalisca",
+    "choix": [
+      "La gran odalisca",
+      "Olympia",
+      "La maja desnuda",
+      "La Venus de Urbino"
+    ],
+    "notesParChoix": {
+      "Olympia": "Desnudo recostado de Édouard Manet, pintado en 1863 y conservado en el museo de Orsay, que causó escándalo en el Salón de 1865.",
+      "La maja desnuda": "Desnudo recostado de Goya, pintado antes de 1800, con la mujer mirando de frente al espectador.",
+      "La Venus de Urbino": "Desnudo recostado de Tiziano, pintado en 1538 y conservado en los Uffizi de Florencia."
+    },
+    "explication": "Jean-Auguste-Dominique Ingres alargó a propósito la columna de esta figura en varias vértebras para acentuar la sinuosidad de la pose: una distorsión anatómica voluntaria, muy criticada durante años.\n\nFuente: https://fr.wikipedia.org/wiki/La_Grande_Odalisque",
+    "astuce": "GRAN odalisca, como su espalda demasiado GRANDE por unas cuantas vértebras."
+  },
+  {
+    "id": "6473190f-5384-4c40-bdf9-578c9d1ee73f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el estilo arquitectónico de decoración exuberante y formas curvas, difundido en Europa del siglo XVII a mediados del XVIII, como en las iglesias de Borromini en Roma?",
+    "reponse": "El barroco",
+    "choix": [
+      "El barroco",
+      "El gótico",
+      "El románico",
+      "El neoclásico"
+    ],
+    "notesParChoix": {
+      "El gótico": "Estilo medieval nacido en la Isla de Francia en el siglo XII, el de las grandes catedrales.",
+      "El románico": "Primer gran estilo de la Edad Media, establecido hacia 1060, mucho antes del barroco.",
+      "El neoclásico": "Sucede al barroco y al rococó en la segunda mitad del siglo XVIII, volviendo a las formas grecorromanas."
+    },
+    "explication": "Nacido en Italia en el contexto de la Contrarreforma católica, el barroco buscaba impresionar y conmover al espectador con teatralidad, movimiento y contrastes de luz; luego se agotó en el rococó antes de dar paso al neoclasicismo. En Francia, la arquitectura de Versalles se califica más bien de «clásica».\n\nFuente: https://fr.wikipedia.org/wiki/Architecture_baroque",
+    "astuce": "Una perla BARROCA es una perla irregular: el estilo BARROCO también huye de la regularidad."
+  },
+  {
+    "id": "82c7c01a-0770-458f-a982-505e3d6bd8bf",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico del siglo XIX privilegia la expresión de los sentimientos, la imaginación y la naturaleza salvaje?",
+    "reponse": "El romanticismo",
+    "choix": [
+      "El romanticismo",
+      "El clasicismo",
+      "El realismo",
+      "El naturalismo"
+    ],
+    "notesParChoix": {
+      "El clasicismo": "Dominante en Francia en el siglo XVII, privilegia la razón, el orden y la mesura: el romanticismo se construyó contra él.",
+      "El realismo": "Surgido a mediados del siglo XIX como reacción al romanticismo, busca representar sin adornos la realidad y la vida diaria.",
+      "El naturalismo": "Movimiento sobre todo literario, liderado por Émile Zola, que retrata la realidad a partir de una documentación minuciosa."
+    },
+    "explication": "El pintor Eugène Delacroix es uno de sus representantes más ilustres en Francia, sobre todo con «La Libertad guiando al pueblo».\n\nFuente: https://fr.wikipedia.org/wiki/Romantisme",
+    "astuce": "ROMANticismo viene de ROMANce, el relato: habla a la imaginación más que a la razón."
+  },
+  {
+    "id": "38803573-46a8-48ec-9178-8c19fda5427c",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico de comienzos del siglo XX, al que se vincula el urinario presentado como obra de arte por Marcel Duchamp, cuestionaba la propia definición del arte?",
+    "reponse": "El dadaísmo",
+    "choix": [
+      "El dadaísmo",
+      "El futurismo",
+      "El constructivismo",
+      "El expresionismo"
+    ],
+    "notesParChoix": {
+      "El futurismo": "Rompía con la tradición, no con la idea misma de obra de arte.",
+      "El constructivismo": "Corriente nacida en Rusia a comienzos del siglo XX, de composiciones geométricas rigurosas y sin relación con el urinario de Duchamp.",
+      "El expresionismo": "Corriente figurativa de comienzos del siglo XX, condenada por los nazis como «arte degenerado»; deformaba la realidad sin negar la idea de obra de arte."
+    },
+    "explication": "Nacido en Zúrich en 1916, en el Cabaret Voltaire, como reacción a lo absurdo de la Primera Guerra Mundial, el movimiento Dadá rechazaba la lógica y la estética convencionales. En Nueva York, el urinario de Duchamp, titulado La fuente (1917) y rechazado en el salón de la Sociedad de Artistas Independientes, sigue siendo uno de los gestos artísticos más provocadores e influyentes del siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/Dada",
+    "astuce": "Dadá, «caballito» en habla infantil, sacado al azar según dicen: un nombre absurdo contra el arte."
+  },
+  {
+    "id": "05ee184d-a5c6-4774-bb67-670b445db8d4",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico y arquitectónico, dominante en Francia bajo Luis XIV, privilegia el orden, la mesura y la imitación de los modelos antiguos?",
+    "reponse": "El clasicismo",
+    "choix": [
+      "El clasicismo",
+      "El barroco",
+      "El romanticismo",
+      "El rococó"
+    ],
+    "notesParChoix": null,
+    "explication": "El palacio de Versalles, en su arquitectura de conjunto, es una de sus expresiones más acabadas.\n\nFuente: https://fr.wikipedia.org/wiki/Classicisme_fran%C3%A7ais",
+    "astuce": "CLASICISMO, del latín classicus, «de primera clase»: digno de servir de modelo."
+  },
+  {
+    "id": "b6370f1b-4a58-4485-8379-bd7f8c8772be",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico y decorativo de finales del siglo XIX, de líneas curvas inspiradas en la naturaleza, se llama también «Jugendstil» en Alemania?",
+    "reponse": "El Art Nouveau",
+    "choix": [
+      "El Art Nouveau",
+      "El Art Déco",
+      "El simbolismo",
+      "La Bauhaus"
+    ],
+    "notesParChoix": null,
+    "explication": "Las entradas de metro de París diseñadas por Hector Guimard son uno de sus ejemplos más conocidos.\n\nFuente: https://fr.wikipedia.org/wiki/Art_nouveau",
+    "astuce": "Jugendstil, «estilo de la juventud»: un arte JOVEN, o sea, un arte NUEVO."
+  },
+  {
+    "id": "dd589117-8d57-4d27-a60b-b93aeefbd75d",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico y literario, lanzado en 1909 por un manifiesto de Marinetti publicado en Le Figaro, exalta la máquina, la velocidad y la vida moderna?",
+    "reponse": "El futurismo",
+    "choix": [
+      "El futurismo",
+      "El cubismo",
+      "El fauvismo",
+      "El suprematismo"
+    ],
+    "notesParChoix": {
+      "El cubismo": "Los futuristas toman de él algunos recursos, pero no debe nada al manifiesto de Marinetti.",
+      "El fauvismo": "Movimiento nacido en Francia, que no debe nada al manifiesto de Marinetti.",
+      "El suprematismo": "Movimiento nacido en Rusia, que no debe nada al manifiesto de Marinetti."
+    },
+    "explication": "Sus primeros pintores, como Umberto Boccioni y Giacomo Balla, buscan pintar el movimiento mismo, un «dinamismo universal»; el futurismo llega también a la escultura, la música y el teatro.\n\nFuente: https://fr.wikipedia.org/wiki/Futurisme",
+    "astuce": "El FUTURismo mira al FUTURO: la máquina y la velocidad contra el pasado."
+  },
+  {
+    "id": "74966868-2e5b-4728-8734-21f7ebc8a0e8",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico y literario, lanzado en 1924 por un manifiesto, explora el inconsciente, el sueño y lo irracional en la creación?",
+    "reponse": "El surrealismo",
+    "choix": [
+      "El surrealismo",
+      "El dadaísmo",
+      "El simbolismo",
+      "El expresionismo"
+    ],
+    "notesParChoix": null,
+    "explication": "El manifiesto es de André Breton, pero la palabra es de Apollinaire, que en 1917 subtituló su obra Las tetas de Tiresias «drama surrealista». El movimiento se apoya en las teorías de Freud sobre el inconsciente y la interpretación de los sueños.\n\nFuente: https://fr.wikipedia.org/wiki/Surr%C3%A9alisme",
+    "astuce": "SURrealismo: por encima de lo real, la «realidad superior» del sueño y el inconsciente."
+  },
+  {
+    "id": "8f97dc59-e7ba-4b48-af48-4e5da970cd6d",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico francés, fundado en 1960 por el crítico Pierre Restany con Yves Klein, Arman y Jean Tinguely, entre otros, hace obra con objetos cotidianos?",
+    "reponse": "El Nuevo Realismo",
+    "choix": [
+      "El Nuevo Realismo",
+      "El pop art",
+      "Fluxus",
+      "Supports/Surfaces"
+    ],
+    "notesParChoix": {
+      "El pop art": "Movimiento contemporáneo nacido en Estados Unidos y el Reino Unido, no fundado por Restany.",
+      "Fluxus": "Movimiento internacional lanzado por George Maciunas en los años sesenta, sin relación con Restany.",
+      "Supports/Surfaces": "Movimiento francés posterior (finales de los sesenta), centrado en la materialidad de la pintura."
+    },
+    "explication": "El término lo acuñó el crítico Pierre Restany en mayo de 1960; el 27 de octubre de 1960, Klein, Arman, Tinguely, Spoerri, Hains, Villeglé, Dufrêne y Raysse firmaron con él la declaración constitutiva del grupo. César y Mimmo Rotella, invitados, no pudieron ir; Niki de Saint Phalle se unió en 1961.\n\nFuente: https://fr.wikipedia.org/wiki/Nouveau_r%C3%A9alisme ; https://fr.wikipedia.org/wiki/Supports/Surfaces",
+    "astuce": "Restany hablaba de un «reciclaje poético de lo REAL»: el Nuevo REALismo."
+  },
+  {
+    "id": "05a4d3bb-da87-4887-b45d-14349a14da64",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento artístico, muy desarrollado en Alemania a comienzos del siglo XX, privilegia las emociones internas del artista sobre la representación fiel de la realidad?",
+    "reponse": "El expresionismo",
+    "choix": [
+      "El expresionismo",
+      "El fauvismo",
+      "El cubismo",
+      "El futurismo"
+    ],
+    "notesParChoix": null,
+    "explication": "El pintor noruego Edvard Munch se cita a menudo como un gran precursor de este movimiento.\n\nFuente: https://fr.wikipedia.org/wiki/Expressionnisme",
+    "astuce": "EXPRESIOnismo: EXPRESAr lo que se siente dentro, más que copiar lo que se ve fuera."
+  },
+  {
+    "id": "b9db2987-7acc-4241-87fb-92b2985a6260",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento pictórico de comienzos del siglo XX, impulsado entre otros por Henri Matisse, usa colores vivos y no naturalistas aplicados en tintas planas?",
+    "reponse": "El fauvismo",
+    "choix": [
+      "El fauvismo",
+      "El cubismo",
+      "El expresionismo",
+      "El puntillismo"
+    ],
+    "notesParChoix": null,
+    "explication": "El nombre viene de un crítico de arte que, chocado por la violencia de los colores expuestos en el Salón de Otoño de 1905, llamó a los artistas «fauves» (fieras).\n\nFuente: https://fr.wikipedia.org/wiki/Fauvisme",
+    "astuce": "Colores que rugen en el lienzo: el FAUVismo, de «fauves», las fieras."
+  },
+  {
+    "id": "10f9e5d8-8f10-45b9-bfd5-8714edc3c3ba",
+    "statut": "traduite",
+    "enonce": "¿Qué museo de Florencia, en un antiguo edificio administrativo diseñado por Vasari, alberga una de las colecciones más ricas de pintura del Renacimiento italiano?",
+    "reponse": "La Galería de los Uffizi",
+    "choix": [
+      "La Galería de los Uffizi",
+      "La Galería de la Academia de Florencia",
+      "El palacio Pitti",
+      "El museo del Bargello"
+    ],
+    "notesParChoix": {
+      "La Galería de la Academia de Florencia": "Otro museo florentino, famoso sobre todo por el David de Miguel Ángel.",
+      "El palacio Pitti": "Antigua residencia de los Médici en Florencia, alberga otras colecciones.",
+      "El museo del Bargello": "Museo florentino dedicado a la escultura del Renacimiento."
+    },
+    "explication": "La Galería de los Uffizi, en el palacio diseñado por Giorgio Vasari y abierta al público en 1769, alberga una gran colección de pintura del Renacimiento italiano, con obras de Botticelli.\n\nFuente: https://www.uffizi.it/en/pages/about-us",
+    "astuce": "Los Uffizi son oficinas: el edificio administrativo diseñado por Vasari."
+  },
+  {
+    "id": "009a7961-e9bb-4d9e-88ce-d2ad83d3788b",
+    "statut": "traduite",
+    "enonce": "¿Qué museo de Madrid, abierto en 1819, alberga la colección de pintura española más importante del mundo, sobre todo de Velázquez y Goya?",
+    "reponse": "El museo del Prado",
+    "choix": [
+      "El museo del Prado",
+      "El museo Reina Sofía",
+      "El museo Thyssen-Bornemisza",
+      "El Museo Nacional de Arte de Cataluña"
+    ],
+    "notesParChoix": {
+      "El museo Reina Sofía": "Museo madrileño de arte moderno y contemporáneo (el Guernica de Picasso), no de arte antiguo.",
+      "El museo Thyssen-Bornemisza": "Museo madrileño nacido de una colección privada, complementario del Prado.",
+      "El Museo Nacional de Arte de Cataluña": "Museo situado en Barcelona, no en Madrid."
+    },
+    "explication": "El museo del Prado, abierto en 1819 en Madrid, posee la colección de pintura española más importante del mundo, sobre todo de Velázquez y Goya.\n\nFuente: https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Prado",
+    "astuce": "«Prado»: el museo lleva el nombre del paseo madrileño donde se alza."
+  },
+  {
+    "id": "85ee515a-112d-4b9c-ab16-2599ec28436a",
+    "statut": "traduite",
+    "enonce": "¿Qué museo parisino de arte moderno y contemporáneo, inaugurado en 1977, se reconoce por sus tuberías y escaleras mecánicas en el exterior?",
+    "reponse": "El Centro Pompidou",
+    "choix": [
+      "El Centro Pompidou",
+      "El museo de Orsay",
+      "El Palais de Tokyo",
+      "La Fundación Louis Vuitton"
+    ],
+    "notesParChoix": {
+      "El museo de Orsay": "Instalado en la antigua estación de Orsay, abrió en 1986 y cubre el arte occidental de 1848 a 1914.",
+      "El Palais de Tokyo": "Construido para la Exposición Internacional de 1937, está completamente revestido de mármol.",
+      "La Fundación Louis Vuitton": "Edificio de Frank Gehry en el Bosque de Boulogne, inaugurado en 2014."
+    },
+    "explication": "Esta elección arquitectónica, muy criticada en su época, permite liberar el máximo espacio interior para las exposiciones.\n\nFuente: https://fr.wikipedia.org/wiki/Centre_Pompidou",
+    "astuce": "Tubos de colores por fuera, ¡qué POMPa!: el Centro POMPidou presume de entrañas."
+  },
+  {
+    "id": "d752de3b-644c-476e-ab38-7cf1cf38138c",
+    "statut": "traduite",
+    "enonce": "¿Qué ópera de Mozart presenta a un seductor castigado por la estatua vengadora de un hombre al que mató?",
+    "reponse": "Don Giovanni",
+    "choix": [
+      "Don Giovanni",
+      "Las bodas de Fígaro",
+      "La flauta mágica",
+      "Così fan tutte"
+    ],
+    "notesParChoix": null,
+    "explication": "Estrenada en Praga en 1787, esta ópera mezcla comedia y tragedia; la estatua es la del Comendador, padre de Donna Anna, a quien el seductor mata en duelo en el primer acto.\n\nFuente: https://fr.wikipedia.org/wiki/Don_Giovanni",
+    "astuce": "GIOVANNI es JUAN en italiano: Don Giovanni no es otro que Don Juan."
+  },
+  {
+    "id": "55b5a68d-12a6-44ad-b70a-b3bbfbe9bba9",
+    "statut": "traduite",
+    "enonce": "¿Qué ópera italiana presenta a un bufón de corte cuya hija, Gilda, es seducida por el duque de Mantua disfrazado de estudiante pobre?",
+    "reponse": "Rigoletto",
+    "choix": [
+      "Rigoletto",
+      "La Traviata",
+      "Aida",
+      "Nabucco"
+    ],
+    "notesParChoix": {
+      "La Traviata": "Ópera de Verdi estrenada en 1853, basada en «La dama de las camelias» de Alejandro Dumas hijo: Violetta, una cortesana parisina.",
+      "Aida": "Ópera de Verdi estrenada en El Cairo en 1871: el amor de una esclava etíope y el capitán egipcio Radamés.",
+      "Nabucco": "Ópera de Verdi estrenada en 1842 en La Scala, sobre el rey de Babilonia Nabucodonosor, célebre por el coro «Va, pensiero»."
+    },
+    "explication": "Estrenada en 1851 en La Fenice de Venecia, basada en «El rey se divierte» de Victor Hugo, esta ópera de Verdi incluye el aria «La donna è mobile», una de las más célebres del repertorio. Por miedo a las copias, Verdi solo entregó la partitura al tenor unos días antes del estreno, haciéndole jurar que no la cantaría ni silbaría en público.\n\nFuente: https://fr.wikipedia.org/wiki/Rigoletto",
+    "astuce": "RIGOletto, bufón sin ningún RIGOr: hace reír a la corte."
+  },
+  {
+    "id": "9c53185d-62c9-4281-aac3-fbdfd1d78a42",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor alemán del Renacimiento, famoso por sus grabados y su autorretrato a la manera de Cristo, realizó «Melencolia I»?",
+    "reponse": "Alberto Durero",
+    "choix": [
+      "Alberto Durero",
+      "Lucas Cranach el Viejo",
+      "Hans Holbein el Joven",
+      "Matthias Grünewald"
+    ],
+    "notesParChoix": {
+      "Lucas Cranach el Viejo": "Pintor y grabador del Renacimiento alemán, retoma los motivos de Melencolia I en varias Melancolías pintadas entre 1528 y 1533; el grabado de 1514 es de Durero.",
+      "Hans Holbein el Joven": "Retratista del Renacimiento nórdico, autor de Los embajadores (1533) y pintor de Enrique VIII.",
+      "Matthias Grünewald": "Pintor alemán contemporáneo de Durero, conocido por el retablo de Isenheim."
+    },
+    "explication": "Considerado uno de los mayores grabadores de la historia del arte, Durero introdujo en el norte de Europa las ideas del Renacimiento italiano, como el dominio matemático de la perspectiva.\n\nFuente: https://fr.wikipedia.org/wiki/Albrecht_D%C3%BCrer",
+    "astuce": "La melancolía es DURa: la grabó DURero."
+  },
+  {
+    "id": "0104a496-c80b-4d9e-8564-3bc9a5c6fce5",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor alemán, amigo íntimo de Martín Lutero y padrino de uno de sus hijos, ilustró la Reforma protestante y dirigió un prolífico taller en Wittenberg?",
+    "reponse": "Lucas Cranach el Viejo",
+    "choix": [
+      "Lucas Cranach el Viejo",
+      "Alberto Durero",
+      "Hans Holbein el Joven",
+      "Matthias Grünewald"
+    ],
+    "notesParChoix": {
+      "Alberto Durero": "Pintor y grabador alemán contemporáneo, sin vínculo especial con Lutero.",
+      "Hans Holbein el Joven": "Pintor alemán, pero activo sobre todo en Inglaterra, en la corte de Enrique VIII.",
+      "Matthias Grünewald": "Pintor alemán del retablo de Isenheim, sin este vínculo con Lutero."
+    },
+    "explication": "Lucas Cranach el Viejo (1472-1553), instalado en Wittenberg desde 1505, fue amigo íntimo de Lutero e ilustró la Reforma, por ejemplo con 21 grabados sobre el Apocalipsis en 1522.\n\nFuente: https://fr.wikipedia.org/wiki/Lucas_Cranach_l%27Ancien",
+    "astuce": "Cranach, padrino de un hijo de Lutero: el pintor de la Reforma era su amigo, no solo ilustrador."
+  },
+  {
+    "id": "e100db33-cc49-4536-8aba-40ed3a7f211b",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor alemán, retratista oficial del rey Enrique VIII de Inglaterra, es autor de «Los embajadores», un cuadro que oculta una calavera en anamorfosis?",
+    "reponse": "Hans Holbein el Joven",
+    "choix": [
+      "Hans Holbein el Joven",
+      "Alberto Durero",
+      "Lucas Cranach el Viejo",
+      "Hans Memling"
+    ],
+    "notesParChoix": {
+      "Alberto Durero": "Pintor alemán de la misma época, pero nunca al servicio de Enrique VIII.",
+      "Lucas Cranach el Viejo": "Pintor alemán de la misma época, pero nunca en la corte de Inglaterra.",
+      "Hans Memling": "También alemán de nacimiento, pero murió en Brujas en 1494, antes del reinado de Enrique VIII."
+    },
+    "explication": "Hans Holbein el Joven (h. 1497-1543) fue nombrado pintor de cámara de Enrique VIII en 1536. «Los embajadores» (1533) contiene una calavera en anamorfosis, un memento mori visible desde un ángulo preciso.\n\nFuente: https://fr.wikipedia.org/wiki/Hans_Holbein_le_Jeune",
+    "astuce": "¿La calavera, una firma? Se ha visto un juego con HOLBEIN: en alemán, hohl Bein, «hueso hueco»."
+  },
+  {
+    "id": "687865f5-8fc2-4010-9bf6-2df1640b1c14",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor estadounidense del siglo XX se asocia al expresionismo abstracto y a la técnica del «dripping» (pintura goteada)?",
+    "reponse": "Jackson Pollock",
+    "choix": [
+      "Jackson Pollock",
+      "Mark Rothko",
+      "Willem de Kooning",
+      "Franz Kline"
+    ],
+    "notesParChoix": {
+      "Mark Rothko": "También expresionista abstracto, pero pintor de grandes campos de color, no de dripping.",
+      "Willem de Kooning": "Figura principal del action painting junto a Pollock, pero con pincel y amplios gestos.",
+      "Franz Kline": "Expresionista abstracto conocido por sus grandes lienzos en blanco y negro, no por el dripping."
+    },
+    "explication": "Pollock extendía los lienzos en el suelo del taller para lanzar y gotear la pintura desde todos los lados, un método gestual que rompió con la pintura de caballete tradicional.\n\nFuente: https://fr.wikipedia.org/wiki/Jackson_Pollock",
+    "astuce": "«Jack the Dripper», apodo que le puso Time en 1956: JACKson Pollock, el que gotea."
+  },
+  {
+    "id": "1c292ea9-4a6c-498c-bc53-2df2cdf43118",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor austriaco, figura del Art Nouveau vienés, pintó «El beso» cubierto de pan de oro?",
+    "reponse": "Gustav Klimt",
+    "choix": [
+      "Gustav Klimt",
+      "Egon Schiele",
+      "Oskar Kokoschka",
+      "Koloman Moser"
+    ],
+    "notesParChoix": null,
+    "explication": "Hijo de un orfebre, Klimt usaba auténtico pan de oro en sus cuadros; esta «etapa dorada» culminó con El beso, pintado hacia 1908-1909.\n\nFuente: https://fr.wikipedia.org/wiki/Gustav_Klimt",
+    "astuce": "KLIMt suena a «CLIN», el tintineo del oro: «El beso» brilla con pan de oro."
+  },
+  {
+    "id": "cde93684-154e-4e41-bd70-a04a0ddd51c1",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor británico, apodado «pintor de la luz» y considerado precursor del impresionismo, legó gran parte de su obra a la nación británica?",
+    "reponse": "William Turner",
+    "choix": [
+      "William Turner",
+      "John Constable",
+      "Thomas Gainsborough",
+      "John Everett Millais"
+    ],
+    "notesParChoix": {
+      "John Constable": "Pintor británico de la misma generación, pero no es él.",
+      "Thomas Gainsborough": "Retratista y paisajista británico del siglo XVIII, anterior a Turner.",
+      "John Everett Millais": "Pintor prerrafaelita británico del siglo XIX, de estilo muy distinto."
+    },
+    "explication": "El legado Turner incluía unos cien cuadros terminados, 182 sin terminar y más de 19 000 dibujos y bocetos; la mayor parte se conserva hoy en la Tate Britain.\n\nFuente: https://www.nationalgallery.org.uk/artists/joseph-mallord-william-turner",
+    "astuce": "Como un girasol, TURNer se vuelve («turn», en inglés) hacia la luz."
+  },
+  {
+    "id": "ff6af376-023f-4b7e-a45a-1b4515606799",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor del Renacimiento, maestro indiscutible del color, se considera el mayor representante de la escuela veneciana del siglo XVI?",
+    "reponse": "Tiziano",
+    "choix": [
+      "Tiziano",
+      "Rafael",
+      "Caravaggio",
+      "Botticelli"
+    ],
+    "notesParChoix": null,
+    "explication": "Fue además pintor oficial de varios soberanos europeos, entre ellos el emperador Carlos V.\n\nFuente: https://fr.wikipedia.org/wiki/Titien",
+    "astuce": "¿Un pintor venecIANO? TizIANO: la rima ya está en su nombre."
+  },
+  {
+    "id": "d99f8205-aa2f-4c70-b0ed-4d9dbe53e4c9",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor se convirtió en 1632 en el retratista oficial del rey Carlos I de Inglaterra, de quien pintó unos cuarenta retratos?",
+    "reponse": "Anton van Dyck",
+    "choix": [
+      "Anton van Dyck",
+      "Peter Paul Rubens",
+      "Hans Holbein el Joven",
+      "Frans Hals"
+    ],
+    "notesParChoix": {
+      "Peter Paul Rubens": "También armado caballero por Carlos I, pero no se quedó en su corte.",
+      "Hans Holbein el Joven": "Alemán, muerto en 1543: no llegó a conocer a Carlos I.",
+      "Frans Hals": "Pintor neerlandés, nunca vinculado a la corte de Inglaterra."
+    },
+    "explication": "Este flamenco había sido el principal ayudante de Rubens, que veía en él «al mejor de [sus] discípulos». En Londres, el rey lo armó caballero y creó para él el título de «pintor principal ordinario».\n\nFuente: https://fr.wikipedia.org/wiki/Antoine_van_Dyck",
+    "astuce": "Perilla y bigote: la barba de Carlos I en sus retratos se llama en inglés una «Van Dyck»."
+  },
+  {
+    "id": "37a63642-474f-4cb9-a98d-99ec6166a229",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor de los siglos XV y XVI es famoso por sus composiciones fantásticas y de pesadilla, como el tríptico «El carro de heno»?",
+    "reponse": "El Bosco",
+    "choix": [
+      "El Bosco",
+      "Pieter Brueghel el Viejo",
+      "Jan van Eyck",
+      "Alberto Durero"
+    ],
+    "notesParChoix": {
+      "Pieter Brueghel el Viejo": "Pintor brabanzón nacido hacia 1525, gran heredero de la inspiración diabólica de El Bosco; pero El carro de heno es de El Bosco, muerto antes de que naciera.",
+      "Jan van Eyck": "Primitivo flamenco muerto en 1441, célebre por retratos minuciosos como El matrimonio Arnolfini, no por escenas fantásticas.",
+      "Alberto Durero": "Dibujante, grabador y pintor alemán del Renacimiento (1471-1528), famoso por sus grabados; El carro de heno no es suyo."
+    },
+    "explication": "Sus criaturas híbridas y su imaginería onírica fascinaron durante mucho tiempo a los surrealistas del siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Bosch",
+    "astuce": "El BOSco, como un BOSque: llénalo de diablos y monstruos."
+  },
+  {
+    "id": "2aa293f9-e69c-499b-8e32-0be617d26c80",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor español es, junto con Georges Braque, el origen del cubismo?",
+    "reponse": "Pablo Picasso",
+    "choix": [
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Joan Miró",
+      "Francisco de Goya"
+    ],
+    "notesParChoix": null,
+    "explication": "El cubismo descompone los objetos en formas geométricas vistas desde varios ángulos a la vez: una ruptura radical con la perspectiva clásica heredada del Renacimiento.\n\nFuente: https://fr.wikipedia.org/wiki/Pablo_Picasso",
+    "astuce": "PICasso PICa los objetos en facetas geométricas: es el cubismo."
+  },
+  {
+    "id": "2f1c79ae-8061-4a46-b8d5-8419c3391342",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor y escultor impresionista francés es famoso por representar bailarinas de ballet en la Ópera de París?",
+    "reponse": "Edgar Degas",
+    "choix": [
+      "Edgar Degas",
+      "Claude Monet",
+      "Pierre-Auguste Renoir",
+      "Paul Cézanne"
+    ],
+    "notesParChoix": null,
+    "explication": "De hecho, prefería que lo llamaran «realista» antes que «impresionista».\n\nFuente: https://fr.wikipedia.org/wiki/Edgar_Degas",
+    "astuce": "Degas y sus bailarinas: D de Degas, D de danza."
+  },
+  {
+    "id": "678ec638-7222-4697-8651-f3cd2689453e",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor flamenco del siglo XV, pionero de la pintura al óleo, es autor del doble retrato llamado «El matrimonio Arnolfini»?",
+    "reponse": "Jan van Eyck",
+    "choix": [
+      "Jan van Eyck",
+      "El Bosco",
+      "Rogier van der Weyden",
+      "Pieter Brueghel el Viejo"
+    ],
+    "notesParChoix": {
+      "El Bosco": "Nacido hacia 1450 en Bolduque, el pintor de El jardín de las delicias es una generación posterior a Van Eyck.",
+      "Rogier van der Weyden": "Otro primitivo flamenco del siglo XV, formado con Robert Campin en Tournai, pero no autor de los Arnolfini.",
+      "Pieter Brueghel el Viejo": "Pintor del siglo XVI (hacia 1525-1569), un siglo después de Van Eyck."
+    },
+    "explication": "Su lema personal, «Als ich kan» («Lo mejor que puedo»), figuraba en el marco de varias de sus obras.\n\nFuente: https://fr.wikipedia.org/wiki/Jan_van_Eyck",
+    "astuce": "En la pared de los Arnolfini firma «Johannes de Eyck fuit hic»: Jan van Eyck estuvo aquí."
+  },
+  {
+    "id": "c9926765-4966-4094-bf2b-a668cf6531fb",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor flamenco es famoso por sus escenas de la vida campesina, como «Los cazadores en la nieve»?",
+    "reponse": "Pieter Brueghel el Viejo",
+    "choix": [
+      "Pieter Brueghel el Viejo",
+      "Jan van Eyck",
+      "Hans Memling",
+      "El Bosco"
+    ],
+    "notesParChoix": null,
+    "explication": "A diferencia de la mayoría de sus contemporáneos, centrados en temas religiosos o aristocráticos, Brueghel dedicó gran parte de su obra a la vida cotidiana de los campesinos flamencos, con un realismo raro en su época.\n\nFuente: https://fr.wikipedia.org/wiki/Pieter_Brueghel_l%27Ancien",
+    "astuce": "Lo apodaban «Boeren-Bruegel»: el BRUEGEL de los campesinos."
+  },
+  {
+    "id": "8c5f822c-6fe6-4050-ad6e-790c6186b08d",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés del siglo XIX, asociado a la escuela de Barbizon, es autor de «Las espigadoras» y «El ángelus»?",
+    "reponse": "Jean-François Millet",
+    "choix": [
+      "Jean-François Millet",
+      "Gustave Courbet",
+      "Camille Corot",
+      "Théodore Rousseau"
+    ],
+    "notesParChoix": {
+      "Gustave Courbet": "Figura principal de la corriente realista, no es autor de ninguno de estos dos lienzos.",
+      "Camille Corot": "También cofundador de la escuela de Barbizon, pero «Las espigadoras» y «El ángelus» son de Millet.",
+      "Théodore Rousseau": "Cofundador de la escuela de Barbizon, paisajista atento a la naturaleza en todas las estaciones."
+    },
+    "explication": "Sus obras, centradas en el mundo campesino, inspiraron entre otros a Vincent van Gogh, que hizo varias copias.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Millet",
+    "astuce": "En francés, MILLET es «mijo»: el pintor de los campos y las espigas."
+  },
+  {
+    "id": "99f32c84-0726-49a1-814f-9175e3169847",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés del siglo XIX, líder del movimiento realista, pintó «Un entierro en Ornans»?",
+    "reponse": "Gustave Courbet",
+    "choix": [
+      "Gustave Courbet",
+      "Jean-François Millet",
+      "Honoré Daumier",
+      "Édouard Manet"
+    ],
+    "notesParChoix": {
+      "Jean-François Millet": "Pintor realista de escenas campesinas, uno de los fundadores de la escuela de Barbizon.",
+      "Honoré Daumier": "Litógrafo y caricaturista, conocido por sus sátiras políticas.",
+      "Édouard Manet": "Precursor de la pintura moderna, a menudo tomado por error por un padre del impresionismo."
+    },
+    "explication": "En 1855, el jurado de la Exposición Universal rechazó «Un entierro en Ornans»: Courbet levantó entonces, en la avenida Montaigne, su propio «Pabellón del Realismo», donde expuso cuarenta obras suyas.\n\nFuente: https://fr.wikipedia.org/wiki/Gustave_Courbet ; https://fr.wikipedia.org/wiki/Un_enterrement_%C3%A0_Ornans",
+    "astuce": "COURBet no se CURVa en reverencias: pinta lo real sin halagar."
+  },
+  {
+    "id": "770bcc05-7ad0-48f6-a342-89e7895723ad",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés es conocido por los papeles recortados de colores que hizo al final de su vida?",
+    "reponse": "Henri Matisse",
+    "choix": [
+      "Henri Matisse",
+      "Georges Braque",
+      "André Derain",
+      "Raoul Dufy"
+    ],
+    "notesParChoix": {
+      "Georges Braque": "Inventó los collages de papel en su etapa cubista (1911-1914), no los papeles recortados del final de una vida.",
+      "André Derain": "Uno de los fundadores del fauvismo, que tras 1918 volvió a un realismo clásico; no hizo papeles recortados.",
+      "Raoul Dufy": "Pasó por el fauvismo y es autor de «El Hada Electricidad» (1937), una pintura inmensa, no un papel recortado."
+    },
+    "explication": "Debilitado y a menudo en cama en sus últimos años, recurrió a esta técnica que él llamaba «dibujar con tijeras».\n\nFuente: https://fr.wikipedia.org/wiki/Henri_Matisse",
+    "astuce": "MATisse, maestro del MATiz: recorta colores con las tijeras."
+  }
+]

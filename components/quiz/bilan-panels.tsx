@@ -15,7 +15,7 @@ import { themeIcon } from "@/lib/quiz/theme-icons";
  * chiffre global ne dira.
  */
 
-/** Les décimales à la façon de la langue : « 1,5 » en français, « 1.5 » en anglais. */
+/** Les décimales à la façon de la langue : « 1,5 » en français et en espagnol, « 1.5 » en anglais. */
 const nombre = (n: number, decimales = 1, langue: Langue = "fr") =>
   new Intl.NumberFormat(LOCALE_INTL[langue], { minimumFractionDigits: decimales, maximumFractionDigits: decimales }).format(n);
 const signe = (n: number, decimales = 1, langue: Langue = "fr") =>

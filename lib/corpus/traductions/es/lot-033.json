@@ -1,0 +1,805 @@
+[
+  {
+    "id": "36f847da-cb03-4dc1-9769-3e60dc75a0c5",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Albania?",
+    "reponse": "Tirana",
+    "choix": [
+      "Tirana",
+      "Durrës",
+      "Shkodër",
+      "Vlora"
+    ],
+    "notesParChoix": {
+      "Durrës": "Gran puerto de la costa adriática, capital de Albania de 1914 a 1920.",
+      "Shkodër": "Gran ciudad del norte del país, junto al lago del mismo nombre.",
+      "Vlora": "Puerto del sur, donde se proclamó la independencia en 1912."
+    },
+    "explication": "Nació en 1614, cuando el pachá otomano Sulejman Bargjini mandó construir allí una mezquita, una panadería y un baño turco, a cuyo alrededor creció la ciudad.\n\nFuente: https://en.wikipedia.org/wiki/Tirana ; https://fr.wikipedia.org/wiki/Tirana",
+    "astuce": "Tirana, capital del país de las águilas: Shqipëria, Albania, y su águila de dos cabezas."
+  },
+  {
+    "id": "6dbca250-f7f4-4e23-b72c-89560a0144c4",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Alemania?",
+    "reponse": "Berlín",
+    "choix": [
+      "Berlín",
+      "Múnich",
+      "Fráncfort",
+      "Hamburgo"
+    ],
+    "notesParChoix": {
+      "Múnich": "Capital de Baviera, tercera ciudad del país después de Berlín y Hamburgo.",
+      "Fráncfort": "Sede del Banco Central Europeo; en 1949 se prefirió Bonn como capital de la RFA.",
+      "Hamburgo": "Segunda ciudad de Alemania y primer puerto del país, pero no su capital."
+    },
+    "explication": "Capital de la Alemania reunificada desde el 3 de octubre de 1990 —el Bundestag y la Cancillería no volvieron hasta 1999—, la ciudad estuvo mucho tiempo dividida por el muro entre los sectores Este y Oeste. Su oso, emblema de la ciudad, no le dio nombre: «Berlín» vendría de una palabra eslava que designaba un pantano.\n\nFuente: https://fr.wikipedia.org/wiki/Berlin",
+    "astuce": null
+  },
+  {
+    "id": "149f856a-5d40-461a-a73c-3f74e45c38bf",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Australia?",
+    "reponse": "Canberra",
+    "choix": [
+      "Canberra",
+      "Sídney",
+      "Melbourne",
+      "Perth"
+    ],
+    "notesParChoix": {
+      "Sídney": "Capital del estado de Nueva Gales del Sur; su rivalidad con Melbourne hizo nacer Canberra.",
+      "Melbourne": "Capital del estado de Victoria; albergó el Parlamento federal de 1901 a 1927, mientras se construía Canberra.",
+      "Perth": "Capital del estado de Australia Occidental."
+    },
+    "explication": "Canberra se creó de la nada a comienzos del siglo XX como compromiso político entre Sídney y Melbourne, que se disputaban el título de capital.\n\nFuente: https://fr.wikipedia.org/wiki/Canberra",
+    "astuce": "Ni Sídney ni Melbourne: Canberra, capital construida entre las dos para zanjar la disputa."
+  },
+  {
+    "id": "32ecfcaf-121e-405e-9dff-03d073292da0",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de España?",
+    "reponse": "Madrid",
+    "choix": [
+      "Madrid",
+      "Barcelona",
+      "Sevilla",
+      "Valencia"
+    ],
+    "notesParChoix": null,
+    "explication": "Situada en pleno centro de la península ibérica, es una de las capitales europeas a mayor altitud, a más de 650 metros. En su Puerta del Sol, una placa señala el kilómetro cero de las carreteras españolas.\n\nFuente: https://fr.wikipedia.org/wiki/Madrid",
+    "astuce": null
+  },
+  {
+    "id": "ad5c9180-034d-463c-9665-6ffb759adcf0",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de la India?",
+    "reponse": "Nueva Delhi",
+    "choix": [
+      "Nueva Delhi",
+      "Bangalore",
+      "Bombay",
+      "Calcuta"
+    ],
+    "notesParChoix": null,
+    "explication": "La India británica trasladó su capital de Calcuta a Delhi en 1911. Edwin Lutyens y Herbert Baker diseñaron allí un barrio nuevo de ministerios y avenidas ceremoniales, inaugurado en 1931, es decir, dieciséis años antes de la independencia, que lo heredó. La aglomeración de Delhi es hoy una de las más pobladas del mundo, y el distrito de Nueva Delhi ocupa solo una pequeña parte.",
+    "astuce": "NUEVA Delhi: la capital de la India es la ciudad NUEVA, no la vieja Delhi que la rodea."
+  },
+  {
+    "id": "d3dce00b-66ef-457b-9af4-2fa2aa4530f8",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Italia?",
+    "reponse": "Roma",
+    "choix": [
+      "Roma",
+      "Milán",
+      "Nápoles",
+      "Turín"
+    ],
+    "notesParChoix": {
+      "Milán": "Capital económica de Italia, en Lombardía.",
+      "Nápoles": "Gran ciudad del sur de Italia, al pie del Vesubio.",
+      "Turín": "Primera capital de la Italia unificada, de 1861 a 1865."
+    },
+    "explication": "Anexionada al Reino de Italia en 1870, Roma se convirtió en su capital; hasta entonces lo era de los Estados Pontificios, gobernados por el papa.\n\nFuente: https://fr.wikipedia.org/wiki/Rome ; https://en.wikipedia.org/wiki/Rome",
+    "astuce": "Roma: Italia, cuya capital contiene otro país, el Vaticano."
+  },
+  {
+    "id": "518f5f79-94f6-41bd-b8a8-d646b5356619",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Ucrania?",
+    "reponse": "Kiev",
+    "choix": [
+      "Kiev",
+      "Járkov",
+      "Leópolis",
+      "Odesa"
+    ],
+    "notesParChoix": {
+      "Járkov": "Segunda ciudad de Ucrania, en el noreste, cerca de la frontera rusa.",
+      "Leópolis": "Gran ciudad del oeste de Ucrania, la antigua Lemberg, en Galitzia.",
+      "Odesa": "El gran puerto ucraniano del mar Negro."
+    },
+    "explication": "Según la leyenda que recoge la Crónica de los años pasados, Kiev fue fundada por tres hermanos, Kyi, Schek y Joriv, y su hermana Lybid; la ciudad debería su nombre al mayor, Kyi.\n\nFuente: https://fr.wikipedia.org/wiki/Kiev ; https://en.wikipedia.org/wiki/Kyiv",
+    "astuce": "Kiev, a orillas del Dniéper, fue en la Edad Media la capital de la Rus de Kiev: Ucrania."
+  },
+  {
+    "id": "a9499354-759b-4738-8a3a-b0e3df0b67bf",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Egipto?",
+    "reponse": "El Cairo",
+    "choix": [
+      "El Cairo",
+      "Alejandría",
+      "Guiza",
+      "Luxor"
+    ],
+    "notesParChoix": {
+      "Alejandría": "Gran puerto mediterráneo, fundado por Alejandro Magno.",
+      "Guiza": "La ciudad de las grandes pirámides, en la otra orilla del Nilo frente a El Cairo.",
+      "Luxor": "La ciudad de los templos de Karnak y Luxor, la antigua Tebas."
+    },
+    "explication": "El Cairo fue fundado en 969 por Yáuhar, general de la dinastía fatimí, el mismo año en que esta conquistó Egipto.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Caire ; https://en.wikipedia.org/wiki/Cairo",
+    "astuce": "El Cairo, al-Qāhira, «la Victoriosa», a orillas del Nilo: Egipto."
+  },
+  {
+    "id": "1ca3ce51-0db8-4f39-8588-8b1855d75467",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Bélgica?",
+    "reponse": "Bruselas",
+    "choix": [
+      "Bruselas",
+      "Amberes",
+      "Gante",
+      "Lieja"
+    ],
+    "notesParChoix": {
+      "Amberes": "Gran puerto flamenco, a orillas del Escalda.",
+      "Gante": "Ciudad flamenca, capital de Flandes Oriental.",
+      "Lieja": "Gran ciudad valona, a orillas del Mosa."
+    },
+    "explication": "La revolución belga estalló en Bruselas el 25 de agosto de 1830, a la salida de una representación de la ópera La muda de Portici. La ciudad pasó entonces a ser la capital del nuevo reino.\n\nFuente: https://fr.wikipedia.org/wiki/Bruxelles ; https://en.wikipedia.org/wiki/Brussels",
+    "astuce": "Bruselas: capital de Bélgica y, de paso, sede de las instituciones europeas."
+  },
+  {
+    "id": "c9c97c67-fbaf-4ba2-a854-4bcb41e0f67b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Finlandia?",
+    "reponse": "Helsinki",
+    "choix": [
+      "Helsinki",
+      "Espoo",
+      "Tampere",
+      "Turku"
+    ],
+    "notesParChoix": {
+      "Espoo": "Segunda ciudad de Finlandia, vecina de Helsinki.",
+      "Tampere": "Gran ciudad del interior de Finlandia, antiguo centro industrial.",
+      "Turku": "Antigua capital de Finlandia, hasta 1812."
+    },
+    "explication": "El 8 de abril de 1812, bajo dominio ruso, la capital de Finlandia pasó de Turku a Helsinki.\n\nFuente: https://fr.wikipedia.org/wiki/Helsinki ; https://en.wikipedia.org/wiki/Helsinki",
+    "astuce": "Helsinki está frente a Tallin, ochenta kilómetros al sur: Finlandia."
+  },
+  {
+    "id": "4758f183-26d9-4107-9c81-b52f621ee814",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Francia?",
+    "reponse": "París",
+    "choix": [
+      "París",
+      "Bruselas",
+      "Lyon",
+      "Marsella"
+    ],
+    "notesParChoix": {
+      "Bruselas": "Capital de Bélgica.",
+      "Lyon": "Gran ciudad de Francia, en la confluencia del Ródano y el Saona.",
+      "Marsella": "Segunda ciudad de Francia, gran puerto del Mediterráneo."
+    },
+    "explication": "Los romanos la llamaban Lutecia. A comienzos del siglo VI, Clodoveo, rey de los francos, la convirtió en la capital de su reino.\n\nFuente: https://fr.wikipedia.org/wiki/Paris ; https://en.wikipedia.org/wiki/Paris",
+    "astuce": "París, por la tribu gala de los Parisii, instalada en la isla de la Cité."
+  },
+  {
+    "id": "ec828bec-6be1-43f9-a455-59ccf43b83c0",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Grecia?",
+    "reponse": "Atenas",
+    "choix": [
+      "Atenas",
+      "Heraclión",
+      "Patras",
+      "Tesalónica"
+    ],
+    "notesParChoix": {
+      "Heraclión": "La ciudad más grande de Creta.",
+      "Patras": "Gran puerto del norte del Peloponeso.",
+      "Tesalónica": "La segunda ciudad del país, en la Macedonia griega."
+    },
+    "explication": "A pesar de su pasado antiguo, Atenas no fue capital del Reino de Grecia, recién independizado, hasta 1834.\n\nFuente: https://fr.wikipedia.org/wiki/Athènes ; https://en.wikipedia.org/wiki/Athens",
+    "astuce": "ATENAs lleva el nombre de ATENEA, que ganó la ciudad a Poseidón al ofrecer el olivo. Grecia."
+  },
+  {
+    "id": "42f953dc-4621-44e6-9ed6-508a7cac6fad",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Noruega?",
+    "reponse": "Oslo",
+    "choix": [
+      "Oslo",
+      "Bergen",
+      "Stavanger",
+      "Trondheim"
+    ],
+    "notesParChoix": {
+      "Bergen": "Segunda ciudad de Noruega, gran puerto de la costa oeste.",
+      "Stavanger": "Ciudad de la costa suroeste, capital noruega del petróleo.",
+      "Trondheim": "Ciudad del centro de Noruega, capital en la época vikinga."
+    },
+    "explication": "Según las sagas, Oslo fue fundada hacia 1048 por el rey Harald Hardrada, y se consolidó como capital con Haakon V, a partir de 1299. Tras el incendio de 1624, el rey danés Cristián IV la reconstruyó.\n\nFuente: https://fr.wikipedia.org/wiki/Oslo ; https://en.wikipedia.org/wiki/Oslo",
+    "astuce": "Oslo se llamó Christiania durante tres siglos, antes de recuperar su nombre en 1925."
+  },
+  {
+    "id": "5973f7e5-d99a-4093-9c2f-862a082a833d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Polonia?",
+    "reponse": "Varsovia",
+    "choix": [
+      "Varsovia",
+      "Cracovia",
+      "Gdansk",
+      "Breslavia"
+    ],
+    "notesParChoix": null,
+    "explication": "Cracovia fue la capital del Reino de Polonia hasta que la corte se instaló en Varsovia, a finales del siglo XVI. Tras el levantamiento de 1944, las tropas alemanas destruyeron Varsovia barrio por barrio: al final de la guerra, la mayor parte de la ciudad estaba en ruinas. El casco antiguo se reconstruyó piedra a piedra, a partir de los planos antiguos y de las vistas que pintó en el siglo XVIII Bernardo Bellotto. Esta reconstrucción, casi un facsímil, figura desde 1980 en el patrimonio mundial de la Unesco.",
+    "astuce": "El Pacto de VARSOVIA, la alianza del bloque del Este, se firmó en 1955 en la capital polaca."
+  },
+  {
+    "id": "e4405d42-44ce-41b6-962d-81dd5dbb90c9",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Rusia?",
+    "reponse": "Moscú",
+    "choix": [
+      "Moscú",
+      "Ekaterimburgo",
+      "Novosibirsk",
+      "San Petersburgo"
+    ],
+    "notesParChoix": {
+      "Ekaterimburgo": "Gran ciudad de los Urales, a las puertas de Asia.",
+      "Novosibirsk": "La ciudad más grande de Siberia.",
+      "San Petersburgo": "Capital de Rusia de 1712 a 1918, fundada por Pedro el Grande."
+    },
+    "explication": "Moscú no siempre fue la capital: Pedro el Grande la trasladó a San Petersburgo a comienzos del siglo XVIII, y no volvió a Moscú hasta después de la revolución de 1917.\n\nFuente: https://fr.wikipedia.org/wiki/Moscou ; https://en.wikipedia.org/wiki/Moscow",
+    "astuce": "MOSCÚ, a orillas del MOSCOVA, que le da nombre: Rusia."
+  },
+  {
+    "id": "0e1ab68b-4787-4f60-9731-07355d4d7840",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Suiza?",
+    "reponse": "Berna",
+    "choix": [
+      "Berna",
+      "Basilea",
+      "Ginebra",
+      "Zúrich"
+    ],
+    "notesParChoix": null,
+    "explication": "Suiza no tiene capital en sentido estricto: su constitución no designa ninguna. Berna lleva el título de «ciudad federal» y alberga el gobierno y el parlamento desde 1848, elegida entonces en parte por su posición entre la Suiza alemana y la francesa. Su casco antiguo, encajado en un meandro del Aar, forma parte del patrimonio mundial.",
+    "astuce": "El oso, Bär, es el emblema de BERNA: la capital suiza no es Zúrich ni Ginebra."
+  },
+  {
+    "id": "6671b102-5179-4937-b343-0d4821c11e39",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Turquía?",
+    "reponse": "Ankara",
+    "choix": [
+      "Ankara",
+      "Antalya",
+      "Estambul",
+      "Esmirna"
+    ],
+    "notesParChoix": {
+      "Antalya": "Destino de playa de la costa mediterránea, no la capital.",
+      "Estambul": "La ciudad más grande del país y antigua capital otomana, pero ya no es la capital.",
+      "Esmirna": "Gran puerto del mar Egeo, no la capital."
+    },
+    "explication": "Durante la guerra de independencia, Mustafa Kemal la convirtió en el centro de la lucha nacional: la Gran Asamblea Nacional de Turquía se inauguró allí el 23 de abril de 1920. Ankara pasó a ser la capital en 1923, con la República.\n\nFuente: https://fr.wikipedia.org/wiki/Ankara ; https://en.wikipedia.org/wiki/Ankara",
+    "astuce": "Atatürk trasladó la capital de Estambul a Ankara, en el corazón de Anatolia."
+  },
+  {
+    "id": "2967eab7-6787-4185-9315-398348820771",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de la República Popular China?",
+    "reponse": "Pekín",
+    "choix": [
+      "Pekín",
+      "Cantón",
+      "Hong Kong",
+      "Shanghái"
+    ],
+    "notesParChoix": {
+      "Cantón": "Gran ciudad portuaria del sur de China, Guangzhou.",
+      "Hong Kong": "Región administrativa especial, devuelta a China por el Reino Unido en 1997.",
+      "Shanghái": "La ciudad más grande de China, pero no su capital."
+    },
+    "explication": "A comienzos del siglo XV, el emperador Yongle, de la dinastía Ming, trasladó allí su capital desde Nankín y mandó construir la Ciudad Prohibida.\n\nFuente: https://fr.wikipedia.org/wiki/Pékin ; https://en.wikipedia.org/wiki/Beijing",
+    "astuce": "Pekín, Beijing: «la capital del norte», frente a Nankín, Nanjing, «la capital del sur»."
+  },
+  {
+    "id": "49d074bd-9928-42e0-8d1b-0d9223422085",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Estados Unidos?",
+    "reponse": "Washington",
+    "choix": [
+      "Washington",
+      "Chicago",
+      "Los Ángeles",
+      "Nueva York"
+    ],
+    "notesParChoix": null,
+    "explication": "Ni el Norte ni el Sur querían que la capital perteneciera al otro: un compromiso de 1790 creó un distrito federal neutral a orillas del Potomac, con tierras de Maryland y Virginia. La ciudad se diseñó allí desde cero. Por eso Washington no pertenece a ningún estado, y sus habitantes no pudieron votar en las presidenciales hasta 1964; en el Congreso, su representación sigue sin derecho a voto.",
+    "astuce": "El primer presidente dio nombre a la capital hecha a medida: Washington, no Nueva York."
+  },
+  {
+    "id": "ede348cb-28eb-476d-8cfd-f3100cb9718f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Brasil?",
+    "reponse": "Brasilia",
+    "choix": [
+      "Brasilia",
+      "Río de Janeiro",
+      "Salvador",
+      "São Paulo"
+    ],
+    "notesParChoix": null,
+    "explication": "Brasilia se construyó en menos de cuatro años sobre una meseta casi vacía y se inauguró el 21 de abril de 1960, para llevar el país hacia su interior. Su plano en forma de avión es de Lúcio Costa, sus edificios de Oscar Niemeyer, y el conjunto es patrimonio mundial desde 1987. Río de Janeiro había sido la capital durante casi dos siglos.",
+    "astuce": "El país está en el nombre: BRASILia, la ciudad del Brasil."
+  },
+  {
+    "id": "d47b2752-4010-48af-9dd7-41fc943c4da1",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Canadá?",
+    "reponse": "Ottawa",
+    "choix": [
+      "Ottawa",
+      "Toronto",
+      "Montreal",
+      "Vancouver"
+    ],
+    "notesParChoix": null,
+    "explication": "Elegida en 1857 por la reina Victoria, por consejo de los dirigentes coloniales, sobre todo por su posición en el límite entre el Alto Canadá anglófono y el Bajo Canadá francófono, lejos de la frontera estadounidense.\n\nFuente: https://fr.wikipedia.org/wiki/Ottawa",
+    "astuce": "Capitales que no son la ciudad más grande: Ottawa, Canberra, Washington, Brasilia."
+  },
+  {
+    "id": "56563b25-bbc7-4fe1-90ce-fc0caa7d4ece",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Chile?",
+    "reponse": "Santiago",
+    "choix": [
+      "Santiago",
+      "Antofagasta",
+      "Concepción",
+      "Valparaíso"
+    ],
+    "notesParChoix": {
+      "Antofagasta": "Puerto del norte de Chile, a las puertas del desierto de Atacama.",
+      "Concepción": "Gran ciudad del sur de Chile.",
+      "Valparaíso": "Puerto del Pacífico donde tiene sede el Congreso Nacional, pero no la capital."
+    },
+    "explication": "El conquistador Pedro de Valdivia fundó Santiago el 12 de febrero de 1541, junto al cerro Huelén, hoy Santa Lucía.\n\nFuente: https://fr.wikipedia.org/wiki/Santiago_(Chili) ; https://en.wikipedia.org/wiki/Santiago",
+    "astuce": "Santiago, al pie de los Andes: Chile, esa larga franja entre la cordillera y el Pacífico."
+  },
+  {
+    "id": "76c2bfb4-7f14-47a6-ac7c-3c600e4afcd5",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Japón?",
+    "reponse": "Tokio",
+    "choix": [
+      "Tokio",
+      "Kioto",
+      "Osaka",
+      "Yokohama"
+    ],
+    "notesParChoix": null,
+    "explication": "Kioto, con la que a menudo se confunde, fue la capital imperial hasta 1868: ese año, el emperador Meiji eligió Edo como residencia, y la ciudad tomó el nombre de Tokio.\n\nFuente: https://fr.wikipedia.org/wiki/Tokyo",
+    "astuce": "Tokio significa «capital del Este»: la capital está en su nombre."
+  },
+  {
+    "id": "dbacd6bf-6720-4514-a858-b46881bf30e3",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de México?",
+    "reponse": "Ciudad de México",
+    "choix": [
+      "Ciudad de México",
+      "Guadalajara",
+      "Monterrey",
+      "Puebla"
+    ],
+    "notesParChoix": {
+      "Guadalajara": "Gran ciudad del oeste de México, capital del estado de Jalisco.",
+      "Monterrey": "Gran ciudad industrial del norte de México.",
+      "Puebla": "Ciudad colonial al sureste de la capital."
+    },
+    "explication": "Los mexicas fundaron Tenochtitlan hacia 1325 en un islote del lago de Texcoco. La ciudad azteca cayó en manos de los españoles en agosto de 1521.\n\nFuente: https://fr.wikipedia.org/wiki/Mexico ; https://en.wikipedia.org/wiki/Mexico_City",
+    "astuce": "La capital se alza sobre el lago desecado donde estaba Tenochtitlan, la capital azteca."
+  },
+  {
+    "id": "d5cb8240-997f-432c-8177-76feb2a140e9",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital del Reino Unido?",
+    "reponse": "Londres",
+    "choix": [
+      "Londres",
+      "Birmingham",
+      "Mánchester",
+      "Edimburgo"
+    ],
+    "notesParChoix": {
+      "Birmingham": "Gran ciudad de las Midlands, en el centro de Inglaterra.",
+      "Mánchester": "Gran ciudad del noroeste de Inglaterra.",
+      "Edimburgo": "La capital de Escocia, no del Reino Unido."
+    },
+    "explication": "Londres nació de Londinium, fundada por los romanos hace casi 2000 años. En 2012 fue la primera ciudad en acoger tres veces los Juegos Olímpicos de verano, tras 1908 y 1948.\n\nFuente: https://fr.wikipedia.org/wiki/Londres ; https://en.wikipedia.org/wiki/London",
+    "astuce": "Londres, a orillas del Támesis: capital de todo el Reino Unido, no solo de Inglaterra."
+  },
+  {
+    "id": "844d743c-4371-412c-9252-8ac167e8a7ee",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital del Vaticano?",
+    "reponse": "Ciudad del Vaticano",
+    "choix": [
+      "Ciudad del Vaticano",
+      "Asís",
+      "Florencia",
+      "Roma"
+    ],
+    "notesParChoix": {
+      "Asís": "Ciudad de Umbría, cuna de san Francisco.",
+      "Florencia": "Capital de la Toscana, capital de Italia de 1865 a 1871.",
+      "Roma": "Capital de Italia, que rodea por completo al Vaticano."
+    },
+    "explication": "Con 44 hectáreas, es el Estado más pequeño del mundo, nacido de los Pactos de Letrán firmados el 11 de febrero de 1929 entre la Santa Sede e Italia.\n\nFuente: https://en.wikipedia.org/wiki/Vatican_City ; https://fr.wikipedia.org/wiki/Vatican",
+    "astuce": "El Vaticano es una ciudad-Estado: la ciudad es el país, no hay nada más que nombrar."
+  },
+  {
+    "id": "6c50943d-b440-49bb-8949-49ab136af3a3",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la segunda isla más grande del mundo, repartida entre dos países, con unos 775 000 km²?",
+    "reponse": "Nueva Guinea",
+    "choix": [
+      "Nueva Guinea",
+      "Borneo",
+      "Madagascar",
+      "Sumatra"
+    ],
+    "notesParChoix": {
+      "Borneo": "3.ª isla más grande del mundo (~743 000 km²), repartida entre tres países.",
+      "Madagascar": "4.ª isla más grande del mundo (~587 000 km²), frente a África.",
+      "Sumatra": "6.ª isla más grande del mundo (~473 000 km²), totalmente indonesia."
+    },
+    "explication": "Solo Groenlandia es más grande. La mitad occidental de la isla forma provincias indonesias, mientras que la oriental constituye la mayor parte del Estado independiente de Papúa Nueva Guinea desde 1975.\n\nFuente: https://fr.wikipedia.org/wiki/Nouvelle-Guin%C3%A9e",
+    "astuce": null
+  },
+  {
+    "id": "dbb50c0d-fde8-4384-ae4c-344e580750e9",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la moneda de la India?",
+    "reponse": "rupia",
+    "choix": [
+      "rupia",
+      "afgani",
+      "diram",
+      "renminbi"
+    ],
+    "notesParChoix": {
+      "afgani": "La moneda de Afganistán.",
+      "diram": "La centésima parte del somoni, la moneda de Tayikistán.",
+      "renminbi": "La moneda de China, cuya unidad es el yuan."
+    },
+    "explication": "La palabra rupia se remonta al sánscrito rūpya, término relacionado con la plata. Desde 2010, la rupia india tiene su símbolo, ₹, que mezcla la letra devanagari र («ra») y la R latina sin su barra vertical.\n\nFuente: https://fr.wikipedia.org/wiki/Roupie_indienne ; https://en.wikipedia.org/wiki/Indian_rupee",
+    "astuce": "La India tiene la rupia, como Pakistán, Nepal y Sri Lanka: la moneda del subcontinente."
+  },
+  {
+    "id": "4ae42266-bd14-4b27-9239-fef13359e33b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la moneda de Turquía?",
+    "reponse": "lira",
+    "choix": [
+      "lira",
+      "dinar",
+      "dram",
+      "lari"
+    ],
+    "notesParChoix": {
+      "dinar": "La moneda de Argelia, Túnez, Irak o Serbia.",
+      "dram": "La moneda de Armenia.",
+      "lari": "La moneda de Georgia."
+    },
+    "explication": "El 1 de enero de 2005, Turquía sustituyó su antigua lira por una nueva, a razón de una lira nueva por un millón de las antiguas: seis ceros borrados de golpe.\n\nFuente: https://fr.wikipedia.org/wiki/Livre_turque ; https://en.wikipedia.org/wiki/Turkish_lira",
+    "astuce": "Turquía tiene la lira, como Italia antaño, y no el euro ni el dinar."
+  },
+  {
+    "id": "e0e94f70-d5bb-4ac1-8eac-f7ee1940f8cb",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la moneda del Reino Unido?",
+    "reponse": "libra",
+    "choix": [
+      "libra",
+      "dólar",
+      "euro",
+      "rublo"
+    ],
+    "notesParChoix": {
+      "dólar": "La moneda de Estados Unidos, Canadá o Australia.",
+      "euro": "La moneda de la vecina Irlanda y de la zona euro.",
+      "rublo": "La moneda de Rusia."
+    },
+    "explication": "La libra esterlina es la moneda más antigua aún en circulación. Hasta el 15 de febrero de 1971 valía 20 chelines de 12 peniques, es decir, 240 peniques; desde entonces, 100 peniques.\n\nFuente: https://fr.wikipedia.org/wiki/Livre_sterling ; https://en.wikipedia.org/wiki/Pound_sterling",
+    "astuce": "El Reino Unido conservó la libra esterlina y rechazó el euro, mucho antes de dejar la Unión."
+  },
+  {
+    "id": "8850c6cc-2f85-4fc7-9cc9-0a550567e8b1",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la península más grande del mundo, con una superficie de unos 3,1 millones de km²?",
+    "reponse": "La península arábiga",
+    "choix": [
+      "La península arábiga",
+      "La península de Indochina",
+      "La península ibérica",
+      "La península de Kamchatka"
+    ],
+    "notesParChoix": {
+      "La península de Indochina": "Gran península del sudeste asiático, mucho más pequeña.",
+      "La península ibérica": "Península del suroeste de Europa (España, Portugal), mucho más pequeña.",
+      "La península de Kamchatka": "Península volcánica del Extremo Oriente ruso, mucho más pequeña."
+    },
+    "explication": "La península arábiga reúne Arabia Saudí, Yemen, Omán, los Emiratos Árabes Unidos, Catar, Kuwait y Baréin. La bordean el mar Rojo, el golfo Pérsico y el mar Arábigo.\n\nFuente: https://fr.wikipedia.org/wiki/P%C3%A9ninsule_arabique",
+    "astuce": null
+  },
+  {
+    "id": "dcbbe0a8-15cf-40f3-8577-49b208c66dbf",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la isla más grande del Mediterráneo, con unos 25 700 km², que pertenece a Italia y está dominada por el volcán activo Etna?",
+    "reponse": "Sicilia",
+    "choix": [
+      "Sicilia",
+      "Cerdeña",
+      "Chipre",
+      "Creta"
+    ],
+    "notesParChoix": {
+      "Cerdeña": "2.ª isla más grande del Mediterráneo (~24 000 km²), también italiana.",
+      "Chipre": "3.ª isla más grande del Mediterráneo, Estado insular independiente.",
+      "Creta": "La isla más grande de Grecia, pero más pequeña que Sicilia."
+    },
+    "explication": "Separada de la península itálica por el estrecho de Mesina, Sicilia es desde 1946 una región autónoma con un estatuto especial dentro de la República Italiana.\n\nFuente: https://fr.wikipedia.org/wiki/Sicile",
+    "astuce": "La bota italiana patea un balón triangular: Sicilia, la isla de las tres puntas."
+  },
+  {
+    "id": "aa31f30e-6fdb-4b9d-b10b-90fe0278f0de",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la ciudad más poblada de Sudamérica?",
+    "reponse": "São Paulo",
+    "choix": [
+      "São Paulo",
+      "Buenos Aires",
+      "Río de Janeiro",
+      "Bogotá"
+    ],
+    "notesParChoix": {
+      "Buenos Aires": "Capital de Argentina: unos 3 millones de habitantes en la ciudad y 16 millones en el área metropolitana, menos que São Paulo en ambos casos.",
+      "Río de Janeiro": "Segunda ciudad de Brasil: 6,2 millones de habitantes en el censo de 2022, frente a 11,45 millones en São Paulo.",
+      "Bogotá": "Capital de Colombia: algo más de 10 millones de habitantes con su área metropolitana, la mitad que São Paulo."
+    },
+    "explication": "Esta megalópolis brasileña, motor económico del país, tiene cerca de 12 millones de habitantes en la ciudad y más de 21 millones en su área metropolitana.\n\nFuente: https://fr.wikipedia.org/wiki/S%C3%A3o_Paulo",
+    "astuce": "Río tiene la postal; São Paulo, el hormiguero."
+  },
+  {
+    "id": "e738beb6-bd2f-4770-8079-24ebd749dc2e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la ciudad más poblada de Australia, contando su área metropolitana, aunque no sea la capital nacional?",
+    "reponse": "Sídney",
+    "choix": [
+      "Sídney",
+      "Melbourne",
+      "Brisbane",
+      "Perth"
+    ],
+    "notesParChoix": {
+      "Melbourne": "Segunda área metropolitana del país; solo supera a Sídney en una división estadística que le suma su vecina Melton.",
+      "Brisbane": "Capital de Queensland, tercera área metropolitana del país.",
+      "Perth": "Capital de Australia Occidental, cuarta área metropolitana del país."
+    },
+    "explication": "Contando el área metropolitana (el «Gran Sídney»), Sídney sigue siendo la ciudad más poblada del país; Melbourne solo la supera en una división de la Oficina Australiana de Estadística que le suma su vecina Melton. Rival histórica de Melbourne por el título de capital, Sídney tuvo que ceder ese honor a Canberra, elegida como compromiso entre las dos metrópolis.\n\nFuente: https://en.wikipedia.org/wiki/List_of_cities_in_Australia_by_population",
+    "astuce": "Sídney, primera colonia británica en 1788: la ciudad más antigua del país es la más poblada."
+  },
+  {
+    "id": "ccc53fda-a1bd-4ae0-9d24-894d3e5e0529",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la ciudad más poblada de Turquía, construida entre Europa y Asia?",
+    "reponse": "Estambul",
+    "choix": [
+      "Estambul",
+      "Ankara",
+      "Esmirna",
+      "Antalya"
+    ],
+    "notesParChoix": null,
+    "explication": "Aunque es la ciudad más poblada e históricamente más conocida del país, no es la capital de Turquía, que es Ankara desde 1923.\n\nFuente: https://fr.wikipedia.org/wiki/Istanbul",
+    "astuce": "Para los griegos, Estambul sigue siendo Polis, «la Ciudad» a secas: LA ciudad de Turquía."
+  },
+  {
+    "id": "c66fcafd-7684-4d41-b74b-53b8edd4d201",
+    "statut": "traduite",
+    "enonce": "¿Qué exclave ruso del mar Báltico, encajado entre Polonia y Lituania, está separado del resto de Rusia por varios cientos de kilómetros?",
+    "reponse": "El óblast de Kaliningrado",
+    "choix": [
+      "El óblast de Kaliningrado",
+      "Crimea",
+      "El óblast de Bélgorod",
+      "La República de Carelia"
+    ],
+    "notesParChoix": {
+      "Crimea": "Península anexionada por Rusia en 2014, unida al territorio ruso por un puente.",
+      "El óblast de Bélgorod": "Región rusa fronteriza con Ucrania, contigua al resto del país.",
+      "La República de Carelia": "Región rusa fronteriza con Finlandia, contigua al resto del país."
+    },
+    "explication": "Antigua Königsberg alemana, conquistada por el Ejército Rojo en 1945 y anexionada por la URSS en 1946, Kaliningrado está hoy separada del resto de Rusia por dos países: por carretera o tren se atraviesa Lituania y después Bielorrusia.\n\nFuente: https://fr.wikipedia.org/wiki/Kaliningrad_(oblast)",
+    "astuce": "Kant casi nunca salió de Königsberg: su ciudad es hoy el exclave de Kaliningrado."
+  },
+  {
+    "id": "7d1447a6-905d-47bb-9de0-8ec542eee82a",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la frontera terrestre continua (de un solo tramo) más larga entre dos países del mundo?",
+    "reponse": "Frontera Kazajistán-Rusia",
+    "choix": [
+      "Frontera Kazajistán-Rusia",
+      "Frontera Canadá-Estados Unidos",
+      "Frontera China-Mongolia",
+      "Frontera Argentina-Chile"
+    ],
+    "notesParChoix": {
+      "Frontera Canadá-Estados Unidos": "La más larga en total (~8891 km), pero partida en dos tramos separados.",
+      "Frontera China-Mongolia": "Unos 4630 km, más corta.",
+      "Frontera Argentina-Chile": "Unos 5300 km a lo largo de los Andes, más corta que la otra."
+    },
+    "explication": "La frontera entre Canadá y Estados Unidos es más larga en total (unos 8891 km), pero está dividida en dos tramos distintos (uno de ellos el de Alaska), así que no es continua de un solo tramo. La de Kazajistán y Rusia mide, según las mediciones, de 6846 a 7644 km: en cualquier caso, más que el tramo canadiense-estadounidense más largo (unos 6400 km).\n\nFuente: https://fr.wikipedia.org/wiki/Frontière_entre_le_Kazakhstan_et_la_Russie",
+    "astuce": "El mayor país sin litoral, Kazajistán, apoya todo su norte, del Caspio al Altái, en Rusia"
+  },
+  {
+    "id": "1022ab55-1e02-4c28-a394-45d093d43c53",
+    "statut": "traduite",
+    "enonce": "¿Qué línea de ferrocarril, que une Xining con Lhasa y cruza el paso de Tanggula a 5072 metros de altitud, es la vía férrea más alta del mundo?",
+    "reponse": "La línea Qinghai-Tíbet",
+    "choix": [
+      "La línea Qinghai-Tíbet",
+      "El Transiberiano",
+      "El tren de los Andes peruanos",
+      "La línea Salta-Antofagasta"
+    ],
+    "notesParChoix": {
+      "El Transiberiano": "La línea más larga del mundo (~9289 km), pero a una altitud modesta.",
+      "El tren de los Andes peruanos": "Línea peruana que sube muy alto, pero menos que la del Tíbet.",
+      "La línea Salta-Antofagasta": "Línea andina que une Argentina y Chile, a gran altitud pero inferior."
+    },
+    "explication": "Inaugurada en 2006, esta línea de casi 2000 km tiene sistemas de oxigenación en los vagones para compensar la altitud extrema. Su estación del paso de Tanggula, a 5068 metros, es además la estación de tren más alta del mundo.\n\nFuente: https://en.wikipedia.org/wiki/Qinghai%E2%80%93Tibet_railway",
+    "astuce": "El tren más alto del mundo circula por el «techo del mundo»: la línea Qinghai-Tíbet."
+  },
+  {
+    "id": "1b0477cb-b33c-4777-84fd-720c1e33586d",
+    "statut": "traduite",
+    "enonce": "¿Qué mar del Mediterráneo, bordeado por Italia, Grecia y Albania, se abre al norte hacia el Adriático por el canal de Otranto?",
+    "reponse": "El mar Jónico",
+    "choix": [
+      "El mar Jónico",
+      "El mar Egeo",
+      "El mar Tirreno",
+      "El mar de Liguria"
+    ],
+    "notesParChoix": null,
+    "explication": "Alberga algunos de los puntos más profundos de todo el Mediterráneo, que superan en algunos lugares los 5000 metros.\n\nFuente: https://fr.wikipedia.org/wiki/Mer_Ionienne",
+    "astuce": "Corfú, Cefalonia, Zante: las islas Jónicas salpican el mar del mismo nombre, al oeste de Grecia."
+  },
+  {
+    "id": "940161c9-59cb-4f29-8885-c2559128f854",
+    "statut": "traduite",
+    "enonce": "¿Qué mar es en realidad un lago salado, la mayor masa de agua interior del mundo?",
+    "reponse": "El mar Caspio",
+    "choix": [
+      "El mar Caspio",
+      "El mar Muerto",
+      "El lago Baikal",
+      "El mar de Aral"
+    ],
+    "notesParChoix": {
+      "El mar Muerto": "También es un lago salado, pero hoy de apenas más de 600 km²: cientos de veces más pequeño que el Caspio.",
+      "El lago Baikal": "El lago más profundo del mundo y la mayor reserva de agua dulce líquida, pero de agua dulce y de solo unos 31 700 km².",
+      "El mar de Aral": "Otro lago salado llamado «mar», que cubría 67 500 km² en 1960 antes de perder casi el 90 % de su superficie."
+    },
+    "explication": "Aunque salado y a menudo llamado «mar», el Caspio está totalmente rodeado de tierra y clasificado geográficamente como un lago; su superficie es comparable a la de Alemania.\n\nFuente: https://fr.wikipedia.org/wiki/Mer_Caspienne ; https://en.wikipedia.org/wiki/Dead_Sea",
+    "astuce": "El mar Muerto es más salado y el Baikal más profundo: el Caspio es el más grande."
+  },
+  {
+    "id": "a12f5391-2a8d-474b-9752-74ecd47211d5",
+    "statut": "traduite",
+    "enonce": "¿Qué mar separa la península de Corea del archipiélago japonés?",
+    "reponse": "El mar de Japón",
+    "choix": [
+      "El mar de Japón",
+      "El mar de China Oriental",
+      "El mar Amarillo",
+      "El mar de Ojotsk"
+    ],
+    "notesParChoix": {
+      "El mar de China Oriental": "Se extiende más al suroeste, entre China, Taiwán y Kyūshū; comunica con el mar de Japón por el estrecho de Corea.",
+      "El mar Amarillo": "Separa la península de Corea de China, al oeste.",
+      "El mar de Ojotsk": "Se extiende al norte de Japón, entre Hokkaidō, Sajalín, Kamchatka y las Kuriles."
+    },
+    "explication": "Su nombre es objeto de una disputa diplomática persistente, ya que Corea del Sur prefiere llamarlo «mar del Este».\n\nFuente: https://fr.wikipedia.org/wiki/Mer_du_Japon",
+    "astuce": "Mar Amarillo al oeste de Corea, teñido por el río Amarillo; al este, el mar de Japón."
+  },
+  {
+    "id": "11b232b9-8283-4f99-9384-7c2ea1685880",
+    "statut": "traduite",
+    "enonce": "¿Qué mar separa el continente europeo del norte de África?",
+    "reponse": "El mar Mediterráneo",
+    "choix": [
+      "El mar Mediterráneo",
+      "El mar Rojo",
+      "El mar Negro",
+      "El mar Báltico"
+    ],
+    "notesParChoix": null,
+    "explication": "Cuna de muchas civilizaciones antiguas (griega, romana, fenicia, egipcia), sigue siendo hoy una ruta migratoria importante y peligrosa.\n\nFuente: https://fr.wikipedia.org/wiki/Mer_M%C3%A9diterran%C3%A9e",
+    "astuce": "MEDITERRÁNEO = en MEDIo de las TIERRAs, entre Europa y el norte de África."
+  },
+  {
+    "id": "02e7773a-2d0f-4915-927e-cc26123fd0f3",
+    "statut": "traduite",
+    "enonce": "¿Qué municipio chino, que depende directamente del gobierno central y tiene un territorio comparable al de Austria, se presenta a menudo erróneamente como la «ciudad más grande del mundo» con casi 32 millones de habitantes?",
+    "reponse": "Chongqing",
+    "choix": [
+      "Chongqing",
+      "Shanghái",
+      "Pekín",
+      "Cantón (Guangzhou)"
+    ],
+    "notesParChoix": {
+      "Shanghái": "Generalmente considerada la ciudad más grande de China: unos 25 millones de habitantes, en un territorio trece veces menor que el de Chongqing.",
+      "Pekín": "Capital de China, casi 22 millones de habitantes.",
+      "Cantón (Guangzhou)": "Gran metrópoli del sur de China, unos 19 millones de habitantes."
+    },
+    "explication": "Esa cifra incluye una amplia población rural repartida en un inmenso territorio administrativo: el núcleo urbano denso de Chongqing tiene en realidad unos diez millones de habitantes, comparable a otras grandes metrópolis chinas.\n\nFuente: https://fr.wikipedia.org/wiki/Chongqing",
+    "astuce": null
+  },
+  {
+    "id": "21862fba-4ca9-4425-b374-f7424e0e3351",
+    "statut": "traduite",
+    "enonce": "¿Qué metrópoli asiática, antigua colonia británica devuelta a China en 1997, es un gran centro financiero mundial?",
+    "reponse": "Hong Kong",
+    "choix": [
+      "Hong Kong",
+      "Singapur",
+      "Shanghái",
+      "Taipéi"
+    ],
+    "notesParChoix": null,
+    "explication": "Según el principio de «un país, dos sistemas», Hong Kong conservó tras la devolución de 1997 un sistema económico y jurídico distinto del de China continental (common law, moneda propia); la ley de seguridad nacional de 2020, sin embargo, ha erosionado esa autonomía. La fecha se debe a un arrendamiento: los Nuevos Territorios se habían cedido por 99 años en 1898, y Londres devolvió todo Hong Kong a su vencimiento. Singapur, la otra plaza financiera, es independiente desde 1965.\n\nFuente: https://fr.wikipedia.org/wiki/Hong_Kong",
+    "astuce": null
+  },
+  {
+    "id": "e6ba51a7-c111-4f62-be6c-441e73efbce3",
+    "statut": "traduite",
+    "enonce": "¿Qué región desértica y rocosa, entre China y Mongolia, es conocida por sus hallazgos de fósiles de dinosaurios?",
+    "reponse": "El desierto de Gobi",
+    "choix": [
+      "El desierto de Gobi",
+      "El desierto de Taklamakán",
+      "El desierto del Néguev",
+      "El desierto de Thar"
+    ],
+    "notesParChoix": null,
+    "explication": "Este desierto frío, donde las temperaturas pueden caer muy por debajo de cero en invierno, entregó en 1923 un nido de huevos fosilizados, prueba de que los dinosaurios ponían huevos; su cuenca de Nemegt recibe el apodo de «valle de los dragones».\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9sert_de_Gobi",
+    "astuce": "Parece que el GOBI se hubiera zampado dinosaurios y huevos para devolverlos en forma de fósiles."
+  }
+]

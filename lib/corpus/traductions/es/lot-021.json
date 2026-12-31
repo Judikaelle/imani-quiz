@@ -1,0 +1,801 @@
+[
+  {
+    "id": "79a1c898-d707-4dfd-98ec-1c817c07b3f7",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor y director de orquesta, al frente de la Ópera de Viena de 1897 a 1907, firmó diez sinfonías monumentales y afirmaba que «la tradición es pereza»?",
+    "reponse": "Gustav Mahler",
+    "choix": [
+      "Gustav Mahler",
+      "Richard Strauss",
+      "Anton Bruckner",
+      "Arnold Schönberg"
+    ],
+    "notesParChoix": {
+      "Richard Strauss": "Compositor alemán contemporáneo de Mahler; codirigió la Ópera de Viena, pero de 1919 a 1924, con Franz Schalk.",
+      "Anton Bruckner": "Compositor austríaco anterior, sinfonista, pero sin ese puesto.",
+      "Arnold Schönberg": "Compositor austríaco influido por Mahler, inventor del dodecafonismo."
+    },
+    "explication": "Más célebre en vida como director que como compositor, Mahler imponía a las orquestas un intenso trabajo de ensayos. Murió en 1911 en Viena y dejó inacabada su Décima Sinfonía.\n\nFuente: https://fr.wikipedia.org/wiki/Gustav_Mahler",
+    "astuce": null
+  },
+  {
+    "id": "3a33693a-ca2b-4116-858d-d1b5b1ba2527",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor y pianista del siglo XIX, de obra dedicada casi por entero al piano, es célebre por sus nocturnos, estudios y mazurcas?",
+    "reponse": "Frédéric Chopin",
+    "choix": [
+      "Frédéric Chopin",
+      "Franz Liszt",
+      "Robert Schumann",
+      "Johannes Brahms"
+    ],
+    "notesParChoix": {
+      "Franz Liszt": "Virtuoso pianista húngaro, amigo de Chopin, autor de estudios pero también de poemas sinfónicos, forma que teorizó: su obra va mucho más allá del piano.",
+      "Robert Schumann": "Compositor y pianista alemán: su piano convive con sinfonías y lieder, 138 de ellos solo en 1840.",
+      "Johannes Brahms": "Compositor alemán de cuatro sinfonías y un Réquiem alemán; sus danzas son las Danzas húngaras, no mazurcas."
+    },
+    "explication": "Nacido en Polonia, patria de la mazurca, pasó la mayor parte de su vida adulta en Francia, donde murió con solo 39 años.\n\nFuente: https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin",
+    "astuce": null
+  },
+  {
+    "id": "c5fadadc-fd63-4834-82fb-781ac6670564",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor y pianista virtuoso del siglo XIX, de los mayores técnicos de su época, fue el primero en dar recitales, conciertos enteros tocados a solas al piano?",
+    "reponse": "Franz Liszt",
+    "choix": [
+      "Franz Liszt",
+      "Frédéric Chopin",
+      "Johannes Brahms",
+      "Anton Rubinstein"
+    ],
+    "notesParChoix": null,
+    "explication": "Sus conciertos despertaban tal entusiasmo que se inventó para la ocasión el término «lisztomanía».\n\nFuente: https://fr.wikipedia.org/wiki/Franz_Liszt",
+    "astuce": null
+  },
+  {
+    "id": "ba7101b1-8b33-4fb8-b584-db1fc0935fd6",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor finlandés es autor del poema sinfónico «Finlandia» (1899-1900), convertido en símbolo de la resistencia nacional frente a la Rusia imperial?",
+    "reponse": "Jean Sibelius",
+    "choix": [
+      "Jean Sibelius",
+      "Edvard Grieg",
+      "Carl Nielsen",
+      "Aulis Sallinen"
+    ],
+    "notesParChoix": {
+      "Edvard Grieg": "Compositor noruego contemporáneo: «Finlandia» no es suya.",
+      "Carl Nielsen": "Compositor danés contemporáneo, no finlandés.",
+      "Aulis Sallinen": "Compositor finlandés, pero muy posterior (siglo XX)."
+    },
+    "explication": "La pieza nació en noviembre de 1899 como último cuadro, «El despertar de Finlandia», de una música escrita para actos en defensa de la prensa finlandesa, reprimida por el régimen ruso; por miedo a la censura, la obra cambió a menudo de título.\n\nFuente: https://fr.wikipedia.org/wiki/Finlandia_(poème_symphonique)",
+    "astuce": "Los gemelos FINN llamaron Sibelius a su programa: unos Finn y un finés."
+  },
+  {
+    "id": "0db20d3b-a6cf-4231-bd08-ce8accdc387c",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor francés es autor del «Bolero», obra orquestal construida sobre la repetición obsesiva de un mismo motivo?",
+    "reponse": "Maurice Ravel",
+    "choix": [
+      "Maurice Ravel",
+      "Claude Debussy",
+      "Erik Satie",
+      "Camille Saint-Saëns"
+    ],
+    "notesParChoix": null,
+    "explication": "Compuesto en 1928, el Bolero hace volver dos melodías, nueve veces cada una, con una orquestación cada vez más rica y sin variar nunca el ritmo: la caja repite 169 veces el mismo motivo bajo un solo y largo crescendo. El propio Ravel lo describía como una pieza de diecisiete minutos que consiste enteramente en «tejido orquestal sin música».\n\nFuente: https://fr.wikipedia.org/wiki/Bol%C3%A9ro_(Ravel)",
+    "astuce": null
+  },
+  {
+    "id": "8ab058da-8bc4-417f-a566-3c48c3d9d167",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor francés es autor del «Preludio a la siesta de un fauno» (1894) y de la ópera «Pelléas y Mélisande»?",
+    "reponse": "Claude Debussy",
+    "choix": [
+      "Claude Debussy",
+      "Maurice Ravel",
+      "Erik Satie",
+      "Gabriel Fauré"
+    ],
+    "notesParChoix": {
+      "Maurice Ravel": "Compositor francés también asociado al impresionismo, autor del Bolero.",
+      "Erik Satie": "Compositor francés contemporáneo, precursor excéntrico, autor de las Gymnopédies.",
+      "Gabriel Fauré": "Compositor francés, maestro de Ravel, de estilo más tardorromántico."
+    },
+    "explication": "Claude Debussy (1862-1918), figura del impresionismo musical, compuso el Preludio a la siesta de un fauno (1894) y la ópera Pelléas y Mélisande (1902).\n\nFuente: https://fr.wikipedia.org/wiki/Claude_Debussy",
+    "astuce": null
+  },
+  {
+    "id": "e0a27754-86c2-41de-9c95-78af09d8562a",
+    "statut": "traduite",
+    "enonce": "¿Qué excéntrico compositor francés, precursor del minimalismo y del surrealismo en música, es autor de las tres «Gymnopédies» para piano (1888)?",
+    "reponse": "Erik Satie",
+    "choix": [
+      "Erik Satie",
+      "Claude Debussy",
+      "Francis Poulenc",
+      "Darius Milhaud"
+    ],
+    "notesParChoix": {
+      "Claude Debussy": "Amigo de Satie, solo orquestó dos de las Gymnopédies, desde finales de 1896.",
+      "Francis Poulenc": "Compositor francés posterior, del Grupo de los Seis, influido por Satie.",
+      "Darius Milhaud": "Compositor francés del Grupo de los Seis, no el autor de las Gymnopédies."
+    },
+    "explication": "El título remite a las gimnopedias, danzas rituales de la antigua Esparta. Estas piezas no se hicieron populares hasta 1910, cuando jóvenes compositores franceses descubrieron su música.\n\nFuente: https://fr.wikipedia.org/wiki/Gymnop%C3%A9dies_(Satie)",
+    "astuce": "Debussy orquestó dos; las tres Gymnopédies para piano son de su amigo Satie."
+  },
+  {
+    "id": "11b70300-1458-4f49-a95c-563846d08bb8",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor húngaro, junto a Zoltán Kodály, recogió miles de melodías populares de Europa del Este para nutrir su música modernista?",
+    "reponse": "Béla Bartók",
+    "choix": [
+      "Béla Bartók",
+      "Ernő Dohnányi",
+      "Franz Liszt",
+      "György Ligeti"
+    ],
+    "notesParChoix": {
+      "Ernő Dohnányi": "Pianista, director y compositor húngaro (1877-1960), defensor de la música de Bartók; su estilo posromántico debe mucho a Brahms, y la recogida de cantos campesinos fue de Bartók y Kodály.",
+      "Franz Liszt": "Compositor húngaro anterior (siglo XIX), sin esta labor etnomusicológica.",
+      "György Ligeti": "Compositor húngaro de la generación siguiente (1923-2006), alumno de Kodály y figura de la vanguardia de posguerra: demasiado joven para las recogidas iniciadas en 1905."
+    },
+    "explication": "Béla Bartók (1881-1945), con Zoltán Kodály, recogió desde 1905, recorriendo pueblos con un fonógrafo, miles de melodías populares húngaras, rumanas y eslovacas, que integró en su lenguaje modernista.\n\nFuente: https://fr.wikipedia.org/wiki/B%C3%A9la_Bart%C3%B3k",
+    "astuce": null
+  },
+  {
+    "id": "7bc3d742-51d5-4ca9-af4b-c8332f7755b5",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor italiano es autor de las óperas «La Bohème», «Tosca» y «Madama Butterfly»?",
+    "reponse": "Giacomo Puccini",
+    "choix": [
+      "Giacomo Puccini",
+      "Giuseppe Verdi",
+      "Pietro Mascagni",
+      "Ruggero Leoncavallo"
+    ],
+    "notesParChoix": {
+      "Giuseppe Verdi": "Autor de «Aida»: al oírla en Pisa, en 1876, el joven Puccini se volcó en la ópera.",
+      "Pietro Mascagni": "Autor de «Cavalleria rusticana» (1890), primera manifestación del verismo musical.",
+      "Ruggero Leoncavallo": "Autor de «Pagliacci» (Payasos, 1892), uno de los manifiestos del verismo."
+    },
+    "explication": "Su última ópera, «Turandot», quedó inacabada a su muerte en 1924; Franco Alfano completó las últimas escenas para el estreno en la Scala de Milán en 1926.\n\nFuente: https://fr.wikipedia.org/wiki/Giacomo_Puccini",
+    "astuce": null
+  },
+  {
+    "id": "5f19d2d5-9618-4cdb-b3ae-b3500487f6d6",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor italiano, autor de «El barbero de Sevilla», escrito en dos semanas, dejó de componer óperas a los 37 años tras «Guillermo Tell»?",
+    "reponse": "Gioachino Rossini",
+    "choix": [
+      "Gioachino Rossini",
+      "Gaetano Donizetti",
+      "Vincenzo Bellini",
+      "Giuseppe Verdi"
+    ],
+    "notesParChoix": {
+      "Gaetano Donizetti": "Compositor italiano contemporáneo, autor de Lucia di Lammermoor, activo más tiempo.",
+      "Vincenzo Bellini": "Compositor italiano contemporáneo, muerto a los 33 años en 1835, en plena carrera (Norma, Los puritanos): nunca dejó de escribir óperas.",
+      "Giuseppe Verdi": "Compositor italiano posterior, activo toda su vida."
+    },
+    "explication": "Gioachino Rossini (1792-1868) compuso El barbero de Sevilla en dos semanas en 1816 y dejó de escribir óperas tras Guillermo Tell (1829), a los 37 años: 39 óperas y luego 39 años sin escribir ninguna.\n\nFuente: https://fr.wikipedia.org/wiki/Gioachino_Rossini",
+    "astuce": "Dejó la ópera por la mesa: un tournedó lleva su nombre, el Rossini."
+  },
+  {
+    "id": "b3791415-9dc3-4427-840a-431e7f543f56",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor romántico francés es autor de la «Sinfonía fantástica» (1830), obra pionera de la música programática?",
+    "reponse": "Hector Berlioz",
+    "choix": [
+      "Hector Berlioz",
+      "Camille Saint-Saëns",
+      "Charles Gounod",
+      "César Franck"
+    ],
+    "notesParChoix": {
+      "Camille Saint-Saëns": "Compositor francés posterior, autor de El carnaval de los animales.",
+      "Charles Gounod": "Compositor romántico francés, conocido sobre todo por la ópera Fausto.",
+      "César Franck": "Compositor francobelga, de música más bien religiosa y de cámara."
+    },
+    "explication": "Berlioz (1803-1869) cuenta en ella, en un programa repartido al público, un «episodio de la vida de un artista» enamorado de una mujer ideal, inspirada en la actriz Harriet Smithson; una melodía, la «idea fija», la representa en los cinco movimientos.\n\nFuente: https://fr.wikipedia.org/wiki/Symphonie_fantastique",
+    "astuce": "El gatito pianista de Los aristogatos se llama Berlioz, como el autor de la Fantástica."
+  },
+  {
+    "id": "e5fec941-ac77-45c7-8e7e-2113b4e44f9b",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor ruso escribió el ballet «La consagración de la primavera», cuyo estreno en 1913 causó un escándalo?",
+    "reponse": "Ígor Stravinski",
+    "choix": [
+      "Ígor Stravinski",
+      "Piotr Ilich Chaikovski",
+      "Serguéi Prokófiev",
+      "Dmitri Shostakóvich"
+    ],
+    "notesParChoix": null,
+    "explication": "El estreno del ballet, el 29 de mayo de 1913 en el teatro de los Campos Elíseos de París, desató un tumulto sonado: sus detractores lo apodaron la «masacre de la primavera».\n\nFuente: https://fr.wikipedia.org/wiki/Le_Sacre_du_printemps",
+    "astuce": "Chaikovski hace bailar cisnes; Stravinski, a una joven hasta la muerte."
+  },
+  {
+    "id": "58d94d5d-ba03-4976-8526-f8f16b8cd007",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor ruso es autor de los ballets «El lago de los cisnes» y «El cascanueces»?",
+    "reponse": "Piotr Ilich Chaikovski",
+    "choix": [
+      "Piotr Ilich Chaikovski",
+      "Ígor Stravinski",
+      "Modest Músorgski",
+      "Nikolái Rimski-Kórsakov"
+    ],
+    "notesParChoix": {
+      "Ígor Stravinski": "Compositor ruso del siglo XX: sus ballets para los Ballets Rusos de Diáguilev son «El pájaro de fuego» (1910), «Petrushka» (1911) y «La consagración de la primavera» (1913).",
+      "Modest Músorgski": "Autor de la ópera «Borís Godunov», de «Una noche en el monte Pelado» y de «Cuadros de una exposición», no de ballets.",
+      "Nikolái Rimski-Kórsakov": "Miembro del Grupo de los Cinco y «mago de la orquesta», contemporáneo de Chaikovski, pero no el autor de estos ballets."
+    },
+    "explication": "Chaikovski solo escribió tres ballets: «El lago de los cisnes», «La bella durmiente» y «El cascanueces». Este último, sin embargo, tuvo una acogida tibia en su estreno en 1892.\n\nFuente: https://fr.wikipedia.org/wiki/Piotr_Ilitch_Tcha%C3%AFkovski",
+    "astuce": null
+  },
+  {
+    "id": "f92b5c67-360a-4e77-8b22-f29b7e969562",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor ruso, del Grupo de los Cinco, es autor de la suite para piano «Cuadros de una exposición», orquestada después por Maurice Ravel?",
+    "reponse": "Modest Músorgski",
+    "choix": [
+      "Modest Músorgski",
+      "Nikolái Rimski-Kórsakov",
+      "Aleksandr Borodín",
+      "Mili Balákirev"
+    ],
+    "notesParChoix": {
+      "Nikolái Rimski-Kórsakov": "También del Grupo de los Cinco: solo editó la suite, publicada en 1886 tras la muerte de su autor.",
+      "Aleksandr Borodín": "También del Grupo de los Cinco, pero esta suite no es suya.",
+      "Mili Balákirev": "Líder del Grupo de los Cinco, no el autor de esta suite para piano."
+    },
+    "explication": "Compuesta en 1874, la suite evoca obras de su amigo Viktor Hartmann, arquitecto y pintor muerto el año anterior, vistas en la exposición organizada en su memoria.\n\nFuente: https://fr.wikipedia.org/wiki/Tableaux_d%27une_exposition",
+    "astuce": "Rimski tiene Sherezade; Borodín, las Danzas polovtsianas: los Cuadros son de Músorgski."
+  },
+  {
+    "id": "b6cdc465-131e-4438-98f6-fd97bb87df40",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor soviético escribió en 1941 su Sinfonía n.º 7, llamada «Leningrado», en parte en la ciudad sitiada por las tropas alemanas?",
+    "reponse": "Dmitri Shostakóvich",
+    "choix": [
+      "Dmitri Shostakóvich",
+      "Serguéi Prokófiev",
+      "Aram Jachaturián",
+      "Dmitri Kabalevski"
+    ],
+    "notesParChoix": {
+      "Serguéi Prokófiev": "Compositor soviético contemporáneo, autor de Pedro y el lobo.",
+      "Aram Jachaturián": "Compositor soviético de origen armenio, autor de la Danza del sable.",
+      "Dmitri Kabalevski": "Compositor soviético contemporáneo, menos célebre."
+    },
+    "explication": "Shostakóvich empezó la sinfonía en el verano de 1941, terminó el tercer movimiento el 29 de septiembre en Leningrado, sitiada desde el día 8, y, evacuado a Kúibyshev, acabó la partitura el 27 de diciembre de 1941.\n\nFuente: https://fr.wikipedia.org/wiki/Symphonie_no_7_de_Chostakovitch",
+    "astuce": "En 1942, Time saca en portada a Shostakóvich de bombero: el sinfonista de Leningrado sitiada."
+  },
+  {
+    "id": "62bfdc11-48ba-4409-9f6c-3ee377126990",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor checo, apodado «padre de la música checa», es autor del ciclo «Má vlast», con el célebre poema sinfónico «El Moldava»?",
+    "reponse": "Bedřich Smetana",
+    "choix": [
+      "Bedřich Smetana",
+      "Antonín Dvořák",
+      "Leoš Janáček",
+      "Zdeněk Fibich"
+    ],
+    "notesParChoix": {
+      "Antonín Dvořák": "Compositor checo más joven, influido por Smetana, pero no el autor de Má vlast.",
+      "Leoš Janáček": "Compositor checo posterior, de estilo modernista distinto.",
+      "Zdeněk Fibich": "Compositor checo contemporáneo, menos célebre."
+    },
+    "explication": "Bedřich Smetana (1824-1884), apodado padre de la música checa, compuso de 1874 a 1879 el ciclo Má vlast («Mi patria»); El Moldava, escrito ya en 1874, cuando estaba sordo, es su movimiento más célebre.\n\nFuente: https://fr.wikipedia.org/wiki/Bed%C5%99ich_Smetana",
+    "astuce": "Smetana significa «crema agria» en checo: la crema de la música checa."
+  },
+  {
+    "id": "5a915ca4-9600-43e1-96df-326b3503bf94",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor, entonces director del conservatorio nacional de música de Nueva York, compuso en 1893 su Sinfonía n.º 9, «Del Nuevo Mundo»?",
+    "reponse": "Antonín Dvořák",
+    "choix": [
+      "Antonín Dvořák",
+      "Bedřich Smetana",
+      "Leoš Janáček",
+      "Gustav Mahler"
+    ],
+    "notesParChoix": {
+      "Bedřich Smetana": "Mayor que Dvořák (1824-1884), autor del ciclo Má vlast («Mi patria»), con El Moldava; murió en 1884, antes de la estancia americana de Dvořák.",
+      "Leoš Janáček": "Más joven que Dvořák (1854-1928), a quien admiraba; hizo carrera en Brno y solo logró fama internacional en sus diez últimos años.",
+      "Gustav Mahler": "Nacido en Bohemia pero compositor austríaco; no dirigió en Nueva York, en la Metropolitan Opera y luego en la Filarmónica, hasta 1908."
+    },
+    "explication": "Antonín Dvořák (1841-1904), director del National Conservatory of Music de Nueva York, compuso su Sinfonía n.º 9 «Del Nuevo Mundo» entre enero y mayo de 1893.\n\nFuente: https://fr.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k",
+    "astuce": null
+  },
+  {
+    "id": "72eda238-d170-4cbe-80d2-7d6f55d1a61f",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor, autor de «L'Orfeo» en 1607, es considerado uno de los creadores del género operístico?",
+    "reponse": "Claudio Monteverdi",
+    "choix": [
+      "Claudio Monteverdi",
+      "Jacopo Peri",
+      "Henry Purcell",
+      "Jean-Baptiste Lully"
+    ],
+    "notesParChoix": {
+      "Jacopo Peri": "Compositor italiano, autor de Euridice (1600), la ópera más antigua que se conserva, pero no de L'Orfeo.",
+      "Henry Purcell": "Compositor barroco inglés posterior, autor de Dido y Eneas.",
+      "Jean-Baptiste Lully": "Compositor italofrancés, fundador de la ópera francesa, posterior."
+    },
+    "explication": "Claudio Monteverdi (1567-1643) compuso L'Orfeo en 1607, siete años después de la Eurídice de Peri; se le considera quien dio a la ópera su carta de nobleza.\n\nFuente: https://fr.wikipedia.org/wiki/Claudio_Monteverdi",
+    "astuce": "Para el padre de la ópera busca un VERDI: MonteVERDI, dos siglos antes del otro."
+  },
+  {
+    "id": "20b9539c-e3d1-4b6f-9d68-7fdf5bedfc44",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor, director y pianista estadounidense firma la música del musical «West Side Story», estrenado en 1957 con el coreógrafo Jerome Robbins?",
+    "reponse": "Leonard Bernstein",
+    "choix": [
+      "Leonard Bernstein",
+      "George Gershwin",
+      "Aaron Copland",
+      "Stephen Sondheim"
+    ],
+    "notesParChoix": {
+      "George Gershwin": "Compositor estadounidense anterior, autor de Rhapsody in Blue, muerto antes de 1957.",
+      "Aaron Copland": "Compositor estadounidense contemporáneo, no el autor de West Side Story.",
+      "Stephen Sondheim": "Letrista de West Side Story, pero no el compositor de la música."
+    },
+    "explication": "West Side Story traslada Romeo y Julieta al Upper West Side de Manhattan, donde se enfrentan dos bandas, los Jets y los Sharks. Bernstein dirigió además la Filarmónica de Nueva York de 1958 a 1969, donde sus «Young People's Concerts» se emitían por televisión. La versión cinematográfica de 1961 ganó diez Óscar.\n\nFuente: https://fr.wikipedia.org/wiki/Leonard_Bernstein",
+    "astuce": "West Side Story: Sondheim escribe las letras y Bernstein la música."
+  },
+  {
+    "id": "fce5f3f4-c69a-49dc-84fc-07bffc671df8",
+    "statut": "traduite",
+    "enonce": "¿Qué crítico de arte acuñó el término «posimpresionismo», impuesto por la exposición «Manet y los posimpresionistas» que organizó en 1910?",
+    "reponse": "Roger Fry",
+    "choix": [
+      "Roger Fry",
+      "Louis Leroy",
+      "Félix Fénéon",
+      "Théodore Duret"
+    ],
+    "notesParChoix": null,
+    "explication": "Fry dijo haber elegido el nombre porque era «el más vago»: solo indicaba el lugar de esos pintores en el tiempo, después del impresionismo. La exposición se celebró en las Grafton Galleries de Londres, de noviembre de 1910 a enero de 1911.\n\nFuente: https://en.wikipedia.org/wiki/Post-Impressionism",
+    "astuce": "Leroy bautiza el impresionismo y Fénéon el neoimpresionismo; el post es de Fry."
+  },
+  {
+    "id": "1014d2d3-3206-4bed-8507-2ff44af4234a",
+    "statut": "traduite",
+    "enonce": "¿Qué bailarín y coreógrafo ruso, estrella de los Ballets Rusos, es célebre por sus saltos, como el de la ventana que cierra «El espectro de la rosa» (1911)?",
+    "reponse": "Vaslav Nijinsky",
+    "choix": [
+      "Vaslav Nijinsky",
+      "Rudolf Nuréyev",
+      "Serge Lifar",
+      "Mijaíl Barýshnikov"
+    ],
+    "notesParChoix": null,
+    "explication": "Su fulgurante carrera terminó antes de tiempo por una esquizofrenia diagnosticada cuando apenas tenía 29 años, lo que truncó una de las trayectorias más brillantes de la historia de la danza clásica.\n\nFuente: https://fr.wikipedia.org/wiki/Vaslav_Nijinski",
+    "astuce": null
+  },
+  {
+    "id": "696f8d3b-e871-412f-aaa6-c3b46d87c8ee",
+    "statut": "traduite",
+    "enonce": "¿Qué dúo de artistas es conocido por envolver en tela monumentos enteros, como el Pont-Neuf de París en 1985 y el Reichstag de Berlín en 1995?",
+    "reponse": "Christo y Jeanne-Claude",
+    "choix": [
+      "Christo y Jeanne-Claude",
+      "Gilbert & George",
+      "Marina Abramović y Ulay",
+      "Jean Tinguely y Niki de Saint Phalle"
+    ],
+    "notesParChoix": {
+      "Gilbert & George": "Dúo de artistas británicos, de performances e imágenes, no de estos envoltorios monumentales.",
+      "Marina Abramović y Ulay": "Dúo de artistas de performance, sin relación con estos monumentos envueltos.",
+      "Jean Tinguely y Niki de Saint Phalle": "Pareja de artistas, él suizo y ella francoestadounidense: esculturas mecánicas y Nanas, no estos envoltorios."
+    },
+    "explication": "Nacidos el mismo día, el 13 de junio de 1935, Christo y Jeanne-Claude lucharon diez años para envolver el Pont-Neuf y veinticuatro para el Reichstag; su Arco del Triunfo empaquetado no vio la luz hasta 2021, tras la muerte de Christo.\n\nFuente: https://fr.wikipedia.org/wiki/Christo_et_Jeanne-Claude ; https://en.wikipedia.org/wiki/Wrapped_Reichstag",
+    "astuce": null
+  },
+  {
+    "id": "0802d130-aca3-4759-bfff-b7d17fe38c36",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "La balsa de la Medusa",
+    "choix": [
+      "La balsa de la Medusa",
+      "El juramento de los Horacios",
+      "La Libertad guiando al pueblo",
+      "Las meninas"
+    ],
+    "notesParChoix": null,
+    "explication": "Théodore Géricault pintó en 1818-1819 el naufragio real, en 1816, de la fragata Medusa, cuya balsa improvisada estuvo a la deriva casi dos semanas: de unas 150 personas a bordo, solo quince fueron rescatadas. En el lienzo, un náufrago agita su camisa hacia un barco diminuto en el horizonte.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Radeau_de_la_M%C3%A9duse ; https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/romanticism-topicality-sensuality",
+    "astuce": null
+  },
+  {
+    "id": "5d073d79-8ac7-4016-bbb8-a9bb5365ca94",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "El almuerzo sobre la hierba",
+    "choix": [
+      "El almuerzo sobre la hierba",
+      "Los nenúfares",
+      "La caída de Ícaro",
+      "La gran odalisca"
+    ],
+    "notesParChoix": {
+      "Los nenúfares": "Serie de Claude Monet dedicada a los nenúfares de su jardín de Giverny, sin personajes.",
+      "La caída de Ícaro": "Tema mitológico, pintado entre otros en el «Paisaje con la caída de Ícaro» atribuido a Bruegel el Viejo, donde Ícaro es apenas un par de piernas que se hunden en el mar.",
+      "La gran odalisca": "Desnudo de Ingres (1814): una mujer sola, recostada de espaldas en un interior."
+    },
+    "explication": "Presentado en 1863 en el Salón de los Rechazados, este cuadro de Édouard Manet escandalizó al mostrar a una mujer desnuda, sentada en la hierba entre dos hombres vestidos.\n\nFuente: https://fr.wikipedia.org/wiki/Le_D%C3%A9jeuner_sur_l%27herbe",
+    "astuce": null
+  },
+  {
+    "id": "5cf99388-af27-427a-9ddf-c56b813e0219",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro es este?",
+    "reponse": "La caída de Ícaro",
+    "choix": [
+      "La caída de Ícaro",
+      "El jardín de las delicias",
+      "El juramento de los Horacios",
+      "Las meninas"
+    ],
+    "notesParChoix": null,
+    "explication": "Compuesta por Pieter Bruegel el Viejo hacia 1558, la escena reduce a Ícaro a dos piernas que se agitan en el mar, junto al barco, ante la indiferencia del labrador, el pastor y el pescador. El original se ha perdido: el lienzo de los Museos Reales de Bellas Artes de Bélgica, que se reproduce aquí, pasa por una copia antigua, y la atribución sigue discutida.\n\nFuente: https://fr.wikipedia.org/wiki/La_Chute_d%27Icare",
+    "astuce": null
+  },
+  {
+    "id": "0844eb13-b7d9-4936-b05a-60f5baa66303",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el mayor museo de arte de Rusia, en San Petersburgo, en el antiguo Palacio de Invierno de los zares?",
+    "reponse": "El museo del Hermitage",
+    "choix": [
+      "El museo del Hermitage",
+      "La galería Tretiakov",
+      "El museo Pushkin",
+      "El museo Ruso"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundado en 1764 por Catalina II, el Hermitage toma su nombre del refugio donde la emperatriz se retiraba con sus primeros cuadros, junto al Palacio de Invierno. Conserva más de tres millones de objetos, de los que solo se expone una pequeña parte: más de sesenta mil piezas en casi mil salas.\n\nFuente: https://fr.wikipedia.org/wiki/Mus%C3%A9e_de_l%27Ermitage",
+    "astuce": null
+  },
+  {
+    "id": "1172f755-3adf-498d-9324-2b7434bb37cf",
+    "statut": "traduite",
+    "enonce": "¿Cómo se titula el célebre retrato de Leonardo da Vinci, expuesto en el Louvre y considerado a menudo el cuadro más conocido del mundo?",
+    "reponse": "La Gioconda",
+    "choix": [
+      "La Gioconda",
+      "La dama del armiño",
+      "La Virgen de las Rocas",
+      "La Anunciación"
+    ],
+    "notesParChoix": null,
+    "explication": "El retrato es el de Lisa, esposa de Francesco del Giocondo, de ahí el nombre. Robado del Louvre en 1911 y recuperado en Florencia en 1913, el cuadro debe a ese robo buena parte de su fama mundial actual.\n\nFuente: https://fr.wikipedia.org/wiki/Joconde",
+    "astuce": null
+  },
+  {
+    "id": "937d4909-fdc7-482b-890c-c8c6f8d1567a",
+    "statut": "traduite",
+    "enonce": "¿Qué género musical nacido en Estados Unidos en los años 1950, mezcla de blues, rhythm and blues y country, revolucionó la música popular mundial?",
+    "reponse": "El rock and roll",
+    "choix": [
+      "El rock and roll",
+      "El jazz",
+      "El funk",
+      "El soul"
+    ],
+    "notesParChoix": {
+      "El jazz": "Nacido en el sur de Estados Unidos a finales del XIX y principios del XX, mucho antes de los años 1950.",
+      "El funk": "Surgido a mediados de los años 1960, sobre todo del soul y del jazz.",
+      "El soul": "Surgido a finales de los años 1950, deriva sobre todo del góspel y del rhythm and blues."
+    },
+    "explication": "Se impuso rápidamente entre la juventud de posguerra y provocó a veces vivas reacciones conservadoras.\n\nFuente: https://fr.wikipedia.org/wiki/Rock_and_roll",
+    "astuce": "El blues ya cantaba «rock» y «roll», mecerse y rodar: la radio los volvió un género."
+  },
+  {
+    "id": "f7b6544d-3f35-457b-a35f-dba1850e60e0",
+    "statut": "traduite",
+    "enonce": "¿Qué género nacido en el sur de Estados Unidos a finales del siglo XIX, de cantos de trabajo y espirituales afroamericanos, es una de las grandes raíces del jazz y del rock?",
+    "reponse": "El blues",
+    "choix": [
+      "El blues",
+      "El góspel",
+      "El ragtime",
+      "El espiritual afroamericano"
+    ],
+    "notesParChoix": {
+      "El góspel": "Canto religioso surgido también de los espirituales, pero no de los cantos de trabajo.",
+      "El ragtime": "También precursor del jazz, pero viene sobre todo de las marchas y el cakewalk, no de los cantos de trabajo.",
+      "El espiritual afroamericano": "Una de las fuentes del blues, y más antiguo que él."
+    },
+    "explication": "Su estructura armónica característica, la «rueda de blues», se usa todavía mucho en la música popular actual.\n\nFuente: https://fr.wikipedia.org/wiki/Blues",
+    "astuce": "Tener los BLUES es estar de bajón: los «blue devils» ingleses dieron nombre al género."
+  },
+  {
+    "id": "50a0746c-0819-4416-b266-48d8e9840240",
+    "statut": "traduite",
+    "enonce": "¿Qué empresario ruso fundó la compañía de los Ballets Rusos, que reunió a Stravinski, Picasso y Cocteau en creaciones que revolucionaron la danza?",
+    "reponse": "Serguéi Diáguilev",
+    "choix": [
+      "Serguéi Diáguilev",
+      "Vaslav Nijinsky",
+      "Michel Fokine",
+      "Léon Bakst"
+    ],
+    "notesParChoix": {
+      "Vaslav Nijinsky": "Primer bailarín de los Ballets Rusos, pero no el fundador de la compañía.",
+      "Michel Fokine": "Coreógrafo de los Ballets Rusos, colaborador de Diáguilev, no el fundador.",
+      "Léon Bakst": "Escenógrafo y figurinista de los Ballets Rusos, no el empresario fundador."
+    },
+    "explication": "Serguéi Diáguilev (1872-1929) presentó en París la primera temporada de sus Ballets Rusos en 1909 y en 1911 los convirtió en una compañía independiente que reunía a los mayores creadores de su tiempo en torno a la danza.\n\nFuente: https://fr.wikipedia.org/wiki/Serge_de_Diaghilev",
+    "astuce": "Nijinsky baila, Fokine marca los pasos, Bakst pinta los decorados: Diáguilev reúne y paga."
+  },
+  {
+    "id": "1c70976e-3bba-4094-bc9e-24acc34a2a3e",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento pictórico toma su nombre de un cuadro de Monet del que un crítico se burló en 1874?",
+    "reponse": "El impresionismo",
+    "choix": [
+      "El impresionismo",
+      "El cubismo",
+      "El surrealismo",
+      "El fauvismo"
+    ],
+    "notesParChoix": null,
+    "explication": "La palabra viene de «Impresión, sol naciente», lienzo que Monet expuso en 1874: juzgándolo inacabado, el crítico Louis Leroy sacó de él, con sorna, el título de su artículo, «La exposición de los impresionistas»; el movimiento adoptó la palabra.\n\nFuente: https://fr.wikipedia.org/wiki/Impressionnisme",
+    "astuce": null
+  },
+  {
+    "id": "5db2cf3c-e79d-4b8f-a1cf-10d473de06d4",
+    "statut": "traduite",
+    "enonce": "¿Qué músico de jazz estadounidense, apodado «Satchmo», es una de las figuras fundadoras del género en el siglo XX?",
+    "reponse": "Louis Armstrong",
+    "choix": [
+      "Louis Armstrong",
+      "Miles Davis",
+      "Duke Ellington",
+      "Dizzy Gillespie"
+    ],
+    "notesParChoix": {
+      "Miles Davis": "También trompetista y compositor, pero nacido en 1926, una generación después de Armstrong: nunca fue «Satchmo».",
+      "Duke Ellington": "Pianista, compositor y director de orquesta; «Duke» es el apodo de Edward Kennedy Ellington.",
+      "Dizzy Gillespie": "Trompetista del bebop de mejillas infladas; «Dizzy» es el apodo de John Birks Gillespie."
+    },
+    "explication": "Trompetista y cantante, Louis Armstrong debe su apodo a «Satchelmouth», «boca de bolsón», por el tamaño de su boca. Su voz ronca, sobre todo en «What a Wonderful World», es de las más reconocibles de la historia de la música.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_Armstrong",
+    "astuce": null
+  },
+  {
+    "id": "b746a069-3f1a-45df-9a04-f7c634b45871",
+    "statut": "traduite",
+    "enonce": "¿Qué museo de Oslo conserva la primera versión pintada de «El grito», fechada en 1893?",
+    "reponse": "El Museo Nacional",
+    "choix": [
+      "El Museo Nacional",
+      "El museo Munch",
+      "El museo Vigeland",
+      "El museo Astrup Fearnley"
+    ],
+    "notesParChoix": {
+      "El museo Munch": "Conserva la otra versión pintada de «El grito», que hoy se fecha en 1910 como muy pronto.",
+      "El museo Vigeland": "Museo de Oslo dedicado al escultor Gustav Vigeland, en su antigua casa.",
+      "El museo Astrup Fearnley": "Museo privado de arte contemporáneo de Oslo, abierto en 1993."
+    },
+    "explication": "Esta versión, pintada en 1893, fue donada en 1910 a la Galería Nacional de Oslo, integrada en 2003 en el Museo Nacional; la otra versión pintada, en el museo Munch, no es anterior a 1910.\n\nFuente: https://fr.wikipedia.org/wiki/Musée_national_(Oslo)",
+    "astuce": "Robado el día en que abrieron los JJ. OO. de Lillehammer, en 1994: el Grito de la Galería Nacional."
+  },
+  {
+    "id": "098824a0-4fa9-46aa-9f6f-b8db6db664ba",
+    "statut": "traduite",
+    "enonce": "¿Qué museo neoyorquino, fundado en 1929, es uno de los más importantes del mundo dedicados al arte moderno y contemporáneo?",
+    "reponse": "El MoMA",
+    "choix": [
+      "El MoMA",
+      "El Museo Metropolitano de Arte",
+      "El Guggenheim",
+      "El museo Whitney"
+    ],
+    "notesParChoix": null,
+    "explication": "Su nombre es el acrónimo de «Museum of Modern Art». El museo abrió en Nueva York el 7 de noviembre de 1929, nueve días después del crac de Wall Street.\n\nFuente: https://fr.wikipedia.org/wiki/Museum_of_Modern_Art",
+    "astuce": null
+  },
+  {
+    "id": "78232d30-e328-4095-bae9-c2444aa59548",
+    "statut": "traduite",
+    "enonce": "¿Qué museo neoyorquino, reconocible por su forma en espiral, está dedicado al arte moderno y contemporáneo?",
+    "reponse": "El museo Solomon R. Guggenheim",
+    "choix": [
+      "El museo Solomon R. Guggenheim",
+      "El MoMA",
+      "El Museo Metropolitano de Arte",
+      "El museo Whitney"
+    ],
+    "notesParChoix": {
+      "El MoMA": "También de arte moderno y contemporáneo, pero instalado desde 1939 en la calle 53, en Midtown: sin espiral.",
+      "El Museo Metropolitano de Arte": "El mayor museo de arte de Estados Unidos, abierto en 1872, hoy en la Quinta Avenida junto a Central Park.",
+      "El museo Whitney": "Museo de arte estadounidense de los siglos XX y XXI, cuyo edificio actual firma Renzo Piano."
+    },
+    "explication": "Su rampa helicoidal continua permite recorrer la exposición bajando poco a poco desde lo alto hasta la planta baja, un concepto arquitectónico radical para un museo cuando abrió en 1959.\n\nFuente: https://fr.wikipedia.org/wiki/Mus%C3%A9e_Solomon_R._Guggenheim",
+    "astuce": null
+  },
+  {
+    "id": "2c18b9ea-23a4-4a39-b355-986a527dfca2",
+    "statut": "traduite",
+    "enonce": "¿Qué museo parisino alberga La Gioconda?",
+    "reponse": "El Louvre",
+    "choix": [
+      "El Louvre",
+      "El museo de Orsay",
+      "El Centro Pompidou",
+      "El museo de la Orangerie"
+    ],
+    "notesParChoix": null,
+    "explication": "Antigua residencia real convertida en museo en 1793, el Louvre es hoy el museo más visitado del mundo: 9 millones de visitantes en 2025, tras un récord de 10,2 millones en 2018, antes de la pandemia. Pintada a principios del siglo XVI, La Gioconda está en su sitio: el Louvre expone el arte hasta 1848, Orsay toma el relevo, el Centro Pompidou guarda el arte moderno y la Orangerie los Nenúfares de Monet.\n\nFuente: https://fr.wikipedia.org/wiki/Mus%C3%A9e_du_Louvre",
+    "astuce": null
+  },
+  {
+    "id": "26fe1239-e030-4b93-8530-42a6372cbe8f",
+    "statut": "traduite",
+    "enonce": "¿Qué museo parisino, instalado en una antigua estación de tren, se dedica sobre todo al arte del siglo XIX, en especial el impresionismo?",
+    "reponse": "El museo de Orsay",
+    "choix": [
+      "El museo de Orsay",
+      "El Louvre",
+      "El Centro Pompidou",
+      "El museo de la Orangerie"
+    ],
+    "notesParChoix": {
+      "El Louvre": "Instalado en un antiguo palacio real, presenta el arte occidental hasta 1848: Orsay toma el relevo, de 1848 a 1914.",
+      "El Centro Pompidou": "Edificio construido para él e inaugurado en 1977, dedicado al arte moderno y contemporáneo.",
+      "El museo de la Orangerie": "Expone impresionistas, como los Nenúfares de Monet, y depende de Orsay desde 2010, pero ocupa la antigua orangerie del jardín de las Tullerías, no una estación."
+    },
+    "explication": "El edificio era originalmente la estación de Orsay, construida para la Exposición Universal de 1900.\n\nFuente: https://fr.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+    "astuce": "Orsay era una estación, hecha para la Exposición de 1900: allí el impresionismo tomó el tren."
+  },
+  {
+    "id": "ac8f1383-fff2-417a-8059-08f42d8c68c7",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor realizó «El grito» en 1893?",
+    "reponse": "Edvard Munch",
+    "choix": [
+      "Edvard Munch",
+      "Gustav Klimt",
+      "Egon Schiele",
+      "Caspar David Friedrich"
+    ],
+    "notesParChoix": null,
+    "explication": "En su diario, Munch cuenta un paseo al atardecer en el que sintió «un grito infinito que atravesaba la naturaleza»: el cuadro se volvió un icono universal de la angustia existencial.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Cri",
+    "astuce": null
+  },
+  {
+    "id": "59516d5f-ca85-48d1-b288-e4ecdcf92856",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor estadounidense, apodado «el pintor de la soledad», es autor de «Nighthawks», con clientes aislados en un diner de noche?",
+    "reponse": "Edward Hopper",
+    "choix": [
+      "Edward Hopper",
+      "Norman Rockwell",
+      "Grant Wood",
+      "Andrew Wyeth"
+    ],
+    "notesParChoix": {
+      "Norman Rockwell": "Ilustrador estadounidense de escenas populares cálidas, lo opuesto a Hopper.",
+      "Grant Wood": "Pintor regionalista estadounidense, autor de American Gothic, de otro estilo.",
+      "Andrew Wyeth": "Pintor realista estadounidense de escenas rurales, no de este diner nocturno."
+    },
+    "explication": "Edward Hopper (1882-1967) pintó Nighthawks en 1942, hoy en el Art Institute of Chicago; su obra explora la soledad y la alienación urbana.\n\nFuente: https://fr.wikipedia.org/wiki/Edward_Hopper",
+    "astuce": "La pelirroja del diner, como casi todas sus mujeres, es Jo, la esposa de Edward Hopper."
+  },
+  {
+    "id": "e2cf10cc-b9d5-40a3-b2f1-c30cc8716a97",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor austríaco, cercano a la Secesión vienesa y muerto en 1918 a los 28 años, es conocido por sus desnudos deformados de cruda tensión expresiva?",
+    "reponse": "Egon Schiele",
+    "choix": [
+      "Egon Schiele",
+      "Gustav Klimt",
+      "Oskar Kokoschka",
+      "Koloman Moser"
+    ],
+    "notesParChoix": {
+      "Gustav Klimt": "También muerto en 1918, pero a los 55 años.",
+      "Oskar Kokoschka": "Pintor expresionista austríaco contemporáneo, muerto mucho más mayor.",
+      "Koloman Moser": "También muerto en 1918, pero a los 50 años."
+    },
+    "explication": "Unos meses antes de morir, en marzo de 1918, la 49.ª exposición de la Secesión vienesa le reservó la sala central: vendió casi todo.\n\nFuente: https://fr.wikipedia.org/wiki/Egon_Schiele",
+    "astuce": "Klimt todo oro, Schiele todo hueso: maestro y protegido murieron ambos en 1918."
+  },
+  {
+    "id": "60493dc3-a36b-46a9-a5eb-f95e9ad9f6fd",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor del Renacimiento italiano, obsesionado con la perspectiva, es autor de «La batalla de San Romano»?",
+    "reponse": "Paolo Uccello",
+    "choix": [
+      "Paolo Uccello",
+      "Piero della Francesca",
+      "Andrea Mantegna",
+      "Sandro Botticelli"
+    ],
+    "notesParChoix": {
+      "Piero della Francesca": "Otro maestro de la perspectiva, pero autor de La flagelación de Cristo.",
+      "Andrea Mantegna": "Pintor de Mantua, contemporáneo, pero autor de la Cámara de los esposos.",
+      "Sandro Botticelli": "Pintor florentino del Renacimiento, autor de El nacimiento de Venus."
+    },
+    "explication": "Paolo Uccello (1397-1475) estaba obsesionado con la perspectiva. Su apodo, «Uccello» («pájaro»), le viene según Vasari de su amor por las aves. La batalla de San Romano, tres tablas pintadas hacia 1438-1456, está hoy repartida entre los Uffizi, la National Gallery de Londres y el Louvre. En el suelo de la batalla, las lanzas rotas dibujan una cuadrícula en perspectiva.\n\nFuente: https://fr.wikipedia.org/wiki/Paolo_Uccello",
+    "astuce": "Su mujer lo llamaba a la cama; él respondía, dice Vasari: «¡Qué cosa tan dulce la perspectiva!»"
+  },
+  {
+    "id": "f54a47f3-7dbb-4b61-b51f-5f272584303b",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor español del siglo XVII, pintor de cámara de Felipe IV, retrató en Roma, en 1650, al papa Inocencio X?",
+    "reponse": "Diego Velázquez",
+    "choix": [
+      "Diego Velázquez",
+      "Francisco de Goya",
+      "El Greco",
+      "Bartolomé Esteban Murillo"
+    ],
+    "notesParChoix": {
+      "Francisco de Goya": "Nacido en 1746, pertenece al siglo siguiente.",
+      "El Greco": "Muerto en 1614, treinta años antes de la elección de este papa.",
+      "Bartolomé Esteban Murillo": "Pintor sevillano del mismo siglo, que no recibió ningún encargo de la corte de España."
+    },
+    "explication": "Al ver el lienzo, el papa habría exclamado «È troppo vero!» («¡Es demasiado verdadero!»). El retrato sigue expuesto en Roma, en la galería Doria-Pamphilj.\n\nFuente: https://fr.wikipedia.org/wiki/Portrait_d%27Innocent_X",
+    "astuce": "Francis Bacon lo repintó decenas de veces como un papa que grita: el original es de Velázquez."
+  },
+  {
+    "id": "81f2b957-f329-404c-8103-888381abd2f0",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor español es autor de las «Pinturas negras» y de «El tres de mayo», que denuncia la represión del levantamiento madrileño de 1808?",
+    "reponse": "Francisco de Goya",
+    "choix": [
+      "Francisco de Goya",
+      "Diego Velázquez",
+      "El Greco",
+      "Joaquín Sorolla"
+    ],
+    "notesParChoix": {
+      "Diego Velázquez": "Pintor barroco del siglo XVII (1599-1660), de la corte de Felipe IV, muerto mucho antes de 1808.",
+      "El Greco": "Pintor nacido en Creta (1541-1614), activo en Toledo, figura de la escuela española del siglo XVI.",
+      "Joaquín Sorolla": "Pintor valenciano (1863-1923), maestro de la luz y de las escenas de playa, nacido tras la muerte de Goya."
+    },
+    "explication": "Sordo tras una grave enfermedad en 1792-1793 y obsesionado por la violencia de las guerras napoleónicas que vivió, Goya pintó en sus últimos años una serie de obras sombrías y de pesadilla directamente en las paredes de su propia casa, la Quinta del Sordo.\n\nFuente: https://fr.wikipedia.org/wiki/Francisco_de_Goya",
+    "astuce": "En 1808, Velázquez y El Greco llevaban más de un siglo muertos; Sorolla no había nacido: es Goya."
+  },
+  {
+    "id": "55cf61e6-4c3e-4050-8546-fdbb6dfa2c00",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor es considerado uno de los dos fundadores del cubismo?",
+    "reponse": "Georges Braque",
+    "choix": [
+      "Georges Braque",
+      "Henri Matisse",
+      "Fernand Léger",
+      "Juan Gris"
+    ],
+    "notesParChoix": {
+      "Henri Matisse": "Líder del fauvismo: habría llamado «cubistas» a las casas que Braque pintó en L'Estaque, sin hacerse cubista.",
+      "Fernand Léger": "Cubista de primera hora, de los primeros en exponer lienzos cubistas, pero no uno de los dos fundadores; su estilo se llamó «tubista».",
+      "Juan Gris": "Pintor español que llegó al cubismo hacia 1910, después de sus dos fundadores: expuso en 1912 un «Homenaje a Picasso»."
+    },
+    "explication": "Braque y Picasso inventaron juntos el cubismo hacia 1907-1908. Entre 1910 y 1912 sus lienzos se parecen tanto que a veces cuesta distinguirlos. La palabra «cubismo» vendría de los «cubos» que un crítico vio en 1908 en cuadros de Braque.\n\nFuente: https://fr.wikipedia.org/wiki/Georges_Braque",
+    "astuce": null
+  },
+  {
+    "id": "6b6ffa06-5b70-4a47-b04c-027ca24d4fcb",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor es célebre por su periodo «azul» y luego su periodo «rosa», a principios del siglo XX?",
+    "reponse": "Pablo Picasso",
+    "choix": [
+      "Pablo Picasso",
+      "Henri Matisse",
+      "Georges Braque",
+      "Amedeo Modigliani"
+    ],
+    "notesParChoix": null,
+    "explication": "Su periodo azul (1901-1904), marcado por la miseria y la melancolía, empieza con el suicidio de su amigo Carles Casagemas; el rosa (1904-1906), de tonos más cálidos, puebla sus lienzos de arlequines y payasos. Luego vendrá el cubismo, que inventa con Georges Braque. Picasso produjo en total cerca de 50 000 obras.\n\nFuente: https://fr.wikipedia.org/wiki/Pablo_Picasso",
+    "astuce": "PICASSO pasó de la tristeza azul a ver la vida en rosa: periodo azul y luego rosa."
+  }
+]

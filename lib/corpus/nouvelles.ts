@@ -58,7 +58,7 @@ export interface NouvelleQuestion {
   factCheckNote: string;
   /**
    * Sa traduction dans chaque autre langue du jeu, prête : sans elle, la
-   * question ne sort jamais dans une partie en anglais, et rien ne le dit.
+   * question ne sort jamais dans une partie de cette langue, et rien ne le dit.
    */
   traductions: Record<(typeof LANGUES_DE_TRADUCTION)[number], TraductionDeNouvelle>;
 }

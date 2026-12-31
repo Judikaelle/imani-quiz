@@ -1,0 +1,829 @@
+[
+  {
+    "id": "5ca0fc03-c6ce-4952-873b-d586894fc967",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Amán?",
+    "reponse": "Jordania",
+    "choix": [
+      "Jordania",
+      "Arabia Saudí",
+      "Irak",
+      "Siria"
+    ],
+    "notesParChoix": {
+      "Arabia Saudí": "Su capital es Riad.",
+      "Irak": "Su capital es Bagdad.",
+      "Siria": "Su capital es Damasco."
+    },
+    "explication": "Capital de los amonitas con el nombre de Rabat Amón, pasó a llamarse Filadelfia en época helenística. Construida al principio sobre siete colinas, en 1921 se convierte en la capital del emirato de Transjordania, futura Jordania.\n\nFuente: https://fr.wikipedia.org/wiki/Amman ; https://en.wikipedia.org/wiki/Amman",
+    "astuce": "Amán: Jordania, por el río Jordán, que la bordea al oeste."
+  },
+  {
+    "id": "4a873830-9766-49de-a1b2-ecb06a4998c8",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Andorra la Vieja?",
+    "reponse": "Andorra",
+    "choix": [
+      "Andorra",
+      "Liechtenstein",
+      "Mónaco",
+      "San Marino"
+    ],
+    "notesParChoix": null,
+    "explication": "Andorra la Vieja (Andorra la Vella en catalán, la lengua oficial) es la capital del principado de Andorra, enclavado en los Pirineos entre Francia y España. El principado tiene dos copríncipes: el obispo de Urgel, en España, y el presidente de la República Francesa.",
+    "astuce": "Andorra la Vieja, a más de 1000 m: la capital más alta de Europa."
+  },
+  {
+    "id": "45ec2c22-9e75-4023-9814-66acbf0562e9",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Ankara?",
+    "reponse": "Turquía",
+    "choix": [
+      "Turquía",
+      "Azerbaiyán",
+      "Grecia",
+      "Irán"
+    ],
+    "notesParChoix": {
+      "Azerbaiyán": "Su capital es Bakú.",
+      "Grecia": "Su capital es Atenas.",
+      "Irán": "Su capital es Teherán."
+    },
+    "explication": "En la Antigüedad la ciudad se llamaba Ancira; luego en Occidente se la conoció como Angora, nombre que conservan los gatos, las cabras y los conejos de angora.\n\nFuente: https://fr.wikipedia.org/wiki/Ankara ; https://en.wikipedia.org/wiki/Ankara",
+    "astuce": "Atatürk trasladó la capital de Estambul a Ankara, en Anatolia: turca, ya no otomana."
+  },
+  {
+    "id": "8282b043-ce78-42ff-a6a7-9ebdf492de5e",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Antananarivo?",
+    "reponse": "Madagascar",
+    "choix": [
+      "Madagascar",
+      "Comoras",
+      "Mauricio",
+      "Mozambique"
+    ],
+    "notesParChoix": {
+      "Comoras": "Archipiélago vecino, cuya capital es Moroni.",
+      "Mauricio": "Isla vecina, cuya capital es Port Louis.",
+      "Mozambique": "País del continente, frente a Madagascar; su capital es Maputo."
+    },
+    "explication": "Hacia 1610, el rey merina Andrianjaka expulsa a los vazimba de la colina de Analamanga y construye allí su rova, el recinto real fortificado que crecería hasta convertirse en el palacio de los soberanos de Imerina.\n\nFuente: https://fr.wikipedia.org/wiki/Antananarivo ; https://en.wikipedia.org/wiki/Antananarivo",
+    "astuce": "Antananarivo, «la ciudad de los mil»: mil guerreros la guarnecían. Madagascar."
+  },
+  {
+    "id": "aaf397d0-d79d-4b8a-b662-39dc0960e1d0",
+    "statut": "traduite",
+    "enonce": "Después del Everest, ¿cuál es la segunda cumbre más alta del mundo, con 8611 metros, en la frontera entre China y Pakistán?",
+    "reponse": "El K2",
+    "choix": [
+      "El K2",
+      "El Kangchenjunga",
+      "El Lhotse",
+      "El Nanga Parbat"
+    ],
+    "notesParChoix": {
+      "El Kangchenjunga": "Tercera cumbre más alta del mundo (8586 m), en la frontera entre Nepal e India.",
+      "El Lhotse": "Cuarta cumbre más alta del mundo (8516 m), vecina inmediata del Everest.",
+      "El Nanga Parbat": "Novena cumbre más alta del mundo (8126 m), en Pakistán."
+    },
+    "explication": "Situado en la cordillera del Karakórum, el K2 es apodado la «montaña salvaje»: tiene fama de ser mucho más difícil y peligroso de escalar que el Everest, pese a su altitud algo menor.\n\nFuente: https://fr.wikipedia.org/wiki/K2",
+    "astuce": "K2: K de Karakórum, y el 2 cae justo: es la segunda cumbre del mundo."
+  },
+  {
+    "id": "8023c7e9-bf43-4932-b11b-3f1e7c4b6331",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Asmara?",
+    "reponse": "Eritrea",
+    "choix": [
+      "Eritrea",
+      "Yibuti",
+      "Sudán",
+      "Etiopía"
+    ],
+    "notesParChoix": {
+      "Yibuti": "Su capital lleva el mismo nombre: Yibuti.",
+      "Sudán": "Su capital es Jartum.",
+      "Etiopía": "Su capital es Adís Abeba; Eritrea se separó de ella en 1993."
+    },
+    "explication": "Encaramada a 2325 metros, es la segunda capital más alta de África. Sus edificios modernistas de la época colonial italiana le valieron entrar en el Patrimonio Mundial de la UNESCO en 2017.\n\nFuente: https://fr.wikipedia.org/wiki/Asmara ; https://en.wikipedia.org/wiki/Asmara",
+    "astuce": "Asmara: Eritrea, del griego erythros, «rojo», como el mar Rojo que la baña."
+  },
+  {
+    "id": "8f9a6836-b2f0-40af-a2f1-32b983a3f0de",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Astaná?",
+    "reponse": "Kazajistán",
+    "choix": [
+      "Kazajistán",
+      "Kirguistán",
+      "Mongolia",
+      "Uzbekistán"
+    ],
+    "notesParChoix": {
+      "Kirguistán": "Su capital es Biskek.",
+      "Mongolia": "Su capital es Ulán Bator.",
+      "Uzbekistán": "Su capital es Taskent."
+    },
+    "explication": "La capital se trasladó allí a finales de los años 1990 desde Almatý, a casi 1000 km. En invierno es la capital más fría del mundo después de Ulán Bator.\n\nFuente: https://fr.wikipedia.org/wiki/Astana ; https://en.wikipedia.org/wiki/Astana",
+    "astuce": "Astaná significa sencillamente «capital» en kazajo: la de Kazajistán se llama Capital."
+  },
+  {
+    "id": "9d173a4d-6e42-401d-b698-d09a5d2deb80",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Asunción?",
+    "reponse": "Paraguay",
+    "choix": [
+      "Paraguay",
+      "Argentina",
+      "Brasil",
+      "Ecuador"
+    ],
+    "notesParChoix": {
+      "Argentina": "Su capital es Buenos Aires.",
+      "Brasil": "Su capital es Brasilia.",
+      "Ecuador": "Su capital es Quito."
+    },
+    "explication": "Fundada el 15 de agosto de 1537, día de la Asunción, de ahí su nombre, es una de las ciudades más antiguas de Sudamérica; la apodan «la madre de ciudades».\n\nFuente: https://fr.wikipedia.org/wiki/Asuncion ; https://en.wikipedia.org/wiki/Asunción",
+    "astuce": "Asunción, a orillas del río Paraguay: el país lleva el nombre de su río."
+  },
+  {
+    "id": "759b0677-f76e-494e-937e-884fcb8f076a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Atenas?",
+    "reponse": "Grecia",
+    "choix": [
+      "Grecia",
+      "Albania",
+      "Bulgaria",
+      "Chipre"
+    ],
+    "notesParChoix": {
+      "Albania": "Su capital es Tirana.",
+      "Bulgaria": "Su capital es Sofía.",
+      "Chipre": "Su capital es Nicosia."
+    },
+    "explication": "La democracia ateniense se instaura hacia el 508 a. C.; en el siglo siguiente, la ciudad es la de Sócrates y Platón, y de los trágicos Esquilo, Sófocles y Eurípides.\n\nFuente: https://fr.wikipedia.org/wiki/Athènes ; https://en.wikipedia.org/wiki/Athens",
+    "astuce": "Atenas lleva el nombre de Atenea, que ganó la ciudad a Poseidón ofreciendo el olivo. Grecia."
+  },
+  {
+    "id": "e2e80bb8-26c5-4af0-b895-98f3d3aa992a",
+    "statut": "traduite",
+    "enonce": "Con unos 11 300 km², ¿cuál es el país más pequeño del África continental?",
+    "reponse": "Gambia",
+    "choix": [
+      "Gambia",
+      "Guinea-Bisáu",
+      "Sierra Leona",
+      "Togo"
+    ],
+    "notesParChoix": {
+      "Guinea-Bisáu": "Unos 36 000 km², bastante más grande que Gambia.",
+      "Sierra Leona": "Unos 72 000 km².",
+      "Togo": "Unos 56 800 km²."
+    },
+    "explication": "Gambia forma una estrecha franja de territorio a ambos lados del río del mismo nombre, casi totalmente rodeada por Senegal.\n\nFuente: https://fr.wikipedia.org/wiki/Gambie",
+    "astuce": "Flaca como la pata de una GAMBA, GAMBIA: el país más pequeño del África continental."
+  },
+  {
+    "id": "1afc779c-e5cf-49e6-8bf5-d434d662bcb3",
+    "statut": "traduite",
+    "enonce": "Con unos 9,98 millones de km², ¿cuál es el segundo país más grande del mundo en superficie, detrás de Rusia?",
+    "reponse": "Canadá",
+    "choix": [
+      "Canadá",
+      "Estados Unidos",
+      "China",
+      "Brasil"
+    ],
+    "notesParChoix": {
+      "Estados Unidos": "Unos 9,83 millones de km², ligeramente más pequeño que Canadá.",
+      "China": "Unos 9,6 millones de km²: tercer o cuarto puesto mundial, según se cuenten o no las aguas costeras y territoriales de Estados Unidos.",
+      "Brasil": "El país más grande de Sudamérica, pero solo quinto del mundo, con 8,5 millones de km²."
+    },
+    "explication": "Canadá supera por poco a Estados Unidos y China, cuyo orden exacto varía ligeramente según se cuenten o no ciertas aguas territoriales. Debe su segundo puesto a sus aguas dulces: contando solo tierra firme, China y Estados Unidos lo superarían.\n\nFuente: https://fr.wikipedia.org/wiki/Canada",
+    "astuce": "Los dos países más grandes del mundo son dos gigantes del frío: Rusia y luego Canadá."
+  },
+  {
+    "id": "8da28315-df43-4a81-aa73-118a7bde4d9f",
+    "statut": "traduite",
+    "enonce": "Además de Uzbekistán, ¿cuál es el único otro país del mundo totalmente rodeado de países que tampoco tienen salida al mar («doblemente sin litoral»)?",
+    "reponse": "Liechtenstein",
+    "choix": [
+      "Liechtenstein",
+      "Andorra",
+      "Luxemburgo",
+      "Kosovo"
+    ],
+    "notesParChoix": {
+      "Andorra": "Encerrada entre Francia y España, pero ambos países tienen salida al mar.",
+      "Luxemburgo": "Rodeado de tres países que tienen todos salida al mar.",
+      "Kosovo": "Estado de los Balcanes, vecino de países con salida al mar."
+    },
+    "explication": "Liechtenstein y Uzbekistán son los dos únicos países del mundo doblemente sin litoral: sus vecinos directos (Suiza y Austria para uno; cuatro países de Asia Central y Afganistán para el otro) tampoco tienen costa marítima.\n\nFuente: https://fr.wikipedia.org/wiki/Liechtenstein",
+    "astuce": "UzbekiSTÁN y LiechtenSTEIN: finales casi iguales, y dos fronteras que cruzar para ver el mar."
+  },
+  {
+    "id": "09b0f188-9acb-428f-9b9a-b1eea553938c",
+    "statut": "traduite",
+    "enonce": "Con más de 10 millones de habitantes en su área metropolitana, ¿qué urbe es la ciudad más poblada de Nigeria, aunque ya no es su capital desde 1991?",
+    "reponse": "Lagos",
+    "choix": [
+      "Lagos",
+      "Abuya",
+      "Kano",
+      "Ibadán"
+    ],
+    "notesParChoix": {
+      "Abuya": "Capital federal de Nigeria desde 1991, pero mucho menos poblada que Lagos.",
+      "Kano": "Gran urbe del norte de Nigeria, claramente por detrás de Lagos en población.",
+      "Ibadán": "Importante ciudad del suroeste nigeriano, pero muy por detrás de Lagos."
+    },
+    "explication": "El gobierno nigeriano trasladó la capital a Abuya en 1991, en parte para frenar el ya enorme crecimiento demográfico de Lagos.\n\nFuente: https://fr.wikipedia.org/wiki/Lagos",
+    "astuce": "Abuya gobierna, Lagos bulle: la capital se fue, pero la multitud se quedó en Lagos."
+  },
+  {
+    "id": "0276061b-6c43-4f96-a6ae-18c75a358d1f",
+    "statut": "traduite",
+    "enonce": "Con un diámetro inicial estimado de 250 a 300 km, ¿qué astroblema sudafricano, de más de dos mil millones de años, es el mayor cráter de impacto conocido en la Tierra?",
+    "reponse": "El domo de Vredefort",
+    "choix": [
+      "El domo de Vredefort",
+      "El cráter de Chicxulub",
+      "La cuenca de Sudbury",
+      "El cráter de Manicouagan"
+    ],
+    "notesParChoix": {
+      "El cráter de Chicxulub": "Cráter mexicano asociado a la extinción de los dinosaurios, de unos 180 km de diámetro.",
+      "La cuenca de Sudbury": "Estructura de impacto canadiense (Ontario), de las mayores y más antiguas conocidas, pero más pequeña que Vredefort.",
+      "El cráter de Manicouagan": "Cráter de Quebec muy visible por su lago anular, pero de un centenar de km de diámetro."
+    },
+    "explication": "Muy erosionado por el tiempo, el domo de Vredefort hoy solo se ve como un anillo parcial de colinas, entre las provincias de Estado Libre y Noroeste; el sitio es Patrimonio Mundial de la UNESCO desde 2005.\n\nFuente: https://fr.wikipedia.org/wiki/Dôme_de_Vredefort",
+    "astuce": "VREDEfort, «fuerte de la paz» en afrikáans: nombre muy tranquilo para el mayor cráter conocido."
+  },
+  {
+    "id": "20a150a4-36e1-440a-8358-99f6e049d04a",
+    "statut": "traduite",
+    "enonce": "Con unos 6700 km de largo, ¿qué río africano se cita tradicionalmente como el más largo del mundo, título que le disputa el Amazonas según cómo se mida?",
+    "reponse": "El Nilo",
+    "choix": [
+      "El Nilo",
+      "El Congo",
+      "El Níger",
+      "El Zambeze"
+    ],
+    "notesParChoix": {
+      "El Congo": "Es el río más profundo del mundo, pero mucho más corto (unos 4700 km).",
+      "El Níger": "Tercer río de África por longitud, con unos 4200 km.",
+      "El Zambeze": "Gran río del África austral, pero de solo unos 2700 km."
+    },
+    "explication": "La clasificación depende mucho del punto de origen elegido para cada río: según los estudios más recientes, el Amazonas podría ser en realidad algo más largo que el Nilo.\n\nFuente: https://fr.wikipedia.org/wiki/Nil",
+    "astuce": "El NILo, largo como un HILo: el río que se cita como el más largo del mundo."
+  },
+  {
+    "id": "6fc10772-2809-46c9-aa4f-c85cf1a04967",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bagdad?",
+    "reponse": "Irak",
+    "choix": [
+      "Irak",
+      "Irán",
+      "Jordania",
+      "Siria"
+    ],
+    "notesParChoix": {
+      "Irán": "Su capital es Teherán.",
+      "Jordania": "Su capital es Amán.",
+      "Siria": "Su capital es Damasco."
+    },
+    "explication": "En el siglo IX, su Casa de la Sabiduría la convierte en un gran centro del saber, donde se traduce a los sabios griegos. En 1258, los mongoles la arrasan.\n\nFuente: https://fr.wikipedia.org/wiki/Bagdad ; https://en.wikipedia.org/wiki/Baghdad",
+    "astuce": "Bagdad, a orillas del Tigris, capital abasí y «ciudad redonda» de al-Mansur: Irak."
+  },
+  {
+    "id": "42442458-6f01-4631-84d2-7550b8afe877",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bakú?",
+    "reponse": "Azerbaiyán",
+    "choix": [
+      "Azerbaiyán",
+      "Armenia",
+      "Georgia",
+      "Turkmenistán"
+    ],
+    "notesParChoix": {
+      "Armenia": "Su capital es Ereván.",
+      "Georgia": "Su capital es Tiflis.",
+      "Turkmenistán": "Su capital es Asjabad, al otro lado del Caspio."
+    },
+    "explication": "Su casco antiguo amurallado, con la torre de la Doncella y el palacio de los Shirvanshah, entró en el Patrimonio Mundial de la UNESCO en 2000.\n\nFuente: https://fr.wikipedia.org/wiki/Bakou ; https://en.wikipedia.org/wiki/Baku",
+    "astuce": "Bakú, 28 m bajo el nivel del mar: Azerbaiyán tiene la capital más baja del mundo."
+  },
+  {
+    "id": "266a14da-33ef-4fa9-bc02-de437dacddbd",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bamako?",
+    "reponse": "Mali",
+    "choix": [
+      "Mali",
+      "Burkina Faso",
+      "Costa de Marfil",
+      "Senegal"
+    ],
+    "notesParChoix": {
+      "Burkina Faso": "Su capital es Uagadugú.",
+      "Costa de Marfil": "Su capital es Yamusukro; Abiyán es la capital económica.",
+      "Senegal": "Su capital es Dakar."
+    },
+    "explication": "Bamako, un gran poblado fortificado a orillas del Níger, ve entrar a las tropas francesas de Borgnis-Desbordes el 1 de febrero de 1883; el ferrocarril, que llega en 1904, la hace crecer.\n\nFuente: https://fr.wikipedia.org/wiki/Bamako ; https://en.wikipedia.org/wiki/Bamako",
+    "astuce": "Bamako, a orillas del Níger: Mali, que debe su nombre al imperio medieval de Mali."
+  },
+  {
+    "id": "71909341-c00f-4bc3-bac8-13a1b0080b21",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bangkok?",
+    "reponse": "Tailandia",
+    "choix": [
+      "Tailandia",
+      "Camboya",
+      "Laos",
+      "Vietnam"
+    ],
+    "notesParChoix": {
+      "Camboya": "Su capital es Phnom Penh.",
+      "Laos": "Su capital es Vientián.",
+      "Vietnam": "Su capital es Hanói, y no Ciudad Ho Chi Minh."
+    },
+    "explication": "El rey Rama I instala allí la capital en 1782, en la orilla este del río Chao Phraya, frente a Thonburi, la capital anterior.\n\nFuente: https://fr.wikipedia.org/wiki/Bangkok ; https://en.wikipedia.org/wiki/Bangkok",
+    "astuce": "En tailandés es Krung Thep, «ciudad de ángeles»: inicio del nombre de ciudad más largo del mundo."
+  },
+  {
+    "id": "473f392b-75ef-4310-9449-f3d0f8c26f12",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bangui?",
+    "reponse": "República Centroafricana",
+    "choix": [
+      "República Centroafricana",
+      "Camerún",
+      "República del Congo",
+      "Chad"
+    ],
+    "notesParChoix": {
+      "Camerún": "Su capital es Yaundé.",
+      "República del Congo": "Su capital es Brazzaville.",
+      "Chad": "Su capital es Yamena."
+    },
+    "explication": "Fundada por los franceses el 26 de junio de 1889, toma su nombre de los rápidos del Ubangui, justo al lado, que detenían la navegación por el río.\n\nFuente: https://fr.wikipedia.org/wiki/Bangui ; https://en.wikipedia.org/wiki/Bangui",
+    "astuce": "Bangui, junto al Ubangui: la República Centroafricana, en el corazón geográfico del continente."
+  },
+  {
+    "id": "ecb822f2-5c48-43eb-8fb8-b8dfd01f835e",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Banjul?",
+    "reponse": "Gambia",
+    "choix": [
+      "Gambia",
+      "República Centroafricana",
+      "República del Congo",
+      "Senegal"
+    ],
+    "notesParChoix": null,
+    "explication": "Levantada en 1816 por los británicos en la isla de Santa María, en la desembocadura del río Gambia, como puesto para combatir la trata de esclavos, la ciudad se llamó Bathurst hasta 1973. Es una de las capitales más pequeñas de África: el municipio tiene apenas algo más de 30 000 habitantes y casi toda la población vive en la aglomeración vecina.",
+    "astuce": "Banjul: Gambia, franja de tierra a lo largo de su río, rodeada por Senegal salvo por el mar."
+  },
+  {
+    "id": "04e40d8e-4c1c-45b7-9a75-e43521d486f3",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Belgrado?",
+    "reponse": "Serbia",
+    "choix": [
+      "Serbia",
+      "Bosnia y Herzegovina",
+      "Croacia",
+      "Montenegro"
+    ],
+    "notesParChoix": null,
+    "explication": "Beograd significa «la ciudad blanca». Se levantó en el espolón donde el Sava desemboca en el Danubio, un cerrojo que los imperios se disputaron durante siglos: la fortaleza de Kalemegdan lo recuerda, y la ciudad fue destruida y reconstruida muchas veces. Capital de Yugoslavia durante casi todo el siglo XX, en 2006 pasó a serlo solo de Serbia.",
+    "astuce": "Belgrado, Serbia; Zagreb, Croacia; Sarajevo, Bosnia; Podgorica, Montenegro."
+  },
+  {
+    "id": "2e6a684e-3695-4dc6-aa6b-a03a79dc463f",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Berlín?",
+    "reponse": "Alemania",
+    "choix": [
+      "Alemania",
+      "Austria",
+      "Países Bajos",
+      "Polonia"
+    ],
+    "notesParChoix": {
+      "Austria": "Su capital es Viena.",
+      "Países Bajos": "Su capital es Ámsterdam.",
+      "Polonia": "Su capital es Varsovia."
+    },
+    "explication": "Fundada en el siglo XIII, Berlín fue capital del reino de Prusia y, desde 1871, del Imperio alemán; el muro que la partía en dos cayó en 1989.\n\nFuente: https://fr.wikipedia.org/wiki/Berlin ; https://en.wikipedia.org/wiki/Berlin",
+    "astuce": "Berlín: de nuevo capital de la Alemania reunificada en 1990, tras cuarenta años con Bonn."
+  },
+  {
+    "id": "61741fed-64eb-47b0-995b-0ac100455dfe",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Berna?",
+    "reponse": "Suiza",
+    "choix": [
+      "Suiza",
+      "Austria",
+      "Bélgica",
+      "Luxemburgo"
+    ],
+    "notesParChoix": {
+      "Austria": "Su capital es Viena.",
+      "Bélgica": "Su capital es Bruselas.",
+      "Luxemburgo": "Su capital lleva el mismo nombre: Luxemburgo."
+    },
+    "explication": "Suiza no tiene capital de derecho: desde 1848, Berna es la «ciudad federal», sede del gobierno y del Parlamento. Su casco medieval es Patrimonio Mundial de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/Berne ; https://en.wikipedia.org/wiki/Bern",
+    "astuce": "Ni Zúrich ni Ginebra: Berna, ciudad del oso (Bär), sede federal de Suiza."
+  },
+  {
+    "id": "fc17e9da-dd05-4d19-990a-cffc69c81f40",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Beirut?",
+    "reponse": "Líbano",
+    "choix": [
+      "Líbano",
+      "Chipre",
+      "Jordania",
+      "Siria"
+    ],
+    "notesParChoix": {
+      "Chipre": "Isla vecina, cuya capital es Nicosia.",
+      "Jordania": "Su capital es Amán.",
+      "Siria": "Su capital es Damasco."
+    },
+    "explication": "Bajo Roma, la ciudad, llamada Berytus, albergaba una escuela de derecho famosa en todo el Imperio; en 551 un violento terremoto la arrasa.\n\nFuente: https://fr.wikipedia.org/wiki/Beyrouth ; https://en.wikipedia.org/wiki/Beirut",
+    "astuce": "Beirut: Líbano, por el monte Líbano, cuya nieve da nombre al país: laban, «blanco»."
+  },
+  {
+    "id": "f27fb207-1666-40a0-8419-e28e571dcbee",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Biskek?",
+    "reponse": "Kirguistán",
+    "choix": [
+      "Kirguistán",
+      "Kazajistán",
+      "Uzbekistán",
+      "Tayikistán"
+    ],
+    "notesParChoix": {
+      "Kazajistán": "Su capital es Astaná.",
+      "Uzbekistán": "Su capital es Taskent.",
+      "Tayikistán": "Su capital es Dusambé."
+    },
+    "explication": "Nacida de una fortaleza del kanato de Kokand, Pishpek, la ciudad llevó bajo la URSS el nombre de Frunze, en honor del jefe bolchevique Mijaíl Frunze.\n\nFuente: https://fr.wikipedia.org/wiki/Bichkek ; https://en.wikipedia.org/wiki/Bishkek",
+    "astuce": "Biskek: Kirguistán, montañoso; no confundir con Kazajistán, inmenso y llano."
+  },
+  {
+    "id": "b17b1611-a2e2-4398-85fb-ea9198a59de5",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bisáu?",
+    "reponse": "Guinea-Bisáu",
+    "choix": [
+      "Guinea-Bisáu",
+      "Gambia",
+      "Guinea",
+      "Senegal"
+    ],
+    "notesParChoix": {
+      "Gambia": "Su capital es Banjul.",
+      "Guinea": "Su capital es Conakri.",
+      "Senegal": "Su capital es Dakar."
+    },
+    "explication": "Los portugueses la fundaron en 1687 como factoría fortificada, en el estuario del río Geba, frente al Atlántico.\n\nFuente: https://fr.wikipedia.org/wiki/Bissau ; https://en.wikipedia.org/wiki/Bissau",
+    "astuce": "Bisáu: Guinea-Bisáu, lusófona; no confundir con Guinea ni con Guinea Ecuatorial."
+  },
+  {
+    "id": "86e96cd0-67d1-4d4a-86cc-6de9d60509e4",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bogotá?",
+    "reponse": "Colombia",
+    "choix": [
+      "Colombia",
+      "Panamá",
+      "Venezuela",
+      "Ecuador"
+    ],
+    "notesParChoix": {
+      "Panamá": "Su capital lleva el mismo nombre: Ciudad de Panamá.",
+      "Venezuela": "Su capital es Caracas.",
+      "Ecuador": "Su capital es Quito."
+    },
+    "explication": "El conquistador Gonzalo Jiménez de Quesada la fundó el 6 de agosto de 1538; su nombre viene de Bacatá, como llamaban los chibchas al lugar.\n\nFuente: https://fr.wikipedia.org/wiki/Bogota ; https://en.wikipedia.org/wiki/Bogotá",
+    "astuce": "Bogotá está a 2640 metros, en un altiplano andino: Colombia, por Cristóbal Colón."
+  },
+  {
+    "id": "53dbc36d-a092-4315-b277-f6a57ca1feb6",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Brasilia?",
+    "reponse": "Brasil",
+    "choix": [
+      "Brasil",
+      "Argentina",
+      "Colombia",
+      "Portugal"
+    ],
+    "notesParChoix": null,
+    "explication": "Río de Janeiro era la capital y todo se jugaba en la costa. Para poblar el interior, el presidente Juscelino Kubitschek hizo levantar una ciudad nueva en la meseta central: el trazado en forma de avión es de Lúcio Costa, los grandes edificios de Oscar Niemeyer, y Brasilia se inaugura en 1960, cuatro años después del primer golpe de pico. Su plano original es Patrimonio Mundial de la Unesco desde 1987.",
+    "astuce": "BRASILia, capital de BRASIL: nombrado por un árbol de madera roja como las brasas."
+  },
+  {
+    "id": "2e75312f-e4ef-477b-bb28-5cef86a18468",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bratislava?",
+    "reponse": "Eslovaquia",
+    "choix": [
+      "Eslovaquia",
+      "Austria",
+      "Hungría",
+      "Chequia"
+    ],
+    "notesParChoix": {
+      "Austria": "Su capital es Viena, a unos cincuenta kilómetros.",
+      "Hungría": "Su capital es Budapest.",
+      "Chequia": "Su capital es Praga."
+    },
+    "explication": "Hasta 1919, la ciudad se llamaba Pressburg en alemán y Pozsony en húngaro: el nombre de Bratislava no se hizo oficial hasta el nacimiento de Checoslovaquia.\n\nFuente: https://fr.wikipedia.org/wiki/Bratislava ; https://en.wikipedia.org/wiki/Bratislava",
+    "astuce": "Bratislava y Viena, a 50 km: las dos capitales más cercanas de Europa. Eslovaquia."
+  },
+  {
+    "id": "bf6d3dd7-1cad-4a08-93b5-f9342bd66b7a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Brazzaville?",
+    "reponse": "República del Congo",
+    "choix": [
+      "República del Congo",
+      "Camerún",
+      "Gabón",
+      "República Centroafricana"
+    ],
+    "notesParChoix": null,
+    "explication": "La ciudad nace en 1880, cuando el explorador Pierre Savorgnan de Brazza obtiene del rey Makoko un tratado que pone la orilla derecha del río Congo bajo protección francesa. Capital del África Ecuatorial Francesa, en 1940 pasa a ser la capital de la Francia Libre. Está frente a Kinshasa, capital del otro Congo, la república democrática, en la orilla opuesta.",
+    "astuce": "Brazzaville lleva el nombre de Savorgnan de Brazza: es el Congo de Francia, no el de Bélgica."
+  },
+  {
+    "id": "be0a5f46-618c-4ca0-bed2-407c81d93ae3",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bruselas?",
+    "reponse": "Bélgica",
+    "choix": [
+      "Bélgica",
+      "Francia",
+      "Luxemburgo",
+      "Países Bajos"
+    ],
+    "notesParChoix": {
+      "Francia": "Capital: París.",
+      "Luxemburgo": "Su capital lleva el mismo nombre: Luxemburgo.",
+      "Países Bajos": "Capital: Ámsterdam; el gobierno tiene su sede en La Haya."
+    },
+    "explication": "Su nombre viene del neerlandés antiguo y significa «vivienda en el pantano». Su nacimiento se fecha en 979, cuando Carlos de Baja Lotaringia se instala en una isla del Senne.\n\nFuente: https://fr.wikipedia.org/wiki/Bruxelles ; https://en.wikipedia.org/wiki/Brussels",
+    "astuce": "Bruselas: capital de Bélgica y, de paso, sede de las instituciones europeas."
+  },
+  {
+    "id": "994ddca8-4cb9-4325-9bcf-57742d09fe13",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Bucarest?",
+    "reponse": "Rumanía",
+    "choix": [
+      "Rumanía",
+      "Bulgaria",
+      "Hungría",
+      "Moldavia"
+    ],
+    "notesParChoix": {
+      "Bulgaria": "Capital: Sofía.",
+      "Hungría": "Capital: Budapest, de nombre parecido.",
+      "Moldavia": "Capital: Chisináu; allí también se habla rumano."
+    },
+    "explication": "Mencionada por primera vez en 1459, Bucarest era entonces una residencia de Vlad el Empalador, príncipe de Valaquia. No fue capital de Rumanía hasta el siglo XIX.\n\nFuente: https://fr.wikipedia.org/wiki/Bucarest ; https://en.wikipedia.org/wiki/Bucharest",
+    "astuce": "Bucarest: Rumanía; la vecina Moldavia también habla rumano, pero su capital es Chisináu."
+  },
+  {
+    "id": "2c9d517a-ad60-40f0-bb77-3af0555868a9",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Budapest?",
+    "reponse": "Hungría",
+    "choix": [
+      "Hungría",
+      "Austria",
+      "Rumanía",
+      "Eslovaquia"
+    ],
+    "notesParChoix": null,
+    "explication": "Budapest nació en 1873 de la unión de tres ciudades: Buda y Óbuda, en las colinas de la orilla derecha del Danubio, y Pest, en la llanura de la izquierda. Está construida sobre fuentes termales que alimentan sus baños desde la época otomana. Ella sola reúne a más de uno de cada seis habitantes del país.",
+    "astuce": "Budapest en Hungría, Bucarest en Rumanía: dos capitales en -est que se confunden."
+  },
+  {
+    "id": "1d04dc73-41c4-4769-9d6c-21747af319d3",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Buenos Aires?",
+    "reponse": "Argentina",
+    "choix": [
+      "Argentina",
+      "Chile",
+      "Paraguay",
+      "Uruguay"
+    ],
+    "notesParChoix": {
+      "Chile": "Capital: Santiago.",
+      "Paraguay": "Capital: Asunción.",
+      "Uruguay": "Capital: Montevideo, al otro lado del Río de la Plata."
+    },
+    "explication": "La ciudad se fundó dos veces: por Pedro de Mendoza en 1536, y abandonada unos años después, y definitivamente por Juan de Garay en 1580. A sus habitantes se les llama porteños.\n\nFuente: https://fr.wikipedia.org/wiki/Buenos_Aires ; https://en.wikipedia.org/wiki/Buenos_Aires",
+    "astuce": "Buenos Aires: la Virgen del «buen aire», patrona de navegantes, en el Río de la Plata. Argentina."
+  },
+  {
+    "id": "967c69db-985b-419a-be31-2974f0db762a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Canberra?",
+    "reponse": "Australia",
+    "choix": [
+      "Australia",
+      "Sudáfrica",
+      "Canadá",
+      "Nueva Zelanda"
+    ],
+    "notesParChoix": {
+      "Sudáfrica": "Sudáfrica tiene tres capitales: Pretoria, Ciudad del Cabo y Bloemfontein.",
+      "Canadá": "La capital de Canadá es Ottawa.",
+      "Nueva Zelanda": "La capital de Nueva Zelanda es Wellington."
+    },
+    "explication": "Ciudad dibujada antes de construirse, Canberra sigue el plan de los arquitectos estadounidenses Walter Burley Griffin y Marion Mahony Griffin, ganadores de un concurso internacional. Recibió su nombre el 12 de marzo de 1913, tomado de la lengua ngunnawal.\n\nFuente: https://fr.wikipedia.org/wiki/Canberra ; https://en.wikipedia.org/wiki/Canberra",
+    "astuce": "Ni Sídney ni Melbourne: Australia levantó Canberra entre sus dos grandes rivales."
+  },
+  {
+    "id": "b242ec6e-a08d-4822-a41e-fdba31c6eaa9",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Caracas?",
+    "reponse": "Venezuela",
+    "choix": [
+      "Venezuela",
+      "Colombia",
+      "Guyana",
+      "Ecuador"
+    ],
+    "notesParChoix": {
+      "Colombia": "La capital de Colombia es Bogotá.",
+      "Guyana": "La capital de Guyana es Georgetown.",
+      "Ecuador": "La capital de Ecuador es Quito."
+    },
+    "explication": "El conquistador Diego de Losada la fundó en 1567 con el nombre de Santiago de León de Caracas, en un valle de montaña cercano al mar Caribe.\n\nFuente: https://fr.wikipedia.org/wiki/Caracas ; https://en.wikipedia.org/wiki/Caracas",
+    "astuce": "Caracas: Venezuela, «pequeña Venecia», por los palafitos del lago de Maracaibo."
+  },
+  {
+    "id": "1c390e8d-9fe4-4f77-9c00-f4444f6adda9",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Chisináu?",
+    "reponse": "Moldavia",
+    "choix": [
+      "Moldavia",
+      "Bielorrusia",
+      "Rumanía",
+      "Ucrania"
+    ],
+    "notesParChoix": {
+      "Bielorrusia": "La capital de Bielorrusia es Minsk.",
+      "Rumanía": "La capital de Rumanía es Bucarest.",
+      "Ucrania": "La capital de Ucrania es Kiev."
+    },
+    "explication": "Cuando el Imperio ruso se anexionó Besarabia, en 1812, Chisináu se convirtió en su capital, con el nombre rusificado de Kishiniov.\n\nFuente: https://fr.wikipedia.org/wiki/Chi%C8%99in%C4%83u ; https://en.wikipedia.org/wiki/Chi%C8%99in%C4%83u",
+    "astuce": "Chisináu: Moldavia, entre Rumanía y Ucrania; habla rumano sin ser Rumanía."
+  },
+  {
+    "id": "71b6c29c-9f7c-4b57-bf6f-cce9540830fb",
+    "statut": "traduite",
+    "enonce": "¿Con qué nombre se conoce familiarmente la vasta región desértica y poco poblada del interior de Australia?",
+    "reponse": "El Outback",
+    "choix": [
+      "El Outback",
+      "El bush",
+      "La sabana",
+      "El Territorio del Norte"
+    ],
+    "notesParChoix": {
+      "El bush": "El bush es el monte, las tierras agrestes fuera de las ciudades; el Outback empieza más allá, más seco y aislado.",
+      "La sabana": "Paisaje de hierbas y árboles dispersos de las regiones tropicales: un tipo de medio, no el nombre del interior australiano.",
+      "El Territorio del Norte": "Subdivisión oficial de Australia, con capital en Darwin, en buena parte en el Outback: un nombre administrativo, no un apodo."
+    },
+    "explication": "Esta región cubre casi todo el territorio australiano pero solo alberga una ínfima parte de su población, concentrada sobre todo en las costas.\n\nFuente: https://fr.wikipedia.org/wiki/Outback_australien",
+    "astuce": "OUT BACK, «fuera, detrás»: el país de atrás, detrás de las ciudades de la costa."
+  },
+  {
+    "id": "206bf5be-aec1-4af4-ade9-d5ecff89ef59",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Conakri?",
+    "reponse": "Guinea",
+    "choix": [
+      "Guinea",
+      "Guinea-Bisáu",
+      "Sierra Leona",
+      "Senegal"
+    ],
+    "notesParChoix": null,
+    "explication": "Conakri se extiende por la península de Kaloum, que se adentra en el Atlántico, y por la islita de Tombo, donde empezó. Capital de la Guinea Francesa desde los años 1890, lo sigue siendo tras la independencia: en 1958, Guinea es la única colonia francesa que vota «no» en el referéndum del general De Gaulle, y se independiza enseguida, con Ahmed Sékou Touré al frente.",
+    "astuce": "Bisáu, capital de Guinea-BISÁU; Conakri, la de Guinea a secas."
+  },
+  {
+    "id": "487ffbcd-59b1-480f-ae0a-6c1107536ee5",
+    "statut": "traduite",
+    "enonce": "Con 2228 metros, ¿cuál es la cumbre más alta de la Australia continental?",
+    "reponse": "El monte Kosciuszko",
+    "choix": [
+      "El monte Kosciuszko",
+      "El monte Bartle Frere",
+      "El monte Bogong",
+      "El monte Townsend"
+    ],
+    "notesParChoix": {
+      "El monte Bartle Frere": "Cumbre más alta de Queensland, con 1611 m.",
+      "El monte Bogong": "Punto culminante del estado de Victoria, con 1986 m, en los Alpes victorianos.",
+      "El monte Townsend": "Segunda cumbre de la Australia continental (2209 m), a 3,7 km al norte del Kosciuszko: hasta 1909 era la que llevaba oficialmente el nombre de Kosciusko."
+    },
+    "explication": "Situado en los Alpes australianos, en Nueva Gales del Sur, el monte Kosciuszko es el techo de la Australia continental, pero una cumbre modesta: Australia es el continente más bajo del mundo, con 330 metros de altitud media. El pico Mawson (2745 m), en la isla Heard, territorio australiano, lo supera, y la lista de las Siete Cumbres de Messner prefiere el Puncak Jaya (4884 m), en Nueva Guinea.\n\nFuente: https://fr.wikipedia.org/wiki/Mont_Kosciuszko",
+    "astuce": "El polaco Strzelecki bautizó el techo de Australia con el nombre de un héroe polaco: Kosciuszko."
+  },
+  {
+    "id": "66a7db82-7f58-491f-9cd2-63809d71591b",
+    "statut": "traduite",
+    "enonce": "Con un centenar de metros de altura, ¿cuál es la duna de arena más alta de Europa?",
+    "reponse": "La duna de Pilat",
+    "choix": [
+      "La duna de Pilat",
+      "Råbjerg Mile",
+      "La duna de Bolonia",
+      "Las dunas de Maspalomas"
+    ],
+    "notesParChoix": {
+      "Råbjerg Mile": "La mayor duna móvil del norte de Europa, en Dinamarca, pero de unos cuarenta metros.",
+      "La duna de Bolonia": "Duna de la costa atlántica española, cerca de Cádiz, de algo más de 30 metros.",
+      "Las dunas de Maspalomas": "Dunas de Gran Canaria (España), menos altas que la de Pilat."
+    },
+    "explication": "Su altura ha disminuido unos diez metros desde principios del siglo XX, pues la duna avanza lentamente tierra adentro por el viento y la erosión.\n\nFuente: https://fr.wikipedia.org/wiki/Dune_du_Pilat",
+    "astuce": "PILAT, del gascón pilàt, del latín pila, «montón»: el montón de arena más alto de Europa."
+  },
+  {
+    "id": "ae5d65e9-0049-42b4-93af-8602319c1906",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Daca?",
+    "reponse": "Bangladés",
+    "choix": [
+      "Bangladés",
+      "Birmania",
+      "India",
+      "Nepal"
+    ],
+    "notesParChoix": {
+      "Birmania": "La capital de Birmania es Naipyidó.",
+      "India": "La capital de India es Nueva Delhi.",
+      "Nepal": "La capital de Nepal es Katmandú."
+    },
+    "explication": "En el siglo XVII, con el nombre de Jahangirnagar, Daca fue la capital de la Bengala mogol.\n\nFuente: https://fr.wikipedia.org/wiki/Dacca ; https://en.wikipedia.org/wiki/Dhaka",
+    "astuce": "Daca, en el delta del Ganges: Bangladés, «el país de Bengala», separado de Pakistán en 1971."
+  },
+  {
+    "id": "82a74c4d-ab17-41ce-9cce-d297beaa1dbc",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Dakar?",
+    "reponse": "Senegal",
+    "choix": [
+      "Senegal",
+      "Guinea",
+      "Mali",
+      "Mauritania"
+    ],
+    "notesParChoix": {
+      "Guinea": "La capital de Guinea es Conakri.",
+      "Mali": "La capital de Mali es Bamako.",
+      "Mauritania": "La capital de Mauritania es Nuakchot."
+    },
+    "explication": "En 1902, Dakar arrebató a Saint-Louis el papel de capital del África Occidental Francesa.\n\nFuente: https://fr.wikipedia.org/wiki/Dakar ; https://en.wikipedia.org/wiki/Dakar",
+    "astuce": "Dakar, en la península de Cabo Verde, el punto más occidental de África. Senegal."
+  },
+  {
+    "id": "c04f632d-cf1a-4ea2-ba39-faa5024dc2ea",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Damasco?",
+    "reponse": "Siria",
+    "choix": [
+      "Siria",
+      "Irak",
+      "Jordania",
+      "Líbano"
+    ],
+    "notesParChoix": {
+      "Irak": "La capital de Irak es Bagdad.",
+      "Jordania": "La capital de Jordania es Amán.",
+      "Líbano": "La capital del Líbano es Beirut."
+    },
+    "explication": "De 661 a 750, Damasco fue la capital del califato omeya. También la llaman «la ciudad del jazmín».\n\nFuente: https://fr.wikipedia.org/wiki/Damas ; https://en.wikipedia.org/wiki/Damascus",
+    "astuce": "Damasco es una de las ciudades habitadas sin interrupción más antiguas del mundo: Siria."
+  }
+]

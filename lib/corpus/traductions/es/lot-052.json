@@ -1,0 +1,829 @@
+[
+  {
+    "id": "72e9fe67-10da-4c55-bee0-79b17e22b04e",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría dice que los centros de los triángulos equiláteros construidos hacia fuera sobre los lados de un triángulo cualquiera forman a su vez un triángulo equilátero?",
+    "reponse": "El teorema de Napoleón",
+    "choix": [
+      "El teorema de Napoleón",
+      "El teorema de Morley",
+      "El teorema de Viviani",
+      "El teorema de Varignon"
+    ],
+    "notesParChoix": {
+      "El teorema de Morley": "Usa las trisectrices de los ángulos, no triángulos equiláteros exteriores.",
+      "El teorema de Viviani": "Trata de la suma de las distancias de un punto interior a los lados.",
+      "El teorema de Varignon": "Trata de los puntos medios de los lados de un cuadrilátero."
+    },
+    "explication": "El teorema se atribuye tradicionalmente a Napoleón Bonaparte, pero nada prueba que sea suyo: el enunciado aparece en 1825 en The Ladies' Diary, cuatro años después de su muerte.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Napoléon",
+    "astuce": "Elegido miembro del Instituto en 1797, a Bonaparte le gustaba la geometría: de ahí la atribución."
+  },
+  {
+    "id": "b347d415-e778-4856-bfd4-42438abd9861",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría dice que los puntos medios de los lados de un cuadrilátero cualquiera (incluso no convexo) forman siempre un paralelogramo?",
+    "reponse": "El teorema de Varignon",
+    "choix": [
+      "El teorema de Varignon",
+      "El teorema de Morley",
+      "El teorema de Ceva",
+      "El teorema de Tales"
+    ],
+    "notesParChoix": {
+      "El teorema de Morley": "Trata de las trisectrices de los ángulos de un triángulo, no de un cuadrilátero.",
+      "El teorema de Ceva": "Trata de la concurrencia de cevianas en un triángulo.",
+      "El teorema de Tales": "Trata de la proporcionalidad de segmentos cortados por paralelas."
+    },
+    "explication": "Obra de Pierre Varignon, este teorema vale para cualquier cuadrilátero, incluso no convexo o cruzado; el paralelogramo obtenido se llama a veces «paralelogramo de Varignon».\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Varignon",
+    "astuce": "VARIgnon: el cuadrilátero VARÍA, el paralelogramo de sus puntos medios permanece."
+  },
+  {
+    "id": "0ddbb574-8932-4cd5-bcef-b472e9427aba",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría, atribuido a un astrónomo griego del siglo II, dice que en un cuadrilátero inscrito en una circunferencia el producto de las diagonales es igual a la suma de los productos de los lados opuestos?",
+    "reponse": "El teorema de Ptolomeo",
+    "choix": [
+      "El teorema de Ptolomeo",
+      "El teorema de Pitágoras",
+      "El teorema de Tales",
+      "La fórmula de Herón"
+    ],
+    "notesParChoix": {
+      "El teorema de Pitágoras": "Trata de los lados de un triángulo rectángulo, el caso particular que aparece en un rectángulo.",
+      "El teorema de Tales": "Trata de la proporcionalidad de segmentos cortados por paralelas.",
+      "La fórmula de Herón": "Calcula el área de un triángulo a partir de sus tres lados, un tema distinto."
+    },
+    "explication": "Este teorema solo se aplica a los cuadriláteros cíclicos (inscriptibles en una circunferencia) y en el caso de un rectángulo devuelve el teorema de Pitágoras. Ptolomeo lo usaba para elaborar su tabla de cuerdas.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Ptolémée",
+    "astuce": "El astrónomo que ponía la Tierra en el centro dejó su teorema en el círculo: Ptolomeo."
+  },
+  {
+    "id": "f587cc0e-0275-4bf9-9aea-be8447f695e2",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría, descubierto a finales del siglo XIX, dice que los puntos de corte de las trisectrices adyacentes de los ángulos de un triángulo cualquiera forman siempre un triángulo equilátero?",
+    "reponse": "El teorema de Morley",
+    "choix": [
+      "El teorema de Morley",
+      "El teorema de Napoleón",
+      "El teorema de Viviani",
+      "El teorema de Varignon"
+    ],
+    "notesParChoix": {
+      "El teorema de Napoleón": "En ese teorema no hay ninguna trisectriz.",
+      "El teorema de Viviani": "No interviene ninguna trisectriz de ángulo.",
+      "El teorema de Varignon": "No divide ningún ángulo en tres."
+    },
+    "explication": "A sus colegas el resultado les pareció tan bello que lo apodaron el «milagro de Morley»; Frank Morley propuso una solución, pero la prueba rigurosa no llegó hasta más tarde.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Morley",
+    "astuce": "Napoleón pega triángulos equiláteros a los lados; Morley, en cambio, parte cada ángulo en tres."
+  },
+  {
+    "id": "1d981e38-5516-43bf-b764-d0a941c584b3",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría, obra de un discípulo de Galileo, dice que para cualquier punto interior de un triángulo equilátero la suma de sus distancias a los tres lados es constante?",
+    "reponse": "El teorema de Viviani",
+    "choix": [
+      "El teorema de Viviani",
+      "El teorema de Pick",
+      "El teorema de Napoleón",
+      "El teorema de Morley"
+    ],
+    "notesParChoix": {
+      "El teorema de Pick": "Trata del área de un polígono con vértices en una retícula, no de las distancias a los lados.",
+      "El teorema de Napoleón": "Trata de triángulos equiláteros construidos sobre los lados de un triángulo.",
+      "El teorema de Morley": "Trata de las trisectrices de los ángulos de un triángulo."
+    },
+    "explication": "Esa constante es igual a la altura del triángulo. Lo demostró el italiano Vincenzo Viviani.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Viviani",
+    "astuce": "Donde VIVAs dentro del triángulo, VIVIani garantiza la misma suma de distancias a los lados."
+  },
+  {
+    "id": "79546db0-528e-48b7-9086-511bda0f0e0f",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría, publicado en 1678, da la condición para que tres rectas que unen cada vértice de un triángulo con un punto del lado opuesto sean concurrentes?",
+    "reponse": "El teorema de Ceva",
+    "choix": [
+      "El teorema de Ceva",
+      "El teorema de Menelao",
+      "El teorema de Tales",
+      "El teorema de Napoleón"
+    ],
+    "notesParChoix": {
+      "El teorema de Menelao": "Trata de la alineación de tres puntos en los lados de un triángulo, no de la concurrencia de cevianas.",
+      "El teorema de Tales": "Trata de la proporcionalidad de segmentos cortados por paralelas.",
+      "El teorema de Napoleón": "Trata de triángulos equiláteros construidos sobre los lados de un triángulo."
+    },
+    "explication": "Giovanni Ceva lo publicó en 1678: las tres rectas concurren si y solo si el producto de las tres razones de segmentos que cortan en los lados es 1. Ibn Hud, rey de Zaragoza, ya lo demostraba en el siglo XI. El teorema de Menelao, su dual, trata de la alineación y no de la concurrencia.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Ceva",
+    "astuce": "Las rectas que salen de un vértice se llaman CEVIANAS, en honor a CEVA."
+  },
+  {
+    "id": "ee4f1d44-6f86-43b7-88e4-b08a65b413b8",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de geometría, que lleva el nombre de un matemático griego de la Antigüedad, da la condición para que tres puntos situados en los lados de un triángulo (o en sus prolongaciones) estén alineados?",
+    "reponse": "El teorema de Menelao",
+    "choix": [
+      "El teorema de Menelao",
+      "El teorema de Ceva",
+      "El teorema de Varignon",
+      "El teorema de Pappus"
+    ],
+    "notesParChoix": {
+      "El teorema de Ceva": "Lleva el nombre de Giovanni Ceva, matemático italiano del siglo XVII, no de un griego de la Antigüedad.",
+      "El teorema de Varignon": "Lleva el nombre de Pierre Varignon (1654-1722), matemático francés, no de un griego de la Antigüedad.",
+      "El teorema de Pappus": "Trata de la alineación de puntos construidos a partir de dos rectas y seis puntos."
+    },
+    "explication": "Menelao de Alejandría (siglos I-II) lo demostró en sus Esféricas para obtener una versión válida en la esfera, que fue durante mucho tiempo la fórmula principal de la astronomía árabe.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Ménélaüs",
+    "astuce": "MENElao, como un MENú: tres puntos servidos en línea recta sobre los lados del triángulo."
+  },
+  {
+    "id": "d0b86020-277b-4800-b9aa-6b6a76c4ad38",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de probabilidad permite calcular la probabilidad de un suceso A dado B a partir de la probabilidad de B dado A?",
+    "reponse": "El teorema de Bayes",
+    "choix": [
+      "El teorema de Bayes",
+      "La ley de los grandes números",
+      "El teorema central del límite",
+      "La desigualdad de Chebyshov"
+    ],
+    "notesParChoix": {
+      "La ley de los grandes números": "No permite invertir un condicionamiento.",
+      "El teorema central del límite": "No dice nada sobre las probabilidades condicionadas.",
+      "La desigualdad de Chebyshov": "Acota la probabilidad de desviarse de la media, no trata del condicionamiento."
+    },
+    "explication": "Enviado a la Royal Society por su amigo Richard Price dos años después de la muerte de Thomas Bayes, en 1761, este teorema de probabilidades condicionadas es la base de la inferencia bayesiana.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Bayes",
+    "astuce": "Un reverendo que da la vuelta al «dado que»: Thomas Bayes, de P(B|A) a P(A|B)."
+  },
+  {
+    "id": "c40bab00-778b-415e-9795-97292ccabd7f",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de probabilidad dice que la suma de muchas variables aleatorias independientes, con la misma distribución y varianza finita, tiende a seguir una distribución normal, sea cual sea la original?",
+    "reponse": "El teorema central del límite",
+    "choix": [
+      "El teorema central del límite",
+      "La ley de los grandes números",
+      "El teorema de Bayes",
+      "La desigualdad de Márkov"
+    ],
+    "notesParChoix": {
+      "La ley de los grandes números": "Trata de la convergencia de la media hacia la esperanza, no de la forma de la distribución límite.",
+      "El teorema de Bayes": "Trata de probabilidades condicionadas, un tema distinto.",
+      "La desigualdad de Márkov": "Acota la probabilidad de que una variable positiva supere un valor dado."
+    },
+    "explication": "Abraham de Moivre vislumbra un primer caso en 1733, con cara o cruz; Laplace lo extiende en 1810 a sumas de variables cualesquiera, y el nombre de «teorema central del límite» no llega hasta 1920, de la mano de George Pólya. Explica que la distribución normal, la campana, esté por todas partes: una estatura, un error de medida o una nota de examen suman multitud de pequeños efectos independientes, y su suma adopta forma de campana, sea cual sea la distribución de cada uno. Condición casi única: que cada variable tenga varianza finita.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_central_limite",
+    "astuce": "Grandes números: la media se fija; central del límite: sus desviaciones dibujan una campana."
+  },
+  {
+    "id": "12cde46c-726f-4142-8c3f-001d7b5096ba",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de teoría de conjuntos dice que si existe una inyección de un conjunto A en un conjunto B y otra de B en A, entonces existe una biyección entre A y B?",
+    "reponse": "El teorema de Cantor-Bernstein",
+    "choix": [
+      "El teorema de Cantor-Bernstein",
+      "El teorema de Cantor",
+      "El teorema de Zermelo",
+      "El teorema de Gödel"
+    ],
+    "notesParChoix": {
+      "El teorema de Cantor": "Dice que un conjunto tiene siempre estrictamente menos elementos que el conjunto de sus partes.",
+      "El teorema de Zermelo": "Dice que todo conjunto se puede dotar de un buen orden.",
+      "El teorema de Gödel": "En lógica, dice que una teoría coherente lo bastante rica para la aritmética tiene enunciados ni demostrables ni refutables (incompletitud, 1931)."
+    },
+    "explication": "También llamado teorema de Schröder-Bernstein, permite comparar cardinales infinitos sin tener que construir directamente una biyección.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Cantor-Bernstein",
+    "astuce": "Dos inyecciones, una en cada sentido, y dos nombres juntos: CANTOR-BERNSTEIN."
+  },
+  {
+    "id": "6a8cc6cf-a2d2-4877-9036-1bfe9d6e34b5",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema de teoría de grupos dice que el orden de todo subgrupo de un grupo finito divide el orden del grupo?",
+    "reponse": "El teorema de Lagrange",
+    "choix": [
+      "El teorema de Lagrange",
+      "Los teoremas de Sylow",
+      "El teorema de Cauchy",
+      "El teorema de Galois"
+    ],
+    "notesParChoix": {
+      "Los teoremas de Sylow": "Dan un recíproco parcial (existen subgrupos de orden potencia de p), no este resultado directo.",
+      "El teorema de Cauchy": "Garantiza que hay un elemento de orden p si p divide el orden del grupo.",
+      "El teorema de Galois": "Trata de la correspondencia entre extensiones de cuerpos y subgrupos de Galois."
+    },
+    "explication": "Este resultado básico de la teoría de grupos finitos lleva el nombre de Joseph-Louis Lagrange; los teoremas de Sylow dan un recíproco parcial.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Lagrange_sur_les_groupes",
+    "astuce": "LaGRANge parte el grupo GRANde en paquetes como el subgrupo: ese tamaño divide el total."
+  },
+  {
+    "id": "0ffcd138-1710-4f93-9f9a-395828dac401",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema garantiza que una ecuación diferencial y' = f(t, y), con f continua y que cumple localmente |f(t, a) − f(t, b)| ≤ k|a − b|, tiene una única solución maximal para una condición inicial dada?",
+    "reponse": "El teorema de Cauchy-Lipschitz",
+    "choix": [
+      "El teorema de Cauchy-Lipschitz",
+      "El teorema del punto fijo de Banach",
+      "El teorema de Rolle",
+      "El teorema de los valores intermedios"
+    ],
+    "notesParChoix": {
+      "El teorema del punto fijo de Banach": "Garantiza un único punto fijo para una aplicación contractiva; es una herramienta para demostrar Cauchy-Lipschitz.",
+      "El teorema de Rolle": "Dice que la derivada de una función se anula entre dos puntos en los que toma el mismo valor.",
+      "El teorema de los valores intermedios": "Garantiza que una función continua en un intervalo toma todos los valores entre f(a) y f(b)."
+    },
+    "explication": "Su versión reforzada muestra además que la solución depende de forma continua de la condición inicial; a veces se le llama teorema de Picard-Lindelöf.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Cauchy-Lipschitz",
+    "astuce": "Dato inicial: problema de CAUCHY; desigualdad con k: condición de LIPSCHITZ. De ahí los dos nombres."
+  },
+  {
+    "id": "66f48dd5-79cc-4598-ac77-46579d13802d",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema dice que un número primo impar p se escribe como a² + b², con a y b enteros, si y solo si p es congruente con 1 módulo 4?",
+    "reponse": "El teorema de los dos cuadrados de Fermat",
+    "choix": [
+      "El teorema de los dos cuadrados de Fermat",
+      "El teorema de los cuatro cuadrados de Lagrange",
+      "El pequeño teorema de Fermat",
+      "El teorema de los números primos"
+    ],
+    "notesParChoix": {
+      "El teorema de los cuatro cuadrados de Lagrange": "Dice que todo número natural, sin condiciones, es suma de cuatro cuadrados; nada sobre sumas de dos.",
+      "El pequeño teorema de Fermat": "Dice que a^p−a es divisible entre p si p es primo, sin relación con las sumas de cuadrados.",
+      "El teorema de los números primos": "Describe la densidad asintótica de los primos, sin relación con las sumas de cuadrados."
+    },
+    "explication": "Por ejemplo, 17 = 1² + 4² y 97 = 9² + 4², pues ambos son congruentes con 1 módulo 4; además, la descomposición es única salvo el orden de los sumandos.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_des_deux_carrés_de_Fermat",
+    "astuce": null
+  },
+  {
+    "id": "50fd0d33-d667-4096-9994-6f2ffe888e89",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema dice que toda aplicación continua de un disco cerrado en sí mismo tiene al menos un punto fijo?",
+    "reponse": "El teorema del punto fijo de Brouwer",
+    "choix": [
+      "El teorema del punto fijo de Brouwer",
+      "El teorema del punto fijo de Banach",
+      "El teorema de Baire",
+      "El teorema de Stone-Weierstrass"
+    ],
+    "notesParChoix": {
+      "El teorema del punto fijo de Banach": "Garantiza un único punto fijo para una aplicación contractiva de un espacio métrico completo.",
+      "El teorema de Baire": "Trata de la densidad de intersecciones numerables de abiertos densos en un espacio métrico completo.",
+      "El teorema de Stone-Weierstrass": "Trata de la aproximación uniforme de funciones continuas mediante subálgebras."
+    },
+    "explication": "Brouwer lo demostró para el disco en 1909 y en cualquier dimensión en 1912, dos años después de Hadamard. Se generaliza a toda aplicación continua de un convexo compacto no vacío de un espacio euclídeo de dimensión finita en sí mismo.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_du_point_fixe_de_Brouwer",
+    "astuce": "BROUWER: arruga una hoja sobre su gemela y siempre un punto queda justo sobre su sitio."
+  },
+  {
+    "id": "2040157d-684c-46a9-b971-740a6ab62fce",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema dice que, para todo primo p y todo entero a, el número a^p − a es siempre divisible entre p?",
+    "reponse": "El pequeño teorema de Fermat",
+    "choix": [
+      "El pequeño teorema de Fermat",
+      "El último teorema de Fermat",
+      "El teorema de Wilson",
+      "El teorema de Euler"
+    ],
+    "notesParChoix": {
+      "El último teorema de Fermat": "Trata de que x^n+y^n=z^n no tiene soluciones enteras positivas si n>2, un tema totalmente distinto.",
+      "El teorema de Wilson": "Caracteriza los primos con (p-1)!+1, no con a^p-a.",
+      "El teorema de Euler": "Generaliza el pequeño teorema de Fermat a un módulo cualquiera con la función de Euler."
+    },
+    "explication": "No confundir con el último teorema de Fermat (sobre x^n+y^n=z^n): el pequeño teorema de Fermat es un resultado de aritmética modular, base de las pruebas de primalidad y del cifrado RSA.\n\nFuente: https://fr.wikipedia.org/wiki/Petit_théorème_de_Fermat",
+    "astuce": "Módulo p, a^p vuelve a a: el bucle se CIERRA; es el pequeño teorema de FERMAT."
+  },
+  {
+    "id": "b3e5e9dc-26bf-43fc-8342-6dc78fb4c6f7",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema, demostrado en 1824 por un matemático noruego muerto con solo 26 años, establece que no hay fórmula general «por radicales» para resolver las ecuaciones polinómicas de grado 5 o más?",
+    "reponse": "El teorema de Abel-Ruffini",
+    "choix": [
+      "El teorema de Abel-Ruffini",
+      "El teorema fundamental del álgebra",
+      "El teorema de Galois",
+      "El teorema de Sturm"
+    ],
+    "notesParChoix": {
+      "El teorema fundamental del álgebra": "Solo afirma que todo polinomio no constante tiene al menos una raíz compleja, sin hablar de radicales.",
+      "El teorema de Galois": "Versión más completa, de Galois hacia 1830: dice qué ecuaciones se resuelven por radicales, pero es posterior a la prueba de 1824.",
+      "El teorema de Sturm": "Trata de contar las raíces reales de un polinomio en un intervalo."
+    },
+    "explication": "Enunciado ya en 1799 por el italiano Paolo Ruffini, lo demostró Niels Henrik Abel (1802-1829); cierra siglos de búsqueda de una fórmula como la de segundo grado. Évariste Galois daría después el criterio exacto de las ecuaciones resolubles por radicales.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_d'Abel_(algèbre)",
+    "astuce": "Abel-RufFINi: llega el FIN, no hay fórmula por radicales más allá del grado 4."
+  },
+  {
+    "id": "bc0d3c1f-6678-4f8d-ba7e-ee7391e5ae61",
+    "statut": "traduite",
+    "enonce": "¿Qué teorema, demostrado en 1909, establece que para todo entero k existe un número s tal que todo entero positivo es suma de como máximo s potencias k-ésimas?",
+    "reponse": "El teorema de Hilbert-Waring",
+    "choix": [
+      "El teorema de Hilbert-Waring",
+      "El teorema de los cuatro cuadrados de Lagrange",
+      "El teorema de los números primos",
+      "La conjetura de Catalan"
+    ],
+    "notesParChoix": {
+      "El teorema de los cuatro cuadrados de Lagrange": "Es el caso particular k=2 con s=4, demostrado mucho antes, en 1770.",
+      "El teorema de los números primos": "Describe la densidad asintótica de los primos, sin relación con las potencias k-ésimas.",
+      "La conjetura de Catalan": "Esta conjetura de aritmética, demostrada en 2002, trata de las potencias perfectas consecutivas."
+    },
+    "explication": "David Hilbert lo demostró en 1909, respondiendo al problema planteado por Edward Waring en 1770. El menor valor de s para cada k se siguió buscando mucho después: para las cuartas potencias, el valor 19 no se estableció hasta 1986.\n\nFuente: https://fr.wikipedia.org/wiki/Problème_de_Waring",
+    "astuce": "Lagrange: bastan cuatro cuadrados; Waring lo amplía a cualquier potencia e Hilbert lo demuestra."
+  },
+  {
+    "id": "d80073c2-dd40-43b7-9263-f4cc9ba883f3",
+    "statut": "traduite",
+    "enonce": "¿Qué título honorífico se suele dar a Karl Weierstrass, que formalizó con rigor (con la definición épsilon-delta) nociones basadas hasta entonces en la intuición geométrica?",
+    "reponse": "El «padre del análisis moderno»",
+    "choix": [
+      "El «padre del análisis moderno»",
+      "El «príncipe de los matemáticos»",
+      "El «padre del álgebra»",
+      "El «último de los universalistas»"
+    ],
+    "notesParChoix": {
+      "El «príncipe de los matemáticos»": "Apodo tradicional de otro matemático; no dice nada del rigor aportado al análisis.",
+      "El «padre del álgebra»": "Título que corresponde a otros: no fue en álgebra donde Weierstrass impuso su rigor.",
+      "El «último de los universalistas»": "Expresión que alaba la amplitud de una obra, no el rigor del análisis; no designa a Weierstrass."
+    },
+    "explication": "Su definición rigurosa de la continuidad (para todo ε positivo existe un δ positivo tal que...) es la que hoy se enseña y permite demostrar sin ambigüedad teoremas que antes se admitían por intuición.\n\nFuente: https://fr.wikipedia.org/wiki/Karl_Weierstrass",
+    "astuce": "El príncipe es Gauss; el ε-δ hace de Weierstrass el padre del análisis moderno."
+  },
+  {
+    "id": "72f9df1f-309b-4fd6-aa73-cc951ba6a00b",
+    "statut": "traduite",
+    "enonce": "¿Qué enunciado afirma que la cantidad de números primos menores que x es asintóticamente equivalente a x / ln(x) cuando x tiende a infinito?",
+    "reponse": "El teorema de los números primos",
+    "choix": [
+      "El teorema de los números primos",
+      "El postulado de Bertrand",
+      "La conjetura de Goldbach",
+      "La hipótesis de Riemann"
+    ],
+    "notesParChoix": {
+      "El postulado de Bertrand": "Solo garantiza al menos un primo entre n y 2n, un resultado más débil.",
+      "La conjetura de Goldbach": "Trata de descomponer los números pares como suma de dos primos, aún sin demostrar.",
+      "La hipótesis de Riemann": "Está relacionada con este resultado, pero no es su enunciado."
+    },
+    "explication": "Conjeturado a finales del siglo XVIII por Gauss y Legendre, lo demostraron por separado en 1896 Jacques Hadamard y Charles-Jean de La Vallée Poussin. Mide cómo «escasean» los primos a medida que se avanza hacia el infinito, sin dar su posición exacta.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_des_nombres_premiers",
+    "astuce": "Bertrand pone un primo entre n y 2n; EL teorema de los números primos los cuenta: x/ln x."
+  },
+  {
+    "id": "3a554705-9bbc-43fc-89ff-6de5aac787bf",
+    "statut": "traduite",
+    "enonce": "¿Qué enunciado, que Gödel (1938) y Cohen (1963) mostraron indecidible con los axiomas habituales, afirma que ningún conjunto tiene un cardinal estrictamente entre el de los naturales y el de los reales?",
+    "reponse": "La hipótesis del continuo",
+    "choix": [
+      "La hipótesis del continuo",
+      "La hipótesis de Riemann",
+      "La paradoja de Russell",
+      "La conjetura de Suslin"
+    ],
+    "notesParChoix": {
+      "La hipótesis de Riemann": "Otro gran problema matemático, pero que no trata del tamaño de los infinitos.",
+      "La paradoja de Russell": "Trata del «conjunto de los conjuntos que no pertenecen a sí mismos», una contradicción de la teoría ingenua hallada hacia 1901, no del tamaño de los infinitos.",
+      "La conjetura de Suslin": "Trata de caracterizar la recta real por sus propiedades de orden; también es independiente de ZFC, pero es otro enunciado."
+    },
+    "explication": "Gödel mostró que la hipótesis del continuo no se podía refutar a partir de los axiomas ZFC, y Cohen, con su método del forzamiento, que tampoco se podía demostrar: es por tanto independiente de ellos.\n\nFuente: https://fr.wikipedia.org/wiki/Hypothèse_du_continu",
+    "astuce": "El cardinal de los reales se llama «potencia del CONTINUO»: de ahí el nombre de la hipótesis."
+  },
+  {
+    "id": "189b143e-b997-42c0-85e3-bf023237393a",
+    "statut": "traduite",
+    "enonce": "¿Qué conjetura sin resolver afirma que hay infinitos números primos p tales que p + 2 también es primo?",
+    "reponse": "La conjetura de los primos gemelos",
+    "choix": [
+      "La conjetura de los primos gemelos",
+      "La conjetura de Goldbach",
+      "El postulado de Bertrand",
+      "La conjetura de Legendre"
+    ],
+    "notesParChoix": {
+      "La conjetura de Goldbach": "Trata de descomponer los números pares como suma de dos primos, un tema distinto.",
+      "El postulado de Bertrand": "Garantiza que hay un primo entre n y 2n, un resultado ya demostrado.",
+      "La conjetura de Legendre": "Trata de si hay un primo entre dos cuadrados consecutivos."
+    },
+    "explication": "En 2013, Zhang Yitang dio un gran paso al demostrar que hay infinitos pares de primos consecutivos separados por menos de 70 millones; un trabajo colaborativo posterior (Polymath) redujo la cota a 246 en 2014, y prepublicaciones de 2026 la han rebajado aún más, pero la diferencia de 2 que pide la conjetura sigue fuera de alcance.\n\nFuente: https://fr.wikipedia.org/wiki/Nombres_premiers_jumeaux",
+    "astuce": "Primos GEMELOS: van en parejas, separados por dos, como 11 y 13 o 17 y 19."
+  },
+  {
+    "id": "d93df90e-bc8d-468e-8986-0774fea2f47d",
+    "statut": "traduite",
+    "enonce": "¿Qué célebre conjetura de 1742, aún sin demostrar pese a su aparente sencillez, afirma que todo número par mayor que 2 es la suma de dos primos?",
+    "reponse": "La conjetura de Goldbach",
+    "choix": [
+      "La conjetura de Goldbach",
+      "La conjetura de Collatz",
+      "La hipótesis de Riemann",
+      "La conjetura de Poincaré"
+    ],
+    "notesParChoix": null,
+    "explication": "Comprobada por computadora para todos los pares hasta 4 × 10¹⁸, es decir, cuatro trillones, sigue siendo uno de los problemas sin resolver más antiguos de las matemáticas.\n\nFuente: https://fr.wikipedia.org/wiki/Conjecture_de_Goldbach",
+    "astuce": "GOLDbach, la conjetura de oro (gold): 4 = 2+2, 8 = 3+5, y nadie la ha probado desde 1742."
+  },
+  {
+    "id": "53d8febd-3053-45a2-ae6c-9fca609e3c2d",
+    "statut": "traduite",
+    "enonce": "¿Qué disciplina matemática estudia la recogida, el análisis y la interpretación de datos numéricos?",
+    "reponse": "La estadística",
+    "choix": [
+      "La estadística",
+      "El álgebra",
+      "La topología",
+      "La combinatoria"
+    ],
+    "notesParChoix": {
+      "El álgebra": "Estudia las operaciones, las ecuaciones y las estructuras algebraicas, no la recogida de datos.",
+      "La topología": "Estudia las propiedades de las formas que se conservan al deformarlas, como una taza y un toro: nada que ver con datos.",
+      "La combinatoria": "Cuenta y clasifica configuraciones de objetos finitos; ayuda a la probabilidad, pero no recoge datos."
+    },
+    "explication": "Se distingue de la probabilidad, que modela el azar de forma teórica, aunque en la práctica ambas disciplinas van muy unidas.\n\nFuente: https://fr.wikipedia.org/wiki/Statistique",
+    "astuce": "ESTADística es el saber del ESTADO: contar la población y las riquezas para gobernar."
+  },
+  {
+    "id": "33ce1d10-fb7a-494d-bcfe-34a6cbb0914c",
+    "statut": "traduite",
+    "enonce": "¿Qué disciplina matemática estudia las formas, los tamaños, las posiciones relativas y las propiedades del espacio?",
+    "reponse": "La geometría",
+    "choix": [
+      "La geometría",
+      "La aritmética",
+      "El análisis",
+      "La lógica"
+    ],
+    "notesParChoix": null,
+    "explication": "Su nombre viene del griego «geo» (tierra) y «metron» (medida), reflejo de su origen práctico en la medición de terrenos en el antiguo Egipto. Según Heródoto, nació allí para volver a medir los campos que el Nilo había recortado.\n\nFuente: https://fr.wikipedia.org/wiki/G%C3%A9om%C3%A9trie",
+    "astuce": null
+  },
+  {
+    "id": "4357cbbf-4f47-4b68-aaa9-5fabcf8a9996",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la menor pareja de números amigos (dos números distintos en los que cada uno es la suma de los divisores propios del otro), que ya se atribuía en la Antigüedad al saber de los pitagóricos?",
+    "reponse": "220 y 284",
+    "choix": [
+      "220 y 284",
+      "6 y 28",
+      "1184 y 1210",
+      "220 y 496"
+    ],
+    "notesParChoix": {
+      "6 y 28": "Cada uno es igual a la suma de sus propios divisores propios: son números perfectos, no una pareja amiga.",
+      "1184 y 1210": "Sí es una pareja de números amigos, pero no la menor conocida.",
+      "220 y 496": "496 es un número perfecto, no la pareja amiga de 220."
+    },
+    "explication": "La suma de los divisores propios de 220 (1+2+4+5+10+11+20+22+44+55+110) es 284, y la de los divisores propios de 284 es 220. Se cuenta que Pitágoras definía al amigo como «otro yo», como 220 y 284.\n\nFuente: https://fr.wikipedia.org/wiki/Nombres_amicaux",
+    "astuce": "6, 28 y 496 son perfectos, no amigos: la menor pareja de amigos es 220 y 284."
+  },
+  {
+    "id": "9c10fba4-bde4-4bf4-98b9-bed74c95d031",
+    "statut": "traduite",
+    "enonce": "¿Cuánto suman los ángulos de un triángulo, en grados?",
+    "reponse": "180°",
+    "choix": [
+      "180°",
+      "360°",
+      "90°",
+      "270°"
+    ],
+    "notesParChoix": {
+      "360°": "Es la suma de los ángulos de un cuadrilátero, no de un triángulo.",
+      "90°": "Es la medida de un solo ángulo recto, el de un triángulo rectángulo, no la suma de los tres.",
+      "270°": "Tres ángulos rectos: imposible en un triángulo plano, posible en una esfera (triángulo trirrectángulo)."
+    },
+    "explication": "Esta propiedad solo se cumple en la geometría euclídea clásica (en un plano); en una superficie curva como una esfera, la suma puede superar los 180 grados.\n\nFuente: https://fr.wikipedia.org/wiki/Triangle",
+    "astuce": "Puestos uno junto a otro, los tres ángulos de un triángulo forman una recta: un ángulo llano, 180°."
+  },
+  {
+    "id": "edc7f72e-0a9a-4569-a9d2-b82621e90667",
+    "statut": "traduite",
+    "enonce": "¿Cuánto suman los ángulos interiores de un cuadrilátero cualquiera, como un cuadrado o un rectángulo?",
+    "reponse": "360°",
+    "choix": [
+      "360°",
+      "180°",
+      "270°",
+      "540°"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta suma se obtiene al dividir cualquier cuadrilátero en dos triángulos, cuyos ángulos suman 180° cada uno.\n\nFuente: https://fr.wikipedia.org/wiki/Quadrilat%C3%A8re",
+    "astuce": "Recorta las cuatro esquinas de un cuadrilátero y júntalas: dan una vuelta completa, 360°."
+  },
+  {
+    "id": "ebd6d890-e684-40c3-99bd-2e361a854d3a",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el valor aproximado de la constante matemática e, base de los logaritmos naturales y fundamental en el crecimiento exponencial?",
+    "reponse": "Aproximadamente 2,718",
+    "choix": [
+      "Aproximadamente 2,718",
+      "Aproximadamente 3,14",
+      "Aproximadamente 1,618",
+      "Aproximadamente 1,414"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta constante, descubierta a raíz de los cálculos de interés compuesto, aparece en incontables campos de las matemáticas, la física y las finanzas.\n\nFuente: https://fr.wikipedia.org/wiki/E_(nombre)",
+    "astuce": "Recuerda 2,7 y luego 1828 dos veces: e = 2,718281828…"
+  },
+  {
+    "id": "1c77e98c-48d9-4ced-9856-b79940c22664",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el valor aproximado del número pi (π)?",
+    "reponse": "3,14",
+    "choix": [
+      "3,14",
+      "2,71",
+      "1,62",
+      "3,41"
+    ],
+    "notesParChoix": null,
+    "explication": "Pi es un número irracional: sus decimales nunca terminan ni entran en bucle; desde un cálculo hecho en 2025 con un solo servidor se conocen 314 billones de ellos, mucho más de lo necesario para cualquier aplicación práctica.\n\nFuente: https://fr.wikipedia.org/wiki/Pi",
+    "astuce": "π ≈ 3,14: se celebra el 14 de marzo, 3/14 en EE. UU. La trampa 3,41 caería un 41 de marzo."
+  },
+  {
+    "id": "6d9ecc5c-ed4d-4f29-a1d3-c035286f5ffe",
+    "statut": "traduite",
+    "enonce": "¿Cuánto vale el factorial de 0 (0!), por convención matemática?",
+    "reponse": "1",
+    "choix": [
+      "1",
+      "0",
+      "Indefinido",
+      "Infinito"
+    ],
+    "notesParChoix": {
+      "0": "La trampa del cero: 0! no multiplica ningún número; es un producto vacío, y un producto vacío vale 1.",
+      "Indefinido": "A diferencia de 0/0, 0! sí está definido: por convención vale 1.",
+      "Infinito": "Aquí nada tiende a infinito: 0! es un número finito, igual a 1."
+    },
+    "explication": "Esta convención, que puede parecer contraintuitiva, permite que muchas fórmulas de combinatoria sean coherentes, en especial las de los coeficientes binomiales.\n\nFuente: https://fr.wikipedia.org/wiki/Factorielle",
+    "astuce": "Baja la escalera dividiendo: 3! ÷ 3 = 2!, 2! ÷ 2 = 1!, y 1! ÷ 1 = 0! = 1."
+  },
+  {
+    "id": "5d8b1ae5-8370-4f6b-b95b-32681550c2e6",
+    "statut": "traduite",
+    "enonce": "¿Qué hija del poeta lord Byron es considerada la primera programadora de la historia?",
+    "reponse": "Ada Lovelace",
+    "choix": [
+      "Ada Lovelace",
+      "Grace Hopper",
+      "Katherine Johnson",
+      "Hedy Lamarr"
+    ],
+    "notesParChoix": {
+      "Grace Hopper": "Informática estadounidense del siglo XX: primer compilador en 1951, lenguaje Cobol en 1959, un siglo después de Ada Lovelace.",
+      "Katherine Johnson": "Matemática estadounidense de la NASA en el siglo XX: calculaba las trayectorias de los vuelos del programa Mercury.",
+      "Hedy Lamarr": "Actriz e inventora austriaca nacionalizada estadounidense: coinventó un sistema de transmisión por salto de frecuencia, no un programa."
+    },
+    "explication": "En sus notas de 1843 sobre la máquina analítica de Charles Babbage, que nunca se terminó, describe un algoritmo para calcular los números de Bernoulli: se considera el primer programa informático publicado, un siglo antes de las primeras computadoras.\n\nFuente: https://fr.wikipedia.org/wiki/Ada_Lovelace",
+    "astuce": "El padre escribía versos; la hija, programas: el lenguaje Ada lleva el nombre de Ada Lovelace."
+  },
+  {
+    "id": "7db7146e-10a4-4f1d-b21f-dcc26b697b5e",
+    "statut": "traduite",
+    "enonce": "¿Qué función, presentada en 1872, conmocionó a los matemáticos de la época por ser continua en todos los puntos y no derivable en ninguno?",
+    "reponse": "La función de Weierstrass",
+    "choix": [
+      "La función de Weierstrass",
+      "La función de Dirichlet",
+      "La escalera de Cantor",
+      "La curva de Peano"
+    ],
+    "notesParChoix": {
+      "La función de Dirichlet": "Vale 1 en los racionales y 0 en los irracionales; no es continua en ningún punto, en vez de en todos.",
+      "La escalera de Cantor": "Es continua en todas partes, pero con derivada nula casi en todas: es derivable casi en todas partes, lo contrario de lo que se pide.",
+      "La curva de Peano": "También es continua y no derivable en ningún punto, pero es una curva que llena un cuadrado entero, descrita por Peano en 1890, dieciocho años después."
+    },
+    "explication": "Definida como una suma infinita de funciones trigonométricas, contradijo la intuición dominante de que una función continua debía ser derivable al menos en algunos puntos.\n\nFuente: https://fr.wikipedia.org/wiki/Fonction_de_Weierstrass",
+    "astuce": "WeierSTRASS, como Straße (calle en alemán), zigzaguea a todas las escalas: nunca hay tangente."
+  },
+  {
+    "id": "ce22dc29-375d-46a4-a211-130a763e7c76",
+    "statut": "traduite",
+    "enonce": "¿Qué fórmula da la equivalencia asintótica n! ∼ √(2πn) × (n/e)^n para aproximar el factorial de números enteros grandes?",
+    "reponse": "La fórmula de Stirling",
+    "choix": [
+      "La fórmula de Stirling",
+      "La fórmula de Herón",
+      "La fórmula de Brahmagupta",
+      "La identidad de Euler"
+    ],
+    "notesParChoix": {
+      "La fórmula de Herón": "Fórmula de geometría, sin relación con el factorial.",
+      "La fórmula de Brahmagupta": "También es de geometría, sin relación con el factorial.",
+      "La identidad de Euler": "Célebre igualdad entre constantes, sin relación con el factorial."
+    },
+    "explication": "Abraham de Moivre había establecido la fórmula salvo una constante; James Stirling determinó que esa constante valía exactamente √(2π).\n\nFuente: https://fr.wikipedia.org/wiki/Formule_de_Stirling",
+    "astuce": "Herón, el área del triángulo; Brahmagupta, la del cuadrilátero; el factorial, Stirling."
+  },
+  {
+    "id": "5b02d60c-6ded-48fe-8127-8e6f01fae557",
+    "statut": "traduite",
+    "enonce": "¿Qué fórmula permite calcular el área de un círculo de radio r?",
+    "reponse": "πr²",
+    "choix": [
+      "πr²",
+      "2πr",
+      "πr",
+      "4πr²"
+    ],
+    "notesParChoix": {
+      "2πr": "Es el perímetro de la circunferencia, una longitud: sin cuadrado, la fórmula no puede dar un área.",
+      "πr": "La mitad del perímetro: también una longitud, no un área.",
+      "4πr²": "Es el área de una esfera de radio r, cuatro veces la del círculo de igual radio."
+    },
+    "explication": "Esta fórmula, conocida desde la Antigüedad, se distingue de la del perímetro de la circunferencia (2πr), una confusión frecuente entre estudiantes.\n\nFuente: https://fr.wikipedia.org/wiki/Disque_(g%C3%A9om%C3%A9trie)",
+    "astuce": "Un área se mide en m²: necesita un r², de ahí πr² para el círculo."
+  },
+  {
+    "id": "e4d148c6-393f-4480-8bf8-f1dd4d2f6467",
+    "statut": "traduite",
+    "enonce": "¿Qué fórmula permite calcular el área de un cuadrilátero inscrito en una circunferencia a partir de sus cuatro lados?",
+    "reponse": "La fórmula de Brahmagupta",
+    "choix": [
+      "La fórmula de Brahmagupta",
+      "La fórmula de Herón",
+      "El teorema de Ptolomeo",
+      "El teorema de Viviani"
+    ],
+    "notesParChoix": {
+      "La fórmula de Herón": "No da el área de un cuadrilátero.",
+      "El teorema de Ptolomeo": "Relaciona diagonales y lados, no da directamente el área.",
+      "El teorema de Viviani": "No da el área de un cuadrilátero."
+    },
+    "explication": "Con p el semiperímetro y a, b, c, d los lados, el área es √((p−a)(p−b)(p−c)(p−d)); es un caso particular de la fórmula de Bretschneider, que vale también para cuadriláteros no inscriptibles.\n\nFuente: https://fr.wikipedia.org/wiki/Formule_de_Brahmagupta",
+    "astuce": "Cuatro lados como las cuatro caras de BRAHMA: la fórmula de BRAHMAgupta."
+  },
+  {
+    "id": "8b0a68f1-4a19-4a52-9093-d586e368481e",
+    "statut": "traduite",
+    "enonce": "¿Qué fórmula, conocida desde la Antigüedad, permite calcular el área de un triángulo solo con las longitudes de sus tres lados, sin conocer su altura?",
+    "reponse": "La fórmula de Herón",
+    "choix": [
+      "La fórmula de Herón",
+      "El teorema de Ptolomeo",
+      "La fórmula de Brahmagupta",
+      "El teorema de Stewart"
+    ],
+    "notesParChoix": {
+      "El teorema de Ptolomeo": "Relaciona diagonales y lados de un cuadrilátero cíclico, no el área de un triángulo.",
+      "La fórmula de Brahmagupta": "Generaliza Herón al área de un cuadrilátero cíclico de cuatro lados.",
+      "El teorema de Stewart": "Relaciona la longitud de una ceviana con los lados de un triángulo."
+    },
+    "explication": "Herón de Alejandría la demostró en el siglo I en sus «Métricas», aunque Arquímedes ya la conocía. Usa el semiperímetro del triángulo, y la fórmula de Brahmagupta la generaliza a los cuadriláteros cíclicos.\n\nFuente: https://fr.wikipedia.org/wiki/Formule_de_Héron",
+    "astuce": null
+  },
+  {
+    "id": "14e27ce4-75db-4ea6-8d8a-8dd4d568063f",
+    "statut": "traduite",
+    "enonce": "¿Qué ley dice que, en una forma cuadrática real, el número de cuadrados positivos y negativos obtenidos por la reducción de Gauss es invariante, sea cual sea la base ortogonal elegida?",
+    "reponse": "La ley de inercia de Sylvester",
+    "choix": [
+      "La ley de inercia de Sylvester",
+      "El teorema de Cayley-Hamilton",
+      "El teorema de Lagrange",
+      "El teorema espectral"
+    ],
+    "notesParChoix": {
+      "El teorema de Cayley-Hamilton": "Dice que toda matriz cuadrada anula su propio polinomio característico.",
+      "El teorema de Lagrange": "De teoría de grupos: el orden de un subgrupo divide el orden del grupo finito.",
+      "El teorema espectral": "Garantiza que las matrices simétricas reales se diagonalizan en una base ortonormal."
+    },
+    "explication": "Este par de enteros invariantes (p, q), llamado signatura de la forma cuadrática, permite decir que dos formas reales son equivalentes si y solo si tienen la misma signatura.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_d'inertie_de_Sylvester",
+    "astuce": "La ley de INERCIA de Sylvester: cambia de base y el número de cuadrados + y – no se mueve."
+  },
+  {
+    "id": "420ffed3-cec7-4a3b-94a2-139092445d1b",
+    "statut": "traduite",
+    "enonce": "¿Qué matemática tradujo y comentó los Principia de Newton y contribuyó a difundirlos en Francia?",
+    "reponse": "Émilie du Châtelet",
+    "choix": [
+      "Émilie du Châtelet",
+      "Sophie Germain",
+      "Maria Gaetana Agnesi",
+      "Hipatia"
+    ],
+    "notesParChoix": {
+      "Sophie Germain": "Matemática francesa (1776-1831), conocida por sus trabajos sobre las superficies vibrantes y el último teorema de Fermat; no tradujo a Newton.",
+      "Maria Gaetana Agnesi": "Matemática italiana (1718-1799), autora de un tratado de análisis, las Instituzioni analitiche (1748); una curva lleva su nombre, la «bruja de Agnesi».",
+      "Hipatia": "Filósofa y matemática griega de Alejandría, asesinada en 415: más de doce siglos antes de los Principia (1687)."
+    },
+    "explication": "Matemática y física francesa de la Ilustración (1706-1749), Émilie du Châtelet hizo la traducción francesa de los Principia que aún hoy es la de referencia; añadió un comentario algebraico, revisado por Clairaut, que Voltaire, su compañero durante años, juzgaba «superior a la traducción». Seguía trabajando en ella la noche de su parto, en 1749.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89milie_du_Ch%C3%A2telet",
+    "astuce": "Hipatia antigua, Agnesi italiana, Germain nacida tarde (1776): Newton en francés, du Châtelet."
+  },
+  {
+    "id": "70c99499-94f3-45f6-ba9d-cfd8b1919c52",
+    "statut": "traduite",
+    "enonce": "¿Qué matemática estadounidense, cuya historia inspiró la película Figuras ocultas, calculó las trayectorias de las primeras misiones espaciales de la NASA?",
+    "reponse": "Katherine Johnson",
+    "choix": [
+      "Katherine Johnson",
+      "Ada Lovelace",
+      "Grace Hopper",
+      "Margaret Hamilton"
+    ],
+    "notesParChoix": {
+      "Ada Lovelace": "Británica del siglo XIX, hija de Byron, considerada la primera programadora: un siglo antes de la NASA.",
+      "Grace Hopper": "Informática de la marina estadounidense: primer compilador en 1951 y lenguaje Cobol en 1959, no las trayectorias de la NASA.",
+      "Margaret Hamilton": "Informática estadounidense: dirigía en el MIT el software de a bordo del Apolo, no los cálculos de trayectoria de los vuelos Mercury."
+    },
+    "explication": "Antes de su vuelo orbital de 1962, el astronauta John Glenn, que desconfiaba de las computadoras, exigió que ella rehiciera a mano los cálculos de trayectoria de la máquina: sin su visto bueno, no volaba.\n\nFuente: https://fr.wikipedia.org/wiki/Katherine_Johnson",
+    "astuce": "Hopper, el compilador; Hamilton, el código del Apolo; Johnson, las trayectorias a lápiz."
+  },
+  {
+    "id": "d70d75f6-30ec-410f-99dc-2721d2a44cc5",
+    "statut": "traduite",
+    "enonce": "¿Qué matemática y filósofa de la antigua Alejandría, considerada la primera mujer matemática bien documentada de la historia, fue asesinada por una multitud fanatizada en 415?",
+    "reponse": "Hipatia",
+    "choix": [
+      "Hipatia",
+      "Teano de Crotona",
+      "Pandrosión",
+      "María la Judía"
+    ],
+    "notesParChoix": {
+      "Teano de Crotona": "Matemática de la escuela pitagórica, muy anterior y mucho menos documentada.",
+      "Pandrosión": "Matemática griega mencionada por Pappus, de cuya vida casi nada se sabe.",
+      "María la Judía": "Alquimista que probablemente vivió en Egipto en los siglos II-III, no matemática."
+    },
+    "explication": "Hija del matemático Teón de Alejandría, Hipatia enseñaba filosofía neoplatónica y matemáticas; su muerte violenta, en un clima de tensiones religiosas, la convirtió en una figura simbólica.\n\nFuente: https://fr.wikipedia.org/wiki/Hypatie",
+    "astuce": "En la película «Ágora» (2009) la interpreta Rachel Weisz: Hipatia de Alejandría."
+  },
+  {
+    "id": "d04b484d-2afe-4824-8563-c0e95405b155",
+    "statut": "traduite",
+    "enonce": "¿Qué matemática francesa, nacida a finales del siglo XVIII, tuvo que escribir bajo un seudónimo masculino para que la tomaran en serio, e hizo grandes aportaciones a la teoría de números y a la elasticidad?",
+    "reponse": "Sophie Germain",
+    "choix": [
+      "Sophie Germain",
+      "Émilie du Châtelet",
+      "Ada Lovelace",
+      "Sofia Kovalévskaya"
+    ],
+    "notesParChoix": null,
+    "explication": "Al no poder matricularse en la École polytechnique, entonces vetada a las mujeres, escribía a Gauss y Lagrange bajo el nombre falso de «Monsieur Le Blanc».\n\nFuente: https://fr.wikipedia.org/wiki/Sophie_Germain",
+    "astuce": "Los 72 nombres de la torre Eiffel son todos de hombres: falta Sophie Germain, la de la elasticidad."
+  },
+  {
+    "id": "96e53dda-822a-44e3-b1ca-3810faa5a2fb",
+    "statut": "traduite",
+    "enonce": "¿Qué matemática, de la que Einstein dijo que era el mayor genio matemático femenino desde que las mujeres accedieron a la educación superior, revolucionó el álgebra abstracta?",
+    "reponse": "Emmy Noether",
+    "choix": [
+      "Emmy Noether",
+      "Sofia Kovalévskaya",
+      "Maryam Mirzakhani",
+      "Julia Robinson"
+    ],
+    "notesParChoix": null,
+    "explication": "Su teorema, hoy fundamental en física teórica, relaciona las simetrías de un sistema con las leyes de conservación (como la de la energía); tuvo que dar clase sin sueldo durante años, porque entonces las mujeres no podían habilitarse oficialmente en Alemania.\n\nFuente: https://fr.wikipedia.org/wiki/Emmy_Noether",
+    "astuce": "En álgebra hay anillos «noetherianos»: la disciplina guardó su nombre como adjetivo."
+  },
+  {
+    "id": "3b6658dd-039d-4019-a8d4-372d4ae69aac",
+    "statut": "traduite",
+    "enonce": "¿Qué matemática, nombrada catedrática en Suecia, fue una de las primerísimas mujeres titulares de una cátedra universitaria en Europa?",
+    "reponse": "Sofia Kovalévskaya",
+    "choix": [
+      "Sofia Kovalévskaya",
+      "Émilie du Châtelet",
+      "Ada Lovelace",
+      "Emmy Noether"
+    ],
+    "notesParChoix": {
+      "Émilie du Châtelet": "Matemática y física francesa de la Ilustración (1706-1749), traductora de los «Principia» de Newton, muerta más de un siglo antes de la cátedra de Estocolmo.",
+      "Ada Lovelace": "Pionera británica de la informática (1815-1852), autora del primer programa publicado, para la máquina analítica de Babbage; muerta mucho antes de la cátedra de Estocolmo.",
+      "Emmy Noether": "Algebrista alemana (1882-1935): en Gotinga tuvo que dar clase al principio bajo el nombre de Hilbert, porque la facultad no nombraba profesoras, y en 1933 se exilió a EE. UU."
+    },
+    "explication": "Nombrada catedrática en Estocolmo en 1889, fue la primera mujer en ocupar una cátedra en una universidad europea desde las italianas Laura Bassi y Maria Gaetana Agnesi, en el siglo XVIII. Tuvo que casarse de forma ficticia para poder salir de Rusia y estudiar en el extranjero, porque allí las mujeres no eran admitidas en la universidad; sus trabajos de análisis y mecánica siguen siendo referencia.\n\nFuente: https://fr.wikipedia.org/wiki/Sofia_Kovalevskaïa",
+    "astuce": "De niña, Kovalévskaya aprendió cálculo en su cuarto, empapelado con apuntes de Ostrogradski."
+  },
+  {
+    "id": "c39e21e8-998d-4019-a8eb-68cf310deb68",
+    "statut": "traduite",
+    "enonce": "¿Qué matemática, la primera mujer en recibir la medalla Fields, en 2014, trabajaba en la geometría de las superficies hiperbólicas?",
+    "reponse": "Maryam Mirzakhani",
+    "choix": [
+      "Maryam Mirzakhani",
+      "Sofia Kovalévskaya",
+      "Emmy Noether",
+      "Karen Uhlenbeck"
+    ],
+    "notesParChoix": {
+      "Sofia Kovalévskaya": "Matemática rusa muerta en 1891, mucho antes de la primera medalla Fields, entregada en 1936.",
+      "Emmy Noether": "Matemática alemana muerta en 1935, un año antes de la primera medalla Fields.",
+      "Karen Uhlenbeck": "Matemática estadounidense, primera mujer galardonada con el premio Abel, en 2019, no con la medalla Fields."
+    },
+    "explication": "Nacida en Teherán, murió de cáncer en 2017, a los 40 años. Fue la única mujer con medalla Fields hasta la ucraniana Maryna Viazovska en 2022; la china Hong Wang la siguió en 2026.\n\nFuente: https://fr.wikipedia.org/wiki/Maryam_Mirzakhani",
+    "astuce": "Uhlenbeck, primera mujer con el premio Abel en 2019; Mirzakhani, primera con la medalla Fields."
+  },
+  {
+    "id": "96c9b1c0-9132-4725-929f-dedc8afa39d0",
+    "statut": "traduite",
+    "enonce": "¿Qué método de demostración, conocido desde la Grecia antigua, permite probar que la raíz de 2 no puede escribirse como fracción de dos enteros?",
+    "reponse": "Una demostración por reducción al absurdo",
+    "choix": [
+      "Una demostración por reducción al absurdo",
+      "Una demostración por inducción matemática",
+      "Una demostración calculando sus decimales",
+      "Una demostración con cálculo infinitesimal"
+    ],
+    "notesParChoix": {
+      "Una demostración por inducción matemática": "El razonamiento por inducción no se formula explícitamente hasta el siglo XVII, con Pascal sobre todo, muy después de la prueba antigua.",
+      "Una demostración calculando sus decimales": "Ningún número finito de decimales prueba que nunca vayan a repetirse periódicamente, que es lo que caracteriza a un irracional.",
+      "Una demostración con cálculo infinitesimal": "Se inventó en el siglo XVII, más de dos mil años después de esta prueba."
+    },
+    "explication": "Se supone que la raíz de 2 es igual a una fracción irreducible p/q: entonces p² = 2q², así que p es par y luego q también, lo que contradice que sea irreducible. Aristóteles ya cita este razonamiento, en el que se llega a un número a la vez par e impar.\n\nFuente: https://fr.wikipedia.org/wiki/Racine_carr%C3%A9e_de_2",
+    "astuce": "«No se puede»: supón lo contrario hasta el ABSURDO. La inducción es para los «para todo n»."
+  }
+]

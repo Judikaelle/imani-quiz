@@ -1,0 +1,781 @@
+[
+  {
+    "id": "16255d93-b801-4677-abd4-dd23634721d4",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Lusaka?",
+    "reponse": "Zambia",
+    "choix": [
+      "Zambia",
+      "Botsuana",
+      "Mozambique",
+      "Namibia"
+    ],
+    "notesParChoix": {
+      "Botsuana": "País del África austral, cuya capital es Gaborone.",
+      "Mozambique": "Vecino del este, en el océano Índico; capital Maputo.",
+      "Namibia": "País del Atlántico sur, cuya capital es Windhoek."
+    },
+    "explication": "Lusaka debe su nombre al jefe Lusaaka, al frente de un poblado cercano. Sustituyó a Livingstone como capital de Rodesia del Norte en 1935 por su posición central junto al ferrocarril.\n\nFuente: https://fr.wikipedia.org/wiki/Lusaka ; https://en.wikipedia.org/wiki/Lusaka",
+    "astuce": "Lusaka: Zambia toma su nombre del Zambeze, el río de las cataratas Victoria."
+  },
+  {
+    "id": "8211505e-2801-4ec2-9ba7-5deb5dcee7fb",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital la ciudad de Luxemburgo?",
+    "reponse": "Luxemburgo",
+    "choix": [
+      "Luxemburgo",
+      "Andorra",
+      "Bélgica",
+      "Liechtenstein"
+    ],
+    "notesParChoix": {
+      "Andorra": "Pequeño país de los Pirineos; capital Andorra la Vieja.",
+      "Bélgica": "Vecina del oeste, cuya capital es Bruselas.",
+      "Liechtenstein": "Pequeño país alpino, cuya capital es Vaduz."
+    },
+    "explication": "Luxemburgo nació alrededor del castillo que el conde Sigfrido levantó en 963 sobre la roca de Bock. Su fortaleza le valió el apodo de «Gibraltar del Norte».\n\nFuente: https://fr.wikipedia.org/wiki/Luxembourg_(ville) ; https://en.wikipedia.org/wiki/Luxembourg_City",
+    "astuce": "Luxemburgo: la ciudad y el país se llaman igual, como Mónaco o Yibuti."
+  },
+  {
+    "id": "f31556a6-2d40-418e-ad0a-a137f507cee1",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Madrid?",
+    "reponse": "España",
+    "choix": [
+      "España",
+      "Italia",
+      "Marruecos",
+      "Portugal"
+    ],
+    "notesParChoix": {
+      "Italia": "País mediterráneo, cuya capital es Roma.",
+      "Marruecos": "Vecino del sur, al otro lado del estrecho de Gibraltar; capital Rabat.",
+      "Portugal": "Vecino del oeste, cuya capital es Lisboa."
+    },
+    "explication": "Madrid nació de una fortaleza levantada en el siglo IX por el emir Mohamed I para proteger Toledo. Felipe II instaló allí la corte en 1561; solo perdió ese rango entre 1601 y 1606, en favor de Valladolid.\n\nFuente: https://fr.wikipedia.org/wiki/Madrid ; https://en.wikipedia.org/wiki/Madrid",
+    "astuce": "Madrid, casi en el centro geográfico de la península ibérica: España."
+  },
+  {
+    "id": "defdd78b-7969-4bd0-a53f-97c0820236ce",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Manama?",
+    "reponse": "Baréin",
+    "choix": [
+      "Baréin",
+      "Arabia Saudí",
+      "Irán",
+      "Kuwait"
+    ],
+    "notesParChoix": null,
+    "explication": "Baréin es un archipiélago de una treintena de islas naturales en el golfo Pérsico, y Manama se extiende en la punta nordeste de la mayor. Antiguo centro de la pesca de perlas, el país está unido desde 1986 a Arabia Saudí por la calzada del rey Fahd, de unos 25 kilómetros.",
+    "astuce": "Baréin es «los dos mares» en árabe: un país de islas, y Manama en la mayor."
+  },
+  {
+    "id": "e8005a8a-350b-4a49-89ed-f600ed2c12ed",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Manila?",
+    "reponse": "Filipinas",
+    "choix": [
+      "Filipinas",
+      "Indonesia",
+      "Malasia",
+      "Vietnam"
+    ],
+    "notesParChoix": {
+      "Indonesia": "Gran archipiélago vecino, cuya capital histórica es Yakarta.",
+      "Malasia": "Vecina del oeste, cuya capital es Kuala Lumpur.",
+      "Vietnam": "País del mar de China Meridional, cuya capital es Hanói."
+    },
+    "explication": "En 1571, el conquistador Miguel López de Legazpi hizo de Manila una ciudad española y mandó construir Intramuros, la ciudad fortificada que sigue siendo su corazón histórico.\n\nFuente: https://fr.wikipedia.org/wiki/Manille ; https://en.wikipedia.org/wiki/Manila",
+    "astuce": "Manila: Filipinas, nombradas en honor de Felipe II de España."
+  },
+  {
+    "id": "602b37c1-3cc9-489e-a979-cbafe764e1bc",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Maputo?",
+    "reponse": "Mozambique",
+    "choix": [
+      "Mozambique",
+      "Comoras",
+      "Malaui",
+      "Zambia"
+    ],
+    "notesParChoix": {
+      "Comoras": "Archipiélago del océano Índico, cuya capital es Moroni.",
+      "Malaui": "Vecino sin salida al mar, cuya capital es Lilongüe.",
+      "Zambia": "Vecina del oeste, cuya capital es Lusaka."
+    },
+    "explication": "Maputo se llamó primero Lourenço Marques, por un navegante portugués que exploró la bahía en 1544. Pasó a ser capital en 1898, en lugar de la isla de Mozambique, mucho más al norte.\n\nFuente: https://fr.wikipedia.org/wiki/Maputo ; https://en.wikipedia.org/wiki/Maputo",
+    "astuce": "Maputo, en el Índico: Mozambique, lusófono, entre Sudáfrica y Tanzania."
+  },
+  {
+    "id": "e3c924b8-6a49-441b-9b62-e3a76f251aa4",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital la Ciudad de México?",
+    "reponse": "México",
+    "choix": [
+      "México",
+      "Colombia",
+      "Guatemala",
+      "Perú"
+    ],
+    "notesParChoix": {
+      "Colombia": "País sudamericano, cuya capital es Bogotá.",
+      "Guatemala": "Vecino del sur, cuya capital se llama también Ciudad de Guatemala.",
+      "Perú": "País andino, cuya capital es Lima."
+    },
+    "explication": "Encaramada a 2240 m de altitud, la Ciudad de México se hunde: el bombeo de agua subterránea hace bajar el suelo varios centímetros al año, y decenas en algunos puntos.\n\nFuente: https://fr.wikipedia.org/wiki/Mexico ; https://en.wikipedia.org/wiki/Mexico_City",
+    "astuce": "La Ciudad de México se alza sobre el lago seco donde estaba Tenochtitlan, la capital azteca."
+  },
+  {
+    "id": "5003c55c-993b-476d-a5fb-3d9d8c807b84",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Minsk?",
+    "reponse": "Bielorrusia",
+    "choix": [
+      "Bielorrusia",
+      "Letonia",
+      "Lituania",
+      "Ucrania"
+    ],
+    "notesParChoix": {
+      "Letonia": "País báltico, cuya capital es Riga.",
+      "Lituania": "País báltico, cuya capital es Vilna.",
+      "Ucrania": "Vecina del sur, cuya capital es Kiev."
+    },
+    "explication": "Minsk aparece por primera vez en las crónicas en 1067. Destruida en gran parte en 1944, la ciudad se reconstruyó en estilo estalinista, con anchas avenidas.\n\nFuente: https://fr.wikipedia.org/wiki/Minsk ; https://en.wikipedia.org/wiki/Minsk",
+    "astuce": "Minsk: Bielorrusia, la «Rusia blanca»: Belarús, donde bela quiere decir blanco."
+  },
+  {
+    "id": "102963b0-ada7-4059-9a3a-33afabe6b8c9",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Mogadiscio?",
+    "reponse": "Somalia",
+    "choix": [
+      "Somalia",
+      "Yibuti",
+      "Kenia",
+      "Etiopía"
+    ],
+    "notesParChoix": {
+      "Yibuti": "País vecino, cuya capital lleva el mismo nombre, Yibuti.",
+      "Kenia": "Vecino del suroeste, cuya capital es Nairobi.",
+      "Etiopía": "Vecina del oeste, sin salida al mar; capital Adís Abeba."
+    },
+    "explication": "Puerto del océano Índico desde la Antigüedad, Mogadiscio estaba en su apogeo cuando la visitó el viajero Ibn Battuta, en 1331: la describió como una ciudad inmensa.\n\nFuente: https://fr.wikipedia.org/wiki/Mogadiscio ; https://en.wikipedia.org/wiki/Mogadishu",
+    "astuce": "Mogadiscio, en la costa del océano Índico, en el Cuerno de África: Somalia."
+  },
+  {
+    "id": "a8bebff2-3bd0-46cb-934d-8b351c899a30",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Mónaco?",
+    "reponse": "Mónaco",
+    "choix": [
+      "Mónaco",
+      "Andorra",
+      "Liechtenstein",
+      "San Marino"
+    ],
+    "notesParChoix": {
+      "Andorra": "Principado de los Pirineos, cuya capital es Andorra la Vieja.",
+      "Liechtenstein": "Principado alpino, cuya capital es Vaduz.",
+      "San Marino": "Microestado enclavado en Italia, cuya capital se llama también San Marino."
+    },
+    "explication": "Con 2,08 km², Mónaco es el segundo Estado más pequeño del mundo, después del Vaticano, y el más densamente poblado.\n\nFuente: https://fr.wikipedia.org/wiki/Monaco ; https://en.wikipedia.org/wiki/Monaco",
+    "astuce": "Mónaco es una ciudad-Estado: la ciudad es el país, no hay nada más que nombrar."
+  },
+  {
+    "id": "4091f84c-1ddd-418f-81de-299c8578e3f4",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Montevideo?",
+    "reponse": "Uruguay",
+    "choix": [
+      "Uruguay",
+      "Argentina",
+      "Chile",
+      "Paraguay"
+    ],
+    "notesParChoix": null,
+    "explication": "Montevideo, capital de Uruguay, se extiende por la orilla norte del Río de la Plata, el estuario en cuya otra orilla está Buenos Aires. Fundada por los españoles en los años 1720, alberga a más de un tercio de la población del país. Su nombre vendría, según la leyenda, del grito de un marinero portugués al ver el cerro que domina la bahía: «Monte vide eu», «vi un monte».",
+    "astuce": "El primer Mundial, en 1930, se juega en Montevideo: Uruguay lo organiza y lo gana."
+  },
+  {
+    "id": "bdc695a9-f04a-4b81-a5ac-60868b509bf3",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Moscú?",
+    "reponse": "Rusia",
+    "choix": [
+      "Rusia",
+      "Bielorrusia",
+      "Kazajistán",
+      "Ucrania"
+    ],
+    "notesParChoix": {
+      "Bielorrusia": "Vecina del oeste, cuya capital es Minsk.",
+      "Kazajistán": "Vecino de Asia Central, cuya capital es Astaná.",
+      "Ucrania": "Vecina del suroeste, cuya capital es Kiev."
+    },
+    "explication": "La primera mención de Moscú es de 1147: una crónica la señala como lugar de un encuentro entre el príncipe Yuri Dolgorukiy y Sviatoslav Ólgovich.\n\nFuente: https://fr.wikipedia.org/wiki/Moscou ; https://en.wikipedia.org/wiki/Moscow",
+    "astuce": "Moscú, a orillas del Moscova, que le da nombre: Rusia."
+  },
+  {
+    "id": "b971bcaf-ec17-482c-9db5-65dff51cac29",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Yamena?",
+    "reponse": "Chad",
+    "choix": [
+      "Chad",
+      "Camerún",
+      "Níger",
+      "Sudán"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundada en 1900 por los franceses con el nombre de Fort-Lamy, en homenaje al comandante Lamy, muerto ese año en la batalla de Kousseri, la ciudad toma el nombre de Yamena en 1973. Se extiende en la confluencia del Chari y el Logone, frente a la ciudad camerunesa de Kousseri, en la otra orilla.",
+    "astuce": "Yamena está junto al Chari, el río que alimenta el lago CHAD, que dio nombre al país."
+  },
+  {
+    "id": "70abe643-1cf7-475c-ad06-22b0f2eb7576",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Nairobi?",
+    "reponse": "Kenia",
+    "choix": [
+      "Kenia",
+      "Uganda",
+      "Tanzania",
+      "Etiopía"
+    ],
+    "notesParChoix": {
+      "Uganda": "Vecino del oeste, cuya capital es Kampala.",
+      "Tanzania": "Vecina del sur, cuya capital es Dodoma.",
+      "Etiopía": "Vecina del norte, cuya capital es Adís Abeba."
+    },
+    "explication": "Su nombre viene del masái Enkare Nyirobi, «el lugar del agua fresca». Nacida de un depósito del ferrocarril de Uganda, la ciudad alberga un parque nacional dentro de sus propios límites.\n\nFuente: https://fr.wikipedia.org/wiki/Nairobi ; https://en.wikipedia.org/wiki/Nairobi",
+    "astuce": "Nairobi: Kenia, a caballo del ecuador, que debe su nombre al monte Kenia."
+  },
+  {
+    "id": "f5e8af91-1b71-45d2-98a8-b70baf8736eb",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Naipyidó?",
+    "reponse": "Birmania",
+    "choix": [
+      "Birmania",
+      "Bangladés",
+      "Laos",
+      "Tailandia"
+    ],
+    "notesParChoix": {
+      "Bangladés": "Vecino del oeste, cuya capital es Daca.",
+      "Laos": "Vecino del este, cuya capital es Vientián.",
+      "Tailandia": "Vecina del sureste, cuya capital es Bangkok."
+    },
+    "explication": "Su nombre significa «morada de reyes». Ciudad nueva construida para la administración, tiene un bulevar de veinte carriles, poco transitado, como casi todas sus carreteras.\n\nFuente: https://fr.wikipedia.org/wiki/Naypyidaw ; https://en.wikipedia.org/wiki/Naypyidaw",
+    "astuce": "Naipyidó se levantó de la nada y en 2005 fue proclamada capital en lugar de Rangún: Birmania."
+  },
+  {
+    "id": "b4d86659-b752-4f30-8cc4-058cda8e5a43",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Nueva Delhi?",
+    "reponse": "India",
+    "choix": [
+      "India",
+      "Bangladés",
+      "Nepal",
+      "Pakistán"
+    ],
+    "notesParChoix": null,
+    "explication": "Antes de 1911, la capital de la India británica era Calcuta. Delhi ya había sido durante siglos la sede del sultanato de Delhi y luego del imperio mogol: instalar allí el poder era inscribirse en esa estela. Nueva Delhi alberga el Parlamento y los ministerios, pero es solo un distrito del área metropolitana de Delhi.",
+    "astuce": "Construida en 1931 para el Imperio de la INDIA, antes de Pakistán y Bangladés: Nueva Delhi."
+  },
+  {
+    "id": "7a3d283d-b4a8-4d38-9b5e-1acc5bb2890f",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Niamey?",
+    "reponse": "Níger",
+    "choix": [
+      "Níger",
+      "Burkina Faso",
+      "Benín",
+      "Mali"
+    ],
+    "notesParChoix": null,
+    "explication": "Niamey no era más que un poblado grande a orillas del río cuando Francia instaló allí, en 1926, la capital de su colonia del Níger, hasta entonces en Zinder: demasiado cerca de la Nigeria británica y demasiado lejos de los puertos franceses. La ciudad tenía entonces unos 3000 habitantes; hoy tiene más de un millón y es, de lejos, la mayor ciudad de un país cubierto en gran parte por el Sahara.",
+    "astuce": "Niamey está junto al río NÍGER, que bautizó dos países: Níger y, río abajo, Nigeria."
+  },
+  {
+    "id": "d9e3d30f-5b46-43e3-84c6-c4b93136883a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Nicosia?",
+    "reponse": "Chipre",
+    "choix": [
+      "Chipre",
+      "Grecia",
+      "Líbano",
+      "Malta"
+    ],
+    "notesParChoix": null,
+    "explication": "En el centro de la isla, Nicosia conserva sus murallas venecianas, levantadas a partir de 1567: un círculo erizado de once baluartes que dibuja una estrella vista desde el cielo. Chipre, colonia británica hasta su independencia en 1960, entró en la Unión Europea en 2004.",
+    "astuce": "Nicosia, última capital dividida de Europa: Chipre está partida en dos desde 1974."
+  },
+  {
+    "id": "23ec6696-4f19-4681-9845-2450271d4a2b",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Nuakchot?",
+    "reponse": "Mauritania",
+    "choix": [
+      "Mauritania",
+      "Argelia",
+      "Mali",
+      "Senegal"
+    ],
+    "notesParChoix": null,
+    "explication": "Nuakchot no era más que un pequeño ksar de unos cientos de habitantes, en la costa atlántica, cuando se eligió como capital en vísperas de la independencia, proclamada en 1960; la construcción de la ciudad empieza en 1958. Pensada para quince mil habitantes, hoy tiene más de un millón: las sequías de los años 1970 y 1980 empujaron allí a gran parte de las familias nómadas. La arena del Sahara aún gana terreno en sus calles.",
+    "astuce": "Antes de Nuakchot, levantada en 1958, Mauritania se gobernaba desde Saint-Louis, en Senegal."
+  },
+  {
+    "id": "61f05864-18b3-4c91-9b83-fb70dd7847b6",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Oslo?",
+    "reponse": "Noruega",
+    "choix": [
+      "Noruega",
+      "Dinamarca",
+      "Finlandia",
+      "Suecia"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundada en el siglo XI, la ciudad arde en 1624; el rey Cristián IV de Dinamarca-Noruega la reconstruye algo más al oeste, al pie de la fortaleza, y le da su nombre: Cristianía. Noruega sigue bajo la corona danesa hasta 1814 y luego en unión con Suecia hasta 1905. Solo en 1925, veinte años después de la independencia, la ciudad recupera su nombre original, Oslo.",
+    "astuce": "El Nobel de la paz en Oslo, los demás en Estocolmo: Nobel confió ese a Noruega."
+  },
+  {
+    "id": "25e9bc18-6586-4c8c-aa16-9ea7d3135d67",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Ottawa?",
+    "reponse": "Canadá",
+    "choix": [
+      "Canadá",
+      "Australia",
+      "Reino Unido",
+      "Estados Unidos"
+    ],
+    "notesParChoix": null,
+    "explication": "La reina Victoria se decide por Ottawa en 1857: simple ciudad de aserraderos a orillas del río Ottawa, tenía la ventaja de no ser ni Toronto ni Montreal y de estar más lejos de la frontera estadounidense. Su nombre viene del algonquino adawe, «comerciar». Con Gatineau, en la otra orilla, forma hoy un área metropolitana de cerca de millón y medio de habitantes.",
+    "astuce": "Ottawa está en Ontario, frente a Quebec: la capital que une inglés y francés. Canadá."
+  },
+  {
+    "id": "2f7ed6a2-dd0a-428f-99e8-4315d48a58c4",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Uagadugú?",
+    "reponse": "Burkina Faso",
+    "choix": [
+      "Burkina Faso",
+      "Benín",
+      "Costa de Marfil",
+      "Mali"
+    ],
+    "notesParChoix": null,
+    "explication": "Antes de ser la capital de la colonia del Alto Volta, Uagadugú lo era del reino mossi, sede del Mogho Naba, cuya corte aún existe. El nombre del país, formado con palabras mooré y diula, significa «la patria de la gente íntegra». Cada dos años la ciudad acoge el FESPACO, el mayor festival de cine de África.",
+    "astuce": "El Alto Volta de Uagadugú pasa a ser Burkina Faso en 1984, con Thomas Sankara."
+  },
+  {
+    "id": "98cfe8bc-7fc1-4c9b-9f82-c04a6d8c5464",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Ulán Bator?",
+    "reponse": "Mongolia",
+    "choix": [
+      "Mongolia",
+      "Bután",
+      "Kazajistán",
+      "Kirguistán"
+    ],
+    "notesParChoix": {
+      "Bután": "Reino del Himalaya, cuya capital es Timbu.",
+      "Kazajistán": "País de Asia Central, cuya capital es Astaná.",
+      "Kirguistán": "País de Asia Central, cuya capital es Biskek."
+    },
+    "explication": "Fundada en 1639 como monasterio budista nómada, la ciudad cambió muchas veces de sitio antes de asentarse en 1778 a orillas del Tuul.\n\nFuente: https://fr.wikipedia.org/wiki/Oulan-Bator ; https://en.wikipedia.org/wiki/Ulaanbaatar",
+    "astuce": "Ulán Bator, «el héroe rojo»: Mongolia, la capital más fría del mundo."
+  },
+  {
+    "id": "75d068f2-0a2f-4467-9b64-d1fe5fc98ce0",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital la Ciudad de Panamá?",
+    "reponse": "Panamá",
+    "choix": [
+      "Panamá",
+      "Colombia",
+      "Costa Rica",
+      "Estados Unidos"
+    ],
+    "notesParChoix": {
+      "Colombia": "Panamá formó parte de ella hasta 1903; capital Bogotá.",
+      "Costa Rica": "Vecino del oeste, cuya capital es San José.",
+      "Estados Unidos": "Construyeron el canal de Panamá; capital Washington."
+    },
+    "explication": "Fundada en 1519, Panamá es la primera ciudad europea de la costa pacífica de América. Destruida por el pirata Henry Morgan en 1671, se reconstruye en 1673 en otro lugar, el actual Casco Viejo.\n\nFuente: https://fr.wikipedia.org/wiki/Panama_(ville) ; https://en.wikipedia.org/wiki/Panama_City",
+    "astuce": "Panamá: la ciudad y el país se llaman igual, como Kuwait, Yibuti o Singapur."
+  },
+  {
+    "id": "54d1c983-d686-4593-bdc5-bb3cf47cd4d0",
+    "statut": "traduite",
+    "enonce": "¿Por qué estrecho, situado entre Irán y Omán, pasaba en 2024 más de la cuarta parte del comercio marítimo mundial de petróleo?",
+    "reponse": "El estrecho de Ormuz",
+    "choix": [
+      "El estrecho de Ormuz",
+      "El estrecho de Bab el-Mandeb",
+      "El estrecho de Malaca",
+      "El estrecho del Bósforo"
+    ],
+    "notesParChoix": {
+      "El estrecho de Bab el-Mandeb": "Otro paso petrolero estratégico, entre el mar Rojo y el golfo de Adén.",
+      "El estrecho de Malaca": "Estrecho estratégico del sureste asiático, distinto del del Golfo.",
+      "El estrecho del Bósforo": "Une el mar Negro con el mar de Mármara, sin relación con el Golfo."
+    },
+    "explication": "Único paso marítimo entre el golfo Pérsico y el golfo de Omán, el estrecho de Ormuz es la sola salida por mar del petróleo de varios países del Golfo. En 2026, la guerra entre Irán, por un lado, y Estados Unidos e Israel, por otro, casi lo cerró al tráfico.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9troit_d%27Ormuz",
+    "astuce": "Ormuz, Omán, oil (petróleo en inglés): tres O para el estrecho del petróleo."
+  },
+  {
+    "id": "371feb30-d032-40dc-8c25-6ad399768f49",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital París?",
+    "reponse": "Francia",
+    "choix": [
+      "Francia",
+      "Bélgica",
+      "Italia",
+      "Suiza"
+    ],
+    "notesParChoix": {
+      "Bélgica": "Vecina del norte, cuya capital es Bruselas.",
+      "Italia": "Vecina del sureste, cuya capital es Roma.",
+      "Suiza": "Vecina del este, cuya capital federal es Berna."
+    },
+    "explication": "París perdió un tiempo la sede del poder: Luis XIV instala el gobierno en Versalles en 1682, y el rey solo se ve obligado a volver a residir en París en 1789.\n\nFuente: https://fr.wikipedia.org/wiki/Paris ; https://en.wikipedia.org/wiki/Paris",
+    "astuce": "París, por la tribu gala de los parisios, asentada en la isla de la Cité. Francia."
+  },
+  {
+    "id": "4050cd0f-3a41-41ef-89eb-076fcc80c580",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Phnom Penh?",
+    "reponse": "Camboya",
+    "choix": [
+      "Camboya",
+      "Laos",
+      "Tailandia",
+      "Vietnam"
+    ],
+    "notesParChoix": {
+      "Laos": "Vecino del norte, cuya capital es Vientián.",
+      "Tailandia": "Vecina del oeste, cuya capital es Bangkok.",
+      "Vietnam": "Vecino del este, cuya capital es Hanói."
+    },
+    "explication": "La ciudad pasa a ser capital en el siglo XV, cuando el rey Ponhea Yat abandona Angkor, caída en manos de Siam. En 1975, los jemeres rojos la vacían de habitantes, enviados a la fuerza a los campos.\n\nFuente: https://fr.wikipedia.org/wiki/Phnom_Penh ; https://en.wikipedia.org/wiki/Phnom_Penh",
+    "astuce": "Phnom Penh: «la colina de Penh», por la señora que mandó levantar allí un santuario. Camboya."
+  },
+  {
+    "id": "9d37f86b-9c0a-40b4-9ad0-ad3252d712b5",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Podgorica?",
+    "reponse": "Montenegro",
+    "choix": [
+      "Montenegro",
+      "Albania",
+      "Bosnia y Herzegovina",
+      "Serbia"
+    ],
+    "notesParChoix": null,
+    "explication": "Podgorica se llamó Titogrado de 1946 a 1992, en honor de Tito. Casi arrasada por los bombardeos de la Segunda Guerra Mundial, se reconstruyó como ciudad moderna y ocupó el lugar de Cetinje, la antigua capital real, que conserva el título de capital histórica. Montenegro se separó de Serbia por referéndum en 2006; usa el euro sin ser miembro de la Unión Europea.",
+    "astuce": "PodGORica y Crna GORa, nombre local de MONTENEGRO: la misma raíz, gora, montaña."
+  },
+  {
+    "id": "51ea12a7-4bd7-4847-8dff-808bde54d73a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Porto Novo?",
+    "reponse": "Benín",
+    "choix": [
+      "Benín",
+      "Burkina Faso",
+      "Níger",
+      "Togo"
+    ],
+    "notesParChoix": null,
+    "explication": "Porto Novo es la capital oficial de Benín, en África occidental, a orillas de una laguna cercana a la frontera con Nigeria. Antigua capital de un reino y luego de la colonia francesa de Dahomey, rebautizada Benín en 1975, debe su nombre, «puerto nuevo», a los mercaderes portugueses.",
+    "astuce": "Todo el mundo cita Cotonú, sede del gobierno; la capital oficial de Benín es Porto Novo."
+  },
+  {
+    "id": "1d565c78-4a2d-4096-bb1d-4146dd5e4c9e",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Praga?",
+    "reponse": "Chequia",
+    "choix": [
+      "Chequia",
+      "Austria",
+      "Polonia",
+      "Eslovaquia"
+    ],
+    "notesParChoix": {
+      "Austria": "Vecina del sur, cuya capital es Viena.",
+      "Polonia": "Vecina del norte, cuya capital es Varsovia.",
+      "Eslovaquia": "La otra mitad de la antigua Checoslovaquia; capital Bratislava."
+    },
+    "explication": "En el siglo XIV, el emperador Carlos IV la convierte en capital del Sacro Imperio y funda allí la Universidad Carolina, la más antigua de Europa central.\n\nFuente: https://fr.wikipedia.org/wiki/Prague ; https://en.wikipedia.org/wiki/Prague",
+    "astuce": "Praga, Praha, «el umbral»: el vado del Moldava. Chequia, la antigua Bohemia."
+  },
+  {
+    "id": "7fbef5d7-ea08-40fd-803d-36bd9c0b1a58",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Pyongyang?",
+    "reponse": "Corea del Norte",
+    "choix": [
+      "Corea del Norte",
+      "Corea del Sur",
+      "Rusia",
+      "República Popular China"
+    ],
+    "notesParChoix": {
+      "Corea del Sur": "El país vecino, cuya capital es Seúl.",
+      "Rusia": "Vecina del nordeste, cuya capital es Moscú.",
+      "República Popular China": "Vecina del norte, cuya capital es Pekín."
+    },
+    "explication": "Capital del reino de Koguryo desde 427, la ciudad también se llamó Ryugyong, «la capital de los sauces».\n\nFuente: https://fr.wikipedia.org/wiki/Pyongyang ; https://en.wikipedia.org/wiki/Pyongyang",
+    "astuce": "Pyongyang, «terreno llano»: Corea del Norte. Seúl está al sur."
+  },
+  {
+    "id": "335adc8c-85c3-4dad-874e-d37deb5af27f",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Pekín?",
+    "reponse": "República Popular China",
+    "choix": [
+      "República Popular China",
+      "Corea del Sur",
+      "Mongolia",
+      "Taiwán"
+    ],
+    "notesParChoix": {
+      "Corea del Sur": "País cuya capital es Seúl.",
+      "Mongolia": "Vecina del norte, cuya capital es Ulán Bator.",
+      "Taiwán": "Sede de la República de China, cuya capital es Taipéi."
+    },
+    "explication": "En 1928, la capital de China pasa a Nankín y Pekín es rebautizada Beiping. En 1949, Mao proclama la República Popular desde Tiananmén y la ciudad vuelve a ser capital.\n\nFuente: https://fr.wikipedia.org/wiki/Pékin ; https://en.wikipedia.org/wiki/Beijing",
+    "astuce": "Beijing, «la capital del norte»: Nankín, Nanjing, era la del sur."
+  },
+  {
+    "id": "b65493d6-a18b-4d79-ba38-f73f91763a59",
+    "statut": "traduite",
+    "enonce": "¿Qué cabo es el punto más occidental del continente europeo?",
+    "reponse": "El cabo da Roca",
+    "choix": [
+      "El cabo da Roca",
+      "El cabo Finisterre",
+      "El Land's End",
+      "El cabo Norte"
+    ],
+    "notesParChoix": {
+      "El cabo Finisterre": "Promontorio de Galicia, en España, considerado durante mucho tiempo el «fin del mundo conocido»; sin embargo, está más al este que el cabo da Roca.",
+      "El Land's End": "Punta suroeste de Inglaterra, también más al este.",
+      "El cabo Norte": "Marca aproximadamente el extremo norte de Europa, no el oeste."
+    },
+    "explication": "Sus acantilados se alzan unos 140 metros sobre el Atlántico, en Portugal, a unos cuarenta kilómetros al oeste de Lisboa.\n\nFuente: https://fr.wikipedia.org/wiki/Cabo_da_Roca",
+    "astuce": "En inglés se le llamaba «Rock of Lisbon»: la ROCA al final de Europa es el cabo da ROCA."
+  },
+  {
+    "id": "aa5bddf7-63b2-49e1-b5f0-471cb3c858cf",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto cubre la mayor parte del litoral suroeste de África y es conocido por albergar algunas de las dunas de arena más altas del mundo?",
+    "reponse": "El desierto del Namib",
+    "choix": [
+      "El desierto del Namib",
+      "El desierto del Kalahari",
+      "El desierto del Sahara",
+      "El desierto del Karoo"
+    ],
+    "notesParChoix": {
+      "El desierto del Kalahari": "Desierto interior de Botsuana, que se extiende hacia Namibia y Sudáfrica, sin costa atlántica.",
+      "El desierto del Sahara": "El gran desierto cálido del norte de África, del Atlántico al mar Rojo: en el otro extremo del continente.",
+      "El desierto del Karoo": "Semidesierto de Sudáfrica, que el Namib bordea al sur; no es el que sigue la costa namibia."
+    },
+    "explication": "Considerado el desierto más antiguo del mundo, es árido desde hace al menos 55 millones de años; en Sossusvlei, sus dunas rojas alcanzan 300 metros de altura.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9sert_du_Namib",
+    "astuce": "El país tomó el nombre del desierto: NAMIBia es la tierra del NAMIB."
+  },
+  {
+    "id": "b0e875c7-362a-4b64-8df0-b27887b35d1d",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto de arena, repartido entre Arabia Saudí, Omán, Yemen y los Emiratos Árabes Unidos, se considera el mayor desierto de arena continuo del mundo?",
+    "reponse": "El Rub al-Jali",
+    "choix": [
+      "El Rub al-Jali",
+      "El desierto del Néguev",
+      "El desierto de Siria",
+      "El desierto del Sinaí"
+    ],
+    "notesParChoix": null,
+    "explication": "Cubre unos 650 000 km², con dunas de hasta 250 metros, bajo un clima tan árido (de 0 a 50 mm de lluvia al año) que figura entre los lugares más inhóspitos del planeta.\n\nFuente: https://fr.wikipedia.org/wiki/Rub_al-Khali",
+    "astuce": "Rub al-Jali, «el Cuarto vacío» en árabe: vacío de todo, salvo de arena."
+  },
+  {
+    "id": "2a03532e-216a-49c1-ab56-0a367537e014",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto helado y ventoso cubre casi por completo el continente más austral del planeta?",
+    "reponse": "El desierto antártico",
+    "choix": [
+      "El desierto antártico",
+      "El desierto de Gobi",
+      "El desierto ártico",
+      "El desierto de Atacama"
+    ],
+    "notesParChoix": {
+      "El desierto de Gobi": "Desierto frío de Asia, entre Mongolia y China: muy lejos del continente antártico.",
+      "El desierto ártico": "Segundo desierto más grande del mundo, pero en torno al polo Norte: el Ártico es un océano rodeado de tierras, no el continente más austral.",
+      "El desierto de Atacama": "Desierto costero de Chile, de los más secos del mundo, pero en Sudamérica."
+    },
+    "explication": "Con sus precipitaciones extremadamente escasas —menos de 5 cm de agua al año en la meseta—, la Antártida es en realidad el desierto más grande del mundo, por delante del Ártico y del Sahara, el mayor de los desiertos cálidos; su casquete contiene cerca del 90 % del hielo del planeta y más del 60 % de su agua dulce.\n\nFuente: https://fr.wikipedia.org/wiki/Antarctique",
+    "astuce": "ANTártico es el ANTI-Ártico: opuesto al polo Norte, el continente más austral."
+  },
+  {
+    "id": "f8fd7be6-5b93-425d-8bbc-198c4fadd38b",
+    "statut": "traduite",
+    "enonce": "¿Qué estrecho del sureste asiático, entre la península malaya y la isla de Sumatra, ve pasar más de 80 000 barcos al año, lo que lo convierte en uno de los pasos más estratégicos del planeta?",
+    "reponse": "El estrecho de Malaca",
+    "choix": [
+      "El estrecho de Malaca",
+      "El estrecho de la Sonda",
+      "El estrecho de Singapur",
+      "El estrecho de Taiwán"
+    ],
+    "notesParChoix": {
+      "El estrecho de la Sonda": "Estrecho indonesio entre Java y Sumatra, menos transitado.",
+      "El estrecho de Singapur": "Prolongación sur del estrecho de Malaca, pero con nombre distinto.",
+      "El estrecho de Taiwán": "Separa China continental de Taiwán, otra ruta importante pero distinta."
+    },
+    "explication": "Al unir el océano Índico con el mar de China Meridional, es la principal ruta del petróleo que importan Japón y China.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Malacca",
+    "astuce": "MALAca, el estrecho que bordea la península MALAya."
+  },
+  {
+    "id": "39a5cccd-8a8a-4490-a55a-bc0637a2caa5",
+    "statut": "traduite",
+    "enonce": "¿Qué estrecho separa Europa de África entre España y Marruecos?",
+    "reponse": "El estrecho de Gibraltar",
+    "choix": [
+      "El estrecho de Gibraltar",
+      "El estrecho de Mesina",
+      "El Bósforo",
+      "El estrecho de Ormuz"
+    ],
+    "notesParChoix": {
+      "El estrecho de Mesina": "De apenas 3,3 km de ancho, separa Sicilia de la península itálica: dos orillas europeas.",
+      "El Bósforo": "El estrecho de Estambul une el mar Negro con el de Mármara: separa Europa de Asia, no de África.",
+      "El estrecho de Ormuz": "Une el golfo Pérsico con el golfo de Omán, entre Irán al norte y la península arábiga (Emiratos, Omán) al sur."
+    },
+    "explication": "Este estrecho solo mide 14 km en su punto más angosto: con tiempo despejado, desde cada orilla se ve la costa del continente vecino.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Gibraltar",
+    "astuce": "Gibraltar viene de «yabal Táriq», el monte de Táriq, el jefe que pasó de África a Europa en 711."
+  },
+  {
+    "id": "ff0726d1-1853-4268-b1c8-19b526cbdc80",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el dominio de internet de Alemania?",
+    "reponse": ".de",
+    "choix": [
+      ".de",
+      ".be",
+      ".deu",
+      ".ge"
+    ],
+    "notesParChoix": null,
+    "explication": "Los dominios de país retoman los códigos de dos letras de la norma ISO 3166, a menudo tomados del nombre que el país se da a sí mismo: .es por España, .ch por la Confoederatio Helvetica, en latín. Delegado en 1986, .de es de los primeros creados y uno de los que más nombres registrados tienen en el mundo. .be es Bélgica; en cuanto a .deu, es el código ISO de tres letras de Alemania, que no se usa como dominio: los códigos de país en internet tienen dos letras.",
+    "astuce": ".de como Deutschland. Y .ge, ese GE de GErmany, es una trampa: es Georgia."
+  },
+  {
+    "id": "95e8866e-dd6e-41f4-83d9-cdb2478f59a3",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el dominio de internet de Francia?",
+    "reponse": ".fr",
+    "choix": [
+      ".fr",
+      ".be",
+      ".de",
+      ".es"
+    ],
+    "notesParChoix": null,
+    "explication": "Los dominios nacionales retoman, salvo algunas excepciones como .uk, el código de dos letras que la norma ISO 3166 asigna a cada país, a menudo sacado de su nombre en su propio idioma: .de por Deutschland, .es por España. El de Francia, .fr, lo gestiona la Afnic. En cambio, .com y .org no pertenecen a ningún país.",
+    "astuce": null
+  },
+  {
+    "id": "34d0132f-dbe1-4c08-bd1f-635f35a41ae5",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el dominio de internet de Estados Unidos?",
+    "reponse": ".us",
+    "choix": [
+      ".us",
+      ".am",
+      ".uoa",
+      ".usa"
+    ],
+    "notesParChoix": null,
+    "explication": "Creado en 1985, .us es uno de los dominios nacionales más antiguos, pero ha seguido poco usado: empresas y particulares de Estados Unidos han preferido .com, nacido el mismo año y abierto a todo el mundo. Primero sirvió a las administraciones locales, con direcciones apiladas por ciudad y estado, y las escuelas públicas conservan allí sus sitios bajo k12. La apertura a nombres cortos, en 2002, no cambió la costumbre del .com.",
+    "astuce": "Un dominio de país tiene dos letras: .fr, .de, .us, nunca .usa."
+  },
+  {
+    "id": "b661287a-2420-4912-8804-5da536575f38",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país menos poblado del mundo?",
+    "reponse": "El Vaticano",
+    "choix": [
+      "El Vaticano",
+      "Nauru",
+      "Palaos",
+      "Tuvalu"
+    ],
+    "notesParChoix": null,
+    "explication": "El Vaticano —882 habitantes— va por delante de Tuvalu (10 643 habitantes), Nauru (13 650 habitantes) y Palaos (21 729 habitantes).",
+    "astuce": "En el Vaticano, la ciudadanía depende del cargo, no del nacimiento: menos de mil almas."
+  },
+  {
+    "id": "1c82045a-a41a-4f76-86f7-9ad684a6fb9e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país más extenso de Oceanía?",
+    "reponse": "Australia",
+    "choix": [
+      "Australia",
+      "Nueva Zelanda",
+      "Papúa Nueva Guinea",
+      "Islas Salomón"
+    ],
+    "notesParChoix": null,
+    "explication": "Australia —8 148 250 km²— supera a Papúa Nueva Guinea (462 840 km²), Nueva Zelanda (268 021 km²) e Islas Salomón (28 400 km²).\n\nFuente: https://www.wikidata.org/wiki/Q408 ; https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories",
+    "astuce": "Oceanía cabe casi entera en un solo país: el continente es Australia."
+  },
+  {
+    "id": "cf9f3d54-05e0-4b54-9a6d-603143e5d09f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el desierto cálido más grande del mundo?",
+    "reponse": "El Sahara",
+    "choix": [
+      "El Sahara",
+      "El desierto de Gobi",
+      "El Kalahari",
+      "El desierto de Atacama"
+    ],
+    "notesParChoix": null,
+    "explication": "El Sahara cubre unos 9 millones de km², casi el tamaño de Estados Unidos. Pese al calor del día, sus noches de invierno pueden ser muy frías, sobre todo en los macizos montañosos.\n\nFuente: https://fr.wikipedia.org/wiki/Sahara",
+    "astuce": "En árabe, el Sahara se dice as-Sahra al-Kubra: «el GRAN desierto», sencillamente."
+  },
+  {
+    "id": "0980035d-ff98-4e1d-a9ad-f710e3347765",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el lago más grande de África, compartido entre Kenia, Uganda y Tanzania y fuente del Nilo Blanco?",
+    "reponse": "El lago Victoria",
+    "choix": [
+      "El lago Victoria",
+      "El lago Tanganica",
+      "El lago Malaui",
+      "El lago Turkana"
+    ],
+    "notesParChoix": {
+      "El lago Tanganica": "El lago de agua dulce más largo del mundo, muy profundo, en el rift de África oriental.",
+      "El lago Malaui": "Tercer lago de África por tamaño, compartido entre tres países.",
+      "El lago Turkana": "El mayor lago desértico permanente del mundo, sobre todo en Kenia (su punta norte toca Etiopía)."
+    },
+    "explication": "Con unos 69 000 km², el lago Victoria es el mayor de África y el tercero del mundo, tras el mar Caspio y el lago Superior. Es poco profundo comparado con los lagos del rift que lo rodean. El explorador Speke, que llegó en 1858 y vio en él la fuente del Nilo, lo bautizó con el nombre de su reina.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Victoria",
+    "astuce": "Victoria, en latín, es VICTORIA: el lago Victoria gana a todos los lagos de África."
+  }
+]

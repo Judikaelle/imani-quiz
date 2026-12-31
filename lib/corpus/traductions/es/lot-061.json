@@ -1,0 +1,781 @@
+[
+  {
+    "id": "459d20e0-62b6-4423-a191-7bf53ca40303",
+    "statut": "traduite",
+    "enonce": "¿A qué planeta se le llama el «planeta rojo»?",
+    "reponse": "Marte",
+    "choix": [
+      "Marte",
+      "Venus",
+      "Júpiter",
+      "Mercurio"
+    ],
+    "notesParChoix": {
+      "Venus": "El «lucero del alba», el astro más brillante del cielo nocturno después de la Luna, velado por densas nubes de ácido sulfúrico.",
+      "Júpiter": "Gigante gaseoso: su Gran Mancha Roja es una tormenta anticiclónica, no el color del planeta.",
+      "Mercurio": "El planeta más cercano al Sol, con una superficie llena de cráteres como la de la Luna."
+    },
+    "explication": "Su color se debe al óxido de hierro (la herrumbre) que cubre sus rocas y su polvo. El viento levanta ese polvo, que también tiñe su cielo, que solo se vuelve azul alrededor del Sol poniente, como descubrieron las sondas Viking.\n\nFuente: https://fr.wikipedia.org/wiki/Mars_(plan%C3%A8te)",
+    "astuce": "Marte, dios de la guerra, tiene el color de la sangre: rojo."
+  },
+  {
+    "id": "30af3463-56e1-4d00-af4f-5ea125f722a7",
+    "statut": "traduite",
+    "enonce": "¿Qué planeta tiene los anillos más visibles y espectaculares del sistema solar?",
+    "reponse": "Saturno",
+    "choix": [
+      "Saturno",
+      "Júpiter",
+      "Urano",
+      "Neptuno"
+    ],
+    "notesParChoix": null,
+    "explication": "Estos anillos, hechos sobre todo de hielo y polvo rocoso, se extienden cientos de miles de kilómetros pero en algunos puntos solo miden unos diez metros de grosor. Júpiter, Urano y Neptuno también tienen anillos, pero tan discretos que no se descubrieron hasta 1977 en adelante; los de Saturno ya los veía Galileo en 1610.\n\nFuente: https://fr.wikipedia.org/wiki/Saturne_(plan%C3%A8te)",
+    "astuce": null
+  },
+  {
+    "id": "2928a8c7-e056-4335-b53c-dcbd0adc98e2",
+    "statut": "traduite",
+    "enonce": "¿Qué propiedad de un objeto es su resistencia a cualquier cambio de movimiento, mayor cuanta más masa tiene?",
+    "reponse": "La inercia",
+    "choix": [
+      "La inercia",
+      "La aceleración",
+      "La velocidad",
+      "El impulso"
+    ],
+    "notesParChoix": null,
+    "explication": "Es la propiedad que te lanza hacia delante cuando un auto frena de golpe: tu cuerpo «se resiste» a cambiar de velocidad mientras no actúe sobre él ninguna fuerza.\n\nFuente: https://fr.wikipedia.org/wiki/Inertie",
+    "astuce": "INERCIA, como INERTE: un cuerpo abandonado a sí mismo no cambia en nada su movimiento."
+  },
+  {
+    "id": "843c216a-8746-4b4d-b8bf-3cf4ef1abbc6",
+    "statut": "traduite",
+    "enonce": "¿Qué unidad mide la distancia que recorre la luz en un año?",
+    "reponse": "El año luz",
+    "choix": [
+      "El año luz",
+      "El pársec",
+      "La unidad astronómica",
+      "El megapársec"
+    ],
+    "notesParChoix": {
+      "El pársec": "Unos 3,26 años luz; su nombre viene de «paralaje» y «segundo».",
+      "La unidad astronómica": "Más o menos la distancia de la Tierra al Sol, unos 150 millones de kilómetros.",
+      "El megapársec": "Un millón de pársecs, unos 3,26 millones de años luz: la escala de las distancias entre galaxias."
+    },
+    "explication": "Un año luz son unos 9,46 billones de kilómetros. Observar una estrella a 1000 años luz es, por tanto, ver la luz que emitió hace 1000 años.\n\nFuente: https://fr.wikipedia.org/wiki/Ann%C3%A9e-lumi%C3%A8re",
+    "astuce": null
+  },
+  {
+    "id": "50c974ff-b4de-48de-a8ce-9f8f27dc493e",
+    "statut": "traduite",
+    "enonce": "¿Qué unidad mide la frecuencia de una onda?",
+    "reponse": "El hercio",
+    "choix": [
+      "El hercio",
+      "El vatio",
+      "El voltio",
+      "El newton"
+    ],
+    "notesParChoix": {
+      "El vatio": "Unidad de potencia: un vatio es un julio por segundo.",
+      "El voltio": "Unidad de tensión eléctrica, llamada así por Alessandro Volta, inventor de la pila.",
+      "El newton": "Unidad de fuerza, llamada así por Isaac Newton."
+    },
+    "explication": "Un hercio es un ciclo por segundo. El oído humano oye aproximadamente de 20 Hz a 20 000 Hz, mientras que el wifi de casa funciona a unos 2400 o 5000 millones de hercios (GHz).\n\nFuente: https://fr.wikipedia.org/wiki/Hertz_(unit%C3%A9)",
+    "astuce": "Hertz suena a Herz, «corazón» en alemán: un corazón que late una vez por segundo va a 1 hercio."
+  },
+  {
+    "id": "ccce6f96-dc57-4728-b6c8-71eb6f179438",
+    "statut": "traduite",
+    "enonce": "¿Qué tres físicos soviéticos reciben el Nobel de Física de 1958 por descubrir e interpretar el efecto que hace brillar en azul el agua de los reactores nucleares?",
+    "reponse": "Pável Cherenkov, Iliá Frank e Ígor Tamm",
+    "choix": [
+      "Pável Cherenkov, Iliá Frank e Ígor Tamm",
+      "Lev Landau, Piotr Kapitsa y Nikolái Bogoliúbov",
+      "Andréi Sájarov, Ígor Kurchátov y Yuli Jaritón",
+      "Vitali Ginzburg, Alexéi Abrikósov y Piotr Kapitsa"
+    ],
+    "notesParChoix": {
+      "Lev Landau, Piotr Kapitsa y Nikolái Bogoliúbov": "Físicos soviéticos reales, pero ninguno recibió el Nobel de 1958.",
+      "Andréi Sájarov, Ígor Kurchátov y Yuli Jaritón": "Físicos ligados al programa nuclear soviético, sin relación con el Nobel de 1958.",
+      "Vitali Ginzburg, Alexéi Abrikósov y Piotr Kapitsa": "También físicos soviéticos reales, pero ninguno fue premiado en 1958."
+    },
+    "explication": "Cherenkov estudia el fenómeno desde 1934; Frank y Tamm dan la explicación teórica en 1937: una partícula cargada supera, dentro de un medio, la velocidad de la luz en ese medio. Es el efecto Cherenkov.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_Tcherenkov",
+    "astuce": "Cherenkov ve el azul, Frank y Tamm lo explican: un «estampido sónico» de luz."
+  },
+  {
+    "id": "66224cbf-83e3-4692-92b0-4bfe4e16b35f",
+    "statut": "traduite",
+    "enonce": "¿Quién formuló la teoría de la relatividad general?",
+    "reponse": "Albert Einstein",
+    "choix": [
+      "Albert Einstein",
+      "Isaac Newton",
+      "Niels Bohr",
+      "Max Planck"
+    ],
+    "notesParChoix": {
+      "Isaac Newton": "Autor de la gravitación universal, que la relatividad general incluye y supera.",
+      "Niels Bohr": "Físico danés, constructor de la mecánica cuántica, Nobel 1922.",
+      "Max Planck": "Fundador de la teoría de los cuantos, Nobel 1918."
+    },
+    "explication": "Publicada en 1915, esta teoría describe la gravedad no como una fuerza clásica, sino como una curvatura del espacio-tiempo causada por la masa de los objetos; se confirmó experimentalmente ya en 1919.\n\nFuente: https://fr.wikipedia.org/wiki/Relativit%C3%A9_g%C3%A9n%C3%A9rale",
+    "astuce": "EIN STEIN, «una piedra»: sobre una sábana tensa, hunde un pozo: la masa curva el espacio."
+  },
+  {
+    "id": "cad749ad-f79e-400b-ba50-581289bd7b09",
+    "statut": "traduite",
+    "enonce": "¿Quién propuso en 1964 el nombre «quark» para estas partículas elementales, tomándolo de la novela «Finnegans Wake» de James Joyce?",
+    "reponse": "Murray Gell-Mann",
+    "choix": [
+      "Murray Gell-Mann",
+      "Richard Feynman",
+      "Sheldon Glashow",
+      "Steven Weinberg"
+    ],
+    "notesParChoix": {
+      "Richard Feynman": "Creó el nombre «partones» para los componentes de los hadrones, luego identificados con los quarks, pero no puso el nombre «quark».",
+      "Sheldon Glashow": "Predijo con James Bjorken, en 1964, un cuarto sabor de quark, el «encanto», pero no puso el nombre «quark».",
+      "Steven Weinberg": "Contribuyó a la unificación electrodébil, sin relación con la elección del nombre «quark»."
+    },
+    "explication": "Gell-Mann toma la palabra «quark» de la frase «Three quarks for Muster Mark!» de la novela de Joyce para nombrar los componentes elementales de los hadrones.\n\nFuente: https://fr.wikipedia.org/wiki/Quark",
+    "astuce": "Zweig decía «ases», Feynman «partones»: la palabra sacada de Joyce es de Gell-Mann."
+  },
+  {
+    "id": "fdbc2a5b-4dd7-42e1-8105-4e88ec4a2fb0",
+    "statut": "traduite",
+    "enonce": "¿Quién fue el primer ser humano en viajar al espacio, en 1961?",
+    "reponse": "Yuri Gagarin",
+    "choix": [
+      "Yuri Gagarin",
+      "Neil Armstrong",
+      "Valentina Tereshkova",
+      "Alan Shepard"
+    ],
+    "notesParChoix": null,
+    "explication": "El cosmonauta soviético dio una vuelta completa a la Tierra a bordo de la Vostok 1 el 12 de abril de 1961, un vuelo de 108 minutos que marcó un giro decisivo en la carrera espacial.\n\nFuente: https://fr.wikipedia.org/wiki/Youri_Gagarine",
+    "astuce": "Gagarin primero; Shepard el primer estadounidense, Tereshkova la primera mujer, Armstrong la Luna."
+  },
+  {
+    "id": "eddb14b3-f6e9-4586-bc35-45f2135fec63",
+    "statut": "traduite",
+    "enonce": "Sin las correcciones relativistas, ¿cuánto se desviarían cada día los relojes de los satélites GPS respecto a los de la Tierra?",
+    "reponse": "Unos 38 microsegundos al día",
+    "choix": [
+      "Unos 38 microsegundos al día",
+      "Unos 3,8 microsegundos al día",
+      "Unos 380 microsegundos al día",
+      "Unos 38 milisegundos al día"
+    ],
+    "notesParChoix": {
+      "Unos 3,8 microsegundos al día": "Este valor es diez veces menor que la desviación relativista realmente calculada.",
+      "Unos 380 microsegundos al día": "Este valor es diez veces mayor que la desviación relativista realmente calculada.",
+      "Unos 38 milisegundos al día": "Este valor, mil veces demasiado alto, supondría un error de posición de varios miles de kilómetros."
+    },
+    "explication": "La relatividad especial atrasa los relojes de los satélites GPS 7 µs al día, mientras que la general los adelanta 45 µs al día; el saldo es un adelanto de 38 µs al día, que se corrige para asegurar la precisión del sistema.\n\nFuente: https://fr.wikipedia.org/wiki/Global_Positioning_System",
+    "astuce": "¿38 µs, nada? A la velocidad de la luz, son 11 km de error de posición cada día."
+  },
+  {
+    "id": "583f6dd4-5eef-42c7-b559-7448587887bf",
+    "statut": "traduite",
+    "enonce": "Según la ley de Stefan-Boltzmann, establecida por Josef Stefan en 1879, la potencia total radiada por unidad de superficie de un cuerpo ideal que absorbe toda la radiación que recibe es proporcional ¿a qué potencia de su temperatura absoluta?",
+    "reponse": "La cuarta potencia (T⁴)",
+    "choix": [
+      "La cuarta potencia (T⁴)",
+      "La segunda potencia (T²)",
+      "La raíz cuadrada de T",
+      "La propia temperatura (T¹)"
+    ],
+    "notesParChoix": {
+      "La segunda potencia (T²)": "Demasiado baja: con T², duplicar la temperatura solo multiplicaría la potencia por 4, en vez de 16.",
+      "La raíz cuadrada de T": "La potencia crecería cada vez más despacio, cuando en realidad se dispara al subir la temperatura.",
+      "La propia temperatura (T¹)": "Una proporcionalidad lineal simple subestimaría muchísimo la radiación a temperaturas altas."
+    },
+    "explication": "M = σT⁴: duplicar la temperatura absoluta multiplica por 16 la potencia radiada. Stefan la dedujo de las medidas de John Tyndall; su alumno Ludwig Boltzmann la demostró con la termodinámica en 1884.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Stefan-Boltzmann",
+    "astuce": "Ste-fan-Boltz-mann: cuatro sílabas, como el exponente de T⁴."
+  },
+  {
+    "id": "790a7a86-db35-4736-baf9-c619fbb1d1a2",
+    "statut": "traduite",
+    "enonce": "Según la teoría de la relatividad, ¿qué velocidad es el límite absoluto al que pueden desplazarse la materia y la información en el universo?",
+    "reponse": "La velocidad de la luz en el vacío",
+    "choix": [
+      "La velocidad de la luz en el vacío",
+      "La velocidad del sonido",
+      "La velocidad de rotación de la Tierra",
+      "La velocidad orbital de la Luna"
+    ],
+    "notesParChoix": {
+      "La velocidad del sonido": "La «barrera del sonido» se rompe: los aviones supersónicos van más rápido.",
+      "La velocidad de rotación de la Tierra": "Un satélite en órbita va mucho más rápido de lo que gira el suelo de la Tierra.",
+      "La velocidad orbital de la Luna": "Las sondas enviadas a otros planetas ya van más rápido que la Luna en su órbita."
+    },
+    "explication": "Es exactamente 299 792 458 m/s, es decir, unos 300 000 km/s. En 1905, Einstein postula que es la misma para quien observa sin acelerar, sea cual sea el movimiento de la fuente; la relatividad especial deduce que ningún objeto con masa puede alcanzarla ni ninguna señal superarla.\n\nFuente: https://fr.wikipedia.org/wiki/Vitesse_de_la_lumi%C3%A8re",
+    "astuce": null
+  },
+  {
+    "id": "49248e4a-a547-4c1c-91e3-9a4bf9650ac3",
+    "statut": "traduite",
+    "enonce": "Según el teorema de Bernoulli para un fluido ideal en flujo estacionario, ¿qué pasa cuando aumenta la velocidad de un fluido en una tubería horizontal?",
+    "reponse": "Su presión disminuye",
+    "choix": [
+      "Su presión disminuye",
+      "Su presión aumenta",
+      "Su densidad aumenta",
+      "Su temperatura aumenta en proporción"
+    ],
+    "notesParChoix": {
+      "Su presión aumenta": "Es lo contrario de la relación real entre velocidad y presión según Bernoulli.",
+      "Su densidad aumenta": "El teorema de Bernoulli clásico supone un fluido incompresible, de densidad constante.",
+      "Su temperatura aumenta en proporción": "El teorema de Bernoulli no relaciona directamente velocidad y temperatura."
+    },
+    "explication": "El teorema de Bernoulli, establecido por Daniel Bernoulli en 1738, muestra que la suma de las energías cinética, potencial y de presión se conserva a lo largo de una línea de corriente: una velocidad mayor va acompañada de una presión menor.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Bernoulli",
+    "astuce": null
+  },
+  {
+    "id": "486b0e8b-c09f-43f7-89eb-4414e2241da4",
+    "statut": "traduite",
+    "enonce": "¿En qué fecha exacta dejó el kilogramo de definirse por un cilindro de metal (el «gran K») para redefinirse a partir de la constante de Planck?",
+    "reponse": "El 20 de mayo de 2019",
+    "choix": [
+      "El 20 de mayo de 2019",
+      "El 16 de noviembre de 2018",
+      "El 20 de mayo de 1875",
+      "El 22 de junio de 1799"
+    ],
+    "notesParChoix": {
+      "El 16 de noviembre de 2018": "Día de la votación de la 26.ª Conferencia General de Pesas y Medidas, en Versalles: la nueva definición no entró en vigor hasta seis meses después, el 20 de mayo de 2019.",
+      "El 20 de mayo de 1875": "El día correcto, no el año: ese día, diecisiete Estados firman la Convención del Metro, que el Día Mundial de la Metrología celebra cada 20 de mayo.",
+      "El 22 de junio de 1799": "Ese día, el «kilogramo de los Archivos», un patrón de platino, se deposita en los Archivos: es el inicio de la definición del kilogramo por un objeto de metal, no su final."
+    },
+    "explication": "Votada el 16 de noviembre de 2018 por la 26.ª Conferencia General de Pesas y Medidas, la revisión del Sistema Internacional entró en vigor el 20 de mayo de 2019: desde entonces, el kilogramo se define a partir de la constante de Planck, y ya no por la masa del prototipo internacional, el «gran K». El 20 de mayo es además el aniversario de la Convención del Metro, firmada en 1875.\n\nFuente: https://fr.wikipedia.org/wiki/Kilogramme",
+    "astuce": "Votado en 2018, aplicado un 20 de mayo, Día de la Metrología: el kilo cambia en 2019."
+  },
+  {
+    "id": "bf43c957-d5d7-45a9-b497-7349e4ff1f23",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el error de razonamiento que consiste en ignorar la frecuencia general de un fenómeno en la población para centrarse en un caso particular, como el resultado de un análisis médico?",
+    "reponse": "La falacia de la frecuencia base",
+    "choix": [
+      "La falacia de la frecuencia base",
+      "La falacia del apostador",
+      "La regresión a la media",
+      "La paradoja de Simpson"
+    ],
+    "notesParChoix": null,
+    "explication": "Con un análisis fiable al 99 % y una enfermedad que afecta a 1 persona de cada 10 000, menos del 1 % de los positivos corresponden a gente realmente enferma: los falsos positivos, sacados de la enorme población sana, los sepultan.\n\nFuente: https://fr.wikipedia.org/wiki/Oubli_de_la_fréquence_de_base",
+    "astuce": null
+  },
+  {
+    "id": "d7164a6d-369c-4d74-8c43-85ded940af63",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el error de juzgar las probabilidades de éxito estudiando solo las empresas que siguen activas o los fondos que siguen abiertos, olvidando todos los que desaparecieron?",
+    "reponse": "El sesgo de supervivencia",
+    "choix": [
+      "El sesgo de supervivencia",
+      "El sesgo de confirmación",
+      "La falacia del apostador",
+      "La falacia de la frecuencia base"
+    ],
+    "notesParChoix": null,
+    "explication": "Estudiar solo las empresas emergentes que triunfaron para sacar una receta del éxito ignora todas las que, a menudo muchas más, siguieron la misma receta y fracasaron.\n\nFuente: https://fr.wikipedia.org/wiki/Biais_des_survivants",
+    "astuce": "Piensa en los aviones acribillados que vuelven de la misión: solo se estudia a los SUPERVIVIENTES."
+  },
+  {
+    "id": "e9ad8f88-47f8-48d3-b611-30ef6168e93b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el experimento de 1967 en el que Ron Jones, profesor de historia de un instituto de Palo Alto, hizo nacer en unos días un movimiento autoritario entre su alumnado?",
+    "reponse": "El experimento de la Tercera Ola",
+    "choix": [
+      "El experimento de la Tercera Ola",
+      "El experimento de Stanford",
+      "El experimento de Milgram",
+      "El experimento de la cueva de los ladrones"
+    ],
+    "notesParChoix": null,
+    "explication": "Para hacer entender cómo gente alemana corriente pudo seguir al nazismo, Jones impuso disciplina, un saludo y carnés de socio; desbordado, lo detuvo todo a los cinco días. La historia inspiró la película alemana «La ola» (2008).\n\nFuente: https://fr.wikipedia.org/wiki/Exp%C3%A9rience_de_la_Troisi%C3%A8me_Vague",
+    "astuce": "Según Jones, el nombre viene del surf: la TERCERA OLA de una serie sería la más fuerte."
+  },
+  {
+    "id": "e05ea090-81b3-43aa-936c-85628da336db",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el sesgo cognitivo que hace cambiar una decisión según cómo se formule una misma opción, por ejemplo «200 vidas salvadas de 600» o «400 muertes de 600»?",
+    "reponse": "El efecto de encuadre",
+    "choix": [
+      "El efecto de encuadre",
+      "El sesgo de confirmación",
+      "El sesgo de anclaje",
+      "El efecto halo"
+    ],
+    "notesParChoix": {
+      "El sesgo de confirmación": "Aquí no hay ninguna opinión que reforzar: las dos formulaciones dan exactamente la misma información.",
+      "El sesgo de anclaje": "Las cifras son iguales en las dos formulaciones: solo cambian las palabras «salvadas» y «muertes».",
+      "El efecto halo": "Aquí no se juzga a nadie: solo cambia la presentación de la elección."
+    },
+    "explication": "Dos psicólogos lo mostraron en 1981 con una epidemia imaginaria: en vidas salvadas, gana la opción segura; en muertes, la mayoría prefiere arriesgarse, aunque las cifras son idénticas.\n\nFuente: https://fr.wikipedia.org/wiki/Cadrage_(d%C3%A9cision)",
+    "astuce": "Mismo cuadro, otro MARCO: es el efecto de ENCUADRE."
+  },
+  {
+    "id": "5dfc33a1-050e-48c4-a3d2-16dc2b2b9133",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el sesgo cognitivo por el que una impresión general positiva (o negativa) de una persona influye en cómo juzgamos sus cualidades concretas?",
+    "reponse": "El efecto halo",
+    "choix": [
+      "El efecto halo",
+      "El efecto Pigmalión",
+      "El sesgo de disponibilidad",
+      "La disonancia cognitiva"
+    ],
+    "notesParChoix": {
+      "El efecto Pigmalión": "Otro efecto conocido de la psicología social, pero no es un error de juicio nacido de una impresión de conjunto.",
+      "El sesgo de disponibilidad": "Se juzga un suceso más frecuente o probable cuando los ejemplos nos vienen fácilmente a la cabeza.",
+      "La disonancia cognitiva": "Malestar que sentimos cuando nuestras creencias, o nuestras creencias y actos, se contradicen, y que intentamos calmar."
+    },
+    "explication": "Este sesgo explica, por ejemplo, que a una persona considerada atractiva se la vea a menudo, sin pruebas, como más competente o más simpática.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_de_halo",
+    "astuce": "Efecto HALO: la aureola de una sola cualidad ilumina por error todas las demás."
+  },
+  {
+    "id": "e6872881-e547-4367-b18e-e49f010bf946",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el sesgo cognitivo por el que una propuesta radical parece moderada en cuanto se compara con otra todavía más extrema?",
+    "reponse": "El efecto de contraste",
+    "choix": [
+      "El efecto de contraste",
+      "El efecto halo",
+      "El sesgo de confirmación",
+      "El efecto de mera exposición"
+    ],
+    "notesParChoix": null,
+    "explication": "Un mismo estímulo parece más grande o más pequeño según con qué se acabe de comparar, y a las ideas les pasa igual. Para mover la ventana de Overton, hay quien promueve a propósito ideas aún más extremas, para volver aceptables, por comparación, las que de verdad busca.\n\nFuente: https://en.wikipedia.org/wiki/Contrast_effect",
+    "astuce": "Como un gris parece claro sobre fondo negro: es el efecto de CONTRASTE."
+  },
+  {
+    "id": "8bdcce53-419d-46de-9ada-5633cdaacc9d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el bloqueo mental que impide ver un objeto fuera de su uso habitual, ilustrado por el problema de la vela de Karl Duncker (1945)?",
+    "reponse": "La fijación funcional",
+    "choix": [
+      "La fijación funcional",
+      "La carga cognitiva",
+      "El efecto de posición serial",
+      "La ley de proximidad"
+    ],
+    "notesParChoix": {
+      "La carga cognitiva": "Teoría de John Sweller sobre la cantidad de información que la memoria de trabajo puede tratar a la vez.",
+      "El efecto de posición serial": "Tendencia a recordar mejor los primeros y últimos elementos de una lista que los del medio.",
+      "La ley de proximidad": "Principio de la Gestalt: los elementos cercanos entre sí parecen formar un grupo."
+    },
+    "explication": "En el problema de la vela hay que fijar una vela encendida en la pared con una caja de chinchetas y unas cerillas: mucha gente no piensa en vaciar la caja para usarla de soporte, porque la sigue viendo como un simple recipiente.\n\nFuente: https://fr.wikipedia.org/wiki/Problème_de_la_bougie",
+    "astuce": null
+  },
+  {
+    "id": "275d72ab-44bf-4437-9abc-c3108dc2bd02",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la impresión, después de que algo ocurre, de que «ya se sabía desde el principio», cuando en su momento no se había predicho?",
+    "reponse": "El sesgo retrospectivo",
+    "choix": [
+      "El sesgo retrospectivo",
+      "La heurística de disponibilidad",
+      "El sesgo de negatividad",
+      "El efecto Barnum"
+    ],
+    "notesParChoix": null,
+    "explication": "El sesgo retrospectivo (hindsight bias) deforma el recuerdo de nuestra propia incertidumbre una vez conocido el desenlace.\n\nFuente: https://fr.wikipedia.org/wiki/Biais_rétrospectif",
+    "astuce": "RETRO como retrovisor, «hacia atrás»: el sesgo que te vuelve profeta a posteriori."
+  },
+  {
+    "id": "cb1e8b5a-68b1-470e-93d9-ea892d319990",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama creer que, tras una larga serie de «cara» a cara o cruz, la «cruz» se vuelve más probable en el siguiente lanzamiento?",
+    "reponse": "La falacia del apostador",
+    "choix": [
+      "La falacia del apostador",
+      "La falacia de la frecuencia base",
+      "El sesgo de confirmación",
+      "La heurística de disponibilidad"
+    ],
+    "notesParChoix": null,
+    "explication": "Cada lanzamiento es independiente y la probabilidad sigue siendo 50/50 sea cual sea el historial: la falacia del apostador (gambler's fallacy) supone por error que el azar «se equilibra».\n\nFuente: https://fr.wikipedia.org/wiki/Erreur_du_parieur",
+    "astuce": "Montecarlo, 1913: el negro sale 26 veces seguidas y quienes apuestan al rojo se arruinan."
+  },
+  {
+    "id": "8bfe7ff1-c861-41e9-9720-0cfdbd669484",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama juzgar probable un suceso solo porque se parece al caso típico de una categoría, ignorando las probabilidades reales?",
+    "reponse": "El sesgo de representatividad",
+    "choix": [
+      "El sesgo de representatividad",
+      "La falacia del jugador",
+      "La paradoja de Simpson",
+      "La regresión a la media"
+    ],
+    "notesParChoix": {
+      "La falacia del jugador": "Creer que un resultado que no sale hace tiempo en un sorteo «se compensará» en la siguiente tirada; Tversky y Kahneman también lo atribuyen a la representatividad.",
+      "La paradoja de Simpson": "Paradoja estadística: una tendencia observada en varios grupos se invierte al juntarlos.",
+      "La regresión a la media": "Fenómeno estadístico: a una medida extrema suele seguirle otra más cercana a la media; olvidarlo es otro sesgo ligado a la representatividad."
+    },
+    "explication": "Juzgar que Steve, descrito como tímido, reservado y amante del orden y el detalle, es más probablemente bibliotecario que agricultor, sin tener en cuenta que hay muchísimos más agricultores que bibliotecarios, es el ejemplo clásico de Tversky y Kahneman (1974) sobre este sesgo.\n\nFuente: https://doi.org/10.1126/science.185.4157.1124",
+    "astuce": null
+  },
+  {
+    "id": "6cfbc391-91af-41ca-8d63-7928b7cacd6a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama presentar o analizar solo los datos que apoyan una conclusión deseada, dejando fuera los que la contradicen?",
+    "reponse": "El cherry picking",
+    "choix": [
+      "El cherry picking",
+      "La paradoja de Simpson",
+      "El sesgo de supervivencia",
+      "La ley de los pequeños números"
+    ],
+    "notesParChoix": {
+      "La paradoja de Simpson": "Una tendencia observada en varios grupos se invierte al juntarlos: es un efecto de agrupar los datos, no de seleccionarlos.",
+      "El sesgo de supervivencia": "Solo se miran los casos que triunfaron, los «supervivientes», porque no se ven los fracasos: faltan datos, no se descartan para defender una tesis.",
+      "La ley de los pequeños números": "Creencia errónea de que una muestra pequeña debe parecerse al conjunto, descrita por Tversky y Kahneman en 1971."
+    },
+    "explication": "El procedimiento, no siempre intencionado, es típico del sesgo de confirmación; en español también se habla de «falacia de la evidencia incompleta».\n\nFuente: https://fr.wikipedia.org/wiki/Cherry_picking",
+    "astuce": "Cherry picking: recoger solo las cerezas maduras y hacer creer que todo el árbol está así."
+  },
+  {
+    "id": "f73c8031-d085-432c-91c7-70c951fbde7a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno por el que las expectativas de quien observa a una persona influyen sin querer en su rendimiento real?",
+    "reponse": "El efecto Pigmalión",
+    "choix": [
+      "El efecto Pigmalión",
+      "El efecto halo",
+      "El efecto Barnum",
+      "El efecto Dunning-Kruger"
+    ],
+    "notesParChoix": null,
+    "explication": "Un experimento famoso mostró que cuando se decía (falsamente) a docentes que cierto alumnado prometía más, ese alumnado obtenía de hecho mejores resultados.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_Pygmalion",
+    "astuce": "Pigmalión amó tanto a su estatua que Afrodita le dio vida: la expectativa ajena cobra cuerpo."
+  },
+  {
+    "id": "498f0aff-33bf-4f06-b839-676cdbf93a7e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno, estudiado en 1968 por John Darley y Bibb Latané tras el asesinato de Kitty Genovese, por el que la probabilidad de que alguien socorra a una víctima baja cuanta más gente hay presente?",
+    "reponse": "El efecto espectador",
+    "choix": [
+      "El efecto espectador",
+      "El pensamiento de grupo",
+      "La disonancia cognitiva",
+      "El efecto halo"
+    ],
+    "notesParChoix": {
+      "El pensamiento de grupo": "Teorizado por Irving Janis: un grupo muy unido toma malas decisiones por exceso de conformismo.",
+      "La disonancia cognitiva": "Teorizada por Leon Festinger: incomodidad ante creencias contradictorias.",
+      "El efecto halo": "Sesgo por el que una impresión general influye en el juicio de las cualidades concretas de una persona."
+    },
+    "explication": "Cuanta más gente hay alrededor de una víctima, más espera cada cual que actúe otra persona: la responsabilidad se diluye en la multitud. En 1968, los psicólogos sociales John Darley y Bibb Latané demostraron en laboratorio el efecto espectador (bystander effect), tras la conmoción por el asesinato de Kitty Genovese en Nueva York (1964), del que 38 vecinos habrían sido testigos pasivos. Ese relato, muy exagerado, se ha corregido desde entonces: había menos testigos y algunos llamaron a la policía.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_du_t%C3%A9moin",
+    "astuce": "Lo enseñan en primeros auxilios: señala a alguien con el dedo y dejará de esperar."
+  },
+  {
+    "id": "0db898ba-eb1f-47d8-a3f3-642fb6634b83",
+    "statut": "traduite",
+    "enonce": "Seguir con un proyecto o una relación solo porque ya se ha invertido mucho (tiempo, dinero), en vez de valorar lo que aportará en el futuro, ilustra:",
+    "reponse": "La falacia del coste hundido",
+    "choix": [
+      "La falacia del coste hundido",
+      "El sesgo de anclaje",
+      "El sesgo de disponibilidad",
+      "El efecto dotación"
+    ],
+    "notesParChoix": null,
+    "explication": "Racionalmente, solo debería contar para decidir lo que aún se puede ganar o perder: lo ya gastado (el «coste hundido») no se recupera, se decida lo que se decida.\n\nFuente: https://fr.wikipedia.org/wiki/Co%C3%BBt_irr%C3%A9cup%C3%A9rable",
+    "astuce": "Aguantar una mala película porque pagaste la entrada: la falacia del coste hundido."
+  },
+  {
+    "id": "7323f983-748a-4533-ad6e-797ab8d3008a",
+    "statut": "traduite",
+    "enonce": "Según un estudio famoso publicado en Science en 1975, las admisiones de 1973 ¿de qué universidad estadounidense parecían perjudicar a las mujeres cuando, departamento por departamento, no era así?",
+    "reponse": "La Universidad de California en Berkeley",
+    "choix": [
+      "La Universidad de California en Berkeley",
+      "La Universidad Stanford",
+      "La Universidad de Chicago",
+      "La Universidad de Míchigan"
+    ],
+    "notesParChoix": {
+      "La Universidad Stanford": "Otra gran universidad de California, pero el estudio de Science trataba de las admisiones de Berkeley.",
+      "La Universidad de Chicago": "El estudio de 1975 no trata de ella: analizaba las admisiones de Berkeley en otoño de 1973.",
+      "La Universidad de Míchigan": "El estudio de 1975 no trata de ella: analizaba las admisiones de Berkeley en otoño de 1973."
+    },
+    "explication": "En otoño de 1973 se admitió al 44 % de los hombres que pedían un máster o doctorado, frente al 35 % de las mujeres. Pero ellas solicitaban sobre todo los departamentos más selectivos: teniendo en cuenta los departamentos, el estudio de Bickel, Hammel y O'Connell hallaba incluso un leve sesgo a su favor. Es el ejemplo de manual de la paradoja de Simpson.\n\nFuente: https://en.wikipedia.org/wiki/Simpson%27s_paradox",
+    "astuce": "Un estudio de la casa: Bickel y Hammel daban clase en Berkeley, que se examinaba a sí misma."
+  },
+  {
+    "id": "30003f8d-b7e4-4ff4-96c2-ea7bc303c0de",
+    "statut": "traduite",
+    "enonce": "En la teoría bioecológica de Urie Bronfenbrenner, ¿cómo se llama el conjunto de valores, ideologías y esquemas de una sociedad (sistemas económicos, educativos, leyes) que influyen en el desarrollo de una persona?",
+    "reponse": "El macrosistema",
+    "choix": [
+      "El macrosistema",
+      "El microsistema",
+      "El mesosistema",
+      "El exosistema"
+    ],
+    "notesParChoix": {
+      "El microsistema": "El entorno inmediato de la persona: familia, escuela, grupo de iguales, barrio.",
+      "El mesosistema": "La red de vínculos entre microsistemas, como las relaciones entre la familia y la escuela.",
+      "El exosistema": "Los entornos que la persona no frecuenta pero que le afectan indirectamente, como el trabajo de sus padres."
+    },
+    "explication": "El macrosistema es el sistema más amplio del modelo (la cultura de una sociedad, sus valores e ideologías), a diferencia del microsistema (el entorno inmediato), del mesosistema (las relaciones entre microsistemas) o del exosistema (los entornos que la persona no frecuenta pero que le influyen, como el trabajo de sus padres).\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89cologie_du_d%C3%A9veloppement_humain",
+    "astuce": "MACRO, del griego makrós, «grande»: el círculo más grande, el de toda la sociedad."
+  },
+  {
+    "id": "a2b6e3b2-1d4f-4b2e-ac2d-39b5cb4cdba3",
+    "statut": "traduite",
+    "enonce": "En la teoría de la carga cognitiva de John Sweller, ¿para qué sirve la carga llamada «pertinente» (o germana)?",
+    "reponse": "Para integrar conocimientos en la memoria a largo plazo",
+    "choix": [
+      "Para integrar conocimientos en la memoria a largo plazo",
+      "Para medir la dificultad de una instrucción aislada",
+      "Para reducir las opciones que se ofrecen al alumnado",
+      "Para evaluar el estrés que se siente durante la tarea"
+    ],
+    "notesParChoix": {
+      "Para medir la dificultad de una instrucción aislada": "Ninguna carga «mide» nada: la dificultad propia de la materia es la carga intrínseca.",
+      "Para reducir las opciones que se ofrecen al alumnado": "Quitar lo inútil aligera la carga extrínseca, ligada a la presentación; no es la función de la carga pertinente.",
+      "Para evaluar el estrés que se siente durante la tarea": "Las tres cargas de Sweller describen el uso de la memoria de trabajo, no el estrés."
+    },
+    "explication": "Sweller distingue tres cargas: la intrínseca, propia de la materia; la extrínseca, debida a cómo se presenta; y la pertinente, que construye esquemas mentales. Aligerar la extrínseca le deja sitio.\n\nFuente: https://fr.wikipedia.org/wiki/Charge_cognitive",
+    "astuce": "GERMANA recuerda a «germinar»: la carga donde germina el conocimiento, a largo plazo."
+  },
+  {
+    "id": "23132890-de9d-44f5-a8fc-93c52c64107c",
+    "statut": "traduite",
+    "enonce": "En el modelo de memoria de trabajo de Alan Baddeley, ¿qué subsistema trata específicamente la información verbal y sonora?",
+    "reponse": "El bucle fonológico",
+    "choix": [
+      "El bucle fonológico",
+      "La agenda visoespacial",
+      "El búfer episódico",
+      "El ejecutivo central"
+    ],
+    "notesParChoix": null,
+    "explication": "En el modelo de Alan Baddeley y Graham Hitch (1974), el ejecutivo central coordina dos subsistemas: el bucle fonológico (información verbal y sonora) y la agenda visoespacial (información visual y espacial). Baddeley añadió en 2000 el búfer episódico, que une estas informaciones entre sí y con la memoria a largo plazo; Allen, Baddeley y Hitch lo rebautizaron «awareness buffer» en 2026.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9moire_de_travail",
+    "astuce": "El número que te repites en voz baja da vueltas en BUCLE: es el bucle fonológico."
+  },
+  {
+    "id": "d49f178b-48d0-46a8-a290-ee6b4bf9e973",
+    "statut": "traduite",
+    "enonce": "En su artículo de 1956 «The Magical Number Seven, Plus or Minus Two», ¿qué psicólogo cognitivo estimó que la memoria a corto plazo retiene de media unos siete elementos (o «chunks»)?",
+    "reponse": "George Miller",
+    "choix": [
+      "George Miller",
+      "Alan Baddeley",
+      "Endel Tulving",
+      "Ulric Neisser"
+    ],
+    "notesParChoix": null,
+    "explication": "George Miller propuso, en uno de los artículos más citados de la historia de la psicología, que la memoria inmediata puede retener unas siete unidades de información («chunks»), dos arriba o dos abajo. Investigaciones posteriores (Cowan, 2001) rebajaron esa cifra.\n\nFuente: https://fr.wikipedia.org/wiki/Le_nombre_magique_sept,_plus_ou_moins_deux",
+    "astuce": "Baddeley la memoria de trabajo, Tulving la episódica; el número mágico siete, Miller."
+  },
+  {
+    "id": "b002d30f-581b-4372-a69d-cced42335fe6",
+    "statut": "traduite",
+    "enonce": "En «Remembering» (1932), ¿qué psicólogo demostró, haciendo relatar el cuento indígena americano «The War of the Ghosts», que el recuerdo de un relato se deforma poco a poco para ajustarse a los esquemas culturales de quien recuerda, y fundó así la teoría de la memoria reconstructiva?",
+    "reponse": "Frederic Bartlett",
+    "choix": [
+      "Frederic Bartlett",
+      "Elizabeth Loftus",
+      "Ulric Neisser",
+      "Endel Tulving"
+    ],
+    "notesParChoix": null,
+    "explication": "Entre sus sujetos ingleses, las «canoas» del cuento acababan convertidas en «barcos»: para Bartlett, recordar no es despertar una huella fija, sino una reconstrucción imaginativa.\n\nFuente: https://en.wikipedia.org/wiki/Frederic_Bartlett",
+    "astuce": "Loftus el auto que «choca», Tulving la episódica; los fantasmas de 1932, Bartlett."
+  },
+  {
+    "id": "f4c7024c-3f82-4474-9875-81c529e7c7c0",
+    "statut": "traduite",
+    "enonce": "¿Desde qué revisión de su Clasificación Internacional de Enfermedades la OMS ya no incluye la transexualidad entre los trastornos mentales?",
+    "reponse": "La CIE-11",
+    "choix": [
+      "La CIE-11",
+      "La CIE-10",
+      "La CIE-9",
+      "El DSM-5"
+    ],
+    "notesParChoix": {
+      "La CIE-10": "Adoptada en 1990, la CIE-10 aún incluía el «transexualismo» en su capítulo de trastornos mentales.",
+      "La CIE-9": "La CIE-9 precedió a la CIE-10, que todavía clasificaba el «transexualismo» entre los trastornos mentales.",
+      "El DSM-5": "El DSM-5 no es una revisión de la CIE: es el manual de la Asociación Estadounidense de Psiquiatría, publicado en 2013."
+    },
+    "explication": "Adoptada en mayo de 2019 y en vigor desde el 1 de enero de 2022, la CIE-11 habla de «incongruencia de género» y la sitúa en un nuevo capítulo sobre salud sexual. Sustituye al «transexualismo» de la CIE-10, que figuraba en el capítulo de trastornos mentales y del comportamiento.\n\nFuente: https://fr.wikipedia.org/wiki/Dysphorie_de_genre ; https://www.who.int/standards/classifications/frequently-asked-questions/gender-incongruence-and-transgender-health-in-the-icd",
+    "astuce": "La homosexualidad salió con la CIE-10; para la transexualidad hizo falta la revisión siguiente."
+  },
+  {
+    "id": "e8d4d927-7484-4486-8201-9dfb964e395f",
+    "statut": "traduite",
+    "enonce": "Descrito por su autor en 1967, ¿qué experimento de psicología social pedía a voluntarios de Nebraska que hicieran llegar una carta a una persona desconocida de la zona de Boston, de conocido en conocido?",
+    "reponse": "El experimento del mundo pequeño",
+    "choix": [
+      "El experimento del mundo pequeño",
+      "El experimento de Stanford",
+      "El experimento de Asch",
+      "El efecto Pigmalión"
+    ],
+    "notesParChoix": {
+      "El experimento de Stanford": "Otro clásico de la psicología social, pero en él no circula ninguna carta.",
+      "El experimento de Asch": "En este tampoco hay ninguna carta que reenviar.",
+      "El efecto Pigmalión": "Un efecto, no esta cadena de cartas."
+    },
+    "explication": "Las cartas que llegaron habían cambiado de manos unas seis veces: suficiente para popularizar la idea de los «seis grados de separación», lanzada ya en 1929 por el escritor húngaro Frigyes Karinthy.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89tude_du_petit_monde",
+    "astuce": "El mismo Milgram de las descargas eléctricas: en 1967 muestra que el mundo es PEQUEÑO."
+  },
+  {
+    "id": "e8730612-dcf2-4773-9339-47b62b384754",
+    "statut": "traduite",
+    "enonce": "En 1977, ¿qué psicólogo social acuñó la expresión «error fundamental de atribución» para la tendencia a sobrestimar los factores personales y subestimar los de la situación al explicar la conducta ajena?",
+    "reponse": "Lee Ross",
+    "choix": [
+      "Lee Ross",
+      "Fritz Heider",
+      "Harold Kelley",
+      "Edward E. Jones"
+    ],
+    "notesParChoix": null,
+    "explication": "En su artículo «The Intuitive Psychologist and His Shortcomings» (1977), Lee Ross introdujo la expresión «error fundamental de atribución», apoyándose sobre todo en trabajos anteriores de Edward Jones y Victor Harris.\n\nFuente: https://fr.wikipedia.org/wiki/Erreur_fondamentale_d%27attribution",
+    "astuce": "Heider funda la atribución, Kelley la covariación; al error «fundamental» le pone nombre Ross."
+  },
+  {
+    "id": "faef66b2-fb97-4183-8b2d-3f272a11b79e",
+    "statut": "traduite",
+    "enonce": "En 2000, Alan Baddeley añade un cuarto componente al modelo de memoria de trabajo que propuso en 1974 con Graham Hitch. ¿Cuál?",
+    "reponse": "El búfer episódico",
+    "choix": [
+      "El búfer episódico",
+      "El bucle fonológico",
+      "La agenda visoespacial",
+      "El ejecutivo central"
+    ],
+    "notesParChoix": {
+      "El bucle fonológico": "Presente ya en el modelo de 1974: es uno de los dos sistemas esclavos.",
+      "La agenda visoespacial": "Presente ya en el modelo de 1974: es el otro sistema esclavo.",
+      "El ejecutivo central": "Presente ya en el modelo de 1974: coordina los dos sistemas esclavos."
+    },
+    "explication": "El búfer episódico es un almacén temporal de capacidad limitada que une en un solo episodio informaciones de los subsistemas y de la memoria a largo plazo. Se suma a los tres componentes de 1974: el ejecutivo central y sus dos sistemas esclavos, el bucle fonológico y la agenda visoespacial.\n\nFuente: https://fr.wikipedia.org/wiki/Mémoire_de_travail",
+    "astuce": "Añadido en 2000, como un nuevo EPISODIO del modelo: el búfer EPISÓDico."
+  },
+  {
+    "id": "decf31ec-216f-4355-a748-3118d5359721",
+    "statut": "traduite",
+    "enonce": "En psicología cognitiva, ¿cómo se llama que quien lee con soltura reconozca una palabra escrita sin esfuerzo consciente?",
+    "reponse": "La automaticidad",
+    "choix": [
+      "La automaticidad",
+      "La metacognición",
+      "La atención conjunta",
+      "La conciencia fonológica"
+    ],
+    "notesParChoix": null,
+    "explication": "Con la práctica, la decodificación se automatiza: las palabras conocidas ya no se descifran, se reconocen de golpe, lo que libera atención y memoria de trabajo para entender las frases.\n\nFuente: https://fr.wikipedia.org/wiki/Apprentissage_de_la_lecture",
+    "astuce": null
+  },
+  {
+    "id": "d7b1f7fb-d197-458a-8105-5d7112da155a",
+    "statut": "traduite",
+    "enonce": "En psicología social, ¿cómo se llama la tendencia a esforzarse menos en grupo que a solas, que el ingeniero agrónomo Maximilien Ringelmann ya medía a finales del siglo XIX haciendo tirar a hombres solos y luego juntos?",
+    "reponse": "La pereza social",
+    "choix": [
+      "La pereza social",
+      "La facilitación social",
+      "El pensamiento de grupo",
+      "La polarización de grupo"
+    ],
+    "notesParChoix": {
+      "La facilitación social": "Va en sentido contrario: una ganancia, no una bajada.",
+      "El pensamiento de grupo": "Trata de cómo decide un grupo, no del esfuerzo que aporta cada cual.",
+      "La polarización de grupo": "Trata de las decisiones del grupo, no del esfuerzo de sus miembros."
+    },
+    "explication": "Ringelmann atribuía al principio esta bajada a la falta de coordinación; el término «pereza social», que ve en ella una pérdida de motivación, no lo propuso Bibb Latané hasta 1979.\n\nFuente: https://fr.wikipedia.org/wiki/Paresse_sociale",
+    "astuce": "Cuantos más somos, menos tiramos: es la PEREZA social."
+  },
+  {
+    "id": "948aa858-4d17-4a7e-bfab-ce1a2f12874a",
+    "statut": "traduite",
+    "enonce": "Juzgar la frecuencia o probabilidad de un suceso según lo fácil que nos vengan ejemplos a la cabeza describe ¿qué sesgo?",
+    "reponse": "El sesgo de disponibilidad",
+    "choix": [
+      "El sesgo de disponibilidad",
+      "El sesgo de anclaje",
+      "El sesgo de representatividad",
+      "El sesgo de supervivencia"
+    ],
+    "notesParChoix": {
+      "El sesgo de anclaje": "Fiarse del primer valor o dato recibido (el ancla) para estimar, aunque no tenga nada que ver.",
+      "El sesgo de representatividad": "Juzgar una probabilidad por el parecido con un caso típico, olvidando las frecuencias reales.",
+      "El sesgo de supervivencia": "Mirar solo los casos que triunfaron (los «supervivientes») y olvidar todos los que fracasaron."
+    },
+    "explication": "Se sobrestima, por ejemplo, el riesgo de accidente de avión después de ver uno en las noticias, porque el ejemplo está muy a mano en la mente, no porque la probabilidad haya cambiado.\n\nFuente: https://fr.wikipedia.org/wiki/Heuristique_de_disponibilité",
+    "astuce": "Lo que está DISPONIBLE en tu memoria te parece frecuente: es la DISPONIBILIDAD."
+  },
+  {
+    "id": "2d319df4-2400-47f9-8629-e758494e5041",
+    "statut": "traduite",
+    "enonce": "La teoría triárquica de la inteligencia, propuesta por Robert Sternberg a mediados de los años 1980, distingue la inteligencia analítica y la creativa de un tercer tipo: ¿cuál?",
+    "reponse": "La inteligencia práctica",
+    "choix": [
+      "La inteligencia práctica",
+      "La inteligencia emocional",
+      "La inteligencia social",
+      "La inteligencia fluida"
+    ],
+    "notesParChoix": {
+      "La inteligencia emocional": "Concepto popularizado por Daniel Goleman; no es una de las tres caras de Sternberg.",
+      "La inteligencia social": "Definida por Edward Thorndike en 1920 como la capacidad de entender a los demás y actuar con acierto con ellos; no es la tercera cara de Sternberg.",
+      "La inteligencia fluida": "Concepto de Raymond Cattell (1943), que la opone a la inteligencia cristalizada."
+    },
+    "explication": "La inteligencia práctica, o contextual, permite adaptarse al entorno o cambiarlo: una maña que los test de CI, centrados en la inteligencia analítica, no miden.\n\nFuente: https://fr.wikipedia.org/wiki/Théorie_triarchique_de_l'intelligence",
+    "astuce": "La emocional es de Goleman; la fluida, de Cattell: Sternberg termina por lo concreto."
+  },
+  {
+    "id": "14deb24e-83cb-4aec-ba73-9521199c1aa1",
+    "statut": "traduite",
+    "enonce": "Que una impresión general positiva de una persona (su físico, su simpatía...) influya favorablemente en cómo juzgamos cualidades sin relación (su competencia, su honradez) se llama:",
+    "reponse": "El efecto halo",
+    "choix": [
+      "El efecto halo",
+      "El sesgo de anclaje",
+      "El sesgo de confirmación",
+      "El efecto de mera exposición"
+    ],
+    "notesParChoix": null,
+    "explication": "El efecto halo explica, por ejemplo, que a las personas consideradas atractivas se las vea estadísticamente como más competentes, sin que su aspecto permita saberlo.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_de_halo",
+    "astuce": "El HALO es la aureola de los santos: una sola cualidad ilumina a toda la persona."
+  },
+  {
+    "id": "fa518fec-3106-4732-98e1-b14aab215785",
+    "statut": "traduite",
+    "enonce": "Que dos fenómenos evolucionen juntos (estén correlacionados) no demuestra:",
+    "reponse": "Que uno cause el otro",
+    "choix": [
+      "Que uno cause el otro",
+      "Que se midieron en el mismo periodo",
+      "Que varían en el mismo sentido o en el contrario",
+      "Que existe una relación estadística entre ellos"
+    ],
+    "notesParChoix": null,
+    "explication": "Una correlación puede deberse a una causalidad, a una causalidad inversa, a una tercera causa común o al puro azar: por sí sola nunca basta para probar una relación de causa y efecto.\n\nFuente: https://fr.wikipedia.org/wiki/Corrélation_n'implique_pas_causalité",
+    "astuce": "Efecto cigüeña: más nidos, más nacimientos; y sin embargo las cigüeñas no tienen nada que ver."
+  },
+  {
+    "id": "f1deef01-3129-4baf-93b3-36af9cdb7062",
+    "statut": "traduite",
+    "enonce": "El fenómeno estadístico por el que a una medida extrema suele seguirle otra menos extrema, sin causa particular, se llama:",
+    "reponse": "La regresión a la media",
+    "choix": [
+      "La regresión a la media",
+      "La paradoja de Simpson",
+      "La ley de los pequeños números",
+      "El sesgo de selección"
+    ],
+    "notesParChoix": null,
+    "explication": "Quien saca una nota excepcionalmente alta tiene, estadísticamente, buenas opciones de sacar después una más «normal»: no porque haya estudiado menos, sino porque el extremo inicial debe mucho a la suerte.\n\nFuente: https://fr.wikipedia.org/wiki/Régression_vers_la_moyenne",
+    "astuce": "Galton, 1886: los hijos de padres muy altos lo son menos, REGRESAN hacia la media."
+  }
+]

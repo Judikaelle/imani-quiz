@@ -1,0 +1,773 @@
+[
+  {
+    "id": "8637abcc-2ebb-40c8-b1c4-e75b9bb5a995",
+    "statut": "traduite",
+    "enonce": "¿Con qué otro título, documentado desde la Antigüedad tardía, se conocen las «Metamorfosis» de Apuleyo, novela latina en once libros?",
+    "reponse": "El asno de oro",
+    "choix": [
+      "El asno de oro",
+      "El Satiricón",
+      "Dafnis y Cloe",
+      "Las Etiópicas"
+    ],
+    "notesParChoix": {
+      "El Satiricón": "Novela satírica latina atribuida a Petronio, una obra distinta.",
+      "Dafnis y Cloe": "Novela pastoril griega atribuida a Longo, un universo diferente.",
+      "Las Etiópicas": "Novela griega de aventuras atribuida a Heliodoro, un universo diferente."
+    },
+    "explication": "Su héroe, Lucio, se transforma en asno por accidente; el título «Asinus aureus» aparece en san Agustín, mientras que los manuscritos llevan «Metamorphoseon libri XI».\n\nFuente: https://fr.wikipedia.org/wiki/Métamorphoses_(Apulée)",
+    "astuce": "Dos Metamorfosis: las de Ovidio, en verso, para los dioses; las de Apuleyo, en prosa, para un asno."
+  },
+  {
+    "id": "a76d17ec-7497-4e52-b6d9-9bf390d7921e",
+    "statut": "traduite",
+    "enonce": "¿Con qué seudónimo publicó Boris Vian la novela «Escupiré sobre vuestra tumba» en 1946?",
+    "reponse": "Vernon Sullivan",
+    "choix": [
+      "Vernon Sullivan",
+      "Bison Ravi",
+      "Hugo Hachebuisson",
+      "Sally Mara"
+    ],
+    "notesParChoix": {
+      "Bison Ravi": "Anagrama de «Boris Vian» que el autor usaba para firmar otros textos.",
+      "Hugo Hachebuisson": "Otro seudónimo ocasional de Boris Vian, sin relación con esta novela.",
+      "Sally Mara": "Escritora ficticia inventada por Raymond Queneau, también supuestamente traducida, para «Siempre somos demasiado buenos con las mujeres» (1947)."
+    },
+    "explication": "Boris Vian afirmó haberse limitado a traducir esta novela negra de un autor estadounidense ficticio, Vernon Sullivan.\n\nFuente: https://fr.wikipedia.org/wiki/J'irai_cracher_sur_vos_tombes",
+    "astuce": "Bison Ravi, el anagrama; Sally Mara, la falsa irlandesa; Vernon Sullivan, el falso estadounidense."
+  },
+  {
+    "id": "a3058b26-1f07-410f-af76-7e19c99be1ce",
+    "statut": "traduite",
+    "enonce": "¿Con qué seudónimo publica Charlotte Brontë «Jane Eyre» en 1847?",
+    "reponse": "Currer Bell",
+    "choix": [
+      "Currer Bell",
+      "Ellis Bell",
+      "Acton Bell",
+      "George Eliot"
+    ],
+    "notesParChoix": {
+      "Ellis Bell": "Seudónimo de Emily Brontë, que firma así «Cumbres borrascosas».",
+      "Acton Bell": "Seudónimo de Anne Brontë, que firma así «Agnes Grey».",
+      "George Eliot": "Seudónimo de Mary Ann Evans, autora de «Middlemarch»."
+    },
+    "explication": "Sus hermanas Emily y Anne firman Ellis y Acton Bell. En 1850, Charlotte explica esos nombres ambiguos, ni claramente masculinos ni reveladores de que eran mujeres: las tres hermanas temían los prejuicios de la crítica contra las autoras.\n\nFuente: https://www.gutenberg.org/ebooks/771",
+    "astuce": "Currer lleva la C de Charlotte, como Ellis la E de Emily y Acton la A de Anne."
+  },
+  {
+    "id": "daacd32f-488e-4a6d-9ac0-67735aae32f8",
+    "statut": "traduite",
+    "enonce": "¿Cuántas cifras tiene el mayor número primo conocido, descubierto en 2024?",
+    "reponse": "Unos 41 millones",
+    "choix": [
+      "Unos 41 millones",
+      "Unos 25 millones",
+      "Unos 13 millones",
+      "Unos 100 millones"
+    ],
+    "notesParChoix": {
+      "Unos 25 millones": "Es el tamaño del récord anterior, 2^82 589 933 − 1 (24 862 048 cifras), hallado en 2018.",
+      "Unos 13 millones": "Es el tamaño de 2^43 112 609 − 1 (12 978 189 cifras), descubierto en 2008.",
+      "Unos 100 millones": "Ningún número primo conocido llega a 100 millones de cifras: el récord tiene 41 millones."
+    },
+    "explication": "Se trata de 2^136 279 841 − 1, un número de Mersenne de 41 024 320 cifras. Luke Durant lo encontró en octubre de 2024 para el proyecto GIMPS, con procesadores gráficos alquilados en la nube: por primera vez en 28 años, el récord no venía de una computadora personal.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_de_Mersenne_premier",
+    "astuce": "2^p tiene unas 0,3 × p cifras: 136 millones × 0,3 dan justo 41 millones."
+  },
+  {
+    "id": "95b78719-5516-425a-8e9c-e429881eb81a",
+    "statut": "traduite",
+    "enonce": "¿Cuánto es el 15 % de 200?",
+    "reponse": "30",
+    "choix": [
+      "30",
+      "20",
+      "15",
+      "45"
+    ],
+    "notesParChoix": null,
+    "explication": "Para calcular un porcentaje se multiplica el número por el porcentaje dividido entre 100: 200 × 0,15 = 30. De cabeza es aún más fácil: el 10 % de 200 es 20, y el 5 % la mitad, 10; en total, 30.\n\nFuente: https://fr.wikipedia.org/wiki/Pourcentage",
+    "astuce": null
+  },
+  {
+    "id": "fce9b4d3-7ab7-4edf-8744-4761144c697c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la operación matemática inversa de la suma?",
+    "reponse": "La resta",
+    "choix": [
+      "La resta",
+      "La multiplicación",
+      "La división",
+      "La potenciación"
+    ],
+    "notesParChoix": null,
+    "explication": "Restar es buscar cuánto hay que sumar: 7 − 4 = 3 porque 4 + 3 = 7. Con los números enteros, restar equivale incluso a sumar el opuesto.\n\nFuente: https://fr.wikipedia.org/wiki/Soustraction",
+    "astuce": null
+  },
+  {
+    "id": "f273965b-0724-4c42-846c-92992fb37121",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la operación matemática inversa de la multiplicación?",
+    "reponse": "La división",
+    "choix": [
+      "La división",
+      "La resta",
+      "La suma",
+      "La potenciación"
+    ],
+    "notesParChoix": null,
+    "explication": "Dividir entre un número equivale exactamente a multiplicar por su inverso: dividir entre 2 es lo mismo que multiplicar por 0,5.\n\nFuente: https://fr.wikipedia.org/wiki/Division_(math%C3%A9matiques)",
+    "astuce": null
+  },
+  {
+    "id": "61782319-b4dd-4625-a3b3-c849b95753a1",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la rama de las matemáticas que estudia las propiedades de los objetos que se conservan al deformarlos de forma continua, sin romper ni pegar?",
+    "reponse": "La topología",
+    "choix": [
+      "La topología",
+      "La geometría diferencial",
+      "El álgebra lineal",
+      "La teoría de grafos"
+    ],
+    "notesParChoix": {
+      "La geometría diferencial": "Estudia curvas y superficies con el cálculo diferencial: longitudes y curvatura, que una deformación modifica.",
+      "El álgebra lineal": "Estudia los espacios vectoriales y las aplicaciones lineales: vectores, matrices, sistemas de ecuaciones.",
+      "La teoría de grafos": "Estudia redes de vértices unidos por aristas, sin noción de deformación continua."
+    },
+    "explication": "En esta disciplina, una taza de café y una rosquilla se consideran equivalentes porque se puede deformar una en la otra de forma continua sin perforarlas ni cortarlas: cada una tiene un solo agujero.\n\nFuente: https://fr.wikipedia.org/wiki/Topologie",
+    "astuce": "Topos, el lugar: conserva el lugar y olvida las distancias; es la geometría del caucho."
+  },
+  {
+    "id": "0611625b-a1bc-4089-975b-9adb293f98ac",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la conjetura sin resolver según la cual, aplicando una y otra vez la regla «dividir entre dos si es par, multiplicar por tres y sumar uno si es impar» a cualquier entero positivo, siempre se acaba llegando a 1?",
+    "reponse": "La conjetura de Siracusa",
+    "choix": [
+      "La conjetura de Siracusa",
+      "La conjetura de Goldbach",
+      "La conjetura de los primos gemelos",
+      "El postulado de Bertrand"
+    ],
+    "notesParChoix": {
+      "La conjetura de Goldbach": "Trata de descomponer los números pares como suma de dos primos, un tema distinto.",
+      "La conjetura de los primos gemelos": "Trata de si hay infinitas parejas de primos separados por 2.",
+      "El postulado de Bertrand": "Garantiza que existe un número primo entre n y 2n; ya está demostrado."
+    },
+    "explication": "Comprobada por computadora para una enorme cantidad de valores iniciales, esta conjetura, llamada también de Collatz, sigue sin demostración general pese a su enunciado engañosamente sencillo. Debe su nombre a la universidad estadounidense de Siracusa, donde circuló el rompecabezas; sus valores suben y bajan como un granizo antes de caer hasta 1.\n\nFuente: https://fr.wikipedia.org/wiki/Conjecture_de_Syracuse",
+    "astuce": "Las otras tres hablan de números primos; solo Siracusa parte de cualquier entero."
+  },
+  {
+    "id": "44565160-c340-4712-b2c1-872861a37a53",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la constante 0,123456789101112131415..., que se obtiene escribiendo seguidos todos los números naturales tras la coma y cuya trascendencia demostró Kurt Mahler en 1937?",
+    "reponse": "La constante de Champernowne",
+    "choix": [
+      "La constante de Champernowne",
+      "La constante de Liouville",
+      "La constante de Khintchine",
+      "La constante de Apéry"
+    ],
+    "notesParChoix": {
+      "La constante de Liouville": "Se construye de otro modo: un 1 en las posiciones decimales factoriales (1, 2, 6, 24…) y ceros en las demás. Liouville la publicó en 1851, tras probar en 1844 que existen los números trascendentes.",
+      "La constante de Khintchine": "Se refiere a la media geométrica de los cocientes de una fracción continua, una construcción distinta.",
+      "La constante de Apéry": "Es el valor de la función zeta de Riemann en 3, cuya irracionalidad demostró Roger Apéry en 1978."
+    },
+    "explication": "Presentada en 1933 por D. G. Champernowne, esta constante es además «normal» en base 10: todas las secuencias de cifras de una misma longitud aparecen en ella con la misma frecuencia asintótica.\n\nFuente: https://fr.wikipedia.org/wiki/Constante_de_Champernowne",
+    "astuce": "Liouville espacia unos pocos 1; Champernowne escribe en fila todos los enteros: 1, 2, 3, 4…"
+  },
+  {
+    "id": "274ceea8-f399-45ee-9a9b-f160ca1f7d8e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la forma de escribir un número muy grande o muy pequeño como un decimal entre 1 y 10 (sin incluir el 10) multiplicado por una potencia de 10?",
+    "reponse": "La notación científica",
+    "choix": [
+      "La notación científica",
+      "La notación binaria",
+      "La notación decimal",
+      "La notación polaca"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta notación, muy usada en las ciencias, permite escribir de forma compacta cifras como la distancia entre la Tierra y el Sol o el tamaño de un átomo. Los cerca de 150 000 000 km que separan la Tierra del Sol se escriben así: 1,5 × 10⁸ km.\n\nFuente: https://fr.wikipedia.org/wiki/Notation_scientifique",
+    "astuce": null
+  },
+  {
+    "id": "f5b7b6f3-f260-427a-8023-6152a8c12072",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la representación gráfica de una función matemática en un sistema de coordenadas?",
+    "reponse": "Una curva",
+    "choix": [
+      "Una curva",
+      "Un histograma",
+      "Un diagrama",
+      "Un vector"
+    ],
+    "notesParChoix": null,
+    "explication": "Se habla de la «curva representativa» de la función: el conjunto de puntos de coordenadas (x, f(x)), que los matemáticos llaman también su gráfica.\n\nFuente: https://fr.wikipedia.org/wiki/Graphe_d'une_fonction",
+    "astuce": null
+  },
+  {
+    "id": "f6fd34a0-8691-435e-b80f-1dfeee6c0a9c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el célebre problema matemático sin resolver sobre la distribución de los ceros de una función, premiado con un millón de dólares por el Instituto Clay?",
+    "reponse": "La hipótesis de Riemann",
+    "choix": [
+      "La hipótesis de Riemann",
+      "La conjetura de Goldbach",
+      "El problema P frente a NP",
+      "La conjetura de Hodge"
+    ],
+    "notesParChoix": null,
+    "explication": "Formulada por Bernhard Riemann en 1859, afirma que todos los ceros «no triviales» de la función zeta tienen parte real igual a 1/2; demostrarla aclararía cómo se distribuyen los números primos.\n\nFuente: https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_de_Riemann",
+    "astuce": "El único enigma que está a la vez en la lista de Hilbert (1900) y en la de Clay (2000): Riemann."
+  },
+  {
+    "id": "18bf0bcf-c31d-4b38-b743-f3be358c3eda",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el grupo de matemáticos franceses, fundado en los años 1930 bajo un seudónimo colectivo, que se propuso refundar las matemáticas modernas sobre bases rigurosas y axiomáticas?",
+    "reponse": "El grupo Bourbaki",
+    "choix": [
+      "El grupo Bourbaki",
+      "La escuela de Gotinga",
+      "El Círculo de Viena",
+      "El Instituto Henri Poincaré"
+    ],
+    "notesParChoix": null,
+    "explication": "El nombre «Nicolas Bourbaki» es un seudónimo colectivo elegido por sus fundadores en alusión a un general francés del siglo XIX sin relación real con las matemáticas. Viene de una broma: en 1923, en la École Normale, un estudiante disfrazado de sabio barbudo había demostrado un falso «teorema de Bourbaki».\n\nFuente: https://fr.wikipedia.org/wiki/Nicolas_Bourbaki",
+    "astuce": null
+  },
+  {
+    "id": "3c9b8dfb-832d-4138-9b9e-043693bfb829",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la paradoja estadística en la que una tendencia observada por separado en varios grupos de datos se invierte al juntarlos en un solo conjunto?",
+    "reponse": "La paradoja de Simpson",
+    "choix": [
+      "La paradoja de Simpson",
+      "La paradoja de Monty Hall",
+      "La paradoja del cumpleaños",
+      "La paradoja de Braess"
+    ],
+    "notesParChoix": {
+      "La paradoja de Monty Hall": "Trata de la mejor estrategia al elegir una puerta, un tema totalmente distinto.",
+      "La paradoja del cumpleaños": "Trata de la probabilidad de que en un grupo se repita una fecha de cumpleaños.",
+      "La paradoja de Braess": "Describe cómo añadir una carretera a una red puede, paradójicamente, aumentar el tiempo total de viaje."
+    },
+    "explication": "Un ejemplo clásico son dos tratamientos contra los cálculos renales: uno puede ser mejor tanto para los cálculos pequeños como para los grandes por separado, pero peor al juntar los datos, por una variable oculta (aquí, el tamaño de los cálculos: se había aplicado sobre todo a los grandes, más difíciles de tratar).\n\nFuente: https://fr.wikipedia.org/wiki/Paradoxe_de_Simpson",
+    "astuce": "Berkeley, 1973: en el total parecían favorecidos los hombres, pero no por departamento: Simpson."
+  },
+  {
+    "id": "850db970-03ae-4857-8999-073f1fda3ed1",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el procedimiento, publicado en 1872, que construye rigurosamente los números reales separando los racionales en dos conjuntos en el punto del valor buscado?",
+    "reponse": "Una cortadura de Dedekind",
+    "choix": [
+      "Una cortadura de Dedekind",
+      "Una sucesión de Cauchy",
+      "Un conjunto de Cantor",
+      "Un número de Liouville"
+    ],
+    "notesParChoix": {
+      "Una sucesión de Cauchy": "Otro método (equivalente) para construir los reales, de Méray (1869) y Cantor (expuesto en 1872), basado en la convergencia de sucesiones y no en una partición.",
+      "Un conjunto de Cantor": "Es un fractal que se construye quitando una y otra vez el tercio central de un segmento, un tema distinto.",
+      "Un número de Liouville": "Número real trascendente muy bien aproximado por racionales (Liouville, 1844): un tipo de número, no una construcción de los reales."
+    },
+    "explication": "Por ejemplo, la cortadura que representa √2 separa los racionales positivos cuyo cuadrado supera 2 de todos los demás, y así llena los «huecos» que dejan los racionales por sí solos.\n\nFuente: https://fr.wikipedia.org/wiki/Coupure_de_Dedekind",
+    "astuce": "1872, dos recetas para los reales: Cantor con sucesiones de Cauchy, Dedekind CORTANDO racionales."
+  },
+  {
+    "id": "c902f34d-cecd-4f49-9996-a9674a45ea47",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el resultado contraintuitivo según el cual, en un grupo de al menos 23 personas, hay más de una probabilidad entre dos de que dos de ellas cumplan años el mismo día?",
+    "reponse": "La paradoja del cumpleaños",
+    "choix": [
+      "La paradoja del cumpleaños",
+      "La paradoja de Monty Hall",
+      "La paradoja de Simpson",
+      "La paradoja de Zenón"
+    ],
+    "notesParChoix": null,
+    "explication": "Sorprende porque no se trata de la probabilidad de compartir una fecha concreta, sino de cualquier coincidencia entre todas las parejas posibles del grupo, muchas más de las que uno imagina.\n\nFuente: https://fr.wikipedia.org/wiki/Paradoxe_des_anniversaires",
+    "astuce": "Once contra once más el árbitro: 23, y ya hay una de dos de que alguien comparta cumpleaños."
+  },
+  {
+    "id": "b2eb0cd0-fe26-4248-b956-94f91e3a54dc",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el sistema de numeración que usa solo dos cifras, 0 y 1, y que es la base del funcionamiento de las computadoras?",
+    "reponse": "El sistema binario",
+    "choix": [
+      "El sistema binario",
+      "El sistema decimal",
+      "El sistema hexadecimal",
+      "El sistema octal"
+    ],
+    "notesParChoix": null,
+    "explication": "Cada cifra binaria, o «bit», corresponde a un estado eléctrico simple (hay corriente o no la hay), y por eso es el lenguaje natural de los circuitos electrónicos.\n\nFuente: https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire",
+    "astuce": "BInario, del latín bini, «de dos en dos»: dos cifras, como las dos ruedas de una BIcicleta."
+  },
+  {
+    "id": "16a41880-5a79-467c-a9fa-642285b547e3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el teorema que afirma que todo entero mayor que 1 se descompone de forma única en un producto de números primos?",
+    "reponse": "El teorema fundamental de la aritmética",
+    "choix": [
+      "El teorema fundamental de la aritmética",
+      "El pequeño teorema de Fermat",
+      "El teorema de Gödel",
+      "El teorema de Bézout"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta descomposición es única, pero hallarla es larguísimo cuando el número es el producto de dos primos muy grandes: en esa dificultad se basa la seguridad del cifrado RSA.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_fondamental_de_l%27arithm%C3%A9tique",
+    "astuce": "Los primos son los CIMIENTOS de cada entero: por eso es el teorema FUNDAMENTAL."
+  },
+  {
+    "id": "bc006bf4-8f6b-4089-9c8d-7cbeda33185f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el teorema, demostrado por el británico Andrew Wiles en 1994 tras más de 350 años de búsqueda, que dice que x^n + y^n = z^n no tiene ninguna solución entera positiva para n mayor que 2?",
+    "reponse": "El último teorema de Fermat",
+    "choix": [
+      "El último teorema de Fermat",
+      "El teorema de Gödel",
+      "La conjetura de Poincaré",
+      "El teorema de los cuatro colores"
+    ],
+    "notesParChoix": null,
+    "explication": "Pierre de Fermat anotó en el margen de su ejemplar de la «Aritmética» de Diofanto que había hallado una demostración «verdaderamente maravillosa que este margen es demasiado estrecho para contener», una prueba nunca encontrada: la mayoría de los matemáticos cree que se equivocaba.\n\nFuente: https://fr.wikipedia.org/wiki/Dernier_th%C3%A9or%C3%A8me_de_Fermat",
+    "astuce": "El ÚLTIMO de los enunciados de Fermat que quedaba sin prueba: de ahí «último teorema»."
+  },
+  {
+    "id": "5be48bc1-63a0-4611-9996-3fc6aad8c25d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el triángulo que forman los coeficientes binomiales apilados en filas sucesivas, al que un matemático del siglo XVII dedicó todo un tratado?",
+    "reponse": "El triángulo de Pascal",
+    "choix": [
+      "El triángulo de Pascal",
+      "El triángulo de Sierpiński",
+      "El triángulo armónico de Leibniz",
+      "El triángulo de Floyd"
+    ],
+    "notesParChoix": {
+      "El triángulo de Sierpiński": "Fractal descrito por Wacław Sierpiński en 1915; aparece al colorear los números impares del triángulo de Pascal.",
+      "El triángulo armónico de Leibniz": "Tabla de fracciones unitarias en la que cada término es la suma de los dos que tiene debajo: un primo del triángulo de Pascal, no los coeficientes binomiales.",
+      "El triángulo de Floyd": "Los enteros 1, 2, 3… ordenados fila por fila, con el nombre del informático Robert Floyd: un ejercicio de programación, no coeficientes binomiales."
+    },
+    "explication": "Cada número es la suma de los dos que tiene justo encima. Blaise Pascal le dedica su «Tratado del triángulo aritmético» (1654), pero matemáticos chinos y persas ya conocían la estructura mucho antes; en Italia se le llama triángulo de Tartaglia.\n\nFuente: https://fr.wikipedia.org/wiki/Triangle_de_Pascal",
+    "astuce": null
+  },
+  {
+    "id": "a2830b01-3eaa-4fff-b06e-83a7987fe329",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los números 1, 3, 6, 10, 15…, que se obtienen apilando filas de 1, 2, 3, 4, 5… puntos?",
+    "reponse": "Los números triangulares",
+    "choix": [
+      "Los números triangulares",
+      "Los números pentagonales",
+      "Los cuadrados perfectos",
+      "Los números primos"
+    ],
+    "notesParChoix": {
+      "Los números pentagonales": "Corresponden a puntos apilados en forma de pentágono, una construcción distinta.",
+      "Los cuadrados perfectos": "Corresponden a puntos dispuestos en cuadrado, como 1, 4, 9, 16.",
+      "Los números primos": "No tienen relación con ninguna disposición geométrica de puntos."
+    },
+    "explication": "Esas filas dibujan un triángulo, de ahí su nombre; el n-ésimo vale n(n+1)/2, es decir, la suma de los enteros de 1 a n.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_triangulaire",
+    "astuce": "En el billar americano, las 15 bolas se colocan en TRIÁNGULO: 15 es un número TRIANGULAR."
+  },
+  {
+    "id": "976c62d7-46bf-476f-870c-bbc6c5917592",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los números de la forma 2^(2^n) + 1, de los que hoy solo se sabe que son primos los cinco primeros (n = 0 a 4), aunque el matemático que les da nombre creía que todos lo eran?",
+    "reponse": "Los números de Fermat",
+    "choix": [
+      "Los números de Fermat",
+      "Los números de Mersenne",
+      "Los números de Carmichael",
+      "Los números de Sophie Germain"
+    ],
+    "notesParChoix": {
+      "Los números de Mersenne": "Son de la forma 2^p−1, una construcción distinta.",
+      "Los números de Carmichael": "Son números compuestos que se comportan como primos ante el pequeño teorema de Fermat.",
+      "Los números de Sophie Germain": "Son números primos p tales que 2p+1 también es primo."
+    },
+    "explication": "Fermat conjeturaba erróneamente que todos estos números eran primos; Euler demostró ya en 1732 que el sexto (n=5) no lo era, al factorizarlo.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_de_Fermat",
+    "astuce": "Mersenne es Menos uno (2^p − 1); el «más uno» de 2^(2^n) + 1 es de Fermat."
+  },
+  {
+    "id": "c4d3178f-f1c5-4838-b8ca-8069c7e9019a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los números figurados de la sucesión 1, 5, 12, 22, 35, 51…?",
+    "reponse": "Los números pentagonales",
+    "choix": [
+      "Los números pentagonales",
+      "Los números triangulares",
+      "Los números hexagonales",
+      "Los números de Catalan"
+    ],
+    "notesParChoix": {
+      "Los números triangulares": "Corresponden a puntos apilados en triángulo, una figura de tres lados.",
+      "Los números hexagonales": "Corresponden a puntos apilados en hexágono, una figura de seis lados.",
+      "Los números de Catalan": "Cuentan objetos combinatorios como las formas de poner paréntesis, sin relación con apilamientos geométricos."
+    },
+    "explication": "El n-ésimo vale n(3n − 1)/2: se pasa de uno al siguiente añadiendo 4, 7, 10… puntos, en figuras de cinco lados encajadas que comparten un vértice. Euler vuelve a encontrarlos en su teorema de los números pentagonales, sobre las particiones de enteros.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_pentagonal",
+    "astuce": "1 y luego 5: los 5 vértices de la figura; PENTA, «cinco» en griego, y de ahí PENTAgonales."
+  },
+  {
+    "id": "e146ca9c-96d2-42b0-bab9-db835a9baf05",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los números primos de la forma 2^p − 1, donde p también es primo?",
+    "reponse": "Los primos de Mersenne",
+    "choix": [
+      "Los primos de Mersenne",
+      "Los primos de Fermat",
+      "Los primos gemelos",
+      "Los primos de Sophie Germain"
+    ],
+    "notesParChoix": {
+      "Los primos de Fermat": "Son de la forma 2^(2^n)+1; solo se conocen cinco primos (F0 a F4).",
+      "Los primos gemelos": "Son parejas de números primos separados por 2, no una forma algebraica concreta.",
+      "Los primos de Sophie Germain": "Son números primos p tales que 2p+1 también es primo."
+    },
+    "explication": "Llevan el nombre del monje y matemático francés Marin Mersenne (siglo XVII). Tienen su propia prueba rápida de primalidad: por eso el proyecto colaborativo GIMPS los persigue.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_de_Mersenne_premier",
+    "astuce": "M de MERSENNE, M de MENOS: sus números valen 2^p − 1."
+  },
+  {
+    "id": "655d3232-010e-4fc3-8647-bc0d672f59e0",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un ángulo que mide estrictamente menos de 90°?",
+    "reponse": "Un ángulo agudo",
+    "choix": [
+      "Un ángulo agudo",
+      "Un ángulo obtuso",
+      "Un ángulo recto",
+      "Un ángulo cóncavo"
+    ],
+    "notesParChoix": {
+      "Un ángulo obtuso": "Mide entre 90° y 180°.",
+      "Un ángulo recto": "Mide exactamente 90°: sus lados son perpendiculares.",
+      "Un ángulo cóncavo": "Es mayor que un ángulo llano, es decir, supera los 180°."
+    },
+    "explication": "Los tres ángulos de un triángulo equilátero, de 60° cada uno, son por tanto todos agudos.\n\nFuente: https://fr.wikipedia.org/wiki/Angle_aigu",
+    "astuce": "AGUDO quiere decir puntiagudo: el ángulo agudo acaba en punta, por debajo de los 90°."
+  },
+  {
+    "id": "0c0cd0b1-6c32-4da0-9da8-8bf6b5d0c706",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un ángulo que mide más de 90° pero menos de 180°?",
+    "reponse": "Un ángulo obtuso",
+    "choix": [
+      "Un ángulo obtuso",
+      "Un ángulo agudo",
+      "Un ángulo recto",
+      "Un ángulo llano"
+    ],
+    "notesParChoix": null,
+    "explication": "Un ángulo de exactamente 180° se llama ángulo llano y forma una línea recta.\n\nFuente: https://fr.wikipedia.org/wiki/Angle_obtus",
+    "astuce": "Obtuso, del latín obtusus, «romo»: pasados los 90°, el ángulo se abre y ya no pincha."
+  },
+  {
+    "id": "f1021bbf-d6f4-4346-b29f-bf6c5d7b3073",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un ángulo que mide exactamente 90 grados?",
+    "reponse": "Un ángulo recto",
+    "choix": [
+      "Un ángulo recto",
+      "Un ángulo agudo",
+      "Un ángulo obtuso",
+      "Un ángulo llano"
+    ],
+    "notesParChoix": null,
+    "explication": "Es un cuarto de vuelta, la mitad de un ángulo llano: sus dos lados son perpendiculares y se marca con un cuadradito en el vértice.\n\nFuente: https://fr.wikipedia.org/wiki/Angle_droit",
+    "astuce": "Ángulo RECTO, del latín rectus, «derecho»: un poste bien derecho, RECTO, forma 90° con el suelo."
+  },
+  {
+    "id": "52f6b8e8-9f32-422c-afc5-5d00ef9fb1ce",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un entero cuya suma de divisores propios supera al propio número, como 12 (1 + 2 + 3 + 4 + 6 = 16)?",
+    "reponse": "Un número abundante",
+    "choix": [
+      "Un número abundante",
+      "Un número deficiente",
+      "Un número perfecto",
+      "Un número primo"
+    ],
+    "notesParChoix": {
+      "Un número deficiente": "Es al contrario: la suma de sus divisores propios es menor que el número.",
+      "Un número perfecto": "La suma de sus divisores propios es exactamente igual al número, como en 6 o 28.",
+      "Un número primo": "Solo tiene dos divisores (1 y él mismo), así que la suma de divisores propios es siempre 1: nunca abundante."
+    },
+    "explication": "12 es el menor número abundante. En cambio, en un número deficiente la suma de divisores propios es menor que él, y en un número perfecto es exactamente igual.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_abondant",
+    "astuce": "ABUNDANTE, como la abundancia: los divisores desbordan y su suma supera al número."
+  },
+  {
+    "id": "a1e84daa-53e8-469c-8cc6-ff9b2b93789f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un entero por el que otro se puede repartir exactamente, sin resto, como 4 en el caso de 12?",
+    "reponse": "Un divisor",
+    "choix": [
+      "Un divisor",
+      "Un múltiplo",
+      "Un factor primo",
+      "Un exponente"
+    ],
+    "notesParChoix": {
+      "Un múltiplo": "Es el otro sentido de la relación: 12 es múltiplo de 4, porque 12 = 4 × 3.",
+      "Un factor primo": "Divisor que además es primo, como 2 o 3 en el caso de 12; 4 no es primo.",
+      "Un exponente": "Indica cuántas veces se multiplica un número por sí mismo, como el 3 de 2³."
+    },
+    "explication": "La relación se lee en los dos sentidos: si d divide a n, entonces n es múltiplo de d. Los divisores de 10, por ejemplo, son 1, 2, 5 y 10.\n\nFuente: https://fr.wikipedia.org/wiki/Diviseur",
+    "astuce": "Un divisor nunca supera al número; los múltiplos parten de él y suben sin fin."
+  },
+  {
+    "id": "a43c3085-88d2-40e0-bbaf-fd9c44ce0e15",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un número entero mayor que 1 que solo es divisible entre 1 y entre sí mismo?",
+    "reponse": "Un número primo",
+    "choix": [
+      "Un número primo",
+      "Un número par",
+      "Un número compuesto",
+      "Un número racional"
+    ],
+    "notesParChoix": {
+      "Un número par": "Múltiplo de 2: aparte del 2, ningún número primo es par.",
+      "Un número compuesto": "Es lo contrario: producto de dos enteros mayores que 1, tiene al menos tres divisores, como 4 o 12.",
+      "Un número racional": "Cociente de dos enteros: todo entero es racional, la palabra no dice nada de sus divisores."
+    },
+    "explication": "Hay infinitos números primos, como demostró ya Euclides en la Antigüedad; siguen en el centro de la criptografía moderna, por ejemplo para proteger las operaciones bancarias por internet.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_premier",
+    "astuce": "Un compuesto se fabrica multiplicando; un primo es un ladrillo que no se puede fabricar así."
+  },
+  {
+    "id": "aa729a65-925d-4e40-8b29-920048974c8a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un número igual a la suma de todos sus divisores propios, como 6 (1+2+3) o 28?",
+    "reponse": "Un número perfecto",
+    "choix": [
+      "Un número perfecto",
+      "Un número primo",
+      "Un número triangular",
+      "Un número amigo"
+    ],
+    "notesParChoix": {
+      "Un número primo": "Solo es divisible entre 1 y él mismo: la suma de sus divisores propios siempre vale 1.",
+      "Un número triangular": "6 y 28 también lo son (1+2+3 y 1+2+…+7), pero ese nombre viene de sumar enteros consecutivos, no divisores.",
+      "Un número amigo": "Se dice de una pareja en la que cada uno es la suma de los divisores propios del otro, como 220 y 284."
+    },
+    "explication": "Estos números ya fascinaban a los matemáticos griegos de la Antigüedad; hoy solo se conocen unos cincuenta, todos pares, y si existe un número perfecto impar sigue siendo un problema sin resolver.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_parfait",
+    "astuce": "Si le sobran divisores, es abundante; si le faltan, deficiente; si da justo: PERFECTO."
+  },
+  {
+    "id": "e30ee5ee-3365-4014-8155-6483933c3be8",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un número que se lee igual de izquierda a derecha que de derecha a izquierda, como 121 o 12321?",
+    "reponse": "Un número capicúa",
+    "choix": [
+      "Un número capicúa",
+      "Un número primo",
+      "Un número perfecto",
+      "Un número triangular"
+    ],
+    "notesParChoix": null,
+    "explication": "También se le llama palíndromo, término tomado de la literatura («radar» u «oso» son palabras palíndromas) que vale tanto para números como para series de letras.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_palindrome",
+    "astuce": "CAPICÚA viene del catalán cap i cua, «cabeza y cola»: se lee igual desde los dos extremos."
+  },
+  {
+    "id": "0323d09e-6fe3-4864-b83e-f66832edf863",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un número real que no se puede escribir como fracción de dos enteros, como pi o la raíz de 2?",
+    "reponse": "Un número irracional",
+    "choix": [
+      "Un número irracional",
+      "Un número imaginario",
+      "Un número negativo",
+      "Un número decimal"
+    ],
+    "notesParChoix": null,
+    "explication": "Según la leyenda, descubrir que la raíz de 2 es irracional conmocionó a la escuela pitagórica de la antigua Grecia, convencida de que todo número podía expresarse como una razón entre enteros.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_irrationnel",
+    "astuce": "IRRACIONAL = sin RAZÓN posible (sin fracción a/b): π y √2 se niegan a ordenarse."
+  },
+  {
+    "id": "50b08d1f-4459-49b9-9fd1-add082640d13",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un número igual al producto de un entero por sí mismo, como 1, 4, 9 o 16?",
+    "reponse": "Un cuadrado perfecto",
+    "choix": [
+      "Un cuadrado perfecto",
+      "Un número primo",
+      "Un número triangular",
+      "Un número cúbico"
+    ],
+    "notesParChoix": {
+      "Un número primo": "Entero que tiene exactamente dos divisores, 1 y él mismo, como 2, 3, 5 o 7: ni 1, ni 4, 9 o 16 lo son.",
+      "Un número triangular": "Número de puntos que se pueden ordenar en triángulo: 1, 3, 6, 10, 15…; 4, 9 y 16 no lo son.",
+      "Un número cúbico": "Cubo de un entero, como 1, 8, 27 o 64: 4, 9 y 16 no lo son."
+    },
+    "explication": "En geometría, esa cantidad de puntos se puede ordenar en un cuadrado: 16 puntos forman 4 filas de 4.\n\nFuente: https://fr.wikipedia.org/wiki/Carr%C3%A9_parfait",
+    "astuce": "Multiplicar un entero por sí mismo es elevarlo al CUADRADO: 1, 4, 9 y 16 son CUADRADOS perfectos."
+  },
+  {
+    "id": "e9e288c0-d3c0-49d7-b5ad-12a979301cae",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un polígono que tiene todos los lados y todos los ángulos iguales?",
+    "reponse": "Un polígono regular",
+    "choix": [
+      "Un polígono regular",
+      "Un polígono convexo",
+      "Un polígono cóncavo",
+      "Un polígono irregular"
+    ],
+    "notesParChoix": null,
+    "explication": "El triángulo equilátero y el cuadrado son los ejemplos más sencillos de polígonos regulares, de tres y cuatro lados.\n\nFuente: https://fr.wikipedia.org/wiki/Polygone_r%C3%A9gulier",
+    "astuce": "REGULAR viene de regula, la regla: lados y ángulos están cortados con el mismo patrón."
+  },
+  {
+    "id": "dfe5d963-8406-4601-8441-f5db57504d68",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un sólido de cuatro caras triangulares, como una pirámide de base triangular?",
+    "reponse": "Un tetraedro",
+    "choix": [
+      "Un tetraedro",
+      "Un octaedro",
+      "Un icosaedro",
+      "Un dodecaedro"
+    ],
+    "notesParChoix": null,
+    "explication": "Tiene 4 vértices y 6 aristas; si es regular, con cuatro triángulos equiláteros, es uno de los cinco sólidos platónicos. Construido con barras rígidas, no se puede deformar.\n\nFuente: https://fr.wikipedia.org/wiki/T%C3%A9tra%C3%A8dre",
+    "astuce": "TETRA es «cuatro» en griego: cuatro caras, un TETRAedro."
+  },
+  {
+    "id": "ecd118ce-aed9-46b4-81c4-79430b3748d2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un triángulo en el que uno de los tres ángulos mide exactamente 90°?",
+    "reponse": "Un triángulo rectángulo",
+    "choix": [
+      "Un triángulo rectángulo",
+      "Un triángulo obtusángulo",
+      "Un triángulo acutángulo",
+      "Un triángulo isósceles"
+    ],
+    "notesParChoix": null,
+    "explication": "Un triángulo rectángulo es la mitad de un rectángulo cortado por su diagonal: su área es la mitad del producto de los dos lados del ángulo recto.\n\nFuente: https://fr.wikipedia.org/wiki/Triangle_rectangle",
+    "astuce": "RECTángulo, del latín rectus, «recto», y angulus, «ángulo»: el triángulo con un ángulo RECTO."
+  },
+  {
+    "id": "9081a834-f0a7-43b9-bb1d-61cf0ad3608a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un triángulo cuyos tres lados tienen longitudes todas distintas?",
+    "reponse": "Un triángulo escaleno",
+    "choix": [
+      "Un triángulo escaleno",
+      "Un triángulo isósceles",
+      "Un triángulo equilátero",
+      "Un triángulo rectángulo"
+    ],
+    "notesParChoix": {
+      "Un triángulo isósceles": "Tiene al menos dos lados de la misma longitud.",
+      "Un triángulo equilátero": "Sus tres lados miden lo mismo y sus tres ángulos miden 60°.",
+      "Un triángulo rectángulo": "Se define por un ángulo recto, no por sus lados: de hecho puede ser escaleno, como el triángulo 3-4-5."
+    },
+    "explication": "Sus tres ángulos también son todos distintos entre sí, a diferencia del triángulo isósceles, que tiene al menos dos iguales.\n\nFuente: https://fr.wikipedia.org/wiki/Triangle_scal%C3%A8ne",
+    "astuce": "ESCALENO viene del griego skalēnós, «cojo»: un triángulo que cojea, sin dos lados iguales."
+  },
+  {
+    "id": "cc1ae84c-1c81-43fa-b8f7-155bb2fc02c8",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un triángulo cuyos tres lados miden lo mismo?",
+    "reponse": "Equilátero",
+    "choix": [
+      "Equilátero",
+      "Isósceles",
+      "Escaleno",
+      "Rectángulo"
+    ],
+    "notesParChoix": null,
+    "explication": "Un triángulo equilátero tiene además sus tres ángulos iguales, de exactamente 60 grados cada uno; es un caso particular del triángulo isósceles, que tiene al menos dos lados iguales.\n\nFuente: https://fr.wikipedia.org/wiki/Triangle_%C3%A9quilat%C3%A9ral",
+    "astuce": "EQUI-, igual, y LÁTERO, de lado: equilátero, el triángulo de lados iguales."
+  },
+  {
+    "id": "bfbec923-f928-4a18-a7b7-ac11514cc5c6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una figura geométrica de cinco lados?",
+    "reponse": "Un pentágono",
+    "choix": [
+      "Un pentágono",
+      "Un hexágono",
+      "Un octógono",
+      "Un heptágono"
+    ],
+    "notesParChoix": null,
+    "explication": "La palabra viene del griego pénte, «cinco», y gōnía, «ángulo»: cinco ángulos y, por tanto, cinco lados. El hexágono tiene seis, el heptágono siete y el octógono ocho.\n\nFuente: https://fr.wikipedia.org/wiki/Pentagone",
+    "astuce": "La sede de la Defensa estadounidense tiene cinco lados: es el PENTÁGONO."
+  },
+  {
+    "id": "05ab3756-2966-4171-8738-4b6ecd348079",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un cuerpo geométrico de tres dimensiones cuyas caras son todas polígonos planos?",
+    "reponse": "Un poliedro",
+    "choix": [
+      "Un poliedro",
+      "Un polígono",
+      "Una esfera",
+      "Un cilindro"
+    ],
+    "notesParChoix": null,
+    "explication": "Los cinco sólidos platónicos (tetraedro, cubo, octaedro, dodecaedro, icosaedro) son los únicos poliedros regulares convexos posibles en el espacio euclídeo de tres dimensiones.\n\nFuente: https://fr.wikipedia.org/wiki/Poly%C3%A8dre",
+    "astuce": "Acaba en -EDRO, es un cuerpo: tetraedro, poliedro. Acaba en -GONO, es plano: polígono."
+  },
+  {
+    "id": "7cb768be-5810-4e3a-a9c8-0e374ed48ae2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una figura de seis lados, la forma característica de las celdas de un panal de abejas?",
+    "reponse": "Un hexágono",
+    "choix": [
+      "Un hexágono",
+      "Un pentágono",
+      "Un octógono",
+      "Un rombo"
+    ],
+    "notesParChoix": {
+      "Un pentágono": "Solo tiene cinco lados: penta significa «cinco» en griego.",
+      "Un octógono": "Tiene ocho lados, como una señal de stop.",
+      "Un rombo": "Tiene cuatro lados de la misma longitud."
+    },
+    "explication": "Esta forma permite a las abejas cubrir una superficie sin dejar huecos, con la menor cantidad de cera para un mismo espacio de almacenamiento: una propiedad que ya comentó Pappus en la Antigüedad y que Thomas Hales demostró en 1999 (la «conjetura del panal»).\n\nFuente: https://fr.wikipedia.org/wiki/Hexagone",
+    "astuce": "HEXÁgono: del griego hex, «seis», y gōnía, «ángulo»; seis ángulos, o sea, seis lados."
+  },
+  {
+    "id": "84e3674e-f587-4257-bce8-bc99a4f45a67",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una fracción cuyo numerador es mayor que el denominador?",
+    "reponse": "Una fracción impropia",
+    "choix": [
+      "Una fracción impropia",
+      "Una fracción propia",
+      "Una fracción irreducible",
+      "Una fracción decimal"
+    ],
+    "notesParChoix": {
+      "Una fracción propia": "Es lo contrario: un numerador menor que el denominador, como 2/3, de valor inferior a 1.",
+      "Una fracción irreducible": "Fracción que ya no se puede simplificar, porque numerador y denominador no tienen divisores comunes, valga lo que valga.",
+      "Una fracción decimal": "Fracción cuyo denominador es una potencia de 10, como 27/100."
+    },
+    "explication": "Una fracción impropia, como 7/3, representa un valor mayor que 1 y se puede reescribir como un número entero más una fracción propia: aquí, 2 y 1/3.\n\nFuente: https://fr.wikipedia.org/wiki/Fraction_(math%C3%A9matiques)",
+    "astuce": "Fracción viene de romper: un trozo. Si es mayor que el todo, como 7/3, no es un trozo PROPIO."
+  },
+  {
+    "id": "3f0f30bb-1fa2-43bd-9a75-c03d2e4c94a0",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una matriz cuadrada cuyos elementos son todos nulos, salvo quizá los que van de la esquina superior izquierda a la inferior derecha?",
+    "reponse": "Una matriz diagonal",
+    "choix": [
+      "Una matriz diagonal",
+      "Una matriz identidad",
+      "Una matriz simétrica",
+      "Una matriz invertible"
+    ],
+    "notesParChoix": {
+      "Una matriz identidad": "Caso particular de matriz diagonal, con todos los términos de la diagonal iguales a 1: no es el nombre de toda la familia.",
+      "Una matriz simétrica": "Matriz igual a su traspuesta: toda matriz diagonal lo es, pero una simétrica puede tener términos no nulos fuera de la diagonal.",
+      "Una matriz invertible": "Una matriz diagonal solo es invertible si ningún término de la diagonal es nulo: no es eso lo que le da nombre."
+    },
+    "explication": "Solo los términos de su diagonal principal pueden ser distintos de cero; cuando todos valen 1, se habla más precisamente de matriz identidad, el elemento neutro del producto de matrices.\n\nFuente: https://fr.wikipedia.org/wiki/Matrice_diagonale",
+    "astuce": null
+  }
+]

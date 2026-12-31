@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Essai } from "@/components/accueil/essai";
 import { EtapeDArrivee } from "@/components/arrivee/etape-d-arrivee";
 import { DuelStage } from "@/components/quiz/duel-stage";
+import { LANGUES, NOMS_DES_LANGUES } from "@/lib/i18n/langues";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { plafondDe } from "@/lib/multi/regles";
 import { adresseEn, ADRESSE_DU_SITE, alternatesDe } from "@/lib/seo/public";
@@ -11,7 +12,7 @@ import { adresseEn, ADRESSE_DU_SITE, alternatesDe } from "@/lib/seo/public";
  * L'accueil public : ce que voit qui arrive sur `/` sans compte, et ce que
  * lisent les moteurs de recherche et les IA (audit du 8 décembre 2026).
  *
- * Le proxy le sert derrière `/` et `/en` (lib/seo/public.ts) : cette adresse
+ * Le proxy le sert derrière `/`, `/en` et `/es` (lib/seo/public.ts) : cette adresse
  * elle-même ne se visite pas. Il vit hors du groupe (menu), donc sans la
  * musique du menu — on ne fait pas jouer un morceau à qui découvre le jeu.
  */
@@ -30,7 +31,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AccueilPublic() {
   const [t, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
   const a = t.accueil;
-  const autre = langue === "fr" ? "en" : "fr";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "VideoGame",
@@ -38,7 +38,7 @@ export default async function AccueilPublic() {
     url: `${ADRESSE_DU_SITE}${adresseEn("/", langue)}`,
     description: t.meta.description,
     image: `${ADRESSE_DU_SITE}/opengraph-image`,
-    inLanguage: ["fr", "en"],
+    inLanguage: LANGUES,
     genre: ["Quiz", "Trivia"],
     gamePlatform: "Web browser",
     applicationCategory: "GameApplication",
@@ -81,9 +81,11 @@ export default async function AccueilPublic() {
             </Link>
             {/* Un lien et non un Link : changer de langue recharge la page, pour
                 que la racine — `lang`, le dictionnaire — suive. */}
-            <a href={adresseEn("/", autre)} hrefLang={autre} lang={autre} className="text-sm font-bold text-muted-foreground underline">
-              {a.autreLangue}
-            </a>
+            {LANGUES.filter((l) => l !== langue).map((l) => (
+              <a key={l} href={adresseEn("/", l)} hrefLang={l} lang={l} className="text-sm font-bold text-muted-foreground underline">
+                {NOMS_DES_LANGUES[l]}
+              </a>
+            ))}
           </div>
         </header>
         <Essai />

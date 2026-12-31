@@ -142,6 +142,31 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.8.0",
+    date: "2026-12-31",
+    heure: "21:50",
+    pousseur: "Pierre",
+    title: "Imani Quiz parle espagnol",
+    titleEn: "Imani Quiz speaks Spanish",
+    entries: [
+      {
+        kind: "ajout",
+        text: "**Tout le jeu en espagnol** : l'interface, le tuto, les mentions légales, et les 3 236 questions avec leur explication et leur astuce. Le drapeau en bas à gauche le choisit, les pages publiques vivent sous `/es`, et un navigateur hispanophone y arrive seul.",
+        en: "**The whole game in Spanish**: the interface, the tutorial, the legal notice, and all 3,236 questions with their explanation and memory hint. Pick it with the flag at the bottom left; a Spanish-language browser lands there on its own.",
+      },
+      {
+        kind: "correctif",
+        text: "**Entraînement, sur téléphone** : le titre et sa phrase tiennent dans leur cadre, au lieu d'être coupés sur les côtés.",
+        en: "**Practice, on phones**: the title and its line fit inside their frame instead of being cut off at the sides.",
+      },
+      {
+        kind: "changement",
+        text: "**Une question nouvelle demande aussi sa traduction espagnole** : `traductions.es`, à côté de `traductions.en`, faute de quoi le lot n'écrit rien. La garde épicène lit l'espagnol, et les lots de `lib/corpus/traductions/es/` se vérifient comme les anglais.",
+        coulisses: true,
+      },
+    ],
+  },
+  {
     version: "1.7.1",
     date: "2026-12-31",
     heure: "21:28",

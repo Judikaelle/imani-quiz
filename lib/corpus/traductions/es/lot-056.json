@@ -1,0 +1,797 @@
+[
+  {
+    "id": "94977145-030f-4060-893b-74cf310f2cd5",
+    "statut": "traduite",
+    "enonce": "¿Qué lógico y científico estadounidense, considerado el fundador del pragmatismo, formula en artículos de 1878-1879 la «máxima pragmática», según la cual aclarar un concepto es enumerar sus efectos prácticos concebibles?",
+    "reponse": "Charles Sanders Peirce",
+    "choix": [
+      "Charles Sanders Peirce",
+      "William James",
+      "John Dewey",
+      "Josiah Royce"
+    ],
+    "notesParChoix": {
+      "William James": "Populariza el pragmatismo a partir de 1898, atribuyendo él mismo el origen del término a Peirce.",
+      "John Dewey": "Pragmatista de la generación siguiente, que fue alumno de Peirce en lógica en la universidad Johns Hopkins.",
+      "Josiah Royce": "Filósofo estadounidense idealista, al que se suele situar en el idealismo absoluto."
+    },
+    "explication": "Peirce enuncia su máxima en 1878 en «How to Make Our Ideas Clear»; William James, que populariza el pragmatismo en 1898, le atribuye su origen. En 1905, Peirce rebautiza su doctrina como «pragmaticismo» para distanciarse de James y los demás pragmatistas.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_Sanders_Peirce ; https://plato.stanford.edu/entries/royce/",
+    "astuce": "Peirce rebautizó su doctrina con un nombre «tan feo que estará a salvo de secuestradores»."
+  },
+  {
+    "id": "736a8a15-e6f6-41c7-a7f3-16b5f10c011c",
+    "statut": "traduite",
+    "enonce": "¿Qué neologismo de Jacques Derrida, título de una conferencia que pronuncia en 1968 ante la Sociedad Francesa de Filosofía, designa el proceso por el que el sentido nunca está plenamente presente, sino siempre diferido, producido por un juego de diferencias?",
+    "reponse": "La différance",
+    "choix": [
+      "La différance",
+      "La huella originaria",
+      "La escritura general",
+      "El suplemento de origen"
+    ],
+    "notesParChoix": {
+      "La huella originaria": "Noción cercana de De la gramatología (1967), llamada también archihuella: una expresión, no una palabra inventada.",
+      "La escritura general": "Derrida habla más bien de archiescritura: la escritura en sentido amplio, que engloba el habla misma.",
+      "El suplemento de origen": "Título del último capítulo de La voz y el fenómeno (1967): una expresión, no un neologismo."
+    },
+    "explication": "Derrida escribe «différence» con a para añadirle el sentido de diferir, aplazar; en francés la diferencia no se oye, solo se ve al escribir. La palabra aparece en su obra antes de 1968; la conferencia, pronunciada el 27 de enero, se recoge en 1972 en Márgenes de la filosofía.\n\nFuente: https://fr.wikipedia.org/wiki/Jacques_Derrida",
+    "astuce": "DifférAnce, con A de Aplazar: en ella el sentido siempre queda para más tarde."
+  },
+  {
+    "id": "43d8512b-bcb0-4430-a7db-59822f69df0d",
+    "statut": "traduite",
+    "enonce": "¿Qué paradoja, descubierta hacia 1901, pregunta si «el conjunto de los conjuntos que no pertenecen a sí mismos» pertenece o no a sí mismo, y lleva a una contradicción en ambos casos?",
+    "reponse": "La paradoja de Russell",
+    "choix": [
+      "La paradoja de Russell",
+      "La paradoja del mentiroso",
+      "La paradoja de Burali-Forti",
+      "La paradoja de Zenón"
+    ],
+    "notesParChoix": {
+      "La paradoja del mentiroso": "Una frase que dice de sí misma que es mentira no puede ser verdadera ni falsa: también es autorreferencia, pero sobre la verdad de un enunciado, no sobre conjuntos.",
+      "La paradoja de Burali-Forti": "Publicada en 1897, muestra que el conjunto de todos los ordinales no puede existir: otra antinomia de los conjuntos, pero no la de los que no se pertenecen.",
+      "La paradoja de Zenón": "Argumentos de Zenón de Elea, en el siglo V a. C., contra el movimiento (Aquiles nunca alcanzaría a la tortuga), sin relación con los conjuntos."
+    },
+    "explication": "La paradoja de Russell, descubierta hacia 1901 y publicada en 1903, muestra que un conjunto definido como «el conjunto de todos los conjuntos que no pertenecen a sí mismos» lleva a una contradicción sea cual sea la respuesta. Russell desarrolló la teoría de tipos para intentar resolverla.\n\nFuente: https://fr.wikipedia.org/wiki/Paradoxe_de_Russell",
+    "astuce": "El barbero que afeita a quienes no se afeitan, ¿se afeita? La paradoja de Russell."
+  },
+  {
+    "id": "a52adb42-8e9c-42fd-8387-26c01a649a31",
+    "statut": "traduite",
+    "enonce": "¿Qué pensador marxista acuñó la noción de «intelectual orgánico», surgido de una clase social cuya visión del mundo elabora?",
+    "reponse": "Antonio Gramsci",
+    "choix": [
+      "Antonio Gramsci",
+      "Louis Althusser",
+      "Karl Marx",
+      "Georg Lukács"
+    ],
+    "notesParChoix": {
+      "Louis Althusser": "Filósofo marxista francés, autor de «Ideología y aparatos ideológicos de Estado».",
+      "Karl Marx": "Fundador del marxismo, muerto en 1883: la noción de intelectual orgánico es de uno de sus herederos.",
+      "Georg Lukács": "Filósofo marxista húngaro, autor de «Historia y conciencia de clase» (1923)."
+    },
+    "explication": "Encarcelado por el régimen de Mussolini desde 1926, Antonio Gramsci desarrolla esta noción en los cuadernos que escribe en prisión; muere en abril de 1937 en una clínica romana, recién cumplida su condena.\n\nFuente: https://fr.wikipedia.org/wiki/Antonio_Gramsci",
+    "astuce": "Althusser, los aparatos ideológicos; Lukács, la cosificación; el intelectual orgánico, Gramsci."
+  },
+  {
+    "id": "857575c1-4c5f-48df-8e19-4d1aa9504a24",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo desarrolló el concepto de «aparatos ideológicos de Estado» (escuela, religión, familia...) para explicar la reproducción del poder?",
+    "reponse": "Louis Althusser",
+    "choix": [
+      "Louis Althusser",
+      "Antonio Gramsci",
+      "Michel Foucault",
+      "Pierre Bourdieu"
+    ],
+    "notesParChoix": {
+      "Antonio Gramsci": "Marxista italiano, teórico de la hegemonía cultural, que describe mediante un «aparato de hegemonía».",
+      "Michel Foucault": "Analiza el poder disciplinario, sobre todo en Vigilar y castigar (1975), sin este concepto marxista.",
+      "Pierre Bourdieu": "Sociólogo de la reproducción escolar (La reproducción, con Jean-Claude Passeron, 1970), no de los aparatos ideológicos de Estado."
+    },
+    "explication": "En un artículo publicado en 1970 en la revista La Pensée, los distingue del aparato represivo de Estado: policía, tribunales, ejército, cárcel.\n\nFuente: https://fr.wikipedia.org/wiki/Appareil_id%C3%A9ologique_d%27%C3%89tat",
+    "astuce": "Gramsci dice hegemonía, Foucault disciplina, Bourdieu violencia simbólica; los AIE son de Althusser."
+  },
+  {
+    "id": "c64a8896-ff70-4d50-9e41-bdfbd2acf32b",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo alemán asumió en 1930 la dirección del Instituto de Investigación Social de Fráncfort y definió en 1937 la «teoría crítica»?",
+    "reponse": "Max Horkheimer",
+    "choix": [
+      "Max Horkheimer",
+      "Herbert Marcuse",
+      "Jürgen Habermas",
+      "Walter Benjamin"
+    ],
+    "notesParChoix": null,
+    "explication": "Tras el cierre por los nazis en 1933, mantuvo vivo el Instituto en el exilio (en Ginebra y luego en Nueva York, junto a la universidad de Columbia) y lo reabrió en Fráncfort en 1951. Su ensayo de 1937 se titula «Teoría tradicional y teoría crítica».\n\nFuente: https://fr.wikipedia.org/wiki/Max_Horkheimer",
+    "astuce": "Horkheimer y Adorno firman juntos la Dialéctica de la Ilustración: las dos cabezas de Fráncfort."
+  },
+  {
+    "id": "d74751f7-a53c-4716-a55c-1a3e1b9710fd",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo alemán teorizó el materialismo histórico y escribió «El capital»?",
+    "reponse": "Karl Marx",
+    "choix": [
+      "Karl Marx",
+      "Georg Wilhelm Friedrich Hegel",
+      "Ludwig Feuerbach",
+      "Max Stirner"
+    ],
+    "notesParChoix": null,
+    "explication": "Exiliado en Londres desde 1849, Marx vivió allí hasta su muerte; el primer libro de «El capital» se publica en 1867, con una tirada de 1 000 ejemplares que tardaría cinco años en agotarse.\n\nFuente: https://fr.wikipedia.org/wiki/Karl_Marx",
+    "astuce": "Hegel pone primero el espíritu y Marx la materia: da la vuelta a Hegel como a un guante."
+  },
+  {
+    "id": "af092e43-5881-4bb0-8f62-8bcdb7247964",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo alemán fue el primero, desde 1799, en usar sistemáticamente el término «Naturphilosophie» para una naturaleza concebida a la vez como producto (natura naturata) y como producción (natura naturans)?",
+    "reponse": "Friedrich Schelling",
+    "choix": [
+      "Friedrich Schelling",
+      "Johann Gottlieb Fichte",
+      "Georg Wilhelm Friedrich Hegel",
+      "Arthur Schopenhauer"
+    ],
+    "notesParChoix": null,
+    "explication": "Ya en sus «Ideas para una filosofía de la naturaleza» (1797) y luego en el «Primer esbozo de un sistema de filosofía de la naturaleza» (1799), Schelling explica los productos finitos de la naturaleza por su productividad infinita.\n\nFuente: https://fr.wikipedia.org/wiki/Naturphilosophie",
+    "astuce": "Fichte el Yo, Hegel el Espíritu; la Naturaleza que produce y se produce es de Schelling."
+  },
+  {
+    "id": "e7a750e7-a7cb-48fe-9397-b1f1569d877d",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo estadounidense desarrolla en la universidad de Chicago el «instrumentalismo», que concibe el pensamiento como herramienta para resolver problemas, y ve en la escuela un lugar de aprendizaje de la democracia?",
+    "reponse": "John Dewey",
+    "choix": [
+      "John Dewey",
+      "Charles Sanders Peirce",
+      "George Herbert Mead",
+      "William James"
+    ],
+    "notesParChoix": null,
+    "explication": "En Chicago, Dewey funda en 1896 una escuela laboratorio dentro de la universidad: al principio solo tenía dieciséis niños y dos docentes. Después pasó a la universidad de Columbia, en Nueva York.\n\nFuente: https://fr.wikipedia.org/wiki/John_Dewey",
+    "astuce": "No Melvil, el Dewey de las bibliotecas: John, el de la escuela laboratorio de Chicago."
+  },
+  {
+    "id": "0688f1cd-f14a-430c-a474-b4a0d8015a2f",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo cínico vivía en un tonel (en realidad una tinaja de barro, un pithos) y, según se cuenta, recorría Atenas en pleno día con una linterna diciendo: «Busco a un hombre»?",
+    "reponse": "Diógenes de Sinope",
+    "choix": [
+      "Diógenes de Sinope",
+      "Crates de Tebas",
+      "Antístenes",
+      "Bión de Borístenes"
+    ],
+    "notesParChoix": null,
+    "explication": "Diógenes de Sinope, apodado «el Perro» (kýon, raíz de «cínico»), figura emblemática del cinismo, predicaba la autarquía (autárkeia) y el rechazo de las convenciones; las anécdotas de la tinaja y la linterna, contadas por Diógenes Laercio, ilustran su provocación filosófica.\n\nFuente: https://fr.wikipedia.org/wiki/Diogène_de_Sinope",
+    "astuce": null
+  },
+  {
+    "id": "b651cd49-61ad-425b-90c0-9e98dbf68de4",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo dominico del Renacimiento, quemado por hereje en Roma en 1600, sostenía que el universo es infinito y está poblado de muchos mundos habitados, y que cada estrella es un sol como el nuestro?",
+    "reponse": "Giordano Bruno",
+    "choix": [
+      "Giordano Bruno",
+      "Tommaso Campanella",
+      "Bernardino Telesio",
+      "Nicolás Copérnico"
+    ],
+    "notesParChoix": {
+      "Tommaso Campanella": "También fraile dominico, autor de La ciudad del Sol; encarcelado a menudo por sus ideas, murió en París en 1639, no en la hoguera.",
+      "Bernardino Telesio": "Filósofo de la naturaleza, nacido y muerto en Cosenza (1509-1588): ni dominico ni condenado a la hoguera.",
+      "Nicolás Copérnico": "Astrónomo muerto en 1543, cuyo heliocentrismo radicaliza Bruno: Copérnico conservaba la esfera de las estrellas fijas, que Bruno suprime."
+    },
+    "explication": "Giordano Bruno defendía, sobre todo en Del infinito: el universo y los mundos (1584), una cosmología infinitista que radicalizaba el heliocentrismo copernicano; la Inquisición lo condenó y fue quemado vivo en la plaza Campo de' Fiori en 1600.\n\nFuente: https://fr.wikipedia.org/wiki/Giordano_Bruno",
+    "astuce": "BRuno acabó en las BRasas: su nombre ya suena a la hoguera del Campo de' Fiori."
+  },
+  {
+    "id": "a35d2ce2-31ba-4803-925b-655bbefdb6fb",
+    "statut": "traduite",
+    "enonce": "¿A qué filósofo del siglo XIX se considera el fundador del positivismo y quien difundió la palabra «sociología»?",
+    "reponse": "Auguste Comte",
+    "choix": [
+      "Auguste Comte",
+      "Émile Durkheim",
+      "Herbert Spencer",
+      "Henri de Saint-Simon"
+    ],
+    "notesParChoix": {
+      "Émile Durkheim": "Nacido en 1858, es uno de los fundadores de la sociología moderna, pero la palabra ya circulaba desde Comte.",
+      "Herbert Spencer": "Filósofo y sociólogo británico, asociado a aplicar las ideas de Darwin a la sociología.",
+      "Henri de Saint-Simon": "Comte fue su secretario de 1817 a 1824, antes de construir su propio sistema, el positivismo."
+    },
+    "explication": "Comte pensaba que la humanidad avanzaba por tres estadios sucesivos (teológico, metafísico y positivo o científico), y que la sociología debía ser la ciencia suprema que coronara a todas. Lanzó la palabra en 1839 en su Curso de filosofía positiva; Sieyès ya la había escrito hacia 1780 en un manuscrito.\n\nFuente: https://fr.wikipedia.org/wiki/Auguste_Comte",
+    "astuce": "«Ordem e Progresso», en la bandera de Brasil, es un lema tomado del positivismo de Comte."
+  },
+  {
+    "id": "9fe56a96-ff86-4d88-a604-3473c8aa8b8f",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo empirista resume su tesis inmaterialista con la fórmula latina «esse est percipi» («ser es ser percibido») y niega que exista una materia independiente de la percepción?",
+    "reponse": "George Berkeley",
+    "choix": [
+      "George Berkeley",
+      "John Locke",
+      "David Hume",
+      "Thomas Reid"
+    ],
+    "notesParChoix": {
+      "John Locke": "Empirista inglés: su Ensayo sobre el entendimiento humano aún atribuye a la materia cualidades primarias (extensión, número), distinción que Berkeley rechaza.",
+      "David Hume": "Empirista escocés posterior a Berkeley, conocido por su escepticismo radical.",
+      "Thomas Reid": "Filósofo británico contemporáneo de Hume, fundador de la escuela escocesa del sentido común."
+    },
+    "explication": "En los Principios del conocimiento humano (1710), este filósofo irlandés, futuro obispo anglicano de Cloyne, sostiene que los objetos sensibles solo existen en la medida en que una mente los percibe, y lo resume con la fórmula esse est percipi.\n\nFuente: https://fr.wikipedia.org/wiki/George_Berkeley",
+    "astuce": "Samuel Johnson dio una patada a una piedra: «¡Así lo refuto!». Apuntaba a Berkeley."
+  },
+  {
+    "id": "0ba6fdec-e0fd-49ad-9b7f-91b04bd4da4f",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y sociólogo alemán, miembro de la Escuela de Fráncfort, teorizó con Max Horkheimer el concepto de «industria cultural»?",
+    "reponse": "Theodor Adorno",
+    "choix": [
+      "Theodor Adorno",
+      "Jürgen Habermas",
+      "Herbert Marcuse",
+      "Walter Benjamin"
+    ],
+    "notesParChoix": null,
+    "explication": "Adorno y Horkheimer criticaban la producción cultural de masas (cine, radio, música popular) como una herramienta que uniformiza los gustos y neutraliza el espíritu crítico del público, una tesis desarrollada en su exilio en Estados Unidos durante la Segunda Guerra Mundial. Adorno también componía música.\n\nFuente: https://fr.wikipedia.org/wiki/Theodor_W._Adorno",
+    "astuce": "Adorno despreciaba el jazz, para él puro producto de la industria cultural."
+  },
+  {
+    "id": "4b5d935d-9066-4d72-b8cc-4ffd4b52a033",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y economista alemán escribió en colaboración el «Manifiesto del Partido Comunista» (1848) y financió parte del trabajo de su coautor?",
+    "reponse": "Friedrich Engels",
+    "choix": [
+      "Friedrich Engels",
+      "Ferdinand Lassalle",
+      "Karl Kautsky",
+      "Eduard Bernstein"
+    ],
+    "notesParChoix": {
+      "Ferdinand Lassalle": "Fundador en 1863 de la Asociación General de Trabajadores Alemanes, tuvo con Marx y Engels relaciones a menudo hostiles.",
+      "Karl Kautsky": "Secretario de Engels y luego uno de sus albaceas, se convirtió en guardián de la ortodoxia marxista.",
+      "Eduard Bernstein": "Cercano a Engels, con quien trabajó en la edición de las obras de Marx, teorizó después el «revisionismo»."
+    },
+    "explication": "Su coautor es Karl Marx: para ayudarlo, trabajaba en la empresa de su padre en Mánchester. «El capital», en cambio, es obra solo de Marx: Engels publicó los libros II y III tras su muerte, a partir de sus borradores.\n\nFuente: https://fr.wikipedia.org/wiki/Friedrich_Engels",
+    "astuce": "ENGEL en alemán es «ángel»: Engels fue el ángel de la guarda de Marx, a quien mantenía."
+  },
+  {
+    "id": "bc41fc5e-d9fc-48b6-97db-dfa93e39a44f",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo francés publicó en 1976 «La voluntad de saber», primer tomo de una «Historia de la sexualidad»?",
+    "reponse": "Michel Foucault",
+    "choix": [
+      "Michel Foucault",
+      "Gilles Deleuze",
+      "Roland Barthes",
+      "Guy Hocquenghem"
+    ],
+    "notesParChoix": {
+      "Gilles Deleuze": "Coautor con Félix Guattari de «El Anti-Edipo» (1972), crítica del psicoanálisis, sin «Historia de la sexualidad».",
+      "Roland Barthes": "Semiólogo, autor de «Mitologías» (1957) y de «Fragmentos de un discurso amoroso» (1977), no de esta historia.",
+      "Guy Hocquenghem": "Figura del FHAR, autor de «El deseo homosexual» en 1972, cuatro años antes de este libro."
+    },
+    "explication": "Michel Foucault sostiene ahí que el siglo XIX convirtió al homosexual en un tipo de persona, cuando antes solo se condenaban actos: «El sodomita era un relapso, el homosexual es ahora una especie». Tras su muerte, en junio de 1984, su compañero Daniel Defert funda la asociación Aides.\n\nFuente: https://fr.wikipedia.org/wiki/Histoire_de_la_sexualité ; https://www.college-de-france.fr/sites/default/files/media/document/2025-06/Michel%20Foucault%20%E2%80%93%20Bibliographie.pdf",
+    "astuce": "Un año después de «Vigilar y castigar», Foucault persigue el poder hasta en el sexo."
+  },
+  {
+    "id": "02c7fb77-fe73-4a45-8ea2-b18f4434a290",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo francés teorizó la «sociedad disciplinaria» y el «biopoder» para analizar los mecanismos de vigilancia y control social?",
+    "reponse": "Michel Foucault",
+    "choix": [
+      "Michel Foucault",
+      "Pierre Bourdieu",
+      "Gilles Deleuze",
+      "Jacques Derrida"
+    ],
+    "notesParChoix": null,
+    "explication": "Su obra «Vigilar y castigar» (1975), subtitulada «Nacimiento de la prisión», muestra cómo la disciplina se extiende más allá de la cárcel a la escuela, el ejército y la fábrica.\n\nFuente: https://fr.wikipedia.org/wiki/Michel_Foucault",
+    "astuce": "Bourdieu el habitus, Deleuze el rizoma, Derrida la deconstrucción: la disciplina es de Foucault."
+  },
+  {
+    "id": "11aa35b2-7d97-4858-b204-d91859fce135",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo germano-estadounidense de la Escuela de Fráncfort, autor de «El hombre unidimensional», influyó mucho en los movimientos estudiantiles de 1968?",
+    "reponse": "Herbert Marcuse",
+    "choix": [
+      "Herbert Marcuse",
+      "Max Horkheimer",
+      "Theodor Adorno",
+      "Jürgen Habermas"
+    ],
+    "notesParChoix": null,
+    "explication": "En él critica cómo las sociedades industriales avanzadas neutralizan todo pensamiento crítico.\n\nFuente: https://fr.wikipedia.org/wiki/Herbert_Marcuse",
+    "astuce": "Marx, Mao, Marcuse: las «tres M» que enarbolaban los estudiantes de 1968."
+  },
+  {
+    "id": "3e20d0e4-903b-4701-b5d0-d85d83a7ed57",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo romano, cónsul condenado por traición por el rey ostrogodo Teodorico, compuso en prisión, a la espera de su ejecución, «La consolación de la filosofía»?",
+    "reponse": "Boecio",
+    "choix": [
+      "Boecio",
+      "Casiodoro",
+      "Símaco",
+      "Isidoro de Sevilla"
+    ],
+    "notesParChoix": {
+      "Casiodoro": "Contemporáneo de Boecio y alto funcionario de Teodorico, nunca fue condenado: acabó su vida en el monasterio de Vivarium, que había fundado.",
+      "Símaco": "Suegro de Boecio y cónsul en 485, también fue ejecutado por orden de Teodorico, poco después; pero no escribió «La consolación de la filosofía».",
+      "Isidoro de Sevilla": "Obispo de Sevilla de 601 a 636, autor de las «Etimologías»: vivió casi un siglo después de Boecio, en la España visigoda."
+    },
+    "explication": "Acusado de conspirar contra Teodorico el Grande, Boecio escribió hacia 524 «La consolación de la filosofía» estando preso en Pavía, antes de ser ejecutado; la obra, un diálogo entre él y la Dama Filosofía, influyó hondamente en el pensamiento medieval, y Lorenzo Valla veía en Boecio «el último de los romanos y el primero de los escolásticos».\n\nFuente: https://fr.wikipedia.org/wiki/Boèce",
+    "astuce": "Su Consolación popularizó la rueda de la Fortuna: Boecio, en prisión, la sentía girar."
+  },
+  {
+    "id": "308ead75-55f1-4626-bc55-32dcb0542663",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo sostiene que cuerpos y mentes no ejercen ninguna acción causal real entre sí, pues Dios es la única causa verdadera de todo suceso y las criaturas son solo «causas ocasionales»?",
+    "reponse": "Nicolas Malebranche",
+    "choix": [
+      "Nicolas Malebranche",
+      "Antoine Arnauld",
+      "Pierre Gassendi",
+      "Nicolás de Cusa"
+    ],
+    "notesParChoix": {
+      "Antoine Arnauld": "Cartesiano de Port-Royal, polemizó largamente con Malebranche, cuyas tesis rechazaba.",
+      "Pierre Gassendi": "Sabio y filósofo provenzal, atomista y adversario de Descartes, cuyas Meditaciones criticó.",
+      "Nicolás de Cusa": "Cardenal y filósofo alemán del siglo XV, pensador de la «docta ignorancia», muy anterior al debate cartesiano sobre las causas."
+    },
+    "explication": "Oratoriano y cartesiano, Malebranche desarrolla la doctrina del ocasionalismo, según la cual solo Dios actúa de verdad y las criaturas solo dan ocasión a su intervención; sostiene además que conocemos las verdades eternas mediante una «visión en Dios».\n\nFuente: https://fr.wikipedia.org/wiki/Nicolas_Malebranche",
+    "astuce": "MaleBRANCHE: «branche» es rama en francés; como ramas de un tronco, todo pende de Dios."
+  },
+  {
+    "id": "bebac4d1-d854-442b-b3f9-5289e8e44b74",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo utilitarista sienta en «Liberación animal» (1975) las bases filosóficas del movimiento antiespecista, denunciando el «especismo» como un prejuicio a favor de los intereses de la propia especie?",
+    "reponse": "Peter Singer",
+    "choix": [
+      "Peter Singer",
+      "Tom Regan",
+      "Jeremy Bentham",
+      "Peter Unger"
+    ],
+    "notesParChoix": null,
+    "explication": "Singer no inventó la palabra: la acuñó el psicólogo Richard Ryder en 1970 («especismo»), y «Liberación animal» la popularizó.\n\nFuente: https://fr.wikipedia.org/wiki/Sp%C3%A9cisme",
+    "astuce": "SINger: SIN privilegios de especie, el filósofo que quiere liberar a los animales."
+  },
+  {
+    "id": "6dd6c5ef-8d45-488c-b066-601db41cfd53",
+    "statut": "traduite",
+    "enonce": "¿Qué presocrático introdujo en la filosofía griega la idea de un «Intelecto» (Nous) separado, que pone en movimiento y ordena la mezcla original de todas las cosas?",
+    "reponse": "Anaxágoras",
+    "choix": [
+      "Anaxágoras",
+      "Heráclito",
+      "Tales",
+      "Jenófanes"
+    ],
+    "notesParChoix": {
+      "Heráclito": "Para él, el fuego es el principio de todo y el Logos su ley: no un Intelecto que ordena una mezcla original.",
+      "Tales": "Hace del agua, un principio material, el origen de todas las cosas.",
+      "Jenófanes": "Su dios único lo mueve todo con el pensamiento, idea que pudo inspirar el Nous, pero sin mezcla original que ordenar."
+    },
+    "explication": "Anaxágoras de Clazómenas concibe el Nous como una inteligencia pura y sin mezcla, origen del movimiento y del orden cósmico. En el Fedón de Platón, Sócrates cuenta su entusiasmo al leerlo y luego su decepción: Anaxágoras casi no hace explicar nada al Intelecto.\n\nFuente: https://plato.stanford.edu/entries/anaxagoras/",
+    "astuce": "El Nous lo ordena todo, pero el Sol es solo una piedra ardiente: Anaxágoras, acusado de impiedad."
+  },
+  {
+    "id": "70712bb9-f06e-402a-8264-53a24bbdbec7",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo y filósofo alemán contemporáneo, heredero de la Escuela de Fráncfort, teorizó los conceptos de «espacio público» y «acción comunicativa»?",
+    "reponse": "Jürgen Habermas",
+    "choix": [
+      "Jürgen Habermas",
+      "Theodor Adorno",
+      "Herbert Marcuse",
+      "Axel Honneth"
+    ],
+    "notesParChoix": {
+      "Theodor Adorno": "Figura de la primera generación de la Escuela de Fráncfort: acuñó con Max Horkheimer el concepto de «industria cultural».",
+      "Herbert Marcuse": "Miembro de la primera generación, autor de «El hombre unidimensional», inspirador de las revueltas estudiantiles de 1968.",
+      "Axel Honneth": "También heredero, y sucesor de Habermas en Fráncfort, pero su teoría crítica se basa en el «reconocimiento»."
+    },
+    "explication": "Habermas defiende que una democracia sana se apoya en un espacio de deliberación pública donde la ciudadanía pueda intercambiar argumentos racionales, un ideal que considera amenazado por la creciente mercantilización de los medios de masas.\n\nFuente: https://fr.wikipedia.org/wiki/J%C3%BCrgen_Habermas",
+    "astuce": null
+  },
+  {
+    "id": "e621d198-a102-4de6-bdd8-221c7efd9494",
+    "statut": "traduite",
+    "enonce": "¿Qué semiólogo y crítico literario francés, autor de «Mitologías», analizó los significados ocultos de los objetos y las prácticas de la cultura popular?",
+    "reponse": "Roland Barthes",
+    "choix": [
+      "Roland Barthes",
+      "Ferdinand de Saussure",
+      "Michel Foucault",
+      "Jacques Lacan"
+    ],
+    "notesParChoix": null,
+    "explication": "En esta obra de 1957 disecciona, por ejemplo, la lucha libre, el bistec con papas fritas o la publicidad de un detergente como auténticos «mitos» modernos.\n\nFuente: https://fr.wikipedia.org/wiki/Roland_Barthes",
+    "astuce": "Saussure funda la semiología; Barthes la aplica al Citroën DS y al Tour de Francia."
+  },
+  {
+    "id": "45c589c9-fad3-4075-a0d2-208fbcbfd1b9",
+    "statut": "traduite",
+    "enonce": "¿Qué término alemán usa Hegel para el movimiento dialéctico por el que un momento es a la vez suprimido, conservado y elevado a un nivel superior, algo que el español solo expresa con palabras distintas como «abolir» y «superar»?",
+    "reponse": "Aufhebung",
+    "choix": [
+      "Aufhebung",
+      "Geist",
+      "Anerkennung",
+      "Sittlichkeit"
+    ],
+    "notesParChoix": {
+      "Geist": "«El espíritu»: la palabra del título de la «Fenomenología del espíritu» (Phänomenologie des Geistes, 1807).",
+      "Anerkennung": "«El reconocimiento»: en Hegel, la autoconciencia busca que otra la reconozca, hasta la lucha a muerte.",
+      "Sittlichkeit": "«La vida ética» (o eticidad): familia, sociedad civil y Estado, en los «Principios de la filosofía del derecho» (1821)."
+    },
+    "explication": "La Aufhebung hegeliana reúne en una sola palabra alemana tres sentidos en apariencia contradictorios: abrogar, conservar y elevar. Ninguna palabra española los recoge todos a la vez: se traduce como «supresión», «superación», «relevo» (Derrida) o con el neologismo «sobresunción».\n\nFuente: https://fr.wikipedia.org/wiki/Aufhebung",
+    "astuce": "Aufheben es «levantar»: levantar una ley (abolir), un objeto (guardarlo), llevarlo más alto."
+  },
+  {
+    "id": "d60825ba-fb08-498f-aa78-ad8bb48fe464",
+    "statut": "traduite",
+    "enonce": "¿Qué término usa Thomas Kuhn para la imposibilidad de comparar directamente dos teorías científicas rivales, separadas por una revolución, porque sus lenguajes y esquemas de pensamiento las hacen mutuamente intraducibles?",
+    "reponse": "La inconmensurabilidad",
+    "choix": [
+      "La inconmensurabilidad",
+      "La subdeterminación",
+      "El holismo teórico",
+      "La revolución copernicana"
+    ],
+    "notesParChoix": {
+      "La subdeterminación": "Idea de que los datos no bastan para decidir entre dos teorías: no es el término de Kuhn.",
+      "El holismo teórico": "Idea de que el sentido de un término depende de toda la teoría: Kuhn la usa, pero no es el nombre de su tesis.",
+      "La revolución copernicana": "Un episodio de la historia de la ciencia, no el nombre de una tesis."
+    },
+    "explication": "Para Kuhn, una revolución científica cambia el sentido mismo de las palabras: el espacio y el tiempo de Einstein ya no son los de Newton, así que ninguna de las dos teorías ofrece un patrón neutral para juzgar a la otra.\n\nFuente: https://fr.wikipedia.org/wiki/La_Structure_des_révolutions_scientifiques",
+    "astuce": "IN-CONMENSURABLE: sin MEDIDA COMÚN, y por tanto imposible de comparar."
+  },
+  {
+    "id": "d40375b5-e168-4427-bb60-46b2d9064878",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor y cineasta francés, figura de la Internacional Situacionista, es el autor de «La sociedad del espectáculo» (1967)?",
+    "reponse": "Guy Debord",
+    "choix": [
+      "Guy Debord",
+      "Jean Baudrillard",
+      "Michel Foucault",
+      "Pierre Bourdieu"
+    ],
+    "notesParChoix": null,
+    "explication": "El ensayo se compone de 221 tesis numeradas, y el propio Debord hizo de él una película del mismo título en 1973.\n\nFuente: https://fr.wikipedia.org/wiki/La_Soci%C3%A9t%C3%A9_du_spectacle_(livre)",
+    "astuce": "Un espectáculo que DEsBORDa el escenario hasta invadir la sociedad: DEBORD."
+  },
+  {
+    "id": "5a8059f0-8279-4f12-bcfe-863b24fc6000",
+    "statut": "traduite",
+    "enonce": "¿Qué experimento mental de John Searle (1980) encierra a una persona que responde, siguiendo reglas, a mensajes en un idioma que no conoce, para mostrar que un programa puede responder sin entender?",
+    "reponse": "La habitación china",
+    "choix": [
+      "La habitación china",
+      "El cerebro en una cubeta",
+      "El espectro invertido",
+      "El zombi filosófico"
+    ],
+    "notesParChoix": {
+      "El cerebro en una cubeta": "Experimento escéptico de Hilary Putnam (1981): un cerebro en una cubeta, alimentado con estímulos por computadora, ¿tiene razón al creer lo que cree?",
+      "El espectro invertido": "Dos personas nombran igual los colores pero los perciben invertidos: una idea de John Locke, bautizada por Sydney Shoemaker en 1982.",
+      "El zombi filosófico": "Un ser idéntico en todo a un humano pero sin conciencia, central en el argumento de David Chalmers sobre los límites de las explicaciones físicas."
+    },
+    "explication": "Searle imagina la habitación china para oponerse a la IA «fuerte»: una persona encerrada puede manipular ideogramas chinos según reglas formales sin entender nada de su sentido, lo que muestra, según él, que una computadora solo simula la comprensión sin poseerla de verdad.\n\nFuente: https://fr.wikipedia.org/wiki/Chambre_chinoise",
+    "astuce": "«Me suena a chino»: no se entiende nada, como en la habitación CHINA de Searle."
+  },
+  {
+    "id": "14672da9-de4c-4bdb-883f-5440eec2e101",
+    "statut": "traduite",
+    "enonce": "¿Qué fórmula de Sartre resume la idea de que el ser humano, sin una naturaleza establecida de antemano, no es más que lo que hace de sí con sus elecciones?",
+    "reponse": "«La existencia precede a la esencia»",
+    "choix": [
+      "«La existencia precede a la esencia»",
+      "«Pienso, luego existo»",
+      "«El hombre es un lobo para el hombre»",
+      "«Dios ha muerto»"
+    ],
+    "notesParChoix": null,
+    "explication": "Para Sartre, la existencia precede a la esencia: no hay una naturaleza dada de antemano, cada persona se define por sus elecciones, lo que la hace totalmente responsable y «condenada a ser libre»; la mala fe es la forma de ocultarse a sí misma esa libertad. Es el axioma de su conferencia de 1945, publicada en 1946 como «El existencialismo es un humanismo».\n\nFuente: https://fr.wikipedia.org/wiki/L%27existentialisme_est_un_humanisme",
+    "astuce": "El abrecartas se piensa antes de existir; en nosotros es al revés: la existencia va primero."
+  },
+  {
+    "id": "2e6e0ec9-3258-4ed9-9eb9-d5b86c564550",
+    "statut": "traduite",
+    "enonce": "¿Qué noción, en el centro de las Investigaciones filosóficas, marca el giro de Wittgenstein tras su Tractatus logico-philosophicus?",
+    "reponse": "Los juegos de lenguaje",
+    "choix": [
+      "Los juegos de lenguaje",
+      "Los actos de habla",
+      "El atomismo lógico",
+      "El juego de imitación"
+    ],
+    "notesParChoix": {
+      "Los actos de habla": "Teoría de John L. Austin («Cómo hacer cosas con palabras», 1962), prolongada por John Searle.",
+      "El atomismo lógico": "Doctrina de Russell y del propio Tractatus: es la que abandonan los juegos de lenguaje.",
+      "El juego de imitación": "Prueba propuesta por Alan Turing en 1950 para juzgar si una máquina piensa, el futuro «test de Turing»."
+    },
+    "explication": "En los años 1930, Wittgenstein abandona la concepción del Tractatus (el lenguaje como representación lógica de la realidad) para desarrollar la noción de «juegos de lenguaje»: el significado nace del uso concreto del lenguaje en formas de vida particulares. Hablar es jugar según reglas, como en el ajedrez.\n\nFuente: https://fr.wikipedia.org/wiki/Ludwig_Wittgenstein",
+    "astuce": "Los ACTOS de habla son de Austin, el juego de imitación de Turing; los JUEGOS, de Wittgenstein."
+  },
+  {
+    "id": "4e3c222a-f922-4254-95f6-59063473535a",
+    "statut": "traduite",
+    "enonce": "¿Qué operación metodológica propone Husserl para «poner entre paréntesis» la actitud natural que da por hecho el mundo exterior, y así describir las estructuras puras de la conciencia y su intencionalidad?",
+    "reponse": "La epojé",
+    "choix": [
+      "La epojé",
+      "La deconstrucción",
+      "La mayéutica",
+      "La duda hiperbólica"
+    ],
+    "notesParChoix": {
+      "La deconstrucción": "Práctica de análisis de textos sistematizada por Jacques Derrida en los años 1960; nada de suspender el juicio.",
+      "La mayéutica": "Método socrático que, con preguntas, hace «dar a luz» a las mentes los conocimientos que llevan dentro.",
+      "La duda hiperbólica": "Duda cartesiana que extiende la sospecha a todo lo real; Husserl, en cambio, no niega el mundo ni duda de él: suspende el juicio."
+    },
+    "explication": "Husserl, fundador de la fenomenología, llama epojé a la suspensión del juicio sobre la existencia del mundo exterior, sin negarla, para acceder a las estructuras de la intencionalidad: el hecho de que toda conciencia es conciencia de algo.\n\nFuente: https://fr.wikipedia.org/wiki/Réduction_phénoménologique",
+    "astuce": "Epojé, en griego «detención»: el juicio sobre la existencia del mundo queda en pausa."
+  },
+  {
+    "id": "5210138a-ba6e-411b-8df7-780204d7be11",
+    "statut": "traduite",
+    "enonce": "¿Qué frase, que abre el segundo tomo de «El segundo sexo» (1949), resume la tesis de su autora según la cual la feminidad no es un destino biológico sino una construcción social?",
+    "reponse": "«No se nace mujer: se llega a serlo»",
+    "choix": [
+      "«No se nace mujer: se llega a serlo»",
+      "«La mujer es el porvenir del hombre»",
+      "«Lo personal es político»",
+      "«No se nace hombre: se llega a serlo»"
+    ],
+    "notesParChoix": {
+      "«La mujer es el porvenir del hombre»": "Título de una canción de Jean Ferrat (1975) que da la vuelta a un verso de Louis Aragon: «El porvenir del hombre es la mujer» («Le Fou d'Elsa», 1963).",
+      "«Lo personal es político»": "Lema de los movimientos de liberación de las mujeres, popularizado en 1970 por un ensayo de Carol Hanisch.",
+      "«No se nace hombre: se llega a serlo»": "Fórmula de Erasmo sobre la educación de los niños, que Beauvoir transforma para aplicarla a las mujeres."
+    },
+    "explication": "Esta frase, que abre el tomo II de «El segundo sexo», la presentaba Beauvoir en 1975 como la fórmula que resume el conjunto de sus tesis: ningún destino biológico, psicológico ni económico define a la mujer, cuya condición moldea la civilización.\n\nFuente: https://fr.wikipedia.org/wiki/On_ne_naît_pas_femme_:_on_le_devient",
+    "astuce": null
+  },
+  {
+    "id": "9d7952fa-277e-441d-99c6-343dc0537b7e",
+    "statut": "traduite",
+    "enonce": "¿Qué postura filosófica consiste en imaginar que podrías ser el único ser del mundo y que todo lo que te rodea es solo una proyección de tu propia mente?",
+    "reponse": "El solipsismo",
+    "choix": [
+      "El solipsismo",
+      "El dualismo cartesiano",
+      "El idealismo trascendental",
+      "El materialismo eliminativo"
+    ],
+    "notesParChoix": {
+      "El dualismo cartesiano": "Descartes reconoce dos sustancias, mente y cuerpo: el mundo exterior existe de verdad.",
+      "El idealismo trascendental": "La doctrina de Kant, para quien la conciencia de sí no es posible sin cosas fuera de sí.",
+      "El materialismo eliminativo": "Niega las creencias y deseos del sentido común: la mente se desvanece, en vez de ser la única realidad."
+    },
+    "explication": "La duda metódica de Descartes preparó el terreno del solipsismo: el yo del cogito es una conciencia sola, segura únicamente de su propia existencia. Descartes, sin embargo, no es solipsista, pues en él Dios garantiza la realidad del mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Solipsisme",
+    "astuce": "SOLIPSISMO, del latín solus, «solo», e ipse, «uno mismo»: a solas consigo."
+  },
+  {
+    "id": "d35d225b-0777-4a14-aeb5-4afef93fc9db",
+    "statut": "traduite",
+    "enonce": "¿Qué textos sagrados, que Schopenhauer descubrió en 1814 en una traducción latina, influyeron hondamente en su metafísica de la voluntad, hasta llamarlos «el consuelo de [su] vida»?",
+    "reponse": "Las Upanishads",
+    "choix": [
+      "Las Upanishads",
+      "El Corán",
+      "El Tao Te Ching",
+      "Las Analectas de Confucio"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta traducción latina de 1801, la «Oupnek'hat», pasaba por una versión persa; Schopenhauer solía leerla antes de dormir.\n\nFuente: https://plato.stanford.edu/entries/schopenhauer/",
+    "astuce": "Schopenhauer llamaba a su caniche Atma, «el alma»: una palabra salida de las Upanishads."
+  },
+  {
+    "id": "5cc7a5d5-2936-449d-aae5-a905aef18f11",
+    "statut": "traduite",
+    "enonce": "¿Quién teorizó en «El género en disputa» (1990) la performatividad del género, que se constituiría por la repetición de actos socialmente codificados y no por una identidad interior?",
+    "reponse": "Judith Butler",
+    "choix": [
+      "Judith Butler",
+      "Nancy Chodorow",
+      "Sherry Ortner",
+      "Simone de Beauvoir"
+    ],
+    "notesParChoix": {
+      "Nancy Chodorow": "Socióloga psicoanalítica de la reproducción social de la maternidad, un tema distinto de la performatividad.",
+      "Sherry Ortner": "Antropóloga que teorizó la asociación simbólica mujer/naturaleza y hombre/cultura, no la performatividad.",
+      "Simone de Beauvoir": "Filósofa francesa de «El segundo sexo» (1949), precursora pero no autora del concepto de performatividad."
+    },
+    "explication": "Butler desarrolló este concepto en «Gender Trouble» (1990), traducido al francés en 2005.\n\nFuente: https://fr.wikipedia.org/wiki/Judith_Butler",
+    "astuce": "Un BUTLER, mayordomo, cumple su papel con gestos codificados y repetidos: el género según Butler."
+  },
+  {
+    "id": "09c3e2f9-57a3-445d-aa5a-31ead8aeb91a",
+    "statut": "traduite",
+    "enonce": "¿Quién está en el origen del concepto de «ventana de Overton», el abanico de ideas que se consideran aceptables en un debate público en un momento dado?",
+    "reponse": "Un jefe de think tank",
+    "choix": [
+      "Un jefe de think tank",
+      "Un filósofo francés",
+      "Un sociólogo alemán",
+      "Un economista británico"
+    ],
+    "notesParChoix": null,
+    "explication": "Joseph P. Overton, vicepresidente del Mackinac Center for Public Policy, un think tank estadounidense, concibió este modelo en los años 1990 para explicar el papel de los think tanks, que según él deben proponer ideas fuera de la ventana para desplazarla: es una metáfora, no una teoría demostrada científicamente. Solo tras su muerte, en 2003, sus colegas le dieron su nombre.\n\nFuente: https://fr.wikipedia.org/wiki/Fen%C3%AAtre_d%27Overton",
+    "astuce": "Overton suena británico, pero era el vicepresidente de un think tank de Míchigan."
+  },
+  {
+    "id": "cc54e4ae-9870-4238-8392-841fe72816ed",
+    "statut": "traduite",
+    "enonce": "Según Aristóteles (citado por Diógenes Laercio), ¿qué filósofo presocrático, discípulo de Parménides, fue el inventor de la dialéctica?",
+    "reponse": "Zenón de Elea",
+    "choix": [
+      "Zenón de Elea",
+      "Gorgias",
+      "Protágoras",
+      "Meliso de Samos"
+    ],
+    "notesParChoix": {
+      "Gorgias": "Sofista de Leontinos y maestro de retórica; según Sátiro, citado por Diógenes Laercio, fue alumno de Empédocles, a quien Aristóteles llama inventor de la retórica.",
+      "Protágoras": "El primero, según Diógenes Laercio, en sostener que toda cuestión tiene dos tesis opuestas; pero Aristóteles llama a Zenón el inventor de la dialéctica.",
+      "Meliso de Samos": "También discípulo de Parménides, según Diógenes Laercio; pero Aristóteles llama a Zenón el inventor de la dialéctica."
+    },
+    "explication": "Zenón defendía el Uno de Parménides partiendo de las tesis de sus adversarios para sacar consecuencias absurdas. Aristóteles lo hace inventor de la dialéctica, como a Empédocles de la retórica; Platón lo llama «el Palamedes de Elea».\n\nFuente: https://fr.wikipedia.org/wiki/Z%C3%A9non_d%27%C3%89l%C3%A9e",
+    "astuce": "ZeNÓn dice NO a sus adversarios: el inventor de la dialéctica."
+  },
+  {
+    "id": "6bc34779-52cd-4e3c-95f2-c8fb2b23009e",
+    "statut": "traduite",
+    "enonce": "Según Descartes, ¿qué pequeño órgano situado en el centro del cerebro, el único que no es doble, sería el lugar donde interactúan el alma y el cuerpo?",
+    "reponse": "La glándula pineal",
+    "choix": [
+      "La glándula pineal",
+      "El hipotálamo",
+      "El cuerpo calloso",
+      "El cerebelo"
+    ],
+    "notesParChoix": {
+      "El hipotálamo": "Región situada bajo el tálamo que regula, entre otras cosas, la temperatura, el hambre y la sed.",
+      "El cuerpo calloso": "Gran haz de fibras que une los dos hemisferios: ni pequeño ni glándula.",
+      "El cerebelo": "Órgano de dos hemisferios, en la parte posterior del cráneo, que coordina los movimientos: es doble."
+    },
+    "explication": "En «Las pasiones del alma» (1649), Descartes señala la glándula pineal como «la sede principal del alma», el órgano por el que se produce la unión entre la sustancia pensante y la extensa.\n\nFuente: https://fr.wikipedia.org/wiki/Glande_pinéale",
+    "astuce": "La glándula PINeal tiene forma de PIÑa de PINo: de ahí su nombre."
+  },
+  {
+    "id": "f7b42462-3ac6-4f52-a7a9-8d08481e8ce0",
+    "statut": "traduite",
+    "enonce": "Según Leibniz, el universo se compone de infinitas sustancias simples, indivisibles y «sin ventanas», cuyas percepciones concuerdan gracias a un acuerdo que Dios fijó desde la creación. ¿Cómo llama a esas sustancias y a ese acuerdo?",
+    "reponse": "Mónadas, regidas por la armonía preestablecida",
+    "choix": [
+      "Mónadas, regidas por la armonía preestablecida",
+      "Átomos, regidos por el azar",
+      "Ideas, regidas por la visión en Dios",
+      "Espíritus finitos, regidos por el ocasionalismo"
+    ],
+    "notesParChoix": null,
+    "explication": "En la Monadología (1714), Leibniz hace de las mónadas sustancias simples «sin ventanas»: ninguna actúa sobre otra. Su acuerdo viene de la armonía preestablecida, fijada por Dios de una vez por todas, mientras que el ocasionalismo de Malebranche lo hace intervenir en cada ocasión.\n\nFuente: https://fr.wikipedia.org/wiki/Monadologie",
+    "astuce": "Mónada viene del griego monás, «unidad»: la sustancia una e indivisible de Leibniz."
+  },
+  {
+    "id": "f8aae577-48ef-455b-a62e-83acffbb938c",
+    "statut": "traduite",
+    "enonce": "Según Schopenhauer, ¿qué experiencia permite escapar por un tiempo de la tiranía de la voluntad, captando las Ideas platónicas al margen de todo interés personal?",
+    "reponse": "La contemplación estética",
+    "choix": [
+      "La contemplación estética",
+      "La oración mística",
+      "El cálculo matemático",
+      "La compasión"
+    ],
+    "notesParChoix": {
+      "La oración mística": "No es su vía: en él, el sosiego duradero pasa por la ascesis; la tregua pasajera, por el arte.",
+      "El cálculo matemático": "Las matemáticas dependen del principio de razón, como el mundo ordinario, y no de las Ideas.",
+      "La compasión": "Fundamenta la moral del libro IV, sin pasar por la contemplación de las Ideas."
+    },
+    "explication": "En el libro III de El mundo como voluntad y representación, quien contempla se vuelve un puro sujeto de conocimiento, libre del querer; la música, por su parte, es allí una copia directa de la voluntad.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Monde_comme_volonté_et_comme_représentation",
+    "astuce": "En Schopenhauer, la compasión funda la moral; el arte hace callar un rato a la voluntad."
+  },
+  {
+    "id": "8105b3ce-f4ef-4c03-a92d-944f20fa152d",
+    "statut": "traduite",
+    "enonce": "¿Con qué frase concluye Albert Camus su ensayo sobre el absurdo publicado en 1942?",
+    "reponse": "«Hay que imaginarse a Sísifo feliz»",
+    "choix": [
+      "«Hay que imaginarse a Sísifo feliz»",
+      "«El infierno son los otros»",
+      "«Me rebelo, luego somos»",
+      "«El hombre está condenado a ser libre»"
+    ],
+    "notesParChoix": {
+      "«El infierno son los otros»": "Sartre, en su obra de teatro «A puerta cerrada» (1944).",
+      "«Me rebelo, luego somos»": "De Camus, pero en «El hombre rebelde» (1951), el ensayo que prolonga el del absurdo.",
+      "«El hombre está condenado a ser libre»": "Sartre, en «El existencialismo es un humanismo» (1946)."
+    },
+    "explication": "Camus concluye así El mito de Sísifo: en vez de huir del absurdo con el suicidio o un salto de fe religioso, propone responderle con la rebelión lúcida, la única que hace que la vida merezca vivirse.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Mythe_de_Sisyphe",
+    "astuce": "El de Sísifo acaba en Sísifo; «Me rebelo» es de 1951 y las otras dos, de Sartre."
+  },
+  {
+    "id": "601f3e36-9171-49f8-90d9-27994248e7f1",
+    "statut": "traduite",
+    "enonce": "Un razonamiento que da ya por verdadera en sus premisas la conclusión que pretende demostrar comete:",
+    "reponse": "Una petición de principio",
+    "choix": [
+      "Una petición de principio",
+      "Una generalización apresurada",
+      "Un hombre de paja",
+      "Un falso dilema"
+    ],
+    "notesParChoix": {
+      "Una generalización apresurada": "Saca una regla general de unos pocos casos: cruzas dos personas amables y todo un país lo es.",
+      "Un hombre de paja": "Atribuye al adversario una tesis caricaturesca, fácil de refutar, en vez de su verdadera postura.",
+      "Un falso dilema": "Solo presenta dos opciones, como si no hubiera ninguna otra."
+    },
+    "explication": "«Este libro dice la verdad porque es infalible, y es infalible porque dice la verdad» da vueltas sin probar nada: es una petición de principio (begging the question).\n\nFuente: https://fr.wikipedia.org/wiki/Pétition_de_principe",
+    "astuce": "PETICIÓN, del latín petitio, «ruego»: se pide que nos concedan de antemano la conclusión."
+  },
+  {
+    "id": "8f4d2d77-c849-4756-a462-82e34ba1db15",
+    "statut": "traduite",
+    "enonce": "«El gallo canta y luego sale el sol, así que el gallo hace salir el sol» es un ejemplo clásico de ¿qué falacia?",
+    "reponse": "Post hoc ergo propter hoc",
+    "choix": [
+      "Post hoc ergo propter hoc",
+      "Petición de principio",
+      "Generalización apresurada",
+      "Pendiente resbaladiza"
+    ],
+    "notesParChoix": {
+      "Petición de principio": "Razonamiento circular: la conclusión ya se da por supuesta en las premisas.",
+      "Generalización apresurada": "Extiende a todos lo observado en una muestra demasiado pequeña.",
+      "Pendiente resbaladiza": "Pretende que un primer paso llevará, etapa a etapa, a una consecuencia extrema."
+    },
+    "explication": "Esta falacia («después de esto, luego a causa de esto») confunde la sucesión en el tiempo con la causalidad.\n\nFuente: https://fr.wikipedia.org/wiki/Post_hoc_ergo_propter_hoc",
+    "astuce": "POST como en posdata, «después»: el POST hoc convierte lo que viene después en un efecto."
+  },
+  {
+    "id": "3982e4a7-0552-462a-a1cd-8d8e8e643447",
+    "statut": "traduite",
+    "enonce": "Albert Einstein recibió el premio Nobel de Física de 1921 no por la relatividad, sino por explicar ¿qué fenómeno?",
+    "reponse": "El efecto fotoeléctrico",
+    "choix": [
+      "El efecto fotoeléctrico",
+      "La radiactividad",
+      "La fisión nuclear",
+      "La radiación del cuerpo negro"
+    ],
+    "notesParChoix": {
+      "La radiactividad": "La descubrió Henri Becquerel en 1896: le valió el Nobel de Física de 1903, compartido con los Curie.",
+      "La fisión nuclear": "La descubrieron a finales de 1938 Otto Hahn y Fritz Strassmann; a Hahn le valió el Nobel de Química de 1944.",
+      "La radiación del cuerpo negro": "La explicó Max Planck en 1900 con los cuantos de energía, premiados con su Nobel de Física de 1918."
+    },
+    "explication": "En el efecto fotoeléctrico, la luz arranca electrones a un metal. Al explicar en 1905 que la luz se comporta también como partículas discretas (los fotones) y no solo como una onda, Einstein puso una de las bases de la física cuántica. El premio de 1921, reservado ese año, se le entregó en 1922.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_photo%C3%A9lectrique",
+    "astuce": "Planck, el cuerpo negro; Becquerel, la radiactividad; Hahn, la fisión: a Einstein, el fotoeléctrico."
+  },
+  {
+    "id": "dd9b98e2-3d6c-47a2-8565-85cfa8315907",
+    "statut": "traduite",
+    "enonce": "A principios del siglo XIX, ¿qué sabio muestra, haciendo pasar la luz por dos rendijas, que se comporta como una onda?",
+    "reponse": "Thomas Young",
+    "choix": [
+      "Thomas Young",
+      "Augustin Fresnel",
+      "Christiaan Huygens",
+      "Isaac Newton"
+    ],
+    "notesParChoix": {
+      "Augustin Fresnel": "Nacido en 1788, solo tenía trece años en 1801: el experimento de las dos rendijas no es suyo.",
+      "Christiaan Huygens": "Murió en 1695, más de un siglo antes de este experimento.",
+      "Isaac Newton": "Murió en 1727; no pudo hacer este experimento de principios del siglo XIX."
+    },
+    "explication": "Según la American Physical Society, su primera versión, en 1801, no usaba dos rendijas, sino una tarjeta fina que partía en dos un delgado haz de luz; la versión de dos rendijas aparece en sus lecciones publicadas en 1807.\n\nFuente: https://www.aps.org/apsnews/2008/05/this-month-in-physics-history",
+    "astuce": "Young, de todo un poco: dos rendijas para la luz y la piedra de Rosetta, antes que Champollion."
+  }
+]

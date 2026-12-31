@@ -1,0 +1,843 @@
+[
+  {
+    "id": "ee9ca0b2-0834-4989-913c-d75b193a600d",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador canadiense de hockey sobre hielo, apodado «The Great One», tiene la mayoría de los récords ofensivos de la NHL?",
+    "reponse": "Wayne Gretzky",
+    "choix": [
+      "Wayne Gretzky",
+      "Mario Lemieux",
+      "Bobby Orr",
+      "Sidney Crosby"
+    ],
+    "notesParChoix": null,
+    "explication": "Terminó su carrera con 894 goles, 1963 asistencias y 2857 puntos en temporada regular. Los récords de asistencias y puntos siguen vigentes; el de goles se lo arrebató Aleksandr Ovechkin el 6 de abril de 2025.\n\nFuente: https://fr.wikipedia.org/wiki/Wayne_Gretzky",
+    "astuce": "The GREat One es GREtzky."
+  },
+  {
+    "id": "d8f78a8d-c7fc-4cc1-8cf8-bc1bce63bd0c",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador de snooker tiene el récord de breaks máximos en competición oficial, con 17 breaks perfectos?",
+    "reponse": "Ronnie O'Sullivan",
+    "choix": [
+      "Ronnie O'Sullivan",
+      "Stephen Hendry",
+      "John Higgins",
+      "Steve Davis"
+    ],
+    "notesParChoix": {
+      "Stephen Hendry": "Leyenda escocesa del snooker, autor de once breaks máximos oficiales, lejos del total de O'Sullivan.",
+      "John Higgins": "Varias veces campeón del mundo, segundo en breaks máximos oficiales, con 13.",
+      "Steve Davis": "Dominador de los años 1980, solo tiene un break máximo oficial."
+    },
+    "explication": "O'Sullivan también tiene el récord del break máximo más rápido de la historia, hecho en menos de seis minutos en el Campeonato del Mundo de 1997.\n\nFuente: https://fr.wikipedia.org/wiki/Ronnie_O%27Sullivan",
+    "astuce": "Sus 147 número 16 y 17 llegaron en el mismo partido, en agosto de 2025: «The Rocket» O'Sullivan."
+  },
+  {
+    "id": "58907e8d-4d54-4f91-9e09-c7059c5c78f6",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador de snooker se convirtió en 1990, a los 21 años, en el campeón mundial profesional más joven de la historia?",
+    "reponse": "Stephen Hendry",
+    "choix": [
+      "Stephen Hendry",
+      "Ronnie O'Sullivan",
+      "Alex Higgins",
+      "Judd Trump"
+    ],
+    "notesParChoix": {
+      "Ronnie O'Sullivan": "Siete títulos mundiales, récord de la era moderna compartido con Hendry, pero el primero en 2001, con 25 años.",
+      "Alex Higgins": "Campeón del mundo en 1972 y 1982, apodado «Hurricane»; el campeón más joven antes de Hendry, con 22 años en 1972.",
+      "Judd Trump": "Inglés, campeón del mundo en 2019, con 29 años, mucho más tarde que Hendry."
+    },
+    "explication": "Stephen Hendry ganó su primer título mundial en 1990 con solo 21 años, un récord de precocidad aún vigente en el snooker profesional.\n\nFuente: https://fr.wikipedia.org/wiki/Championnat_du_monde_de_snooker",
+    "astuce": "Siete títulos mundiales de Hendry, récord de la era moderna, igualado por O'Sullivan en 2022."
+  },
+  {
+    "id": "f23ae72c-23c1-4bcb-ab10-dd44711d4eab",
+    "statut": "traduite",
+    "enonce": "¿Qué tenista tiene el récord absoluto de semanas como número uno de la clasificación ATP, con 428 semanas?",
+    "reponse": "Novak Djokovic",
+    "choix": [
+      "Novak Djokovic",
+      "Roger Federer",
+      "Rafael Nadal",
+      "Pete Sampras"
+    ],
+    "notesParChoix": {
+      "Roger Federer": "Segundo de la clasificación histórica, con 310 semanas como número 1 mundial.",
+      "Rafael Nadal": "Fue número 1 mundial, pero durante muchas menos semanas en total.",
+      "Pete Sampras": "Plusmarquista histórico antes de la era Djokovic-Federer, con 286 semanas en el primer puesto."
+    },
+    "explication": "En febrero de 2023 superó las 377 semanas de Steffi Graf, hasta entonces récord entre hombres y mujeres.\n\nFuente: https://fr.wikipedia.org/wiki/Novak_Djokovic",
+    "astuce": "Djokovic, 428 semanas de n.º 1: más de ocho años en la cima, muy por delante de las 310 de Federer."
+  },
+  {
+    "id": "3b7962ca-b543-4ea6-ae64-cd4530191d3e",
+    "statut": "traduite",
+    "enonce": "¿Qué tenista tiene, hasta hoy, el récord masculino de títulos individuales en los cuatro grandes torneos?",
+    "reponse": "Novak Djokovic",
+    "choix": [
+      "Novak Djokovic",
+      "Rafael Nadal",
+      "Roger Federer",
+      "Pete Sampras"
+    ],
+    "notesParChoix": {
+      "Rafael Nadal": "22 títulos individuales de Grand Slam, con un récord de 14 en Roland Garros; retirado desde finales de 2024.",
+      "Roger Federer": "20 títulos de Grand Slam, con un récord de ocho en Wimbledon; primer jugador de la era Open en llegar a esa cifra, en 2018.",
+      "Pete Sampras": "14 títulos de Grand Slam, récord masculino desde 2000 hasta que Federer lo superó."
+    },
+    "explication": "Novak Djokovic suma 24 títulos individuales de Grand Slam (el último, el US Open 2023), por delante de Rafael Nadal (22) y Roger Federer (20). También ha pasado más semanas que ningún otro jugador como número uno mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Novak_Djokovic",
+    "astuce": null
+  },
+  {
+    "id": "e18a7141-6aee-4757-9fbf-042d56411dc3",
+    "statut": "traduite",
+    "enonce": "¿Qué tenista español ganó un récord de 14 títulos en Roland Garros?",
+    "reponse": "Rafael Nadal",
+    "choix": [
+      "Rafael Nadal",
+      "Roger Federer",
+      "Novak Djokovic",
+      "Carlos Alcaraz"
+    ],
+    "notesParChoix": null,
+    "explication": "Solo perdió allí cuatro veces (2009, 2015, 2021 y 2024) en diecinueve participaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Rafael_Nadal",
+    "astuce": "Rafa gana en París en su primera visita, con 19 años en 2005, y aún con 36 en 2022."
+  },
+  {
+    "id": "c446409e-1f1d-4a96-abbd-245552adfffe",
+    "statut": "traduite",
+    "enonce": "¿Qué tenista se convirtió en 2022, con solo 19 años y 4 meses, en el número 1 de la ATP más joven de la historia?",
+    "reponse": "Carlos Alcaraz",
+    "choix": [
+      "Carlos Alcaraz",
+      "Lleyton Hewitt",
+      "Rafael Nadal",
+      "Marat Safin"
+    ],
+    "notesParChoix": {
+      "Lleyton Hewitt": "Anterior poseedor del récord (20 años y 8 meses en 2001), superado por Alcaraz en 2022.",
+      "Rafael Nadal": "Fue número 1 mundial más tarde en su carrera, con 22 años.",
+      "Marat Safin": "Número 1 en noviembre de 2000, con 20 años, fue entonces el más joven de la historia, hasta que Hewitt lo superó en 2001."
+    },
+    "explication": "Carlos Alcaraz fue número 1 mundial con 19 años y 4 meses tras ganar el US Open 2022, batiendo el récord anterior de Lleyton Hewitt.\n\nFuente: https://fr.wikipedia.org/wiki/Carlos_Alcaraz",
+    "astuce": "Alcaraz, nacido en 2003: el primer número 1 nacido en el siglo XXI, antes que Sinner."
+  },
+  {
+    "id": "427196dd-d07d-4de3-928b-e92fa9a56d8d",
+    "statut": "traduite",
+    "enonce": "¿Qué tenista, durante mucho tiempo número uno mundial, ganó un récord de 8 títulos individuales masculinos en Wimbledon?",
+    "reponse": "Roger Federer",
+    "choix": [
+      "Roger Federer",
+      "Rafael Nadal",
+      "Novak Djokovic",
+      "Pete Sampras"
+    ],
+    "notesParChoix": {
+      "Rafael Nadal": "Dos títulos en Wimbledon (2008 y 2010); su récord está en Roland Garros, con catorce victorias.",
+      "Novak Djokovic": "Siete títulos en Wimbledon, el último en 2022: uno menos que Federer.",
+      "Pete Sampras": "Siete títulos en Wimbledon entre 1993 y 2000: el récord hasta el octavo de Federer en 2017."
+    },
+    "explication": "El suizo ganó Wimbledon cinco veces seguidas, de 2003 a 2007, y después en 2009, 2012 y 2017; Novak Djokovic y Pete Sampras suman siete. Se retiró en 2022, en la Laver Cup.\n\nFuente: https://fr.wikipedia.org/wiki/Roger_Federer",
+    "astuce": null
+  },
+  {
+    "id": "d333e6e2-6368-4c1d-9832-255eae17b4b6",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador tiene el récord de goles en la historia de la Liga de Campeones, con 140 tantos?",
+    "reponse": "Cristiano Ronaldo",
+    "choix": [
+      "Cristiano Ronaldo",
+      "Lionel Messi",
+      "Robert Lewandowski",
+      "Raúl"
+    ],
+    "notesParChoix": {
+      "Lionel Messi": "Segundo máximo goleador de la competición, por detrás de Ronaldo.",
+      "Robert Lewandowski": "Delantero polaco entre los máximos goleadores actuales, muy lejos de Ronaldo.",
+      "Raúl": "Fue mucho tiempo el máximo goleador histórico, hasta que lo superaron Messi y luego Ronaldo."
+    },
+    "explication": "Ronaldo marcó 105 con el Real Madrid y el resto con el Manchester United y la Juventus. A veces se lee 141: es contando un gol de ronda previa, que el recuento del récord deja fuera.\n\nFuente: https://fr.wikipedia.org/wiki/Meilleurs_buteurs_de_la_Ligue_des_champions_de_l%27UEFA ; https://www.guinnessworldrecords.com/world-records/most-champions-league-goals",
+    "astuce": null
+  },
+  {
+    "id": "499ebd40-0b3d-48fd-9459-cd275c9400ed",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador tiene el récord de puntos anotados en un solo partido de la NBA, con 100 puntos?",
+    "reponse": "Wilt Chamberlain",
+    "choix": [
+      "Wilt Chamberlain",
+      "Kobe Bryant",
+      "Michael Jordan",
+      "LeBron James"
+    ],
+    "notesParChoix": {
+      "Kobe Bryant": "Tercera mejor actuación en un partido de la NBA, con 81 puntos en 2006, tras los 83 de Bam Adebayo en 2026.",
+      "Michael Jordan": "Su máximo en un partido son 69 puntos, lejos de los 100 de Chamberlain.",
+      "LeBron James": "Máximo anotador en una carrera, pero nunca hizo 100 puntos en un partido."
+    },
+    "explication": "Chamberlain logró esa cifra el 2 de marzo de 1962 ante los New York Knicks. El récord sigue vigente: Bam Adebayo es quien más se ha acercado, con 83 puntos el 10 de marzo de 2026, por delante de los 81 de Kobe Bryant en 2006.\n\nFuente: https://en.wikipedia.org/wiki/Wilt_Chamberlain%27s_100-point_game",
+    "astuce": "Tras el partido, Chamberlain posó con una hoja donde alguien garabateó «100»: la foto quedó."
+  },
+  {
+    "id": "36ba2be6-c77d-42b8-84de-2b300daaa8f4",
+    "statut": "traduite",
+    "enonce": "¿Qué judoca tiene el récord de títulos mundiales individuales, con 11?",
+    "reponse": "Teddy Riner",
+    "choix": [
+      "Teddy Riner",
+      "David Douillet",
+      "Naoya Ogawa",
+      "Yasuhiro Yamashita"
+    ],
+    "notesParChoix": {
+      "David Douillet": "Francés, cuatro veces campeón del mundo y dos veces campeón olímpico (1996, 2000): lejos de los once mundiales de Riner.",
+      "Naoya Ogawa": "Japonés, cuatro veces campeón del mundo de 1987 a 1991, tres en categoría abierta (una más que Riner): en total, lejos de los once del francés.",
+      "Yasuhiro Yamashita": "Leyenda japonesa, cuatro veces campeón mundial y olímpico en 1984, invicto de 1977 a su retirada en 1985 (203 victorias seguidas): menos mundiales que Riner."
+    },
+    "explication": "El francés Teddy Riner ganó sus 11 títulos mundiales individuales de 2007 a 2023: nueve en más de 100 kg y dos en categoría abierta. También es cinco veces campeón olímpico (tres títulos individuales y dos por equipos mixtos), lo que lo convierte en el judoca más laureado de la historia.\n\nFuente: https://fr.wikipedia.org/wiki/Teddy_Riner",
+    "astuce": "Teddy Riner, once mundiales: un equipo de fútbol entero, un título por jugador."
+  },
+  {
+    "id": "ef06e3a5-c07b-4778-ad06-add0607cccc0",
+    "statut": "traduite",
+    "enonce": "¿Qué lanzador tiene desde 1996 el récord del mundo de jabalina masculina, con 98,48 m logrados en Jena?",
+    "reponse": "Jan Železný",
+    "choix": [
+      "Jan Železný",
+      "Johannes Vetter",
+      "Andreas Thorkildsen",
+      "Thomas Röhler"
+    ],
+    "notesParChoix": {
+      "Johannes Vetter": "Mejor lanzador alemán reciente, se acercó al récord con 97,76 m sin igualarlo.",
+      "Andreas Thorkildsen": "Noruego, dos veces campeón olímpico de jabalina, sin este récord del mundo.",
+      "Thomas Röhler": "Campeón olímpico de jabalina en 2016, con marcas inferiores a la de Železný."
+    },
+    "explication": "Tres veces campeón olímpico (1992, 1996, 2000), el checo sigue teniendo este récord más de treinta años después: ningún otro lanzador ha llegado a los 98 metros.\n\nFuente: https://fr.wikipedia.org/wiki/Jan_Železný",
+    "astuce": "Un récord de HIERRO: ŽELEZNÝ significa «de hierro» en checo."
+  },
+  {
+    "id": "b2b89205-f735-46e7-9a0f-076c6611c561",
+    "statut": "traduite",
+    "enonce": "¿Qué lanzador tiene desde abril de 2025 el récord del mundo de disco masculino, con 75,56 m, siendo el primero en superar los 75 metros?",
+    "reponse": "Mykolas Alekna",
+    "choix": [
+      "Mykolas Alekna",
+      "Jürgen Schult",
+      "Virgilijus Alekna",
+      "Daniel Ståhl"
+    ],
+    "notesParChoix": {
+      "Jürgen Schult": "Plusmarquista mundial de 1986 a 2024 (74,08 m), superado por Mykolas Alekna en abril de 2024.",
+      "Virgilijus Alekna": "Dos veces campeón olímpico de disco y padre de Mykolas, pero nunca tuvo este récord.",
+      "Daniel Ståhl": "Sueco, campeón del mundo de disco, sin haber tenido el récord mundial."
+    },
+    "explication": "Mykolas Alekna borró primero, en abril de 2024 (74,35 m), el récord de Jürgen Schult, vigente desde 1986; el 13 de abril de 2025, de nuevo en Ramona (Oklahoma), lo llevó a 74,89 m y luego a 75,56 m.\n\nFuente: https://fr.wikipedia.org/wiki/Record_du_monde_du_lancer_du_disque",
+    "astuce": "El padre Virgilijus se quedó a 20 cm del récord de Schult; el hijo, Mykolas, lo batió."
+  },
+  {
+    "id": "1978d5f5-2d0a-4774-b38a-840a49cbc69c",
+    "statut": "traduite",
+    "enonce": "¿Qué luchador de sumo de Japón, de origen mongol, tiene el récord de torneos (yūshō) ganados en la división suprema, con 45 títulos?",
+    "reponse": "Hakuhō",
+    "choix": [
+      "Hakuhō",
+      "Taihō",
+      "Chiyonofuji",
+      "Asashōryū"
+    ],
+    "notesParChoix": {
+      "Taihō": "Antiguo plusmarquista con 32 títulos, superado por Hakuhō en enero de 2015.",
+      "Chiyonofuji": "Gran yokozuna de los años 1980, 31 títulos en su carrera.",
+      "Asashōryū": "Otro yokozuna de origen mongol, con un total muy inferior al de Hakuhō."
+    },
+    "explication": "Hakuhō ganó 45 torneos de la división suprema del sumo entre 2006 y 2021, un récord muy superior al anterior, de 32 títulos, en poder de Taihō.\n\nFuente: https://fr.wikipedia.org/wiki/Hakuhō_Shō",
+    "astuce": "Hakuhō tomó su «hō» de Taihō y después le quitó el récord."
+  },
+  {
+    "id": "e31a2cf5-e981-40e6-add1-eaf5e42be184",
+    "statut": "traduite",
+    "enonce": "¿Qué luchador ruso, tres veces campeón olímpico de lucha grecorromana y nueve veces campeón del mundo, se mantuvo invicto durante trece años?",
+    "reponse": "Aleksandr Karelin",
+    "choix": [
+      "Aleksandr Karelin",
+      "Wilfried Dietrich",
+      "Bruce Baumgartner",
+      "Rulon Gardner"
+    ],
+    "notesParChoix": {
+      "Wilfried Dietrich": "Legendario luchador de Alemania Occidental, pero sin el palmarés de Karelin.",
+      "Bruce Baumgartner": "Luchador estadounidense con varias medallas olímpicas, pero lejos de los nueve mundiales de Karelin.",
+      "Rulon Gardner": "Fue quien acabó con la racha de Karelin, en la final de los Juegos de Sídney (2000)."
+    },
+    "explication": "Su racha termina en la final de los Juegos de Sídney, en 2000, derrotado por un punto por el estadounidense Rulon Gardner. Su única otra derrota como sénior databa del campeonato de la URSS de 1987.\n\nFuente: https://fr.wikipedia.org/wiki/Aleksandr_Karelin",
+    "astuce": "El «Karelin lift»: levantaba colosos de 130 kg y los lanzaba por encima de sí."
+  },
+  {
+    "id": "bde74e72-3292-4be5-a591-11d398cc32d3",
+    "statut": "traduite",
+    "enonce": "¿Qué nadador tiene desde los Juegos de París 2024 el récord del mundo de 100 metros libres en piscina larga, con 46 s 40?",
+    "reponse": "Pan Zhanle",
+    "choix": [
+      "Pan Zhanle",
+      "Kyle Chalmers",
+      "César Cielo",
+      "David Popovici"
+    ],
+    "notesParChoix": {
+      "Kyle Chalmers": "Australiano, campeón olímpico de 100 m libres en 2016, sin este récord.",
+      "César Cielo": "Antiguo plusmarquista brasileño de 100 m libres, superado desde entonces.",
+      "David Popovici": "Nadador rumano, plusmarquista mundial en 2022 (46 s 86), superado después por Pan Zhanle."
+    },
+    "explication": "El chino Pan Zhanle estableció este récord en la final de los Juegos Olímpicos de París, el 31 de julio de 2024, mejorando su propia marca de 46 s 80.\n\nFuente: https://fr.wikipedia.org/wiki/Records_du_monde_de_natation_messieurs",
+    "astuce": "¡Pan! Suena el disparo de salida y Pan Zhanle completa los 100 m en 46 s 40."
+  },
+  {
+    "id": "4a9713c8-7183-486b-82a3-e5074212976c",
+    "statut": "traduite",
+    "enonce": "¿Qué nadador tiene desde los Juegos de Tokio 2020 el récord del mundo de 100 metros mariposa en piscina larga, con 49 s 45?",
+    "reponse": "Caeleb Dressel",
+    "choix": [
+      "Caeleb Dressel",
+      "Michael Phelps",
+      "Kristóf Milák",
+      "Noè Ponti"
+    ],
+    "notesParChoix": {
+      "Michael Phelps": "Antiguo plusmarquista de 100 m mariposa (49 s 82 desde 2009), superado por Dressel en 2019.",
+      "Kristóf Milák": "Campeón olímpico de 100 m mariposa en París 2024; en agosto de 2026 nadó 49 s 48, a tres centésimas del récord.",
+      "Noè Ponti": "Suizo, bronce tras Dressel en Tokio; tuvo el récord del mundo en piscina corta (47 s 71 en 2024), no el de piscina larga."
+    },
+    "explication": "Caeleb Dressel nadó los 100 m mariposa en 49 s 45 el 31 de julio de 2021 en los Juegos Olímpicos de Tokio, mejorando su propio récord de dos años antes en el Mundial de Gwangju.\n\nFuente: https://fr.wikipedia.org/wiki/Caeleb_Dressel",
+    "astuce": "Phelps se había quedado en 49 s 82 en 2009; Dressel baja a 49 s 45, en Tokio."
+  },
+  {
+    "id": "d928a1cf-f3e2-4d41-b114-68cce07ac3a1",
+    "statut": "traduite",
+    "enonce": "¿Qué nadador tiene el récord de medallas olímpicas de todos los deportes, con 28?",
+    "reponse": "Michael Phelps",
+    "choix": [
+      "Michael Phelps",
+      "Mark Spitz",
+      "Ryan Lochte",
+      "Ian Thorpe"
+    ],
+    "notesParChoix": null,
+    "explication": "Sus medallas se reparten en cuatro Juegos, de Atenas 2004 a Río 2016; en sus primeros, en Sídney 2000, tenía quince años y no ganó ninguna.\n\nFuente: https://fr.wikipedia.org/wiki/Michael_Phelps",
+    "astuce": "PHELPS tiene tantas medallas olímpicas como días un febrero normal: 28."
+  },
+  {
+    "id": "43214156-0b59-4377-9b74-a824dc3e5750",
+    "statut": "traduite",
+    "enonce": "¿Qué patinador artístico fue, en el Mundial de 1988, el primero en lograr un salto cuádruple homologado en competición?",
+    "reponse": "Kurt Browning",
+    "choix": [
+      "Kurt Browning",
+      "Brian Boitano",
+      "Elvis Stojko",
+      "Brian Orser"
+    ],
+    "notesParChoix": {
+      "Brian Boitano": "Estadounidense, campeón olímpico de patinaje artístico en 1988, pero no autor de ese salto.",
+      "Elvis Stojko": "Pionero del cuádruple en combinación en los años 1990, después de Browning.",
+      "Brian Orser": "Rival canadiense de Boitano en la misma época, sin este récord."
+    },
+    "explication": "En el Campeonato del Mundo de 1988, el canadiense Kurt Browning logra el primer salto cuádruple homologado en competición, un cuádruple toe loop: la hazaña figura en el Libro Guinness de los récords. Aun así, solo quedó sexto, y Brian Boitano se llevó el oro.\n\nFuente: https://fr.wikipedia.org/wiki/Kurt_Browning",
+    "astuce": "En los Juegos de 1988, la «batalla de los Brian»; en el Mundial, el primer cuádruple es de Kurt."
+  },
+  {
+    "id": "0b55c2f3-4ab5-44c3-baa9-8cd81293cb6d",
+    "statut": "traduite",
+    "enonce": "¿Qué patinador de velocidad ruso tiene el récord del mundo de 500 metros masculinos, con 33 s 61, establecido en 2019 en Salt Lake City?",
+    "reponse": "Pável Kulizhnikov",
+    "choix": [
+      "Pável Kulizhnikov",
+      "Jeremy Wotherspoon",
+      "Dmitri Lobkov",
+      "Erben Wennemars"
+    ],
+    "notesParChoix": {
+      "Jeremy Wotherspoon": "Antiguo plusmarquista canadiense de 500 m, superado desde entonces.",
+      "Dmitri Lobkov": "Velocista ruso, subcampeón mundial de 500 m en 2004 tras Jeremy Wotherspoon, sin este récord.",
+      "Erben Wennemars": "Patinador neerlandés reconocido en las distancias cortas, sin este récord."
+    },
+    "explication": "Pável Kulizhnikov estableció el récord mundial de 500 m en 33 s 61 el 9 de marzo de 2019 en Salt Lake City, en el óvalo de Utah, conocido por una altitud favorable a los buenos tiempos. En 2015 ya había sido el primero en bajar de 34 segundos (33 s 98).\n\nFuente: https://en.wikipedia.org/wiki/List_of_world_records_in_speed_skating",
+    "astuce": null
+  },
+  {
+    "id": "5217e751-e816-406b-b474-ade8bfadb580",
+    "statut": "traduite",
+    "enonce": "¿Qué país organizó y ganó la primera Copa del Mundo de fútbol en 1930?",
+    "reponse": "Uruguay",
+    "choix": [
+      "Uruguay",
+      "Brasil",
+      "Argentina",
+      "Italia"
+    ],
+    "notesParChoix": {
+      "Brasil": "Presente en 1930 pero eliminado en la primera ronda, derrotado por Yugoslavia; su primer título mundial es de 1958.",
+      "Argentina": "Desafortunada finalista, derrotada 4-2 por Uruguay; tendría que esperar a 1978 para su primer título.",
+      "Italia": "Ausente en 1930, organizó y ganó la siguiente edición, en 1934."
+    },
+    "explication": "Solo 13 países participaron en esta primera edición, pues muchos equipos europeos renunciaron al largo viaje en barco hasta Sudamérica; Uruguay venció a Argentina en la final ante su público.\n\nFuente: https://fr.wikipedia.org/wiki/Coupe_du_monde_de_football_1930",
+    "astuce": "El estadio se llamaba Centenario: Uruguay festejaba cien años de su Constitución, en casa."
+  },
+  {
+    "id": "d107a343-c6ef-4da0-bc14-232b5e0502f3",
+    "statut": "traduite",
+    "enonce": "¿Qué país ha ganado más Copas del Mundo femeninas de fútbol, con cuatro títulos hasta hoy?",
+    "reponse": "Estados Unidos",
+    "choix": [
+      "Estados Unidos",
+      "Alemania",
+      "España",
+      "Japón"
+    ],
+    "notesParChoix": {
+      "Alemania": "Dos títulos: el único otro país campeón más de una vez.",
+      "España": "Un solo título, el más reciente.",
+      "Japón": "Un solo título en su palmarés."
+    },
+    "explication": "Campeonas en 1991, 1999, 2015 y 2019, las estadounidenses suman además un subcampeonato y tres terceros puestos: un podio en cada una de las ocho primeras ediciones.\n\nFuente: https://fr.wikipedia.org/wiki/Coupe_du_monde_f%C3%A9minine_de_football",
+    "astuce": "En hombres, una semifinal en 1930; en mujeres, cuatro estrellas: Estados Unidos."
+  },
+  {
+    "id": "5d28cb17-36db-4734-95f2-b7f94d6fe662",
+    "statut": "traduite",
+    "enonce": "¿Qué país domina el tiro con arco olímpico, con 32 oros al acabar los Juegos de París 2024, incluidos todos los títulos femeninos por equipos desde su creación en 1988?",
+    "reponse": "Corea del Sur",
+    "choix": [
+      "Corea del Sur",
+      "Estados Unidos",
+      "China",
+      "Italia"
+    ],
+    "notesParChoix": {
+      "Estados Unidos": "Segunda potencia del tiro con arco olímpico: 14 títulos, 6 en 1904, cuando competían solos, y 8 desde 1972; lejos de los 32 surcoreanos.",
+      "China": "Un solo título olímpico, el de Zhang Juanjuan en Pekín 2008: el único individual femenino que se le ha escapado a Corea del Sur desde 1984.",
+      "Italia": "Solo dos títulos olímpicos: Marco Galiazzo en individual en 2004 y el equipo masculino en 2012."
+    },
+    "explication": "Este dominio es reciente: la primera medalla olímpica surcoreana en tiro con arco es de 1984. Desde entonces, las arqueras surcoreanas han ganado los diez títulos por equipos disputados de 1988 a 2024, y Corea del Sur se llevó los cinco títulos de París 2024.\n\nFuente: https://fr.wikipedia.org/wiki/Tir_%C3%A0_l%27arc_aux_Jeux_olympiques",
+    "astuce": null
+  },
+  {
+    "id": "614fafb1-d8f6-4285-a6b5-425b46a397c2",
+    "statut": "traduite",
+    "enonce": "¿Qué país domina con enorme diferencia el tenis de mesa en los Juegos Olímpicos, con 37 oros ganados de 1988 a 2024?",
+    "reponse": "China",
+    "choix": [
+      "China",
+      "Corea del Sur",
+      "Japón",
+      "Suecia"
+    ],
+    "notesParChoix": {
+      "Corea del Sur": "Buen país en tenis de mesa, pero muy lejos del total chino.",
+      "Japón": "Potencia emergente del tenis de mesa, sin comparación con el palmarés chino.",
+      "Suecia": "Único país no asiático campeón olímpico de tenis de mesa: el oro individual de Jan-Ove Waldner, en 1992."
+    },
+    "explication": "China ha encabezado el medallero de tenis de mesa en todas las ediciones olímpicas desde que entró este deporte en 1988: 37 de los 42 títulos, incluidos los cinco de París 2024.\n\nFuente: https://fr.wikipedia.org/wiki/Tennis_de_table_aux_Jeux_olympiques",
+    "astuce": null
+  },
+  {
+    "id": "52fb0ddd-2155-4789-8119-6df073dc6946",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene el récord de oros olímpicos en taekwondo desde que este deporte entró en el programa oficial en 2000, con 14 títulos?",
+    "reponse": "Corea del Sur",
+    "choix": [
+      "Corea del Sur",
+      "China",
+      "Estados Unidos",
+      "Irán"
+    ],
+    "notesParChoix": {
+      "China": "Segundo país con más títulos en taekwondo olímpico, con siete oros.",
+      "Estados Unidos": "Presente en el taekwondo olímpico, pero con muchos menos títulos.",
+      "Irán": "Fuerte en el taekwondo masculino, pero lejos del total de Corea del Sur."
+    },
+    "explication": "Corea del Sur, cuna del taekwondo, domina este deporte en los Juegos con 14 oros ganados desde Sídney 2000.\n\nFuente: https://fr.wikipedia.org/wiki/Taekwondo_aux_Jeux_olympiques",
+    "astuce": "El taekwondo viene de Corea: Corea del Sur suma 14 títulos olímpicos."
+  },
+  {
+    "id": "0a482718-02dd-49e2-8a5e-aeede43d3e8e",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene el récord de títulos olímpicos en waterpolo masculino, con nueve en total?",
+    "reponse": "Hungría",
+    "choix": [
+      "Hungría",
+      "Italia",
+      "Serbia",
+      "Estados Unidos"
+    ],
+    "notesParChoix": {
+      "Italia": "Gran potencia del waterpolo, pero con menos títulos olímpicos que Hungría.",
+      "Serbia": "Campeona olímpica reciente (2016, 2020, 2024), lejos del total histórico húngaro.",
+      "Estados Unidos": "Potencia sobre todo en waterpolo femenino, con pocos títulos olímpicos masculinos."
+    },
+    "explication": "Hungría dominó la disciplina entre 1932 y 1964 (cinco títulos), volvió a ganar en 1976 y regresó con fuerza a principios de los 2000 con tres títulos seguidos en 2000, 2004 y 2008. El más célebre sigue siendo el de Melbourne 1956: poco después de la invasión soviética, Hungría venció a la URSS en el partido recordado como el «Baño de sangre», antes de ganar el oro.\n\nFuente: https://fr.wikipedia.org/wiki/Water-polo_aux_Jeux_olympiques",
+    "astuce": "Un país sin mar, pero lleno de baños termales: el oro del waterpolo es húngaro."
+  },
+  {
+    "id": "1fd24c59-ec5a-4329-9c56-c4b5acdb3365",
+    "statut": "traduite",
+    "enonce": "¿Qué pertiguista sueco elevó el récord del mundo de salto con pértiga a 6,31 m en marzo de 2026, en Uppsala?",
+    "reponse": "Armand Duplantis",
+    "choix": [
+      "Armand Duplantis",
+      "Renaud Lavillenie",
+      "Serguéi Bubka",
+      "Sam Kendricks"
+    ],
+    "notesParChoix": {
+      "Renaud Lavillenie": "Antiguo plusmarquista mundial (6,16 m, 2014), superado por Duplantis desde 2020.",
+      "Serguéi Bubka": "Leyenda ucraniana de la pértiga (por la URSS hasta 1991): 35 récords, uno de 6,15 m en pista cubierta en 1993, que solo batió Lavillenie en 2014.",
+      "Sam Kendricks": "Pertiguista estadounidense de alto nivel, nunca tuvo el récord del mundo."
+    },
+    "explication": "Duplantis ha batido el récord mundial más de una decena de veces desde 2020, avanzando centímetro a centímetro, sello de su dominio de la disciplina.\n\nFuente: https://fr.wikipedia.org/wiki/Saut_%C3%A0_la_perche",
+    "astuce": "«Mondo» Duplantis: su apodo suena a récord MUNDIal, que empuja centímetro a centímetro."
+  },
+  {
+    "id": "5520392f-5b36-4a51-813d-d0074c69cd5a",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto ganó nueve títulos consecutivos de campeón del mundo de rallies (WRC), de 2004 a 2012?",
+    "reponse": "Sébastien Loeb",
+    "choix": [
+      "Sébastien Loeb",
+      "Sébastien Ogier",
+      "Carlos Sainz",
+      "Colin McRae"
+    ],
+    "notesParChoix": {
+      "Sébastien Ogier": "También nueve títulos desde 2025, empatado con Loeb, pero en tres rachas (2013-2018, 2020-2021, 2025), nunca nueve seguidos.",
+      "Carlos Sainz": "Dos veces campeón del mundo de rallies, en 1990 y 1992.",
+      "Colin McRae": "Campeón del mundo en 1995, un solo título en su carrera."
+    },
+    "explication": "Con su copiloto Daniel Elena, en Citroën, Sébastien Loeb fue campeón nueve veces seguidas, de 2004 a 2012. Sébastien Ogier lo alcanzó con nueve títulos en 2025, pero en tres rachas (2013-2018, 2020-2021, 2025): la serie de nueve sigue siendo solo de Loeb.\n\nFuente: https://fr.wikipedia.org/wiki/Sébastien_Loeb",
+    "astuce": "En el alfabeto como en el calendario, Loeb va antes que Ogier: L y luego O, 2004 y luego 2013."
+  },
+  {
+    "id": "6794be2c-9352-4f4a-94b7-396f136445dc",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto de Fórmula 1 igualó en 2020 el récord de siete títulos mundiales?",
+    "reponse": "Lewis Hamilton",
+    "choix": [
+      "Lewis Hamilton",
+      "Sebastian Vettel",
+      "Max Verstappen",
+      "Fernando Alonso"
+    ],
+    "notesParChoix": {
+      "Sebastian Vettel": "Cuatro títulos consecutivos, de 2010 a 2013.",
+      "Max Verstappen": "Cuatro títulos, de 2021 a 2024.",
+      "Fernando Alonso": "Dos títulos, en 2005 y 2006."
+    },
+    "explication": "Ese séptimo título lo igualó con Michael Schumacher. También tiene el récord de victorias en Grandes Premios.\n\nFuente: https://fr.wikipedia.org/wiki/Lewis_Hamilton",
+    "astuce": null
+  },
+  {
+    "id": "5a531890-2ba6-4f90-8dc2-fdc12f46eb08",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto tiene el récord de pole positions en Fórmula 1, con más de cien en su carrera?",
+    "reponse": "Lewis Hamilton",
+    "choix": [
+      "Lewis Hamilton",
+      "Michael Schumacher",
+      "Ayrton Senna",
+      "Max Verstappen"
+    ],
+    "notesParChoix": {
+      "Michael Schumacher": "Segundo en pole positions con 68, muy por detrás de Hamilton.",
+      "Ayrton Senna": "65 pole positions en su carrera, un tiempo récord de poles.",
+      "Max Verstappen": "49 pole positions en octubre de 2026: menos de la mitad del total de Hamilton."
+    },
+    "explication": "Lewis Hamilton tiene el récord de pole positions en Fórmula 1: 104 a principios de octubre de 2026, muy por delante de Michael Schumacher (68) y Ayrton Senna (65).\n\nFuente: https://fr.wikipedia.org/wiki/Lewis_Hamilton",
+    "astuce": "Hamilton quitó a Schumacher sus récords de poles y victorias, e igualó sus siete títulos."
+  },
+  {
+    "id": "ebc2e21e-9fb0-4de5-b3ca-8cc52e0f2844",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto tiene el récord de victorias en Grandes Premios de Fórmula 1 en una carrera?",
+    "reponse": "Lewis Hamilton",
+    "choix": [
+      "Lewis Hamilton",
+      "Michael Schumacher",
+      "Max Verstappen",
+      "Ayrton Senna"
+    ],
+    "notesParChoix": {
+      "Michael Schumacher": "Tenía el récord anterior con 91 victorias, superado por Hamilton.",
+      "Max Verstappen": "Cuatro veces campeón del mundo consecutivo, pero con menos victorias que Hamilton.",
+      "Ayrton Senna": "Leyenda brasileña, muy lejos del total de victorias de Hamilton."
+    },
+    "explication": "Hamilton superó las 91 victorias de Michael Schumacher ya en 2020; suma 106 tras el Gran Premio de Singapur 2026, incluida una primera con Ferrari, en Barcelona, en junio de 2026.\n\nFuente: https://fr.wikipedia.org/wiki/Lewis_Hamilton",
+    "astuce": "El único piloto por encima de cien victorias: Hamilton, la centésima en Sochi en 2021."
+  },
+  {
+    "id": "5120e078-5ab2-4b41-af09-8e1efa72b068",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto fue el primero en ganar siete títulos mundiales de Fórmula 1?",
+    "reponse": "Michael Schumacher",
+    "choix": [
+      "Michael Schumacher",
+      "Sebastian Vettel",
+      "Niki Lauda",
+      "Nico Rosberg"
+    ],
+    "notesParChoix": {
+      "Sebastian Vettel": "Cuatro veces campeón del mundo, de 2010 a 2013 con Red Bull: tres títulos menos que Schumacher.",
+      "Niki Lauda": "Piloto austriaco, tres veces campeón: 1975 y 1977 con Ferrari, 1984 con McLaren.",
+      "Nico Rosberg": "Campeón del mundo una sola vez, en 2016 con Mercedes, antes de retirarse cinco días después."
+    },
+    "explication": "Tras dos títulos con Benetton, Schumacher ganó cinco consecutivos con Ferrari entre 2000 y 2004, un dominio sin precedentes en la historia de la disciplina; Lewis Hamilton no igualaría su récord de siete títulos hasta 2020.\n\nFuente: https://fr.wikipedia.org/wiki/Michael_Schumacher",
+    "astuce": null
+  },
+  {
+    "id": "6827f1a7-3d0b-416f-b676-432f667c8d95",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto de motos tiene el récord absoluto de títulos mundiales de velocidad (todas las categorías), con 15 ganados entre 1966 y 1975?",
+    "reponse": "Giacomo Agostini",
+    "choix": [
+      "Giacomo Agostini",
+      "Valentino Rossi",
+      "Marc Márquez",
+      "Mike Hailwood"
+    ],
+    "notesParChoix": {
+      "Valentino Rossi": "9 títulos mundiales en total (7 en la categoría reina), menos que Agostini.",
+      "Marc Márquez": "9 títulos mundiales al acabar 2025, 7 de ellos en MotoGP: lejos de los 15 de Agostini.",
+      "Mike Hailwood": "Gran piloto de los años 1960, 9 títulos mundiales en su carrera."
+    },
+    "explication": "Agostini corría en dos categorías cada fin de semana: 8 títulos en 500 cm³ y 7 en 350 cm³, con el doblete 350-500 cinco años seguidos, de 1968 a 1972.\n\nFuente: https://fr.wikipedia.org/wiki/Giacomo_Agostini",
+    "astuce": null
+  },
+  {
+    "id": "0308ab3f-4e1b-45ff-b602-b03dfd4a6de9",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto neerlandés ganó el campeonato del mundo de Fórmula 1 cuatro años seguidos, de 2021 a 2024?",
+    "reponse": "Max Verstappen",
+    "choix": [
+      "Max Verstappen",
+      "Lewis Hamilton",
+      "Charles Leclerc",
+      "Lando Norris"
+    ],
+    "notesParChoix": {
+      "Lando Norris": "Subcampeón en 2024, se corona en 2025 con dos puntos de ventaja sobre Verstappen: fue quien acabó con su racha de cuatro títulos."
+    },
+    "explication": "Su victoria de 2021, lograda en una última vuelta muy polémica en el Gran Premio de Abu Dabi frente a Lewis Hamilton, sigue siendo uno de los desenlaces más discutidos de la historia de la disciplina.\n\nFuente: https://fr.wikipedia.org/wiki/Max_Verstappen",
+    "astuce": "MAX Verstappen, el MÁXimo: cuatro títulos seguidos, de 2021 a 2024."
+  },
+  {
+    "id": "3e88cc0d-840f-4f8a-bb5f-46a2a141e8b3",
+    "statut": "traduite",
+    "enonce": "¿Qué piloto, campeón en 2010 con 23 años, se convirtió entonces en el campeón del mundo más joven de la historia de la Fórmula 1?",
+    "reponse": "Sebastian Vettel",
+    "choix": [
+      "Sebastian Vettel",
+      "Max Verstappen",
+      "Lewis Hamilton",
+      "Fernando Alonso"
+    ],
+    "notesParChoix": {
+      "Max Verstappen": "Campeón del mundo por primera vez en 2021, con 24 años, mayor que Vettel en 2010.",
+      "Lewis Hamilton": "Campeón del mundo en 2008, algo mayor que Vettel en su primer título.",
+      "Fernando Alonso": "Campeón del mundo en 2005 con 24 años, mayor que Vettel en su primer título."
+    },
+    "explication": "Vettel tenía 23 años, 4 meses y 11 días cuando fue campeón del mundo con Red Bull en 2010, más de cinco meses menos que Lewis Hamilton, campeón con 23 años cumplidos en 2008, que solo había conservado el récord dos años.\n\nFuente: https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
+    "astuce": null
+  },
+  {
+    "id": "8d3b1803-1295-45fa-9206-a0264c488237",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador chino de tenis de mesa fue, en 2019, el primero desde los años 1960 en ganar tres mundiales individuales masculinos seguidos (2015, 2017 y 2019)?",
+    "reponse": "Ma Long",
+    "choix": [
+      "Ma Long",
+      "Wang Hao",
+      "Zhang Jike",
+      "Fan Zhendong"
+    ],
+    "notesParChoix": {
+      "Wang Hao": "Jugador chino con varias medallas olímpicas, pero sin ese triplete mundial consecutivo.",
+      "Zhang Jike": "Campeón del mundo individual en 2011 y 2013, olímpico en 2012: dos mundiales seguidos, no tres.",
+      "Fan Zhendong": "Campeón del mundo individual en 2021 y 2023, olímpico en 2024, pero sin un tercer mundial seguido."
+    },
+    "explication": "Ma Long ganó tres mundiales individuales masculinos consecutivos en 2015, 2017 y 2019, el primero en lograrlo desde Zhuang Zedong en los años 1960.\n\nFuente: https://fr.wikipedia.org/wiki/Ma_Long",
+    "astuce": "Ma LONG, como un reinado LONGevo: tres mundiales seguidos."
+  },
+  {
+    "id": "b90c6ed4-131f-4794-999a-658cb0c413f9",
+    "statut": "traduite",
+    "enonce": "¿Qué presidente del Real Madrid dio nombre al estadio del club, inaugurado en 1947?",
+    "reponse": "Santiago Bernabéu",
+    "choix": [
+      "Santiago Bernabéu",
+      "Florentino Pérez",
+      "Ramón Mendoza",
+      "Vicente Calderón"
+    ],
+    "notesParChoix": {
+      "Florentino Pérez": "Presidente del Real Madrid de 2000 a 2006 y desde 2009: el estadio se renovó bajo su mandato, sin tomar su nombre.",
+      "Ramón Mendoza": "Presidente del Real Madrid de 1985 a 1995, en tiempos de la «Quinta del Buitre»; el estadio ya se llamaba Bernabéu.",
+      "Vicente Calderón": "Presidente del Atlético de Madrid, el vecino: fue el estadio de ese club el que recibió su nombre, en 1972."
+    },
+    "explication": "Presidente de 1943 a 1978, hizo construir el Nuevo Chamartín, rebautizado en su honor en 1955; desde 2025, el estadio se llama simplemente «Bernabéu».\n\nFuente: https://fr.wikipedia.org/wiki/Bernab%C3%A9u",
+    "astuce": "Bernabéu en el Real, Calderón antaño en el Atlético: en Madrid, estadios de presidentes."
+  },
+  {
+    "id": "78c3e68c-5b0b-457c-a2ab-3c6f549a556e",
+    "statut": "traduite",
+    "enonce": "¿Qué pedagogo está considerado el fundador de los Juegos Olímpicos modernos?",
+    "reponse": "Pierre de Coubertin",
+    "choix": [
+      "Pierre de Coubertin",
+      "Jules Ferry",
+      "Henri Didon",
+      "Demetrios Vikelas"
+    ],
+    "notesParChoix": {
+      "Jules Ferry": "Ministro de Instrucción Pública, autor de las leyes de enseñanza gratuita y obligatoria, sin papel en los Juegos.",
+      "Henri Didon": "Dominico, amigo de Coubertin, creador del lema olímpico «Citius, Altius, Fortius».",
+      "Demetrios Vikelas": "Escritor griego, primer presidente del COI (1894-1896), pero la idea de renovar los Juegos era de Coubertin."
+    },
+    "explication": "En el congreso de la Sorbona, en junio de 1894, Coubertin hace proclamar el restablecimiento de los Juegos y funda el COI, que preside de 1896 a 1925. El lema «Citius, Altius, Fortius» es de su amigo el padre dominico Henri Didon (1891).\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_de_Coubertin",
+    "astuce": "Un barón francés que se empeñó en resucitar Olimpia: COUBERTIN."
+  },
+  {
+    "id": "68b28d50-bd9e-44fe-abd2-54f19b71452b",
+    "statut": "traduite",
+    "enonce": "¿Qué quarterback estadounidense tiene el récord de victorias en la Super Bowl, con siete títulos?",
+    "reponse": "Tom Brady",
+    "choix": [
+      "Tom Brady",
+      "Peyton Manning",
+      "Joe Montana",
+      "Patrick Mahomes"
+    ],
+    "notesParChoix": {
+      "Peyton Manning": "Ganó dos Super Bowls, con los Colts (XLI) y después con los Broncos (50).",
+      "Joe Montana": "Cuatro Super Bowls con los 49ers de San Francisco, lejos de los siete de Brady.",
+      "Patrick Mahomes": "Tres Super Bowls al acabar la temporada 2025 (LIV, LVII, LVIII), con los Chiefs."
+    },
+    "explication": "Ganó seis de esos títulos con los New England Patriots y uno con los Tampa Bay Buccaneers.\n\nFuente: https://fr.wikipedia.org/wiki/Tom_Brady",
+    "astuce": null
+  },
+  {
+    "id": "e4edb12b-459b-4799-a8b9-0157bf18ccd1",
+    "statut": "traduite",
+    "enonce": "¿Qué remero británico ganó un oro olímpico en cinco Juegos consecutivos, de 1984 a 2000?",
+    "reponse": "Steve Redgrave",
+    "choix": [
+      "Steve Redgrave",
+      "Matthew Pinsent",
+      "James Cracknell",
+      "Ed Coode"
+    ],
+    "notesParChoix": {
+      "Matthew Pinsent": "Compañero de Redgrave, cuatro veces campeón olímpico, un título menos.",
+      "James Cracknell": "Miembro del cuatro sin timonel ganador en 2000, solo dos veces campeón olímpico.",
+      "Ed Coode": "Remero británico con medalla olímpica, sin una racha de cinco títulos seguidos."
+    },
+    "explication": "Sus cinco títulos olímpicos llegaron en tres embarcaciones distintas: el cuatro con timonel en 1984, el dos sin timonel en 1988, 1992 y 1996, y el cuatro sin timonel en 2000.\n\nFuente: https://fr.wikipedia.org/wiki/Steve_Redgrave",
+    "astuce": "RedGRAve dejó su nombre GRAbado en cinco Juegos Olímpicos seguidos."
+  },
+  {
+    "id": "44d8dd57-2a38-4652-9a18-2235cb51ce4c",
+    "statut": "traduite",
+    "enonce": "¿Qué saltador tiene desde 1993 el récord del mundo de salto de altura masculino, con 2,45 m superados en Salamanca?",
+    "reponse": "Javier Sotomayor",
+    "choix": [
+      "Javier Sotomayor",
+      "Mutaz Essa Barshim",
+      "Stefan Holm",
+      "Patrik Sjöberg"
+    ],
+    "notesParChoix": {
+      "Mutaz Essa Barshim": "Campeón olímpico catarí, mejor marca de 2,43 m, por debajo del récord.",
+      "Stefan Holm": "Sueco, campeón olímpico en 2004; sus marcas, 2,37 m al aire libre y 2,40 m en pista cubierta, no llegan a 2,45 m.",
+      "Patrik Sjöberg": "Antiguo plusmarquista mundial (2,42 m) en los años 1980, superado desde entonces."
+    },
+    "explication": "Este récord de 1993 es uno de los más antiguos aún vigentes del atletismo: nadie ha conseguido superar 2,45 m desde entonces.\n\nFuente: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+    "astuce": "SotoMAYOR: nadie ha saltado a mayor altura que él."
+  },
+  {
+    "id": "ba1c5001-9d84-4774-ad0d-16b060a3488d",
+    "statut": "traduite",
+    "enonce": "¿Qué saltador tiene desde marzo de 2025 el récord del mundo de vuelo en esquí, con un salto de 254,5 metros en Planica?",
+    "reponse": "Domen Prevc",
+    "choix": [
+      "Domen Prevc",
+      "Stefan Kraft",
+      "Anders Fannemel",
+      "Ryoyu Kobayashi"
+    ],
+    "notesParChoix": {
+      "Stefan Kraft": "Antiguo plusmarquista (253,5 m desde 2017), superado por Prevc en 2025.",
+      "Anders Fannemel": "Tuvo el récord de 2015 a 2017, con 251,5 m en Vikersund.",
+      "Ryoyu Kobayashi": "Campeón olímpico japonés; su salto de 291 m en Islandia (2024), fuera de competición, no está homologado por la FIS."
+    },
+    "explication": "El esloveno batió por un metro el récord del austriaco Stefan Kraft (253,5 m), vigente desde 2017, en el Letalnica bratov Gorišek, el trampolín de vuelo de Planica.\n\nFuente: https://fr.wikipedia.org/wiki/Record_du_monde_de_saut_à_ski",
+    "astuce": "Antes que Domen, su hermano Peter Prevc fue el primero en 250 m: el récord sigue en los Prevc."
+  },
+  {
+    "id": "31287254-6553-443e-945d-78ad4baf03d3",
+    "statut": "traduite",
+    "enonce": "¿Qué esquiador tiene el récord del mundo de velocidad en esquí, con 255,5 km/h alcanzados en Vars en marzo de 2023?",
+    "reponse": "Simon Billy",
+    "choix": [
+      "Simon Billy",
+      "Simone Origone",
+      "Ivan Origone",
+      "Bastien Montès"
+    ],
+    "notesParChoix": {
+      "Simone Origone": "El mayor de los hermanos Origone, plusmarquista de 2006 a 2016 (hasta 252,632 km/h), superado por su hermano Ivan.",
+      "Ivan Origone": "Hermano menor de Simone, plusmarquista mundial de 2016 a 2023 con 254,958 km/h: es el récord que batió Billy.",
+      "Bastien Montès": "Esquiador de velocidad francés, campeón del mundo en 2017, pero nunca plusmarquista mundial (251,397 km/h como mejor marca)."
+    },
+    "explication": "El francés Simon Billy estableció el récord mundial de esquí de velocidad el 22 de marzo de 2023 en Vars (Altos Alpes), siendo el primero en superar la barrera de los 255 km/h: borró los 254,958 km/h del italiano Ivan Origone (2016).\n\nFuente: https://fr.wikipedia.org/wiki/Simon_Billy",
+    "astuce": "Simon BILLy rueda cuesta abajo como una bola de BILLar: 255,5 km/h, récord del mundo."
+  },
+  {
+    "id": "31d34edb-163d-486e-8207-eb7b1d906afd",
+    "statut": "traduite",
+    "enonce": "¿Qué esquiador tiene el récord de grandes globos de cristal (clasificación general de la Copa del Mundo de esquí alpino), con ocho seguidos de 2012 a 2019?",
+    "reponse": "Marcel Hirscher",
+    "choix": [
+      "Marcel Hirscher",
+      "Ingemar Stenmark",
+      "Marc Girardelli",
+      "Hermann Maier"
+    ],
+    "notesParChoix": {
+      "Ingemar Stenmark": "Leyenda sueca del esquí alpino, con tres grandes globos de cristal en su carrera.",
+      "Marc Girardelli": "Nacido en Austria pero compitiendo por Luxemburgo, tenía el récord masculino con cinco (1985 a 1993), superado por Hirscher en 2017.",
+      "Hermann Maier": "Esquiador austriaco apodado «Herminator», con cuatro grandes globos de cristal."
+    },
+    "explication": "El austriaco Marcel Hirscher superó el récord masculino de Marc Girardelli (cinco grandes globos) y después el de Annemarie Moser-Pröll (seis), absoluto, al ganar ocho años seguidos. Ingemar Stenmark conserva el récord masculino de victorias en la Copa del Mundo (86).\n\nFuente: https://fr.wikipedia.org/wiki/Marcel_Hirscher",
+    "astuce": "Un dron se estrelló a sus talones en un eslalon nocturno, Italia 2015: Marcel Hirscher."
+  },
+  {
+    "id": "658b8e0b-5383-4512-9bcf-7d9e76f8a594",
+    "statut": "traduite",
+    "enonce": "¿Qué snowboarder tiene el récord de oros olímpicos en halfpipe, con tres títulos en 2006, 2010 y 2018?",
+    "reponse": "Shaun White",
+    "choix": [
+      "Shaun White",
+      "Iouri Podladtchikov",
+      "Scotty James",
+      "Ayumu Hirano"
+    ],
+    "notesParChoix": {
+      "Iouri Podladtchikov": "Suizo, campeón olímpico de halfpipe en 2014, pero un solo título olímpico.",
+      "Scotty James": "Australiano con varias medallas en halfpipe, sin oro olímpico.",
+      "Ayumu Hirano": "Japonés, campeón olímpico de halfpipe en 2022, pero un solo título olímpico."
+    },
+    "explication": "Shaun White ganó el oro olímpico en halfpipe en Turín 2006, Vancouver 2010 y PyeongChang 2018, un récord absoluto en esta disciplina.\n\nFuente: https://fr.wikipedia.org/wiki/Shaun_White",
+    "astuce": "El rey del halfpipe lleva el color de la nieve: Shaun WHITE, «blanco» en inglés."
+  }
+]

@@ -1,0 +1,805 @@
+[
+  {
+    "id": "79a26983-453b-4abf-8a11-08b6afa8434b",
+    "statut": "traduite",
+    "enonce": "¿Qué república autónoma, exclave de Azerbaiyán separado del resto del país por territorio armenio, comparte además fronteras con Irán y Turquía?",
+    "reponse": "Najicheván",
+    "choix": [
+      "Najicheván",
+      "Nagorno Karabaj",
+      "Ayaria",
+      "Osetia del Sur"
+    ],
+    "notesParChoix": {
+      "Nagorno Karabaj": "Región montañosa enclavada en Azerbaiyán, mucho tiempo en manos de separatistas armenios y recuperada por completo por Bakú en 2023: no está separada del país.",
+      "Ayaria": "Región autónoma de Georgia, a orillas del mar Negro, sin relación con esta configuración.",
+      "Osetia del Sur": "Territorio separatista de Georgia, sin relación con Azerbaiyán."
+    },
+    "explication": "Najicheván está separado del resto de Azerbaiyán por una franja de territorio armenio. Su corta frontera con Turquía, de apenas unos kilómetros, tiene una importancia geopolítica considerable.\n\nFuente: https://fr.wikipedia.org/wiki/Nakhitchevan",
+    "astuce": "Según la leyenda, NAJicheván significa «lugar del descenso»: el de Noé al salir del Arca."
+  },
+  {
+    "id": "02c64c44-c6c6-4db3-b95b-16a969664011",
+    "statut": "traduite",
+    "enonce": "¿Qué gran extensión de agua salada del norte de Canadá, a veces considerada mar interior más que simple bahía, cubre más de 800 000 km² y se hiela casi por completo cada invierno?",
+    "reponse": "La bahía de Hudson",
+    "choix": [
+      "La bahía de Hudson",
+      "La bahía de Baffin",
+      "La bahía de James",
+      "El golfo de San Lorenzo"
+    ],
+    "notesParChoix": {
+      "La bahía de Baffin": "Extensión de agua entre Groenlandia y la isla de Baffin, más pequeña (unos 690 000 km²).",
+      "La bahía de James": "Prolongación sur de la bahía de Hudson, pero mucho más pequeña.",
+      "El golfo de San Lorenzo": "Golfo del este de Canadá, sin comparación con la bahía de Hudson."
+    },
+    "explication": "La bahía de Hudson está bordeada por Manitoba, Ontario, Quebec y Nunavut. A pesar de su tamaño, es poco profunda (125 m de media); sus ríos le aportan agua dulce, lo que reduce la salinidad en superficie. El hielo se forma desde octubre y persiste hasta junio. Lleva el nombre del explorador Henry Hudson, que quedó allí atrapado en el hielo en 1610.\n\nFuente: https://fr.wikipedia.org/wiki/Baie_d%27Hudson",
+    "astuce": "Henry HUDSON dejó allí su nombre: su tripulación lo abandonó en esas aguas en 1611."
+  },
+  {
+    "id": "b8e217bd-7dd1-472a-93cd-e3a594e370fd",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad de Sudamérica, a más de 3600 metros de altitud, pasa por ser la capital más alta del mundo?",
+    "reponse": "La Paz (Bolivia)",
+    "choix": [
+      "La Paz (Bolivia)",
+      "Quito (Ecuador)",
+      "Bogotá (Colombia)",
+      "Lima (Perú)"
+    ],
+    "notesParChoix": null,
+    "explication": "Sede del gobierno boliviano, La Paz no es sin embargo la capital constitucional del país. Su centro está a 3650 m, en el fondo de una hondonada dominada por El Alto, en el Altiplano, a 4000 m.\n\nFuente: https://fr.wikipedia.org/wiki/La_Paz",
+    "astuce": "La Paz vive a 3650 m, más alto que el Aneto, el techo de los Pirineos (3404 m)."
+  },
+  {
+    "id": "b091396d-43d9-4c27-a8ce-8175e051e439",
+    "statut": "traduite",
+    "enonce": "¿De qué ciudad italiana se dice tradicionalmente que está construida sobre siete colinas?",
+    "reponse": "Roma",
+    "choix": [
+      "Roma",
+      "Milán",
+      "Nápoles",
+      "Turín"
+    ],
+    "notesParChoix": null,
+    "explication": "Estas siete colinas (entre ellas el Palatino y el Capitolio) acogieron los primeros asentamientos que, según la leyenda, fundaron la ciudad en 753 a. C.\n\nFuente: https://fr.wikipedia.org/wiki/Rome",
+    "astuce": "«Roma no se hizo en un día»: se hizo sobre siete colinas."
+  },
+  {
+    "id": "39276d3d-a913-4fb6-a669-8dfa27eeedb8",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad italiana, construida sobre más de 100 islotes separados por canales, está amenazada por la subida de las aguas?",
+    "reponse": "Venecia",
+    "choix": [
+      "Venecia",
+      "Génova",
+      "Nápoles",
+      "Trieste"
+    ],
+    "notesParChoix": {
+      "Génova": "Gran puerto de Liguria, construido en tierra firme junto a su golfo, al abrigo de las montañas: ni islotes ni laguna.",
+      "Nápoles": "Construida sobre colinas junto a su bahía, entre el Vesubio y los Campos Flégreos: su gran riesgo es volcánico.",
+      "Trieste": "Puerto del Adriático como Venecia, pero construido en la costa, al pie de las montañas, cerca de la frontera eslovena."
+    },
+    "explication": "Asentada sobre pilotes de madera clavados en el fango, la ciudad se hunde mientras el mar sube. El sistema de diques móviles MOSE, operativo desde 2020, intenta protegerla de las repetidas inundaciones llamadas «acqua alta», cada vez más frecuentes con el cambio climático.\n\nFuente: https://fr.wikipedia.org/wiki/Venise",
+    "astuce": null
+  },
+  {
+    "id": "e9e995ef-6515-4d82-94f1-545e71e7ac4e",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad, antes Akmolinsk, Tselinograd y luego Akmola, se llamó Nursultán de 2019 a 2022?",
+    "reponse": "Astaná",
+    "choix": [
+      "Astaná",
+      "Almatý",
+      "Biskek",
+      "Dusambé"
+    ],
+    "notesParChoix": {
+      "Almatý": "Se llamó Verny y luego Alma-Ata hasta 1993.",
+      "Biskek": "Se llamó Frunze de 1926 a 1991.",
+      "Dusambé": "Se llamó Stalinabad de 1929 a 1961."
+    },
+    "explication": "Tselinograd, «la ciudad de las tierras vírgenes», recordaba la gran campaña agrícola lanzada por Jrushchov en la estepa; Nursultán honraba al presidente Nazarbáyev, que acababa de dimitir. La ciudad recuperó su nombre en 2022.\n\nFuente: https://fr.wikipedia.org/wiki/Astana ; https://en.wikipedia.org/wiki/Bishkek ; https://www.britannica.com/place/Bishkek",
+    "astuce": "ASTANÁ significa «la capital»: su nombre dice en lo que se convirtió en 1998."
+  },
+  {
+    "id": "b3e13aed-e89f-491b-b0c5-6d2fb049f4af",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad, la más poblada de Birmania (Myanmar), fue la capital del país hasta que la junta militar empezó, en 2005, a trasladar el gobierno a una ciudad nueva?",
+    "reponse": "Rangún",
+    "choix": [
+      "Rangún",
+      "Mandalay",
+      "Naipyidó",
+      "Bagan"
+    ],
+    "notesParChoix": {
+      "Mandalay": "Segunda ciudad del país y capital real fundada en 1857, pero nunca capital de la Birmania independiente.",
+      "Naipyidó": "Ciudad nueva construida por la junta en el centro del país: fue ella la que sustituyó a Rangún como capital.",
+      "Bagan": "Capital del reino de Pagan del siglo IX al XIII, con miles de monumentos, pero nunca capital moderna."
+    },
+    "explication": "Capital de la Birmania británica y luego independiente a partir de 1853, Rangún vio marcharse al gobierno en noviembre de 2005 hacia Naipyidó, 322 km al norte; Naipyidó no es oficialmente la capital hasta el 27 de marzo de 2006.\n\nFuente: https://fr.wikipedia.org/wiki/Rangoun",
+    "astuce": "RANGún perdió el RANGo de capital en 2005, no el de ciudad más grande del país."
+  },
+  {
+    "id": "582d42d8-1ad2-4a80-8ac4-b098c1bb35f4",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad, menos poblada que Zúrich o Ginebra, hace de capital de Suiza?",
+    "reponse": "Berna",
+    "choix": [
+      "Berna",
+      "Lausana",
+      "Basilea",
+      "Lucerna"
+    ],
+    "notesParChoix": {
+      "Lausana": "Sede del Tribunal Federal, situado fuera de Berna por federalismo, y cuarta ciudad del país: más poblada que Berna, pero no sede del gobierno.",
+      "Basilea": "Tercera ciudad de Suiza, más poblada que Berna; no estaba en liza en 1848, cuando hubo que elegir la sede de las autoridades.",
+      "Lucerna": "Candidata en 1848 por su posición central, descartada en favor de Berna; se le prometió el Tribunal Federal de Seguros."
+    },
+    "explication": "Berna no es oficialmente la capital: Suiza no designa ninguna, y Berna lleva desde 1848 el título de «ciudad federal», sede del gobierno y del Parlamento. Las Cámaras la prefirieron a Zúrich y Lucerna el 28 de noviembre de 1848, por su posición central, su cercanía a la Suiza francesa y consideraciones militares.\n\nFuente: https://fr.wikipedia.org/wiki/Berne",
+    "astuce": null
+  },
+  {
+    "id": "270de938-66e5-4450-bd76-62ae126c31f1",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad, simple villa otomana de unos 30 000 habitantes a comienzos del siglo XX, se convirtió en capital de Turquía en 1923?",
+    "reponse": "Ankara",
+    "choix": [
+      "Ankara",
+      "Estambul",
+      "Esmirna",
+      "Bursa"
+    ],
+    "notesParChoix": null,
+    "explication": "Elegida por Mustafa Kemal Atatürk en 1923 por su ubicación más central y estratégica que la de Estambul, considerada entonces demasiado expuesta y asociada al caído Imperio otomano.\n\nFuente: https://fr.wikipedia.org/wiki/Ankara",
+    "astuce": "ANKARA es la antigua ANGORA: la ciudad dio nombre a las cabras y gatos de pelo largo."
+  },
+  {
+    "id": "67016712-55a0-4e92-8294-bb6512e72353",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad, sede del Tribunal Supremo, es la capital constitucional de Bolivia, mientras que La Paz es la sede del gobierno?",
+    "reponse": "Sucre",
+    "choix": [
+      "Sucre",
+      "Santa Cruz de la Sierra",
+      "Cochabamba",
+      "Potosí"
+    ],
+    "notesParChoix": {
+      "Santa Cruz de la Sierra": "La ciudad más poblada de Bolivia, pero sin rango de capital.",
+      "Cochabamba": "Gran ciudad boliviana conocida por su clima templado, no capital.",
+      "Potosí": "Antigua ciudad minera colonial, célebre por la plata del Cerro Rico, sin rango de capital."
+    },
+    "explication": "Sucre, a unos 2800 metros de altitud, es la capital constitucional e histórica de Bolivia desde la independencia, pero La Paz concentra desde 1898 la mayor parte de las instituciones ejecutivas y legislativas.\n\nFuente: https://fr.wikipedia.org/wiki/Sucre_(Bolivie)",
+    "astuce": "BOLIVia debe su nombre a BOLÍVar, y su capital a la mano derecha de Bolívar, el mariscal Sucre."
+  },
+  {
+    "id": "32b13a63-6758-4d5c-acf2-db0ba6dd37ab",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad, sede del Parlamento, es la capital legislativa de Sudáfrica, junto a Pretoria (capital administrativa) y Bloemfontein (capital judicial)?",
+    "reponse": "Ciudad del Cabo",
+    "choix": [
+      "Ciudad del Cabo",
+      "Johannesburgo",
+      "Durban",
+      "Port Elizabeth"
+    ],
+    "notesParChoix": {
+      "Johannesburgo": "La ciudad más grande y capital económica del país, capital de la provincia de Gauteng y sede del Tribunal Constitucional, pero no capital nacional.",
+      "Durban": "Gran puerto de Sudáfrica, sin rango de capital.",
+      "Port Elizabeth": "Gran puerto del Cabo Oriental, rebautizado oficialmente Gqeberha en 2021, sin rango de capital."
+    },
+    "explication": "Esta inusual división de poderes entre tres ciudades se remonta a un compromiso alcanzado al formarse la Unión Sudafricana en 1910, entre las antiguas colonias rivales.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Cap",
+    "astuce": "Ciudad del CABO lleva las leyes a buen CABO: allí se votan."
+  },
+  {
+    "id": "d4277af2-e663-41eb-9ce6-231345a36412",
+    "statut": "traduite",
+    "enonce": "¿Qué isla canadiense del lago Hurón, con 2766 km², se considera la isla lacustre (isla en un lago) más grande del mundo?",
+    "reponse": "La isla Manitoulin",
+    "choix": [
+      "La isla Manitoulin",
+      "La isla del Príncipe Eduardo",
+      "La isla de Vancouver",
+      "La isla de Terranova"
+    ],
+    "notesParChoix": {
+      "La isla del Príncipe Eduardo": "Provincia canadiense insular, pero en el mar, no en un lago.",
+      "La isla de Vancouver": "Gran isla de la costa pacífica de Canadá, no en un lago.",
+      "La isla de Terranova": "Gran isla del Atlántico canadiense, no en un lago."
+    },
+    "explication": "Situada en Ontario, la isla Manitoulin alberga a su vez varios lagos, entre ellos el lago Manitou, que contiene pequeñas islas: una configuración de lago en una isla en un lago bastante única en el mundo.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%8Ele_Manitoulin",
+    "astuce": "MANITOUlin: Manitou, el espíritu de los anishinaabe; es la isla del Espíritu."
+  },
+  {
+    "id": "51409557-16a2-4f26-874b-d1f61cab951b",
+    "statut": "traduite",
+    "enonce": "¿Qué isla del Caribe está repartida entre dos países, Haití al oeste y la República Dominicana al este?",
+    "reponse": "La Española",
+    "choix": [
+      "La Española",
+      "Cuba",
+      "Jamaica",
+      "Puerto Rico"
+    ],
+    "notesParChoix": {
+      "Cuba": "La isla más grande de las Antillas, que pertenece a un solo país: Cuba.",
+      "Jamaica": "Isla de las Antillas Mayores al sur de Cuba, Estado soberano de una sola pieza desde su independencia en 1962.",
+      "Puerto Rico": "Isla de las Antillas Mayores ligada a Estados Unidos, del que es territorio no incorporado: ninguna frontera la divide."
+    },
+    "explication": "Es la única isla de las Antillas Mayores repartida entre dos Estados soberanos. Colón la bautizó La Española en 1492; en 1697, España reconoció el oeste a Francia: de ahí Haití, francófono, al oeste, y la República Dominicana, hispanohablante, al este. No es la única del Caribe: en las Antillas Menores, San Martín está dividida entre Francia y los Países Bajos.\n\nFuente: https://fr.wikipedia.org/wiki/Hispaniola",
+    "astuce": "La ESPAÑOLa de Colón: en ella, al este, se sigue hablando ESPAÑOL; al oeste está Haití."
+  },
+  {
+    "id": "2c64a3f3-7a0b-414a-9528-74cc0ce95eeb",
+    "statut": "traduite",
+    "enonce": "¿Qué isla mediterránea, antigua colonia británica, ha dado nombre al Estado miembro más pequeño de la Unión Europea?",
+    "reponse": "Malta",
+    "choix": [
+      "Malta",
+      "Chipre",
+      "Sicilia",
+      "Cerdeña"
+    ],
+    "notesParChoix": null,
+    "explication": "Con 316 km², Malta es el Estado más pequeño de la Unión Europea, tanto en superficie como en población. Su archipiélago ocupa sin embargo una posición estratégica entre Europa y el norte de África, lo que lo convirtió en objeto de deseo de numerosas potencias a lo largo de los siglos.\n\nFuente: https://fr.wikipedia.org/wiki/Malte",
+    "astuce": "Malta cabría casi treinta veces en Chipre: la más pequeña de la Unión es ella."
+  },
+  {
+    "id": "e7116923-3393-4983-ab59-16166c77034c",
+    "statut": "traduite",
+    "enonce": "¿Qué isla, la más grande del mundo, es un territorio autónomo vinculado a Dinamarca y cubierto en su mayor parte de hielo?",
+    "reponse": "Groenlandia",
+    "choix": [
+      "Groenlandia",
+      "Islandia",
+      "Nueva Guinea",
+      "Borneo"
+    ],
+    "notesParChoix": null,
+    "explication": "A pesar de su inmensa superficie, casi cuatro veces la Francia metropolitana, Groenlandia solo tiene unos 56 000 habitantes, concentrados en las costas libres de hielo.\n\nFuente: https://fr.wikipedia.org/wiki/Groenland",
+    "astuce": "Una «tierra verde» blanca de hielo en cuatro quintas partes: GROENlandia lleva mal su nombre."
+  },
+  {
+    "id": "283ad0d5-9d65-4997-b6da-dda35e6388cc",
+    "statut": "traduite",
+    "enonce": "¿Qué dos países comparten la frontera terrestre más larga del mundo?",
+    "reponse": "Canadá y Estados Unidos",
+    "choix": [
+      "Canadá y Estados Unidos",
+      "Rusia y China",
+      "Brasil y Bolivia",
+      "China y Kazajistán"
+    ],
+    "notesParChoix": null,
+    "explication": "Con unos 8891 km en dos tramos, al sur de Canadá y a lo largo de Alaska, esta frontera tiene además fama de ser la frontera sin militarizar más larga del mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_le_Canada_et_les_%C3%89tats-Unis",
+    "astuce": null
+  },
+  {
+    "id": "511a7b89-505a-4da9-8ae0-98392c023ffb",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Quito?",
+    "reponse": "Ecuador",
+    "choix": [
+      "Ecuador",
+      "Colombia",
+      "Paraguay",
+      "Perú"
+    ],
+    "notesParChoix": {
+      "Colombia": "Vecino del norte, cuya capital es Bogotá.",
+      "Paraguay": "País sin litoral, cuya capital es Asunción.",
+      "Perú": "Vecino del sur, cuya capital es Lima."
+    },
+    "explication": "Fundada por los españoles en 1534, Quito fue en 1978 uno de los primerísimos sitios inscritos en el patrimonio mundial de la Unesco.\n\nFuente: https://fr.wikipedia.org/wiki/Quito ; https://en.wikipedia.org/wiki/Quito",
+    "astuce": "Quito está a 2850 metros y casi exactamente sobre la línea que da nombre al país: el ecuador."
+  },
+  {
+    "id": "0b303e68-74fe-4e88-8d23-11b03b09f31f",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Rabat?",
+    "reponse": "Marruecos",
+    "choix": [
+      "Marruecos",
+      "Argelia",
+      "Mauritania",
+      "Túnez"
+    ],
+    "notesParChoix": null,
+    "explication": "Rabat se extiende en la costa atlántica, en la desembocadura del Bu Regreg, frente a Salé. Es la capital de Marruecos desde el protectorado francés, en 1912: allí tienen sede el palacio real, el Parlamento y los ministerios. Su medina, su alcazaba de los Udayas y su ciudad moderna figuran juntas en el patrimonio mundial de la UNESCO desde 2012.",
+    "astuce": "Rabat viene de ribat, el puesto fortificado: capital de Marruecos, con Casablanca como metrópoli."
+  },
+  {
+    "id": "77599243-1d04-4c1c-a1e4-7f6eef95b25a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Reikiavik?",
+    "reponse": "Islandia",
+    "choix": [
+      "Islandia",
+      "Dinamarca",
+      "Finlandia",
+      "Noruega"
+    ],
+    "notesParChoix": null,
+    "explication": "Reikiavik es la capital más septentrional del mundo, a dos grados del círculo polar. El calor del suelo calienta hoy casi todas las casas del país y alimenta piscinas al aire libre abiertas todo el año.",
+    "astuce": "Reikiavik, «la bahía de los humos»: el vapor de las aguas termales, tomado por humo. Islandia."
+  },
+  {
+    "id": "d8cdbc63-21cf-4023-825b-603530240b9b",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Riga?",
+    "reponse": "Letonia",
+    "choix": [
+      "Letonia",
+      "Bielorrusia",
+      "Estonia",
+      "Lituania"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundada en 1201 por el obispo Alberto de Buxhoeveden en la desembocadura del Daugava, Riga se convirtió en una gran ciudad de la Hansa a orillas del Báltico. Hoy es la ciudad más grande de los tres países bálticos, y su centro, rico en edificios Art nouveau, figura en el patrimonio mundial de la UNESCO.",
+    "astuce": "Riga, la de en medio: Estonia al norte, Letonia en el centro, Lituania al sur."
+  },
+  {
+    "id": "e38cd5a3-a925-45cb-9853-8b352add9bc7",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Riad?",
+    "reponse": "Arabia Saudí",
+    "choix": [
+      "Arabia Saudí",
+      "Kuwait",
+      "Catar",
+      "Emiratos Árabes Unidos"
+    ],
+    "notesParChoix": {
+      "Kuwait": "Emirato cuya capital también se llama Kuwait.",
+      "Catar": "Emirato de la península de Catar, con capital en Doha.",
+      "Emiratos Árabes Unidos": "Federación de siete emiratos, con capital en Abu Dabi."
+    },
+    "explication": "Su nombre significa «los jardines», por los oasis del lugar. Es la capital saudí desde 1824, cuando pasó a ser la sede del segundo Estado saudí.\n\nFuente: https://fr.wikipedia.org/wiki/Riyad ; https://en.wikipedia.org/wiki/Riyadh",
+    "astuce": "La Meca es la ciudad santa de Arabia Saudí, pero no su capital: es Riad."
+  },
+  {
+    "id": "79e15b6f-8d2b-4915-b569-cd3df709410b",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Roma?",
+    "reponse": "Italia",
+    "choix": [
+      "Italia",
+      "España",
+      "Grecia",
+      "Portugal"
+    ],
+    "notesParChoix": {
+      "España": "País cuya capital es Madrid.",
+      "Grecia": "País cuya capital es Atenas.",
+      "Portugal": "País cuya capital es Lisboa."
+    },
+    "explication": "Según la leyenda, Roma fue fundada por Rómulo en 753 a. C.\n\nFuente: https://fr.wikipedia.org/wiki/Rome ; https://en.wikipedia.org/wiki/Rome",
+    "astuce": "Roma: Italia, cuya capital contiene otro país, el Vaticano."
+  },
+  {
+    "id": "177fddaa-0f54-4901-97f3-ecd0c259a88d",
+    "statut": "traduite",
+    "enonce": "Con más de 140 000 km² entre Brasil, Bolivia y Paraguay, ¿cuál es el humedal tropical más grande del mundo?",
+    "reponse": "Pantanal",
+    "choix": [
+      "Pantanal",
+      "Delta del Okavango",
+      "Sundarbans",
+      "Pantanos del Sudd"
+    ],
+    "notesParChoix": {
+      "Delta del Okavango": "Gran humedal de Botsuana, pero mucho más pequeño (~15 000 km²).",
+      "Sundarbans": "El mayor bosque de manglares del mundo, pero mucho menos extenso que el Pantanal.",
+      "Pantanos del Sudd": "Gran humedal de Sudán del Sur, de tamaño muy variable (unos 30 000 km² de media, más de 130 000 km² en crecida): menos extenso que el Pantanal."
+    },
+    "explication": "El Pantanal, el mayor humedal tropical del mundo (de 140 000 a 195 000 km² según las estimaciones), supera a los otros grandes humedales tropicales, como el delta del Okavango en Botsuana y los Sundarbans en el sur de Asia. Sin la palabra «tropical», el título se le disputa, en especial por las tierras bajas de la bahía de Hudson, en Canadá.\n\nFuente: https://fr.wikipedia.org/wiki/Pantanal",
+    "astuce": "PANTANal viene de PANTANo en portugués: el humedal lleva el pantano en el nombre."
+  },
+  {
+    "id": "2ff454c1-b792-49be-8c72-7d75bdc0847f",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital San Marino?",
+    "reponse": "San Marino",
+    "choix": [
+      "San Marino",
+      "Andorra",
+      "Malta",
+      "Mónaco"
+    ],
+    "notesParChoix": null,
+    "explication": "San Marino, encaramada en el monte Titano, es la capital de la república del mismo nombre, enclavada en Italia entre Emilia-Romaña y las Marcas. Con 61 km² y unos 34 000 habitantes, es el tercer Estado más pequeño de Europa, tras el Vaticano y Mónaco.",
+    "astuce": "Ciudad y país homónimos: San Marino, la república más antigua del mundo, fundada dicen en 301."
+  },
+  {
+    "id": "99ef113f-ae9c-43db-ac05-818b11c808df",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital San José?",
+    "reponse": "Costa Rica",
+    "choix": [
+      "Costa Rica",
+      "Honduras",
+      "Nicaragua",
+      "Panamá"
+    ],
+    "notesParChoix": {
+      "Honduras": "País cuya capital es Tegucigalpa.",
+      "Nicaragua": "Vecino del norte, cuya capital es Managua.",
+      "Panamá": "Vecino del sureste, cuya capital también se llama Panamá."
+    },
+    "explication": "San José no fue capital hasta 1823: entonces sustituyó a Cartago, la primera capital del país.\n\nFuente: https://fr.wikipedia.org/wiki/San_José_(Costa_Rica) ; https://en.wikipedia.org/wiki/Cartago,_Costa_Rica",
+    "astuce": "San José: Costa Rica, que suprimió su ejército en 1948 y nunca lo ha recuperado."
+  },
+  {
+    "id": "b992603c-fa94-4e91-80c2-24911dac6056",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Santiago?",
+    "reponse": "Chile",
+    "choix": [
+      "Chile",
+      "Argentina",
+      "Bolivia",
+      "Perú"
+    ],
+    "notesParChoix": {
+      "Argentina": "Su capital es Buenos Aires, al otro lado de los Andes.",
+      "Bolivia": "Su capital constitucional es Sucre; el gobierno tiene sede en La Paz.",
+      "Perú": "Su capital es Lima."
+    },
+    "explication": "El conquistador Pedro de Valdivia la fundó el 12 de febrero de 1541, y su nombre honra al apóstol Santiago, patrón de España.\n\nFuente: https://en.wikipedia.org/wiki/Santiago ; https://fr.wikipedia.org/wiki/Santiago_(Chili)",
+    "astuce": "Santiago, al pie de los Andes: Chile, esa larga franja entre la cordillera y el Pacífico."
+  },
+  {
+    "id": "cd5e311e-b723-41c2-9998-f554e933edc2",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Sarajevo?",
+    "reponse": "Bosnia y Herzegovina",
+    "choix": [
+      "Bosnia y Herzegovina",
+      "Croacia",
+      "Montenegro",
+      "Serbia"
+    ],
+    "notesParChoix": {
+      "Croacia": "Su capital es Zagreb.",
+      "Montenegro": "Su capital es Podgorica.",
+      "Serbia": "Su capital es Belgrado."
+    },
+    "explication": "Los otomanos la fundaron hacia 1461: su primer gobernador de Bosnia, Isa-beg Isaković, construyó allí un palacio, en turco «saray», que dio nombre a la ciudad.\n\nFuente: https://en.wikipedia.org/wiki/Sarajevo ; https://fr.wikipedia.org/wiki/Sarajevo",
+    "astuce": "Sarajevo: Bosnia y Herzegovina, donde el atentado de 1914 desató la Primera Guerra Mundial."
+  },
+  {
+    "id": "700114bb-d8fd-4fa8-9b1f-c95e0d5f91c5",
+    "statut": "traduite",
+    "enonce": "Según el informe de la ONU publicado en noviembre de 2025, ¿cuál es la aglomeración urbana más poblada del mundo, con casi 42 millones de habitantes?",
+    "reponse": "Yakarta",
+    "choix": [
+      "Yakarta",
+      "Tokio",
+      "Daca",
+      "Shanghái"
+    ],
+    "notesParChoix": {
+      "Tokio": "Mucho tiempo primera en la clasificación de la ONU, cae al tercer puesto en 2025, con unos 33 millones de habitantes.",
+      "Daca": "Segunda en 2025 según la ONU (36,6 millones de habitantes), debería ser la primera aglomeración del mundo de aquí a 2050.",
+      "Shanghái": "Casi 30 millones de habitantes: solo quinta en la clasificación de la ONU en 2025, por detrás de Nueva Delhi."
+    },
+    "explication": "Para su informe de 2025, la ONU adoptó un método homogéneo entre países para delimitar las ciudades: Yakarta supera a Daca y a Tokio, que encabezaba las clasificaciones anteriores y ahora es tercera con 33 millones de habitantes.\n\nFuente: https://fr.wikipedia.org/wiki/Jakarta ; https://www.un.org/sustainabledevelopment/blog/2025/11/press-release-wup2025/",
+    "astuce": null
+  },
+  {
+    "id": "9c1e18dc-89b3-4fc5-8adc-2463767be8e3",
+    "statut": "traduite",
+    "enonce": "Según las estimaciones de la ONU, ¿cuál es el país más poblado del mundo?",
+    "reponse": "La India",
+    "choix": [
+      "La India",
+      "China",
+      "Estados Unidos",
+      "Indonesia"
+    ],
+    "notesParChoix": {
+      "China": "Mucho tiempo la más poblada, fue superada por la India en 2023; su población baja desde 2022.",
+      "Estados Unidos": "Tercer país más poblado, con unos 340 millones de habitantes.",
+      "Indonesia": "Cuarto país más poblado, con casi 290 millones de habitantes."
+    },
+    "explication": "Según las estimaciones de la ONU, la India superó a China en la primavera de 2023 con más de 1,4 mil millones de habitantes, mientras la población china empezaba a disminuir.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9mographie_de_l%27Inde",
+    "astuce": null
+  },
+  {
+    "id": "f56b4436-8311-45bd-92de-e14483722569",
+    "statut": "traduite",
+    "enonce": "Según las mediciones oficiales chinas publicadas en 2012, incluidos ramales y tramos hoy destruidos, ¿cuál es la longitud total de la Gran Muralla China?",
+    "reponse": "Unos 21 200 km",
+    "choix": [
+      "Unos 21 200 km",
+      "Unos 8850 km",
+      "Unos 3500 km",
+      "Unos 50 000 km"
+    ],
+    "notesParChoix": {
+      "Unos 8850 km": "Cifra real, pero corresponde a un estudio de 2009 limitado a los restos de una sola dinastía.",
+      "Unos 3500 km": "Subestimación que no corresponde a ningún estudio oficial chino.",
+      "Unos 50 000 km": "Cifra demasiado alta, nunca aceptada por las autoridades chinas."
+    },
+    "explication": "Esta estimación de 21 196 km, primera cifra definitiva publicada por China, incluye todos los tramos construidos desde la Antigüedad por distintas dinastías, incluidos algunos hoy desaparecidos. Un estudio más restrictivo de 2009, limitado a los restos de una sola dinastía, daba unos 8850 km.\n\nFuente: https://fr.wikipedia.org/wiki/Grande_Muraille_de_Chine",
+    "astuce": "Contando todos sus tramos, la Gran Muralla daría más de MEDIA vuelta a la Tierra por el ecuador."
+  },
+  {
+    "id": "d19bc6e4-fb2d-4ffa-b7fa-b62d138f8dcc",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Singapur?",
+    "reponse": "Singapur",
+    "choix": [
+      "Singapur",
+      "Brunéi",
+      "Indonesia",
+      "Malasia"
+    ],
+    "notesParChoix": {
+      "Brunéi": "Su capital es Bandar Seri Begawan.",
+      "Indonesia": "Su capital es Yakarta.",
+      "Malasia": "Su capital es Kuala Lumpur; Singapur formó parte de ella de 1963 a 1965."
+    },
+    "explication": "Singapur no es independiente por elección: entró en la federación de Malasia en 1963, fue expulsado y se convirtió en soberano el 9 de agosto de 1965.\n\nFuente: https://en.wikipedia.org/wiki/Singapore ; https://fr.wikipedia.org/wiki/Singapour",
+    "astuce": "Singapur es una ciudad-Estado: la isla entera es el país, no hay otra ciudad que nombrar."
+  },
+  {
+    "id": "061c7fc6-bd2a-4931-b238-036f40d7cc11",
+    "statut": "traduite",
+    "enonce": "Situada en el macizo de Arabika, en Abjasia, ¿qué sima se convirtió en 2004 en la primera cavidad natural explorada más allá de los 2000 metros de profundidad?",
+    "reponse": "La sima Krúbera-Voronia",
+    "choix": [
+      "La sima Krúbera-Voronia",
+      "La sima Veriovkina",
+      "La sima Lamprechtsofen",
+      "La sima Sarma"
+    ],
+    "notesParChoix": {
+      "La sima Veriovkina": "Su vecina y rival: no se exploró más allá de los 2000 m hasta agosto de 2017, y desde entonces disputa a la Krúbera-Voronia el récord de profundidad.",
+      "La sima Lamprechtsofen": "Sima austriaca, profunda pero muy por detrás de las simas abjasias.",
+      "La sima Sarma": "Otra sima del macizo de Arabika, profunda pero menos que sus dos vecinas."
+    },
+    "explication": "En 2004, un equipo ucraniano cruzó allí por primera vez en la historia la cota de −2000 metros. Desde 2017, la vecina sima Veriovkina le disputa el récord de profundidad: en agosto de 2024, la Krúbera-Voronia se volvió a medir en 2224 m y la Veriovkina se redujo a 2209 m, pero algunas listas especializadas aún sitúan a esta última en cabeza. Su segundo nombre, Voronia, «de los cuervos», viene de los cuervos que anidan en su pozo de entrada.\n\nFuente: https://fr.wikipedia.org/wiki/Krubera-Voronja",
+    "astuce": null
+  },
+  {
+    "id": "7183a1c1-84d6-48d2-926c-7b3c63dea922",
+    "statut": "traduite",
+    "enonce": "Situado a unos 2688 km de cualquier tierra emergida, ¿cómo se llama el punto del Pacífico Sur considerado el polo oceánico de inaccesibilidad del planeta?",
+    "reponse": "Punto Nemo",
+    "choix": [
+      "Punto Nemo",
+      "Polo Sur magnético",
+      "Fosa de las Marianas",
+      "Isla de Pascua"
+    ],
+    "notesParChoix": {
+      "Polo Sur magnético": "Punto donde el campo magnético terrestre es vertical, sin relación con la lejanía de la tierra.",
+      "Fosa de las Marianas": "El punto más profundo de los océanos, pero no el más alejado de toda tierra.",
+      "Isla de Pascua": "Tierra habitada relativamente cercana al Punto Nemo, pero no es ese punto."
+    },
+    "explication": "Calculado en 1992 por el geodesta Hrvoje Lukatela, este punto está tan aislado que los astronautas de la Estación Espacial Internacional, en órbita a 400 km de altitud, suelen ser los seres humanos más cercanos.\n\nFuente: https://fr.wikipedia.org/wiki/Point_Nemo",
+    "astuce": "NEMO significa «nadie» en latín: el punto del océano donde no hay nadie."
+  },
+  {
+    "id": "800c3332-db6a-4a31-b40e-a710734b101a",
+    "statut": "traduite",
+    "enonce": "Situada entre 2248 y 2648 metros de altitud, ¿qué capital asiática figura entre las más altas del mundo?",
+    "reponse": "Timbu",
+    "choix": [
+      "Timbu",
+      "Katmandú",
+      "Ulán Bator",
+      "Naipyidó"
+    ],
+    "notesParChoix": {
+      "Katmandú": "Capital de Nepal, unos 1400 m de altitud, mucho más baja.",
+      "Ulán Bator": "Capital mongola, unos 1350 m de altitud.",
+      "Naipyidó": "Capital de Birmania, a solo un centenar de metros de altitud."
+    },
+    "explication": "Capital de Bután, Timbu se escalona en un fuerte desnivel en un valle del Himalaya, lo que explica ese intervalo de altitud.\n\nFuente: https://fr.wikipedia.org/wiki/Thimphou",
+    "astuce": null
+  },
+  {
+    "id": "c378a77b-43d1-42f1-841f-f04f7ddcba7d",
+    "statut": "traduite",
+    "enonce": "Situada a 78°13' de latitud norte, ¿qué ciudad es la localidad de más de 1000 habitantes más septentrional del mundo?",
+    "reponse": "Longyearbyen",
+    "choix": [
+      "Longyearbyen",
+      "Tromsø",
+      "Múrmansk",
+      "Reikiavik"
+    ],
+    "notesParChoix": {
+      "Tromsø": "Ciudad importante del Gran Norte noruego, pero situada solo hacia los 69°40' N.",
+      "Múrmansk": "La ciudad más grande al norte del círculo polar por población, pero a unos 69°N.",
+      "Reikiavik": "Capital islandesa, a unos 64°N, mucho menos septentrional."
+    },
+    "explication": "Capital del archipiélago noruego de Svalbard, Longyearbyen solo tiene al norte estaciones científicas o militares, sin verdadera población local.\n\nFuente: https://fr.wikipedia.org/wiki/Longyearbyen",
+    "astuce": "En Longyearbyen se oye LONG YEAR, «año largo» en inglés: su noche polar dura casi cuatro meses."
+  },
+  {
+    "id": "f8e96611-e335-4986-84db-b1c507839493",
+    "statut": "traduite",
+    "enonce": "Situada a unos 54°48' de latitud sur, ¿qué ciudad argentina suele considerarse la más austral del mundo?",
+    "reponse": "Ushuaia",
+    "choix": [
+      "Ushuaia",
+      "Punta Arenas",
+      "Puerto Williams",
+      "Río Gallegos"
+    ],
+    "notesParChoix": {
+      "Punta Arenas": "Ciudad chilena del estrecho de Magallanes, más poblada pero algo más al norte.",
+      "Puerto Williams": "Chilena y un poco más al sur; Chile la clasifica como «ciudad» desde 2019, pero sigue siendo demasiado pequeña según el criterio de la ONU.",
+      "Río Gallegos": "Ciudad argentina de la Patagonia, claramente más al norte."
+    },
+    "explication": "Puerto Williams, en Chile, está un poco más al sur, y Chile la clasifica como «ciudad» desde 2019; pero con unos 2000 habitantes queda lejos de los 50 000 que hacen una ciudad según la ONU, cuando Ushuaia supera los 80 000.\n\nFuente: https://fr.wikipedia.org/wiki/Ushuaia",
+    "astuce": null
+  },
+  {
+    "id": "61a36443-5939-47d7-aade-ab36f4214720",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Skopie?",
+    "reponse": "Macedonia del Norte",
+    "choix": [
+      "Macedonia del Norte",
+      "Albania",
+      "Bulgaria",
+      "Serbia"
+    ],
+    "notesParChoix": null,
+    "explication": "Skopie es la capital de Macedonia del Norte, en los Balcanes, a orillas del Vardar. El país se llamaba «Macedonia» al independizarse, en 1991, pero Grecia, que tiene su propia región de Macedonia, impugnaba ese nombre: el acuerdo de Prespa le hizo añadir «del Norte» en 2019. Arrasada en gran parte por un terremoto en 1963, la ciudad se reconstruyó, en parte según planos del arquitecto japonés Kenzo Tange.",
+    "astuce": "La Madre Teresa, de familia albanesa, nació en Skopie: no en Albania, en Macedonia del Norte."
+  },
+  {
+    "id": "6e624ae7-8f15-4d4a-acc9-1200a8098709",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Sofía?",
+    "reponse": "Bulgaria",
+    "choix": [
+      "Bulgaria",
+      "Macedonia del Norte",
+      "Rumanía",
+      "Serbia"
+    ],
+    "notesParChoix": {
+      "Macedonia del Norte": "Su capital es Skopie.",
+      "Rumanía": "Su capital es Bucarest.",
+      "Serbia": "Su capital es Belgrado."
+    },
+    "explication": "En la Antigüedad se llamaba Serdica, por el pueblo de los serdos. No fue capital de Bulgaria hasta 1879, tras la marcha de los otomanos.\n\nFuente: https://en.wikipedia.org/wiki/Sofia ; https://fr.wikipedia.org/wiki/Sofia",
+    "astuce": "Sofía lleva el nombre de su basílica de Santa Sofía: Bulgaria."
+  },
+  {
+    "id": "2db2080d-d6f4-4ced-92b7-702ff43e59b7",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Estocolmo?",
+    "reponse": "Suecia",
+    "choix": [
+      "Suecia",
+      "Dinamarca",
+      "Finlandia",
+      "Noruega"
+    ],
+    "notesParChoix": null,
+    "explication": "Estocolmo está construida sobre catorce islas, donde el lago Mälar desemboca en el Báltico; su nombre viene de las estacas —stock— clavadas en el agua alrededor de un islote —holm—. El casco antiguo, Gamla stan, ocupa una de esas islas, con sus callejuelas medievales y el palacio real. El agua está tan limpia en el corazón de la ciudad que allí se pesca salmón y la gente se baña en verano.",
+    "astuce": "Estocolmo entrega los premios Nobel, salvo el de la paz: Alfred Nobel era sueco."
+  },
+  {
+    "id": "cf5c8525-6eaf-48bc-89d1-94a1d785b24a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Seúl?",
+    "reponse": "Corea del Sur",
+    "choix": [
+      "Corea del Sur",
+      "Corea del Norte",
+      "Japón",
+      "Taiwán"
+    ],
+    "notesParChoix": {
+      "Corea del Norte": "Su capital es Pionyang.",
+      "Japón": "Su capital es Tokio.",
+      "Taiwán": "Su capital es Taipéi."
+    },
+    "explication": "Capital desde 1394, cuando la dinastía Joseon se instaló allí, la ciudad lleva un nombre coreano que significa simplemente «capital».\n\nFuente: https://en.wikipedia.org/wiki/Seoul ; https://fr.wikipedia.org/wiki/Séoul",
+    "astuce": "Seúl, a orillas del Han: Corea del Sur. Pionyang está al norte."
+  },
+  {
+    "id": "a007d017-dac9-4e09-9c64-1c2d01cbbcc5",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Taskent?",
+    "reponse": "Uzbekistán",
+    "choix": [
+      "Uzbekistán",
+      "Kirguistán",
+      "Tayikistán",
+      "Turkmenistán"
+    ],
+    "notesParChoix": {
+      "Kirguistán": "Su capital es Biskek.",
+      "Tayikistán": "Su capital es Dusambé.",
+      "Turkmenistán": "Su capital es Asjabad."
+    },
+    "explication": "El terremoto del 26 de abril de 1966 golpeó duramente Taskent; siguió una vasta obra de reconstrucción, de ahí su aspecto en gran parte soviético.\n\nFuente: https://en.wikipedia.org/wiki/1966_Tashkent_earthquake ; https://fr.wikipedia.org/wiki/Tachkent",
+    "astuce": "Taskent, «la ciudad de piedra»: Uzbekistán, en la Ruta de la Seda."
+  },
+  {
+    "id": "2946afb3-2708-4209-aad3-7514b14b7f03",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Taipéi?",
+    "reponse": "Taiwán",
+    "choix": [
+      "Taiwán",
+      "Japón",
+      "Filipinas",
+      "República Popular China"
+    ],
+    "notesParChoix": {
+      "Japón": "Su capital es Tokio; Taiwán fue colonia japonesa de 1895 a 1945.",
+      "Filipinas": "Su capital es Manila.",
+      "República Popular China": "Su capital es Pekín; reivindica Taiwán sin gobernarlo."
+    },
+    "explication": "El gobierno de la República de China, expulsado del continente por la guerra civil, la convirtió en su capital el 7 de diciembre de 1949.\n\nFuente: https://en.wikipedia.org/wiki/Taipei ; https://fr.wikipedia.org/wiki/Taipei",
+    "astuce": "Taipéi: «el norte de Taiwán», como Tainan es el sur. Bei significa norte, como en Beijing."
+  },
+  {
+    "id": "12c7e012-ebec-4ef3-8dd5-9254358c206d",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Tallin?",
+    "reponse": "Estonia",
+    "choix": [
+      "Estonia",
+      "Finlandia",
+      "Letonia",
+      "Lituania"
+    ],
+    "notesParChoix": {
+      "Finlandia": "Su capital es Helsinki, frente a Tallin al otro lado del golfo de Finlandia.",
+      "Letonia": "Su capital es Riga.",
+      "Lituania": "Su capital es Vilna."
+    },
+    "explication": "Llamada durante mucho tiempo Reval, nombre que conservó hasta la independencia de 1918, la ciudad era miembro de la Hansa en la Edad Media; su casco antiguo figura en la UNESCO desde 1997.\n\nFuente: https://en.wikipedia.org/wiki/Tallinn ; https://fr.wikipedia.org/wiki/Tallinn",
+    "astuce": "Tallin vendría de «Taani linn», castillo danés construido en 1219: es la capital de Estonia."
+  },
+  {
+    "id": "67fefc4e-ece8-4053-9033-3e8985a5abf7",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Tiflis?",
+    "reponse": "Georgia",
+    "choix": [
+      "Georgia",
+      "Armenia",
+      "Azerbaiyán",
+      "Turquía"
+    ],
+    "notesParChoix": {
+      "Armenia": "Su capital es Ereván.",
+      "Azerbaiyán": "Su capital es Bakú.",
+      "Turquía": "Su capital es Ankara."
+    },
+    "explication": "El rey Vajtang Gorgasali la fundó en el siglo V, y su sucesor trasladó allí la capital, hasta entonces en Mtsjeta.\n\nFuente: https://en.wikipedia.org/wiki/Tbilisi ; https://fr.wikipedia.org/wiki/Tbilissi",
+    "astuce": "TIFLIS viene de tbili, «caliente»: la ciudad nació junto a sus aguas termales. Georgia."
+  },
+  {
+    "id": "24214fe7-a246-4f83-ae4b-e346de7e1022",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Timbu?",
+    "reponse": "Bután",
+    "choix": [
+      "Bután",
+      "Baréin",
+      "India",
+      "República Popular China"
+    ],
+    "notesParChoix": null,
+    "explication": "Enclavada a unos 2300 m de altitud en un valle del Himalaya, Timbu es oficialmente la capital de Bután solo desde 1961. Tiene poco más de cien mil habitantes y ni un solo semáforo: en el cruce principal, un agente regula el tráfico a mano. El país se llama a sí mismo Druk Yul, «el país del Dragón del Trueno», de ahí el dragón de su bandera.",
+    "astuce": "Timbu, capital del país que mide su Felicidad Nacional Bruta: Bután."
+  }
+]

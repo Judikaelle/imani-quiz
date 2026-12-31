@@ -1,0 +1,795 @@
+[
+  {
+    "id": "2aaa8651-7b20-4f6a-8b44-f549ebb0bf69",
+    "statut": "traduite",
+    "enonce": "¿Qué dúo de sociólogos del CNRS estudió, en Les Ghettos du Gotha (2007), cómo la gran burguesía francesa defiende y protege sus espacios residenciales manteniéndose entre iguales por elección?",
+    "reponse": "Michel Pinçon y Monique Pinçon-Charlot",
+    "choix": [
+      "Michel Pinçon y Monique Pinçon-Charlot",
+      "Pierre Bourdieu y Jean-Claude Passeron",
+      "Christian Baudelot y Roger Establet",
+      "Luc Boltanski y Ève Chiapello"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu y Jean-Claude Passeron": "Dúo de sociólogos de la escuela, inspiradores de los Pinçon, pero no autores de este libro.",
+      "Christian Baudelot y Roger Establet": "Dúo de «L'École capitaliste en France» (1971) y de «Le niveau monte» (1989), dos libros sobre la escuela.",
+      "Luc Boltanski y Ève Chiapello": "Autores de «El nuevo espíritu del capitalismo» (1999), sobre el capitalismo y la gestión desde 1968, no sobre los barrios ricos."
+    },
+    "explication": "Tras Dans les beaux quartiers (1989), los Pinçon-Charlot, pareja de sociólogos, prosiguen con Les Ghettos du Gotha (2007) su sociología de la gran burguesía: lejos de los guetos que sufren las clases populares, estudian los guetos elegidos de las clases acomodadas, que se autosegregan en el espacio para preservar su círculo social. El «gotha» toma su nombre del Almanaque de Gotha, anuario de la alta nobleza.\n\nFuente: https://fr.wikipedia.org/wiki/Monique_Pinçon-Charlot",
+    "astuce": "Autores de «Le Président des riches» (2010): la pareja Pinçon-Charlot, sociología del gotha."
+  },
+  {
+    "id": "02c0abb2-f824-4c9b-a002-64e6ee3d5951",
+    "statut": "traduite",
+    "enonce": "¿Quién comparó, en States and Social Revolutions (1979), las revoluciones francesa, rusa y china para mostrar que son las estructuras del Estado, las relaciones de clase y las presiones internacionales, más que la mera movilización popular, lo que explica su desenlace?",
+    "reponse": "Theda Skocpol",
+    "choix": [
+      "Theda Skocpol",
+      "Charles Tilly",
+      "Barrington Moore Jr.",
+      "Seymour Martin Lipset"
+    ],
+    "notesParChoix": null,
+    "explication": "Skocpol realiza allí un análisis histórico comparado de la Revolución francesa (1789), la Revolución rusa (1917) y la Revolución china (1911-1949), mostrando que las estructuras estatales, las fuerzas internacionales y las relaciones de clase explican conjuntamente el origen y el desenlace de estas transformaciones revolucionarias.\n\nFuente: https://en.wikipedia.org/wiki/States_and_Social_Revolutions",
+    "astuce": null
+  },
+  {
+    "id": "1bf5e097-820a-414e-8d5c-b1a8ecb101cf",
+    "statut": "traduite",
+    "enonce": "¿Quién acuñó, en The Global City (1991), el concepto de «ciudad global» al estudiar Nueva York, Londres y Tokio como centros de mando de la economía mundializada?",
+    "reponse": "Saskia Sassen",
+    "choix": [
+      "Saskia Sassen",
+      "Manuel Castells",
+      "Sharon Zukin",
+      "Richard Florida"
+    ],
+    "notesParChoix": null,
+    "explication": "En su obra de 1991, la socióloga neerlandesa-estadounidense Saskia Sassen muestra cómo Nueva York, Londres y Tokio se han convertido en centros de mando de la economía mundial, conectados entre sí en redes transnacionales estratégicas más que con sus propias regiones nacionales.\n\nFuente: https://fr.wikipedia.org/wiki/Saskia_Sassen",
+    "astuce": null
+  },
+  {
+    "id": "6236900b-27c8-4c20-80c1-c4969a3601d2",
+    "statut": "traduite",
+    "enonce": "¿Quién mostró, en The Social Meaning of Money (1994), que el dinero no es un medio neutro y fungible, sino que las personas le atribuyen significados morales y sociales distintos según su origen y su uso?",
+    "reponse": "Viviana Zelizer",
+    "choix": [
+      "Viviana Zelizer",
+      "Karl Polanyi",
+      "Mark Granovetter",
+      "Georg Simmel"
+    ],
+    "notesParChoix": {
+      "Karl Polanyi": "Pensador austrohúngaro del «arraigo» de la economía (La gran transformación, 1944); murió en 1964, treinta años antes de este libro.",
+      "Mark Granovetter": "Sociólogo estadounidense del arraigo y de «la fuerza de los lazos débiles», otra figura de la nueva sociología económica, pero no autor de este libro.",
+      "Georg Simmel": "Sociólogo alemán, autor de Filosofía del dinero (1900), que ve en el dinero un instrumento universal: la tesis que Zelizer discute."
+    },
+    "explication": "A contracorriente de las teorías económicas que consideran la moneda neutra y fungible, Viviana Zelizer muestra, a partir de la historia estadounidense (1870-1930), que la gente «marca» el dinero según su fuente y su uso (dinero de bolsillo de las esposas, salario, ayudas a los pobres): la cultura se cuela en la economía. En español: El significado social del dinero; en francés apareció en 2005.\n\nFuente: https://fr.wikipedia.org/wiki/Viviana_Zelizer",
+    "astuce": "Para Simmel, el dinero es incoloro; Zelizer lo muestra teñido por su origen y su uso."
+  },
+  {
+    "id": "75597ec1-e284-4c0e-94bd-449bbccc561c",
+    "statut": "traduite",
+    "enonce": "¿Quién teorizó, en «The Managed Heart» (1983), el concepto de «trabajo emocional», es decir, la gestión y la puesta en escena de las emociones que exigen ciertos oficios de servicio (como las azafatas de vuelo)?",
+    "reponse": "Arlie Hochschild",
+    "choix": [
+      "Arlie Hochschild",
+      "Erving Goffman",
+      "Christina Maslach",
+      "Judith Butler"
+    ],
+    "notesParChoix": {
+      "Erving Goffman": "Sociólogo de la puesta en escena de la vida cotidiana, enfoque cercano pero distinto del trabajo emocional.",
+      "Christina Maslach": "Psicóloga del agotamiento profesional (burnout), concepto relacionado pero distinto del trabajo emocional.",
+      "Judith Butler": "Figura estadounidense de la teoría de la performatividad del género, tema distinto del trabajo emocional."
+    },
+    "explication": "La socióloga estadounidense contrapone allí dos oficios: el personal de cabina, formado para calmar el miedo del pasaje y su propio fastidio, y quienes cobran deudas, formados para reprimir su compasión. El libro se tradujo al francés en 2017: «Le prix des sentiments».\n\nFuente: https://fr.wikipedia.org/wiki/Arlie_Russell_Hochschild",
+    "astuce": "HOCHschild: «hoch», alto en alemán, como las azafatas que estudió, siempre en las alturas."
+  },
+  {
+    "id": "2886c614-3eca-4c48-aafe-d170bd37fea1",
+    "statut": "traduite",
+    "enonce": "¿Quién desarrolla, en «La religión, hilo de memoria» (1993), el concepto de «cadena de memoria creyente» para analizar la transmisión religiosa en las sociedades modernas secularizadas?",
+    "reponse": "Danièle Hervieu-Léger",
+    "choix": [
+      "Danièle Hervieu-Léger",
+      "Peter Berger",
+      "Maurice Halbwachs",
+      "Émile Durkheim"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada por Cerf en 1993, la obra de la socióloga francesa Danièle Hervieu-Léger busca captar a la vez la erosión continua de la influencia de las religiones históricas y el resurgimiento de nuevas formas de creencia, mediante el concepto de cadena de memoria creyente que asegura la continuidad de la transmisión religiosa. Maurice Halbwachs había pensado la «memoria colectiva», pero murió en 1945.\n\nFuente: https://fr.wikipedia.org/wiki/Dani%C3%A8le_Hervieu-L%C3%A9ger",
+    "astuce": "Hervieu-LÉGER suena a LEGAR: su «cadena de memoria creyente» es la fe que se lega."
+  },
+  {
+    "id": "280d5892-c0a1-420c-aa9c-130ce287d685",
+    "statut": "traduite",
+    "enonce": "Según Durkheim en La división del trabajo social (1893), ¿qué tipo de solidaridad caracteriza a las sociedades tradicionales poco diferenciadas, donde las personas se parecen y comparten una fuerte conciencia colectiva?",
+    "reponse": "La solidaridad mecánica",
+    "choix": [
+      "La solidaridad mecánica",
+      "La solidaridad orgánica",
+      "La solidaridad contractual",
+      "La solidaridad de clase"
+    ],
+    "notesParChoix": {
+      "La solidaridad orgánica": "Es la de las sociedades modernas, donde la división del trabajo hace a las personas distintas e interdependientes.",
+      "La solidaridad contractual": "Durkheim la discute en Spencer, para quien el vínculo de las sociedades industriales se reduciría a los contratos.",
+      "La solidaridad de clase": "Expresión del movimiento obrero, ajena a la tipología de Durkheim."
+    },
+    "explication": "Durkheim opone la solidaridad mecánica, basada en la semejanza entre las personas y una escasa división del trabajo (sociedades tradicionales), a la solidaridad orgánica, propia de las sociedades modernas, donde las personas, diferenciadas, se vuelven interdependientes.\n\nFuente: https://fr.wikipedia.org/wiki/De_la_division_du_travail_social",
+    "astuce": "MECÁNICA: piezas iguales, soldadas; ORGÁNICA: ÓRGANOS distintos, interdependientes."
+  },
+  {
+    "id": "ff8208cf-89b0-4dd6-b5f0-f15314578c4f",
+    "statut": "traduite",
+    "enonce": "Según Durkheim, ¿qué tipo de solidaridad se basa en la creciente diferenciación de las personas y en su interdependencia ligada a la división del trabajo en las sociedades modernas?",
+    "reponse": "La solidaridad orgánica",
+    "choix": [
+      "La solidaridad orgánica",
+      "La solidaridad mecánica",
+      "El capital social",
+      "La anomia"
+    ],
+    "notesParChoix": null,
+    "explication": "Durkheim la expone en 1893 en La división del trabajo social, nacida de su tesis: para él, la división del trabajo tiene ante todo una función moral y social, hacer solidarias a las personas, mucho más que económica.\n\nFuente: https://fr.wikipedia.org/wiki/De_la_division_du_travail_social",
+    "astuce": "ORGÁNICA como los ÓRGANOS de un cuerpo: cada uno su función, y ninguno vive sin los demás."
+  },
+  {
+    "id": "c7c0f71f-9fc3-4655-a655-30e83907f129",
+    "statut": "traduite",
+    "enonce": "Según Patricia Devine, ¿qué distingue el estereotipo del prejuicio?",
+    "reponse": "El estereotipo se activa solo; el prejuicio se controla",
+    "choix": [
+      "El estereotipo se activa solo; el prejuicio se controla",
+      "El prejuicio se activa solo; el estereotipo se controla",
+      "El estereotipo apunta a uno; el prejuicio, siempre a muchos",
+      "El estereotipo es siempre positivo; el prejuicio, negativo"
+    ],
+    "notesParChoix": {
+      "El prejuicio se activa solo; el estereotipo se controla": "Es al revés: en Devine, el conocimiento del estereotipo se activa solo, y las creencias personales frenan su expresión.",
+      "El estereotipo apunta a uno; el prejuicio, siempre a muchos": "Un estereotipo se refiere justamente a un grupo: es la imagen compartida de los rasgos atribuidos a quienes lo forman.",
+      "El estereotipo es siempre positivo; el prejuicio, negativo": "Un estereotipo puede ser halagador o despectivo: no es eso lo que lo distingue del prejuicio en Devine."
+    },
+    "explication": "Todo el mundo conoce los estereotipos de su cultura, pero no todo el mundo los suscribe: son las creencias personales, controladas, las que forman el prejuicio. El modelo explica así que una persona igualitaria pueda, en ciertas condiciones, dejar escapar un estereotipo.\n\nFuente: https://www.spsp.org/membership/awards/heritage-wall/patricia-devine",
+    "astuce": "ESTEREOTIPO viene de la imprenta: una plancha que saca siempre la misma imagen, sin pensar."
+  },
+  {
+    "id": "a531ee7c-7ffe-4bee-a079-b0e701b92aa3",
+    "statut": "traduite",
+    "enonce": "¿Con qué nombre ficticio designa la investigación «Street Corner Society» (1943) el barrio italoestadounidense de Boston que estudia?",
+    "reponse": "Cornerville",
+    "choix": [
+      "Cornerville",
+      "Middletown",
+      "Yankee City",
+      "Zone in Transition"
+    ],
+    "notesParChoix": {
+      "Middletown": "Nombre ficticio dado a Muncie (Indiana) por Robert y Helen Lynd en su investigación de 1929.",
+      "Yankee City": "Nombre ficticio dado a Newburyport (Massachusetts) por el antropólogo W. Lloyd Warner.",
+      "Zone in Transition": "La «zona de transición» del modelo concéntrico de la ciudad de Ernest Burgess (1925), no el seudónimo de un barrio."
+    },
+    "explication": "Su autor rebautizó así el North End de Boston, donde vivió más de tres años, de 1937 a 1940, hasta llegar a ser miembro de varias pandillas del barrio.\n\nFuente: https://fr.wikipedia.org/wiki/Street_Corner_Society",
+    "astuce": "Los «corner boys» de Street CORNER Society viven en CORNERville."
+  },
+  {
+    "id": "b9fd73a5-ee12-4d91-a196-9e01e9d51613",
+    "statut": "traduite",
+    "enonce": "En el fútbol americano, ¿cómo se llama el hecho de llevar el balón a la zona de anotación rival, lo que vale seis puntos?",
+    "reponse": "Un touchdown",
+    "choix": [
+      "Un touchdown",
+      "Un field goal",
+      "Un safety",
+      "Un fumble"
+    ],
+    "notesParChoix": null,
+    "explication": "El equipo que anota puede luego intentar una conversión que vale uno o dos puntos adicionales.\n\nFuente: https://fr.wikipedia.org/wiki/Touchdown",
+    "astuce": "TOUCHdown: al principio había que TOCAR el suelo con el balón, como el ensayo en rugby."
+  },
+  {
+    "id": "e93cd26f-4eca-43fb-8493-122ed48463d9",
+    "statut": "traduite",
+    "enonce": "En el snooker, ¿cuántos puntos vale un «break máximo», la mejor serie posible en condiciones normales de juego?",
+    "reponse": "147 puntos",
+    "choix": [
+      "147 puntos",
+      "155 puntos",
+      "140 puntos",
+      "100 puntos"
+    ],
+    "notesParChoix": {
+      "155 puntos": "Solo es posible con una «bola libre» concedida tras una falta rival, antes de la primera roja: fuera de las condiciones normales.",
+      "140 puntos": "Le faltan 7 puntos, el valor de una negra, para llegar al máximo.",
+      "100 puntos": "Es el umbral del «century», una serie de al menos 100 puntos: notable, pero lejos del máximo."
+    },
+    "explication": "Esta puntuación se consigue embocando las 15 rojas, cada una seguida de la negra (120 puntos), y después las seis bolas de color restantes en orden creciente (27 puntos).\n\nFuente: https://fr.wikipedia.org/wiki/Snooker",
+    "astuce": "147 se lee como el dúo del break: la roja vale 1, la negra vale 7."
+  },
+  {
+    "id": "92192753-7529-4fc5-a2b2-4b8fc911075c",
+    "statut": "traduite",
+    "enonce": "Con tres títulos cada uno, Brasil y la URSS tienen el récord de oros olímpicos en voleibol masculino. ¿Qué otro país lo comparte?",
+    "reponse": "Estados Unidos",
+    "choix": [
+      "Estados Unidos",
+      "Italia",
+      "Francia",
+      "Polonia"
+    ],
+    "notesParChoix": {
+      "Italia": "Tres finales perdidas (1996, 2004, 2016) y tres medallas de bronce, pero nunca el título olímpico.",
+      "Francia": "Solo dos títulos, aunque seguidos: en los Juegos de Tokio 2020 (disputados en 2021) y de París 2024.",
+      "Polonia": "Un solo título olímpico, en Montreal en 1976, y una final perdida en 2024."
+    },
+    "explication": "Estados Unidos se coronó en 1984, 1988 y 2008, tantas veces como Brasil (1992, 2004, 2016) y la URSS (1964, 1968, 1980).\n\nFuente: https://fr.wikipedia.org/wiki/Volley-ball_aux_Jeux_olympiques",
+    "astuce": "El voleibol nació en Estados Unidos, en Holyoke en 1895: su país inventor también tiene tres oros."
+  },
+  {
+    "id": "84cb77e9-6e8a-4c69-9811-409c26097949",
+    "statut": "traduite",
+    "enonce": "¿Cuántas veces se ha proclamado el Real Madrid campeón de Europa de clubes?",
+    "reponse": "15 veces",
+    "choix": [
+      "15 veces",
+      "7 veces",
+      "6 veces",
+      "5 veces"
+    ],
+    "notesParChoix": {
+      "7 veces": "Es el total del AC Milan, segundo club con más títulos de la competición.",
+      "6 veces": "Es el total del Bayern de Múnich o del Liverpool, muy lejos del Real Madrid.",
+      "5 veces": "Es el total del FC Barcelona, uno de los clubes más laureados pero lejos del récord."
+    },
+    "explication": "El Real Madrid logró su 15.º título en 2024, muy por delante del AC Milan, segundo en el palmarés con 7 títulos.\n\nFuente: https://fr.wikipedia.org/wiki/Real_Madrid_Club_de_F%C3%BAtbol",
+    "astuce": "Un XV de rugby alinea 15 jugadores: uno por cada Copa de Europa del Real Madrid."
+  },
+  {
+    "id": "528c31cb-e6f2-49ae-a1e9-ae0bbfb74949",
+    "statut": "traduite",
+    "enonce": "¿Cuántos jonrones tiene el récord en una temporada de las Grandes Ligas de béisbol, establecido en 2001?",
+    "reponse": "73",
+    "choix": [
+      "73",
+      "70",
+      "76",
+      "61"
+    ],
+    "notesParChoix": {
+      "70": "Antiguo récord de Mark McGwire (1998), superado por Bonds en 2001.",
+      "76": "Cifra que nadie ha alcanzado nunca en las Grandes Ligas: el récord siguen siendo los 73 de Bonds.",
+      "61": "Antiguo récord histórico de Roger Maris, establecido en 1961."
+    },
+    "explication": "Barry Bonds conectó esos 73 jonrones en 2001, superando el anterior récord de Mark McGwire (70, 1998); después su nombre se vio envuelto en el caso de dopaje Balco.\n\nFuente: https://fr.wikipedia.org/wiki/Barry_Bonds",
+    "astuce": "Ruth 60, Maris 61, McGwire 70, Bonds 73: el récord sube por escalones."
+  },
+  {
+    "id": "deffa277-516f-4290-b967-e25e523a4f2b",
+    "statut": "traduite",
+    "enonce": "¿Cuántas personas tiene en la cancha un equipo de baloncesto?",
+    "reponse": "5",
+    "choix": [
+      "5",
+      "6",
+      "7",
+      "11"
+    ],
+    "notesParChoix": null,
+    "explication": "Cada equipo de baloncesto juega con cinco personas a la vez en la cancha, con un número de suplentes en el banquillo que puede variar según la competición.\n\nFuente: https://fr.wikipedia.org/wiki/Basket-ball",
+    "astuce": "Baloncesto = 5, como los 5 dedos que sujetan el balón con una sola mano para hacer un mate."
+  },
+  {
+    "id": "1f2ee3b1-c206-443a-a283-bdc72ea2b711",
+    "statut": "traduite",
+    "enonce": "¿Cuántas personas tiene en el campo un equipo de fútbol, contando la portería?",
+    "reponse": "11",
+    "choix": [
+      "11",
+      "10",
+      "12",
+      "9"
+    ],
+    "notesParChoix": null,
+    "explication": "Un equipo tiene como máximo 11 integrantes, incluida la persona que defiende la portería; según la regla 3 de las Reglas de Juego de la IFAB, un partido en principio no puede empezar ni continuar si un equipo tiene menos de siete.\n\nFuente: https://www.theifab.com/fr/laws/latest/the-players/",
+    "astuce": "11 en el fútbol: dos 1 juntos (11) como dos postes de portería plantados uno al lado del otro."
+  },
+  {
+    "id": "e4f82473-57cd-4e7f-944d-c50993f78f35",
+    "statut": "traduite",
+    "enonce": "¿Cuántas medallas de oro ganó Michael Phelps solo en los Juegos Olímpicos de Pekín, en 2008, un récord en una misma edición?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "notesParChoix": {
+      "7": "Ese era el récord que batió en Pekín, no su propio total.",
+      "6": "Es su total de títulos en Atenas en 2004, no el de Pekín.",
+      "9": "Solo participaba en ocho pruebas en Pekín: un noveno título era imposible."
+    },
+    "explication": "En Pekín, Phelps ganó todas las pruebas en las que participaba, incluidos tres relevos, y batió siete récords del mundo por el camino: superó así los siete títulos de Mark Spitz en los Juegos de 1972.\n\nFuente: https://fr.wikipedia.org/wiki/Michael_Phelps",
+    "astuce": "Juegos abiertos el 8/8/08 a las 20:08, el 8 de la suerte chino: Phelps gana OCHO oros allí."
+  },
+  {
+    "id": "9bd02e25-b27d-4584-a02c-93fc3684dbe7",
+    "statut": "traduite",
+    "enonce": "¿Cuántas medallas olímpicas (oro, plata y bronce) ganó en su carrera el biatleta noruego Ole Einar Bjørndalen?",
+    "reponse": "14",
+    "choix": [
+      "14",
+      "11",
+      "17",
+      "9"
+    ],
+    "notesParChoix": {
+      "11": "Demasiado poco: ya en 2014 superaba las 12 medallas del esquiador de fondo Bjørn Dæhlie, récord de entonces.",
+      "17": "Nadie tiene tantas en los Juegos de invierno: el récord, de Marit Bjørgen, es de 15.",
+      "9": "Menos que solo sus medallas de oro y plata juntas (8 + 4 = 12)."
+    },
+    "explication": "La decimocuarta, el bronce del relevo de Sochi 2014, se le concedió después, tras la descalificación del relevo ruso por dopaje. Solo su compatriota Marit Bjørgen, esquiadora de fondo, lo superó en los Juegos de invierno, con 15 medallas.\n\nFuente: https://fr.wikipedia.org/wiki/Ole_Einar_Bj%C3%B8rndalen",
+    "astuce": "8 de oro, 4 de plata, 2 de bronce: la mitad en cada escalón del podio, 14 en total."
+  },
+  {
+    "id": "835c03f5-200d-4f27-873e-a631ee5fd8c8",
+    "statut": "traduite",
+    "enonce": "¿Cuántas medallas olímpicas ganó Simone Biles en total en Río 2016, Tokio 2020 y París 2024, 7 de ellas de oro?",
+    "reponse": "11",
+    "choix": [
+      "11",
+      "7",
+      "14",
+      "9"
+    ],
+    "notesParChoix": {
+      "7": "Corresponde solo a sus medallas de oro, sin contar plata y bronce.",
+      "14": "Sobrestima su total real de medallas olímpicas.",
+      "9": "Subestima su total real de medallas olímpicas."
+    },
+    "explication": "Biles ganó 7 medallas de oro, 2 de plata y 2 de bronce. Aún está lejos de las 18 medallas olímpicas de la gimnasta soviética Larisa Latynina.\n\nFuente: https://fr.wikipedia.org/wiki/Simone_Biles",
+    "astuce": "De Río a París, Simone Biles ganó una medalla por cada puesto de un equipo de fútbol: 11."
+  },
+  {
+    "id": "d05d40aa-2438-489e-ab72-735392166e71",
+    "statut": "traduite",
+    "enonce": "¿Cuántos títulos individuales de Grand Slam ganó la australiana Margaret Court, un récord femenino?",
+    "reponse": "24",
+    "choix": [
+      "24",
+      "22",
+      "26",
+      "23"
+    ],
+    "notesParChoix": {
+      "22": "Dos títulos menos que su total.",
+      "26": "Dos de más: su total se queda en 24.",
+      "23": "Un título menos que su total."
+    },
+    "explication": "Entre 1960 y 1973 se impuso 11 veces en el Abierto de Australia, 5 veces tanto en Roland Garros como en el US Open y 3 veces en Wimbledon; 13 de esos títulos son anteriores a la era Open, iniciada en 1968.\n\nFuente: https://fr.wikipedia.org/wiki/Margaret_Smith_Court",
+    "astuce": "Margaret Court tiene tantos Grand Slam individuales como horas tiene un día: 24."
+  },
+  {
+    "id": "5d86acb7-e399-4c35-968a-d7d13ce6b3a5",
+    "statut": "traduite",
+    "enonce": "¿Cuántos títulos olímpicos sumaba Teddy Riner, entre pruebas individuales y por equipos, al terminar los Juegos de París 2024?",
+    "reponse": "5 títulos",
+    "choix": [
+      "5 títulos",
+      "3 títulos",
+      "4 títulos",
+      "6 títulos"
+    ],
+    "notesParChoix": {
+      "3 títulos": "Es la cuenta de sus títulos individuales (Londres 2012, Río 2016, París 2024), sin los dos por equipos mixtos.",
+      "4 títulos": "Es la cuenta de quien olvida uno de sus dos títulos por equipos mixtos, en Tokio en 2021 o en París en 2024.",
+      "6 títulos": "Riner tiene siete medallas olímpicas, pero dos son de bronce (Pekín 2008, Tokio 2021): el oro son cinco."
+    },
+    "explication": "Riner fue campeón olímpico individual en 2012, 2016 y 2024, y campeón por equipos en 2021 (Tokio) y 2024 (París).\n\nFuente: https://fr.wikipedia.org/wiki/Teddy_Riner",
+    "astuce": "Riner, una mano llena de oro: cinco dedos, cinco títulos olímpicos."
+  },
+  {
+    "id": "1ba03b52-5ce2-4ff7-a9b4-0cdc5cac8198",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la competición masculina de golf por equipos que enfrenta cada dos años a Europa y Estados Unidos?",
+    "reponse": "La Ryder Cup",
+    "choix": [
+      "La Ryder Cup",
+      "La Presidents Cup",
+      "La Solheim Cup",
+      "La World Cup of Golf"
+    ],
+    "notesParChoix": null,
+    "explication": "Creada en 1927, enfrentaba al principio a Estados Unidos con Gran Bretaña, antes de ampliarse a toda Europa en 1979. Su equivalente femenino, la Solheim Cup, también enfrenta a Europa con Estados Unidos; la Presidents Cup, en cambio, enfrenta a Estados Unidos con el resto del mundo, sin Europa.\n\nFuente: https://fr.wikipedia.org/wiki/Ryder_Cup",
+    "astuce": "Samuel Ryder pagó la copa con la fortuna que hizo vendiendo sobres de semillas a un penique."
+  },
+  {
+    "id": "2879abce-9c21-4bff-9245-1205e0fbbee3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el célebre formato de triatlón que encadena 3,8 km de natación, 180 km de bicicleta y un maratón completo?",
+    "reponse": "El Ironman",
+    "choix": [
+      "El Ironman",
+      "El Supertriatlón",
+      "El Grand Raid",
+      "El Ultraman"
+    ],
+    "notesParChoix": null,
+    "explication": "El primer Ironman se corrió el 18 de febrero de 1978 en Honolulu, en la isla de Oahu; en 1981, la carrera se mudó a Kona, en la isla de Hawái (Big Island), sede histórica del campeonato del mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Ironman",
+    "astuce": null
+  },
+  {
+    "id": "5a7e4813-0faf-4eb5-9105-9081412667f2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el maillot distintivo que lleva el líder de la clasificación general del Tour de Francia?",
+    "reponse": "El maillot amarillo",
+    "choix": [
+      "El maillot amarillo",
+      "El maillot verde",
+      "El maillot de lunares",
+      "El maillot blanco"
+    ],
+    "notesParChoix": {
+      "El maillot verde": "Premia al líder de la clasificación por puntos, creada en 1953 y que a menudo gana un velocista.",
+      "El maillot de lunares": "Blanco con lunares rojos desde 1975, distingue al mejor escalador (Gran Premio de la montaña).",
+      "El maillot blanco": "Lo lleva el mejor joven de la general, ciclista de 25 años o menos en el año."
+    },
+    "explication": "Su color se habría elegido en referencia al papel amarillo del periódico L'Auto, organizador del Tour en sus inicios.\n\nFuente: https://fr.wikipedia.org/wiki/Maillot_jaune",
+    "astuce": null
+  },
+  {
+    "id": "472643e9-e7c4-42fd-a4a6-782a5bba3dcb",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en béisbol, un golpe que permite a quien batea recorrer todas las bases y anotar una carrera directamente?",
+    "reponse": "Un jonrón",
+    "choix": [
+      "Un jonrón",
+      "Un strike",
+      "Una base por bolas",
+      "Un doble play"
+    ],
+    "notesParChoix": {
+      "Un strike": "Lanzamiento contado contra quien batea, que abanica o deja pasar una pelota en la zona: al tercer strike queda eliminado.",
+      "Una base por bolas": "Tras cuatro lanzamientos fuera de la zona, quien batea gana la primera base sin haber golpeado.",
+      "Un doble play": "Jugada defensiva que elimina a dos atacantes en una sola acción: beneficia a la defensa, no a quien batea."
+    },
+    "explication": "El campo de béisbol forma un rombo de cuatro bases, y para anotar hay que rodearlo hasta volver al punto de partida, el home. Un jonrón (home run) suele mandar la pelota fuera de los límites del campo: quien batea tiene entonces tiempo de recorrer las cuatro bases seguidas y anota sin depender del siguiente golpe. Si las bases ya están ocupadas, quienes están en ellas anotan también: hasta cuatro carreras de un solo golpe.\n\nFuente: https://fr.wikipedia.org/wiki/Coup_de_circuit",
+    "astuce": "HOME RUN, «carrera a casa»: a la meta se la llama home, y se llega de un solo golpe."
+  },
+  {
+    "id": "ddb95c74-1e0c-40c3-a36f-b0d3b5cdca12",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en el vocabulario del tenis, el marcador de 40-40 en un juego?",
+    "reponse": "Iguales",
+    "choix": [
+      "Iguales",
+      "Tie-break",
+      "Ventaja",
+      "Let"
+    ],
+    "notesParChoix": null,
+    "explication": "El punto siguiente da la «ventaja» a quien lo gana; si luego lo pierde, se vuelve a iguales. En inglés, este marcador se llama «deuce».\n\nFuente: https://fr.wikipedia.org/wiki/Vocabulaire_du_tennis",
+    "astuce": "«Deuce» viene del francés «deux»: en IGUALES hacen falta DOS puntos seguidos para ganar el juego."
+  },
+  {
+    "id": "f074ab48-47c8-4d94-88a7-42234b748698",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en tenis, ganar los cuatro grandes torneos (Abierto de Australia, Roland Garros, Wimbledon y US Open) en un mismo año?",
+    "reponse": "El Grand Slam",
+    "choix": [
+      "El Grand Slam",
+      "El Golden Slam",
+      "La Triple Corona",
+      "El Masters"
+    ],
+    "notesParChoix": {
+      "El Golden Slam": "El «Golden Slam» (Grand Slam dorado) exige además la medalla de oro olímpica ese mismo año."
+    },
+    "explication": "En categoría masculina, solo Don Budge (1938) y Rod Laver (1962, 1969) lo han logrado en individuales: Budge y el Laver de 1962 eran amateurs, y solo el Grand Slam de 1969 pertenece a la era Open.\n\nFuente: https://fr.wikipedia.org/wiki/Grand_Chelem_(tennis)",
+    "astuce": "Slam, palabra del bridge: llevarse TODAS las bazas; aquí, los cuatro grandes en un año."
+  },
+  {
+    "id": "e0787577-d3df-469c-9f75-a0975fdd3d55",
+    "statut": "traduite",
+    "enonce": "¿Qué sobrenombre tradicional recibe el boxeo inglés?",
+    "reponse": "El noble arte",
+    "choix": [
+      "El noble arte",
+      "El deporte callejero",
+      "El arte del puño",
+      "El deporte de los reyes"
+    ],
+    "notesParChoix": null,
+    "explication": "La expresión ha quedado anticuada. Las reglas modernas, que imponen los guantes, llevan el nombre de un aristócrata, el marqués de Queensberry, que las apadrinó en los años 1860.\n\nFuente: https://fr.wikipedia.org/wiki/Boxe_anglaise",
+    "astuce": "El deporte de los REYES son las carreras de caballos; el boxeo es solo un NOBLE arte."
+  },
+  {
+    "id": "1086721a-2576-477b-a498-4bbc488a60ea",
+    "statut": "traduite",
+    "enonce": "¿En qué país actual nacieron los Juegos Olímpicos antiguos?",
+    "reponse": "Grecia",
+    "choix": [
+      "Grecia",
+      "Italia",
+      "Egipto",
+      "Turquía"
+    ],
+    "notesParChoix": null,
+    "explication": "Según la tradición, los primeros Juegos se remontan a 776 a. C., en Olimpia, en honor a Zeus: una tregua sagrada garantizaba entonces a atletas y visitantes un paso seguro hacia Olimpia, sin por ello suspender las guerras entre ciudades griegas.\n\nFuente: https://fr.wikipedia.org/wiki/Jeux_olympiques_antiques",
+    "astuce": "Juegos OLÍMPIcos, juegos de OLIMPIa: allí, en Grecia, aún se enciende la llama."
+  },
+  {
+    "id": "c2cd9952-30da-4bde-b15c-38aa6c7d55d2",
+    "statut": "traduite",
+    "enonce": "¿En qué deporte se convirtió la selección masculina de Francia, en 2017, en el primer equipo de la historia en lograr seis títulos mundiales (1995, 2001, 2009, 2011, 2015, 2017)?",
+    "reponse": "El balonmano",
+    "choix": [
+      "El balonmano",
+      "El voleibol",
+      "El waterpolo",
+      "El hockey sobre hielo"
+    ],
+    "notesParChoix": null,
+    "explication": "La selección francesa de balonmano masculino, apodada los «Expertos», dominó la disciplina mundial durante casi dos décadas, acumulando títulos mundiales, europeos y olímpicos con una continuidad poco común en el deporte de élite.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89quipe_de_France_masculine_de_handball",
+    "astuce": "Seis mundiales, más que los dedos de una mano: la del balonMANO."
+  },
+  {
+    "id": "6dd5fccb-1c11-463a-9846-274da60e21b2",
+    "statut": "traduite",
+    "enonce": "¿En qué deporte es Brasil el país con más títulos, con cinco victorias en la Copa del Mundo?",
+    "reponse": "El fútbol",
+    "choix": [
+      "El fútbol",
+      "El voleibol",
+      "El baloncesto",
+      "El rugby"
+    ],
+    "notesParChoix": {
+      "El voleibol": "Gran potencia del voleibol, Brasil suma allí tres títulos mundiales masculinos (2002, 2006, 2010); la URSS tiene seis.",
+      "El baloncesto": "Brasil fue campeón del mundo dos veces, en 1959 y 1963.",
+      "El rugby": "Brasil nunca ha ganado la Copa del Mundo de rugby."
+    },
+    "explication": "Brasil es el único país que ha participado en todas las ediciones de la Copa del Mundo de fútbol desde su creación en 1930, y ganó el trofeo en 1958, 1962, 1970, 1994 y 2002.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89quipe_du_Br%C3%A9sil_de_football",
+    "astuce": "Cinco estrellas en la camiseta de Brasil: cinco Copas del Mundo de fútbol."
+  },
+  {
+    "id": "6a56cf2f-cf4f-40ca-ac4c-946bc7cb12bb",
+    "statut": "traduite",
+    "enonce": "¿En qué deporte olímpico se compite con espada, florete o sable?",
+    "reponse": "La esgrima",
+    "choix": [
+      "La esgrima",
+      "El taekwondo",
+      "El kendo",
+      "La halterofilia"
+    ],
+    "notesParChoix": {
+      "El taekwondo": "Arte marcial coreano, olímpico desde 2000, que se practica sin armas, con pies y puños.",
+      "El kendo": "Esgrima japonesa con sable, solo presentada como exhibición en los Juegos de Tokio de 1964: no es deporte olímpico.",
+      "La halterofilia": "Deporte olímpico de fuerza, en el que se levantan pesas por encima de la cabeza: sin armas."
+    },
+    "explication": "Estas tres armas tienen sus propias reglas: con florete y espada solo cuenta la punta, mientras que con sable también valen los golpes dados con el filo de la hoja.\n\nFuente: https://fr.wikipedia.org/wiki/Escrime",
+    "astuce": null
+  },
+  {
+    "id": "61504536-4992-4d73-b574-dfe064cd0e11",
+    "statut": "traduite",
+    "enonce": "¿En qué deporte olímpico se avanza de espaldas al sentido de la marcha, impulsando una embarcación con una o dos palas por persona según la modalidad?",
+    "reponse": "El remo",
+    "choix": [
+      "El remo",
+      "La vela",
+      "El piragüismo",
+      "El esquí náutico"
+    ],
+    "notesParChoix": {
+      "La vela": "El barco avanza gracias al viento en sus velas, no a la fuerza de los brazos.",
+      "El piragüismo": "Se palea mirando hacia delante: pala simple en canoa, pala doble en kayak.",
+      "El esquí náutico": "Quien esquía es arrastrado por una lancha a motor: no usa palas."
+    },
+    "explication": "En remo, se va sentado de espaldas al sentido de la marcha y se maneja un solo remo con las dos manos (en punta) o dos remos, uno en cada mano (en couple), a diferencia del piragüismo, donde se mira hacia delante y se usa una pala.\n\nFuente: https://fr.wikipedia.org/wiki/Aviron_(sport)",
+    "astuce": "El deporte lleva el nombre de su herramienta: el REMO."
+  },
+  {
+    "id": "6fe5b1ed-c45b-42cd-a31e-a58391e63e65",
+    "statut": "traduite",
+    "enonce": "En un partido de tenis al mejor de cinco sets (Grand Slam masculino), ¿cuántos sets hay que ganar para llevarse la victoria?",
+    "reponse": "3",
+    "choix": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "notesParChoix": null,
+    "explication": "Este formato largo, reservado a los hombres en los torneos de Grand Slam, puede dar lugar a partidos maratonianos de varias horas: el récord es un partido de 11 horas y 5 minutos en Wimbledon 2010.\n\nFuente: https://fr.wikipedia.org/wiki/Tennis",
+    "astuce": "Al mejor de cinco: basta la mayoría, es decir, TRES sets ganados."
+  },
+  {
+    "id": "cb728035-f2ff-4ee6-9a54-56983f36d355",
+    "statut": "traduite",
+    "enonce": "En 2017, ¿qué boxeador estadounidense llevó su balance profesional a 50 victorias en 50 combates, sin ninguna derrota?",
+    "reponse": "Floyd Mayweather",
+    "choix": [
+      "Floyd Mayweather",
+      "Rocky Marciano",
+      "Sugar Ray Robinson",
+      "Muhammad Ali"
+    ],
+    "notesParChoix": {
+      "Rocky Marciano": "También invicto en su carrera, pero con un total inferior, de 49 victorias.",
+      "Sugar Ray Robinson": "Considerado uno de los mejores boxeadores de la historia, pero sufrió derrotas.",
+      "Muhammad Ali": "Tres veces campeón mundial de los pesos pesados, pero perdió varios combates en su carrera."
+    },
+    "explication": "Su victoria número 50, el 26 de agosto de 2017 ante la estrella del MMA Conor McGregor, le permitió superar el 49-0 de Rocky Marciano.\n\nFuente: https://fr.wikipedia.org/wiki/Floyd_Mayweather,_Jr.",
+    "astuce": null
+  },
+  {
+    "id": "4535ee4f-34cf-427a-9a1f-feb8a51dc3bc",
+    "statut": "traduite",
+    "enonce": "¿En qué año se celebraron los primeros Juegos Olímpicos modernos, organizados en Atenas?",
+    "reponse": "1896",
+    "choix": [
+      "1896",
+      "1900",
+      "1908",
+      "1924"
+    ],
+    "notesParChoix": {
+      "1900": "Segundos Juegos de la era moderna, en París, dentro de la Exposición Universal; las mujeres participaron por primera vez.",
+      "1908": "Cuartos Juegos, en Londres, que los acogió en lugar de Roma tras la erupción del Vesubio de 1906.",
+      "1924": "Juegos de la VIII Olimpiada, de nuevo en París, un siglo antes de los de 2024."
+    },
+    "explication": "Estos Juegos reunieron de 176 a 241 atletas, procedentes de 13 o 14 países según los recuentos.\n\nFuente: https://fr.wikipedia.org/wiki/Jeux_olympiques_d%27%C3%A9t%C3%A9_de_1896",
+    "astuce": "Atlanta 1996 celebró el centenario de los Juegos modernos: los primeros, en Atenas, fueron en 1896."
+  },
+  {
+    "id": "34b72e1b-d8a3-437e-a88d-b5dd49c4c143",
+    "statut": "traduite",
+    "enonce": "Sin contar el tiempo añadido ni la prórroga, ¿cuánto dura un partido de fútbol profesional?",
+    "reponse": "90 minutos",
+    "choix": [
+      "90 minutos",
+      "80 minutos",
+      "100 minutos",
+      "60 minutos"
+    ],
+    "notesParChoix": null,
+    "explication": "Este tiempo se divide en dos partes de 45 minutos, a las que se suma un tiempo añadido variable que decide el árbitro para compensar las interrupciones. El rugby, en cambio, se juega en dos partes de 40 minutos, es decir, 80 minutos.\n\nFuente: https://fr.wikipedia.org/wiki/Football",
+    "astuce": null
+  },
+  {
+    "id": "81e08581-e872-43fd-aee3-cbba9559f588",
+    "statut": "traduite",
+    "enonce": "¿En qué torneo ganó Serena Williams, embarazada de unos dos meses, su último título individual de Grand Slam?",
+    "reponse": "El Abierto de Australia 2017",
+    "choix": [
+      "El Abierto de Australia 2017",
+      "Roland Garros 2017",
+      "Wimbledon 2016",
+      "El US Open 2017"
+    ],
+    "notesParChoix": {
+      "Roland Garros 2017": "Serena Williams no disputó esa edición, pues ya estaba embarazada.",
+      "Wimbledon 2016": "Allí ganó su 22.º título de Grand Slam, no el último.",
+      "El US Open 2017": "No participó en esa edición a causa de su embarazo y su parto."
+    },
+    "explication": "Venció a su hermana Venus en la final de Melbourne el 28 de enero de 2017: ese 23.º título individual de Grand Slam, récord femenino de la era Open, sería el último. Su embarazo no se anunció hasta abril.\n\nFuente: https://fr.wikipedia.org/wiki/Serena_Williams",
+    "astuce": "Su hija Olympia nace el 1 de septiembre de 2017: siete meses antes, era Melbourne."
+  },
+  {
+    "id": "99a36d7a-d96a-4a8e-b114-77ba60ea9315",
+    "statut": "traduite",
+    "enonce": "¿Qué francés ganó la Copa del Mundo de fútbol como capitán de los Bleus en 1998 y luego como seleccionador en 2018?",
+    "reponse": "Didier Deschamps",
+    "choix": [
+      "Didier Deschamps",
+      "Laurent Blanc",
+      "Zinédine Zidane",
+      "Marcel Desailly"
+    ],
+    "notesParChoix": {
+      "Laurent Blanc": "Campeón del mundo en 1998 como líbero y después seleccionador de Francia de 2010 a 2012.",
+      "Zinédine Zidane": "Campeón del mundo en 1998 como jugador; seleccionador de Francia solo desde julio de 2026, después de Deschamps.",
+      "Marcel Desailly": "Campeón del mundo en 1998, expulsado en la final; nunca dirigió a Francia."
+    },
+    "explication": "Es el tercer hombre que gana la Copa del Mundo como jugador y después como seleccionador, tras el brasileño Mário Zagallo y el alemán Franz Beckenbauer. Dejó a los Bleus tras el Mundial 2026, al cabo de catorce años de mandato.\n\nFuente: https://fr.wikipedia.org/wiki/Didier_Deschamps",
+    "astuce": "DesCHAMPs, como el CHAMPán: se descorchó dos veces para celebrar un Mundial."
+  },
+  {
+    "id": "3c395a3d-0f1d-42ac-a176-740e388546a8",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta batió en marzo de 2026 el récord del mundo del medio maratón masculino, con 57 min 20 s, en Lisboa?",
+    "reponse": "Jacob Kiplimo",
+    "choix": [
+      "Jacob Kiplimo",
+      "Kelvin Kiptum",
+      "Kibiwott Kandie",
+      "Yomif Kejelcha"
+    ],
+    "notesParChoix": {
+      "Kelvin Kiptum": "Keniano, plusmarquista mundial del maratón (2 h 00 min 35 s en Chicago en 2023, superado en abril de 2026), fallecido en febrero de 2024; nunca tuvo el récord del medio maratón.",
+      "Kibiwott Kandie": "Keniano, plusmarquista del medio maratón con 57 min 32 s en Valencia en 2020, superado por Kiplimo en Lisboa en 2021.",
+      "Yomif Kejelcha": "Etíope, plusmarquista del medio maratón con 57 min 30 s (Valencia, 2024): a él le arrebata Kiplimo el récord en marzo de 2026, antes de que Kejelcha lo recupere en agosto en Buenos Aires (56 min 51 s)."
+    },
+    "explication": "El 8 de marzo de 2026 en Lisboa, donde ya había batido el récord en 2021 (57 min 31 s), Jacob Kiplimo le arrebata con 57 min 20 s el récord del mundo a Yomif Kejelcha (57 min 30 s en Valencia en 2024); sus 56 min 42 s de Barcelona, en 2025, no se habían homologado. Kejelcha se lo recupera el 23 de agosto de 2026 en Buenos Aires, con 56 min 51 s.\n\nFuente: https://worldathletics.org/competitions/world-athletics-label-road-races/news/world-half-marathon-record-buenos-aires-2026-yomif-kejelcha",
+    "astuce": null
+  },
+  {
+    "id": "552d76d9-f3ac-41c6-928d-fa87d68e8de5",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta estableció el nuevo récord del mundo de maratón con 1 h 59 min 30 s en Londres, en abril de 2026?",
+    "reponse": "Sabastian Sawe",
+    "choix": [
+      "Sabastian Sawe",
+      "Kelvin Kiptum",
+      "Eliud Kipchoge",
+      "Kenenisa Bekele"
+    ],
+    "notesParChoix": {
+      "Kelvin Kiptum": "Anterior poseedor del récord (2 h 00 min 35 s, Chicago 2023), fallecido en febrero de 2024.",
+      "Eliud Kipchoge": "Doble campeón olímpico; tuvo el récord oficial (2 h 01 min 09 s en Berlín en 2022), pero su 1 h 59 min 40 s de 2019 no se homologó.",
+      "Kenenisa Bekele": "Leyenda etíope del fondo, a 2 segundos del récord mundial de maratón en Berlín en 2019, sin llegar a batirlo."
+    },
+    "explication": "El 26 de abril de 2026, el keniano Sabastian Sawe se convierte en el primero en correr un maratón en menos de dos horas en una carrera oficial, 65 segundos mejor que el récord de Kelvin Kiptum. El 1 h 59 min 40 s de Eliud Kipchoge, en Viena en 2019, no se había homologado.\n\nFuente: https://fr.wikipedia.org/wiki/Sabastian_Sawe",
+    "astuce": null
+  },
+  {
+    "id": "3f38a648-de4e-492d-b27f-ba880071434c",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta estadounidense tiene desde 1991 el récord del mundo de salto de longitud masculino, con 8,95 m logrados en Tokio?",
+    "reponse": "Mike Powell",
+    "choix": [
+      "Mike Powell",
+      "Carl Lewis",
+      "Bob Beamon",
+      "Jesse Owens"
+    ],
+    "notesParChoix": {
+      "Carl Lewis": "Derrotado por Powell en ese mismo concurso del Mundial de Tokio 1991.",
+      "Bob Beamon": "Antiguo plusmarquista (8,90 m, 1968), superado por Powell en 1991.",
+      "Jesse Owens": "Leyenda de los años 1930: plusmarquista mundial de longitud en 1935 con 8,13 m, marca no igualada hasta 1960, pero lejos de los 8,95 m de Powell."
+    },
+    "explication": "Powell logró ese salto en un célebre duelo con Carl Lewis en el Mundial de Tokio de 1991, acabando por cinco centímetros con uno de los récords más antiguos del atletismo: los 8,90 m de Bob Beamon en México, en 1968.\n\nFuente: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+    "astuce": "Aquella noche, Powell acabó con diez años y 65 victorias seguidas de Carl Lewis en longitud."
+  },
+  {
+    "id": "06b2d698-11da-4cf3-984f-4eb021d539cc",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta estadounidense tiene desde junio de 2026 el récord del mundo de 110 metros vallas masculino, con un tiempo de 12 s 75 logrado en Eugene?",
+    "reponse": "Ja'Kobe Tharp",
+    "choix": [
+      "Ja'Kobe Tharp",
+      "Aries Merritt",
+      "Grant Holloway",
+      "Dayron Robles"
+    ],
+    "notesParChoix": {
+      "Aries Merritt": "Plusmarquista mundial de 2012 a junio de 2026 (12 s 80), superado por cinco centésimas por Tharp.",
+      "Grant Holloway": "Varias veces campeón del mundo de 110 m vallas, sin haber tenido el récord mundial de la distancia.",
+      "Dayron Robles": "Campeón olímpico cubano de 110 m vallas en 2008, plusmarquista mundial (12 s 87) de 2008 a 2012, antes de Merritt."
+    },
+    "explication": "Ja'Kobe Tharp, estudiante de 20 años, corrió los 110 m vallas en 12 s 75 el 10 de junio de 2026 en Hayward Field (Eugene), en una semifinal universitaria, mejorando en cinco centésimas el récord de Aries Merritt, que databa de 2012.\n\nFuente: https://fr.wikipedia.org/wiki/Record_du_monde_du_110_mètres_haies",
+    "astuce": null
+  },
+  {
+    "id": "40cf7d57-15d1-46a6-a5b0-97f9b6ec73c7",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta tiene desde 1995 el récord del mundo de triple salto, con 18,29 m logrados en Gotemburgo?",
+    "reponse": "Jonathan Edwards",
+    "choix": [
+      "Jonathan Edwards",
+      "Willie Banks",
+      "Kenny Harrison",
+      "Christian Taylor"
+    ],
+    "notesParChoix": {
+      "Willie Banks": "Antiguo plusmarquista de triple salto en los años 1980, superado desde 1995.",
+      "Kenny Harrison": "Campeón olímpico en 1996, nunca alcanzó la marca de Edwards.",
+      "Christian Taylor": "Cuatro veces campeón del mundo de triple salto (2011, 2015, 2017, 2019); su mejor salto, 18,21 m, es el segundo de la historia, a 8 cm del récord de Edwards."
+    },
+    "explication": "Edwards estableció este récord en el Mundial de Gotemburgo de 1995, batiendo dos veces el récord del mundo en dos saltos (18,16 m y luego 18,29 m): una marca que sigue imbatida desde hace más de treinta años.\n\nFuente: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+    "astuce": "18,29 m son 60 pies justos: Jonathan Edwards fue el primero en superar esa barrera mítica."
+  }
+]

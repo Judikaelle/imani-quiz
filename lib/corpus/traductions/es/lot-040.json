@@ -1,0 +1,829 @@
+[
+  {
+    "id": "2cb31cea-2d9b-4849-8494-f5f93b99ac05",
+    "statut": "traduite",
+    "enonce": "¿La Web e Internet son lo mismo?",
+    "reponse": "No, la Web es un servicio que funciona dentro de Internet",
+    "choix": [
+      "No, la Web es un servicio que funciona dentro de Internet",
+      "Sí, son dos nombres para la misma cosa",
+      "No, Internet es un servicio que funciona dentro de la Web",
+      "No, son dos redes totalmente independientes"
+    ],
+    "notesParChoix": null,
+    "explication": "Internet, nacida de ARPANET (1969) y cuyo nombre se vuelve oficial en 1983 con el paso al protocolo TCP/IP, es anterior a la Web, inventada en el CERN en 1989 y abierta al público en 1991: la Web es solo uno de los servicios que circulan por la red Internet, junto al correo electrónico o el FTP.\n\nFuente: https://fr.wikipedia.org/wiki/World_Wide_Web",
+    "astuce": "La Web es la «telaraña» tejida sobre la red Internet: la Web está en Internet, no al revés."
+  },
+  {
+    "id": "eb3c60fa-7246-4c1d-84e0-7c538c3d6f3b",
+    "statut": "traduite",
+    "enonce": "¿Qué designa la «nube» (cloud) en informática, en su sentido más amplio?",
+    "reponse": "Servidores accesibles por Internet, con su software y datos",
+    "choix": [
+      "Servidores accesibles por Internet, con su software y datos",
+      "Un lenguaje de programación para almacenar datos",
+      "Un protocolo de seguridad para cifrar el tráfico web",
+      "Guardar archivos en el disco duro de tu propio equipo"
+    ],
+    "notesParChoix": null,
+    "explication": "La palabra viene de la nube que a veces representa Internet en los esquemas de red; también se dice computación en la nube. Se usan a distancia las máquinas de un proveedor en lugar de un servidor local o la computadora personal.\n\nFuente: https://fr.wikipedia.org/wiki/Cloud_computing",
+    "astuce": "«No existe la nube, solo la computadora de otra persona»: servidores a los que llegas por Internet."
+  },
+  {
+    "id": "0089abf1-2116-4381-a648-ad71c5b3c951",
+    "statut": "traduite",
+    "enonce": "¿Qué significa la «S» del protocolo HTTPS respecto a HTTP?",
+    "reponse": "Secure: las páginas intercambiadas van cifradas",
+    "choix": [
+      "Secure: las páginas intercambiadas van cifradas",
+      "Server: el protocolo solo existe en el lado del servidor",
+      "Standard: es la versión normalizada de HTTP",
+      "Static: el protocolo solo gestiona páginas estáticas"
+    ],
+    "notesParChoix": null,
+    "explication": "Este cifrado garantiza que nadie pueda leer los datos en tránsito, ni siquiera quien espiara un cable submarino por el que pasa el tráfico de Internet.\n\nFuente: https://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol_Secure",
+    "astuce": "La S de HTTPS es el candado: Secure, intercambios cifrados."
+  },
+  {
+    "id": "45e2016c-a426-4ea7-833e-e07a6f5c8ba9",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático británico, pionero de la informática, condenado en 1952 por homosexualidad, recibió un indulto real póstumo en 2013?",
+    "reponse": "Alan Turing",
+    "choix": [
+      "Alan Turing",
+      "Max Newman",
+      "G. H. Hardy",
+      "Tommy Flowers"
+    ],
+    "notesParChoix": {
+      "Max Newman": "Max Newman, mentor de Alan Turing en Cambridge, dirigía en Bletchley Park una sección de descifrado y nunca fue condenado.",
+      "G. H. Hardy": "G. H. Hardy, especialista en teoría de números, muerto en 1947, no trabajó en informática ni fue juzgado.",
+      "Tommy Flowers": "Tommy Flowers, ingeniero de Correos británico y no matemático, construyó Colossus, la máquina de descifrado de Bletchley Park."
+    },
+    "explication": "Obligado a elegir entre la cárcel y una castración química, Alan Turing sufrió la segunda y murió en junio de 1954, a los 41 años. Al indulto, firmado el 24 de diciembre de 2013, siguió en 2017 la «ley Alan Turing», que indultó a título póstumo a miles de hombres condenados por relaciones homosexuales consentidas.\n\nFuente: https://fr.wikipedia.org/wiki/Alan_Turing ; https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing ; https://en.wikipedia.org/wiki/G._H._Hardy ; https://en.wikipedia.org/wiki/Colossus_computer",
+    "astuce": "El billete de 50 libras con la efigie de TURING salió el 23 de junio de 2021, día de su cumpleaños."
+  },
+  {
+    "id": "6b2ac4f0-d8ea-4b26-947f-d4d55443e889",
+    "statut": "traduite",
+    "enonce": "¿Qué diferencia hay entre un lenguaje de «cliente» (HTML, CSS, JavaScript) y uno de «servidor» (PHP, Java, Python)?",
+    "reponse": "Cliente: corre en el navegador; servidor: en el servidor web",
+    "choix": [
+      "Cliente: corre en el navegador; servidor: en el servidor web",
+      "Cliente: gestiona la base de datos; servidor: la pantalla",
+      "No existe ninguna diferencia entre las dos categorías",
+      "El lenguaje de cliente siempre es más nuevo que el otro"
+    ],
+    "notesParChoix": {
+      "Cliente: gestiona la base de datos; servidor: la pantalla": "Es al revés: la base de datos se consulta en el servidor y la visualización se hace en el navegador.",
+      "No existe ninguna diferencia entre las dos categorías": "La diferencia está en dónde se ejecuta el código: en el navegador o en el servidor.",
+      "El lenguaje de cliente siempre es más nuevo que el otro": "La antigüedad no tiene nada que ver: la distinción está en dónde se ejecuta el código."
+    },
+    "explication": "El navegador interpreta el HTML, el CSS y el JavaScript que recibe; el código de servidor se ejecuta antes de enviar la página: puede consultar una base de datos o mostrar un menú solo a quien ha iniciado sesión. JavaScript, por cierto, también puede ejecutarse en el servidor, con Node.js.\n\nFuente: https://fr.wikipedia.org/wiki/Programmation_web",
+    "astuce": "Lo que te enseña «ver el código fuente» está en el cliente; de PHP no verás jamás una línea."
+  },
+  {
+    "id": "b0ffe062-75c7-46a0-8692-ebbb72f21b0d",
+    "statut": "traduite",
+    "enonce": "¿Qué diferencia hay entre un sitio «responsive» y una aplicación «nativa»?",
+    "reponse": "Responsive: se adapta a la pantalla; nativa: para un sistema",
+    "choix": [
+      "Responsive: se adapta a la pantalla; nativa: para un sistema",
+      "Responsive: reacciona antes al tacto; nativa: carga lenta",
+      "Responsive: se baja de una tienda; nativa: va en navegador",
+      "Responsive: es para iOS; nativa: es para Android"
+    ],
+    "notesParChoix": {
+      "Responsive: reacciona antes al tacto; nativa: carga lenta": "«Responsive» («adaptable» en español) no habla de velocidad: la página se reorganiza según el tamaño de la pantalla.",
+      "Responsive: se baja de una tienda; nativa: va en navegador": "Es al revés: la aplicación nativa se instala desde la tienda del sistema y el sitio se abre en el navegador.",
+      "Responsive: es para iOS; nativa: es para Android": "Un sitio responsive se abre en cualquier sistema; una aplicación nativa apunta a uno concreto, sea iOS o Android."
+    },
+    "explication": "Un sitio responsive mantiene un solo código para todos los dispositivos y se abre en el navegador; una aplicación nativa se instala desde la tienda del sistema y puede aprovechar el aparato (cámara, GPS) o funcionar sin conexión.\n\nFuente: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/What_is_a_progressive_web_app",
+    "astuce": "NATIVA, «nacida» para un solo sistema; RESPONSIVE responde al TAMAÑO de la pantalla, no al dedo."
+  },
+  {
+    "id": "f0c35818-5308-40f1-86a6-93383143ef8a",
+    "statut": "traduite",
+    "enonce": "¿Quién inventó la World Wide Web en 1989, cuando investigaba en el CERN?",
+    "reponse": "Tim Berners-Lee",
+    "choix": [
+      "Tim Berners-Lee",
+      "Vint Cerf",
+      "Marc Andreessen",
+      "Bill Gates"
+    ],
+    "notesParChoix": null,
+    "explication": "Concibió tanto el lenguaje HTML como las bases del protocolo HTTP, hizo público el proyecto en agosto de 1991 y fundó en 1994 el W3C para hacer evolucionar las tecnologías de la web.\n\nFuente: https://fr.wikipedia.org/wiki/Tim_Berners-Lee",
+    "astuce": "Cerf hizo Internet (TCP/IP), Andreessen el navegador Mosaic: la Web es de Berners-Lee."
+  },
+  {
+    "id": "3defb594-78b4-4097-969f-055b076879c1",
+    "statut": "traduite",
+    "enonce": "¿Quién es considerado uno de los «padres de Internet» por haber diseñado, con Bob Kahn, el protocolo TCP/IP en el que aún se basa la red?",
+    "reponse": "Vint Cerf",
+    "choix": [
+      "Vint Cerf",
+      "Tim Berners-Lee",
+      "Alan Turing",
+      "Steve Wozniak"
+    ],
+    "notesParChoix": {
+      "Tim Berners-Lee": "Inventor de la World Wide Web en el CERN, hacia 1990: la Web es un servicio que circula por Internet, no la red en sí.",
+      "Alan Turing": "Matemático británico, fundador teórico de la informática (máquina de Turing, 1936), muerto en 1954, mucho antes de Internet.",
+      "Steve Wozniak": "Cofundador de Apple con Steve Jobs y diseñador de las primeras computadoras Apple, no de los protocolos de Internet."
+    },
+    "explication": "Con Bob Kahn formalizó en 1974 el protocolo TCP/IP, que sustituyó en 1983 al protocolo NCP de Arpanet y sigue siendo la base de Internet; sobre esta red Tim Berners-Lee construiría más tarde la Web.\n\nFuente: https://fr.wikipedia.org/wiki/Vint_Cerf",
+    "astuce": "CERF y CERN, casi iguales: Cerf hace la red y la Web nace en el CERN para rodar sobre ella."
+  },
+  {
+    "id": "5c6fcb47-ba0a-40b4-b71d-0161f09d5150",
+    "statut": "traduite",
+    "enonce": "En la Web, ¿qué diferencia hay entre un «cliente» y un «servidor»?",
+    "reponse": "El cliente consulta las webs; el servidor las aloja y envía",
+    "choix": [
+      "El cliente consulta las webs; el servidor las aloja y envía",
+      "El cliente aloja las webs; el servidor las consulta",
+      "Son dos sinónimos para referirse a un navegador",
+      "El cliente paga Internet; el servidor es su proveedor"
+    ],
+    "notesParChoix": {
+      "El cliente aloja las webs; el servidor las consulta": "Es al revés: el sitio se guarda en el servidor, y el cliente, el navegador, va a consultarlo.",
+      "Son dos sinónimos para referirse a un navegador": "Solo el cliente es el navegador; el servidor es el programa, o la máquina, que responde a sus peticiones.",
+      "El cliente paga Internet; el servidor es su proveedor": "Aquí, cliente y servidor son papeles de programas o máquinas en un intercambio de peticiones, no un abonado y su proveedor."
+    },
+    "explication": "El cliente, casi siempre un navegador web, envía peticiones; el servidor, que aloja el sitio, responde enviando las páginas pedidas. Las máquinas servidoras suelen ser más potentes que las computadoras personales, para atender a muchos clientes a la vez.\n\nFuente: https://fr.wikipedia.org/wiki/Client-serveur",
+    "astuce": "Como en un restaurante: el cliente pide y el SERVIDOR SIRVE la página."
+  },
+  {
+    "id": "29b6fa3b-4f1d-4542-9862-0b4a46b1bee6",
+    "statut": "traduite",
+    "enonce": "¿Para qué sirve el DNS?",
+    "reponse": "Para traducir un nombre de dominio en una dirección IP",
+    "choix": [
+      "Para traducir un nombre de dominio en una dirección IP",
+      "Para cifrar los intercambios entre cliente y servidor",
+      "Para almacenar los datos de un sitio web",
+      "Para mostrar visualmente una página web en el navegador"
+    ],
+    "notesParChoix": {
+      "Para cifrar los intercambios entre cliente y servidor": "Ese es el papel de TLS, la capa de cifrado que pone la «s» de https. El DNS puede viajar cifrado (DNS sobre HTTPS), pero cifrar no es su función.",
+      "Para almacenar los datos de un sitio web": "Ese es el trabajo del proveedor de alojamiento y sus servidores; el DNS solo dice en qué dirección encontrarlos.",
+      "Para mostrar visualmente una página web en el navegador": "El motor de renderizado del navegador dibuja la página; el DNS interviene antes, para hallar la dirección del servidor."
+    },
+    "explication": "El DNS (Domain Name System, «sistema de nombres de dominio») asocia un nombre fácil de recordar, como «google.com», con la dirección IP que identifica la máquina en la red, una serie de números como 192.0.2.1; resolver un nombre es encontrar esa dirección.\n\nFuente: https://fr.wikipedia.org/wiki/Domain_Name_System",
+    "astuce": "El DNS es la guía telefónica de Internet: das un nombre y te devuelve la dirección IP."
+  },
+  {
+    "id": "df991bd1-62a6-4790-8d34-e328b1beb6dc",
+    "statut": "traduite",
+    "enonce": "¿En qué fecha exacta salió originalmente Grand Theft Auto V, en PlayStation 3 y Xbox 360?",
+    "reponse": "17 de septiembre de 2013",
+    "choix": [
+      "17 de septiembre de 2013",
+      "18 de noviembre de 2014",
+      "14 de abril de 2015",
+      "12 de septiembre de 2013"
+    ],
+    "notesParChoix": {
+      "18 de noviembre de 2014": "Fecha de salida de la versión de PlayStation 4 / Xbox One.",
+      "14 de abril de 2015": "Fecha de salida de la versión de Windows.",
+      "12 de septiembre de 2013": "Cercana, pero unos días anterior a la salida real."
+    },
+    "explication": "Grand Theft Auto V salió el 17 de septiembre de 2013 en PlayStation 3 y Xbox 360, antes de llegar a PS4/Xbox One el 18 de noviembre de 2014 y a Windows el 14 de abril de 2015.\n\nFuente: https://fr.wikipedia.org/wiki/Grand_Theft_Auto_V",
+    "astuce": null
+  },
+  {
+    "id": "a7345b8e-0360-4d43-a4ea-0e15ddfd8f78",
+    "statut": "traduite",
+    "enonce": "¿En qué fecha exacta salió StarCraft II: Wings of Liberty?",
+    "reponse": "27 de julio de 2010",
+    "choix": [
+      "27 de julio de 2010",
+      "27 de julio de 2009",
+      "18 de marzo de 2010",
+      "1 de enero de 2011"
+    ],
+    "notesParChoix": {
+      "27 de julio de 2009": "Un año antes de la verdadera fecha de salida.",
+      "18 de marzo de 2010": "Varios meses anterior a la salida real.",
+      "1 de enero de 2011": "Varios meses posterior a la salida real."
+    },
+    "explication": "StarCraft II: Wings of Liberty salió el 27 de julio de 2010 para PC y Macintosh.\n\nFuente: https://fr.wikipedia.org/wiki/StarCraft_2:_Wings_of_Liberty",
+    "astuce": null
+  },
+  {
+    "id": "dd4c8924-d76b-40ea-b726-b85a49b7f3d5",
+    "statut": "traduite",
+    "enonce": "Colossal Order, el estudio de Cities: Skylines (publicado el 10 de marzo de 2015), ¿en qué país tiene su sede?",
+    "reponse": "Finlandia",
+    "choix": [
+      "Finlandia",
+      "Suecia",
+      "Noruega",
+      "Dinamarca"
+    ],
+    "notesParChoix": {
+      "Suecia": "País de la editora del juego, Paradox Interactive, pero no del estudio.",
+      "Noruega": "También país nórdico, sin relación con Colossal Order.",
+      "Dinamarca": "También país nórdico, pero Colossal Order no tiene su sede allí."
+    },
+    "explication": "El juego fue desarrollado por el estudio finlandés Colossal Order y publicado por la sueca Paradox Interactive.\n\nFuente: https://fr.wikipedia.org/wiki/Cities:_Skylines",
+    "astuce": "País de Angry Birds y Max Payne, Finlandia también construyó Cities: Skylines."
+  },
+  {
+    "id": "87fcdbb3-1143-4439-b701-9ad2e39aeec6",
+    "statut": "traduite",
+    "enonce": "¿Cuánto había prometido repartir Epic Games en premios en los torneos de Fortnite en un año, Mundial de 2019 incluido?",
+    "reponse": "100 millones de dólares",
+    "choix": [
+      "100 millones de dólares",
+      "50 millones de dólares",
+      "150 millones de dólares",
+      "25 millones de dólares"
+    ],
+    "notesParChoix": {
+      "50 millones de dólares": "Solo la mitad de la cantidad prometida.",
+      "150 millones de dólares": "Sobrestima la cantidad prometida por Epic Games.",
+      "25 millones de dólares": "Era el bote de The International 2018 (Dota 2), el torneo habitualmente mejor dotado; solo la final del Mundial de Fortnite ofrecía 30."
+    },
+    "explication": "Prometidos ya en mayo de 2018, esos 100 millones de dólares cubrían todos los torneos del año; la final del Mundial, en Nueva York en julio de 2019, repartió ella sola 30 millones.\n\nFuente: https://en.wikipedia.org/wiki/Fortnite_Battle_Royale",
+    "astuce": "Cien jugadores por partida de Battle Royale, cien millones de dólares en premios."
+  },
+  {
+    "id": "4b7da5b4-e8d9-4525-b668-b5d599097072",
+    "statut": "traduite",
+    "enonce": "¿Cuánto había recaudado Genshin Impact en móviles en la primavera de 2022, año y medio después de su salida?",
+    "reponse": "Unos 3000 millones de dólares",
+    "choix": [
+      "Unos 3000 millones de dólares",
+      "Unos 1000 millones de dólares",
+      "Unos 8000 millones de dólares",
+      "Unos 500 millones de dólares"
+    ],
+    "notesParChoix": {
+      "Unos 1000 millones de dólares": "Eso es lo que había recaudado en móviles en menos de seis meses, ya en marzo de 2021.",
+      "Unos 8000 millones de dólares": "Es el acumulado de PUBG Mobile en mayo de 2022, uno de los pocos juegos móviles en alcanzar esa cifra.",
+      "Unos 500 millones de dólares": "Muy por debajo: el juego había superado los mil millones en móviles en menos de seis meses."
+    },
+    "explication": "Según Sensor Tower, el juego superó los 3 mil millones de dólares de gasto en App Store y Google Play 551 días después de salir, en la primavera de 2022: mil millones en menos de seis meses, dos mil el primer año, es decir, mil millones por semestre. Las versiones de PC y PlayStation, no medidas, se suman a esto.\n\nFuente: https://sensortower.com/blog/genshin-impact-three-billion-revenue",
+    "astuce": "3000 millones en año y medio: Avatar, récord de taquilla, hizo 2900 millones en cines."
+  },
+  {
+    "id": "9d52922f-6d02-4176-a566-27de5246d2ae",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la práctica de terminar un videojuego lo más rápido posible, a menudo aprovechando errores, atajos o un conocimiento experto de sus mecánicas?",
+    "reponse": "El speedrun",
+    "choix": [
+      "El speedrun",
+      "El farming",
+      "El grinding",
+      "El glitch hunting"
+    ],
+    "notesParChoix": {
+      "El farming": "Repetir las mismas acciones para acumular dinero, objetos o experiencia, sobre todo en los juegos de rol en línea.",
+      "El grinding": "Del verbo inglés to grind, «moler»: repetir sin descanso una tarea para hacer progresar al personaje.",
+      "El glitch hunting": "La caza de errores explotables: suele servir a los speedrunners, pero no consiste en terminar el juego."
+    },
+    "explication": "Eventos benéficos como «Games Done Quick» reúnen a speedrunners de todo el mundo para recaudar fondos.\n\nFuente: https://fr.wikipedia.org/wiki/Speedrun",
+    "astuce": "SPEED, velocidad, y RUN, carrera: el speedrun es una carrera contrarreloj."
+  },
+  {
+    "id": "b9cf17e4-88f0-441f-a2dd-850b56ca6687",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el género de videojuego en línea en el que miles de personas juegan a la vez en un mismo mundo persistente?",
+    "reponse": "El MMORPG",
+    "choix": [
+      "El MMORPG",
+      "El MOBA",
+      "El roguelike",
+      "El battle royale"
+    ],
+    "notesParChoix": null,
+    "explication": "Las siglas significan «Massively Multiplayer Online Role-Playing Game»: juego de rol en línea multijugador masivo.\n\nFuente: https://fr.wikipedia.org/wiki/Massively_multiplayer_online_role-playing_game",
+    "astuce": "Un presentador de telediario francés lo leyó «MEUPORG»: hoy es su apodo burlón en Francia."
+  },
+  {
+    "id": "406d73e9-35f9-4d0e-b48b-08b777fd1b8a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el sistema de micropago en un videojuego que consiste en comprar contenido aleatorio (objetos, personajes, cosméticos) sin saber de antemano qué contiene?",
+    "reponse": "Las loot boxes",
+    "choix": [
+      "Las loot boxes",
+      "El season pass",
+      "El DLC",
+      "El pay-to-win"
+    ],
+    "notesParChoix": {
+      "El season pass": "Un abono que da acceso a los contenidos descargables presentes y futuros de un juego: nada se sortea.",
+      "El DLC": "El contenido descargable adicional: una ampliación del juego, gratis o de pago, y no un sorteo.",
+      "El pay-to-win": "Un modelo en el que pagar da ventaja en el juego; pasa por compras, no necesariamente por azar."
+    },
+    "explication": "Comparadas con los juegos de azar, las loot boxes fueron declaradas contrarias a la ley belga en abril de 2018; en Francia, la autoridad de regulación del juego en línea fue consultada ya en noviembre de 2017.\n\nFuente: https://fr.wikipedia.org/wiki/Loot_box",
+    "astuce": "LOOT BOX, la caja del botín: se paga la caja cerrada sin saber qué botín esconde."
+  },
+  {
+    "id": "11365f9b-7894-4503-ac2e-9d70299bb1df",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la ceremonia anual, creada en 2014, que premia los mejores videojuegos del año y emite en directo numerosos anuncios de próximos títulos?",
+    "reponse": "The Game Awards",
+    "choix": [
+      "The Game Awards",
+      "El E3",
+      "La Gamescom",
+      "Los BAFTA Games Awards"
+    ],
+    "notesParChoix": null,
+    "explication": "Lanzados por Geoff Keighley, The Game Awards entregan sus trofeos y emiten tráileres en directo cada diciembre. La audiencia en línea del evento no ha dejado de crecer: de 1,9 millones de transmisiones en directo en la primera edición, en 2014, a un récord de 171 millones en 2025. El E3, en cambio, era una feria del videojuego, desaparecida en 2023.\n\nFuente: https://fr.wikipedia.org/wiki/The_Game_Awards",
+    "astuce": null
+  },
+  {
+    "id": "d0902c0c-c55b-4813-9bc2-9b733c7dcfae",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la batalla del 30 de diciembre de 2020 en EVE Online que fijó el récord de mayor destrucción de valor de la historia del juego?",
+    "reponse": "La masacre de M2-XFE",
+    "choix": [
+      "La masacre de M2-XFE",
+      "La batalla de B-R5RB",
+      "La batalla de Asakai",
+      "La batalla de FWST-8"
+    ],
+    "notesParChoix": {
+      "La batalla de B-R5RB": "Batalla de 2014, récord anterior superado por M2-XFE.",
+      "La batalla de Asakai": "Otra batalla célebre de EVE Online, pero no la de 2020.",
+      "La batalla de FWST-8": "Librada en octubre de 2020, dos meses antes, y mucho menos costosa."
+    },
+    "explication": "Participaron casi 7000 jugadores, y las pérdidas, contadas en ISK, la moneda del juego, casi triplicaron las del baño de sangre de B-R5RB, el récord anterior, en 2014.\n\nFuente: https://fr.wikipedia.org/wiki/Eve_Online",
+    "astuce": "M de Masacre de M2-XFE, el récord; B de Baño de sangre de B-R5RB, el antiguo."
+  },
+  {
+    "id": "60b1f581-f8db-41b7-89e1-5a23254dbc20",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el héroe recurrente que se controla en la saga «The Legend of Zelda»?",
+    "reponse": "Link",
+    "choix": [
+      "Link",
+      "Zelda",
+      "Ganon",
+      "Impa"
+    ],
+    "notesParChoix": {
+      "Zelda": "La princesa de Hyrule, que da nombre a la saga: a menudo se la toma por el héroe.",
+      "Ganon": "El antagonista principal de la saga, llamado Ganondorf en su forma humana.",
+      "Impa": "La nodriza de la princesa Zelda, una sheikah que la protege."
+    },
+    "explication": "«Zelda» es en realidad la princesa a la que debe rescatar, y da nombre a toda la saga. Link, en cambio, significa «vínculo»: Miyamoto quería que fuera el enlace entre pasado y futuro.\n\nFuente: https://fr.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)",
+    "astuce": "Zelda es la princesa: el héroe de verde se llama Link."
+  },
+  {
+    "id": "3d67747b-c474-43e7-98c3-213fcbaf0a77",
+    "statut": "traduite",
+    "enonce": "Creado por un desarrollador canadiense conocido solo por el seudónimo LocalThunk, ¿qué juego de cartas roguelike salió el 20 de febrero de 2024?",
+    "reponse": "Balatro",
+    "choix": [
+      "Balatro",
+      "Slay the Spire",
+      "Inscryption",
+      "Monster Train"
+    ],
+    "notesParChoix": {
+      "Slay the Spire": "Juego de cartas roguelike del estudio MegaCrit, publicado en 2019.",
+      "Inscryption": "Juego de cartas de terror de Daniel Mullins Games, publicado en 2021.",
+      "Monster Train": "Juego de cartas roguelike del estudio estadounidense Shiny Shoe, publicado en 2020."
+    },
+    "explication": "Balatro, un juego de póker roguelike, fue creado en solitario por el desarrollador canadiense conocido como LocalThunk y salió el 20 de febrero de 2024.\n\nFuente: https://fr.wikipedia.org/wiki/Balatro",
+    "astuce": "BALATRO es el bufón en latín: un póker roguelike donde los COMODINES disparan la puntuación."
+  },
+  {
+    "id": "a21dc388-1da2-4e03-8d77-cd26b836c69b",
+    "statut": "traduite",
+    "enonce": "Creados en 1983, los Golden Joystick Awards se distinguen de las demás grandes ceremonias del videojuego por ¿qué particularidad?",
+    "reponse": "El público decide con su voto quién gana",
+    "choix": [
+      "El público decide con su voto quién gana",
+      "Un jurado de desarrolladores decide quién gana",
+      "Solo premian juegos británicos",
+      "Los entrega la BAFTA"
+    ],
+    "notesParChoix": {
+      "Un jurado de desarrolladores decide quién gana": "No: el público vota la mayoría de las categorías, y las pocas excepciones corresponden a la crítica.",
+      "Solo premian juegos británicos": "La ceremonia es británica, no sus ganadores: el juego francés Clair Obscur: Expedition 33 fue juego del año en 2025.",
+      "Los entrega la BAFTA": "La BAFTA entrega sus propios premios de videojuegos desde 2004; los Golden Joysticks los organiza la web GamesRadar+, del grupo Future."
+    },
+    "explication": "Creados con solo cinco premios y entregados cada año sin interrupción desde 2002, son la ceremonia del videojuego más antigua aún activa. Solo algunos premios, como la «Elección de la crítica», escapan a la votación.\n\nFuente: https://fr.wikipedia.org/wiki/Golden_Joystick_Awards",
+    "astuce": "Su apodo en inglés lo delata: «People's Gaming Awards», premios del PUEBLO, o sea del voto popular."
+  },
+  {
+    "id": "d2ea1e02-ea7b-42b9-8a7e-3fb07b18f011",
+    "statut": "traduite",
+    "enonce": "Cuphead, publicado el 29 de septiembre de 2017, lo desarrolló Studio MDHR, fundado por ¿qué hermanos?",
+    "reponse": "Chad y Jared Moldenhauer",
+    "choix": [
+      "Chad y Jared Moldenhauer",
+      "Rand y Robyn Miller",
+      "Tim y Chris Stamper",
+      "Dan y Sam Houser"
+    ],
+    "notesParChoix": {
+      "Rand y Robyn Miller": "Hermanos que también fundaron un estudio, pero Cuphead no es suyo.",
+      "Tim y Chris Stamper": "Hermanos que también fundaron un estudio, sin relación con Cuphead.",
+      "Dan y Sam Houser": "También hermanos del videojuego, ajenos a Cuphead."
+    },
+    "explication": "Para financiar este juego inspirado en los dibujos animados de los años 1930, los dos hermanos hipotecaron sus casas.\n\nFuente: https://fr.wikipedia.org/wiki/Cuphead",
+    "astuce": "Studio MDHR: M, D, H, R, las letras de los hermanos MolDenHaueR."
+  },
+  {
+    "id": "07dcd366-ead9-4ba1-870a-514ef525203e",
+    "statut": "traduite",
+    "enonce": "En Outer Wilds (Mobius Digital, 2019), ¿cada cuántos minutos se reinicia el bucle temporal, al explotar el sol?",
+    "reponse": "22 minutos",
+    "choix": [
+      "22 minutos",
+      "15 minutos",
+      "30 minutos",
+      "45 minutos"
+    ],
+    "notesParChoix": {
+      "15 minutos": "Demasiado corto respecto a la duración real del bucle.",
+      "30 minutos": "Superior a la duración real del bucle del juego.",
+      "45 minutos": "Mucho más largo que el bucle real de 22 minutos."
+    },
+    "explication": "En Outer Wilds, cada bucle dura 22 minutos antes de que el sol explote, lo que obliga a empezar de nuevo solo con los conocimientos adquiridos.\n\nFuente: https://fr.wikipedia.org/wiki/Outer_Wilds",
+    "astuce": "Los dos patitos, el 22: el sol de Outer Wilds explota a los 22 minutos."
+  },
+  {
+    "id": "9f642002-7f13-4456-a595-e797510976bb",
+    "statut": "traduite",
+    "enonce": "En el primer Diablo, ¿bajo qué pueblo se extienden los dieciséis niveles de subterráneos que llevan hasta los Infiernos?",
+    "reponse": "Tristram",
+    "choix": [
+      "Tristram",
+      "Lut Gholein",
+      "Kurast",
+      "Harrogath"
+    ],
+    "notesParChoix": {
+      "Lut Gholein": "Puerto del desierto de Aranoch, donde arranca el segundo acto de Diablo II.",
+      "Kurast": "Ciudad de la jungla de Kehjistán donde Mefisto está encarcelado, en Diablo II.",
+      "Harrogath": "Ciudad bárbara de la expansión Lord of Destruction (Diablo II), desde la que se parte hacia el monte Arreat."
+    },
+    "explication": "Tristram vuelve en las secuelas: sus habitantes son masacrados tras la marcha del héroe, y Diablo III comienza con una estrella caída sobre su catedral, cerca de Nueva Tristram.\n\nFuente: https://fr.wikipedia.org/wiki/Diablo_(s%C3%A9rie_de_jeux_vid%C3%A9o)",
+    "astuce": "En TRISTram se oye «triste»: el pueblo construido sobre los Infiernos del primer Diablo."
+  },
+  {
+    "id": "88830c0e-eebf-4d2c-ab7b-05ffcd42cdae",
+    "statut": "traduite",
+    "enonce": "¿En qué país y en qué año se fundó Supercell, el estudio de Clash of Clans y Clash Royale?",
+    "reponse": "Finlandia, 2010",
+    "choix": [
+      "Finlandia, 2010",
+      "Suecia, 2003",
+      "Estonia, 2009",
+      "Noruega, 2012"
+    ],
+    "notesParChoix": {
+      "Suecia, 2003": "En realidad corresponde a la fundación de King (Candy Crush), no de Supercell.",
+      "Estonia, 2009": "País y fecha incorrectos para Supercell.",
+      "Noruega, 2012": "País y fecha incorrectos para Supercell."
+    },
+    "explication": "Ilkka Paananen y otros cinco antiguos directivos del estudio Sumea fundaron Supercell en mayo de 2010 en un primer local de Espoo; el estudio instaló luego su sede en Helsinki, la ciudad vecina.\n\nFuente: https://fr.wikipedia.org/wiki/Supercell_(entreprise)",
+    "astuce": "SuperCELL suena a CELular: finlandés, como Nokia, y lanzado en 2010."
+  },
+  {
+    "id": "278768da-bdec-4117-81af-96c0ce6a49f6",
+    "statut": "traduite",
+    "enonce": "¿En qué serie de simulación de vida, sincronizada con el reloj de la consola, se muda uno entre animales antropomorfos, a un pueblo y luego, desde la entrega de 2020, a una isla desierta?",
+    "reponse": "Animal Crossing",
+    "choix": [
+      "Animal Crossing",
+      "Los Sims",
+      "Stardew Valley",
+      "My Time at Portia"
+    ],
+    "notesParChoix": null,
+    "explication": "Desde 2001, la serie de Nintendo sigue el reloj y el calendario de la consola; New Horizons es la primera entrega que transcurre en una isla. Publicado en marzo de 2020, en plena primera ola de confinamientos por la pandemia de Covid-19, tuvo un éxito comercial fulgurante y muchas personas encontraron en él una vía de escape social y creativa durante el aislamiento.\n\nFuente: https://fr.wikipedia.org/wiki/Animal_Crossing",
+    "astuce": null
+  },
+  {
+    "id": "872979d4-bcea-4f00-a1b4-8c4f9ff86e70",
+    "statut": "traduite",
+    "enonce": "¿De qué videojuego de 1982, considerado uno de los peores de la historia, se enterraron cartuchos sin vender en el desierto de Nuevo México?",
+    "reponse": "E.T. el extraterrestre",
+    "choix": [
+      "E.T. el extraterrestre",
+      "Pitfall!",
+      "Yars' Revenge",
+      "Adventure"
+    ],
+    "notesParChoix": {
+      "Pitfall!": "Éxito de Activision publicado en 1982 para Atari 2600, considerado uno de los primeros juegos de plataformas.",
+      "Yars' Revenge": "Juego de Howard Scott Warshaw, el autor de E.T.: es el juego original más vendido de Atari 2600.",
+      "Adventure": "Juego de acción y aventura de Atari publicado en 1980; su autor, Warren Robinett, escondió su nombre en una sala secreta."
+    },
+    "explication": "Atari mandó enterrar sus excedentes en 1983 en un vertedero de Alamogordo; considerado mucho tiempo una leyenda urbana, el entierro se confirmó con excavaciones arqueológicas en 2014.\n\nFuente: https://fr.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(jeu_vid%C3%A9o)",
+    "astuce": "E.T. llama a «mi casa»… pero su juego acabó bajo tierra."
+  },
+  {
+    "id": "c20a76c5-bc21-4d47-a8bd-1c24923b10c0",
+    "statut": "traduite",
+    "enonce": "Desarrollado en solitario por el polaco Greg Styczeń bajo el nombre Slavic Magic, ¿qué juego de gestión medieval entró en acceso anticipado el 26 de abril de 2024?",
+    "reponse": "Manor Lords",
+    "choix": [
+      "Manor Lords",
+      "Kingdom Come: Deliverance II",
+      "Going Medieval",
+      "Foundation"
+    ],
+    "notesParChoix": {
+      "Kingdom Come: Deliverance II": "RPG del estudio checo Warhorse Studios, no de un desarrollador polaco en solitario.",
+      "Going Medieval": "Juego de gestión de colonias medievales del estudio serbio Foxy Voxel.",
+      "Foundation": "Juego de construcción de ciudades medievales del estudio quebequés Polymorph Games."
+    },
+    "explication": "Su autor esperaba 14 000 incorporaciones a la lista de deseos de Steam: al salir, Manor Lords era el juego más esperado de la plataforma, con más de tres millones de incorporaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Manor_Lords ; https://en.wikipedia.org/wiki/Manor_Lords ; https://www.gamedeveloper.com/business/manor-lords-tops-1-million-sales-after-garnering-3-2-million-wishlists",
+    "astuce": null
+  },
+  {
+    "id": "3a022e70-1f30-44f9-b8b2-9315b1e3500c",
+    "statut": "traduite",
+    "enonce": "Desarrollado por Unknown Worlds Entertainment, ¿en qué fecha exacta salió Subnautica oficialmente del acceso anticipado?",
+    "reponse": "23 de enero de 2018",
+    "choix": [
+      "23 de enero de 2018",
+      "16 de diciembre de 2014",
+      "14 de mayo de 2026",
+      "20 de enero de 2024"
+    ],
+    "notesParChoix": {
+      "16 de diciembre de 2014": "Fecha de entrada de Subnautica en acceso anticipado en Steam, no de su salida oficial.",
+      "14 de mayo de 2026": "Fecha de lanzamiento en acceso anticipado de Subnautica 2, la secuela.",
+      "20 de enero de 2024": "No corresponde a ninguna fecha oficial ligada a Subnautica."
+    },
+    "explication": "Subnautica, desarrollado por Unknown Worlds Entertainment, salió oficialmente del acceso anticipado el 23 de enero de 2018, tras un lanzamiento anticipado el 16 de diciembre de 2014.\n\nFuente: https://fr.wikipedia.org/wiki/Subnautica",
+    "astuce": null
+  },
+  {
+    "id": "379b841d-7f4c-48b8-96d6-efdeea5ea87f",
+    "statut": "traduite",
+    "enonce": "Desarrollado por el estudio ruso Battlestate Games, ¿en qué fecha exacta salió Escape from Tarkov en versión 1.0, tras años de acceso anticipado?",
+    "reponse": "15 de noviembre de 2025",
+    "choix": [
+      "15 de noviembre de 2025",
+      "4 de febrero de 2025",
+      "9 de marzo de 2021",
+      "10 de julio de 2026"
+    ],
+    "notesParChoix": {
+      "4 de febrero de 2025": "Fecha de salida de Kingdom Come: Deliverance II, otro juego.",
+      "9 de marzo de 2021": "Fecha en que Microsoft completó la compra de ZeniMax Media, sin relación.",
+      "10 de julio de 2026": "Fecha de salida de la versión 1.0 de Palworld, otro juego de supervivencia."
+    },
+    "explication": "Salido en alfa en 2016 y en beta en 2017, el juego de Battlestate Games no alcanzó su versión 1.0 hasta el 15 de noviembre de 2025, día de su llegada a Steam.\n\nFuente: https://fr.wikipedia.org/wiki/Escape_from_Tarkov",
+    "astuce": null
+  },
+  {
+    "id": "da5ac23d-71b5-40fb-a63b-4ec3fd9e80f0",
+    "statut": "traduite",
+    "enonce": "Desarrollado por el estudio surcoreano Round8 Studio para la editora Neowiz, ¿qué juego de acción inspirado en Las aventuras de Pinocho salió el 19 de septiembre de 2023?",
+    "reponse": "Lies of P",
+    "choix": [
+      "Lies of P",
+      "Stellar Blade",
+      "Lost Ark",
+      "Elden Ring"
+    ],
+    "notesParChoix": {
+      "Stellar Blade": "Juego de acción surcoreano de Shift Up, publicado en 2024, no de Round8 Studio.",
+      "Lost Ark": "MMORPG surcoreano de Smilegate, sin relación con Round8 Studio.",
+      "Elden Ring": "Juego del estudio japonés FromSoftware, no de un estudio surcoreano."
+    },
+    "explication": "Quien juega encarna a Pinocho, una marioneta que despierta en Krat, ciudad sumida en el caos, en busca de su creador Geppetto. Antes de salir, el juego había ganado tres premios en la Gamescom 2022, algo inédito para una editora surcoreana.\n\nFuente: https://fr.wikipedia.org/wiki/Lies_of_P",
+    "astuce": "La nariz de Pinocho crece con cada mentira: LIES of P, «las mentiras de P»."
+  },
+  {
+    "id": "0e37bccf-a491-4478-b920-854136ca5e2f",
+    "statut": "traduite",
+    "enonce": "Desarrollado por un equipo sueco de solo cinco personas en Iron Gate, ¿en qué fecha exacta entró Valheim en acceso anticipado en Steam?",
+    "reponse": "2 de febrero de 2021",
+    "choix": [
+      "2 de febrero de 2021",
+      "8 de febrero de 2022",
+      "9 de septiembre de 2026",
+      "19 de enero de 2024"
+    ],
+    "notesParChoix": {
+      "8 de febrero de 2022": "Fecha de salida del juego Sifu, sin relación con Valheim.",
+      "9 de septiembre de 2026": "Fecha de salida de Valheim en versión 1.0, cuando dejó el acceso anticipado, y no la de su entrada.",
+      "19 de enero de 2024": "Fecha de lanzamiento en acceso anticipado de Palworld, otro juego de supervivencia."
+    },
+    "explication": "Valheim, desarrollado por el estudio sueco Iron Gate (cinco personas en su lanzamiento), entró en acceso anticipado en Steam el 2 de febrero de 2021; no salió de él, con la versión 1.0, hasta el 9 de septiembre de 2026.\n\nFuente: https://fr.wikipedia.org/wiki/Valheim",
+    "astuce": "Valheim entra en acceso anticipado el 2 del 2: el 2 de febrero de 2021."
+  },
+  {
+    "id": "eac3c78e-40de-4347-84b8-1e6fb32bc87c",
+    "statut": "traduite",
+    "enonce": "Fundado en diciembre de 1998 en Nueva York por los hermanos Sam y Dan Houser, entre otros, ¿qué sello publica sobre todo la serie Grand Theft Auto?",
+    "reponse": "Rockstar Games",
+    "choix": [
+      "Rockstar Games",
+      "2K Games",
+      "Take-Two Interactive",
+      "Interplay Entertainment"
+    ],
+    "notesParChoix": {
+      "2K Games": "Otro sello de Take-Two, creado más tarde (2005), distinto de Rockstar.",
+      "Take-Two Interactive": "La empresa matriz, fundada en 1993: el sello de los Houser es suyo, pero no es ella.",
+      "Interplay Entertainment": "Editora histórica estadounidense sin relación con la fundación de Rockstar."
+    },
+    "explication": "El primer Grand Theft Auto, diseñado por la escocesa DMA Design y publicado por BMG Interactive, es anterior al sello: Take-Two compró BMG Interactive en 1998 y después el grupo adquirió DMA Design, que pasó a ser Rockstar North.\n\nFuente: https://fr.wikipedia.org/wiki/Rockstar_Games",
+    "astuce": "Sam Houser empezó en la música, en BMG: su sello de juegos lleva nombre de estrella del ROCK."
+  },
+  {
+    "id": "83d3f994-e41b-460e-8fb9-0adc4ba230fa",
+    "statut": "traduite",
+    "enonce": "Fundado por antiguos desarrolladores de Playdead (Limbo, Inside), ¿qué estudio creó el juego de puzles Cocoon, publicado el 29 de septiembre de 2023?",
+    "reponse": "Geometric Interactive",
+    "choix": [
+      "Geometric Interactive",
+      "Klei Entertainment",
+      "Frictional Games",
+      "Mundfish"
+    ],
+    "notesParChoix": {
+      "Klei Entertainment": "Estudio canadiense conocido por Don't Starve, sin relación con Cocoon.",
+      "Frictional Games": "Estudio sueco creador de Amnesia, no de Cocoon.",
+      "Mundfish": "Estudio fundado en Moscú en 2017 y con sede en Chipre, creador de Atomic Heart, no de Cocoon."
+    },
+    "explication": "Geometric Interactive, pequeño estudio independiente de Copenhague, fue fundado por Jeppe Carlsen, diseñador de la jugabilidad de Limbo e Inside, y por el programador y compositor Jakob Schmid; Cocoon es su primer juego.\n\nFuente: https://www.geometricinteractive.com/",
+    "astuce": "GEOMETRIC: en Cocoon, cada mundo cabe en una esfera que se lleva a la espalda."
+  },
+  {
+    "id": "75259af7-7367-4fc4-8cf3-ae125c2f60bb",
+    "statut": "traduite",
+    "enonce": "Fundada en 1991 por Tim Sweeney, ¿con qué nombre se dio a conocer Epic Games antes de adoptar el actual en 1999?",
+    "reponse": "Epic MegaGames",
+    "choix": [
+      "Epic MegaGames",
+      "Epic Systems",
+      "Unreal Software",
+      "Apogee Software"
+    ],
+    "notesParChoix": {
+      "Epic Systems": "Empresa estadounidense de software médico fundada en 1979, sin relación con el estudio de Tim Sweeney.",
+      "Unreal Software": "Pequeño estudio independiente alemán (Stranded II), sin vínculo con Epic pese a su serie Unreal.",
+      "Apogee Software": "Editora rival de juegos shareware, que pasó a ser 3D Realms: nunca fue un nombre de Epic."
+    },
+    "explication": "Tim Sweeney publicó primero ZZT, en 1991, bajo el nombre de Potomac Computer Systems, adoptó Epic MegaGames a comienzos de 1992 y abandonó el «Mega» en 1999, al instalar el estudio en Cary, Carolina del Norte.\n\nFuente: https://en.wikipedia.org/wiki/Epic_Games",
+    "astuce": "Un nombre MEGA para un estudio de una sola persona: Epic MegaGames quería parecer grande."
+  },
+  {
+    "id": "b462582d-ce0d-45cf-8235-eb1f84c889ad",
+    "statut": "traduite",
+    "enonce": "Incluido con la Wii en Europa y Norteamérica, Wii Sports (Nintendo, 2006) es uno de los juegos más vendidos de la historia. ¿Cuántas copias, aproximadamente?",
+    "reponse": "Unos 83 millones",
+    "choix": [
+      "Unos 83 millones",
+      "Unos 40 millones",
+      "Unos 120 millones",
+      "Unos 25 millones"
+    ],
+    "notesParChoix": {
+      "Unos 40 millones": "Subestima mucho las ventas reales de Wii Sports.",
+      "Unos 120 millones": "Sobrestima las ventas reales del juego.",
+      "Unos 25 millones": "Muy por debajo de las ventas reales de Wii Sports."
+    },
+    "explication": "Según Nintendo, 82,90 millones de copias, incluidos los paquetes: es con diferencia el juego de Wii más vendido, por delante de Mario Kart Wii (37,38 millones).\n\nFuente: https://fr.wikipedia.org/wiki/Liste_des_jeux_vidéo_les_plus_vendus",
+    "astuce": "83 millones, la población de Alemania: un Wii Sports por cada persona que vive allí."
+  },
+  {
+    "id": "f28be0a5-8d11-4784-9851-af45f466c1bc",
+    "statut": "traduite",
+    "enonce": "Siendo el juego más vendido de la historia de Capcom, ¿cuántas copias había vendido Monster Hunter: World (salido en enero de 2018) a 30 de junio de 2026, contando su Iceborne Master Edition?",
+    "reponse": "Unos 30 millones",
+    "choix": [
+      "Unos 30 millones",
+      "Unos 10 millones",
+      "Unos 50 millones",
+      "Unos 5 millones"
+    ],
+    "notesParChoix": {
+      "Unos 10 millones": "Cifra superada ya a finales de agosto de 2018, el año de su salida.",
+      "Unos 50 millones": "Sobrestima claramente las ventas del juego, edición Master incluida.",
+      "Unos 5 millones": "Cifra alcanzada en tres días a la venta."
+    },
+    "explication": "Según Capcom, el juego solo suma 22,4 millones de copias y 30,4 millones con su Iceborne Master Edition, por delante de Resident Evil 2 (19,7 millones), segundo en la clasificación de la editora.\n\nFuente: https://www.capcom.co.jp/ir/english/business/million.html",
+    "astuce": "«World»: el primer Monster Hunter estrenado el mismo día en todo el mundo, y 30 millones de premio."
+  },
+  {
+    "id": "3a886c83-58c5-42f7-a121-d42f1dc1d060",
+    "statut": "traduite",
+    "enonce": "La empresa King, editora de un célebre juego móvil en el que se alinean caramelos, ¿en qué país se fundó en 2003?",
+    "reponse": "Suecia",
+    "choix": [
+      "Suecia",
+      "Finlandia",
+      "Dinamarca",
+      "Reino Unido"
+    ],
+    "notesParChoix": {
+      "Finlandia": "País de Supercell y Rovio, no de King.",
+      "Dinamarca": "Sin relación con la fundación de King.",
+      "Reino Unido": "King tiene sede en Londres y cofundadores británicos, pero nació en Estocolmo, en 2003."
+    },
+    "explication": "King, creadora de Candy Crush Saga, se fundó en 2003 en Estocolmo, Suecia, con el nombre de Midasplayer.com; hoy tiene sede tanto en Estocolmo como en Londres.\n\nFuente: https://en.wikipedia.org/wiki/King_(company)",
+    "astuce": "Angry Birds y Clash of Clans son finlandeses; Candy Crush es sueco, como Minecraft."
+  },
+  {
+    "id": "3add2631-a1df-41dd-bb89-fa55f3b907d7",
+    "statut": "traduite",
+    "enonce": "Larian Studios, desarrollador de Baldur's Gate 3, coronado juego del año 2023, ¿en qué país tiene su sede?",
+    "reponse": "Bélgica",
+    "choix": [
+      "Bélgica",
+      "Países Bajos",
+      "Polonia",
+      "Francia"
+    ],
+    "notesParChoix": {
+      "Países Bajos": "País vecino de Bélgica, pero Larian Studios no está allí.",
+      "Polonia": "País de CD Projekt Red (The Witcher, Cyberpunk 2077). Larian tiene un estudio en Varsovia, pero su sede está en Gante.",
+      "Francia": "Ningún estudio de Larian está en Francia."
+    },
+    "explication": "Larian Studios, fundado por Swen Vincke, tiene su sede en Gante, Bélgica. Baldur's Gate 3 salió el 3 de agosto de 2023 y ganó el premio al juego del año en The Game Awards 2023.\n\nFuente: https://fr.wikipedia.org/wiki/Baldur's_Gate_III",
+    "astuce": "El gran RPG polaco es The Witcher; el belga, Baldur's Gate 3, de Larian."
+  },
+  {
+    "id": "bbe47515-e0c6-4759-bf7b-b1d2ad2e7732",
+    "statut": "traduite",
+    "enonce": "Los Game Developers Choice Awards, creados en 2001, se entregan cada año en el marco de ¿qué evento profesional estadounidense?",
+    "reponse": "La Game Developers Conference (GDC)",
+    "choix": [
+      "La Game Developers Conference (GDC)",
+      "El E3",
+      "La PAX",
+      "La Gamescom"
+    ],
+    "notesParChoix": {
+      "El E3": "Otra gran feria estadounidense del videojuego, hoy desaparecida, pero distinta de la GDC.",
+      "La PAX": "Convención de videojuegos para el gran público, distinta de la GDC.",
+      "La Gamescom": "Feria alemana del videojuego, no estadounidense."
+    },
+    "explication": "Quienes ganan son elegidos por sus colegas de desarrollo; desde 2026, la conferencia que acoge la ceremonia se llama «GDC Festival of Gaming».\n\nFuente: https://gamechoiceawards.com/",
+    "astuce": null
+  },
+  {
+    "id": "ff090afa-55ce-439c-b870-7277c1ee038f",
+    "statut": "traduite",
+    "enonce": "Al lanzarse en acceso anticipado el 4 de octubre de 2022, ¿qué gran cambio de modelo económico introdujo Overwatch 2 respecto al primer Overwatch?",
+    "reponse": "El paso al free-to-play",
+    "choix": [
+      "El paso al free-to-play",
+      "El paso a una suscripción mensual obligatoria",
+      "La eliminación total de los cosméticos de pago",
+      "El paso a un modelo solo de temporadas de pago"
+    ],
+    "notesParChoix": {
+      "El paso a una suscripción mensual obligatoria": "Overwatch 2 nunca ha impuesto una suscripción mensual.",
+      "La eliminación total de los cosméticos de pago": "Al contrario, los cosméticos de pago se multiplicaron con los pases de batalla.",
+      "El paso a un modelo solo de temporadas de pago": "El juego base es gratis; el pase de batalla prémium de cada temporada sigue siendo opcional."
+    },
+    "explication": "El primer Overwatch se compraba; su secuela suprime además las cajas de botín, sustituidas por un pase de batalla por temporada y una tienda de cosméticos.\n\nFuente: https://en.wikipedia.org/wiki/Overwatch_(2023_video_game)",
+    "astuce": null
+  },
+  {
+    "id": "288fd905-adaa-4778-a25d-ae7e680045b8",
+    "statut": "traduite",
+    "enonce": "Pese a un lanzamiento técnicamente caótico en 2020, ¿cuántas copias había vendido Cyberpunk 2077 en el verano de 2026?",
+    "reponse": "Unos 40 millones",
+    "choix": [
+      "Unos 40 millones",
+      "Unos 10 millones",
+      "Unos 65 millones",
+      "Unos 25 millones"
+    ],
+    "notesParChoix": {
+      "Unos 10 millones": "Ya había vendido 13 millones diez días después de salir, en diciembre de 2020.",
+      "Unos 65 millones": "Es la cifra de The Witcher 3, el otro gran éxito del mismo estudio (más de 65 millones); Cyberpunk 2077 está lejos.",
+      "Unos 25 millones": "La marca de 30 millones ya se había superado en noviembre de 2024."
+    },
+    "explication": "En julio de 2026, Cyberpunk 2077 superó los 40 millones de copias vendidas, una notable remontada tras un lanzamiento criticado en 2020.\n\nFuente: https://fr.wikipedia.org/wiki/Cyberpunk_2077",
+    "astuce": "40 millones de copias: más que habitantes tiene Polonia, el país de CD Projekt."
+  },
+  {
+    "id": "bfd967f4-55fc-4a85-b117-425d96103731",
+    "statut": "traduite",
+    "enonce": "Niantic, estudio de juegos de realidad aumentada fundado en 2010 por John Hanke, ¿de qué empresa fue al principio una startup interna antes de independizarse en 2015?",
+    "reponse": "Google",
+    "choix": [
+      "Google",
+      "Apple",
+      "Amazon",
+      "Facebook"
+    ],
+    "notesParChoix": {
+      "Apple": "Sin relación con la creación de Niantic.",
+      "Amazon": "Sin relación con la creación de Niantic.",
+      "Facebook": "Sin relación con la creación de Niantic."
+    },
+    "explication": "Niantic nació en 2010 dentro de Google, impulsada por John Hanke, ya impulsor de Google Earth; el estudio se independizó en 2015, cuando Google se reorganizó bajo el holding Alphabet.\n\nFuente: https://fr.wikipedia.org/wiki/Niantic_(entreprise)",
+    "astuce": "Pokémon Go nació de una broma del día de los tontos de Google Maps en 2014, con Niantic en Google."
+  }
+]

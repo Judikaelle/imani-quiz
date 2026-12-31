@@ -1,0 +1,799 @@
+[
+  {
+    "id": "3db98b38-c8f6-4bfe-97d7-cd39e5a2005d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la ganancia neta de ATP de la glucólisis por cada molécula de glucosa degradada?",
+    "reponse": "2 ATP netos",
+    "choix": [
+      "2 ATP netos",
+      "8 ATP netos",
+      "0 ATP netos",
+      "32 ATP netos"
+    ],
+    "notesParChoix": {
+      "8 ATP netos": "Sobrestima mucho la ganancia neta real de la sola etapa de la glucólisis.",
+      "0 ATP netos": "Inexacto; la glucólisis sí produce una ganancia neta de energía en forma de ATP, además del piruvato.",
+      "32 ATP netos": "Se acerca más al rendimiento de la respiración celular completa, no al de la glucólisis sola."
+    },
+    "explication": "La glucólisis consume 2 ATP al principio (fosforilaciones), pero produce 4 después, con una ganancia neta de 2 ATP por glucosa: un rendimiento modesto frente a los cerca de 32 ATP que aporta en total la respiración celular completa.\n\nFuente: https://fr.wikipedia.org/wiki/Glycolyse",
+    "astuce": "Glucólisis, cosa de DOS: 2 piruvatos, 2 NADH y 2 ATP netos por glucosa."
+  },
+  {
+    "id": "df45a498-4ed3-4691-bed7-ebcadf681255",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el líquido claro que rodea y amortigua el cerebro y la médula espinal?",
+    "reponse": "El líquido cefalorraquídeo",
+    "choix": [
+      "El líquido cefalorraquídeo",
+      "El plasma sanguíneo",
+      "La linfa",
+      "El líquido sinovial"
+    ],
+    "notesParChoix": null,
+    "explication": "Además de su función de protección mecánica, este líquido también ayuda a eliminar los desechos metabólicos del sistema nervioso central.\n\nFuente: https://fr.wikipedia.org/wiki/Liquide_c%C3%A9phalo-rachidien",
+    "astuce": "CEFALO, la cabeza; RAQUÍDEO, del raquis, la columna: el líquido que baña a ambas."
+  },
+  {
+    "id": "5ebebc30-85f7-4c65-b31e-360abfca06e3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el proceso de fabricación de proteínas a partir del ARN mensajero, dentro de los ribosomas?",
+    "reponse": "La traducción",
+    "choix": [
+      "La traducción",
+      "La transcripción",
+      "La replicación",
+      "La mutación"
+    ],
+    "notesParChoix": {
+      "La transcripción": "Es el paso anterior: un segmento de ADN se copia en ARN mediante la ARN polimerasa, en el núcleo en los eucariotas. Allí no se fabrica ninguna proteína.",
+      "La replicación": "Es la copia del ADN bicatenario en dos moléculas idénticas, antes de la división celular: ni ARN mensajero ni ribosoma.",
+      "La mutación": "Es una modificación de la secuencia del ADN, no un proceso de fabricación de proteínas."
+    },
+    "explication": "La traducción sigue a la transcripción (copia del ADN en ARN mensajero). Juntas, estas dos etapas forman el «dogma central» de la biología molecular: del ADN al ARN y luego a las proteínas.\n\nFuente: https://fr.wikipedia.org/wiki/Traduction_(biologie)",
+    "astuce": "Transcribir es copiar en el mismo idioma; TRADUCIR, cambiarlo: del ARN a la proteína."
+  },
+  {
+    "id": "f9b8a02a-885a-4b00-91b4-dd678200a8f6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el proceso por el que las células producen energía a partir de glucosa y oxígeno?",
+    "reponse": "La respiración celular",
+    "choix": [
+      "La respiración celular",
+      "La fotosíntesis",
+      "La fermentación",
+      "La glucólisis sola"
+    ],
+    "notesParChoix": null,
+    "explication": "Su balance se parece a una combustión: la glucosa se oxida a dióxido de carbono y agua; parte de su energía se capta en forma de ATP y el resto se disipa como calor.\n\nFuente: https://fr.wikipedia.org/wiki/Respiration_cellulaire",
+    "astuce": "RESPIRAS para tus células: el oxígeno que inhalas sirve para su RESPIRACIÓN."
+  },
+  {
+    "id": "f1ae6ee2-b738-406d-8dc7-439fd3e10f1c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el proceso evolutivo por el que se forman nuevas especies a partir de una especie ancestral?",
+    "reponse": "La especiación",
+    "choix": [
+      "La especiación",
+      "La mutación",
+      "La selección artificial",
+      "La domesticación"
+    ],
+    "notesParChoix": null,
+    "explication": "En los animales, suele ocurrir cuando dos poblaciones de una misma especie quedan aisladas geográficamente el tiempo suficiente como para no poder ya reproducirse entre sí.\n\nFuente: https://fr.wikipedia.org/wiki/Sp%C3%A9ciation",
+    "astuce": "ESPECIAción viene de species, «especie» en latín: el proceso que hace nacer ESPECIES."
+  },
+  {
+    "id": "e7669b5e-e262-4f92-a4ae-df53457e5471",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el tejido conectivo que une los huesos entre sí en las articulaciones?",
+    "reponse": "El ligamento",
+    "choix": [
+      "El ligamento",
+      "El tendón",
+      "El cartílago",
+      "El músculo"
+    ],
+    "notesParChoix": null,
+    "explication": "Los ligamentos limitan la movilidad de la articulación y la protegen en los movimientos forzados; su simple estiramiento se llama esguince.\n\nFuente: https://fr.wikipedia.org/wiki/Ligament",
+    "astuce": "LIGAmento y LIGAdura vienen del latín ligare, «atar»: el ligamento ATA los huesos entre sí."
+  },
+  {
+    "id": "cc370115-27d0-4059-9698-569896c4f778",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el nombre científico de la especie humana?",
+    "reponse": "Homo sapiens",
+    "choix": [
+      "Homo sapiens",
+      "Homo erectus",
+      "Homo habilis",
+      "Homo neanderthalensis"
+    ],
+    "notesParChoix": null,
+    "explication": "Surgido hace unos 300 000 años en África, Homo sapiens significa literalmente «ser humano sabio» en latín; es la única especie del género Homo que sigue viva hoy.\n\nFuente: https://fr.wikipedia.org/wiki/Homo_sapiens",
+    "astuce": "Homo SAPIENS: sapiens y nuestro verbo SABER vienen del mismo verbo latino, sapere."
+  },
+  {
+    "id": "7f675e7e-e737-476d-b710-a4af5ea0314c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la disciplina científica que estudia los insectos?",
+    "reponse": "La entomología",
+    "choix": [
+      "La entomología",
+      "La ornitología",
+      "La herpetología",
+      "La micología"
+    ],
+    "notesParChoix": {
+      "La ornitología": "Estudia las aves (del griego órnis, «ave»).",
+      "La herpetología": "Estudia los reptiles y los anfibios.",
+      "La micología": "Estudia los hongos (del griego múkês, «hongo»)."
+    },
+    "explication": "Los insectos representan por sí solos cerca de dos tercios de las especies animales descritas en la Tierra.\n\nFuente: https://www.africamuseum.be/research/discover/publications/repository/pub_view?pubid=2550",
+    "astuce": "El griego entomon, «cortado en partes», se calcó en latín como inSECTum: de ahí la ENTOMOlogía."
+  },
+  {
+    "id": "5662c5b4-b2ee-44d0-b9fd-b19d1a55477d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el mayor depredador marino actual, sin contar las ballenas barbadas?",
+    "reponse": "El cachalote",
+    "choix": [
+      "El cachalote",
+      "El gran tiburón blanco",
+      "La orca",
+      "El calamar gigante"
+    ],
+    "notesParChoix": {
+      "El gran tiburón blanco": "De adulto mide de 3,4 a 4,9 metros: un gran cachalote macho es más de tres veces más largo.",
+      "La orca": "Es la especie más grande de delfín y a veces ataca a crías de cachalote, pero sus machos rara vez superan los 9,5 metros.",
+      "El calamar gigante": "Es la presa del cachalote, su principal depredador, y no su rival: su manto no supera los 2,25 metros."
+    },
+    "explication": "El cachalote, el mayor cetáceo con dientes, supera los 20 metros y se sumerge hasta 2 000 metros para cazar calamares gigantes. También tiene el cerebro más grande del reino animal, de unos 8 kilos. Las ballenas barbadas, como la ballena azul, son más grandes, pero filtran kril.\n\nFuente: https://fr.wikipedia.org/wiki/Grand_cachalot ; https://en.wikipedia.org/wiki/Great_white_shark ; https://ocean.si.edu/node/108412",
+    "astuce": "Moby Dick, la «ballena» gigante de la novela, era en realidad un cachalote."
+  },
+  {
+    "id": "2b9ee691-12df-4935-9e43-0c98cc4afa93",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el hueso más largo y resistente del cuerpo humano, situado en el muslo?",
+    "reponse": "El fémur",
+    "choix": [
+      "El fémur",
+      "La tibia",
+      "El húmero",
+      "El peroné"
+    ],
+    "notesParChoix": null,
+    "explication": "Aunque soporta cargas considerables, puede fracturarse con golpes violentos, como los accidentes de tráfico; en las personas mayores, la osteoporosis hace frecuente la fractura del cuello del fémur.\n\nFuente: https://fr.wikipedia.org/wiki/F%C3%A9mur",
+    "astuce": "En latín, femur significa «muslo»: el fémur es el hueso del muslo."
+  },
+  {
+    "id": "904a3562-bfb9-4d01-9e2c-e027e2f5896f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el principal músculo del cuerpo humano que se usa para respirar?",
+    "reponse": "El diafragma",
+    "choix": [
+      "El diafragma",
+      "Los abdominales",
+      "El trapecio",
+      "Los intercostales"
+    ],
+    "notesParChoix": {
+      "Los abdominales": "Solo ayudan a respirar en el esfuerzo, para expulsar el aire: en reposo, la espiración es pasiva.",
+      "El trapecio": "Músculo de la parte alta de la espalda y la nuca, que mueve el omóplato y la cabeza.",
+      "Los intercostales": "Tendidos entre las costillas, ayudan a levantar la caja torácica, pero es el diafragma el que hace la mayor parte de la inspiración."
+    },
+    "explication": "Este músculo en forma de cúpula, situado bajo los pulmones, se contrae y se aplana creando una depresión que aspira el aire hacia los pulmones; trabaja unas 20 000 veces al día sin que lo pensemos.\n\nFuente: https://fr.wikipedia.org/wiki/Diaphragme_(organe)",
+    "astuce": "El hipo es tu DIAFRAGMA dando un brinco: el mismísimo músculo de tu respiración."
+  },
+  {
+    "id": "4338b70e-6194-4fc9-b39d-54dd1d635453",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el único mamífero capaz de volar activamente, y no solo de planear?",
+    "reponse": "El murciélago",
+    "choix": [
+      "El murciélago",
+      "La ardilla voladora",
+      "El colugo",
+      "El petauro"
+    ],
+    "notesParChoix": {
+      "La ardilla voladora": "Roedor que planea de árbol en árbol desplegando una membrana tensa entre sus patas, el patagio, y usando la cola como timón: no bate alas.",
+      "El colugo": "También llamado galeopiteco o lémur volador, es el mamífero mejor equipado para planear, pero su membrana no permite el vuelo batido.",
+      "El petauro": "Pequeño marsupial arborícola que planea unos cien metros con una membrana tensa entre las patas, sin volar nunca activamente."
+    },
+    "explication": "A diferencia de las ardillas o los petauros, que solo planean gracias a una membrana de piel, los murciélagos tienen verdaderas alas batientes, formadas por una membrana tensa entre sus dedos alargados.\n\nFuente: https://fr.wikipedia.org/wiki/Chiroptera",
+    "astuce": "El murciélago BATE alas de verdad; la ardilla voladora, en cambio, solo planea."
+  },
+  {
+    "id": "2cc35560-8dcb-40cc-8a76-0a040a3c7af5",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la duración media de la gestación en el ser humano?",
+    "reponse": "9 meses",
+    "choix": [
+      "9 meses",
+      "6 meses",
+      "12 meses",
+      "7 meses"
+    ],
+    "notesParChoix": {
+      "6 meses": "Es más o menos la gestación de la osa negra (de 6 a 7 meses): faltaría todavía un tercio del embarazo humano.",
+      "12 meses": "Un año es la gestación de la burra o del delfín mular; incluso la yegua se queda en unos 11 meses.",
+      "7 meses": "Un bebé nacido a los siete meses es prematuro: le faltan unos dos meses de embarazo."
+    },
+    "explication": "Más precisamente, el embarazo humano dura en promedio 40 semanas desde la última regla, es decir, unas 38 semanas de desarrollo real del embrión y luego del feto.\n\nFuente: https://fr.wikipedia.org/wiki/Grossesse",
+    "astuce": "9 meses, como las 9 letras de GESTACIÓN."
+  },
+  {
+    "id": "ec8d2eb6-3b50-4400-8543-2014bafd2821",
+    "statut": "traduite",
+    "enonce": "¿Cuál es, aproximadamente, el pH óptimo de la pepsina en el estómago, comparado con el de la tripsina en el intestino (unos 7,5-8,5)?",
+    "reponse": "Entre 1,5 y 4 (muy ácido)",
+    "choix": [
+      "Entre 1,5 y 4 (muy ácido)",
+      "Entre 7,5 y 8,5, como la tripsina",
+      "Entre 9 y 11 (muy básico)",
+      "Exactamente 7 (neutro)"
+    ],
+    "notesParChoix": {
+      "Entre 7,5 y 8,5, como la tripsina": "Es el rango de pH óptimo de la tripsina intestinal, no de la pepsina gástrica, que actúa en medio ácido.",
+      "Entre 9 y 11 (muy básico)": "Demasiado básico; ese pH inactivaría por completo la pepsina, adaptada al medio ácido del estómago.",
+      "Exactamente 7 (neutro)": "La pepsina pierde su actividad a pH neutro; necesita, al contrario, un entorno muy ácido."
+    },
+    "explication": "La pepsina actúa en el medio muy ácido del estómago (pH 1,5-4, gracias al ácido clorhídrico gástrico), mientras que la tripsina, secretada por el páncreas, actúa en el intestino delgado neutralizado por los bicarbonatos, a un pH claramente más alcalino.\n\nFuente: https://fr.wikipedia.org/wiki/Pepsine",
+    "astuce": "La PEPSIna se baña en ácido, como en un vaso de PEPSI."
+  },
+  {
+    "id": "8144606a-d3d5-4bc4-865c-f58505290acf",
+    "statut": "traduite",
+    "enonce": "¿Qué gas absorben principalmente las plantas durante la fotosíntesis?",
+    "reponse": "El dióxido de carbono",
+    "choix": [
+      "El dióxido de carbono",
+      "El oxígeno",
+      "El nitrógeno",
+      "El hidrógeno"
+    ],
+    "notesParChoix": {
+      "El oxígeno": "Es lo que la fotosíntesis libera; las plantas lo consumen para respirar, como los animales.",
+      "El nitrógeno": "Es el principal gas del aire (78 %), pero la fotosíntesis no lo capta.",
+      "El hidrógeno": "Algunas bacterias fotosintéticas lo usan; las plantas obtienen sus electrones del agua."
+    },
+    "explication": "Las plantas captan el CO2 atmosférico por las hojas para fabricar glucosa y liberan oxígeno como subproducto: en conjunto, lo inverso de la respiración celular, que las plantas también realizan.\n\nFuente: https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+    "astuce": "El CARBONO de la madera viene del aire: el árbol lo saca del dióxido de CARBONO."
+  },
+  {
+    "id": "02d767af-29e9-4e09-bc25-de75922d41a2",
+    "statut": "traduite",
+    "enonce": "¿Qué grupo de animales actuales clasifican hoy los paleontólogos como dinosaurios terópodos que sobrevivieron a la extinción del Cretácico, hace 66 millones de años?",
+    "reponse": "Las aves",
+    "choix": [
+      "Las aves",
+      "Los reptiles",
+      "Los mamíferos",
+      "Los anfibios"
+    ],
+    "notesParChoix": {
+      "Los reptiles": "Trampa clásica: los dinosaurios son reptiles y, en la clasificación filogenética, las aves también lo son. Pero no al revés: lagartos, serpientes, tortugas y cocodrilos no son dinosaurios."
+    },
+    "explication": "Los paleontólogos clasifican a las aves como dinosaurios terópodos supervivientes: su parentesco con el tiranosaurio o el velociraptor está hoy ampliamente establecido.\n\nFuente: https://fr.wikipedia.org/wiki/Oiseau",
+    "astuce": "Tu pollo del domingo desciende de un dinosaurio: las aves sobrevivieron al asteroide; el T-Rex, no."
+  },
+  {
+    "id": "646dec45-d55c-4eca-8256-d10271050eaf",
+    "statut": "traduite",
+    "enonce": "¿Qué grupo de animales marinos (medusas, anémonas, corales) tiene un sistema nervioso difuso en red (plexo), sin ganglios ni cerebro centralizado?",
+    "reponse": "Los cnidarios",
+    "choix": [
+      "Los cnidarios",
+      "Los equinodermos",
+      "Los moluscos cefalópodos",
+      "Los peces cartilaginosos"
+    ],
+    "notesParChoix": {
+      "Los equinodermos": "Tampoco tienen cerebro, pero sí nervios que irradian desde un anillo alrededor de la boca hacia cada brazo: son las estrellas y erizos de mar, no las medusas.",
+      "Los moluscos cefalópodos": "Al contrario, tienen un sistema nervioso muy centralizado y complejo, con un cerebro desarrollado (pulpos, calamares).",
+      "Los peces cartilaginosos": "Vertebrados con un sistema nervioso centralizado, con cerebro y médula espinal, sin relación con el plexo difuso de los cnidarios."
+    },
+    "explication": "El sistema nervioso de los cnidarios forma un plexo descentralizado derivado del ectodermo, sin ganglios ni cerebro, que sin embargo coordina reflejos rápidos, como el disparo de las células urticantes.\n\nFuente: https://fr.wikipedia.org/wiki/Cnidaria",
+    "astuce": "CNIDARIOS, del griego knidê, «ortiga»: medusas y anémonas pican como ortigas de mar."
+  },
+  {
+    "id": "228ae085-2849-4bb8-ad53-8d4342b1d9c4",
+    "statut": "traduite",
+    "enonce": "¿Qué modelo de replicación del ADN confirmó el experimento de Meselson y Stahl (1958)?",
+    "reponse": "El modelo semiconservativo",
+    "choix": [
+      "El modelo semiconservativo",
+      "El modelo conservativo",
+      "El modelo dispersivo",
+      "El modelo semidiscontinuo"
+    ],
+    "notesParChoix": {
+      "El modelo conservativo": "Preveía que la molécula de ADN original quedara intacta y que se produjera a su lado una copia totalmente nueva: el experimento lo descartó.",
+      "El modelo dispersivo": "Preveía una mezcla fragmentada de hebras antiguas y nuevas en cada molécula hija: el experimento lo descartó.",
+      "El modelo semidiscontinuo": "Describe otra propiedad, muy real, de la replicación (una hebra se copia de un tirón y la otra por fragmentos de Okazaki), descubierta a finales de los años sesenta, no por Meselson y Stahl."
+    },
+    "explication": "Cada hebra del ADN «madre» sirve de molde para una nueva hebra complementaria: así, cada molécula hija tiene una hebra antigua y una nueva, lo que descarta los modelos conservativo y dispersivo. Meselson y Stahl lo demostraron siguiendo nitrógeno pesado durante dos generaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Expérience_de_Meselson_et_Stahl",
+    "astuce": "SEMICONSERVATIVO, palabra por palabra: se CONSERVA la MITAD, una hebra vieja y una nueva."
+  },
+  {
+    "id": "90b0c3f0-88b7-486f-87e0-19c45fd24709",
+    "statut": "traduite",
+    "enonce": "¿Qué mecanismo causa la bioluminiscencia en organismos como las luciérnagas o algunas medusas?",
+    "reponse": "La oxidación de la luciferina catalizada por la luciferasa",
+    "choix": [
+      "La oxidación de la luciferina catalizada por la luciferasa",
+      "La combustión directa de compuestos de fósforo con el aire",
+      "Un simple reflejo de la luz ambiental en cristales cutáneos",
+      "La fermentación de azúcares en órganos especializados"
+    ],
+    "notesParChoix": {
+      "La combustión directa de compuestos de fósforo con el aire": "Confunde con el brillo del fósforo blanco, debido a su oxidación al aire; la bioluminiscencia es una reacción enzimática controlada, no una combustión.",
+      "Un simple reflejo de la luz ambiental en cristales cutáneos": "Describe una iridiscencia pasiva (como en algunos peces o mariposas), no la producción activa de luz por bioluminiscencia.",
+      "La fermentación de azúcares en órganos especializados": "La fermentación produce energía química y desechos metabólicos, no luz directamente."
+    },
+    "explication": "La luciferasa cataliza la oxidación de la luciferina, una reacción que libera energía en forma de luz en lugar de calor: un mecanismo presente, con variantes bioquímicas, en especies tan diversas como las luciérnagas, algunos peces abisales o las medusas.\n\nFuente: https://fr.wikipedia.org/wiki/Bioluminescence",
+    "astuce": "LUCIFERINA viene del latín lucifer, «portador de luz»: su nombre ya dice su función."
+  },
+  {
+    "id": "cea16791-02f9-4243-970b-6091f1bda9fa",
+    "statut": "traduite",
+    "enonce": "¿Qué médico canadiense descubrió la insulina en Toronto en 1921 con su ayudante Charles Best, lo que le valió el Premio Nobel de Fisiología o Medicina en 1923?",
+    "reponse": "Frederick Banting",
+    "choix": [
+      "Frederick Banting",
+      "Norman Bethune",
+      "William Osler",
+      "Alexander Fleming"
+    ],
+    "notesParChoix": {
+      "Norman Bethune": "Médico también canadiense, que organizó una unidad móvil de transfusión de sangre en la guerra civil española y murió en China en 1939.",
+      "William Osler": "Médico también canadiense, a menudo llamado «padre de la medicina moderna», fallecido en 1919, dos años antes de estos trabajos.",
+      "Alexander Fleming": "Médico británico, nacido en Escocia: no era canadiense."
+    },
+    "explication": "Recibió el premio junto con John Macleod, que lo había acogido en su laboratorio, y compartió el dinero con Best; el primer paciente tratado con insulina, en enero de 1922, fue un chico de 14 años.\n\nFuente: https://fr.wikipedia.org/wiki/Frederick_Banting",
+    "astuce": "B de Best, B de BANTING: el dúo de las dos B de la insulina."
+  },
+  {
+    "id": "21d1cc46-0282-4e0b-964e-825310a55df2",
+    "statut": "traduite",
+    "enonce": "¿Qué naturalista francés, precursor de Darwin, propuso a comienzos del siglo XIX una teoría de la evolución basada en la herencia de los caracteres adquiridos?",
+    "reponse": "Jean-Baptiste de Lamarck",
+    "choix": [
+      "Jean-Baptiste de Lamarck",
+      "Georges Cuvier",
+      "Buffon",
+      "Claude Bernard"
+    ],
+    "notesParChoix": null,
+    "explication": "Su teoría, ilustrada con el ejemplo del cuello de la jirafa que se alargaría con el uso, ha sido en gran parte invalidada por la genética moderna, pero Lamarck sigue siendo un pionero de la idea de que las especies evolucionan con el tiempo.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Baptiste_de_Lamarck",
+    "astuce": "LaMARCk suena a «marca»: el uso deja su MARCA en el cuerpo, y pasa a las crías."
+  },
+  {
+    "id": "c05c189b-074b-494d-9d35-83f8ed8358a1",
+    "statut": "traduite",
+    "enonce": "¿Qué orgánulo de las células vegetales capta la energía de la luz para fabricar azúcares?",
+    "reponse": "El cloroplasto",
+    "choix": [
+      "El cloroplasto",
+      "La mitocondria",
+      "El núcleo",
+      "El ribosoma"
+    ],
+    "notesParChoix": null,
+    "explication": "También lo tienen las algas. En una hoja, cada célula del mesófilo puede contener varias decenas, mientras que las raíces, a salvo de la luz, por lo general no tienen.\n\nFuente: https://fr.wikipedia.org/wiki/Chloroplaste",
+    "astuce": "CLOROplasto, del griego khlôros, «verde»: el granito que pone el verde a las hojas."
+  },
+  {
+    "id": "cdb3b5a9-8573-4776-99d2-988010bc860f",
+    "statut": "traduite",
+    "enonce": "¿Qué pigmento respiratorio a base de cobre da a la sangre del pulpo su tono azulado?",
+    "reponse": "La hemocianina",
+    "choix": [
+      "La hemocianina",
+      "La hemoglobina",
+      "La mioglobina",
+      "La clorocruorina"
+    ],
+    "notesParChoix": {
+      "La hemoglobina": "Pigmento a base de hierro de los vertebrados, que da una sangre roja, no azul.",
+      "La mioglobina": "Proteína que almacena oxígeno en el músculo, a base de hierro, distinta del pigmento sanguíneo del pulpo.",
+      "La clorocruorina": "Pigmento respiratorio verdoso a base de hierro presente en algunos anélidos, no en el pulpo."
+    },
+    "explication": "Descubierta en 1878 por el belga Léon Fredericq al estudiar pulpos, la hemocianina debe su color al cobre, así como la hemoglobina debe el suyo al hierro.\n\nFuente: https://fr.wikipedia.org/wiki/Pieuvre",
+    "astuce": "HemoCIANina: lleva CIAN, el azul verdoso de las tintas de imprenta, el tono de esta sangre."
+  },
+  {
+    "id": "61df91c7-1a54-4b0f-ae40-095a47209d4e",
+    "statut": "traduite",
+    "enonce": "¿Qué pigmento verde de las plantas capta la luz del sol para darles energía?",
+    "reponse": "La clorofila",
+    "choix": [
+      "La clorofila",
+      "La melanina",
+      "La queratina",
+      "La hemoglobina"
+    ],
+    "notesParChoix": {
+      "La melanina": "Pigmento marrón-negro de la piel, el pelo y los ojos: protege de los rayos UV, no sirve para la fotosíntesis.",
+      "La queratina": "Proteína fibrosa del pelo, las uñas y las plumas, no un pigmento.",
+      "La hemoglobina": "Pigmento rojo de la sangre que transporta oxígeno; su grupo hemo, sin embargo, se parece mucho a la clorofila."
+    },
+    "explication": "Absorbe sobre todo las luces roja y azul del espectro visible y refleja el verde, lo que da a las plantas su color característico.\n\nFuente: https://fr.wikipedia.org/wiki/Chlorophylle",
+    "astuce": "Clorofila, del griego khlôros, «verde», y phullon, «hoja»: el verde de las hojas."
+  },
+  {
+    "id": "9d0444ce-317a-4645-9819-2b41f0d6d7b9",
+    "statut": "traduite",
+    "enonce": "¿Qué proceso permite a las bacterias volverse resistentes a los antibióticos con el tiempo?",
+    "reponse": "La selección natural",
+    "choix": [
+      "La selección natural",
+      "La herencia de caracteres adquiridos",
+      "La especiación",
+      "La mitosis"
+    ],
+    "notesParChoix": {
+      "La herencia de caracteres adquiridos": "Idea lamarckiana: el experimento de Luria y Delbrück (1943) mostró que las mutaciones bacterianas surgen al azar, antes de la exposición, sin que el medio las provoque.",
+      "La especiación": "Es la formación de nuevas especies; una bacteria se vuelve resistente sin cambiar de especie.",
+      "La mitosis": "División de las células eucariotas; las bacterias se multiplican por fisión binaria, y multiplicarse no las hace resistentes."
+    },
+    "explication": "Las bacterias que llevan un gen de resistencia (aparecido por mutación o recibido de otra bacteria) sobreviven al tratamiento y se multiplican, mientras las demás mueren: el antibiótico ejerce una presión de selección. Un ejemplo de evolución darwiniana observable en tiempo real, hoy preocupante para la salud pública.\n\nFuente: https://fr.wikipedia.org/wiki/R%C3%A9sistance_bact%C3%A9rienne_aux_antibiotiques",
+    "astuce": "El antibiótico no crea la resistencia: SELECCIONA las bacterias que ya la tenían."
+  },
+  {
+    "id": "1c3b9173-61e3-4b79-bdd2-20bf52f88686",
+    "statut": "traduite",
+    "enonce": "¿Qué proceso permite a las plantas transformar la luz en energía química?",
+    "reponse": "La fotosíntesis",
+    "choix": [
+      "La fotosíntesis",
+      "La respiración celular",
+      "La fermentación",
+      "La ósmosis"
+    ],
+    "notesParChoix": null,
+    "explication": "La fotosíntesis convierte dióxido de carbono y agua en glucosa y oxígeno gracias a la energía luminosa captada por la clorofila; es la fuente de casi todo el oxígeno atmosférico.\n\nFuente: https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+    "astuce": "Foto = luz, síntesis = combinación: la fotosíntesis fabrica azúcares con la luz."
+  },
+  {
+    "id": "0f40a3ec-bdd4-43e9-9d51-1762e806bce9",
+    "statut": "traduite",
+    "enonce": "¿Qué proceso permite a una célula dividirse en dos células hijas idénticas?",
+    "reponse": "La mitosis",
+    "choix": [
+      "La mitosis",
+      "La meiosis",
+      "La mutación",
+      "La apoptosis"
+    ],
+    "notesParChoix": null,
+    "explication": "La mitosis asegura el crecimiento y la renovación de los tejidos, mientras que la meiosis, que produce las células reproductoras, da células con la mitad de cromosomas.\n\nFuente: https://fr.wikipedia.org/wiki/Mitose",
+    "astuce": "MEIOSIS, del griego meiosis, «disminución»: la otra, la MITOSIS, es la que copia igual."
+  },
+  {
+    "id": "284601d0-abbc-47cc-a3f4-7282544adbae",
+    "statut": "traduite",
+    "enonce": "¿Qué azúcar forma parte del esqueleto del ADN?",
+    "reponse": "La desoxirribosa",
+    "choix": [
+      "La desoxirribosa",
+      "La ribosa",
+      "La glucosa",
+      "La fructosa"
+    ],
+    "notesParChoix": {
+      "La ribosa": "Es el azúcar del ARN (ácido ribonucleico), no el del ADN.",
+      "La glucosa": "Azúcar simple central del metabolismo energético, pero ausente del esqueleto del ADN y del ARN.",
+      "La fructosa": "Azúcar simple presente, por ejemplo, en las frutas, sin relación con el esqueleto de los ácidos nucleicos."
+    },
+    "explication": "El «desoxi» de la desoxirribosa indica que falta un átomo de oxígeno en la posición 2' respecto a la ribosa del ARN: la diferencia estructural que da nombre al ADN (ácido desoxirribonucleico).\n\nFuente: https://fr.wikipedia.org/wiki/Désoxyribose",
+    "astuce": "La D de ADN es la de Desoxirribosa; la R de ARN, la de Ribosa."
+  },
+  {
+    "id": "e3a2b91f-ce32-4379-8cd3-03920f36929f",
+    "statut": "traduite",
+    "enonce": "¿Qué tipo de gemelos comparte el mismo patrimonio genético?",
+    "reponse": "Los gemelos monocigóticos (idénticos)",
+    "choix": [
+      "Los gemelos monocigóticos (idénticos)",
+      "Los gemelos dicigóticos (mellizos)",
+      "Los gemelos sesquicigóticos (semiidénticos)",
+      "Ningún tipo de gemelos"
+    ],
+    "notesParChoix": {
+      "Los gemelos dicigóticos (mellizos)": "Proceden de dos óvulos fecundados por separado; genéticamente no son más cercanos que dos hermanos de embarazos distintos.",
+      "Los gemelos sesquicigóticos (semiidénticos)": "Caso rarísimo: comparten todo el patrimonio genético materno, pero solo una parte del paterno.",
+      "Ningún tipo de gemelos": "Los gemelos idénticos, nacidos de un mismo óvulo, tienen el mismo patrimonio genético, salvo algunas mutaciones."
+    },
+    "explication": "Los gemelos monocigóticos provienen de un solo óvulo fecundado que se divide en dos embriones genéticamente idénticos, a diferencia de los mellizos, que vienen de dos óvulos distintos fecundados por separado. Sus huellas dactilares, sin embargo, difieren desde las primeras semanas del embarazo.\n\nFuente: https://fr.wikipedia.org/wiki/Jumeau",
+    "astuce": "MONOcigóticos: MONO, «uno solo» en griego, un solo óvulo fecundado para dos bebés."
+  },
+  {
+    "id": "d253fbf0-13c2-4e1a-b062-eba6aeb07e15",
+    "statut": "traduite",
+    "enonce": "¿Qué tipo de gemelos se desarrolla a partir de dos óvulos distintos, fecundados por separado por dos espermatozoides diferentes?",
+    "reponse": "Los gemelos dicigóticos",
+    "choix": [
+      "Los gemelos dicigóticos",
+      "Los gemelos monocigóticos",
+      "Los gemelos siameses",
+      "Los gemelos en espejo"
+    ],
+    "notesParChoix": null,
+    "explication": "A diferencia de los gemelos monocigóticos («idénticos», de un solo óvulo), los dicigóticos no son genéticamente más cercanos que hermanos nacidos de embarazos distintos, y pueden ser de distinto sexo.\n\nFuente: https://fr.wikipedia.org/wiki/Jumeaux_dizygotes",
+    "astuce": "DI-cigóticos, del griego di- (dos): dos óvulos, dos cigotos."
+  },
+  {
+    "id": "80e77412-9310-41e9-8200-cef3311f0657",
+    "statut": "traduite",
+    "enonce": "¿Qué virus causa el sida?",
+    "reponse": "El VIH",
+    "choix": [
+      "El VIH",
+      "El VHB",
+      "El VPH",
+      "El VEB"
+    ],
+    "notesParChoix": {
+      "El VHB": "Virus de la hepatitis B: se multiplica en las células del hígado.",
+      "El VPH": "Virus del papiloma humano (HPV en inglés), implicado en el cáncer de cuello de útero.",
+      "El VEB": "Virus de Epstein-Barr, el de la mononucleosis infecciosa."
+    },
+    "explication": "El virus de la inmunodeficiencia humana destruye poco a poco los linfocitos T CD4 y debilita el sistema inmunitario hasta llegar a la fase de sida si no hay tratamiento antirretroviral.\n\nFuente: https://fr.wikipedia.org/wiki/Virus_de_l%27immunod%C3%A9ficience_humaine",
+    "astuce": "La I de SIDA y la de VIH es la misma: Inmunodeficiencia. Misma palabra, mismo culpable."
+  },
+  {
+    "id": "9769434c-02e0-4adf-b87c-6997def9b732",
+    "statut": "traduite",
+    "enonce": "¿Qué base nitrogenada sustituye a la timina en la molécula de ARN?",
+    "reponse": "El uracilo",
+    "choix": [
+      "El uracilo",
+      "La citosina",
+      "La guanina",
+      "La adenina"
+    ],
+    "notesParChoix": {
+      "La citosina": "Base presente tanto en el ADN como en el ARN, emparejada con la guanina: no es la que sustituye a la timina.",
+      "La guanina": "Base común al ADN y al ARN, emparejada con la citosina: sin relación con la sustitución de la timina.",
+      "La adenina": "Base común al ADN y al ARN (emparejada con la timina o el uracilo): no es la que la sustituye."
+    },
+    "explication": "El uracilo cumple en el ARN la función de la timina en el ADN; las dos bases solo se diferencian en un grupo metilo que le falta al uracilo.\n\nFuente: https://fr.wikipedia.org/wiki/Acide_ribonucléique",
+    "astuce": "En el ARN, la T de Timina cede su puesto a la letra siguiente del abecedario: U, de Uracilo."
+  },
+  {
+    "id": "2179ff5b-b3f8-4ab2-bac7-e5670ee5ed1f",
+    "statut": "traduite",
+    "enonce": "¿Qué enzima presente en la saliva inicia la digestión del almidón ya al masticar?",
+    "reponse": "La amilasa",
+    "choix": [
+      "La amilasa",
+      "La pepsina",
+      "La lipasa",
+      "La tripsina"
+    ],
+    "notesParChoix": null,
+    "explication": "Por eso un alimento rico en almidón masticado mucho rato puede adquirir un ligero sabor dulce, ya que el almidón se corta en azúcares más cortos, como la maltosa.\n\nFuente: https://fr.wikipedia.org/wiki/Amylase",
+    "astuce": "Amilasa viene del latín amylum, «almidón»: la amilasa es la enzima del almidón."
+  },
+  {
+    "id": "073ff174-3576-46d0-8349-2fd3785a08e2",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la diferencia entre un animal homeotermo y uno poiquilotermo?",
+    "reponse": "El homeotermo regula su temperatura; el otro sigue al medio",
+    "choix": [
+      "El homeotermo regula su temperatura; el otro sigue al medio",
+      "El poiquilotermo regula su temperatura y el otro no",
+      "Solo el poiquilotermo tiene un metabolismo activo",
+      "El poiquilotermo siempre está más frío que el homeotermo"
+    ],
+    "notesParChoix": {
+      "El poiquilotermo regula su temperatura y el otro no": "Invierte exactamente las dos definiciones.",
+      "Solo el poiquilotermo tiene un metabolismo activo": "Inexacto; las dos categorías de animales tienen un metabolismo activo, solo cambia la gestión térmica.",
+      "El poiquilotermo siempre está más frío que el homeotermo": "Falso: «de sangre fría» es un abuso del lenguaje. La temperatura del poiquilotermo no está regulada, así que no es forzosamente baja."
+    },
+    "explication": "Homeotermo y endotermo no son sinónimos: la mayoría de los homeotermos (mamíferos, aves) producen además su propio calor, pero un lagarto, ectotermo, puede mantener a ratos una temperatura constante alternando sol y sombra.\n\nFuente: https://fr.wikipedia.org/wiki/Homéotherme",
+    "astuce": "HOMEOtermo, «semejante»: misma temperatura; POIQUILOtermo, «variable»: sigue al medio."
+  },
+  {
+    "id": "1c2977e2-9e98-4db4-84ee-3414a3ca94ce",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la diferencia entre un sistema circulatorio abierto y uno cerrado?",
+    "reponse": "Abierto: hemolinfa fuera de vasos; cerrado: sangre en vasos",
+    "choix": [
+      "Abierto: hemolinfa fuera de vasos; cerrado: sangre en vasos",
+      "Cerrado: sangre fuera de vasos; abierto: hemolinfa en vasos",
+      "El sistema abierto no tiene ningún órgano que bombee",
+      "En el abierto, el líquido sale al exterior del cuerpo"
+    ],
+    "notesParChoix": {
+      "Cerrado: sangre fuera de vasos; abierto: hemolinfa en vasos": "Invierte exactamente las dos definiciones.",
+      "El sistema abierto no tiene ningún órgano que bombee": "Inexacto; incluso los sistemas abiertos, como el de los moluscos, tienen un corazón que late.",
+      "En el abierto, el líquido sale al exterior del cuerpo": "Falso: «abierto» significa fuera de los vasos, no abierto al exterior; la hemolinfa permanece en una cavidad del cuerpo, el hemocele."
+    },
+    "explication": "La mayoría de los moluscos (salvo los cefalópodos, que tienen un sistema cerrado) y muchos artrópodos tienen un sistema abierto donde la hemolinfa circula libremente entre los órganos, mientras que los vertebrados tienen un sistema cerrado, más eficaz para un transporte dirigido.\n\nFuente: https://en.wikipedia.org/wiki/Circulatory_system",
+    "astuce": "Cerrado como enCERRADO: la sangre nunca sale de sus vasos."
+  },
+  {
+    "id": "3ddca4bd-0690-42e9-9ad3-7a68ba1b8efc",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la diferencia entre la estrategia de reproducción «r» y la estrategia «K» en ecología?",
+    "reponse": "r: muchas crías poco cuidadas; K: pocas y muy cuidadas",
+    "choix": [
+      "r: muchas crías poco cuidadas; K: pocas y muy cuidadas",
+      "K: muchas crías poco cuidadas; r: pocas y muy cuidadas",
+      "r es propia de medios estables; K, de medios inestables",
+      "r solo se da en vegetales; K, únicamente en animales"
+    ],
+    "notesParChoix": {
+      "K: muchas crías poco cuidadas; r: pocas y muy cuidadas": "Invierte exactamente las dos definiciones.",
+      "r es propia de medios estables; K, de medios inestables": "Invertido: la estrategia r responde a medios inestables o perturbados; la K, a medios estables y previsibles.",
+      "r solo se da en vegetales; K, únicamente en animales": "Las dos estrategias se aplican tanto a animales como a vegetales; no es un criterio de reino."
+    },
+    "explication": "Las especies estrategas r (muchos insectos, peces) apuestan por la cantidad para compensar una alta mortalidad juvenil, mientras que las estrategas K (elefantes, grandes simios) invierten más en el cuidado de cada cría y tienen pocos descendientes. Hoy el modelo se considera esquemático: la mayoría de las especies se sitúan entre ambos extremos.\n\nFuente: https://fr.wikipedia.org/wiki/Modèle_évolutif_r/K",
+    "astuce": "r, la tasa de crecimiento: un montón de crías; K, la capacidad del medio: pocas crías, mimadas."
+  },
+  {
+    "id": "a6c0af8a-e0fb-415e-b557-9870975883fb",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la función principal de los glóbulos blancos en la sangre?",
+    "reponse": "Defender el organismo contra las infecciones",
+    "choix": [
+      "Defender el organismo contra las infecciones",
+      "Transportar el oxígeno",
+      "Coagular la sangre",
+      "Transportar los nutrientes"
+    ],
+    "notesParChoix": null,
+    "explication": "Hay varios tipos de glóbulos blancos (linfocitos, monocitos, neutrófilos...) que cooperan para detectar y neutralizar agentes patógenos; su número suele aumentar durante una infección.\n\nFuente: https://fr.wikipedia.org/wiki/Leucocyte",
+    "astuce": "Los glóbulos BLANCOS son las batas BLANCAS de la sangre: luchan contra las infecciones."
+  },
+  {
+    "id": "c7014e5d-6830-4526-a259-2c8f3a0396da",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la mayor arteria del cuerpo humano, que sale directamente del corazón para irrigar todo el organismo?",
+    "reponse": "La aorta",
+    "choix": [
+      "La aorta",
+      "La vena cava",
+      "La arteria pulmonar",
+      "La carótida"
+    ],
+    "notesParChoix": null,
+    "explication": "Con unos treinta centímetros de largo y entre 2,5 y 4 cm de ancho según la zona, nace en el ventrículo izquierdo y se ramifica en arterias cada vez más pequeñas para abastecer cada órgano.\n\nFuente: https://fr.wikipedia.org/wiki/Aorte",
+    "astuce": "La AORTA es la autopista de la sangre: la gran vía que sale del corazón hacia todo el cuerpo."
+  },
+  {
+    "id": "5db7367c-09a9-4420-8752-3d4c295b406d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la célula más grande del cuerpo humano, apenas visible a simple vista?",
+    "reponse": "El óvulo",
+    "choix": [
+      "El óvulo",
+      "El glóbulo rojo",
+      "La neurona",
+      "El espermatozoide"
+    ],
+    "notesParChoix": {
+      "El glóbulo rojo": "Unos 8 µm de diámetro: quince veces más estrecho que el óvulo, invisible sin microscopio.",
+      "La neurona": "Su axón puede superar el metro de largo, pero mide solo de 1 a 15 µm de grosor: la neurona puede ser muy larga, no muy grande.",
+      "El espermatozoide": "Todo lo contrario: una de las células más pequeñas del cuerpo, más de diez mil veces menos voluminosa que el óvulo."
+    },
+    "explication": "Con 0,1 a 0,2 mm de diámetro, el óvulo (los biólogos dicen «ovocito») apenas se ve a simple vista. Su volumen es más de diez mil veces el del espermatozoide, una de las células más pequeñas del cuerpo.\n\nFuente: https://fr.wikipedia.org/wiki/Ovule ; https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109892",
+    "astuce": "Óvulo, del latín ovum, «huevo»: un huevito, diminuto como huevo pero gigante como célula."
+  },
+  {
+    "id": "b716d630-74c9-4339-8714-ff6983066f29",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la principal diferencia de reproducción entre los marsupiales y los mamíferos placentarios?",
+    "reponse": "Nacen muy inmaduros y terminan de crecer en una mama",
+    "choix": [
+      "Nacen muy inmaduros y terminan de crecer en una mama",
+      "Su gestación es más larga que la de los placentarios",
+      "Ponen huevos, igual que los monotremas",
+      "Su placenta está más desarrollada que la placentaria"
+    ],
+    "notesParChoix": {
+      "Su gestación es más larga que la de los placentarios": "Invierte la realidad: su gestación es muy corta, solo 12 o 13 días en la zarigüeya de Virginia.",
+      "Ponen huevos, igual que los monotremas": "Confunde con los monotremas; los marsupiales paren crías vivas, aunque muy inmaduras.",
+      "Su placenta está más desarrollada que la placentaria": "Invierte la realidad: en los marsupiales la placenta está poco desarrollada, a diferencia de la de los placentarios."
+    },
+    "explication": "En los marsupiales, la gestación representa solo un 12 % del desarrollo (frente al 56 % en los placentarios) y la placenta es rudimentaria: la cría nace diminuta, llega a una mama y se fija a ella, casi siempre en una bolsa, el marsupio; algunas especies no la tienen.\n\nFuente: https://fr.wikipedia.org/wiki/Marsupialia",
+    "astuce": "MARSUPIAL, del griego marsipion, «bolsita»: nacida muy pronto, la cría suele crecer en la bolsa."
+  },
+  {
+    "id": "92170adb-d0e4-482c-9959-6ef54b124e79",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la principal diferencia entre la inmunidad innata y la adaptativa?",
+    "reponse": "Innata: general; adaptativa: específica y con memoria",
+    "choix": [
+      "Innata: general; adaptativa: específica y con memoria",
+      "Innata: específica; adaptativa: general y sin memoria",
+      "Solo la inmunidad adaptativa existe en el ser humano",
+      "La innata tarda varias semanas en ponerse en marcha"
+    ],
+    "notesParChoix": {
+      "Innata: específica; adaptativa: general y sin memoria": "Invierte exactamente las dos definiciones.",
+      "Solo la inmunidad adaptativa existe en el ser humano": "Inexacto; el ser humano tiene ambos sistemas, y el innato actúa en primera línea desde el nacimiento.",
+      "La innata tarda varias semanas en ponerse en marcha": "Es al revés: la innata es inmediata; es la adaptativa la que tarda en desarrollarse."
+    },
+    "explication": "La inmunidad innata (piel, fagocitos, inflamación) es la primera línea de defensa, rápida y general; la adaptativa (linfocitos B y T) se activa más despacio, pero apunta al patógeno concreto y permite una respuesta de memoria más rápida en una reinfección.\n\nFuente: https://fr.wikipedia.org/wiki/Système_immunitaire_inné",
+    "astuce": "INNATA, como NACIDA con nosotros: lista de entrada; la ADAPTATIVA primero debe ADAPTARSE."
+  },
+  {
+    "id": "49017f4d-7a7f-4a53-8384-f22070093c76",
+    "statut": "traduite",
+    "enonce": "¿Qué glándula endocrina, situada en la base del cuello, regula el metabolismo mediante las hormonas que secreta?",
+    "reponse": "La tiroides",
+    "choix": [
+      "La tiroides",
+      "La paratiroides",
+      "La glándula suprarrenal",
+      "La hipófisis"
+    ],
+    "notesParChoix": {
+      "La paratiroides": "Las paratiroides, pequeñas glándulas detrás de la tiroides, sí están en el cuello, pero su hormona, la parathormona, regula el calcio y el fósforo de la sangre, no el metabolismo general.",
+      "La glándula suprarrenal": "Situadas sobre los riñones, lejos del cuello, las suprarrenales secretan sobre todo cortisol, adrenalina y aldosterona: gestión del estrés y equilibrio de agua y sal.",
+      "La hipófisis": "Alojada bajo el cerebro, en la base del cráneo, controla la tiroides mediante la TSH; son las hormonas tiroideas las que regulan el metabolismo."
+    },
+    "explication": "Un mal funcionamiento de esta glándula, por exceso o por defecto, puede provocar una pérdida de peso rápida o, al contrario, aumento de peso y cansancio crónico.\n\nFuente: https://fr.wikipedia.org/wiki/Thyro%C3%AFde",
+    "astuce": "La TIROIDES es el TERMOSTATO del cuello: regula el metabolismo."
+  },
+  {
+    "id": "4ba69e81-df4b-4836-ac73-4b4e3f2bb824",
+    "statut": "traduite",
+    "enonce": "¿Qué glándula se conoce como la «glándula maestra» porque regula la actividad de muchas otras glándulas hormonales?",
+    "reponse": "La hipófisis",
+    "choix": [
+      "La hipófisis",
+      "La epífisis",
+      "La tiroides",
+      "El timo"
+    ],
+    "notesParChoix": {
+      "La epífisis": "O glándula pineal, alojada en el cerebro: secreta melatonina, que regula los ritmos de sueño y vigilia.",
+      "La tiroides": "Glándula del cuello, ella misma controlada por la hipófisis, que le envía tirotropina (TSH).",
+      "El timo": "Órgano del tórax, detrás del esternón, donde maduran los linfocitos T; se atrofia en la edad adulta."
+    },
+    "explication": "Situada en la base del cerebro y del tamaño de un guisante, controla sobre todo el crecimiento, la tiroides, las glándulas suprarrenales y las funciones reproductivas.\n\nFuente: https://fr.wikipedia.org/wiki/Hypophyse",
+    "astuce": "HIPO, «debajo»; EPI, «encima»: la glándula maestra, la HIPOfisis, cuelga bajo el cerebro."
+  },
+  {
+    "id": "33d8f348-25e5-46ec-b23f-d188e5b8015b",
+    "statut": "traduite",
+    "enonce": "¿Qué hormona del páncreas, de efecto contrario a la insulina, hace subir la glucosa en la sangre?",
+    "reponse": "El glucagón",
+    "choix": [
+      "El glucagón",
+      "La serotonina",
+      "La adrenalina",
+      "La cortisona"
+    ],
+    "notesParChoix": {
+      "La serotonina": "Neurotransmisor ligado al estado de ánimo, producido sobre todo en el intestino: no es una hormona del páncreas.",
+      "La adrenalina": "También sube la glucemia, pero la secretan las glándulas suprarrenales, no el páncreas.",
+      "La cortisona": "Este glucocorticoide, parecido al cortisol suprarrenal, también eleva la glucemia, pero no procede del páncreas."
+    },
+    "explication": "Secretado por el páncreas cuando baja la glucemia, estimula al hígado para que libere glucosa almacenada en forma de glucógeno.\n\nFuente: https://fr.wikipedia.org/wiki/Glucagon",
+    "astuce": "GLUCagón, como GLUCosa: la hormona que hace subir el azúcar en la sangre."
+  },
+  {
+    "id": "a6173754-e0ed-4d1b-a8c7-e35dc4ca587c",
+    "statut": "traduite",
+    "enonce": "¿Qué hormona, secretada sobre todo de noche, regula el ciclo de sueño y vigilia?",
+    "reponse": "La melatonina",
+    "choix": [
+      "La melatonina",
+      "La adrenalina",
+      "La serotonina",
+      "El cortisol"
+    ],
+    "notesParChoix": {
+      "La adrenalina": "Hormona secretada ante el estrés o el esfuerzo, que acelera el corazón.",
+      "La serotonina": "A partir de ella la glándula pineal fabrica la melatonina por la noche: es su precursora, no la hormona del sueño.",
+      "El cortisol": "Alcanza su máximo entre las 6 y las 8 de la mañana y cae casi a cero a media noche: lo contrario de la melatonina."
+    },
+    "explication": "La oscuridad estimula su producción en la glándula pineal y la luz la inhibe, sobre todo la luz azul de las pantallas; por eso usar pantallas tarde puede dificultar el sueño.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9latonine",
+    "astuce": "MELAtonina lleva el griego mélas, «negro»: así recuerdas la hormona que sube en la oscuridad."
+  }
+]

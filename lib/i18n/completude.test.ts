@@ -2,15 +2,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { feuillesManquantes, feuillesOrphelines } from "./dictionnaire";
 import { en } from "./en";
+import { es } from "./es";
 
-describe("complétude de l'anglais", () => {
-  it("n'a aucune feuille orpheline", () => {
-    assert.deepEqual(feuillesOrphelines(en), []);
+for (const [nom, t] of [["l'anglais", en], ["l'espagnol", es]] as const) {
+  describe(`complétude de ${nom}`, () => {
+    it("n'a aucune feuille orpheline", () => assert.deepEqual(feuillesOrphelines(t), []));
+    // Une feuille absente s'affiche en français au milieu de l'écran.
+    it("n'a aucune feuille manquante", () => assert.deepEqual(feuillesManquantes(t), []));
   });
-
-  // Non bloquant : pendant la traduction, le manque est le travail à faire.
-  it("compte ce qui reste à traduire", () => {
-    const manquantes = feuillesManquantes(en);
-    console.log(`${manquantes.length} feuilles à traduire en anglais`);
-  });
-});
+}

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { dictionnaire, dictionnaireAvec, feuillesManquantes, feuillesOrphelines, fusionner } from "./dictionnaire";
 import { en } from "./en";
 import { type Dictionnaire, fr } from "./fr";
+import { LANGUES } from "./langues";
 
 describe("dictionnaire", () => {
   it("rend la langue demandée", () => {
@@ -29,10 +30,9 @@ describe("dictionnaire", () => {
     assert.equal(dictionnaireAvec("en", { en: { langue: { titre: "Language" } } }).langue.titre, "Language");
   });
 
-  it("garde chaque tableau du français en tableau dans l'anglais fusionné", () => {
+  it("garde chaque tableau du français en tableau dans chaque langue fusionnée", () => {
     // Un tableau devenait un objet `{0:…,1:…}` à la fusion : la trappe de la
     // Royale plantait sur `.replace`, et le tuto des points sur `choix.map`.
-    const fusionne = dictionnaire("en") as unknown as Record<string, unknown>;
     const nonTableaux: string[] = [];
     const parcourir = (ref: unknown, cible: unknown, chemin: string) => {
       if (Array.isArray(ref)) {
@@ -42,7 +42,7 @@ describe("dictionnaire", () => {
       if (typeof ref !== "object" || ref === null) return;
       for (const cle of Object.keys(ref)) parcourir((ref as Record<string, unknown>)[cle], (cible as Record<string, unknown>)?.[cle], `${chemin}.${cle}`);
     };
-    parcourir(fr, fusionne, "fr");
+    for (const l of LANGUES) parcourir(fr, dictionnaire(l), l);
     assert.deepEqual(nonTableaux, []);
   });
 

@@ -1,0 +1,797 @@
+[
+  {
+    "id": "7bc96636-6cb0-4277-979e-bd55b6a2c626",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el lago de agua dulce más grande del mundo por superficie?",
+    "reponse": "El lago Superior",
+    "choix": [
+      "El lago Superior",
+      "El lago Victoria",
+      "El lago Baikal",
+      "El lago Míchigan"
+    ],
+    "notesParChoix": {
+      "El lago Victoria": "El mayor lago de África (68 100 km²), claramente menos extenso que el lago Superior.",
+      "El lago Baikal": "El mayor por volumen de agua dulce (23 600 km³), no por superficie (31 722 km²).",
+      "El lago Míchigan": "Tercero de los Grandes Lagos por superficie, tras el Superior y el Hurón."
+    },
+    "explication": "Compartido entre Ontario y tres estados estadounidenses, cubre unos 82 100 km², casi la superficie de Austria, y contiene cerca del 10 % del agua dulce libre superficial de la Tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Sup%C3%A9rieur",
+    "astuce": "El Superior por superficie, el Baikal por volumen: dos récords de agua dulce que no mezclar."
+  },
+  {
+    "id": "dc3791cc-7f9d-4e63-94d2-1c33458d8cab",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país más grande de Sudamérica por superficie después de Brasil?",
+    "reponse": "Argentina",
+    "choix": [
+      "Argentina",
+      "Colombia",
+      "Perú",
+      "Bolivia"
+    ],
+    "notesParChoix": null,
+    "explication": "Con más de 3600 km de norte a sur, el país atraviesa una notable diversidad de climas, desde los trópicos hasta el clima subantártico de la Patagonia.\n\nFuente: https://fr.wikipedia.org/wiki/Argentine",
+    "astuce": "ARGENTina suena a ARGENTo, plata: la medalla del segundo puesto, justo tras Brasil."
+  },
+  {
+    "id": "f6758c05-511c-4f1b-8201-b5baf5156472",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la cumbre más alta de Norteamérica, con 6190 metros?",
+    "reponse": "El Denali",
+    "choix": [
+      "El Denali",
+      "El monte Logan",
+      "El Popocatépetl",
+      "El pico de Orizaba"
+    ],
+    "notesParChoix": {
+      "El monte Logan": "Cumbre más alta de Canadá (5959 m), segunda de Norteamérica.",
+      "El Popocatépetl": "Volcán activo de México (5426 m), mucho menos alto.",
+      "El pico de Orizaba": "Cumbre más alta de México (más de 5600 m), volcán cuya última erupción fue en 1846."
+    },
+    "explication": "Llamado monte McKinley de 1917 a 2015 y luego Denali, su nombre indígena, en 2025 volvió a ser el monte McKinley para el gobierno federal estadounidense, mientras Alaska conserva Denali. Su altitud se midió de nuevo por GPS en 2015.\n\nFuente: https://fr.wikipedia.org/wiki/Mont_McKinley",
+    "astuce": "DENALI, «el que es alto» en koyukon: la cumbre más ALTA del continente lleva bien su nombre."
+  },
+  {
+    "id": "52b272ab-d1b7-4531-becd-a4fad2bf4378",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la cumbre más alta de Oceanía, con 4884 metros?",
+    "reponse": "El Puncak Jaya",
+    "choix": [
+      "El Puncak Jaya",
+      "El monte Wilhelm",
+      "El monte Kosciuszko",
+      "El Puncak Trikora"
+    ],
+    "notesParChoix": {
+      "El monte Wilhelm": "Cumbre más alta de Papúa Nueva Guinea (4509 m), en la misma isla que el Puncak Jaya, pero 375 m más baja.",
+      "El monte Kosciuszko": "Punto culminante de la Australia continental, con solo 2228 m; la lista de las Siete Cumbres de Bass lo toma por Australia.",
+      "El Puncak Trikora": "Antiguo pico Guillermina (4750 m), en Indonesia: a veces considerado segunda cumbre de Nueva Guinea, y por tanto de Oceanía."
+    },
+    "explication": "También llamado pirámide de Carstensz, el Puncak Jaya se alza en Indonesia, en el oeste de la isla de Nueva Guinea. Sus laderas tienen los últimos glaciares de la isla, cuya desaparición antes de 2027 anunciaba en 2026 la agencia meteorológica indonesia; el del Puncak Trikora se derritió ya en los años 1960.\n\nFuente: https://fr.wikipedia.org/wiki/Puncak_Jaya",
+    "astuce": "Puncak JAYA, el «pico de la Victoria»: se lleva el título de techo de Oceanía."
+  },
+  {
+    "id": "5cfff49d-e2e6-4519-9929-c0a3fa8c2684",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la cumbre más alta del mundo?",
+    "reponse": "El Everest",
+    "choix": [
+      "El Everest",
+      "El K2",
+      "El Kilimanjaro",
+      "El Mont Blanc"
+    ],
+    "notesParChoix": {
+      "El K2": "Segunda cumbre del mundo, con 8611 m, en el Karakórum, en la frontera entre China y Pakistán.",
+      "El Kilimanjaro": "Punto culminante de África, con casi 5900 m.",
+      "El Mont Blanc": "Punto culminante de los Alpes, con unos 4800 m."
+    },
+    "explication": "El Everest alcanza 8849 metros (8848,86 m según la medición conjunta de China y Nepal en 2020), en la frontera entre Nepal y el Tíbet. Los movimientos tectónicos aún lo hacen subir unos 4 milímetros al año.\n\nFuente: https://fr.wikipedia.org/wiki/Everest",
+    "astuce": "El K2 lleva un 2 en su nombre, como su puesto: el techo del mundo es el Everest."
+  },
+  {
+    "id": "2527cf83-c725-48e2-80ca-2c1d1d64607d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el río más largo de Europa?",
+    "reponse": "El Volga",
+    "choix": [
+      "El Volga",
+      "El Danubio",
+      "El Rin",
+      "El Loira"
+    ],
+    "notesParChoix": null,
+    "explication": "Situado por completo en Rusia, el Volga recorre unos 3530 km —3690 km antes de la construcción de sus grandes presas— y desemboca en el mar Caspio; el folclore ruso lo apoda «Madre Volga».\n\nFuente: https://fr.wikipedia.org/wiki/Volga",
+    "astuce": "El VOLga VOLó más lejos que el Danubio: es el río más largo de Europa."
+  },
+  {
+    "id": "00180561-bf38-48d7-9405-55a135dbb6db",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el más pequeño de los cinco océanos del planeta?",
+    "reponse": "El océano Ártico",
+    "choix": [
+      "El océano Ártico",
+      "El océano Índico",
+      "El océano Antártico",
+      "El océano Atlántico"
+    ],
+    "notesParChoix": null,
+    "explication": "Cubierto en gran parte por la banquisa, es además el océano menos profundo, y su extensión de hielo disminuye rápidamente por el calentamiento global.\n\nFuente: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Arctique",
+    "astuce": "Tan cercado de tierras que hay quien lo clasifica como un «Mediterráneo ártico»."
+  },
+  {
+    "id": "ccdbe117-e4fa-46b6-ab61-d5b886acd4ce",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el punto más bajo de la superficie terrestre continental, situado entre Jordania, Israel y Cisjordania?",
+    "reponse": "El mar Muerto",
+    "choix": [
+      "El mar Muerto",
+      "La depresión de Qattara",
+      "El lago Assal",
+      "El Valle de la Muerte"
+    ],
+    "notesParChoix": null,
+    "explication": "Su superficie está unos 440 metros bajo el nivel del mar en 2026 y baja cerca de un metro al año; su salinidad extrema, unas diez veces la de los océanos, permite flotar en él sin esfuerzo.\n\nFuente: https://fr.wikipedia.org/wiki/Mer_Morte",
+    "astuce": "Como a los muertos que se entierran, el mar MUERTO yace más bajo que toda la tierra firme."
+  },
+  {
+    "id": "e19e3583-5e66-4be6-b648-462d0e203e3f",
+    "statut": "traduite",
+    "enonce": "¿Qué fiordo del este de Groenlandia forma, con sus ramificaciones, el sistema de fiordos más extenso del mundo?",
+    "reponse": "El Scoresby Sund",
+    "choix": [
+      "El Scoresby Sund",
+      "El Sognefjord",
+      "El Milford Sound",
+      "El Nuup Kangerlua"
+    ],
+    "notesParChoix": {
+      "El Sognefjord": "Fiordo de Noruega, no de Groenlandia.",
+      "El Milford Sound": "Fiordo de Nueva Zelanda, no de Groenlandia.",
+      "El Nuup Kangerlua": "Fiordo de la costa oeste de Groenlandia, no de la oriental."
+    },
+    "explication": "Sus brazos penetran más de 300 km hacia el casquete glaciar y se ramifican en torno a la Tierra de Milne, la mayor isla del sistema. Su superficie varía según las fuentes, de unos 10 000 a 38 000 km².\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_Scoresby",
+    "astuce": "SCOREsby Sund, como un «score» (marcador) récord: el mayor sistema de fiordos del mundo."
+  },
+  {
+    "id": "7958d2af-d847-4b60-a0fa-e6d0647d8bf1",
+    "statut": "traduite",
+    "enonce": "¿Qué río tiene el caudal más potente del mundo, vertiendo él solo cerca de una quinta parte del agua dulce que todos los ríos descargan en los océanos?",
+    "reponse": "El Amazonas",
+    "choix": [
+      "El Amazonas",
+      "El Congo",
+      "El Yangtsé",
+      "El Orinoco"
+    ],
+    "notesParChoix": {
+      "El Congo": "Segundo caudal mundial, unos 40 000 m³/s de media, en África central.",
+      "El Yangtsé": "El río más largo de Asia, pero de caudal muy inferior al del Amazonas.",
+      "El Orinoco": "Gran río de Venezuela, sin comparación posible con el Amazonas."
+    },
+    "explication": "El caudal del Amazonas en su desembocadura ronda los 200 000 m³/s, unas cinco veces el del Congo, segundo río más caudaloso del mundo: supera el caudal sumado de los seis ríos que le siguen.\n\nFuente: https://fr.wikipedia.org/wiki/Amazone_(fleuve) ; https://en.wikipedia.org/wiki/Amazon_River",
+    "astuce": "Poderoso como las AMAZONAS, guerreras de la leyenda: el río de mayor caudal del mundo."
+  },
+  {
+    "id": "9c7f69f6-c951-4a01-89e4-076256b07d06",
+    "statut": "traduite",
+    "enonce": "¿Qué río, el más largo de Asia, nace en la meseta tibetana y atraviesa China a lo largo de más de 6300 km?",
+    "reponse": "El Yangtsé",
+    "choix": [
+      "El Yangtsé",
+      "El río Amarillo",
+      "El Mekong",
+      "El Amur"
+    ],
+    "notesParChoix": {
+      "El río Amarillo": "Segundo río de China, de 5464 km: también nace en la meseta tibetana, pero es más corto que el Yangtsé.",
+      "El Mekong": "Río del sureste asiático, de 4350 a 4909 km según las mediciones.",
+      "El Amur": "Río de 4354 km que marca durante casi 1600 km la frontera entre Rusia y China, lejos del Tíbet."
+    },
+    "explication": "Este río alberga la presa de las Tres Gargantas, la mayor central hidroeléctrica del mundo en potencia instalada, terminada en 2012 tras inundar varias ciudades y desplazar a más de un millón de personas.\n\nFuente: https://fr.wikipedia.org/wiki/Yangzi_Jiang",
+    "astuce": "En China lo llaman Chang Jiang, literalmente el «río largo»: el Yangtsé."
+  },
+  {
+    "id": "3aba721d-7e32-4d9e-8e14-aa16aab30883",
+    "statut": "traduite",
+    "enonce": "¿Qué golfo, de más de 2 millones de km², baña las costas de India, Bangladés, Birmania y Sri Lanka?",
+    "reponse": "El golfo de Bengala",
+    "choix": [
+      "El golfo de Bengala",
+      "El golfo Pérsico",
+      "El golfo de México",
+      "El golfo de Guinea"
+    ],
+    "notesParChoix": {
+      "El golfo Pérsico": "Golfo estratégico de Oriente Próximo, mucho más pequeño (~251 000 km²).",
+      "El golfo de México": "Golfo de Norteamérica, de cerca de 1,5 millones de km².",
+      "El golfo de Guinea": "Golfo del Atlántico que baña África occidental y central (Ghana, Nigeria, Camerún…); según su definición, cubre de 475 000 a 2 350 000 km²."
+    },
+    "explication": "Brazo nordeste del océano Índico, el golfo de Bengala recibe las aguas de grandes ríos como el Ganges y el Brahmaputra, que forman en su desembocadura el delta más grande del mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Golfe_du_Bengale",
+    "astuce": "Bangladés significa «país de Bengala»: el golfo que lo baña lleva su nombre."
+  },
+  {
+    "id": "49b68194-0ced-463c-8d22-32f758b3910f",
+    "statut": "traduite",
+    "enonce": "¿Qué gran río siberiano, de más de 5000 km contando el Selenga y el Angará, desemboca en el océano Ártico tras atravesar Mongolia y Rusia?",
+    "reponse": "El Yeniséi",
+    "choix": [
+      "El Yeniséi",
+      "El Obi",
+      "El Lena",
+      "El Kolimá"
+    ],
+    "notesParChoix": {
+      "El Obi": "Otro gran río siberiano del Ártico (5410 km con el Irtish), pero nace en el Altái ruso, y el Irtish, su gran afluente, viene de China pasando por Kazajistán.",
+      "El Lena": "Río siberiano de 4400 km, al este del Yeniséi: el más largo cuya cuenca está toda en Rusia.",
+      "El Kolimá": "Río del extremo nordeste siberiano (2129 km), que también desemboca en el Ártico, pero corre entero por Rusia."
+    },
+    "explication": "El Yeniséi es uno de los mayores ríos de Siberia: 4093 km, y más de 5000 km si se toma por fuente la del Selenga, que viene de Mongolia, atraviesa el lago Baikal y llega al río por el Angará. Como los demás grandes ríos siberianos, se hiela buena parte del año.\n\nFuente: https://fr.wikipedia.org/wiki/Ienisse%C3%AF",
+    "astuce": "El Yeniséi bebe del Baikal por el Angará, el único desagüe del lago."
+  },
+  {
+    "id": "fd593748-2056-466c-8038-a516d6e0cdaf",
+    "statut": "traduite",
+    "enonce": "¿Qué lago de África oriental, el más profundo del continente, es también uno de los más antiguos del mundo?",
+    "reponse": "El lago Tanganica",
+    "choix": [
+      "El lago Tanganica",
+      "El lago Victoria",
+      "El lago Malaui",
+      "El lago Turkana"
+    ],
+    "notesParChoix": null,
+    "explication": "Su fondo llega a unos 1470 metros y se alarga unos 675 km: es el lago de agua dulce más largo del mundo. Él solo alberga unas 250 especies de peces cíclidos.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Tanganyika",
+    "astuce": "El TANganica baña TANzania, nacida en 1964 de TANganica y ZANzíbar."
+  },
+  {
+    "id": "ab98fe6b-a073-4cbb-89cb-45d08682e582",
+    "statut": "traduite",
+    "enonce": "¿Qué lago salado de Yibuti, a 155 metros bajo el nivel del mar, es el punto más bajo de África y una de las masas de agua más saladas del mundo?",
+    "reponse": "El lago Assal",
+    "choix": [
+      "El lago Assal",
+      "El lago Turkana",
+      "El lago Natron",
+      "El lago Abbe"
+    ],
+    "notesParChoix": {
+      "El lago Turkana": "El mayor lago desértico permanente del mundo, en Kenia, no tan salado.",
+      "El lago Natron": "Lago muy alcalino de Tanzania, conocido por sus aguas rojas.",
+      "El lago Abbe": "Lago fronterizo entre Yibuti y Etiopía, conocido por sus chimeneas calcáreas."
+    },
+    "explication": "Con una salinidad de unos 348 gramos por litro, el lago Assal supera incluso al mar Muerto en concentración de sal. Ocupa una depresión volcánica ligada al rift de África oriental.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Assal",
+    "astuce": "aSSAL lleva SAL en el nombre: repleto de sal, en el punto más bajo de África."
+  },
+  {
+    "id": "09899647-7b3b-43c5-9029-30f4a405d7a6",
+    "statut": "traduite",
+    "enonce": "¿Qué macizo forestal tropical de África central es el segundo más grande del mundo después de la selva amazónica?",
+    "reponse": "La selva de la cuenca del Congo",
+    "choix": [
+      "La selva de la cuenca del Congo",
+      "La selva de Daintree",
+      "La selva del Mekong",
+      "La selva de Guinea"
+    ],
+    "notesParChoix": {
+      "La selva de Daintree": "Selva tropical australiana muy antigua, pero mucho más modesta (unos 1200 km²).",
+      "La selva del Mekong": "Conjunto forestal del sureste asiático, menos extenso y más fragmentado.",
+      "La selva de Guinea": "Zona forestal de África occidental, mucho más reducida."
+    },
+    "explication": "Este macizo forestal se reparte entre seis países de África central y es un sumidero de carbono clave a escala mundial. Contando todos los bosques, cubre más de 268 millones de hectáreas, de las cuales más de 170 millones de selva densa húmeda.\n\nFuente: https://fr.wikipedia.org/wiki/Forêt_du_bassin_du_Congo",
+    "astuce": "Dos veces segundo tras el Amazonas: el río Congo en caudal, su selva en tamaño."
+  },
+  {
+    "id": "97755bcc-1479-4f67-8df7-d6e85811258b",
+    "statut": "traduite",
+    "enonce": "¿Qué microestado está enclavado entre Francia y España?",
+    "reponse": "Andorra",
+    "choix": [
+      "Andorra",
+      "Mónaco",
+      "Liechtenstein",
+      "San Marino"
+    ],
+    "notesParChoix": {
+      "Mónaco": "Principado de la Costa Azul, rodeado por Francia y el Mediterráneo.",
+      "Liechtenstein": "Principado alpino, entre Suiza y Austria.",
+      "San Marino": "República enclavada en Italia."
+    },
+    "explication": "Caso raro en geopolítica, este principado tiene dos jefes de Estado conjuntos, sus copríncipes: el presidente de la República Francesa y el obispo catalán de Urgel.\n\nFuente: https://fr.wikipedia.org/wiki/Andorre",
+    "astuce": "ANDorra, como el «and» inglés: metida entre Francia Y España."
+  },
+  {
+    "id": "934b5b1a-0b47-457c-af9b-fd7d53aab152",
+    "statut": "traduite",
+    "enonce": "¿Qué océano baña a la vez África oriental, la península arábiga y Australia?",
+    "reponse": "El océano Índico",
+    "choix": [
+      "El océano Índico",
+      "El océano Pacífico",
+      "El océano Atlántico",
+      "El océano Ártico"
+    ],
+    "notesParChoix": {
+      "El océano Pacífico": "El más extenso de los océanos: baña el este de Australia, pero no África.",
+      "El océano Atlántico": "Segundo océano por tamaño: baña el oeste de África, no Australia.",
+      "El océano Ártico": "El más pequeño de los océanos, en torno al polo Norte: no toca ni África ni Australia."
+    },
+    "explication": "Tercer océano más grande del mundo, lo cruzan importantes rutas comerciales que unen Oriente Próximo, África y Asia.\n\nFuente: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Indien",
+    "astuce": "La INDia se adentra en punta en sus aguas: ella dio nombre al océano ÍNDico."
+  },
+  {
+    "id": "d9e58c0b-55d3-4de3-8418-54d3bd2192df",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Japón",
+    "choix": [
+      "Japón",
+      "Bangladés",
+      "Corea del Sur",
+      "Palaos"
+    ],
+    "notesParChoix": null,
+    "explication": "El disco rojo (el «Hinomaru») representa el sol naciente; Japón es apodado «el país del Sol Naciente».\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Japon",
+    "astuce": "Japón se llama NIHON, «el origen del sol»: su bandera solo muestra ese sol."
+  },
+  {
+    "id": "98512793-2248-498c-8779-7774fc1f7c94",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Brasil",
+    "choix": [
+      "Brasil",
+      "Jamaica",
+      "Gabón",
+      "Guyana"
+    ],
+    "notesParChoix": {
+      "Jamaica": "Aspa amarilla entre triángulos verdes y negros, sin globo ni lema.",
+      "Gabón": "Tres franjas horizontales: verde, amarilla y azul.",
+      "Guyana": "Fondo verde cruzado por una punta de flecha amarilla y un triángulo rojo."
+    },
+    "explication": "El globo estrellado del centro reproduce el cielo de Río de Janeiro la mañana del 15 de noviembre de 1889, día en que se proclamó la República; cada estrella representa un estado o el Distrito Federal.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Br%C3%A9sil",
+    "astuce": "El lema ORDEM E PROGRESSO está en portugués, la lengua de Brasil."
+  },
+  {
+    "id": "2d0c06af-e91d-4ab3-98b5-7494d6c61f97",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Canadá",
+    "choix": [
+      "Canadá",
+      "Perú",
+      "Austria",
+      "Líbano"
+    ],
+    "notesParChoix": null,
+    "explication": "Adoptada solo en 1965, la bandera de la hoja de arce de once puntas sustituyó a la Red Ensign canadiense, que llevaba la Union Jack británica en el cantón.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Canada",
+    "astuce": "Hoja de arce roja: es Canadá, el país del sirope de arce."
+  },
+  {
+    "id": "e6dc9e92-9163-457c-891e-bdea1437296d",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Sudáfrica",
+    "choix": [
+      "Sudáfrica",
+      "Kenia",
+      "Esuatini",
+      "Botsuana"
+    ],
+    "notesParChoix": null,
+    "explication": "Adoptada en 1994 al final del apartheid, es una de las pocas banderas nacionales del mundo con seis colores oficiales.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l%27Afrique_du_Sud",
+    "astuce": "Seis colores para la «nación arcoíris»: Sudáfrica."
+  },
+  {
+    "id": "2a81f611-7dc4-4c0a-ab52-13403de0a8fd",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Suiza",
+    "choix": [
+      "Suiza",
+      "Dinamarca",
+      "Georgia",
+      "Tonga"
+    ],
+    "notesParChoix": null,
+    "explication": "Junto con la del Vaticano, es una de las dos únicas banderas nacionales cuadradas del mundo; su versión rectangular es el pabellón marítimo suizo.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Suisse",
+    "astuce": "Cuadrado rojo con cruz blanca: SUIZA. La Cruz Roja es su inverso, en homenaje a ese país."
+  },
+  {
+    "id": "ca340663-7a71-4420-b726-4809f1f8732a",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "México",
+    "choix": [
+      "México",
+      "Italia",
+      "Hungría",
+      "Bangladés"
+    ],
+    "notesParChoix": null,
+    "explication": "El emblema central, un águila devorando una serpiente sobre un nopal, ilustra una leyenda azteca de fundación.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Mexique",
+    "astuce": "¿Un NOPAL en el centro de la bandera? Sin duda, estamos en México."
+  },
+  {
+    "id": "8a6daf9a-b7a1-427f-87a6-e2cc3582900d",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Noruega",
+    "choix": [
+      "Noruega",
+      "Islandia",
+      "Luxemburgo",
+      "Tailandia"
+    ],
+    "notesParChoix": {
+      "Islandia": "Cruz roja bordeada de blanco sobre fondo azul: los colores de Noruega, invertidos.",
+      "Luxemburgo": "Tres franjas horizontales roja, blanca y celeste, sin cruz.",
+      "Tailandia": "Cinco franjas horizontales roja, blanca, azul, blanca y roja, sin cruz."
+    },
+    "explication": "La cruz «escandinava» desplazada hacia el asta es un motivo compartido por varios países nórdicos, heredado de la bandera danesa.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Norv%C3%A8ge",
+    "astuce": "Fondo azul como el hielo de ICEland (Islandia): es Islandia; fondo rojo y cruz azul: Noruega."
+  },
+  {
+    "id": "993fb4df-631c-4c5f-b5be-d65df30fc1d5",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Estados Unidos",
+    "choix": [
+      "Estados Unidos",
+      "Chile",
+      "Malasia",
+      "Uruguay"
+    ],
+    "notesParChoix": {
+      "Chile": "Una sola estrella blanca sobre un cuadrado azul, franjas blanca y roja.",
+      "Malasia": "Catorce franjas rojas y blancas, media luna y estrella amarillas sobre cantón azul.",
+      "Uruguay": "Nueve franjas blancas y azules, con el Sol de Mayo en el cantón."
+    },
+    "explication": "Ha tenido 27 versiones: cada nuevo estado añade una estrella, oficial el 4 de julio siguiente. La actual data del 4 de julio de 1960, tras la entrada de Hawái, y es la que más tiempo lleva en uso.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_des_États-Unis ; https://en.wikipedia.org/wiki/Flag_of_the_United_States",
+    "astuce": "Cincuenta estrellas por los estados, trece franjas por las colonias: Estados Unidos."
+  },
+  {
+    "id": "1a8a527d-2e11-4ac6-bb22-9fb90543af99",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Francia",
+    "choix": [
+      "Francia",
+      "Bélgica",
+      "Italia",
+      "México"
+    ],
+    "notesParChoix": {
+      "Bélgica": "Negro, amarillo y rojo, en franjas verticales.",
+      "Italia": "Verde, blanco y rojo, en franjas verticales.",
+      "México": "Verde, blanco y rojo en vertical, con el águila y la serpiente en el centro."
+    },
+    "explication": "Se adoptó el 15 de febrero de 1794, diseñada según la tradición por el pintor Jacques-Louis David. El artículo 2 de la Constitución de 1958 la declara emblema nacional.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_France ; https://en.wikipedia.org/wiki/Flag_of_France",
+    "astuce": "Azul, blanco y rojo en vertical: el blanco del rey entre el azul y el rojo de París."
+  },
+  {
+    "id": "b96ae824-fc24-409d-b006-9d7dcc5fc584",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Turquía",
+    "choix": [
+      "Turquía",
+      "Azerbaiyán",
+      "Pakistán",
+      "Túnez"
+    ],
+    "notesParChoix": {
+      "Azerbaiyán": "La bandera de Azerbaiyán: azul, roja y verde, con media luna y estrella blancas en la franja roja.",
+      "Pakistán": "La bandera de Pakistán: media luna y estrella blancas sobre fondo verde, con una franja blanca junto al asta.",
+      "Túnez": "La bandera de Túnez: media luna y estrella rojas en un disco blanco, en el centro."
+    },
+    "explication": "Apodada al bayrak, «la bandera roja», retoma la bandera del Imperio otomano, adoptada en 1844. La ley turca de banderas de 1936 fijó sus proporciones exactas.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Turquie ; https://en.wikipedia.org/wiki/Flag_of_Turkey",
+    "astuce": "Media luna y estrella blancas cerca del asta: Turquía. Túnez las pone en un disco blanco."
+  },
+  {
+    "id": "1cb6b01c-dfef-4181-b56d-c8d9bb77f41e",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Rusia",
+    "choix": [
+      "Rusia",
+      "Croacia",
+      "Serbia",
+      "Eslovaquia"
+    ],
+    "notesParChoix": null,
+    "explication": "Estas tres franjas pasan por ser el origen de los colores paneslavos: Pedro el Grande las habría traído de los Países Bajos a fines del siglo XVII para su marina mercante. Bandera nacional desde fines del siglo XIX, la tricolor cedió el puesto a la roja soviética durante casi setenta años, antes de restablecerse en 1991. Se suele decir que el azul es por la Virgen y el blanco por la nobleza, pero ningún texto oficial ha fijado el sentido de los tres colores.",
+    "astuce": "Blanco, azul y rojo sin nada encima: Eslovaquia tiene las mismas franjas, con escudo. Rusia."
+  },
+  {
+    "id": "24f66806-a18c-4dd2-b1c9-17ecaa09a529",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Italia",
+    "choix": [
+      "Italia",
+      "Bélgica",
+      "Francia",
+      "México"
+    ],
+    "notesParChoix": null,
+    "explication": "La tricolor italiana nace en 1797 en las repúblicas hermanas de la Francia revolucionaria: la República Cispadana la adopta en Reggio Emilia el 7 de enero, fecha que hoy es la fiesta de la bandera. El azul francés cedió allí su lugar al verde. Bandera del reino de Italia en 1861, llevaba entonces el escudo de la casa de Saboya en el centro; la República lo retiró en 1946.",
+    "astuce": "Verde, blanco y rojo en vertical: Irlanda usa naranja, México le pone su águila."
+  },
+  {
+    "id": "f5a868af-0196-47d4-a72a-d730d3c4788b",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Alemania",
+    "choix": [
+      "Alemania",
+      "Angola",
+      "Bélgica",
+      "Uganda"
+    ],
+    "notesParChoix": {
+      "Angola": "Roja sobre negra, con media rueda dentada, un machete y una estrella amarillos.",
+      "Bélgica": "Negro, amarillo y rojo, en franjas verticales.",
+      "Uganda": "Seis franjas negras, amarillas y rojas, y una grulla coronada en un disco blanco."
+    },
+    "explication": "Estos colores vendrían de los uniformes del cuerpo franco de Lützow, voluntarios alzados contra Napoleón: negros, con vueltas rojas y botones dorados.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Allemagne ; https://en.wikipedia.org/wiki/Flag_of_Germany",
+    "astuce": "Negro, rojo y oro en horizontal: Alemania. Bélgica tiene los mismos colores, pero en vertical."
+  },
+  {
+    "id": "e31a0d34-1b3f-4943-ab1f-e8669a3a36a1",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Finlandia",
+    "choix": [
+      "Finlandia",
+      "Islandia",
+      "Noruega",
+      "Suecia"
+    ],
+    "notesParChoix": {
+      "Islandia": "Fondo azul, cruz roja bordeada de blanco.",
+      "Noruega": "Fondo rojo, cruz azul bordeada de blanco.",
+      "Suecia": "Fondo azul, cruz amarilla."
+    },
+    "explication": "En finés se llama siniristilippu, «la bandera de la cruz azul». Se adoptó en 1918, poco después de la independencia de 1917.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Finlande ; https://en.wikipedia.org/wiki/Flag_of_Finland",
+    "astuce": "Cruz azul sobre blanco: la cruz escandinava, el azul de los lagos sobre la nieve. Finlandia."
+  },
+  {
+    "id": "6d5540a9-1fd4-4869-a19d-d5dd4f17f2b1",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "República Popular China",
+    "choix": [
+      "República Popular China",
+      "Marruecos",
+      "Somalia",
+      "Vietnam"
+    ],
+    "notesParChoix": null,
+    "explication": "Las cinco estrellas doradas se leen como una unión: la grande por el Partido Comunista, las cuatro pequeñas, orientadas hacia ella, por las clases de la sociedad. La bandera se adoptó en 1949, al proclamarse la República Popular, entre miles de proyectos enviados por el público.",
+    "astuce": "Cinco estrellas para China; una sola, en el centro, para Vietnam."
+  },
+  {
+    "id": "0042042a-804e-42a1-92fd-84726591d4ab",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Australia",
+    "choix": [
+      "Australia",
+      "Brasil",
+      "Nueva Zelanda",
+      "Reino Unido"
+    ],
+    "notesParChoix": {
+      "Brasil": "Un rombo amarillo sobre fondo verde y un globo azul estrellado.",
+      "Nueva Zelanda": "Union Jack y cuatro estrellas rojas bordeadas de blanco, sin estrella grande bajo la Jack.",
+      "Reino Unido": "La Union Jack sola, sin ninguna estrella."
+    },
+    "explication": "Se elige por concurso en 1901, al nacer la federación. En el diseño ganador, las estrellas de la Cruz del Sur tenían de cinco a nueve puntas según su brillo; el Almirantazgo las uniformó.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Australie ; https://en.wikipedia.org/wiki/Flag_of_Australia",
+    "astuce": "Union Jack, Cruz del Sur y gran estrella de siete puntas: seis estados más los territorios."
+  },
+  {
+    "id": "a45fd2fb-423f-4986-9932-5b8e0deb29ea",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "España",
+    "choix": [
+      "España",
+      "Sudáfrica",
+      "Portugal",
+      "Zimbabue"
+    ],
+    "notesParChoix": {
+      "Sudáfrica": "Una Y verde bordeada de blanco y amarillo, con rojo, azul y un triángulo negro.",
+      "Portugal": "Verde y roja, con la esfera armilar.",
+      "Zimbabue": "Franjas verdes, amarillas, rojas y negras, triángulo blanco con el ave de Zimbabue."
+    },
+    "explication": "Viene del pabellón elegido en 1785 por Carlos III para su marina: uno que en el mar ya no se confunde con los de otras naciones.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Espagne ; https://en.wikipedia.org/wiki/Flag_of_Spain",
+    "astuce": "Roja, amarilla y roja, con la amarilla el doble de ancha y el escudo junto al asta: España."
+  },
+  {
+    "id": "8f34e667-9b20-4ea1-936b-30dd634ebcc0",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Reino Unido",
+    "choix": [
+      "Reino Unido",
+      "Australia",
+      "Fiyi",
+      "Nueva Zelanda"
+    ],
+    "notesParChoix": {
+      "Australia": "Union Jack, Cruz del Sur y gran estrella de siete puntas.",
+      "Fiyi": "Celeste, Union Jack en el cantón y un escudo en la parte que ondea.",
+      "Nueva Zelanda": "Union Jack y cuatro estrellas rojas bordeadas de blanco, sin estrella grande bajo la Jack."
+    },
+    "explication": "Gales no aparece en ella: ya formaba parte del reino de Inglaterra cuando nació la bandera. En 2007, un diputado propuso añadirle el dragón galés.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Royaume-Uni ; https://en.wikipedia.org/wiki/Union_Jack",
+    "astuce": "Union Jack: cruces de san Jorge, san Andrés y san Patricio superpuestas. Reino Unido."
+  },
+  {
+    "id": "d077a5e1-7104-4ada-885b-f68017be79be",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Polonia",
+    "choix": [
+      "Polonia",
+      "Indonesia",
+      "Malta",
+      "Singapur"
+    ],
+    "notesParChoix": null,
+    "explication": "El blanco y el rojo vienen del escudo del país, un águila blanca sobre un escudo rojo. La bandera bicolor se adopta en 1919, poco después de recuperar la independencia. Desde 2004, el 2 de mayo es el Día de la Bandera polaca.",
+    "astuce": "Blanco arriba y rojo abajo es Polonia; al revés, Indonesia o Mónaco."
+  },
+  {
+    "id": "57505920-3937-404b-92a5-fdeec7414dbc",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Egipto",
+    "choix": [
+      "Egipto",
+      "Irak",
+      "Sudán",
+      "Siria"
+    ],
+    "notesParChoix": null,
+    "explication": "Adoptada en 1984, la bandera de Egipto alinea tres franjas horizontales que suelen leerse así: rojo por la época anterior a la revolución de 1952, blanco por esa revolución, hecha sin derramamiento de sangre, y negro por el fin de la opresión. El águila dorada del centro la distingue de sus primas: Irak escribe en las mismas franjas «Allahu akbar» en verde, Yemen las deja lisas y Sudán añade un triángulo verde junto al asta.",
+    "astuce": "El águila dorada del centro es la de Saladino, sultán de Egipto en tiempos de las cruzadas."
+  },
+  {
+    "id": "46958804-e164-4455-b973-a19ee066d14c",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Ucrania",
+    "choix": [
+      "Ucrania",
+      "Albania",
+      "Polonia",
+      "Suiza"
+    ],
+    "notesParChoix": {
+      "Albania": "La bandera de Albania: un águila negra bicéfala sobre fondo rojo.",
+      "Polonia": "La bandera de Polonia: blanca arriba, roja abajo.",
+      "Suiza": "La bandera de Suiza: una cruz blanca sobre fondo rojo, cuadrada."
+    },
+    "explication": "Estos colores ondearon en el ayuntamiento de Lemberg, la actual Leópolis, en 1848. La bandera la adoptó en 1918 la República Popular Ucraniana y de nuevo tras la disolución de la URSS.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Ukraine ; https://en.wikipedia.org/wiki/Flag_of_Ukraine",
+    "astuce": "Dos franjas, azul arriba y amarillo abajo: el cielo sobre los trigales. Ucrania."
+  },
+  {
+    "id": "5d9444de-cc83-4e4b-9e47-aa4f2b4786b3",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Bélgica",
+    "choix": [
+      "Bélgica",
+      "Alemania",
+      "Francia",
+      "Italia"
+    ],
+    "notesParChoix": {
+      "Alemania": "Negro, rojo y oro, en franjas horizontales.",
+      "Francia": "Azul, blanco y rojo, en franjas verticales.",
+      "Italia": "Verde, blanco y rojo, en franjas verticales."
+    },
+    "explication": "Son los colores del antiguo ducado de Brabante. En 1830, los insurrectos los enarbolaban en franjas horizontales; la bandera oficial de 1831 los pone en vertical.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Belgique ; https://en.wikipedia.org/wiki/Flag_of_Belgium",
+    "astuce": "Negro, amarillo y rojo en vertical: Bélgica. Alemania tiene los mismos colores, acostados."
+  },
+  {
+    "id": "5f2c6659-5250-4a4b-a375-a74c8705d795",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Grecia",
+    "choix": [
+      "Grecia",
+      "Argentina",
+      "Israel",
+      "Suiza"
+    ],
+    "notesParChoix": {
+      "Argentina": "Celeste, blanca y celeste, con el Sol de Mayo.",
+      "Israel": "Blanca, con dos franjas azules y la estrella de David.",
+      "Suiza": "Una cruz blanca sobre un cuadrado rojo."
+    },
+    "explication": "Durante mucho tiempo pabellón de la marina, este diseño solo es la única bandera nacional desde 1978. La cruz blanca del cantón simboliza la fe cristiana.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Grèce ; https://en.wikipedia.org/wiki/Flag_of_Greece",
+    "astuce": "Nueve franjas por las nueve sílabas de «Eleftheria i thanatos», y una cruz: Grecia."
+  },
+  {
+    "id": "c8c54e27-edc2-4d69-bd80-764f48ab20fe",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Chile",
+    "choix": [
+      "Chile",
+      "Malasia",
+      "Uruguay",
+      "Estados Unidos"
+    ],
+    "notesParChoix": {
+      "Malasia": "Catorce franjas rojas y blancas, media luna y estrella amarillas sobre cantón azul.",
+      "Uruguay": "Nueve franjas blancas y azules, con el Sol de Mayo en el cantón.",
+      "Estados Unidos": "Cincuenta estrellas y trece franjas rojas y blancas."
+    },
+    "explication": "Apodada «la estrella solitaria», se adopta en 1817. En el azul se leen el cielo y el Pacífico, en el blanco la nieve de los Andes, en el rojo la sangre derramada por la independencia.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Chili ; https://en.wikipedia.org/wiki/Flag_of_Chile",
+    "astuce": "Estrella blanca sobre azul, franjas blanca y roja: Chile. En Texas, el azul llega hasta abajo."
+  },
+  {
+    "id": "8b342138-6ddc-4298-9cde-b06276046080",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Albania",
+    "choix": [
+      "Albania",
+      "Bélgica",
+      "Suiza",
+      "Ucrania"
+    ],
+    "notesParChoix": {
+      "Bélgica": "Negro, amarillo y rojo, en franjas verticales.",
+      "Suiza": "Una cruz blanca sobre un cuadrado rojo.",
+      "Ucrania": "Dos franjas horizontales, azul sobre amarillo."
+    },
+    "explication": "El águila bicéfala viene del sello de Skanderbeg, que encabezó en el siglo XV la revuelta contra los otomanos. Esta bandera se izó en Vlora el 28 de noviembre de 1912, día en que se proclamó la independencia.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Albanie ; https://en.wikipedia.org/wiki/Flag_of_Albania",
+    "astuce": "Fondo rojo y águila negra bicéfala en el centro: Albania, el país de las águilas."
+  },
+  {
+    "id": "2d6ba16a-882a-4336-b1da-3991f8c18925",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Irán",
+    "choix": [
+      "Irán",
+      "Irak",
+      "Jordania",
+      "Siria"
+    ],
+    "notesParChoix": {
+      "Irak": "Roja, blanca y negra, con «Allahu akbar» escrito en verde en el centro.",
+      "Jordania": "Negra, blanca y verde, con triángulo rojo y estrella blanca de siete puntas.",
+      "Siria": "Tres franjas horizontales y estrellas en el centro, sin caligrafía."
+    },
+    "explication": "Adoptada en julio de 1980, tras la revolución islámica, sustituye a la bandera imperial, que llevaba en el centro un león y un sol.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Iran ; https://en.wikipedia.org/wiki/Flag_of_Iran",
+    "astuce": "Verde, blanca y roja, emblema rojo y «Allahu akbar» 22 veces a lo largo de las franjas: Irán."
+  },
+  {
+    "id": "66f4143e-c352-46fb-907f-23ff75225fbc",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Argelia",
+    "choix": [
+      "Argelia",
+      "Azerbaiyán",
+      "Pakistán",
+      "Turquía"
+    ],
+    "notesParChoix": {
+      "Azerbaiyán": "Azul, roja y verde en horizontal, media luna y estrella de ocho puntas blancas.",
+      "Pakistán": "Campo verde, franja blanca junto al asta, media luna y estrella blancas.",
+      "Turquía": "Media luna y estrella blancas sobre fondo rojo."
+    },
+    "explication": "El verde, como la media luna y la estrella, remite al islam. Antes de ser la de la Argelia independiente en 1962, fue la bandera del gobierno provisional durante la guerra.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l'Algérie ; https://en.wikipedia.org/wiki/Flag_of_Algeria",
+    "astuce": "Verde y blanca en vertical, media luna y estrella rojas a caballo entre ambas: Argelia."
+  }
+]

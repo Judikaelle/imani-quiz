@@ -16,7 +16,7 @@
 const MARQUEURS = [
   // La parenthèse ou le tiret qui l'introduisent sont avalés avec elle : les
   // laisser derrière refermait un texte sur un « ( » solitaire.
-  /\s*[([]?\s*[—–-]?\s*sources?\s*:[\s\S]*$/i,
+  /\s*[([]?\s*[—–-]?\s*(?:sources?|fuentes?)\s*:[\s\S]*$/i,
   /\s*\bd'après\s+wikip[ée]dia\b[\s\S]*$/i,
 ];
 

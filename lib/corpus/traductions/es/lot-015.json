@@ -1,0 +1,813 @@
+[
+  {
+    "id": "8f6f177a-2f7b-4472-98dc-16b7f543c4e3",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, autor del cartel «Moulin Rouge – La Goulue» (1891), sigue siendo célebre por sus escenas de cabaré de Montmartre?",
+    "reponse": "Henri de Toulouse-Lautrec",
+    "choix": [
+      "Henri de Toulouse-Lautrec",
+      "Edgar Degas",
+      "Théophile Steinlen",
+      "Jules Chéret"
+    ],
+    "notesParChoix": {
+      "Edgar Degas": "Pintor impresionista también fascinado por el espectáculo, pero sin estos carteles.",
+      "Théophile Steinlen": "Cartelista suizo-francés contemporáneo, célebre por el Chat Noir.",
+      "Jules Chéret": "Cartelista francés, pionero del cartel publicitario en color; «La Goulue» de 1891 no es suyo."
+    },
+    "explication": "Henri de Toulouse-Lautrec (1864-1901) padecía una enfermedad genética de los huesos (quizá una picnodisostosis, diagnóstico hecho a posteriori) y sus piernas dejaron de crecer tras dos fracturas. Su cartel «Moulin Rouge – La Goulue» es de 1891.\n\nFuente: https://fr.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec",
+    "astuce": "La GOUlue rima con TOUlouse: es Toulouse-Lautrec quien la puso en cartel."
+  },
+  {
+    "id": "016eced8-c472-4cc4-9fad-0ad6f61b767a",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, líder del movimiento impresionista, es autor de la serie de los «Nenúfares» pintada en su jardín de Giverny?",
+    "reponse": "Claude Monet",
+    "choix": [
+      "Claude Monet",
+      "Pierre-Auguste Renoir",
+      "Edgar Degas",
+      "Camille Pissarro"
+    ],
+    "notesParChoix": null,
+    "explication": "Además, el término «impresionismo» viene de un crítico burlón que comentaba su cuadro «Impresión, sol naciente» (1872).\n\nFuente: https://fr.wikipedia.org/wiki/Claude_Monet",
+    "astuce": "MONet y sus MONtones de nenúfares: los de su estanque de Giverny."
+  },
+  {
+    "id": "6a65301e-2d84-406e-88eb-b6887e92e803",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, creador del género de las «fiestas galantes», es autor de la «Peregrinación a la isla de Citera»?",
+    "reponse": "Antoine Watteau",
+    "choix": [
+      "Antoine Watteau",
+      "Jean-Honoré Fragonard",
+      "François Boucher",
+      "Nicolas Lancret"
+    ],
+    "notesParChoix": {
+      "Jean-Honoré Fragonard": "Pintor rococó posterior, autor de El columpio.",
+      "François Boucher": "Pintor rococó protegido de Madame de Pompadour, de estilo más sensual.",
+      "Nicolas Lancret": "También pintor de fiestas galantes, pero a la estela de Watteau, su mayor, y menos célebre."
+    },
+    "explication": "Antoine Watteau (1684-1721) es el creador del género de las fiestas galantes; la Peregrinación a la isla de Citera (1717) fue su obra de ingreso en la Academia.\n\nFuente: https://fr.wikipedia.org/wiki/Antoine_Watteau",
+    "astuce": "La Citera de WATTEAU: parejas a punto de embarcar hacia la isla del amor."
+  },
+  {
+    "id": "722c9e96-3b51-40c6-a974-018a4d06b9cc",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, que pasó casi toda su carrera en Roma, pintó «Los pastores de Arcadia»?",
+    "reponse": "Nicolas Poussin",
+    "choix": [
+      "Nicolas Poussin",
+      "Claude Lorrain",
+      "Georges de La Tour",
+      "Charles Le Brun"
+    ],
+    "notesParChoix": {
+      "Claude Lorrain": "Pintor francés contemporáneo, también afincado en Roma, pero paisajista.",
+      "Georges de La Tour": "Pintor francés que se quedó en Lorena, conocido por sus escenas nocturnas a la luz de una vela.",
+      "Charles Le Brun": "Pintor oficial de Luis XIV, decorador del palacio de Versalles."
+    },
+    "explication": "Nicolas Poussin (1594-1665), figura mayor del clasicismo francés, vivió sobre todo en Roma. Los pastores de Arcadia (hacia 1638) se conserva en el Louvre.\n\nFuente: https://fr.wikipedia.org/wiki/Nicolas_Poussin",
+    "astuce": "En francés, POUSSIN es «pollito»: unos pastores pintados por un pollito."
+  },
+  {
+    "id": "8d013d97-e3a4-4026-bcc7-fccfd7b9ed5f",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor neerlandés del Siglo de Oro es famoso por sus autorretratos y su uso dramático de la luz, como en «La lección de anatomía del doctor Tulp»?",
+    "reponse": "Rembrandt",
+    "choix": [
+      "Rembrandt",
+      "Johannes Vermeer",
+      "Frans Hals",
+      "Jan Steen"
+    ],
+    "notesParChoix": {
+      "Johannes Vermeer": "La «Esfinge de Delft» dejó una obra escasa, unos cuarenta y cinco cuadros como mucho, sobre todo escenas de género.",
+      "Frans Hals": "Retratista de Haarlem, el otro gran maestro del Siglo de Oro con Rembrandt y Vermeer.",
+      "Jan Steen": "Pintor de género de Leiden, conocido por el humor de sus escenas cotidianas."
+    },
+    "explication": "Rembrandt pintó más autorretratos que ningún otro gran artista de su época, documentando su propio envejecimiento durante casi cuarenta años, de la prosperidad a la ruina económica.\n\nFuente: https://fr.wikipedia.org/wiki/Rembrandt",
+    "astuce": "En REMBRANDT está brand, «incendio» en neerlandés: su luz estalla desde la sombra."
+  },
+  {
+    "id": "513a1ad5-71ae-42ac-beca-de06f4b6ea46",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor impresionista es conocido por «El baile del Moulin de la Galette» y sus escenas alegres y coloridas de la vida parisina?",
+    "reponse": "Pierre-Auguste Renoir",
+    "choix": [
+      "Pierre-Auguste Renoir",
+      "Claude Monet",
+      "Édouard Manet",
+      "Alfred Sisley"
+    ],
+    "notesParChoix": {
+      "Claude Monet": "Figura mayor del impresionismo, pintor de «Impresión, sol naciente» y los «Nenúfares»: paisajes y jardines más que bailes.",
+      "Édouard Manet": "También pintor de la vida parisina, con «Un bar del Folies-Bergère» (1881-1882), pero «El baile del Moulin de la Galette» es de Renoir.",
+      "Alfred Sisley": "Nacido en París de padres ingleses y británico toda su vida, pintaba sobre todo paisajes del Sena y el Loing, no bailes de Montmartre."
+    },
+    "explication": "Pintado en 1876 en Montmartre, «El baile del Moulin de la Galette» se conserva en el museo de Orsay. Renoir siguió pintando hasta el final pese a una artritis que le deformaba las manos.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre-Auguste_Renoir",
+    "astuce": "Aunque esconde NOIR («negro» en francés), ReNOIR pinta escenas alegres y de color."
+  },
+  {
+    "id": "b7480c01-3bd9-4231-9a8d-20051f55c996",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor italiano del Renacimiento es autor de «El nacimiento de Venus», con la diosa surgiendo de una concha?",
+    "reponse": "Sandro Botticelli",
+    "choix": [
+      "Sandro Botticelli",
+      "Leonardo da Vinci",
+      "Rafael",
+      "Tiziano"
+    ],
+    "notesParChoix": {
+      "Leonardo da Vinci": "El autor de «La Gioconda», no de esta Venus.",
+      "Rafael": "El autor del fresco «La escuela de Atenas», en el Vaticano.",
+      "Tiziano": "El autor de la «Venus de Urbino» (1538), una Venus recostada, también en los Uffizi."
+    },
+    "explication": "Pintada hacia 1485, muy probablemente para un miembro de la familia Médici, es una de las primeras obras del Renacimiento en representar un gran desnudo femenino en un tema mitológico y no religioso.\n\nFuente: https://fr.wikipedia.org/wiki/La_Naissance_de_V%C3%A9nus_(Botticelli)",
+    "astuce": "Venus sale del agua desnuda, sin BOTas siquiera: es BOTticelli."
+  },
+  {
+    "id": "2223391f-5745-4676-aa9b-471a17eea201",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor italiano del Renacimiento, activo en la corte de los Gonzaga de Mantua, es autor de «La cámara de los esposos» y de «Cristo muerto» visto en escorzo desde los pies?",
+    "reponse": "Andrea Mantegna",
+    "choix": [
+      "Andrea Mantegna",
+      "Piero della Francesca",
+      "Paolo Uccello",
+      "Giotto"
+    ],
+    "notesParChoix": {
+      "Piero della Francesca": "Pintor de Urbino y Sansepolcro, no activo en la corte de los Gonzaga.",
+      "Paolo Uccello": "Pintor florentino, autor de La batalla de San Romano, no de La cámara de los esposos.",
+      "Giotto": "Pintor del siglo XIV, un siglo anterior a Mantegna."
+    },
+    "explication": "Andrea Mantegna (h. 1431-1506) pintó La cámara de los esposos (1465-1474) en el Castello San Giorgio de Mantua y es famoso por su audaz uso del escorzo en Cristo muerto.\n\nFuente: https://fr.wikipedia.org/wiki/Andrea_Mantegna",
+    "astuce": "MANTegna en MANTua: el nombre del pintor empieza como el de la ciudad de los Gonzaga."
+  },
+  {
+    "id": "155328fd-fbc8-45d3-ba82-4c01d832dc07",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor italiano del Renacimiento, citado a menudo junto a Leonardo da Vinci y Miguel Ángel, es autor del fresco «La escuela de Atenas»?",
+    "reponse": "Rafael",
+    "choix": [
+      "Rafael",
+      "Tiziano",
+      "Botticelli",
+      "Caravaggio"
+    ],
+    "notesParChoix": null,
+    "explication": "El fresco, pintado en el Vaticano, reúne a muchos filósofos de la Antigüedad, con Platón y Aristóteles en el centro de la composición.\n\nFuente: https://fr.wikipedia.org/wiki/Rapha%C3%ABl_(peintre)",
+    "astuce": "En las Tortugas Ninja, Leonardo y Michelangelo tienen por hermano a Rafael."
+  },
+  {
+    "id": "38a52513-b35b-4932-b2c2-22decddee853",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor italiano del siglo XIV, precursor del Renacimiento por romper con la abstracción bizantina, pintó los frescos de la capilla de los Scrovegni en Padua?",
+    "reponse": "Giotto",
+    "choix": [
+      "Giotto",
+      "Cimabue",
+      "Fra Angelico",
+      "Duccio di Buoninsegna"
+    ],
+    "notesParChoix": {
+      "Cimabue": "Pintor florentino, supuesto maestro de Giotto, todavía cercano al estilo bizantino.",
+      "Fra Angelico": "Pintor dominico posterior (siglo XV), no de la capilla de los Scrovegni.",
+      "Duccio di Buoninsegna": "Pintor sienés contemporáneo, no autor de estos frescos."
+    },
+    "explication": "Giotto di Bondone (h. 1267-1337) pintó los frescos de la capilla de los Scrovegni en Padua hacia 1303-1305, rompiendo con el arte bizantino por su naturalismo.\n\nFuente: https://fr.wikipedia.org/wiki/Giotto_di_Bondone",
+    "astuce": "En Padua, Giotto pinta la estrella de Belén como un cometa: la sonda al Halley lleva su nombre."
+  },
+  {
+    "id": "02983e4e-9927-42ff-a459-375b84da9ef0",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor italiano de comienzos del siglo XVII es famoso por su uso dramático del claroscuro, técnica que marcaría profundamente la pintura barroca?",
+    "reponse": "Caravaggio",
+    "choix": [
+      "Caravaggio",
+      "Tiziano",
+      "Rafael",
+      "Tintoretto"
+    ],
+    "notesParChoix": null,
+    "explication": "Su claroscuro llevado al tenebrismo y su naturalismo a veces brutal revolucionaron la pintura del siglo XVII e influyeron en muchos pintores: es el caravaggismo. Su vida fue turbulenta: en 1606 hirió de muerte a un adversario en un duelo y tuvo que irse de Roma.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Caravage",
+    "astuce": "CARAvaggio: su claroscuro hace surgir las CARAs de las tinieblas."
+  },
+  {
+    "id": "b30cf88f-cb35-4031-87c3-dc292f42f6fb",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor italiano, fraile dominico, pintó «La Anunciación» y los frescos del convento de San Marcos de Florencia?",
+    "reponse": "Fra Angelico",
+    "choix": [
+      "Fra Angelico",
+      "Piero della Francesca",
+      "Giotto",
+      "Andrea Mantegna"
+    ],
+    "notesParChoix": {
+      "Piero della Francesca": "Pintor contemporáneo, pero seglar, autor de La flagelación de Cristo.",
+      "Giotto": "Pintor florentino anterior (siglo XIV), autor de los frescos de la capilla de los Scrovegni.",
+      "Andrea Mantegna": "Pintor de Mantua, no un fraile, autor de La cámara de los esposos."
+    },
+    "explication": "Fra Angelico (h. 1395-1455), fraile dominico, pintó La Anunciación hacia 1430 y los frescos del convento de San Marcos en Florencia entre 1440 y 1445.\n\nFuente: https://fr.wikipedia.org/wiki/Fra_Angelico",
+    "astuce": "FRA Angelico lleva el hábito en el nombre: «fra» es «fray» en italiano."
+  },
+  {
+    "id": "dd7b4b87-53c5-4246-b996-c67640672dfa",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor nacido en la actual Bielorrusia, en una familia judía jasídica, pintó en 1964 el techo de la Ópera Garnier de París?",
+    "reponse": "Marc Chagall",
+    "choix": [
+      "Marc Chagall",
+      "Vasili Kandinsky",
+      "Chaïm Soutine",
+      "Mijaíl Lariónov"
+    ],
+    "notesParChoix": {
+      "Vasili Kandinsky": "Nacido en Moscú y muerto en 1944, mucho antes de este techo.",
+      "Chaïm Soutine": "También nacido en la actual Bielorrusia, pero muerto en 1943, mucho antes de este techo.",
+      "Mijaíl Lariónov": "Nacido en Tiráspol, en la actual Moldavia, y no en Bielorrusia."
+    },
+    "explication": "Por encargo del ministro André Malraux, Chagall rinde homenaje a catorce grandes compositores de ópera y ballet; su decorado, pegado sobre una estructura desmontable, cubre sin destruirlo el techo original de Jules-Eugène Lenepveu.\n\nFuente: https://fr.wikipedia.org/wiki/Op%C3%A9ra_Garnier",
+    "astuce": "En Chagall, las figuras flotan sobre las ciudades: su sitio estaba en el techo."
+  },
+  {
+    "id": "9991e9f7-fea7-4742-9244-63976a30bc7d",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor neerlandés del siglo XVII pintó «La joven de la perla»?",
+    "reponse": "Johannes Vermeer",
+    "choix": [
+      "Johannes Vermeer",
+      "Rembrandt",
+      "Frans Hals",
+      "Pieter de Hooch"
+    ],
+    "notesParChoix": {
+      "Rembrandt": "También pintor del Siglo de Oro neerlandés, pero no autor de este cuadro.",
+      "Frans Hals": "Pintor barroco del Siglo de Oro, nacido en Amberes y afincado en Haarlem.",
+      "Pieter de Hooch": "Maestro de la escena de género, activo en Delft en la época de Vermeer, de estilo cercano."
+    },
+    "explication": "Apodada la «Gioconda del Norte», esta obra no representa a una persona identificada, sino a una figura imaginaria, llamada «tronie» en la pintura neerlandesa de la época.\n\nFuente: https://fr.wikipedia.org/wiki/La_Jeune_Fille_%C3%A0_la_perle",
+    "astuce": "VerMEER: en alemán, Meer es «mar», donde se pescan las perlas."
+  },
+  {
+    "id": "082b1cc6-7ab3-4e6b-ac8d-35fc7c9a9ae7",
+    "statut": "traduite",
+    "enonce": "¿Qué paisajista británico, precursor del impresionismo, es autor de «El carro de heno», expuesto en el Salón de París en 1824?",
+    "reponse": "John Constable",
+    "choix": [
+      "John Constable",
+      "William Turner",
+      "Thomas Gainsborough",
+      "Richard Parkes Bonington"
+    ],
+    "notesParChoix": {
+      "William Turner": "Otro pintor británico precursor del impresionismo, pero otra obra.",
+      "Thomas Gainsborough": "Pintor británico anterior, retratista y paisajista del siglo XVIII.",
+      "Richard Parkes Bonington": "Pintor británico contemporáneo de Constable, menos célebre."
+    },
+    "explication": "John Constable (1776-1837) pintó El carro de heno en 1821; su exposición en el Salón de París de 1824 influyó mucho en la pintura francesa.\n\nFuente: https://fr.wikipedia.org/wiki/John_Constable",
+    "astuce": "TURNER agita las tormentas; ConSTABLE pinta una campiña inglesa muy ESTABLE."
+  },
+  {
+    "id": "f7877030-5d20-49b8-b60e-61d142caeda4",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor, principal continuador de Seurat, publicó en 1899 el ensayo «De Eugène Delacroix al neoimpresionismo»?",
+    "reponse": "Paul Signac",
+    "choix": [
+      "Paul Signac",
+      "Paul Gauguin",
+      "Paul Cézanne",
+      "Paul Sérusier"
+    ],
+    "notesParChoix": null,
+    "explication": "Signac presenta allí a los neoimpresionistas como herederos de Delacroix, «padre de los coloristas», a través de los impresionistas. Después presidió la Sociedad de Artistas Independientes, de 1908 hasta su muerte en 1935.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Signac",
+    "astuce": "El manifiesto del neoimpresionismo lleva el SIGNo de SIGNac."
+  },
+  {
+    "id": "4dff9201-2414-48f1-9171-b5296fd7f9a3",
+    "statut": "traduite",
+    "enonce": "¿Qué fotógrafo estadounidense, coautor del «sistema de zonas» para controlar la exposición, es famoso por sus fotos en blanco y negro del parque de Yosemite?",
+    "reponse": "Ansel Adams",
+    "choix": [
+      "Ansel Adams",
+      "Edward Weston",
+      "Paul Strand",
+      "Walker Evans"
+    ],
+    "notesParChoix": {
+      "Edward Weston": "Fotógrafo estadounidense contemporáneo, de bodegones y desnudos, no del sistema de zonas.",
+      "Paul Strand": "Fotógrafo estadounidense precursor del modernismo fotográfico, de otra especialidad.",
+      "Walker Evans": "Fotógrafo estadounidense contemporáneo, de documental social, no de estos paisajes de Yosemite."
+    },
+    "explication": "Ansel Adams (1902-1984), fotógrafo de los paisajes del Oeste estadounidense, en especial Yosemite, desarrolló con Fred Archer el «sistema de zonas» de control de la exposición, que escalona los tonos del negro puro (zona 0) al blanco puro (zona 10).\n\nFuente: https://fr.wikipedia.org/wiki/Ansel_Adams",
+    "astuce": "El sistema de zonas tiene tres A: Ansel Adams, que lo creó con Fred Archer."
+  },
+  {
+    "id": "e13b2cb3-fb15-4e19-a232-1a4e4a50ba67",
+    "statut": "traduite",
+    "enonce": "¿Qué fotógrafo francés es célebre por su foto «El beso del Hôtel de Ville», tomada en París en 1950?",
+    "reponse": "Robert Doisneau",
+    "choix": [
+      "Robert Doisneau",
+      "Henri Cartier-Bresson",
+      "Brassaï",
+      "Willy Ronis"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta foto, que durante mucho tiempo se creyó espontánea, la habían posado dos estudiantes de teatro, pagados con 500 francos para repetir su beso: Doisneau no lo reconoció hasta 1992-1993, en los juicios que provocó.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Baiser_de_l%27h%C3%B4tel_de_ville",
+    "astuce": "DOisneau y sus DOs actores: el beso tan «espontáneo» estaba posado."
+  },
+  {
+    "id": "6752ddec-11b2-4bf9-833d-419535bece5b",
+    "statut": "traduite",
+    "enonce": "¿Qué fotógrafo, activo en el dadaísmo y luego en el surrealismo de París, perfeccionó la técnica del fotograma, una imagen obtenida sin cámara?",
+    "reponse": "Man Ray",
+    "choix": [
+      "Man Ray",
+      "Brassaï",
+      "André Kertész",
+      "László Moholy-Nagy"
+    ],
+    "notesParChoix": {
+      "Brassaï": "Fotógrafo húngaro nacionalizado francés, «el ojo de París» según Henry Miller, célebre por «París de noche» (1932).",
+      "André Kertész": "Fotógrafo húngaro afincado en París de 1925 a 1936, cercano a los surrealistas sin pertenecer a ningún movimiento; conocido por sus «Distorsiones» (1933).",
+      "László Moholy-Nagy": "Artista húngaro, profesor en la Bauhaus de 1923 a 1928: también hacía fotogramas, pero lejos del surrealismo parisino."
+    },
+    "explication": "Man Ray (1890-1976) hizo tan suyo el fotograma que sus copias acabaron llevando su nombre; con Lee Miller redescubrió además la solarización.\n\nFuente: https://fr.wikipedia.org/wiki/Man_Ray",
+    "astuce": "Un fotograma firmado por Man RAY es un RAYograma."
+  },
+  {
+    "id": "be0babec-0586-4972-bec0-bd58625a9ad3",
+    "statut": "traduite",
+    "enonce": "¿Qué rey mandó construir la Santa Capilla de París, consagrada en 1248, para guardar la corona de espinas?",
+    "reponse": "San Luis",
+    "choix": [
+      "San Luis",
+      "Felipe Augusto",
+      "Felipe el Hermoso",
+      "Luis XI"
+    ],
+    "notesParChoix": null,
+    "explication": "Luis IX adquirió la corona de espinas en 1239 a Balduino II, emperador latino de Constantinopla; la capilla, levantada en menos de siete años, fue consagrada el 26 de abril de 1248.\n\nFuente: https://fr.wikipedia.org/wiki/Sainte-Chapelle",
+    "astuce": "La SANTA Capilla la quiso un rey SANTO: San Luis."
+  },
+  {
+    "id": "203b26fa-f64d-4d69-816a-9c5ecf706bb3",
+    "statut": "traduite",
+    "enonce": "¿Qué escultor italiano del Renacimiento, precursor de Miguel Ángel, es conocido por su «David» de bronce, uno de los primeros desnudos exentos desde la Antigüedad?",
+    "reponse": "Donatello",
+    "choix": [
+      "Donatello",
+      "Verrocchio",
+      "Ghiberti",
+      "Brunelleschi"
+    ],
+    "notesParChoix": {
+      "Verrocchio": "Su David de bronce (hacia 1472-1475), inspirado en el de Donatello, va vestido de joven paje: no es un desnudo.",
+      "Ghiberti": "Orfebre y escultor, conocido sobre todo por las puertas de bronce del baptisterio de Florencia, entre ellas la Puerta del Paraíso (1425-1452).",
+      "Brunelleschi": "Amigo de Donatello, es sobre todo el arquitecto de la cúpula de la catedral de Florencia."
+    },
+    "explication": "Su estatua, hecha más de medio siglo antes que la de Miguel Ángel, representa al héroe bíblico justo después de la victoria.\n\nFuente: https://fr.wikipedia.org/wiki/Donatello",
+    "astuce": "Donatello y Michelangelo, dos tortugas ninja y dos David: el de Donatello es el primero."
+  },
+  {
+    "id": "7a68542b-fe95-4651-a77c-241d348d5ef8",
+    "statut": "traduite",
+    "enonce": "¿Qué escultor, precursor de la abstracción en escultura, es autor de las múltiples versiones de «El pájaro en el espacio»?",
+    "reponse": "Constantin Brâncuși",
+    "choix": [
+      "Constantin Brâncuși",
+      "Alberto Giacometti",
+      "Auguste Rodin",
+      "Ossip Zadkine"
+    ],
+    "notesParChoix": {
+      "Alberto Giacometti": "Escultor suizo de figuras filiformes, no autor de El pájaro en el espacio.",
+      "Auguste Rodin": "Escultor francés (1840-1917), padre de la escultura moderna pero siempre figurativo; Brâncuși solo pasó un mes en su taller, en 1907.",
+      "Ossip Zadkine": "Escultor francés nacido en Vítebsk, en el Imperio ruso, maestro de la escultura cubista, no de estos pájaros depurados."
+    },
+    "explication": "Constantin Brâncuși (1876-1957), escultor rumano nacionalizado francés en 1952, hizo dieciséis versiones de «El pájaro en el espacio» desde 1923, siete en mármol y nueve en bronce; una de ellas protagonizó un célebre pleito aduanero en Estados Unidos, que ganó en 1928.\n\nFuente: https://fr.wikipedia.org/wiki/Oiseau_dans_l%27espace",
+    "astuce": "El pájaro de BRANCUSI parece echar a volar de un BRINCO."
+  },
+  {
+    "id": "3a81593a-ab28-4b93-8c89-63625ad937a8",
+    "statut": "traduite",
+    "enonce": "¿Qué estilo musical, nacido en Nueva Orleans a comienzos del siglo XX, mezcla influencias africanas y europeas en torno a la improvisación?",
+    "reponse": "El jazz",
+    "choix": [
+      "El jazz",
+      "El blues",
+      "El rock",
+      "El góspel"
+    ],
+    "notesParChoix": {
+      "El blues": "Surgido en el siglo XIX en el Sur rural de Estados Unidos, sobre todo en el delta del Misisipi: alimentó al jazz, pero no nació en Nueva Orleans.",
+      "El rock": "Surgido en Estados Unidos en los años cincuenta, mucho después del jazz, del que toma algunos elementos.",
+      "El góspel": "Canto cristiano de las iglesias afroamericanas, heredero de los espirituales negros: música religiosa, no un estilo de las orquestas de Nueva Orleans."
+    },
+    "explication": "El jazz nació en Nueva Orleans de la música de los esclavos afroamericanos y la europea, se transformó a lo largo del siglo en muchas corrientes (swing, bebop, free jazz) y se extendió por todo el mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Jazz",
+    "astuce": "Se dice «jazz Nueva Orleans»: el primer estilo de jazz lleva el nombre de su ciudad natal."
+  },
+  {
+    "id": "0f92ae25-13f3-4e76-b2ee-f1a543a0ecdd",
+    "statut": "traduite",
+    "enonce": "¿Qué cuadro de Paul Sérusier (1888), pintado bajo la dirección de Gauguin, contribuyó al nacimiento del movimiento de los nabis?",
+    "reponse": "El talismán",
+    "choix": [
+      "El talismán",
+      "La visión después del sermón",
+      "El Cristo amarillo",
+      "¿De dónde venimos? ¿Quiénes somos? ¿Adónde vamos?"
+    ],
+    "notesParChoix": null,
+    "explication": "Pintado en octubre de 1888 en Pont-Aven, en el Bois d'Amour, este pequeño paisaje sobre madera lleva al dorso la inscripción «bajo la dirección de Gauguin». Llevado a París, se convirtió en el manifiesto de los nabis, que lo bautizaron El talismán. Los otros tres cuadros son del propio Gauguin.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Talisman,_l%27Aven_au_Bois_d%27Amour",
+    "astuce": "Los nabis, «profetas» en hebreo, guardaban esta tablilla como objeto sagrado: un talismán."
+  },
+  {
+    "id": "67ecdd41-72cb-4a9a-a58b-6b4feda47995",
+    "statut": "traduite",
+    "enonce": "¿Qué término designa la aparente facilidad que se atribuye a Rafael en sus composiciones más complejas?",
+    "reponse": "La sprezzatura",
+    "choix": [
+      "La sprezzatura",
+      "La terribilità",
+      "El non finito",
+      "El componimento inculto"
+    ],
+    "notesParChoix": {
+      "La terribilità": "La fuerza grandiosa y terrible que sus contemporáneos atribuían a Miguel Ángel, la del David o el Moisés.",
+      "El non finito": "La estética de lo inacabado, la de las esculturas de Miguel Ángel y luego de Rodin.",
+      "El componimento inculto": "La «composición inculta» de Leonardo da Vinci: abocetar repasando sin cesar los trazos."
+    },
+    "explication": "La palabra viene de El cortesano (1528) de Baldassare Castiglione, amigo de Rafael: una «cierta despreocupación que esconde el artificio» y hace parecer fácil lo más difícil.\n\nFuente: https://fr.wikipedia.org/wiki/Sprezzatura",
+    "astuce": "SPREZZATURA, de sprezzare, «despreciar»: se desprecia el esfuerzo, como si todo saliera solo."
+  },
+  {
+    "id": "b557960f-48a7-4d05-abf2-198472e4fcbe",
+    "statut": "traduite",
+    "enonce": "¿Qué término italiano designa el carácter grandioso e imponente del arte de Miguel Ángel?",
+    "reponse": "La terribilità",
+    "choix": [
+      "La terribilità",
+      "La sprezzatura",
+      "La maniera",
+      "El sfumato"
+    ],
+    "notesParChoix": {
+      "La sprezzatura": "Despreocupación que esconde el esfuerzo, virtud del cortesano según Castiglione en «El cortesano» (1528).",
+      "La maniera": "La «manera», el toque propio de un artista; de «bella maniera» viene la palabra «manierismo».",
+      "El sfumato": "Técnica de contornos difuminados «como humo», teorizada por Leonardo da Vinci."
+    },
+    "explication": "En el siglo XVI, sus contemporáneos llamaban así a la fuerza de sus obras, sobre todo de sus estatuas de mirada airada, como el «David» o el «Moisés».\n\nFuente: https://fr.wikipedia.org/wiki/Terribilità",
+    "astuce": "TERRIBILità, como «terrible»: Julio II veía en Miguel Ángel un «uomo terribile»."
+  },
+  {
+    "id": "5d3bf6fe-bbcf-4325-bd1b-77af5936509d",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado de Leon Battista Alberti (1435) teoriza la perspectiva geométrica y compara el cuadro con una ventana abierta a la historia?",
+    "reponse": "De Pictura",
+    "choix": [
+      "De Pictura",
+      "De re aedificatoria",
+      "Le Vite",
+      "I Quattro Libri dell'Architettura"
+    ],
+    "notesParChoix": {
+      "De re aedificatoria": "Sí es un tratado de Alberti, pero dedicado a la arquitectura e impreso en 1485.",
+      "Le Vite": "Las Vidas de los mejores pintores de Giorgio Vasari (1550): biografías de artistas, no un tratado de perspectiva.",
+      "I Quattro Libri dell'Architettura": "Tratado de arquitectura de Andrea Palladio, publicado en Venecia en 1570."
+    },
+    "explication": "Escrito en latín en 1435 y en italiano (Della pittura) en 1436, De Pictura expone por primera vez las reglas de la perspectiva lineal. Alberti describe el cuadro como una ventana abierta por la que se mira la «historia» (istoria), es decir, la escena pintada.\n\nFuente: https://fr.wikipedia.org/wiki/De_pictura",
+    "astuce": "«Pictura» es «pintura» en latín: De Pictura es el tratado de Alberti sobre el arte de pintar."
+  },
+  {
+    "id": "47035e33-c9bf-4d47-8a39-94d838fcb37e",
+    "statut": "traduite",
+    "enonce": "¿Qué trompetista estadounidense, autor en 1959 del álbum «Kind of Blue», marcó varias grandes evoluciones del jazz a lo largo de su carrera?",
+    "reponse": "Miles Davis",
+    "choix": [
+      "Miles Davis",
+      "Louis Armstrong",
+      "Chet Baker",
+      "Freddie Hubbard"
+    ],
+    "notesParChoix": {
+      "Louis Armstrong": "Trompetista y cantante nacido en Nueva Orleans en 1901, pionero del jazz conocido por «What a Wonderful World»: «Kind of Blue» no es suyo.",
+      "Chet Baker": "Trompetista y cantante, figura del cool jazz de la costa Oeste en los años cincuenta; no toca en «Kind of Blue».",
+      "Freddie Hubbard": "Trompetista de hard bop surgido hacia 1960, que pasó por los Jazz Messengers de Art Blakey; no toca en «Kind of Blue»."
+    },
+    "explication": "Pasó, entre otros, por el bebop, el cool jazz, el jazz modal (el de «Kind of Blue», citado a menudo como el disco de jazz más vendido de la historia) y después el jazz fusión.\n\nFuente: https://fr.wikipedia.org/wiki/Miles_Davis",
+    "astuce": "MILES Davis, el hombre de los MIL giros del jazz."
+  },
+  {
+    "id": "204b572d-ef43-4680-baaa-25ad16bb0b0a",
+    "statut": "traduite",
+    "enonce": "¿Qué tipo de movimiento en contrapunto caracteriza a dos voces que se desplazan conservando la misma relación de intervalo entre sí?",
+    "reponse": "El movimiento paralelo",
+    "choix": [
+      "El movimiento paralelo",
+      "El movimiento oblicuo",
+      "El movimiento contrario",
+      "El movimiento conjunto"
+    ],
+    "notesParChoix": {
+      "El movimiento oblicuo": "Una voz permanece en la misma nota mientras la otra sube o baja.",
+      "El movimiento contrario": "Las dos voces van en sentido opuesto: una sube cuando la otra baja.",
+      "El movimiento conjunto": "Término de la melodía: una sola voz pasa a una nota vecina, sin decir nada de la relación entre dos voces."
+    },
+    "explication": "Dos voces en movimiento paralelo mantienen el mismo intervalo de una nota a otra. En principio, el contrapunto solo admite este paralelismo en terceras y sextas: en quintas u octavas las voces tienden a fundirse. Si van en el mismo sentido pero la distancia cambia, se habla de movimiento directo.\n\nFuente: https://fr.wikipedia.org/wiki/Conduite_des_voix",
+    "astuce": "Movimiento paralelo, como dos raíles: las voces avanzan sin que cambie la distancia."
+  },
+  {
+    "id": "cee53ac5-73ec-4a5b-ae6d-cee5435e9ac8",
+    "statut": "traduite",
+    "enonce": "¿Qué artista francoestadounidense es autora de las esculturas monumentales y coloridas llamadas «Nanas», y de la fuente Stravinsky de París?",
+    "reponse": "Niki de Saint Phalle",
+    "choix": [
+      "Niki de Saint Phalle",
+      "Louise Bourgeois",
+      "Louise Nevelson",
+      "Marisol Escobar"
+    ],
+    "notesParChoix": {
+      "Louise Bourgeois": "También escultora francoestadounidense, pero no autora de las Nanas.",
+      "Louise Nevelson": "Escultora estadounidense de ensamblajes monocromos en madera.",
+      "Marisol Escobar": "Escultora franco-venezolano-estadounidense del pop art, de ensamblajes de madera, yeso y ropa: no de las Nanas."
+    },
+    "explication": "Niki de Saint Phalle (1930-2002) creó las Nanas, monumentales esculturas femeninas de colores, y realizó con Jean Tinguely la fuente Stravinsky de París.\n\nFuente: https://fr.wikipedia.org/wiki/Niki_de_Saint_Phalle",
+    "astuce": "N de Nanas, N de Niki de Saint Phalle."
+  },
+  {
+    "id": "c617cd07-8a43-4b64-beb1-cc43786be37b",
+    "statut": "traduite",
+    "enonce": "¿Qué cadencia, que pasa del grado V al grado VI, produce una sensación «inestable» y suele servir para relanzar la frase musical?",
+    "reponse": "La cadencia rota",
+    "choix": [
+      "La cadencia rota",
+      "La cadencia plagal",
+      "La cadencia perfecta",
+      "La cadencia imperfecta"
+    ],
+    "notesParChoix": null,
+    "explication": "La dominante pide el grado I: al sustituirlo por el VI, la cadencia rota retrasa la conclusión, a veces solo un instante antes de una cadencia perfecta. Se llama cadencia evitada cuando trae una modulación.\n\nFuente: https://fr.wikipedia.org/wiki/Cadence_harmonique",
+    "astuce": "ROTA como una promesa: la dominante anuncia el grado I y se escapa al VI."
+  },
+  {
+    "id": "54921eb3-3e1f-4c3c-8fc7-74ab3fdd9345",
+    "statut": "traduite",
+    "enonce": "¿Qué cadencia, que encadena los acordes de los grados V y I, ambos en estado fundamental, marca la conclusión más fuerte de una frase musical?",
+    "reponse": "La cadencia perfecta",
+    "choix": [
+      "La cadencia perfecta",
+      "La cadencia imperfecta",
+      "La cadencia plagal",
+      "La semicadencia"
+    ],
+    "notesParChoix": {
+      "La cadencia imperfecta": "El mismo enlace V-I, pero con al menos un acorde invertido: un reposo más pasajero, comparado con el punto y coma.",
+      "La cadencia plagal": "El enlace IV-I, de la subdominante a la tónica: la conclusión solemne del «Amén», a menudo tras la última cadencia perfecta.",
+      "La semicadencia": "Frase suspendida en el acorde de dominante (V): un simple respiro, comparado con la coma."
+    },
+    "explication": "Comparada con el punto de una frase, la cadencia perfecta exige que los dos acordes estén en estado fundamental (sin invertir); si no, se habla de cadencia imperfecta.\n\nFuente: https://fr.wikipedia.org/wiki/Cadence_harmonique",
+    "astuce": "PERFECTA, del latín perfectus, «terminado»: V y I sin invertir, la frase ha terminado."
+  },
+  {
+    "id": "03c78e53-55fd-4bce-bc39-e8d510f58179",
+    "statut": "traduite",
+    "enonce": "¿Qué pintora estadounidense, afincada en Nuevo México, es famosa por sus primeros planos de flores casi abstractos y sus paisajes desérticos?",
+    "reponse": "Georgia O'Keeffe",
+    "choix": [
+      "Georgia O'Keeffe",
+      "Frida Kahlo",
+      "Louise Nevelson",
+      "Lee Krasner"
+    ],
+    "notesParChoix": {
+      "Frida Kahlo": "Pintora mexicana de autorretratos dolorosos, no de estas flores estadounidenses.",
+      "Louise Nevelson": "Escultora estadounidense de ensamblajes en madera, no pintora de flores.",
+      "Lee Krasner": "Pintora del expresionismo abstracto neoyorquino, sin estas flores ni estos desiertos."
+    },
+    "explication": "Georgia O'Keeffe (1887-1986) se hizo célebre por sus primeros planos de flores y sus paisajes del desierto de Nuevo México, donde se instaló definitivamente en 1949.\n\nFuente: https://fr.wikipedia.org/wiki/Georgia_O%27Keeffe",
+    "astuce": "Se llama GEORGIA, como un estado, y pinta el desierto de otro: Nuevo México."
+  },
+  {
+    "id": "7e89fb41-0db5-4532-bd58-ee905657d9c5",
+    "statut": "traduite",
+    "enonce": "¿Qué fotógrafa estadounidense, contratada por la Farm Security Administration durante la Gran Depresión, tomó en 1936 el célebre retrato «Migrant Mother»?",
+    "reponse": "Dorothea Lange",
+    "choix": [
+      "Dorothea Lange",
+      "Margaret Bourke-White",
+      "Diane Arbus",
+      "Berenice Abbott"
+    ],
+    "notesParChoix": {
+      "Margaret Bourke-White": "Fotoperiodista estadounidense contemporánea, pero no autora de este retrato.",
+      "Diane Arbus": "Fotógrafa estadounidense posterior, de retratos de marginados, otra generación.",
+      "Berenice Abbott": "Fotógrafa estadounidense contemporánea, célebre por sus vistas de Nueva York."
+    },
+    "explication": "La madre fotografiada en marzo de 1936 en Nipomo, California, es Florence Owens Thompson, de 32 años, madre de siete hijos. Lange trabajaba entonces para la Resettlement Administration, la futura Farm Security Administration.\n\nFuente: https://guides.loc.gov/migrant-mother",
+    "astuce": "En alemán, lange es «mucho tiempo»: la mirada de quien lleva mucho tiempo esperando."
+  },
+  {
+    "id": "f23649fd-a3b6-4611-b2d8-011bffc5f9e2",
+    "statut": "traduite",
+    "enonce": "¿Qué periodo artístico y cultural, iniciado en Italia en el siglo XIV y extendido luego por Europa, marca un regreso a los ideales de la Antigüedad grecorromana?",
+    "reponse": "El Renacimiento",
+    "choix": [
+      "El Renacimiento",
+      "El barroco",
+      "El clasicismo",
+      "El manierismo"
+    ],
+    "notesParChoix": null,
+    "explication": "Va acompañado de una nueva mirada sobre el mundo, reformas religiosas, el auge de la imprenta y los grandes descubrimientos.\n\nFuente: https://fr.wikipedia.org/wiki/Renaissance_(p%C3%A9riode_historique)",
+    "astuce": "RE-NACIMIENTO: la Antigüedad grecorromana que RE-NACE en Italia."
+  },
+  {
+    "id": "cbd904d1-a257-44f3-be87-a03e22fccf0d",
+    "statut": "traduite",
+    "enonce": "¿Qué técnica de bajorrelieve muy aplanado, desarrollada por Donatello, usa la perspectiva para dar impresión de profundidad?",
+    "reponse": "El stiacciato",
+    "choix": [
+      "El stiacciato",
+      "El cloisonismo",
+      "El sfumato",
+      "El trampantojo"
+    ],
+    "notesParChoix": {
+      "El cloisonismo": "Técnica pictórica bautizada en 1888: tintas planas rodeadas de un contorno oscuro, como en los esmaltes alveolados.",
+      "El sfumato": "Técnica de pintura, no de relieve esculpido.",
+      "El trampantojo": "Género pictórico que crea la ilusión de realidad en una superficie pintada, no una técnica de relieve."
+    },
+    "explication": "Este relieve a veces solo tiene unos milímetros de grosor. Su ejemplo más antiguo conocido es San Jorge liberando a la princesa (1416-1417), que Donatello esculpió en mármol bajo su estatua de san Jorge, en Florencia.\n\nFuente: https://fr.wikipedia.org/wiki/Stiacciato",
+    "astuce": "Stiacciato viene del italiano schiacciato, «aplastado»: un relieve pegado a su fondo."
+  },
+  {
+    "id": "389f7387-60d7-46f0-ba3d-29969d28b47a",
+    "statut": "traduite",
+    "enonce": "¿Qué técnica de pintura consiste en aplicar los colores sobre un enlucido todavía fresco?",
+    "reponse": "El fresco",
+    "choix": [
+      "El fresco",
+      "La acuarela",
+      "El temple",
+      "La encáustica"
+    ],
+    "notesParChoix": {
+      "La acuarela": "Pintura al agua, ligera, sobre papel casi siempre: no sobre enlucido.",
+      "El temple": "Colores aglutinados con cola, goma o huevo; en un muro se aplica sobre enlucido ya seco («a secco»), al revés que el fresco.",
+      "La encáustica": "Colores mezclados con cera fundida y aplicados en caliente, como en los retratos de El Fayum."
+    },
+    "explication": "Esta técnica, usada por ejemplo por Miguel Ángel en la Capilla Sixtina, exige pintar deprisa antes de que se seque el enlucido, por lo que corregir es casi imposible una vez hecha la sección.\n\nFuente: https://fr.wikipedia.org/wiki/Fresque",
+    "astuce": "Fresco viene del italiano fresco: se pinta sobre el enlucido todavía fresco."
+  },
+  {
+    "id": "f66d1ae6-7e24-4f1b-a965-e79e51d6d950",
+    "statut": "traduite",
+    "enonce": "¿Qué técnica pictórica, adoptada por Gauguin en Pont-Aven en 1888, rodea grandes manchas de color con un trazo oscuro, como una vidriera?",
+    "reponse": "El cloisonismo",
+    "choix": [
+      "El cloisonismo",
+      "El divisionismo",
+      "El fauvismo",
+      "El sfumato"
+    ],
+    "notesParChoix": null,
+    "explication": "El crítico Édouard Dujardin acuñó el término en 1888 para los lienzos de Louis Anquetin, que había desarrollado el procedimiento con Émile Bernard; sedujo a Gauguin cuando Bernard se le unió en Bretaña.\n\nFuente: https://www.larousse.fr/encyclopedie/peinture/cloisonnisme/151622",
+    "astuce": "CLOISONismo: cada mancha tiene su CLOISON («tabique» en francés), como el esmalte alveolado."
+  },
+  {
+    "id": "11838b49-ba99-4e1a-80a7-94b585d0c4d7",
+    "statut": "traduite",
+    "enonce": "¿Quién construyó con su empresa la «torre de 300 metros», la atracción de la Exposición Universal de 1889 en París?",
+    "reponse": "Gustave Eiffel",
+    "choix": [
+      "Gustave Eiffel",
+      "Georges Eugène Haussmann",
+      "Le Corbusier",
+      "Auguste Perret"
+    ],
+    "notesParChoix": null,
+    "explication": "Diseñada por dos ingenieros de la empresa Eiffel, Maurice Koechlin y Émile Nouguier, con el arquitecto Stephen Sauvestre, la construyó Gustave Eiffel, que había comprado la patente. Criticada por muchos artistas, que la consideraban fea, debía durar solo 20 años antes de ser demolida; se salvó por su utilidad para las transmisiones de radio.\n\nFuente: https://fr.wikipedia.org/wiki/Gustave_Eiffel",
+    "astuce": "La «torre de 300 metros» la conoces por su nombre: la torre EIFFEL."
+  },
+  {
+    "id": "4d1801bd-79a5-409f-a2da-17b70abd365e",
+    "statut": "traduite",
+    "enonce": "¿Quién realizó en 1937 «Cebras», considerada a menudo la primera obra del op art, ese arte geométrico basado en ilusiones ópticas?",
+    "reponse": "Victor Vasarely",
+    "choix": [
+      "Victor Vasarely",
+      "Bridget Riley",
+      "Jesús Rafael Soto",
+      "François Morellet"
+    ],
+    "notesParChoix": {
+      "Bridget Riley": "Artista británica también del op art, pero no quien fundó el movimiento.",
+      "Jesús Rafael Soto": "Artista venezolano de arte cinético cercano al op art, pero otra figura fundadora.",
+      "François Morellet": "Artista francés de arte geométrico y cinético, contemporáneo de Vasarely."
+    },
+    "explication": "Victor Vasarely (1906-1997), nacido en Pécs (entonces en Austria-Hungría) y nacionalizado francés en 1961, es reconocido como el padre del arte óptico; sus «Cebras» (1937) pasan por ser la primera obra del género.\n\nFuente: https://fr.wikipedia.org/wiki/Victor_Vasarely",
+    "astuce": "VASarely hace VAcilar la vista: sus cebras rayadas anuncian el op art."
+  },
+  {
+    "id": "f88278e8-2eb9-41bf-ba44-fa3a5167e4ff",
+    "statut": "traduite",
+    "enonce": "¿Quién esculpió «El hombre que camina», figura filiforme considerada su obra maestra?",
+    "reponse": "Alberto Giacometti",
+    "choix": [
+      "Alberto Giacometti",
+      "Constantin Brâncuși",
+      "Germaine Richier",
+      "César Baldaccini"
+    ],
+    "notesParChoix": {
+      "Constantin Brâncuși": "Escultor rumano: El hombre que camina no es suyo.",
+      "Germaine Richier": "Escultora francesa: El hombre que camina no es suyo.",
+      "César Baldaccini": "Escultor francés de una generación más joven: El hombre que camina no es suyo."
+    },
+    "explication": "El artista suizo vio su «Hombre que camina I» (1960) en el reverso del billete de 100 francos de 1998 a 2019; en 2010, un ejemplar se vendió por 74,2 millones de euros en Sotheby's.\n\nFuente: https://fr.wikipedia.org/wiki/Alberto_Giacometti",
+    "astuce": "Las figuras de GiacoMETti son tan flacas que se miden a METros de alambre."
+  },
+  {
+    "id": "5806fe20-ea8c-4c73-9630-66765a53b96a",
+    "statut": "traduite",
+    "enonce": "¿Sobre qué grado de la escala se construye el acorde de dominante?",
+    "reponse": "El 5.º grado",
+    "choix": [
+      "El 5.º grado",
+      "El 3.er grado",
+      "El 2.º grado",
+      "El 7.º grado"
+    ],
+    "notesParChoix": {
+      "El 3.er grado": "La mediante: hacia ella baja la séptima del acorde de dominante, no es el grado que lo sostiene.",
+      "El 2.º grado": "La supertónica lleva un acorde de preparación, que a menudo precede a la dominante en las cadencias.",
+      "El 7.º grado": "La sensible: el acorde construido sobre ella funciona como séptima de dominante sin fundamental, que sigue siendo el 5.º grado."
+    },
+    "explication": "El acorde de dominante se construye sobre el 5.º grado de la escala, la dominante (sol en do mayor), una quinta justa sobre la tónica. Con una séptima (sol-si-re-fa) es el acorde de séptima de dominante: su tercera, la sensible, sube a la tónica y su séptima baja al 3.er grado, de ahí la tensión que pide el acorde de tónica.\n\nFuente: https://fr.wikipedia.org/wiki/Dominante",
+    "astuce": "En «V7», la séptima de dominante, el V romano dice el grado: el 5.º."
+  },
+  {
+    "id": "9099336e-4751-45e8-b197-41a03d4e6ac9",
+    "statut": "traduite",
+    "enonce": "¿En qué gran camino de peregrinación está el tímpano del Juicio Final (siglo XII) de la abadía de Santa Fe de Conques?",
+    "reponse": "El Camino de Santiago de Compostela",
+    "choix": [
+      "El Camino de Santiago de Compostela",
+      "La Vía Francígena",
+      "El camino del Monte Saint-Michel",
+      "La ruta de Canterbury"
+    ],
+    "notesParChoix": {
+      "La Vía Francígena": "Ruta de peregrinación de Canterbury a Roma por Francia y Suiza: no pasa por Conques.",
+      "El camino del Monte Saint-Michel": "Los «caminos del Monte» de los peregrinos, los miquelots, confluyen en la abadía normanda, no en el Rouergue.",
+      "La ruta de Canterbury": "El Pilgrims' Way va de Winchester a la tumba de Thomas Becket, en Canterbury, Inglaterra."
+    },
+    "explication": "Conques es una gran etapa de la via Podiensis, la ruta de Le Puy-en-Velay a Compostela, y su abadía figura desde 1998 en el Patrimonio Mundial de la UNESCO dentro de los Caminos de Santiago en Francia.\n\nFuente: https://fr.wikipedia.org/wiki/Abbatiale_Sainte-Foy_de_Conques",
+    "astuce": "CONQUES, del latín concha, por su valle hundido: la concha de Compostela."
+  },
+  {
+    "id": "3c364c96-2c2d-49d3-b315-487ad27fd1cf",
+    "statut": "traduite",
+    "enonce": "Un acorde perfecto se compone de la fundamental, la tercera y la quinta. ¿Qué nota determina si el acorde es mayor o menor?",
+    "reponse": "La tercera",
+    "choix": [
+      "La tercera",
+      "La fundamental",
+      "La quinta",
+      "Ninguna de las tres"
+    ],
+    "notesParChoix": {
+      "La fundamental": "Da nombre al acorde (do en do-mi-sol), sea mayor o menor.",
+      "La quinta": "Es justa tanto en el acorde mayor como en el menor; alterarla da un acorde aumentado o disminuido.",
+      "Ninguna de las tres": "Sí: la tercera, mayor o menor, basta para decidirlo."
+    },
+    "explication": "Tercera mayor (dos tonos, como do-mi): el acorde es mayor; tercera menor (tono y medio, como do-mi bemol): es menor. La quinta es justa en ambos; aumentarla o disminuirla da otro acorde, aumentado o disminuido.\n\nFuente: https://fr.wikipedia.org/wiki/Accord_parfait",
+    "astuce": "La TERCERA es el TERCERO que arbitra: en medio del acorde, decide entre mayor y menor."
+  },
+  {
+    "id": "bf2cbbda-deda-4cb7-aa1a-c8804b20b0e0",
+    "statut": "traduite",
+    "enonce": "¿Cuántos protones tiene un átomo de carbono?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "12",
+      "8",
+      "4"
+    ],
+    "notesParChoix": {
+      "12": "Número másico del carbono 12: cuenta los protones y los neutrones del núcleo.",
+      "8": "Número atómico del oxígeno.",
+      "4": "Número de electrones de valencia del carbono, de ahí sus cuatro enlaces covalentes."
+    },
+    "explication": "El número de protones, o número atómico, define el elemento: todo átomo con 6 es carbono, sea cual sea su número de neutrones. El carbono es el elemento básico de todas las formas de vida conocidas.\n\nFuente: https://fr.wikipedia.org/wiki/Carbone",
+    "astuce": "Carbono 12 = 6 protones + 6 neutrones: los protones son solo la mitad."
+  }
+]

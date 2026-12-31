@@ -1,0 +1,817 @@
+[
+  {
+    "id": "2bbf2cab-6569-4b9e-890d-1bec47d21c1a",
+    "statut": "traduite",
+    "enonce": "¿Qué actor afroamericano ganó el Óscar al mejor actor en 2002 por «Training Day», convirtiéndose apenas en el segundo actor negro premiado en esa categoría?",
+    "reponse": "Denzel Washington",
+    "choix": [
+      "Denzel Washington",
+      "Will Smith",
+      "Morgan Freeman",
+      "Samuel L. Jackson"
+    ],
+    "notesParChoix": null,
+    "explication": "Antes, solo un actor negro había ganado este Óscar: Sidney Poitier, en 1964, por «Lilies of the Field». En la misma gala de 2002, Halle Berry fue la primera actriz afroamericana en ganar el Óscar a la mejor actriz, por «Monster's Ball», y Sidney Poitier recibió un Óscar honorífico.\n\nFuente: https://fr.wikipedia.org/wiki/Denzel_Washington",
+    "astuce": null
+  },
+  {
+    "id": "9fbb9ea3-6ef0-4ec9-8fdd-68ee10b57868",
+    "statut": "traduite",
+    "enonce": "¿Qué actor estadounidense encarnó a Forrest Gump, lo que le valió el Óscar al mejor actor en 1995?",
+    "reponse": "Tom Hanks",
+    "choix": [
+      "Tom Hanks",
+      "Tom Cruise",
+      "Kevin Costner",
+      "Robin Williams"
+    ],
+    "notesParChoix": {
+      "Tom Cruise": "Tres veces nominado al Óscar, solo ha recibido uno honorífico, por su carrera.",
+      "Kevin Costner": "Premiado por «Bailando con lobos» como director y por mejor película, no como actor.",
+      "Robin Williams": "Premiado en 1998, pero como actor de reparto, por «Good Will Hunting»."
+    },
+    "explication": "Hanks ganó el Óscar al mejor actor dos años seguidos, por «Philadelphia» en 1994 y «Forrest Gump» en 1995, una hazaña que antes solo había logrado Spencer Tracy (en 1938 y 1939).\n\nFuente: https://fr.wikipedia.org/wiki/Tom_Hanks",
+    "astuce": null
+  },
+  {
+    "id": "8c49301f-a39c-4c13-b926-2f0f07a5f556",
+    "statut": "traduite",
+    "enonce": "¿Qué actor estadounidense encarnó a Michael Corleone, el hijo menor de Vito Corleone, en la trilogía de «El padrino»?",
+    "reponse": "Al Pacino",
+    "choix": [
+      "Al Pacino",
+      "Marlon Brando",
+      "Robert De Niro",
+      "Robert Duvall"
+    ],
+    "notesParChoix": {
+      "Marlon Brando": "Interpreta al padre, don Vito Corleone, el «padrino» de la primera película.",
+      "Robert De Niro": "Encarna al joven Vito Corleone en «El padrino, parte II».",
+      "Robert Duvall": "Interpreta a Tom Hagen, abogado e hijo adoptivo de la familia Corleone."
+    },
+    "explication": "Su personaje pasa de ser el hijo que rechaza implicarse con la familia a jefe despiadado de la organización.\n\nFuente: https://fr.wikipedia.org/wiki/Al_Pacino",
+    "astuce": "Los abuelos maternos de Al PACINO venían de CORLEONE, en Sicilia: el nombre de su personaje."
+  },
+  {
+    "id": "f9eaad65-efb3-40de-9d62-fb77bdde41b0",
+    "statut": "traduite",
+    "enonce": "¿Qué actor estadounidense interpretó a don Vito Corleone en «El padrino» (1972)?",
+    "reponse": "Marlon Brando",
+    "choix": [
+      "Marlon Brando",
+      "Al Pacino",
+      "Robert De Niro",
+      "James Caan"
+    ],
+    "notesParChoix": null,
+    "explication": "Para su prueba de maquillaje se metió algodón en las mejillas; en el rodaje, unas prótesis dentales del maquillador Dick Smith le daban esos carrillos caídos.\n\nFuente: https://fr.wikipedia.org/wiki/Marlon_Brando",
+    "astuce": "De Niro es el joven Vito en la II; BRANDO, el viejo padrino, y rechaza su Óscar."
+  },
+  {
+    "id": "faf5bc93-a6b9-400d-b4bd-8f72c5304e19",
+    "statut": "traduite",
+    "enonce": "¿Qué actor estadounidense ganó el Óscar al mejor actor en 2026 por su doble papel en «Sinners»?",
+    "reponse": "Michael B. Jordan",
+    "choix": [
+      "Michael B. Jordan",
+      "Wagner Moura",
+      "Timothée Chalamet",
+      "Delroy Lindo"
+    ],
+    "notesParChoix": {
+      "Wagner Moura": "No actúa en «Sinners»: no es quien ganó.",
+      "Timothée Chalamet": "Actor estadounidense nominado a menudo al Óscar, pero no ganador en 2026.",
+      "Delroy Lindo": "Actor nominado por un papel de reparto en «Sinners», no en la categoría de mejor actor."
+    },
+    "explication": "Interpreta a los gemelos Elijah «Smoke» y Elias «Stack» Moore, en el Misisipi de los años 1930; es el primer Óscar de su carrera.\n\nFuente: https://fr.wikipedia.org/wiki/98e_c%C3%A9r%C3%A9monie_des_Oscars",
+    "astuce": "Los SINNERS, pecadores, se bautizaban en el Jordán, en inglés el JORDAN."
+  },
+  {
+    "id": "0e8f48bc-2243-46f4-b8a3-a448af6ae96b",
+    "statut": "traduite",
+    "enonce": "¿Qué actor estadounidense recibió la Palma de Honor, premio al conjunto de una carrera, en la gala de apertura del Festival de Cannes 2025?",
+    "reponse": "Robert De Niro",
+    "choix": [
+      "Robert De Niro",
+      "Al Pacino",
+      "Harrison Ford",
+      "Jack Nicholson"
+    ],
+    "notesParChoix": {
+      "Al Pacino": "Actor estadounidense, compañero de De Niro en «Heat» (1995); no recibió la Palma de Honor en 2025.",
+      "Harrison Ford": "Actor estadounidense que recibió la Palma de Honor en 2023, al presentar «Indiana Jones y el dial del destino», no en 2025.",
+      "Jack Nicholson": "Actor estadounidense que no rueda desde 2010; no recibió la Palma de Honor en 2025."
+    },
+    "explication": "Robert De Niro recibió la Palma de Honor de manos de Leonardo DiCaprio el 13 de mayo de 2025, en la apertura del festival, catorce años después de presidir allí el jurado. Denzel Washington recibió la suya por sorpresa seis días después. Casi cincuenta años antes, en 1976, «Taxi Driver», con De Niro, había ganado la Palma de Oro.\n\nFuente: https://fr.wikipedia.org/wiki/Festival_de_Cannes_2025",
+    "astuce": null
+  },
+  {
+    "id": "ba2cbbef-d896-4b35-bd68-8ca9932f711e",
+    "statut": "traduite",
+    "enonce": "¿Qué actor estadounidense, conocido por sus papeles de acción, encarnó a John McClane en la saga «Die Hard»?",
+    "reponse": "Bruce Willis",
+    "choix": [
+      "Bruce Willis",
+      "Sylvester Stallone",
+      "Arnold Schwarzenegger",
+      "Mel Gibson"
+    ],
+    "notesParChoix": null,
+    "explication": "Antes de este papel, a Willis se le conocía sobre todo por la comedia televisiva «Luz de luna»; el papel lo lanzó al instante como estrella del cine de acción.\n\nFuente: https://fr.wikipedia.org/wiki/Bruce_Willis",
+    "astuce": null
+  },
+  {
+    "id": "822d58dd-23fc-4142-ba2d-ac05ce6fb586",
+    "statut": "traduite",
+    "enonce": "¿Qué actor estadounidense, que se quedó mucho tiempo sin estatuilla pese a varias nominaciones, ganó al fin el Óscar al mejor actor en 2016 por «The Revenant»?",
+    "reponse": "Leonardo DiCaprio",
+    "choix": [
+      "Leonardo DiCaprio",
+      "Tom Hanks",
+      "Denzel Washington",
+      "Joaquin Phoenix"
+    ],
+    "notesParChoix": {
+      "Tom Hanks": "Ganó el Óscar al mejor actor dos años seguidos, en 1994 por «Philadelphia» y en 1995 por «Forrest Gump».",
+      "Denzel Washington": "Óscar al mejor actor en 2002, por «Training Day».",
+      "Joaquin Phoenix": "Óscar al mejor actor en 2020, por «Joker»."
+    },
+    "explication": "Nominado cuatro veces como actor sin ganar («¿A quién ama Gilbert Grape?», «El aviador», «Diamante de sangre», «El lobo de Wall Street»), fue premiado el 28 de febrero de 2016, en la 88.ª gala, por su papel del trampero Hugh Glass.\n\nFuente: https://fr.wikipedia.org/wiki/Leonardo_DiCaprio",
+    "astuce": null
+  },
+  {
+    "id": "cdfb1522-177e-4e81-814f-28e1318165ea",
+    "statut": "traduite",
+    "enonce": "¿Qué actor británico encarnó en el cine al mago Gandalf y al mutante Magneto?",
+    "reponse": "Ian McKellen",
+    "choix": [
+      "Ian McKellen",
+      "Anthony Hopkins",
+      "Michael Caine",
+      "Patrick Stewart"
+    ],
+    "notesParChoix": null,
+    "explication": "Actor de formación shakespeariana, fue nominado al Óscar al mejor actor de reparto por su primer Gandalf; en las de X-Men le daba la réplica su amigo Patrick Stewart.\n\nFuente: https://fr.wikipedia.org/wiki/Ian_McKellen",
+    "astuce": "Patrick Stewart es el profesor X; Magneto, su rival al ajedrez, es Ian McKellen."
+  },
+  {
+    "id": "7461d937-2292-48e1-b5d9-ca181f728545",
+    "statut": "traduite",
+    "enonce": "¿Qué actor británico interpretó al doctor Hannibal Lecter en «El silencio de los corderos» (1991)?",
+    "reponse": "Anthony Hopkins",
+    "choix": [
+      "Anthony Hopkins",
+      "Ian McKellen",
+      "Ben Kingsley",
+      "Michael Caine"
+    ],
+    "notesParChoix": {
+      "Ian McKellen": "Gandalf en «El señor de los anillos» y Magneto en X-Men.",
+      "Ben Kingsley": "Óscar al mejor actor por «Gandhi» (1982).",
+      "Michael Caine": "Dos Óscar al mejor actor de reparto (1987, 2000) y Alfred, el mayordomo de Batman, con Christopher Nolan."
+    },
+    "explication": "Aunque solo aparece 16 minutos en pantalla, el papel le valió el Óscar al mejor actor.\n\nFuente: https://fr.wikipedia.org/wiki/Anthony_Hopkins",
+    "astuce": null
+  },
+  {
+    "id": "33d4d9f8-a21a-46b6-9617-751118bf8d79",
+    "statut": "traduite",
+    "enonce": "¿Qué actor británico interpretó al protagonista, Harry Potter, en las ocho películas de la saga?",
+    "reponse": "Daniel Radcliffe",
+    "choix": [
+      "Daniel Radcliffe",
+      "Rupert Grint",
+      "Tom Felton",
+      "Matthew Lewis"
+    ],
+    "notesParChoix": null,
+    "explication": "Tenía once años cuando rodó la primera película, estrenada en 2001.\n\nFuente: https://fr.wikipedia.org/wiki/Daniel_Radcliffe",
+    "astuce": null
+  },
+  {
+    "id": "c5da9235-225c-4c84-87c4-7c70bd10de67",
+    "statut": "traduite",
+    "enonce": "¿Qué actor británico interpretó a Gollum, a King Kong (2005) y a César en la trilogía de «El planeta de los simios»?",
+    "reponse": "Andy Serkis",
+    "choix": [
+      "Andy Serkis",
+      "Doug Jones",
+      "Benedict Cumberbatch",
+      "Toby Kebbell"
+    ],
+    "notesParChoix": {
+      "Doug Jones": "Actor estadounidense de criaturas con maquillaje y traje, sobre todo con Guillermo del Toro (el fauno de «El laberinto del fauno»).",
+      "Benedict Cumberbatch": "Actor británico que prestó su voz y sus movimientos al dragón Smaug en «El hobbit», pero no interpretó ni a Gollum ni a César.",
+      "Toby Kebbell": "Actor que encarnó a Koba, otro simio de «El planeta de los simios», no a César."
+    },
+    "explication": "No se limita a poner la voz a esas criaturas: las interpreta con todo el cuerpo. Spielberg lo convirtió además en el capitán Haddock de «Tintín» (2011), y fue el oso Baloo de «Mowgli: La leyenda de la selva», que él mismo dirigió (2018).\n\nFuente: https://fr.wikipedia.org/wiki/Andy_Serkis",
+    "astuce": "SERKIS suena a «circus»: un gorila, un chimpancé y Gollum, todo un zoo en un solo actor."
+  },
+  {
+    "id": "7495d1ec-8ea9-4e95-b674-e4bb8cd3c37a",
+    "statut": "traduite",
+    "enonce": "¿Qué actor brasileño fue en 2026 el primero de su país en ser nominado al Óscar al mejor actor, por su papel en «El agente secreto»?",
+    "reponse": "Wagner Moura",
+    "choix": [
+      "Wagner Moura",
+      "Lázaro Ramos",
+      "Rodrigo Santoro",
+      "Selton Mello"
+    ],
+    "notesParChoix": {
+      "Lázaro Ramos": "Actor y director brasileño, protagonista de «Madame Satã» (2002), nunca nominado al Óscar al mejor actor.",
+      "Rodrigo Santoro": "Actor brasileño conocido internacionalmente, nunca nominado al Óscar al mejor actor.",
+      "Selton Mello": "Actor y director brasileño, nunca nominado al Óscar al mejor actor."
+    },
+    "explication": "La película de Kleber Mendonça Filho (O Agente Secreto) sumaba cuatro nominaciones, incluida la de mejor película; el Óscar al mejor actor fue finalmente para Michael B. Jordan, por «Sinners».\n\nFuente: https://fr.wikipedia.org/wiki/98e_c%C3%A9r%C3%A9monie_des_Oscars",
+    "astuce": "Ya era Pablo Escobar en la serie «Narcos»: el brasileño Wagner Moura."
+  },
+  {
+    "id": "c3157d93-a5ab-4962-b6a4-1a9f3d944685",
+    "statut": "traduite",
+    "enonce": "¿Qué actor es el único que ha ganado tres veces el Óscar al mejor actor, por «My Left Foot» (1989), «There Will Be Blood» (2007) y «Lincoln» (2012)?",
+    "reponse": "Daniel Day-Lewis",
+    "choix": [
+      "Daniel Day-Lewis",
+      "Jack Nicholson",
+      "Marlon Brando",
+      "Dustin Hoffman"
+    ],
+    "notesParChoix": {
+      "Jack Nicholson": "3 Óscar en total, pero solo 2 como mejor actor (el 3.º, de reparto).",
+      "Marlon Brando": "Ganó 2 Óscar al mejor actor, por «La ley del silencio» y «El padrino».",
+      "Dustin Hoffman": "Ganó 2 Óscar al mejor actor, por «Kramer contra Kramer» y «Rain Man»."
+    },
+    "explication": "Nominado seis veces al Óscar al mejor actor, lo ganó tres; retirado de los platós en 2017, volvió para «Anemone» (2025), la primera película dirigida por su hijo Ronan.\n\nFuente: https://fr.wikipedia.org/wiki/Daniel_Day-Lewis",
+    "astuce": "Daniel Day-Lewis: tres iniciales (D, D, L), tres Óscar al mejor actor."
+  },
+  {
+    "id": "f95354bf-6e21-4aed-996e-e47207316ad7",
+    "statut": "traduite",
+    "enonce": "¿Qué actor y director estadounidense, intérprete de Harry el Sucio, dirigió «Sin perdón» y «Million Dollar Baby»?",
+    "reponse": "Clint Eastwood",
+    "choix": [
+      "Clint Eastwood",
+      "Charles Bronson",
+      "Lee Van Cleef",
+      "Steve McQueen"
+    ],
+    "notesParChoix": null,
+    "explication": "Las dos películas le valieron el Óscar al mejor director.\n\nFuente: https://fr.wikipedia.org/wiki/Clint_Eastwood",
+    "astuce": "Icono del WESTern, pero lleva el este (EAST) en el nombre: EASTwood."
+  },
+  {
+    "id": "a94f0b8f-3188-4ddc-a608-fc96e39e1359",
+    "statut": "traduite",
+    "enonce": "¿Qué actor y director del cine mudo creó el universalmente conocido personaje del vagabundo «Charlot»?",
+    "reponse": "Charlie Chaplin",
+    "choix": [
+      "Charlie Chaplin",
+      "Buster Keaton",
+      "Harold Lloyd",
+      "Stan Laurel"
+    ],
+    "notesParChoix": {
+      "Buster Keaton": "Estadounidense, apodado «cara de palo»: su personaje impasible no es Charlot.",
+      "Harold Lloyd": "Estadounidense, famoso por su «personaje de las gafas», colgado de las agujas de un reloj en «El hombre mosca» (1923).",
+      "Stan Laurel": "Británico también, fue el suplente de Chaplin en la compañía de Fred Karno, antes de formar dúo con Oliver Hardy."
+    },
+    "explication": "Compuso él mismo la música de varias de sus películas, como «Tiempos modernos».\n\nFuente: https://fr.wikipedia.org/wiki/Charlie_Chaplin",
+    "astuce": "CHARLot es un diminutivo de CHARLie: el vagabundo lleva el nombre de pila de Chaplin."
+  },
+  {
+    "id": "92e43b91-2cdd-4676-a283-b2ee27155492",
+    "statut": "traduite",
+    "enonce": "¿Qué actor francés encarnó al comisario Juve en las películas de «Fantomas» de los años 1960, junto a Jean Marais?",
+    "reponse": "Louis de Funès",
+    "choix": [
+      "Louis de Funès",
+      "Bourvil",
+      "Fernandel",
+      "Jean Gabin"
+    ],
+    "notesParChoix": {
+      "Bourvil": "Le ofrecieron primero el papel de Juve, pero lo rechazó; fue compañero de Louis de Funès en «Le Corniaud» (1965) y «La Grande Vadrouille» (1966).",
+      "Fernandel": "Tuvo a Louis de Funès de compañero en «Le Mouton à cinq pattes» (1954), pero no actuó en las de «Fantomas».",
+      "Jean Gabin": "Dio la réplica a Louis de Funès en «La travesía de París» y «Le Tatoué» (1968), no en las de «Fantomas»."
+    },
+    "explication": "Estrenada en 1964, dos meses después de «El gendarme de Saint-Tropez», «Fantomas» prolonga el triunfo de Louis de Funès: como comisario Juve, eclipsa a Jean Marais, que era a la vez Fantomas y Fandor, y repite el papel en las dos secuelas, hasta 1967.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_de_Fun%C3%A8s",
+    "astuce": "Bourvil el ingenuo, Gabin el patriarca, Fernandel el sur: la autoridad que estalla es de Funès."
+  },
+  {
+    "id": "880a8c2a-57fe-4b6f-ab81-001cd0c2c73a",
+    "statut": "traduite",
+    "enonce": "¿Qué actor francés protagonizó «Léon», la película de Luc Besson estrenada en 1994?",
+    "reponse": "Jean Reno",
+    "choix": [
+      "Jean Reno",
+      "Christophe Lambert",
+      "Vincent Cassel",
+      "Jean-Hugues Anglade"
+    ],
+    "notesParChoix": {
+      "Christophe Lambert": "Protagonista de «Subway» (1985), de Luc Besson, donde Jean Reno tenía un papel secundario.",
+      "Vincent Cassel": "Revelado en 1995 por «El odio», de Mathieu Kassovitz.",
+      "Jean-Hugues Anglade": "Marco, el enamorado de la protagonista en «Nikita» (1990), de Luc Besson."
+    },
+    "explication": "Jean Reno es uno de los pocos actores franceses con una carrera notable en Hollywood que mantuvo a la vez una activa carrera en el cine francés, sobre todo con Luc Besson.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_Reno",
+    "astuce": "«El gran azul», «Nikita» y luego «Léon»: Reno es el actor fetiche de Besson."
+  },
+  {
+    "id": "e237f2b8-49d5-485b-b630-91506c44275c",
+    "statut": "traduite",
+    "enonce": "¿Qué actor francés, conocido por sus comedias con Gérard Depardieu, encarnó a François Pignon en «Les Compères» y «Les Fugitifs»?",
+    "reponse": "Pierre Richard",
+    "choix": [
+      "Pierre Richard",
+      "Jean Reno",
+      "Christian Clavier",
+      "Thierry Lhermitte"
+    ],
+    "notesParChoix": null,
+    "explication": "Este dúo en pantalla con Gérard Depardieu, creado por el director Francis Veber, marcó la comedia francesa de los años 1980, entre la torpeza entrañable y el cómico contraste físico.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_Richard",
+    "astuce": "«La cabra», «Les Compères», «Les Fugitifs»: tres de Veber, con Depardieu y Pierre Richard, el rubio."
+  },
+  {
+    "id": "b0cc5116-6ebb-442c-93ed-4bce30841c9a",
+    "statut": "traduite",
+    "enonce": "¿Qué actor encarna al príncipe de Salina en la película de Luchino Visconti que ganó la Palma de Oro en Cannes en 1963?",
+    "reponse": "Burt Lancaster",
+    "choix": [
+      "Burt Lancaster",
+      "Gregory Peck",
+      "Spencer Tracy",
+      "Laurence Olivier"
+    ],
+    "notesParChoix": {
+      "Gregory Peck": "Los productores lo habían sugerido, junto con Anthony Quinn, Spencer Tracy y Burt Lancaster, antes de elegir a este último.",
+      "Spencer Tracy": "Visconti le propuso el papel del príncipe, pero no fue elegido.",
+      "Laurence Olivier": "Actor británico que Visconti habría preferido para el papel; los productores eligieron a Burt Lancaster."
+    },
+    "explication": "Visconti habría preferido a Laurence Olivier o al soviético Nikolái Cherkásov, pero fue el estadounidense Burt Lancaster, propuesto por el productor Goffredo Lombardo, quien encarnó al príncipe de Salina en «El gatopardo», frente a Alain Delon y Claudia Cardinale.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Guépard_(film) ; https://en.wikipedia.org/wiki/The_Leopard_(1963_film)",
+    "astuce": "Para hacer de príncipe, un nombre de dinastía: LANCASTER, como la casa real inglesa."
+  },
+  {
+    "id": "01352413-c38c-4c43-a062-11fa782d0add",
+    "statut": "traduite",
+    "enonce": "¿Qué actor irlandés ganó el Óscar al mejor actor en 2024 por interpretar al físico Robert Oppenheimer?",
+    "reponse": "Cillian Murphy",
+    "choix": [
+      "Cillian Murphy",
+      "Bradley Cooper",
+      "Paul Giamatti",
+      "Colman Domingo"
+    ],
+    "notesParChoix": {
+      "Bradley Cooper": "Actor estadounidense nominado en 2024 por «Maestro», sin ganar.",
+      "Paul Giamatti": "Actor estadounidense nominado en 2024 por «The Holdovers», sin ganar.",
+      "Colman Domingo": "Actor estadounidense nominado en 2024 por «Rustin», sin ganar."
+    },
+    "explication": "Cillian Murphy ganó el Óscar al mejor actor en 2024 por su interpretación de Robert Oppenheimer en la película del mismo nombre de Christopher Nolan.\n\nFuente: https://fr.wikipedia.org/wiki/96e_cérémonie_des_Oscars",
+    "astuce": "MURPHY es el apellido más común de Irlanda: difícil ser más irlandés que Cillian Murphy."
+  },
+  {
+    "id": "15dee5a0-58dc-4fd3-a116-58415a5975d0",
+    "statut": "traduite",
+    "enonce": "¿Qué actor, exniño prodigio de los años 1980 («Indiana Jones y el templo maldito»), ganó el Óscar al mejor actor de reparto en 2023 por «Everything Everywhere All at Once»?",
+    "reponse": "Ke Huy Quan",
+    "choix": [
+      "Ke Huy Quan",
+      "Brian Tyree Henry",
+      "Barry Keoghan",
+      "Judd Hirsch"
+    ],
+    "notesParChoix": {
+      "Brian Tyree Henry": "Actor estadounidense también nominado al mejor actor de reparto en 2023, por «Causeway», sin ganar.",
+      "Barry Keoghan": "Actor irlandés nominado al mejor actor de reparto en 2023, por «The Banshees of Inisherin», sin ganar.",
+      "Judd Hirsch": "Actor estadounidense también nominado al mejor actor de reparto en 2023, por «The Fabelmans», sin ganar."
+    },
+    "explication": "Ke Huy Quan, revelado de niño en «Indiana Jones y el templo maldito» (1984), donde interpreta a Tapón, y largo tiempo apartado de Hollywood, regresó a lo grande al ganar el Óscar al mejor actor de reparto en 2023 por «Everything Everywhere All at Once».\n\nFuente: https://fr.wikipedia.org/wiki/Ke_Huy_Quan",
+    "astuce": null
+  },
+  {
+    "id": "aefe49b5-3843-4bd7-88cb-87e5c24e4a44",
+    "statut": "traduite",
+    "enonce": "¿Qué actor, premiado por «El padre» en 2021, se convirtió a los 83 años en la persona de más edad en ganar un Óscar de interpretación?",
+    "reponse": "Anthony Hopkins",
+    "choix": [
+      "Anthony Hopkins",
+      "Christopher Plummer",
+      "Henry Fonda",
+      "Jack Palance"
+    ],
+    "notesParChoix": {
+      "Christopher Plummer": "Tenía el récord anterior, a los 82 años (Óscar de reparto por «Beginners» en 2012).",
+      "Henry Fonda": "Tenía 76 años cuando ganó el Óscar por «En el estanque dorado» en 1982.",
+      "Jack Palance": "Tenía 73 años cuando ganó su Óscar de reparto por «City Slickers» en 1992."
+    },
+    "explication": "Nacido el 31 de diciembre de 1937, recibió el 25 de abril de 2021, sin estar presente, su segundo Óscar al mejor actor. Destronó a Christopher Plummer, premiado a los 82 años en 2012 como actor de reparto.\n\nFuente: https://en.wikipedia.org/wiki/List_of_oldest_and_youngest_Academy_Award_winners_and_nominees",
+    "astuce": "En «El padre», el anciano se llama ANTHONY, como quien lo interpreta, Anthony Hopkins."
+  },
+  {
+    "id": "4d8facd8-c9b6-4f78-a20c-ad9ba7207e4a",
+    "statut": "traduite",
+    "enonce": "¿Qué cineasta dirigió «Tiburón», «Close Encounters of the Third Kind» y las cuatro primeras de «Indiana Jones»?",
+    "reponse": "Steven Spielberg",
+    "choix": [
+      "Steven Spielberg",
+      "George Lucas",
+      "James Cameron",
+      "Robert Zemeckis"
+    ],
+    "notesParChoix": {
+      "George Lucas": "Creador de «Star Wars», ideó y escribió la saga de Indiana Jones, pero quien la dirigió fue su amigo Spielberg.",
+      "James Cameron": "Cineasta canadiense de «Terminator», «Titanic» y «Avatar».",
+      "Robert Zemeckis": "Director de «Regreso al futuro», producida por Spielberg, y de «Forrest Gump»."
+    },
+    "explication": "Spielberg ha dirigido tanto superproducciones familiares como exigentes dramas históricos, como «La lista de Schindler», lo que lo convierte en uno de los directores más versátiles y taquilleros de la historia del cine.\n\nFuente: https://fr.wikipedia.org/wiki/Steven_Spielberg",
+    "astuce": null
+  },
+  {
+    "id": "78d8f8e3-45f7-4c11-bd7c-b41a0f7e1c7a",
+    "statut": "traduite",
+    "enonce": "¿Qué cineasta indio, autor de «La trilogía de Apu» (1955-1959), dio a conocer en el mundo el cine indio de autor y recibió un Óscar honorífico en 1992?",
+    "reponse": "Satyajit Ray",
+    "choix": [
+      "Satyajit Ray",
+      "Guru Dutt",
+      "Mira Nair",
+      "Shyam Benegal"
+    ],
+    "notesParChoix": {
+      "Guru Dutt": "Director y actor indio, sobre todo de «Pyaasa» (1957), contemporáneo de Ray.",
+      "Mira Nair": "Directora india más reciente, sobre todo de «Salaam Bombay!» (1988).",
+      "Shyam Benegal": "Director indio del «cine paralelo», posterior a Satyajit Ray."
+    },
+    "explication": "La primera parte de la trilogía, «Pather Panchali» (1955), recibió en Cannes, en 1956, el premio al documento humano. Hospitalizado en Calcuta, Ray recibió su Óscar honorífico unas semanas antes de morir, el 23 de abril de 1992.\n\nFuente: https://fr.wikipedia.org/wiki/Satyajit_Ray",
+    "astuce": "Parece un nombre predestinado: RAY, «rayo» en inglés, iluminó el cine indio."
+  },
+  {
+    "id": "801741ec-3f6b-4e07-99a7-8e7fd32c6f30",
+    "statut": "traduite",
+    "enonce": "¿Qué cineasta, conocido por su estética muy estilizada, dirigió «In the Mood for Love» (2000) y «Fallen Angels»?",
+    "reponse": "Wong Kar-wai",
+    "choix": [
+      "Wong Kar-wai",
+      "John Woo",
+      "Ang Lee",
+      "Zhang Yimou"
+    ],
+    "notesParChoix": {
+      "John Woo": "Director hongkonés de cine de acción («A Better Tomorrow», «Face/Off»), no de «In the Mood for Love».",
+      "Ang Lee": "Director taiwanés («Tigre y dragón»), de estilo muy distinto.",
+      "Zhang Yimou": "Director chino («La linterna roja», «Hero»), no de «In the Mood for Love»."
+    },
+    "explication": "Nacido en Shanghái en 1958 y criado desde niño en Hong Kong, Wong Kar-wai filma la ciudad con colores saturados y cámara lenta, a menudo con el director de fotografía Christopher Doyle. Ganó el premio al mejor director en Cannes en 1997 por «Happy Together», y Tony Leung el de mejor actor en 2000 por «In the Mood for Love». Se le reconoce por sus eternas gafas oscuras.\n\nFuente: https://fr.wikipedia.org/wiki/Wong_Kar-wai",
+    "astuce": null
+  },
+  {
+    "id": "46442ad4-e85e-493c-8715-790544b69bdd",
+    "statut": "traduite",
+    "enonce": "¿Qué cofundador de la Cinémathèque française (1936) es famoso por haber salvado muchas películas de la destrucción, escondiéndolas durante la Ocupación?",
+    "reponse": "Henri Langlois",
+    "choix": [
+      "Henri Langlois",
+      "André Bazin",
+      "Georges Sadoul",
+      "Jean Mitry"
+    ],
+    "notesParChoix": {
+      "André Bazin": "Crítico y teórico francés, cofundador de «Cahiers du cinéma», no de la Cinémathèque.",
+      "Georges Sadoul": "Historiador francés del cine, autor de obras de referencia, no fundador de la Cinémathèque.",
+      "Jean Mitry": "Cineasta y teórico francés, cofundador de la Cinémathèque junto a Langlois, pero menos ligado al rescate de películas."
+    },
+    "explication": "Henri Langlois, que guardaba sus bobinas hasta en la bañera de casa, cofundó la Cinémathèque française en 1936 y se distinguió ocultando copias de películas que el ocupante amenazaba con destruir durante la Segunda Guerra Mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Henri_Langlois",
+    "astuce": "Apartado por Malraux en febrero de 1968, Langlois vuelve tras la rebelión de Truffaut y Godard."
+  },
+  {
+    "id": "a523addb-78f9-4ff5-b0e6-9beebc41a8cb",
+    "statut": "traduite",
+    "enonce": "¿Qué actor de doblaje es desde los años 1980 la voz francesa habitual de Harrison Ford y de Danny Glover?",
+    "reponse": "Richard Darbois",
+    "choix": [
+      "Richard Darbois",
+      "Patrick Poivey",
+      "Bernard Tiphaine",
+      "Jacques Frantz"
+    ],
+    "notesParChoix": {
+      "Patrick Poivey": "Voz francesa histórica de Bruce Willis, sobre todo en la saga «Die Hard».",
+      "Bernard Tiphaine": "Voz francesa habitual de Christopher Walken y Chuck Norris, no de Ford ni de Glover.",
+      "Jacques Frantz": "Voz francesa habitual de Robert De Niro y Mel Gibson, no de Ford ni de Glover."
+    },
+    "explication": "Richard Darbois dobla al francés a Harrison Ford desde «Blade Runner» (1982) y a Danny Glover desde «El color púrpura» (1985), incluido el Roger Murtaugh de «Lethal Weapon»; también es el Genio de «Aladdin» y Buzz Lightyear en «Toy Story».\n\nFuente: https://fr.wikipedia.org/wiki/Richard_Darbois",
+    "astuce": "Poivey dobla a Bruce Willis, Tiphaine a Chuck Norris; Indiana Jones habla Darbois."
+  },
+  {
+    "id": "62dd580b-7c28-49d3-add9-ebd3e72f5186",
+    "statut": "traduite",
+    "enonce": "¿Qué cortometraje surrealista francés de 1929, coescrito por Luis Buñuel y el pintor Salvador Dalí, es famoso por su primera escena, con un ojo cortado por una navaja?",
+    "reponse": "Un perro andaluz",
+    "choix": [
+      "Un perro andaluz",
+      "La edad de oro",
+      "La concha y el clérigo",
+      "La sangre de un poeta"
+    ],
+    "notesParChoix": {
+      "La edad de oro": "Otra película de Buñuel, también escrita con Dalí, pero estrenada en 1930, de una hora y sin la escena del ojo.",
+      "La concha y el clérigo": "Película surrealista francesa de Germaine Dulac (1928), con guion de Antonin Artaud, sin Buñuel ni Dalí.",
+      "La sangre de un poeta": "Película de Jean Cocteau, rodada en 1930 y estrenada en 1932, sin Buñuel ni Dalí."
+    },
+    "explication": "«Un perro andaluz» (1929), coescrito por Luis Buñuel y Salvador Dalí, es un manifiesto del cine surrealista, famoso por su montaje de imágenes impactantes sin lógica narrativa. La película nació de dos sueños: una navaja cortando un ojo (Buñuel) y una mano llena de hormigas (Dalí).\n\nFuente: https://fr.wikipedia.org/wiki/Un_chien_andalou",
+    "astuce": null
+  },
+  {
+    "id": "b44e84e4-5f16-4c78-b901-967ddb09bd17",
+    "statut": "traduite",
+    "enonce": "¿Qué director de fotografía, colaborador habitual de los hermanos Coen, ganó el Óscar a la mejor fotografía por «Blade Runner 2049» (2018) y luego por «1917» (2020)?",
+    "reponse": "Roger Deakins",
+    "choix": [
+      "Roger Deakins",
+      "Emmanuel Lubezki",
+      "Janusz Kamiński",
+      "Hoyte van Hoytema"
+    ],
+    "notesParChoix": {
+      "Emmanuel Lubezki": "Director de fotografía mexicano, tres Óscar consecutivos por «Gravity», «Birdman» y «The Revenant».",
+      "Janusz Kamiński": "Director de fotografía polaco, colaborador habitual de Steven Spielberg.",
+      "Hoyte van Hoytema": "Director de fotografía neerlandés, colaborador de Christopher Nolan en «Interstellar» y «Dunkerque»."
+    },
+    "explication": "Deakins iluminó una docena de películas de los Coen, de «Barton Fink» (1991) a «¡Salve, César!» (2016); el Óscar de «Blade Runner 2049» llegó en su decimocuarta nominación, tras trece derrotas, entre ellas «The Shawshank Redemption», «Fargo» y «No Country for Old Men».\n\nFuente: https://fr.wikipedia.org/wiki/Roger_Deakins",
+    "astuce": "Deakins, el ojo de los Coen, premiado con Villeneuve y Mendes; Lubezki, con Cuarón e Iñárritu."
+  },
+  {
+    "id": "ddc4d526-8c82-4b32-a222-ad3be1647c80",
+    "statut": "traduite",
+    "enonce": "¿Qué película ganó en 2010 los Óscar a la mejor fotografía, la mejor dirección artística y los mejores efectos visuales?",
+    "reponse": "Avatar",
+    "choix": [
+      "Avatar",
+      "The Hurt Locker",
+      "District 9",
+      "Star Trek"
+    ],
+    "notesParChoix": {
+      "The Hurt Locker": "Nominada nueve veces en la misma gala, no ganó ninguno de estos tres Óscar.",
+      "District 9": "Nominada a efectos visuales, se fue sin ninguna estatuilla.",
+      "Star Trek": "Nominada a efectos visuales, solo ganó el Óscar al mejor maquillaje."
+    },
+    "explication": "Nominada nueve veces, la película solo ganó estas tres estatuillas, todas técnicas: el Óscar a la mejor película se le escapó.\n\nFuente: https://fr.wikipedia.org/wiki/Avatar_(film,_2009)",
+    "astuce": "Avatar se lleva lo técnico; mejor película, «The Hurt Locker», de Kathryn Bigelow, ex de Cameron."
+  },
+  {
+    "id": "48442f88-6ada-4815-a1b8-9332efb90643",
+    "statut": "traduite",
+    "enonce": "¿Qué película ganó el Óscar a la mejor película en 2024, en la 96.ª gala?",
+    "reponse": "Oppenheimer",
+    "choix": [
+      "Oppenheimer",
+      "Barbie",
+      "Killers of the Flower Moon",
+      "Pobres criaturas"
+    ],
+    "notesParChoix": {
+      "Barbie": "Película de Greta Gerwig estrenada el mismo año, enorme éxito comercial, pero no ganó a mejor película.",
+      "Killers of the Flower Moon": "Película de Martin Scorsese estrenada en 2023, nominada pero no ganadora en 2024.",
+      "Pobres criaturas": "Película de Yórgos Lánthimos, con varios Óscar técnicos y de interpretación en 2024, pero no el de mejor película."
+    },
+    "explication": "«Oppenheimer» (2023), película biográfica de Christopher Nolan sobre el físico Robert Oppenheimer, ganó el Óscar a la mejor película en 2024, entre un total de siete estatuillas, incluida la de mejor director para Nolan.\n\nFuente: https://fr.wikipedia.org/wiki/96e_cérémonie_des_Oscars",
+    "astuce": "El «padre de la bomba» hizo estallar el palmarés: Oppenheimer, mejor película en los Óscar 2024."
+  },
+  {
+    "id": "45f9c020-d132-468b-9429-321d0c949b0a",
+    "statut": "traduite",
+    "enonce": "¿Qué película ganó el Óscar a la mejor película internacional en 2026, tras recibir el Gran Premio en el Festival de Cannes 2025?",
+    "reponse": "Valor sentimental",
+    "choix": [
+      "Valor sentimental",
+      "Un simple accidente",
+      "La zona de interés",
+      "Anatomía de una caída"
+    ],
+    "notesParChoix": {
+      "Un simple accidente": "Película del iraní Jafar Panahi, Palma de Oro 2025; presentada por Francia, fue nominada al Óscar internacional 2026, sin ganarlo.",
+      "La zona de interés": "Película británica de Jonathan Glazer, Gran Premio en Cannes 2023 y Óscar a mejor película internacional en 2024, no en 2026.",
+      "Anatomía de una caída": "Película francesa de Justine Triet, Palma de Oro 2023; ganó en 2024 el Óscar al mejor guion original, no el de película internacional."
+    },
+    "explication": "«Valor sentimental» (Affeksjonsverdi), película noruega de Joachim Trier, ganó el Óscar a la mejor película internacional el 15 de marzo de 2026 —una primicia para Noruega—, meses después de recibir el Gran Premio en Cannes 2025.\n\nFuente: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": "«La zona de interés» logró Gran Premio y Óscar en 2023-2024; en 2025-2026, «Valor sentimental»."
+  },
+  {
+    "id": "5a04a1de-878c-4d4b-9717-fd7fa1120f82",
+    "statut": "traduite",
+    "enonce": "¿Qué película ganó el Óscar a la mejor película en la 98.ª gala de los Óscar, el 15 de marzo de 2026?",
+    "reponse": "Una batalla tras otra",
+    "choix": [
+      "Una batalla tras otra",
+      "Sinners",
+      "Hamnet",
+      "KPop Demon Hunters"
+    ],
+    "notesParChoix": {
+      "Sinners": "Película de Ryan Coogler, récord absoluto de 16 nominaciones, que se llevó cuatro Óscar, incluido el de mejor actor (Michael B. Jordan), pero no el de mejor película.",
+      "Hamnet": "Película que valió a Jessie Buckley el Óscar a la mejor actriz, pero no el de mejor película.",
+      "KPop Demon Hunters": "Ganadora del Óscar a la mejor película de animación en 2026, no el de mejor película."
+    },
+    "explication": "«Una batalla tras otra», de Paul Thomas Anderson, ganó el Óscar a la mejor película en la 98.ª gala, el 15 de marzo de 2026, por delante de «Sinners», entre otras. Se llevó seis estatuillas, incluida la de mejor director.\n\nFuente: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": "Tras años sin premio, Paul Thomas Anderson gana al fin: una estatuilla tras otra."
+  },
+  {
+    "id": "edc4c11b-22a7-42de-b1a0-9e1c9ca917c9",
+    "statut": "traduite",
+    "enonce": "¿Qué película alemana de 1920, dirigida por Robert Wiene, se considera la obra fundadora del cine expresionista alemán, con sus decorados pintados de formas deformadas y angulosas?",
+    "reponse": "El gabinete del doctor Caligari",
+    "choix": [
+      "El gabinete del doctor Caligari",
+      "Nosferatu, el vampiro",
+      "Metrópolis",
+      "El gólem"
+    ],
+    "notesParChoix": {
+      "Nosferatu, el vampiro": "Película expresionista alemana también, pero no es de Robert Wiene.",
+      "Metrópolis": "Película muda alemana también, pero no es de Robert Wiene.",
+      "El gólem": "Película fantástica alemana de Paul Wegener (1920), sobre una criatura de arcilla."
+    },
+    "explication": "Las sombras y los trazos de luz están pintados directamente en los decorados: telas pintadas que el productor Erich Pommer dijo haber elegido ante todo porque costaban mucho menos que decorados construidos.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Cabinet_du_docteur_Caligari",
+    "astuce": "Nosferatu es de Murnau, Metrópolis de Lang, el Gólem de Wegener: Robert Wiene firma Caligari."
+  },
+  {
+    "id": "4ca37740-fc4a-409b-ab9a-cca383216194",
+    "statut": "traduite",
+    "enonce": "¿Qué película estadounidense de 1927, con Al Jolson, se considera el primer largometraje con escenas habladas y cantadas sincronizadas, el inicio del cine sonoro?",
+    "reponse": "El cantor de jazz",
+    "choix": [
+      "El cantor de jazz",
+      "Cantando bajo la lluvia",
+      "King Kong",
+      "El chico"
+    ],
+    "notesParChoix": {
+      "Cantando bajo la lluvia": "Comedia musical de 1952 que cuenta precisamente, con perspectiva, esa transición al sonoro.",
+      "King Kong": "Película estadounidense de 1933, sonora pero posterior a «El cantor de jazz».",
+      "El chico": "Película muda de Charlie Chaplin (1921), anterior a la llegada del sonoro."
+    },
+    "explication": "«El cantor de jazz» (1927), con Al Jolson, mezcla escenas mudas clásicas con secuencias habladas y cantadas sincronizadas, marcando simbólicamente el comienzo del cine sonoro en Hollywood. En ella, Jolson suelta: «¡Esperen un momento, todavía no han oído nada!».\n\nFuente: https://fr.wikipedia.org/wiki/Le_Chanteur_de_jazz",
+    "astuce": "«Cantando bajo la lluvia» (1952) cuenta el sonoro; «El cantor de jazz» (1927) lo lanzó."
+  },
+  {
+    "id": "a3e30c90-b532-42a8-8c87-6dec5c806d3a",
+    "statut": "traduite",
+    "enonce": "¿Qué película estadounidense de 1941, dirigida e interpretada por Orson Welles, suele citarse entre las mejores de la historia del cine?",
+    "reponse": "Citizen Kane",
+    "choix": [
+      "Citizen Kane",
+      "Casablanca",
+      "Vértigo",
+      "El padrino"
+    ],
+    "notesParChoix": {
+      "Casablanca": "Película de Michael Curtiz estrenada en 1942, con Humphrey Bogart e Ingrid Bergman: Welles no actúa en ella.",
+      "Vértigo": "Película de Alfred Hitchcock (1958), que arrebató a Citizen Kane el primer puesto en la encuesta de Sight and Sound en 2012.",
+      "El padrino": "Película de Francis Ford Coppola estrenada en 1972, con Marlon Brando y Al Pacino."
+    },
+    "explication": "La película se inspira en parte en la vida del magnate de la prensa William Randolph Hearst, que intentó impedir su estreno.\n\nFuente: https://fr.wikipedia.org/wiki/Citizen_Kane",
+    "astuce": "Welles tenía 25 años, y «Rosebud», lo último que susurra Kane, no es más que un trineo."
+  },
+  {
+    "id": "85591a7f-96b8-4e84-8fce-19d252a95f27",
+    "statut": "traduite",
+    "enonce": "¿Qué película estadounidense de 1942, con Humphrey Bogart e Ingrid Bergman, es famosa por la frase de culto «Play it again, Sam», aunque nunca se dice exactamente así?",
+    "reponse": "Casablanca",
+    "choix": [
+      "Casablanca",
+      "Lo que el viento se llevó",
+      "Citizen Kane",
+      "Notorious"
+    ],
+    "notesParChoix": {
+      "Lo que el viento se llevó": "Película de Victor Fleming estrenada en 1939, con Clark Gable y Vivien Leigh.",
+      "Citizen Kane": "Película de Orson Welles estrenada en 1941, sin Bogart ni Bergman.",
+      "Notorious": "Película de Alfred Hitchcock estrenada en 1946: Ingrid Bergman actúa junto a Cary Grant, no a Bogart."
+    },
+    "explication": "En la película, Ilsa dice «Play it, Sam. Play As Time Goes By». «Casablanca» ganó el Óscar a la mejor película en 1944, con un presupuesto de poco más de un millón de dólares, modesto para la Warner.\n\nFuente: https://fr.wikipedia.org/wiki/Casablanca_(film)",
+    "astuce": "CASABLANCA es la ciudad marroquí donde transcurre la historia: el título es el lugar."
+  },
+  {
+    "id": "7c5d5d30-3826-41b8-98ae-f0dfe8837241",
+    "statut": "traduite",
+    "enonce": "¿Qué película estadounidense sigue siendo, ajustando la recaudación a la inflación, el mayor éxito comercial de la historia del cine?",
+    "reponse": "Lo que el viento se llevó",
+    "choix": [
+      "Lo que el viento se llevó",
+      "Titanic",
+      "Avatar",
+      "Casablanca"
+    ],
+    "notesParChoix": {
+      "Titanic": "Mantuvo doce años el récord de recaudación bruta, pero con la inflación, «Lo que el viento se llevó» la supera.",
+      "Avatar": "Más de 2,9 mil millones de dólares brutos, pero con la inflación, «Lo que el viento se llevó» la supera.",
+      "Casablanca": "Clásico de 1942 coronado con el Óscar a la mejor película: un prestigio inmenso, pero no este récord de taquilla."
+    },
+    "explication": "Estrenada en 1939 y adaptada de la novela de Margaret Mitchell, necesitó tres directores sucesivos y un presupuesto considerado entonces colosal.\n\nFuente: https://fr.wikipedia.org/wiki/Autant_en_emporte_le_vent_(film)",
+    "astuce": "«Lo que el viento SE LLEVÓ»: con la inflación, SE LLEVÓ toda la taquilla."
+  },
+  {
+    "id": "66e57de8-89a2-4968-a04d-f1c9cecb8197",
+    "statut": "traduite",
+    "enonce": "¿Qué película estadounidense, Palma de Oro en 2024 y Óscar a la mejor película en 2025, cuenta la historia de una stripper que se casa con el hijo de un oligarca ruso?",
+    "reponse": "Anora",
+    "choix": [
+      "Anora",
+      "The Florida Project",
+      "Uncut Gems",
+      "Pretty Woman"
+    ],
+    "notesParChoix": {
+      "The Florida Project": "Película anterior de Sean Baker (2017), presentada en Cannes en la Quincena de los Realizadores, fuera de la competición por la Palma.",
+      "Uncut Gems": "Película de los hermanos Safdie (2019), no de Sean Baker.",
+      "Pretty Woman": "Comedia romántica de 1990 con Julia Roberts, sin relación con Sean Baker."
+    },
+    "explication": "«Anora» recibió la Palma de Oro el 25 de mayo de 2024 y luego cinco Óscar en 2025, incluido el de mejor película, siendo una de las pocas películas en reunir ambos premios.\n\nFuente: https://fr.wikipedia.org/wiki/Anora_(film)",
+    "astuce": null
+  },
+  {
+    "id": "2bf65c80-4b09-4dd3-992d-56d1e5d68e5b",
+    "statut": "traduite",
+    "enonce": "¿Qué película de animación de Pixar de 2008 tiene de protagonista a un robot que se quedó solo en la Tierra tras la partida de la humanidad?",
+    "reponse": "WALL-E",
+    "choix": [
+      "WALL-E",
+      "Inside Out",
+      "Up",
+      "Ratatouille"
+    ],
+    "notesParChoix": null,
+    "explication": "La primera media hora casi no tiene diálogos, una apuesta narrativa audaz para una película familiar dirigida a un público muy amplio, que la crítica celebró pese al riesgo comercial.\n\nFuente: https://fr.wikipedia.org/wiki/WALL-E",
+    "astuce": "WALL-E es Waste Allocation Load Lifter, Earth-class: un compactador de basura «clase Tierra»."
+  },
+  {
+    "id": "317d15c7-b94c-4c32-981f-034517a36f27",
+    "statut": "traduite",
+    "enonce": "¿Qué película de animación estadounidense de 2004, dirigida por Robert Zemeckis con Tom Hanks, es el primer largometraje hecho íntegramente con captura de actuación?",
+    "reponse": "Polar Express",
+    "choix": [
+      "Polar Express",
+      "Beowulf",
+      "Avatar",
+      "Cuento de Navidad"
+    ],
+    "notesParChoix": {
+      "Beowulf": "Otra película con captura de actuación de Robert Zemeckis, pero estrenada en 2007, después de «Polar Express».",
+      "Avatar": "Película de James Cameron (2009) que usa la captura de actuación de forma más avanzada, pero es posterior.",
+      "Cuento de Navidad": "Otra película con captura de actuación de Zemeckis, estrenada en 2009, más tardía."
+    },
+    "explication": "«Polar Express» (2004), de Robert Zemeckis, con Tom Hanks en varios papeles, figura en el Guinness como la primera película hecha íntegramente con captura de actuación: los movimientos de los actores, incluida la cara, se registran y se trasladan a imágenes de síntesis.\n\nFuente: https://fr.wikipedia.org/wiki/Le_P%C3%B4le_express",
+    "astuce": "Polar Express es la locomotora de la captura de actuación: Beowulf y Scrooge van en los vagones."
+  },
+  {
+    "id": "a3bb4406-1be3-4bf5-a5e6-cfbab109cb9a",
+    "statut": "traduite",
+    "enonce": "¿Qué película de animación estadounidense, fenómeno cultural y musical de 2025, ganó el Óscar a la mejor película de animación en 2026?",
+    "reponse": "KPop Demon Hunters",
+    "choix": [
+      "KPop Demon Hunters",
+      "Zootopia 2",
+      "Elio",
+      "The Bad Guys 2"
+    ],
+    "notesParChoix": {
+      "Zootopia 2": "Secuela de Disney estrenada en 2025, gran éxito comercial, pero no ganó el Óscar 2026.",
+      "Elio": "Película de animación de Pixar estrenada en 2025, no ganó el Óscar a la mejor película de animación 2026.",
+      "The Bad Guys 2": "Secuela animada estrenada en 2025, no ganó el Óscar 2026."
+    },
+    "explication": "Producida por Sony Pictures Animation y distribuida por Netflix, la película recibió la misma noche el Óscar a la mejor canción original por «Golden».\n\nFuente: https://fr.wikipedia.org/wiki/KPop_Demon_Hunters",
+    "astuce": null
+  },
+  {
+    "id": "ec62579c-a806-4a17-bb78-f70f5927a1ec",
+    "statut": "traduite",
+    "enonce": "¿Qué película de animación francesa, dirigida por Sylvain Chomet, tiene de protagonistas a una abuela y su nieto ciclista?",
+    "reponse": "Las trillizas de Belleville",
+    "choix": [
+      "Las trillizas de Belleville",
+      "Kirikú y la bruja",
+      "Persépolis",
+      "La vida de Calabacín"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta película casi sin diálogos fue nominada en 2004 a dos Óscar: mejor película de animación y mejor canción original por «Belleville Rendez-vous».\n\nFuente: https://fr.wikipedia.org/wiki/Les_Triplettes_de_Belleville",
+    "astuce": "Un TRIplete es también una bici de tres plazas: las TRIllizas, buen título para un ciclista."
+  },
+  {
+    "id": "25a2b8dd-5ee3-4080-9e61-52e158192874",
+    "statut": "traduite",
+    "enonce": "¿Qué película de terror de William Friedkin, estrenada en 1973, muestra a una niña poseída por un demonio?",
+    "reponse": "El exorcista",
+    "choix": [
+      "El exorcista",
+      "Rosemary's Baby",
+      "La profecía",
+      "Amityville"
+    ],
+    "notesParChoix": null,
+    "explication": "Poseída, la pequeña Regan lanza un vómito verde y gira la cabeza. Al estrenarse en cines, la película provocó reacciones tan violentas —desmayos, vómitos— que algunas salas tuvieron ambulancias previstas.\n\nFuente: https://en.wikipedia.org/wiki/The_Exorcist_(film)",
+    "astuce": null
+  }
+]

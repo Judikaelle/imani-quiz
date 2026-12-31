@@ -1,0 +1,807 @@
+[
+  {
+    "id": "9dc1bad7-4a13-4b45-987d-6210217a7124",
+    "statut": "traduite",
+    "enonce": "¿Qué designa el efecto Dunning-Kruger?",
+    "reponse": "Quienes menos saben tienden a sobrestimar su competencia",
+    "choix": [
+      "Quienes menos saben tienden a sobrestimar su competencia",
+      "Quienes más saben se sobrestiman más que quienes empiezan",
+      "La confianza en sí aumenta siempre con la experiencia real",
+      "Quienes empiezan piden más ayuda que las personas expertas"
+    ],
+    "notesParChoix": {
+      "Quienes más saben se sobrestiman más que quienes empiezan": "Es al revés: en el estudio de 1999, las personas más competentes tendían más bien a infravalorarse.",
+      "La confianza en sí aumenta siempre con la experiencia real": "Justamente no: las personas menos competentes suelen ser las más seguras.",
+      "Quienes empiezan piden más ayuda que las personas expertas": "No tiene relación: el efecto trata de cómo juzgamos nuestro propio nivel."
+    },
+    "explication": "Carecer de competencia en un campo priva también de las herramientas necesarias para valorar correctamente la propia incompetencia en él.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_Dunning-Kruger",
+    "astuce": null
+  },
+  {
+    "id": "80a3b347-bc7f-497f-bc3c-0756a678141c",
+    "statut": "traduite",
+    "enonce": "¿Qué predice el efecto von Restorff, muy citado en diseño de experiencia de usuario (UX)?",
+    "reponse": "Un elemento distinto entre otros parecidos se recuerda más",
+    "choix": [
+      "Un elemento distinto entre otros parecidos se recuerda más",
+      "El centro de una lista es siempre lo que mejor se recuerda",
+      "Cuantas más opciones hay, más rápida es la decisión",
+      "Los elementos cercanos se perciben como separados"
+    ],
+    "notesParChoix": {
+      "El centro de una lista es siempre lo que mejor se recuerda": "Es al revés: según el efecto de posición serial, se recuerda mejor el principio y el final de una lista que el centro.",
+      "Cuantas más opciones hay, más rápida es la decisión": "La ley de Hick dice lo contrario: el tiempo de decisión crece con el número de opciones.",
+      "Los elementos cercanos se perciben como separados": "La ley de proximidad de la Gestalt dice lo contrario: agrupamos los elementos cercanos."
+    },
+    "explication": "Descrito en 1933 por Hedwig von Restorff, este «efecto de aislamiento» explica que el botón de llamada a la acción (CTA) se distinga a simple vista de los demás botones de una interfaz.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_von_Restorff",
+    "astuce": "Von RESTorff: lo que no es como el RESTo se queda en la memoria."
+  },
+  {
+    "id": "67d90efb-4e78-46f2-9bcb-c05626217b35",
+    "statut": "traduite",
+    "enonce": "¿Qué significan las tres letras del modelo SOC de Paul y Margret Baltes sobre el envejecimiento con éxito?",
+    "reponse": "Selección, Optimización, Compensación",
+    "choix": [
+      "Selección, Optimización, Compensación",
+      "Solidez, Observación, Control",
+      "Serenidad, Organización, Crecimiento",
+      "Salud, Objetivo, Capacidad"
+    ],
+    "notesParChoix": {
+      "Solidez, Observación, Control": "Señuelo con las iniciales correctas: el modelo no habla de solidez ni de control.",
+      "Serenidad, Organización, Crecimiento": "Señuelo con las iniciales correctas: la C del modelo es la compensación de las pérdidas, no el crecimiento.",
+      "Salud, Objetivo, Capacidad": "Señuelo con las iniciales correctas: la S es la selección de prioridades, no la salud."
+    },
+    "explication": "Este modelo describe cómo seguimos adaptándonos a edades avanzadas pese a tener menos recursos: se eligen prioridades, se concentran las fuerzas en ellas y se compensa con otros medios lo que declina.\n\nFuente: https://en.wikipedia.org/wiki/Paul_Baltes",
+    "astuce": "El viejo Rubinstein toca menos obras, las ensaya más y frena antes de los pasajes rápidos: S, O, C."
+  },
+  {
+    "id": "288f1bf5-6407-4551-ab9d-a06e87c8570a",
+    "statut": "traduite",
+    "enonce": "¿Qué dice la ley de Hick, muy usada en diseño UX?",
+    "reponse": "El tiempo de decisión aumenta con el número de opciones",
+    "choix": [
+      "El tiempo de decisión aumenta con el número de opciones",
+      "Los objetos cercanos se perciben como un mismo grupo",
+      "El inicio y el final de una lista se recuerdan mejor",
+      "La carga cognitiva disminuye con la repetición"
+    ],
+    "notesParChoix": {
+      "Los objetos cercanos se perciben como un mismo grupo": "Es la ley de proximidad, una de las leyes de la Gestalt (psicología de la forma).",
+      "El inicio y el final de una lista se recuerdan mejor": "Son los efectos de primacía y de recencia: tratan de la memoria, no del tiempo de decisión.",
+      "La carga cognitiva disminuye con la repetición": "Eso describe el efecto del entrenamiento, que automatiza una tarea; la ley de Hick trata del número de opciones."
+    },
+    "explication": "La ley de Hick-Hyman, formulada por el psicólogo británico William Edmund Hick (1952) y el estadounidense Ray Hyman (1953), dice que el tiempo de decisión crece como el logaritmo del número de opciones: duplicarlas alarga ese tiempo sin duplicarlo. En diseño UX se invoca para aligerar los menús.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Hick",
+    "astuce": "La HIstoria de HIck: cuantas más opciones hay, más dudas."
+  },
+  {
+    "id": "0aa07e51-bd0e-4d61-8627-95ffcc6fae85",
+    "statut": "traduite",
+    "enonce": "¿Qué sesgo cognitivo es la tendencia a buscar y retener sobre todo la información que encaja con lo que ya se cree?",
+    "reponse": "El sesgo de confirmación",
+    "choix": [
+      "El sesgo de confirmación",
+      "El efecto halo",
+      "El sesgo de anclaje",
+      "El efecto Barnum"
+    ],
+    "notesParChoix": null,
+    "explication": "Este sesgo, muy estudiado en psicología cognitiva, explica en parte por qué cuesta tanto hacer cambiar de opinión a alguien con hechos que contradicen lo que ya piensa.\n\nFuente: https://fr.wikipedia.org/wiki/Biais_de_confirmation",
+    "astuce": "El sesgo de CONFIRMACIÓN: buscamos lo que CONFIRMA lo que ya creemos."
+  },
+  {
+    "id": "d1cbf21f-1ee8-455b-999e-100649c49dee",
+    "statut": "traduite",
+    "enonce": "¿Qué sesgo cognitivo hace que una afirmación oída varias veces acabe pareciendo más creíble, sea cierta o no?",
+    "reponse": "El efecto de verdad ilusoria",
+    "choix": [
+      "El efecto de verdad ilusoria",
+      "El efecto de mera exposición",
+      "El efecto de contraste",
+      "El sesgo de anclaje"
+    ],
+    "notesParChoix": {
+      "El efecto de mera exposición": "No dice nada sobre la verdad que se atribuye a una afirmación.",
+      "El efecto de contraste": "No tiene que ver con la repetición de una afirmación.",
+      "El sesgo de anclaje": "No tiene que ver con la repetición de una afirmación."
+    },
+    "explication": "La repetición hace que una afirmación se procese con más facilidad, y esa soltura pasa por señal de verdad: el efecto funciona incluso en quien sabe la respuesta correcta.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_de_v%C3%A9rit%C3%A9_illusoire",
+    "astuce": "La mera exposición hace GUSTAR lo que se ve otra vez; la verdad ilusoria hace CREER lo que se oye."
+  },
+  {
+    "id": "a4bf0be3-c95a-4046-8d8e-a0747def2ee2",
+    "statut": "traduite",
+    "enonce": "¿Quién formuló en 1949, en «The Organization of Behavior», el principio de plasticidad sináptica según el cual las neuronas que se activan juntas repetidamente refuerzan su conexión?",
+    "reponse": "Donald Hebb",
+    "choix": [
+      "Donald Hebb",
+      "Karl Lashley",
+      "Roger Sperry",
+      "Wilder Penfield"
+    ],
+    "notesParChoix": {
+      "Karl Lashley": "Psicólogo estadounidense, director de tesis de Hebb en Harvard, conocido por sus trabajos sobre el engrama.",
+      "Roger Sperry": "Neuropsicólogo estadounidense, Nobel de 1981 por sus trabajos sobre los dos hemisferios cerebrales.",
+      "Wilder Penfield": "Neurocirujano canadiense nacido en Estados Unidos, con quien Hebb trabajó en 1937 en el Instituto Neurológico de Montreal."
+    },
+    "explication": "Donald Hebb describe allí la «sinapsis de Hebb», resumida más tarde como «cells that fire together, wire together». Más de veinte años después, el descubrimiento de la potenciación a largo plazo dio un equivalente biológico, en el centro de las teorías de la memoria.\n\nFuente: https://fr.wikipedia.org/wiki/Donald_Hebb ; https://www.mcgill.ca/neuro/about/donald-hebb-phd",
+    "astuce": "En HeBB, las dos B van juntas como dos neuronas que se activan a la vez y se unen."
+  },
+  {
+    "id": "ecf87aeb-a396-4293-91f3-07646b8cb6ea",
+    "statut": "traduite",
+    "enonce": "¿Qué investigador estadounidense, pionero del enfoque del «curso de vida» (life course), publicó en 1974 «Children of the Great Depression»?",
+    "reponse": "Glen Elder",
+    "choix": [
+      "Glen Elder",
+      "Erik Erikson",
+      "Urie Bronfenbrenner",
+      "Daniel Levinson"
+    ],
+    "notesParChoix": {
+      "Erik Erikson": "Psicoanalista estadounidense, pero ni este libro ni este enfoque son suyos.",
+      "Urie Bronfenbrenner": "Psicólogo estadounidense, pero este libro no es suyo.",
+      "Daniel Levinson": "Psicólogo estadounidense que estudió la edad adulta, pero este libro no es suyo."
+    },
+    "explication": "En este libro, Glen Elder sigue a niños y niñas de California nacidos en los años 1920 hasta la madurez: la época y el lugar donde se crece marcan toda una vida, uno de los principios del curso de vida.\n\nFuente: https://en.wikipedia.org/wiki/Glen_Elder_(sociologist)",
+    "astuce": "ELDER significa «mayor» en inglés: parece hecho para quien sigue vidas hasta la madurez."
+  },
+  {
+    "id": "496b454d-120f-4ec5-a2f2-6ef2eecd7f3e",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto desarrolla un psicoanalista francés en los años 1950 para explicar la psicosis, retomando y ampliando una idea de Freud?",
+    "reponse": "La forclusión",
+    "choix": [
+      "La forclusión",
+      "La represión",
+      "La sublimación",
+      "La transferencia"
+    ],
+    "notesParChoix": {
+      "La represión": "Concepto freudiano: las representaciones inconciliables con el yo se empujan al inconsciente, de donde regresan. Es el mecanismo de la neurosis, al que Lacan opone la forclusión.",
+      "La sublimación": "Concepto freudiano: la pulsión se desvía de su fin sexual hacia actividades socialmente valoradas, como el arte o el trabajo intelectual.",
+      "La transferencia": "Traslado a otra persona, el analista en la cura, de sentimientos vividos hacia las primeras figuras amadas, casi siempre los padres."
+    },
+    "explication": "Acuñada por Jacques Lacan a partir de la Verwerfung («rechazo») de Freud, la forclusión se opone a la represión neurótica: un significante, el Nombre-del-Padre, nunca llegó a funcionar para el sujeto, en lugar de haber sido apartado después.\n\nFuente: https://fr.wikipedia.org/wiki/Forclusion_(psychanalyse)",
+    "astuce": "FORclusión, de «fors» (fuera) y cerrar: el significante se queda fuera, nunca admitido."
+  },
+  {
+    "id": "1f64d3c5-28b6-472f-99bd-9bddd637d8ef",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto del psicólogo Leon Festinger designa el malestar que se siente al mantener dos creencias o conductas contradictorias?",
+    "reponse": "La disonancia cognitiva",
+    "choix": [
+      "La disonancia cognitiva",
+      "El sesgo de confirmación",
+      "El efecto halo",
+      "La reactancia psicológica"
+    ],
+    "notesParChoix": null,
+    "explication": "Para reducir ese malestar, la persona suele cambiar sus creencias antes que su conducta, lo que explica, por ejemplo, que quien fuma y conoce los riesgos siga restándoles importancia en vez de dejarlo.\n\nFuente: https://fr.wikipedia.org/wiki/Dissonance_cognitive",
+    "astuce": "Disonancia, como en música: dos creencias que suenan mal juntas."
+  },
+  {
+    "id": "020074a1-5dea-4b80-84b9-0511d7ce943b",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto, teorizado por el psicólogo Robert Zajonc, es la tendencia a apreciar más un estímulo solo por haberlo encontrado muchas veces, sin ningún refuerzo?",
+    "reponse": "El efecto de mera exposición",
+    "choix": [
+      "El efecto de mera exposición",
+      "El efecto halo",
+      "El efecto Pigmalión",
+      "La disonancia cognitiva"
+    ],
+    "notesParChoix": {
+      "El efecto halo": "Una impresión general positiva o negativa influye en el juicio de cualidades concretas.",
+      "El efecto Pigmalión": "Otro efecto conocido de la psicología social, pero no se debe a la simple repetición de un estímulo.",
+      "La disonancia cognitiva": "Malestar psicológico nacido de mantener creencias o conductas contradictorias."
+    },
+    "explication": "El psicólogo estadounidense de origen polaco Robert Zajonc (1923-2008) mostró que la mera exposición repetida a un estímulo, incluso sin refuerzo, basta para que guste más, un fenómeno que describió en 1968 y llamó «efecto de mera exposición» (mere exposure effect). Es uno de los resortes de la publicidad, que repite el mismo eslogan: a fuerza de verlo, acaba gustando.\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Zajonc",
+    "astuce": null
+  },
+  {
+    "id": "255fca9a-8a0e-43e2-8cee-cd4b2dd52178",
+    "statut": "traduite",
+    "enonce": "¿Qué lingüista y teórico estadounidense desarrolló la gramática generativa y la hipótesis de una «gramática universal» innata en el ser humano?",
+    "reponse": "Noam Chomsky",
+    "choix": [
+      "Noam Chomsky",
+      "Leonard Bloomfield",
+      "Zellig Harris",
+      "Edward Sapir"
+    ],
+    "notesParChoix": {
+      "Leonard Bloomfield": "Lingüista estadounidense, padre del distribucionalismo de inspiración conductista (Language, 1933): su influencia decayó al imponerse la gramática generativa de Chomsky.",
+      "Zellig Harris": "Lingüista estadounidense, discípulo de Bloomfield y profesor de Chomsky en la Universidad de Pensilvania: desarrolló el análisis distribucional, no la gramática universal.",
+      "Edward Sapir": "Lingüista y antropólogo estadounidense, origen de la hipótesis Sapir-Whorf, según la cual la lengua moldea nuestra percepción del mundo: un relativismo, no una gramática universal innata."
+    },
+    "explication": "Con «Estructuras sintácticas» (1957) funda la gramática generativa; según Chomsky, al nacer traemos una «gramática universal» común a todas las lenguas. Chomsky también se hizo famoso como intelectual comprometido, crítico de la política exterior de Estados Unidos.\n\nFuente: https://fr.wikipedia.org/wiki/Noam_Chomsky",
+    "astuce": "«Las ideas verdes incoloras duermen furiosamente»: gramatical y absurda, una frase de Chomsky."
+  },
+  {
+    "id": "872a0009-8fc2-48f2-a4ec-132b7008e197",
+    "statut": "traduite",
+    "enonce": "¿Qué médico es quien fundó el psicoanálisis y teorizó el inconsciente y las pulsiones reprimidas?",
+    "reponse": "Sigmund Freud",
+    "choix": [
+      "Sigmund Freud",
+      "Carl Gustav Jung",
+      "Alfred Adler",
+      "Jacques Lacan"
+    ],
+    "notesParChoix": {
+      "Carl Gustav Jung": "Psiquiatra suizo, uno de los primeros discípulos de Freud, del que se separa para fundar la psicología analítica.",
+      "Alfred Adler": "Médico vienés del círculo de Freud, rompe con él en 1911 y funda la psicología individual.",
+      "Jacques Lacan": "Psiquiatra y psicoanalista francés nacido en 1901, que abogó por un «retorno a Freud» mucho después del nacimiento del psicoanálisis."
+    },
+    "explication": "Neurólogo de formación, Freud desarrolló el psicoanálisis en Viena a finales del siglo XIX, apoyándose en la interpretación de los sueños y en la asociación libre para explorar el inconsciente de sus pacientes.\n\nFuente: https://fr.wikipedia.org/wiki/Sigmund_Freud",
+    "astuce": "Jung y Adler, sus discípulos; Lacan, su lector francés: Freud es el primero de los cuatro."
+  },
+  {
+    "id": "b22f1c7b-add8-47c0-93c1-eeff19f94440",
+    "statut": "traduite",
+    "enonce": "¿Qué médico y psicólogo social francés, autor de «Psicología de las masas» (1895), teorizó que el individuo en una multitud pierde sentido crítico y se vuelve más sugestionable, impulsivo y sensible a líderes carismáticos?",
+    "reponse": "Gustave Le Bon",
+    "choix": [
+      "Gustave Le Bon",
+      "Gabriel Tarde",
+      "Émile Durkheim",
+      "Serge Moscovici"
+    ],
+    "notesParChoix": {
+      "Gabriel Tarde": "Contemporáneo de Le Bon, autor de «Las leyes de la imitación» (1890); también escribió sobre las masas («La opinión y la multitud», 1901), pero no «Psicología de las masas».",
+      "Émile Durkheim": "Fundador de la sociología francesa, crítico del enfoque psicologizante de Le Bon sobre los hechos sociales.",
+      "Serge Moscovici": "Psicólogo social del siglo XX que actualizó las tesis de Le Bon en «La era de las multitudes» (1981), sin ser su autor original."
+    },
+    "explication": "Gustave Le Bon (1841-1931) marcó a fondo el pensamiento político del siglo XX: en 1926, Mussolini declaró haber releído «no sé cuántas veces» su «Psicología de las masas».\n\nFuente: https://fr.wikipedia.org/wiki/Gustave_Le_Bon",
+    "astuce": null
+  },
+  {
+    "id": "062e656e-e6a2-4bf6-a829-e31f23f9526f",
+    "statut": "traduite",
+    "enonce": "¿Qué neurocirujano estableció, estimulando la corteza de pacientes operados con anestesia local, los mapas sensoriales y motores del cuerpo que se representan como un «homúnculo»?",
+    "reponse": "Wilder Penfield",
+    "choix": [
+      "Wilder Penfield",
+      "Paul Broca",
+      "Karl Lashley",
+      "Roger Sperry"
+    ],
+    "notesParChoix": null,
+    "explication": "En los años 1930 y 1940, Wilder Penfield cartografió la corteza sensitivomotora estimulando con electricidad el cerebro de pacientes con epilepsia conscientes durante la operación, y reveló que la representación cortical del cuerpo es proporcional a la importancia funcional de cada zona, no a su tamaño real (Penfield y Rasmussen, The Cerebral Cortex of Man, 1950).\n\nFuente: https://fr.wikipedia.org/wiki/Wilder_Penfield",
+    "astuce": "Juego con PENFIELD: pen, el bolígrafo, y field, el campo: dibujó el mapa de la corteza."
+  },
+  {
+    "id": "82e6cab2-bfb9-43d8-8c86-6b78d96ae665",
+    "statut": "traduite",
+    "enonce": "¿Qué neurólogo francés, profesor en la Salpêtrière en el siglo XIX, estudió la histeria con hipnosis y formó al joven Sigmund Freud durante una estancia en París en 1885-1886?",
+    "reponse": "Jean-Martin Charcot",
+    "choix": [
+      "Jean-Martin Charcot",
+      "Pierre Janet",
+      "Théodule Ribot",
+      "Hippolyte Bernheim"
+    ],
+    "notesParChoix": {
+      "Pierre Janet": "Discípulo de Charcot, que le confió en 1889 el laboratorio de psicología de la Salpêtrière, tras la estancia de Freud; creó el término «subconsciente».",
+      "Théodule Ribot": "Fundador de la psicología científica francesa, contemporáneo de Charcot pero sin vínculo directo con Freud.",
+      "Hippolyte Bernheim": "Líder de la escuela de Nancy, rival de Charcot sobre la hipnosis; Freud lo visitó en Nancy en 1889, no en París."
+    },
+    "explication": "Charcot (1825-1893), que además dio nombre a la esclerosis lateral amiotrófica, la «enfermedad de Charcot», convertía sus lecciones en la Salpêtrière en auténticas demostraciones públicas de hipnosis. Freud, su alumno de octubre de 1885 a febrero de 1886, logró traducir al alemán algunos de sus trabajos.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Martin_Charcot",
+    "astuce": null
+  },
+  {
+    "id": "3a3c6e9b-f280-44d5-9f44-17730175af4d",
+    "statut": "traduite",
+    "enonce": "¿Qué neuropsicólogo recibió el Nobel de Fisiología o Medicina en 1981 por sus trabajos sobre el «cerebro dividido», que mostraron que los dos hemisferios separados pueden funcionar de forma independiente?",
+    "reponse": "Roger Sperry",
+    "choix": [
+      "Roger Sperry",
+      "Antonio Damasio",
+      "Konrad Lorenz",
+      "Eric Kandel"
+    ],
+    "notesParChoix": {
+      "Antonio Damasio": "Neurocientífico contemporáneo conocido por sus trabajos sobre las emociones y la conciencia, sin Nobel por el cerebro dividido.",
+      "Konrad Lorenz": "Etólogo austriaco, Nobel de 1973 por sus trabajos sobre el comportamiento animal (impronta), un tema distinto.",
+      "Eric Kandel": "Neurocientífico, Nobel de 2000 por sus trabajos sobre las bases moleculares de la memoria."
+    },
+    "explication": "Roger Sperry (1913-1994) recibió el Nobel de Fisiología o Medicina en 1981 por sus experimentos con pacientes con el cuerpo calloso seccionado, que demostraron que cada hemisferio puede procesar información y reaccionar casi de forma autónoma.\n\nFuente: https://fr.wikipedia.org/wiki/Roger_Sperry",
+    "astuce": "«SPlit-brain» y «SPerry» empiezan igual: el cerebro dividido lleva a Sperry."
+  },
+  {
+    "id": "26a876e2-bb86-41da-89c0-06ea16f69260",
+    "statut": "traduite",
+    "enonce": "¿Qué fisiólogo y endocrinólogo creó el concepto de «síndrome general de adaptación», describiendo en 1936 la respuesta del organismo al estrés en tres fases (alarma, resistencia, agotamiento)?",
+    "reponse": "Hans Selye",
+    "choix": [
+      "Hans Selye",
+      "Walter Cannon",
+      "Richard Lazarus",
+      "Robert Yerkes"
+    ],
+    "notesParChoix": null,
+    "explication": "A partir de inyecciones de extractos ováricos en ratas, Hans Selye observa que las agresiones más diversas (frío, heridas, intoxicaciones) provocan las mismas lesiones; en 1936 describe en la revista Nature este «síndrome general de adaptación» en tres fases (alarma, resistencia, agotamiento), que funda la investigación moderna sobre el estrés. La reacción de «lucha o huida» la describió Walter Cannon.\n\nFuente: https://fr.wikipedia.org/wiki/Hans_Selye",
+    "astuce": "Selye tomó de la física la palabra «estrés», el esfuerzo de un material, y la aplicó al cuerpo."
+  },
+  {
+    "id": "e91b31ac-0434-493d-af36-33a56dc21c41",
+    "statut": "traduite",
+    "enonce": "¿Qué plano de transporte, dibujado por Harry Beck sin respetar las distancias reales, se convirtió en un modelo de legibilidad imitado en todo el mundo?",
+    "reponse": "El plano del metro de Londres",
+    "choix": [
+      "El plano del metro de Londres",
+      "El plano del metro de París",
+      "El plano del metro de Nueva York",
+      "El plano del metro de Tokio"
+    ],
+    "notesParChoix": {
+      "El plano del metro de París": "Beck sí dibujó al menos dos versiones, pero sin encargo, y quedaron en nada."
+    },
+    "explication": "Beck lo había dibujado en su tiempo libre, sin encargo. Aunque al principio dudaba, London Transport lo puso a prueba en un pequeño folleto: el público lo adoptó enseguida y su principio aún se usa.\n\nFuente: https://fr.wikipedia.org/wiki/Plan_du_m%C3%A9tro_de_Londres",
+    "astuce": "Mind the gap… entre el mapa y la ciudad: en Beck, el metro de Londres son solo rectas y 45°."
+  },
+  {
+    "id": "244a9de4-99bf-4c0c-b639-dd2768dcf661",
+    "statut": "traduite",
+    "enonce": "¿Qué principio, sacado de experimentos con monos capuchinos, dice que una conducta muy probable (como jugar) puede reforzar otra poco probable (como estudiar)?",
+    "reponse": "El principio de Premack",
+    "choix": [
+      "El principio de Premack",
+      "La ley del efecto",
+      "El principio del reforzamiento diferencial",
+      "La ley de Yerkes-Dodson"
+    ],
+    "notesParChoix": {
+      "La ley del efecto": "Formulada por Thorndike en 1911: una respuesta seguida de satisfacción tiende a repetirse; no convierte una conducta en el reforzador de otra.",
+      "El principio del reforzamiento diferencial": "Procedimiento del condicionamiento operante: reforzar una respuesta y no otra; no compara la probabilidad de dos conductas.",
+      "La ley de Yerkes-Dodson": "Publicada en 1908, relaciona el rendimiento con el nivel de activación, no con el refuerzo."
+    },
+    "explication": "Formulado por el psicólogo David Premack a finales de los años 1950, convierte el refuerzo en algo relativo: una actividad solo refuerza a otra menos probable que ella. También se llama la «regla de la abuela»: termina las verduras y tendrás helado.\n\nFuente: https://en.wikipedia.org/wiki/Premack's_principle",
+    "astuce": "PREmack: la actividad PREferida premia a la que se deja para después."
+  },
+  {
+    "id": "2dc27d3a-a010-4ea6-bec6-59e6b582e10a",
+    "statut": "traduite",
+    "enonce": "¿Qué psicoanalista teorizó el «objeto transicional», como un peluche o una mantita, que ayuda a la criatura a manejar la separación de su madre?",
+    "reponse": "Donald Winnicott",
+    "choix": [
+      "Donald Winnicott",
+      "John Bowlby",
+      "Melanie Klein",
+      "René Spitz"
+    ],
+    "notesParChoix": {
+      "John Bowlby": "Teórico del apego, se interesa por el vínculo afectivo con quien cuida, no por un objeto material.",
+      "Melanie Klein": "Influyó en Winnicott, pero no fue quien teorizó el objeto transicional.",
+      "René Spitz": "Estudió los efectos de la carencia afectiva (hospitalismo), sin relación con el objeto transicional."
+    },
+    "explication": "Donald Winnicott (1896-1971), pediatra y psicoanalista británico, teorizó el objeto transicional: un objeto (peluche, tela) en el que la criatura deposita parte de la relación con su madre, lo que facilita que vaya ganando autonomía.\n\nFuente: https://fr.wikipedia.org/wiki/Donald_Winnicott",
+    "astuce": "WINNIcott, como WINNIe the Pooh: el peluche es su objeto transicional."
+  },
+  {
+    "id": "c1b587b3-60bd-4759-9312-1b5d907e0394",
+    "statut": "traduite",
+    "enonce": "¿Qué psicoanalista y sociólogo germano-estadounidense, cercano a la Escuela de Fráncfort, escribió «El miedo a la libertad» (1941), donde analiza por qué algunas personas huyen de la libertad hacia regímenes autoritarios?",
+    "reponse": "Erich Fromm",
+    "choix": [
+      "Erich Fromm",
+      "Herbert Marcuse",
+      "Theodor Adorno",
+      "Wilhelm Reich"
+    ],
+    "notesParChoix": {
+      "Herbert Marcuse": "Miembro de la Escuela de Fráncfort, autor de «El hombre unidimensional», distinto de «El miedo a la libertad».",
+      "Theodor Adorno": "Teórico de la «industria cultural» con Horkheimer, una obra distinta de la de Fromm.",
+      "Wilhelm Reich": "Psicoanalista marxista heterodoxo, teórico del orgón, distinto de Fromm."
+    },
+    "explication": "Fromm había dejado en 1939 el Instituto de Investigación Social, el hogar de la Escuela de Fráncfort, y se hizo ciudadano estadounidense en 1940, un año antes de que el libro saliera en Nueva York.\n\nFuente: https://fromm-online.org/en/life/important-dates/",
+    "astuce": "Su título original, «Escape FROM Freedom», casi contiene el nombre de su autor: FROMM."
+  },
+  {
+    "id": "6fb458ec-3a40-4546-9e29-4e35c4b0c499",
+    "statut": "traduite",
+    "enonce": "¿Qué psiquiatra estadounidense, tras romper con el psicoanálisis, fundó la terapia cognitiva al teorizar que los pensamientos automáticos sesgados mantienen la depresión?",
+    "reponse": "Aaron Beck",
+    "choix": [
+      "Aaron Beck",
+      "Albert Ellis",
+      "Martin Seligman",
+      "Carl Rogers"
+    ],
+    "notesParChoix": {
+      "Albert Ellis": "Fundó unos años antes que Beck la terapia racional-emotiva (REBT), un enfoque cognitivo distinto.",
+      "Martin Seligman": "Teórico de la indefensión aprendida y fundador de la psicología positiva, no de la terapia cognitiva.",
+      "Carl Rogers": "Fundador del enfoque centrado en la persona, no directivo, sin atacar los pensamientos automáticos."
+    },
+    "explication": "Aaron Beck (1921-2021), psiquiatra estadounidense formado primero en psicoanálisis, fundó la terapia cognitiva al observar que las personas con depresión sufrían pensamientos automáticos sesgados, que se podían modificar con un trabajo terapéutico específico.\n\nFuente: https://fr.wikipedia.org/wiki/Aaron_Beck",
+    "astuce": "El BDI, la escala de depresión que se rellena en todas partes, es el «Beck Depression Inventory»."
+  },
+  {
+    "id": "bbb6bbe0-ee3d-40ef-be92-927868f7dc78",
+    "statut": "traduite",
+    "enonce": "¿Qué psiquiatra austriaco, superviviente de los campos de concentración nazis, fundó la logoterapia, un enfoque centrado en la búsqueda de sentido como motor de la existencia?",
+    "reponse": "Viktor Frankl",
+    "choix": [
+      "Viktor Frankl",
+      "Bruno Bettelheim",
+      "Alfred Adler",
+      "Erich Fromm"
+    ],
+    "notesParChoix": {
+      "Bruno Bettelheim": "Psicoanalista austriaco también internado en un campo, pero conocido por sus trabajos sobre el autismo infantil.",
+      "Alfred Adler": "Psiquiatra austriaco fundador de la psicología individual, muerto antes de la Segunda Guerra Mundial.",
+      "Erich Fromm": "Psicoanalista humanista germano-estadounidense, autor de «El miedo a la libertad»."
+    },
+    "explication": "Viktor Frankl (1905-1997), psiquiatra vienés, elabora la logoterapia antes de la guerra. Deportado en 1942 a Theresienstadt y luego a Auschwitz y al campo de Kaufering, es liberado el 27 de abril de 1945 y cuenta esos años en «El hombre en busca de sentido».\n\nFuente: https://fr.wikipedia.org/wiki/Viktor_Frankl",
+    "astuce": "Freud la primera escuela de Viena, Adler la segunda; la tercera, la del sentido, es Frankl."
+  },
+  {
+    "id": "3d9a88af-e382-4566-8a5f-63a021161ab2",
+    "statut": "traduite",
+    "enonce": "¿Qué psiquiatra y psicoanalista es el autor de la teoría del apego, que describe el vínculo afectivo temprano entre la criatura y su principal figura de cuidado?",
+    "reponse": "John Bowlby",
+    "choix": [
+      "John Bowlby",
+      "Mary Ainsworth",
+      "Erik Erikson",
+      "Jean Piaget"
+    ],
+    "notesParChoix": {
+      "Mary Ainsworth": "Psicóloga del desarrollo, colaboradora de Bowlby: su «situación extraña» reveló los tipos de apego, pero las bases de la teoría son de Bowlby.",
+      "Erik Erikson": "Psicoanalista germano-estadounidense, autor de una teoría del desarrollo psicosocial en ocho etapas.",
+      "Jean Piaget": "Psicólogo y epistemólogo suizo, teórico de las etapas del desarrollo de la inteligencia infantil."
+    },
+    "explication": "Sus trabajos se apoyan en particular en la observación de niños y niñas separados de sus padres durante la Segunda Guerra Mundial.\n\nFuente: https://fr.wikipedia.org/wiki/John_Bowlby",
+    "astuce": "Oye «bowl», cuenco, en BOWLby: nos apegamos a quien consuela, no al cuenco que nos llenan."
+  },
+  {
+    "id": "cebf5f14-637f-476c-8f0a-bb9f27fad785",
+    "statut": "traduite",
+    "enonce": "¿Qué psiquiatra, antiguo discípulo de Freud antes de su ruptura, desarrolló los conceptos de inconsciente colectivo y arquetipos?",
+    "reponse": "Carl Gustav Jung",
+    "choix": [
+      "Carl Gustav Jung",
+      "Alfred Adler",
+      "Otto Rank",
+      "Sándor Ferenczi"
+    ],
+    "notesParChoix": null,
+    "explication": "Jung rompió con Freud sobre todo por el lugar central dado a la sexualidad en la teoría psicoanalítica, y desarrolló en su lugar la idea de un inconsciente colectivo compartido por toda la humanidad, poblado de símbolos universales.\n\nFuente: https://fr.wikipedia.org/wiki/Carl_Gustav_Jung",
+    "astuce": "Arquetipos e inconsciente colectivo: toda una JUNGla de símbolos."
+  },
+  {
+    "id": "71d3f405-48ea-4122-9486-99040ba804c9",
+    "statut": "traduite",
+    "enonce": "¿Qué psiquiatra, teórico del estadio del espejo, renovó a fondo el psicoanálisis releyéndolo a través de la lingüística estructural?",
+    "reponse": "Jacques Lacan",
+    "choix": [
+      "Jacques Lacan",
+      "Sigmund Freud",
+      "Carl Gustav Jung",
+      "Melanie Klein"
+    ],
+    "notesParChoix": {
+      "Sigmund Freud": "Neurólogo austriaco, fundador del psicoanálisis; Lacan abogaba por un «retorno a Freud».",
+      "Carl Gustav Jung": "Psiquiatra suizo, discípulo y luego disidente de Freud, fundador de la psicología analítica.",
+      "Melanie Klein": "Psicoanalista austro-británica, figura destacada del movimiento psicoanalítico británico."
+    },
+    "explication": "Su célebre fórmula «el inconsciente está estructurado como un lenguaje» marcó el pensamiento francés del siglo XX, aunque su estilo, deliberadamente complejo, sigue teniendo fama de difícil.\n\nFuente: https://fr.wikipedia.org/wiki/Jacques_Lacan",
+    "astuce": "Narciso se miraba en un LAgo; LAcan habla del estadio del espejo."
+  },
+  {
+    "id": "b97ed4e7-1c17-437c-a49b-991f97fd41a2",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo creó en 1970, con chimpancés, la prueba de reconocerse en el espejo, usada desde entonces para estudiar la conciencia de sí en los animales?",
+    "reponse": "Gordon Gallup",
+    "choix": [
+      "Gordon Gallup",
+      "Jean Piaget",
+      "B. F. Skinner",
+      "Harry Harlow"
+    ],
+    "notesParChoix": null,
+    "explication": "La prueba consiste en marcar discretamente la cara de un sujeto dormido y ver luego si toca la marca al verse en un espejo. Pocas especies la superan, entre ellas los grandes simios, los delfines y las urracas; los humanos lo logran hacia los 18 meses.\n\nFuente: https://fr.wikipedia.org/wiki/Test_du_miroir",
+    "astuce": "No es George Gallup, el de las encuestas: Gordon Gallup sondea chimpancés con espejo."
+  },
+  {
+    "id": "88beffba-f11c-46ee-a665-3190efe69985",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo distinguió tres estilos de liderazgo (autoritario, democrático y laissez-faire) a partir de experimentos sobre dinámica de grupos?",
+    "reponse": "Kurt Lewin",
+    "choix": [
+      "Kurt Lewin",
+      "Solomon Asch",
+      "Stanley Milgram",
+      "Muzafer Sherif"
+    ],
+    "notesParChoix": {
+      "Solomon Asch": "Estudió la conformidad con el juicio del grupo, no los estilos de liderazgo.",
+      "Stanley Milgram": "Estudió la obediencia a la autoridad, no la dinámica de grupos ni el liderazgo.",
+      "Muzafer Sherif": "Estudió los conflictos entre grupos (la «cueva de los ladrones»), no los estilos de liderazgo."
+    },
+    "explication": "Con sus estudiantes Ronald Lippitt y Ralph White, Lewin puso en 1939 a grupos infantiles que construían maquetas de aviones bajo monitores directivos, participativos o laissez-faire: el estilo influía tanto en el trabajo hecho como en la satisfacción. También le debemos la fórmula B = f(P, E): la conducta depende de la persona y su entorno.\n\nFuente: https://fr.wikipedia.org/wiki/Kurt_Lewin",
+    "astuce": "La propia expresión «dinámica de grupos» es de Lewin: es su padre."
+  },
+  {
+    "id": "c1d22259-50ae-4491-b87d-a2aafb834c4d",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo desarrolló el concepto de «flow» (fluir), un estado de absorción total en una actividad, cuando el equilibrio entre reto percibido y habilidades maximiza la implicación?",
+    "reponse": "Mihaly Csikszentmihalyi",
+    "choix": [
+      "Mihaly Csikszentmihalyi",
+      "Martin Seligman",
+      "Ed Diener",
+      "Daniel Goleman"
+    ],
+    "notesParChoix": null,
+    "explication": "Nacido en 1934 en Fiume (hoy Rijeka), de padre diplomático húngaro, emigrado a Estados Unidos a los 22 años, Mihaly Csikszentmihalyi expone el flow en «Flow: The Psychology of Optimal Experience» (1990): metas claras, respuesta inmediata, equilibrio entre reto y habilidades. Un concepto central de la psicología positiva.\n\nFuente: https://fr.wikipedia.org/wiki/Mihály_Csíkszentmihályi",
+    "astuce": "Csikszentmihalyi suena más o menos a «chik-SENT-mi-jai»: como «sent me high», el flow que eleva."
+  },
+  {
+    "id": "9e5fd80a-359a-4729-8c98-ce5eb2faf02d",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo desarrolló el modelo PEN de la personalidad, con las dimensiones de psicoticismo, extraversión y neuroticismo?",
+    "reponse": "Hans Eysenck",
+    "choix": [
+      "Hans Eysenck",
+      "Gordon Allport",
+      "Raymond Cattell",
+      "Julian Rotter"
+    ],
+    "notesParChoix": {
+      "Gordon Allport": "Psicólogo estadounidense de la teoría jerárquica de los rasgos (cardinales, centrales, secundarios), no del modelo PEN.",
+      "Raymond Cattell": "Psicólogo de los «16 factores de personalidad», un modelo distinto del PEN de Eysenck.",
+      "Julian Rotter": "Psicólogo estadounidense del concepto de locus de control, sin relación con el modelo PEN."
+    },
+    "explication": "Nacido en Berlín en 1916 y exiliado en Inglaterra en los años 1930, Eysenck formalizó este modelo de tres dimensiones en el Institute of Psychiatry de Londres.\n\nFuente: https://fr.wikipedia.org/wiki/Hans_Eysenck",
+    "astuce": "Cattell cuenta 16 factores, Eysenck solo tres: las letras P, E y N."
+  },
+  {
+    "id": "8007ab6d-44d5-41d6-a4b1-0109c588dd68",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo desarrolló una teoría de la personalidad que distingue rasgos cardinales, centrales y secundarios?",
+    "reponse": "Gordon Allport",
+    "choix": [
+      "Gordon Allport",
+      "Hans Eysenck",
+      "Raymond Cattell",
+      "Carl Rogers"
+    ],
+    "notesParChoix": {
+      "Hans Eysenck": "Psicólogo germano-británico del modelo PEN (psicoticismo, extraversión, neuroticismo), un enfoque distinto.",
+      "Raymond Cattell": "Psicólogo británico-estadounidense de los «16 factores de personalidad», teoría distinta de la de Allport.",
+      "Carl Rogers": "Psicólogo humanista estadounidense del enfoque centrado en la persona, no un teórico de los rasgos."
+    },
+    "explication": "Allport expuso esta jerarquía de rasgos sobre todo en «Personality: A Psychological Interpretation» (1937).\n\nFuente: https://en.wikipedia.org/wiki/Gordon_Allport",
+    "astuce": "ALLport suena a ALL, «todo»: en su teoría, el rasgo cardinal domina TODA la personalidad."
+  },
+  {
+    "id": "a2b474f7-261a-4ac0-a87c-ae34896e8fa2",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo formuló la «ley del efecto», según la cual una conducta seguida de una consecuencia satisfactoria tiende a repetirse, a partir de experimentos con gatos en una «caja problema»?",
+    "reponse": "Edward Thorndike",
+    "choix": [
+      "Edward Thorndike",
+      "B. F. Skinner",
+      "Iván Pávlov",
+      "Wolfgang Köhler"
+    ],
+    "notesParChoix": {
+      "B. F. Skinner": "Prolongó la ley del efecto de Thorndike en el condicionamiento operante, con su caja de Skinner.",
+      "Iván Pávlov": "Estudió el condicionamiento clásico (reflejo condicionado), no el aprendizaje por ensayo y error.",
+      "Wolfgang Köhler": "Teorizó más bien un aprendizaje súbito por «insight» en chimpancés, opuesto al ensayo y error."
+    },
+    "explication": "Thorndike saca de ahí su tesis de 1898, «Animal Intelligence»: de intento en intento, sus gatos salían de la jaula cada vez más rápido. Formula la ley en 1911.\n\nFuente: https://fr.wikipedia.org/wiki/Edward_Thorndike",
+    "astuce": "Gatos en la caja de Thorndike; ratas y palomas en la de Skinner."
+  },
+  {
+    "id": "a59b0923-2947-49db-bd25-86c9dc14bcee",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo ideó la «tarea de selección», un acertijo de cuatro cartas publicado en 1966 que la mayoría falla por intentar confirmar la regla en vez de ponerla a prueba?",
+    "reponse": "Peter Wason",
+    "choix": [
+      "Peter Wason",
+      "Daniel Kahneman",
+      "Leon Festinger",
+      "Solomon Asch"
+    ],
+    "notesParChoix": {
+      "Daniel Kahneman": "Psicólogo israelí-estadounidense, Nobel de Economía 2002, conocido por sus trabajos sobre sesgos cognitivos con Amos Tversky.",
+      "Leon Festinger": "Psicólogo estadounidense, autor de la teoría de la disonancia cognitiva.",
+      "Solomon Asch": "Psicólogo estadounidense nacido en Varsovia, conocido por su experimento sobre el conformismo a principios de los 50."
+    },
+    "explication": "El británico Peter Wason mostraba, por ejemplo, las cartas D, K, 5 y 7, con la regla «si una carta tiene una D en una cara, tiene un 5 en la otra». Hay que voltear la D y el 7: una D detrás del 7 la desmentiría. La mayoría voltea la D y el 5, que no puede desmentirla.\n\nFuente: https://fr.wikipedia.org/wiki/T%C3%A2che_de_s%C3%A9lection_de_Wason",
+    "astuce": "El juego de la serie 2-4-6 (1960) también es de Wason: perseguía el sesgo de confirmación."
+  },
+  {
+    "id": "870c2af0-744c-44fa-baad-2bd7bc8fc1f9",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo llevó a cabo en Stanford la «prueba del malvavisco», que mide la capacidad infantil de aplazar una recompensa para obtener otra mayor?",
+    "reponse": "Walter Mischel",
+    "choix": [
+      "Walter Mischel",
+      "Albert Bandura",
+      "Jerome Bruner",
+      "Jean Piaget"
+    ],
+    "notesParChoix": {
+      "Albert Bandura": "También profesor en Stanford, autor de la teoría del aprendizaje social y del experimento del muñeco Bobo, no de la prueba del malvavisco.",
+      "Jerome Bruner": "Psicólogo del desarrollo cognitivo, teórico del andamiaje (scaffolding).",
+      "Jean Piaget": "Teórico de las etapas del desarrollo cognitivo, sin relación con el autocontrol diferido."
+    },
+    "explication": "Walter Mischel (1930-2018), nacido en Viena, realizó en Stanford desde finales de los años 1960 sus experimentos sobre el aplazamiento de la recompensa; el de 1972 dio nombre a la prueba: a solas ante una golosina, las criaturas podían comerla ya o esperar para recibir dos. Seguimientos publicados en 1988 y 1990 mostraron una correlación entre la paciencia infantil y el éxito posterior, que réplicas más amplias han relativizado mucho.\n\nFuente: https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment",
+    "astuce": "Dos experimentos con peques en Stanford: el muñeco Bobo de Bandura, el malvavisco de Mischel."
+  },
+  {
+    "id": "967e6982-3d3b-4678-a213-315c0c832df8",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo creó las escalas de inteligencia WAIS y WISC, que introdujeron el cociente intelectual por desviación en lugar de por edad mental?",
+    "reponse": "David Wechsler",
+    "choix": [
+      "David Wechsler",
+      "Alfred Binet",
+      "Howard Gardner",
+      "Raymond Cattell"
+    ],
+    "notesParChoix": {
+      "Alfred Binet": "Pionero francés de los test de inteligencia (escala Binet-Simon, 1905), basados en la edad mental, mucho antes del CI por desviación.",
+      "Howard Gardner": "Teórico de las inteligencias múltiples, en ruptura con la idea de un CI global único.",
+      "Raymond Cattell": "Psicólogo que distingue la inteligencia fluida y la cristalizada, ajeno a las escalas de Wechsler."
+    },
+    "explication": "Nacido en Rumanía en 1896 y llegado a Nueva York con seis años, David Wechsler publica el WISC infantil en 1949 y la WAIS para personas adultas en 1955. Su CI ya no compara la edad mental con la real: sitúa a cada persona respecto a la media de su edad, fijada en 100.\n\nFuente: https://fr.wikipedia.org/wiki/David_Wechsler",
+    "astuce": "La W de WAIS y de WISC es la W de Wechsler."
+  },
+  {
+    "id": "5afb6f27-d858-45a7-a5c0-02e11caa2ba7",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo teorizó la «zona de desarrollo próximo», la distancia entre lo que una criatura puede lograr sola y lo que logra con ayuda de alguien más avanzado?",
+    "reponse": "Lev Vygotski",
+    "choix": [
+      "Lev Vygotski",
+      "Jean Piaget",
+      "Jerome Bruner",
+      "Henri Wallon"
+    ],
+    "notesParChoix": {
+      "Jean Piaget": "Contemporáneo de Vygotski, pero este concepto no es suyo.",
+      "Jerome Bruner": "Psicólogo estadounidense, de una generación más joven: este concepto no es suyo.",
+      "Henri Wallon": "Psicólogo francés contemporáneo de Vygotski, que insistió en el papel de las emociones en el desarrollo."
+    },
+    "explication": "Lev Vygotski (1896-1934), psicólogo soviético, teorizó la zona de desarrollo próximo: el espacio entre las tareas que se hacen sin ayuda y las que se logran con alguien más competente, base de las pedagogías socioconstructivistas.\n\nFuente: https://fr.wikipedia.org/wiki/Lev_Vygotski",
+    "astuce": "Piaget ve a quien busca sin ayuda; Vygotski, a quien recibe ayuda: la zona próxima es suya."
+  },
+  {
+    "id": "feea1091-b7e9-411c-9afe-796494d347d0",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo alemán fundó en 1879, en Leipzig, el primer laboratorio de psicología experimental del mundo?",
+    "reponse": "Wilhelm Wundt",
+    "choix": [
+      "Wilhelm Wundt",
+      "William James",
+      "Iván Pávlov",
+      "John B. Watson"
+    ],
+    "notesParChoix": null,
+    "explication": "Esa fecha marca por convención el nacimiento de la psicología como disciplina científica autónoma.\n\nFuente: https://fr.wikipedia.org/wiki/Wilhelm_Wundt",
+    "astuce": null
+  },
+  {
+    "id": "d6fc8ef9-89bd-4841-b616-dc88e8fcbada",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense diseñó en los años 1960 un famoso experimento en el que voluntarios creían dar, por orden, descargas eléctricas cada vez más fuertes a alguien desconocido?",
+    "reponse": "Stanley Milgram",
+    "choix": [
+      "Stanley Milgram",
+      "Philip Zimbardo",
+      "Solomon Asch",
+      "Leon Festinger"
+    ],
+    "notesParChoix": null,
+    "explication": "En el experimento publicado en 1963, el más conocido, 26 participantes de 40, el 65 %, llegaron a la descarga máxima de 450 voltios pese a las protestas simuladas de la víctima; otras variantes dieron porcentajes mucho más bajos.\n\nFuente: https://fr.wikipedia.org/wiki/Stanley_Milgram",
+    "astuce": "Asch las líneas, Zimbardo la cárcel: las descargas eléctricas son de Milgram."
+  },
+  {
+    "id": "efa36114-0d8b-4e26-b3a8-d7e32e8621fe",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense desarrolló la pirámide de las necesidades, con las fisiológicas en la base y la autorrealización en la cima?",
+    "reponse": "Abraham Maslow",
+    "choix": [
+      "Abraham Maslow",
+      "Carl Rogers",
+      "B. F. Skinner",
+      "Albert Bandura"
+    ],
+    "notesParChoix": null,
+    "explication": "Maslow expone su jerarquía de necesidades en 1943, pero nunca dibujó una pirámide: la primera aparece en 1960, obra de un psicólogo consultor, Charles McDermid, diez años antes de la muerte de Maslow.\n\nFuente: https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs",
+    "astuce": "En MaSLOW está SLOW, «lento» en inglés: la pirámide se sube despacio, piso a piso."
+  },
+  {
+    "id": "59d67d12-8d5f-471c-92b2-8931f94fa09b",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense fundó en los años 1950 la terapia racional-emotiva (hoy REBT), uno de los primeros enfoques cognitivo-conductuales, que ataca las creencias irracionales?",
+    "reponse": "Albert Ellis",
+    "choix": [
+      "Albert Ellis",
+      "Aaron Beck",
+      "B. F. Skinner",
+      "John B. Watson"
+    ],
+    "notesParChoix": {
+      "Aaron Beck": "Fundó la terapia cognitiva unos años después que Ellis, centrándose en la depresión.",
+      "B. F. Skinner": "Fundador del conductismo radical y del condicionamiento operante, sin dimensión cognitiva.",
+      "John B. Watson": "Fundador histórico del conductismo, autor del experimento del pequeño Albert, anterior a las terapias cognitivas."
+    },
+    "explication": "Albert Ellis (1913-2007) abandona el psicoanálisis hacia 1955 y formaliza en 1957 su «terapia racional», rebautizada después terapia racional-emotiva y luego REBT (Rational Emotive Behavior Therapy). Se basa en que no son los hechos, sino las creencias irracionales sobre ellos, lo que genera sufrimiento. Es el modelo ABC: el acontecimiento (A) solo hace sufrir a través de la creencia (B, belief), que fija la consecuencia (C).\n\nFuente: https://fr.wikipedia.org/wiki/Albert_Ellis",
+    "astuce": "Ellis persigue creencias irracionales, Beck pensamientos automáticos: dos padres de la TCC."
+  },
+  {
+    "id": "ca1a27a5-3b05-41a7-964f-a2a65dfc7eea",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense formalizó en 1990, con John Mayer, el concepto académico de «inteligencia emocional», antes de que un superventas de 1995 lo popularizara?",
+    "reponse": "Peter Salovey",
+    "choix": [
+      "Peter Salovey",
+      "Daniel Goleman",
+      "Howard Gardner",
+      "Robert Sternberg"
+    ],
+    "notesParChoix": null,
+    "explication": "Salovey y Mayer definen la inteligencia emocional como la capacidad de percibir, comprender y regular las emociones propias y ajenas; Goleman, cuyo superventas hizo mundialmente famoso el concepto, es más divulgador que inventor.\n\nFuente: https://fr.wikipedia.org/wiki/Intelligence_%C3%A9motionnelle",
+    "astuce": "En SaLOVEy se lee LOVE: la emoción está inscrita en su apellido."
+  },
+  {
+    "id": "0aca507b-987a-434b-af04-510f6c0a9a3f",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense formalizó en 1966 el concepto de «locus de control», que distingue a las personas según atribuyan lo que les pasa a causas internas o externas?",
+    "reponse": "Julian Rotter",
+    "choix": [
+      "Julian Rotter",
+      "Albert Bandura",
+      "Martin Seligman",
+      "Walter Mischel"
+    ],
+    "notesParChoix": {
+      "Albert Bandura": "Otra figura del aprendizaje social, conocida por el muñeco Bobo y la autoeficacia, no por el locus de control.",
+      "Martin Seligman": "Psicólogo de la indefensión aprendida y luego de la psicología positiva, no del locus de control.",
+      "Walter Mischel": "Psicólogo de la prueba del malvavisco sobre la recompensa diferida, un tema distinto del locus de control."
+    },
+    "explication": "Rotter sienta las bases de este concepto en 1954, en su teoría del aprendizaje social, y lo formaliza en 1966 con su escala interno-externo (I-E).\n\nFuente: https://fr.wikipedia.org/wiki/Lieu_de_ma%C3%AEtrise",
+    "astuce": "Bandura: la autoeficacia; Seligman: la indefensión aprendida; Rotter: el locus de control."
+  },
+  {
+    "id": "15439ff3-b0f7-4178-a29c-354f902e2677",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense formuló en 1962, con Jerome Singer, la teoría bifactorial de la emoción, según la cual una emoción resulta de interpretar una activación fisiológica?",
+    "reponse": "Stanley Schachter",
+    "choix": [
+      "Stanley Schachter",
+      "Robert Zajonc",
+      "Richard Lazarus",
+      "William James"
+    ],
+    "notesParChoix": {
+      "Robert Zajonc": "Conocido por el efecto de mera exposición, no por la teoría bifactorial de la emoción.",
+      "Richard Lazarus": "Teórico del estrés y de la evaluación cognitiva (afrontamiento), contemporáneo de Schachter: ambos nacieron en 1922.",
+      "William James": "Teórico del siglo XIX que veía la emoción como la percepción de los cambios corporales, sin el factor cognitivo de Schachter."
+    },
+    "explication": "Stanley Schachter (1922-1997) desarrolló con Jerome Singer, en 1962, la teoría bifactorial de la emoción: esta nace de combinar una activación fisiológica indiferenciada y su interpretación cognitiva según el contexto.\n\nFuente: https://fr.wikipedia.org/wiki/Stanley_Schachter",
+    "astuce": "Dos factores, dos S: la teoría bifactorial de la emoción es de Schachter y Singer."
+  },
+  {
+    "id": "f4a7e257-4e24-4e55-9ac1-8741255b76a0",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense hizo experimentos sobre la conformidad de grupo, mostrando que se podía dar una respuesta evidentemente falsa solo por seguir a la mayoría?",
+    "reponse": "Solomon Asch",
+    "choix": [
+      "Solomon Asch",
+      "Stanley Milgram",
+      "Philip Zimbardo",
+      "Leon Festinger"
+    ],
+    "notesParChoix": null,
+    "explication": "En su experimento de los años 1950, quienes participaban tenían que comparar longitudes de líneas evidentes a simple vista, pero a veces daban una respuesta claramente falsa solo porque los cómplices anteriores habían dado todos esa misma respuesta errónea.\n\nFuente: https://fr.wikipedia.org/wiki/Solomon_Asch",
+    "astuce": "Milgram las descargas, Zimbardo la cárcel, Festinger la disonancia: las líneas son de Asch."
+  }
+]

@@ -109,9 +109,45 @@ const EN: Record<string, Traduite> = {
   "demo-30": { question: "Which country invented chess, according to the most widely accepted origin?", choices: ["China", "Persia", "India", "Egypt"], answer: "India", mnemonic: "The Indian legend of Sissa: one grain on the first square, two on the second, and the kingdom runs out." },
 };
 
+/** Et en espagnol, sur les mêmes règles. */
+const ES: Record<string, Traduite> = {
+  "demo-1": { question: "¿Cuál es la capital de Australia?", choices: ["Sídney", "Melbourne", "Canberra", "Perth"], answer: "Canberra", explanation: "Sídney y Melbourne se disputaban el título: se construyó una ciudad nueva entre las dos, fundada en 1913.", mnemonic: "La capital es el punto medio, nunca la ciudad más conocida." },
+  "demo-2": { question: "¿Cuántos lados tiene un hexágono?", choices: ["5", "6", "7", "8"], answer: "6", explanation: "A Francia la llaman «el Hexágono» por sus seis lados: tres bordean el mar y tres la tierra.", mnemonic: "HEXA significa seis, como las seis patas de un hexápodo." },
+  "demo-3": { question: "¿Quién pintó La Gioconda?", choices: ["Miguel Ángel", "Leonardo da Vinci", "Rafael", "Botticelli"], answer: "Leonardo da Vinci" },
+  "demo-4": { question: "¿Cuál es el océano más grande del mundo?", choices: ["Atlántico", "Índico", "Ártico", "Pacífico"], answer: "Pacífico", mnemonic: "Todas las tierras del mundo cabrían en el Pacífico, y aún sobraría sitio." },
+  "demo-5": { question: "¿En qué año empezó la Revolución francesa?", choices: ["1769", "1789", "1799", "1804"], answer: "1789", explanation: "El 14 de julio de 1789, la toma de la Bastilla desencadena la Revolución francesa.", mnemonic: "1789: las tres últimas cifras van seguidas, 7-8-9. Ninguna otra fecha de la lista sube así." },
+  "demo-6": { question: "¿Cuál es el símbolo químico del oro?", choices: ["Ag", "Au", "Fe", "Or"], answer: "Au", explanation: "Los símbolos químicos suelen guardar el latín: Au por aurum, el oro, como Ag por argentum, la plata.", mnemonic: "AUrora: el oro tiene el color del sol que sale." },
+  "demo-7": { question: "¿Cuántas personas juegan por equipo en un campo de fútbol?", choices: ["9", "10", "11", "12"], answer: "11", mnemonic: "Una en la portería y luego 4, 4 y 2: la formación clásica suma 11." },
+  "demo-8": { question: "¿Quién escribió «Los miserables»?", choices: ["Émile Zola", "Victor Hugo", "Gustave Flaubert", "Honoré de Balzac"], answer: "Victor Hugo" },
+  "demo-9": { question: "¿A qué planeta se le llama «el planeta rojo»?", choices: ["Venus", "Júpiter", "Marte", "Saturno"], answer: "Marte", mnemonic: "Marte es rojo como el hierro oxidado de su suelo, y como el dios de la guerra que le da nombre." },
+  "demo-10": { question: "¿Cuántos continentes hay si se separan Europa y Asia, y las dos Américas?", choices: ["4", "5", "6", "7"], answer: "7", mnemonic: "Siete continentes, siete días de la semana, siete colores del arcoíris." },
+  "demo-11": { question: "¿Cuál es el río más largo del mundo?", choices: ["Amazonas", "Nilo", "Yangtsé", "Misisipi"], answer: "Nilo", explanation: "El Amazonas y el Nilo se disputan el título según cómo se midan; el Nilo sigue siendo la respuesta más aceptada." },
+  "demo-12": { question: "¿Quién compuso «La flauta mágica»?", choices: ["Beethoven", "Bach", "Mozart", "Haydn"], answer: "Mozart" },
+  "demo-13": { question: "¿Qué país tiene forma de bota?", choices: ["España", "Grecia", "Italia", "Portugal"], answer: "Italia", mnemonic: "La bota le da una patada al balón siciliano." },
+  "demo-14": { question: "¿Cuántos dientes suele tener una persona adulta?", choices: ["28", "30", "32", "34"], answer: "32", explanation: "Una persona adulta tiene 32 dientes, contando las muelas del juicio.", mnemonic: "32 es 4 × 8: ocho dientes en cada cuarto de la boca." },
+  "demo-15": { question: "¿Cuál es el país más pequeño del mundo?", choices: ["Mónaco", "Ciudad del Vaticano", "San Marino", "Liechtenstein"], answer: "Ciudad del Vaticano", mnemonic: "El país más pequeño cabe dentro de una ciudad: el Vaticano está en Roma." },
+  "demo-16": { question: "¿Quién formuló la teoría de la relatividad general?", choices: ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Max Planck"], answer: "Albert Einstein" },
+  "demo-17": { question: "¿Cuál es la moneda oficial de Japón?", choices: ["Yuan", "Won", "Yen", "Ringgit"], answer: "Yen", explanation: "Yen, yuan y won vienen del mismo carácter chino, 圓, que significa «redondo».", mnemonic: "Tres monedas redondas, una sola palabra: yen, yuan y won significan «redondo»." },
+  "demo-18": { question: "¿Cuántos huesos tiene el cuerpo humano adulto?", choices: ["186", "206", "226", "246"], answer: "206", explanation: "Un bebé nace con casi 300 huesos, que se van soldando al crecer hasta quedar en 206.", mnemonic: "Más de la mitad de los huesos están en las manos y los pies: 106 de 206." },
+  "demo-19": { question: "¿A qué rey francés se le llama «el Rey Sol»?", choices: ["Luis XIV", "Luis XV", "Luis XVI", "Francisco I"], answer: "Luis XIV", mnemonic: "Luis XIV reinó setenta y dos años, el reinado más largo de Francia: un sol que no se pone." },
+  "demo-20": { question: "¿Cuál es la montaña más alta del mundo?", choices: ["K2", "Kangchenjunga", "Everest", "Makalu"], answer: "Everest" },
+  "demo-21": { question: "¿Qué gas absorben sobre todo las plantas en la fotosíntesis?", choices: ["Oxígeno", "Nitrógeno", "Dióxido de carbono", "Hidrógeno"], answer: "Dióxido de carbono", mnemonic: "Las plantas absorben lo que espiramos y devuelven lo que respiramos." },
+  "demo-22": { question: "¿En qué ciudad está el Coliseo?", choices: ["Atenas", "Roma", "Nápoles", "Venecia"], answer: "Roma" },
+  "demo-23": { question: "¿Cómo se llama el perro de «Tintín»?", choices: ["Ideafix", "Rantanplán", "Milú", "Pif"], answer: "Milú" },
+  "demo-24": { question: "¿Cuánto tarda la Tierra en dar una vuelta completa al Sol?", choices: ["24 horas", "1 mes", "1 año", "10 años"], answer: "1 año" },
+  "demo-25": { question: "¿Qué instrumento mide la presión atmosférica?", choices: ["Termómetro", "Barómetro", "Higrómetro", "Anemómetro"], answer: "Barómetro", explanation: "Al nivel del mar, el peso del aire basta para hacer subir el mercurio 76 cm en un tubo.", mnemonic: "BARO-, del griego baros, «el peso»: el barómetro pesa el aire." },
+  "demo-26": { question: "¿Qué idioma tiene más hablantes nativos en el mundo?", choices: ["Inglés", "Español", "Mandarín", "Hindi"], answer: "Mandarín" },
+  "demo-27": { question: "¿Quién pintó «La noche estrellada»?", choices: ["Claude Monet", "Vincent van Gogh", "Paul Cézanne", "Edgar Degas"], answer: "Vincent van Gogh" },
+  "demo-28": { question: "¿Cuál es el desierto cálido más grande del mundo?", choices: ["Kalahari", "Gobi", "Sahara", "Atacama"], answer: "Sahara", mnemonic: "La trampa es la palabra «cálido»: sin ella, la respuesta sería la Antártida." },
+  "demo-29": { question: "¿Cuánto tarda, más o menos, la luz del Sol en llegar a la Tierra?", choices: ["8 segundos", "8 minutos", "8 horas", "8 días"], answer: "8 minutos" },
+  "demo-30": { question: "¿Qué país inventó el ajedrez, según el origen más aceptado?", choices: ["China", "Persia", "India", "Egipto"], answer: "India", mnemonic: "La leyenda india de Sissa: un grano en la primera casilla, dos en la segunda, y el reino no alcanza." },
+};
+
+const TRADUITES: Partial<Record<string, Record<string, Traduite>>> = { en: EN, es: ES };
+
 /** Une question de démonstration dans une langue — le français à défaut. */
 export function questionDeDemo(question: SessionQuestion, langue: string): SessionQuestion {
-  const t = langue === "en" ? EN[question.id] : undefined;
+  const t = TRADUITES[langue]?.[question.id];
   if (!t) return question;
   return {
     ...question,
@@ -120,7 +156,7 @@ export function questionDeDemo(question: SessionQuestion, langue: string): Sessi
     answer: t.answer,
     explanation: t.explanation ?? null,
     mnemonic: t.mnemonic ?? null,
-    documentTitle: "Demo questions",
+    documentTitle: langue === "es" ? "Preguntas de demostración" : "Demo questions",
   };
 }
 

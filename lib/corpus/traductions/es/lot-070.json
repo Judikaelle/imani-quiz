@@ -1,0 +1,805 @@
+[
+  {
+    "id": "bae5c812-4feb-41f0-ad37-a1f2b1552af7",
+    "statut": "traduite",
+    "enonce": "¿Qué nadadora estadounidense con discapacidad visual tiene el récord absoluto de medallas paralímpicas, entre todos los deportes, con 55?",
+    "reponse": "Trischa Zorn",
+    "choix": [
+      "Trischa Zorn",
+      "Jessica Long",
+      "Mallory Weggemann",
+      "Anastasia Pagonis"
+    ],
+    "notesParChoix": {
+      "Jessica Long": "Nadadora paralímpica estadounidense amputada de ambas piernas: una treintena de medallas desde 2004, lejos de las 55 de Zorn.",
+      "Mallory Weggemann": "Nadadora paralímpica estadounidense de categoría S7, dos veces campeona paralímpica en los Juegos de Tokio.",
+      "Anastasia Pagonis": "Nadadora paralímpica estadounidense con discapacidad visual (S11), campeona de 400 m libres en los Juegos de Tokio."
+    },
+    "explication": "Con discapacidad visual de nacimiento, Trischa Zorn nadó siete Juegos Paralímpicos seguidos, de 1980 a 2004, y ganó 41 títulos. Su última medalla, un bronce en 100 m espalda en Atenas, la logró a los 40 años.\n\nFuente: https://fr.wikipedia.org/wiki/Trischa_Zorn",
+    "astuce": "ZORN es «ira» en alemán: 55 medallas, casi el doble de las 28 de Michael Phelps."
+  },
+  {
+    "id": "23e18cad-9d4f-4ff1-93ec-20fc4b092097",
+    "statut": "traduite",
+    "enonce": "¿Qué nadadora estadounidense, varias veces plusmarquista mundial de 800 y 1500 m libres, dominó el medio fondo de la natación en los años 2010-2020?",
+    "reponse": "Katie Ledecky",
+    "choix": [
+      "Katie Ledecky",
+      "Missy Franklin",
+      "Simone Manuel",
+      "Rebecca Soni"
+    ],
+    "notesParChoix": null,
+    "explication": "Ledecky dominó los 800 y 1 500 metros libres durante más de una década (cuatro oros olímpicos seguidos en 800 m, de 2012 a 2024), con récords mundiales a veces varios segundos más rápidos que los mejores tiempos de sus rivales. En natación, solo Michael Phelps había ganado antes la misma prueba en cuatro Juegos seguidos.\n\nFuente: https://fr.wikipedia.org/wiki/Katie_Ledecky",
+    "astuce": "LeDECky, como DÉCada: más de diez años reinando en 800 y 1 500 m libres."
+  },
+  {
+    "id": "5418532e-4ec6-41ba-b946-fe6ccc934e32",
+    "statut": "traduite",
+    "enonce": "¿Qué nadadora tiene el récord del mundo de 800 metros libres en piscina larga, establecido en 8 min 4 s 12 en mayo de 2025?",
+    "reponse": "Katie Ledecky",
+    "choix": [
+      "Katie Ledecky",
+      "Janet Evans",
+      "Rebecca Adlington",
+      "Ariarne Titmus"
+    ],
+    "notesParChoix": {
+      "Janet Evans": "Estadounidense, plusmarquista de 800 m libres de 1988 a 2008 (8 min 16 s 22 en 1989), hasta que Rebecca Adlington la superó.",
+      "Rebecca Adlington": "Británica, campeona olímpica de 800 m libres en Pekín 2008, donde batió el récord mundial (8 min 14 s 10); Ledecky se lo quitó en 2013.",
+      "Ariarne Titmus": "Rival australiana de Ledecky en la piscina, sin tener este récord."
+    },
+    "explication": "Campeona olímpica de 800 m cuatro veces seguidas, de 2012 a 2024, Ledecky tiene también el récord mundial de 1500 m libres y domina el medio fondo mundial desde hace más de una década.\n\nFuente: https://fr.wikipedia.org/wiki/Katie_Ledecky",
+    "astuce": null
+  },
+  {
+    "id": "2bd263fc-ceb9-4fa9-8ba2-99a967482f0f",
+    "statut": "traduite",
+    "enonce": "¿Qué país ha ganado cuatro veces la Copa del Mundo de rugby XV, incluidas las ediciones consecutivas de 2019 y 2023?",
+    "reponse": "Sudáfrica",
+    "choix": [
+      "Sudáfrica",
+      "Nueva Zelanda",
+      "Australia",
+      "Inglaterra"
+    ],
+    "notesParChoix": {
+      "Nueva Zelanda": "Tres veces campeona del mundo (1987, 2011, 2015), ya superada por Sudáfrica.",
+      "Australia": "Dos veces campeona del mundo (1991, 1999), muy por detrás de Sudáfrica.",
+      "Inglaterra": "Campeona del mundo una sola vez, en 2003."
+    },
+    "explication": "Los Springboks fueron en 2023 el primer equipo en ganar cuatro Copas del Mundo (1995, 2007, 2019, 2023) y el segundo en revalidar el título, tras Nueva Zelanda (2011, 2015). En 1995, Nelson Mandela entregó en persona la primera de esas copas, con la camiseta de los Springboks puesta.\n\nFuente: https://fr.wikipedia.org/wiki/Coupe_du_monde_de_rugby_%C3%A0_XV",
+    "astuce": "En 2023, los Springboks ganan cuartos, semifinal y final por un punto cada vez."
+  },
+  {
+    "id": "2ca45bc8-d8f9-476c-bea1-247819f0098d",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene el récord de títulos en el campeonato del mundo de curling masculino, con 36?",
+    "reponse": "Canadá",
+    "choix": [
+      "Canadá",
+      "Suecia",
+      "Estados Unidos",
+      "Escocia"
+    ],
+    "notesParChoix": {
+      "Suecia": "Segundo país con más títulos en curling masculino, pero muy por detrás de Canadá.",
+      "Estados Unidos": "Activo en el curling internacional, pero con muchos menos títulos mundiales.",
+      "Escocia": "Cuna histórica del curling, pero sin este récord de mundiales modernos."
+    },
+    "explication": "Canadá domina con enorme diferencia el curling masculino mundial, con 36 títulos mundiales, muy por delante de Suecia, segundo país más laureado.\n\nFuente: https://fr.wikipedia.org/wiki/Championnats_du_monde_de_curling",
+    "astuce": null
+  },
+  {
+    "id": "f1714148-4001-435c-ba01-e389aab6e84f",
+    "statut": "traduite",
+    "enonce": "¿Qué organización, fundada en 1894, se encarga de organizar los Juegos Olímpicos?",
+    "reponse": "El Comité Olímpico Internacional",
+    "choix": [
+      "El Comité Olímpico Internacional",
+      "La ONU",
+      "La UNESCO",
+      "La FIFA"
+    ],
+    "notesParChoix": null,
+    "explication": "El COI tiene su sede en Lausana desde 1915: se instaló allí en plena Primera Guerra Mundial, para poner los Juegos a salvo en un país neutral. No es un organismo estatal sino una asociación privada de derecho suizo: elige las ciudades sede, reconoce los deportes y federaciones admitidos y reparte entre federaciones y comités nacionales la mayor parte de lo que generan los derechos de emisión.\n\nFuente: https://fr.wikipedia.org/wiki/Comit%C3%A9_international_olympique",
+    "astuce": "COI: Coubertin lo funda en 1894, dos años antes de los primeros Juegos de Atenas."
+  },
+  {
+    "id": "3980c7fc-cbea-4715-b0ed-f60e0c917e7a",
+    "statut": "traduite",
+    "enonce": "¿Qué pareja de vóley playa ganó tres oros olímpicos consecutivos, en 2004, 2008 y 2012?",
+    "reponse": "Kerri Walsh Jennings y Misty May-Treanor",
+    "choix": [
+      "Kerri Walsh Jennings y Misty May-Treanor",
+      "April Ross y Kerri Walsh Jennings",
+      "Sarah Pavan y Melissa Humana-Paredes",
+      "Larissa França y Juliana Felisberta"
+    ],
+    "notesParChoix": {
+      "April Ross y Kerri Walsh Jennings": "Pareja estadounidense formada después de 2012: bronce en Río 2016. En Londres, April Ross había perdido la final, con Jennifer Kessy, ante Walsh Jennings y May-Treanor.",
+      "Sarah Pavan y Melissa Humana-Paredes": "Pareja canadiense campeona del mundo en 2019, eliminada en cuartos en Tokio; Humana-Paredes logrará la plata en 2024 con Brandie Wilkerson.",
+      "Larissa França y Juliana Felisberta": "Pareja brasileña campeona del mundo en 2011, bronce en Londres 2012."
+    },
+    "explication": "Kerri Walsh Jennings y Misty May-Treanor ganaron el oro olímpico en Atenas 2004, Pekín 2008 y Londres 2012, un triplete único en el vóley playa.\n\nFuente: https://fr.wikipedia.org/wiki/Kerri_Walsh",
+    "astuce": "Con April Ross, Walsh Jennings solo logró el bronce en Río; los tres oros, con Misty May."
+  },
+  {
+    "id": "231b170f-f5e4-44ad-8cd3-291c7d632091",
+    "statut": "traduite",
+    "enonce": "¿Qué saltadora china se convirtió, en Río 2016, en la primera deportista en ganar cinco títulos olímpicos en saltos, un récord aún vigente?",
+    "reponse": "Wu Minxia",
+    "choix": [
+      "Wu Minxia",
+      "Guo Jingjing",
+      "Fu Mingxia",
+      "Chen Ruolin"
+    ],
+    "notesParChoix": {
+      "Guo Jingjing": "Saltadora china muy laureada, cuatro oros olímpicos, menos que Wu Minxia.",
+      "Fu Mingxia": "Pionera china de los saltos en los años 1990, cuatro títulos olímpicos en su carrera.",
+      "Chen Ruolin": "También cinco títulos olímpicos (10 m en 2008 y 2012, 10 m sincronizado en 2008, 2012 y 2016), pero el quinto es del 9 de agosto de 2016, dos días después del de Wu Minxia."
+    },
+    "explication": "Wu Minxia ganó su quinto oro olímpico en saltos (3 m sincronizado, con Shi Tingmao) el 7 de agosto de 2016 en Río, la primera en llegar a esa cifra; Chen Ruolin la alcanzó dos días después y nadie ha hecho más desde entonces.\n\nFuente: https://fr.wikipedia.org/wiki/Wu_Minxia",
+    "astuce": "WU suena como wǔ, «cinco» en chino: WU Minxia es la primera con cinco oros en saltos."
+  },
+  {
+    "id": "eda730bc-72ab-46e1-bbcd-4abf7d1e0dc4",
+    "statut": "traduite",
+    "enonce": "¿Qué selección de rugby XV, apodada los «All Blacks», interpreta un haka antes de cada partido?",
+    "reponse": "Nueva Zelanda",
+    "choix": [
+      "Nueva Zelanda",
+      "Sudáfrica",
+      "Australia",
+      "Fiyi"
+    ],
+    "notesParChoix": null,
+    "explication": "El haka más conocido, el «Ka Mate», es una danza tradicional maorí.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89quipe_de_Nouvelle-Z%C3%A9lande_de_rugby_%C3%A0_XV",
+    "astuce": "Wallabies: Australia. Springboks: Sudáfrica. All Blacks: Nueva Zelanda."
+  },
+  {
+    "id": "a7d1a56f-0f49-4af9-aa6b-4f9b15721aea",
+    "statut": "traduite",
+    "enonce": "¿Qué selección ganó en diciembre de 2025 su quinto título de campeona del mundo de balonmano femenino?",
+    "reponse": "Noruega",
+    "choix": [
+      "Noruega",
+      "Francia",
+      "Rusia",
+      "Dinamarca"
+    ],
+    "notesParChoix": {
+      "Francia": "Tres mundiales (2003, 2017, 2023); vigente campeona en 2025, cayó en semifinales ante Alemania y se llevó el bronce.",
+      "Rusia": "Cuatro títulos como Rusia (2001, 2005, 2007, 2009), siete con los tres de la URSS (1982, 1986, 1990), cuyo palmarés heredó.",
+      "Dinamarca": "Un solo título mundial, en 1997."
+    },
+    "explication": "Vencedoras de Alemania en la final (23-20) en Róterdam, las noruegas, ya campeonas en 1999, 2011, 2015 y 2021, son para la Federación Internacional el único equipo con cinco títulos, uno más que Rusia, que sin embargo suma siete si se añaden los tres de la URSS, cuyo palmarés heredó.\n\nFuente: https://fr.wikipedia.org/wiki/Championnat_du_monde_féminin_de_handball",
+    "astuce": "Ya fue verdugo de Francia en la final olímpica de Lille en 2024: Noruega, otra vez."
+  },
+  {
+    "id": "51078eb3-d03e-4fc9-a666-02311e1143fc",
+    "statut": "traduite",
+    "enonce": "¿Qué selección tiene el récord de títulos olímpicos en voleibol femenino, con cuatro entre 1968 y 1988?",
+    "reponse": "La URSS",
+    "choix": [
+      "La URSS",
+      "Japón",
+      "Cuba",
+      "China"
+    ],
+    "notesParChoix": {
+      "Japón": "Campeona olímpica en 1964 y 1976, solo dos títulos.",
+      "Cuba": "Tres veces campeona olímpica seguidas, en 1992, 1996 y 2000: un título menos que la URSS.",
+      "China": "Campeona olímpica en 1984, 2004 y 2016: tres títulos, uno menos que la URSS."
+    },
+    "explication": "La URSS se impuso en 1968, 1972, 1980 y 1988, antes del desmoronamiento del bloque soviético. Entretanto, perdió la final de 1976 contra Japón y boicoteó los Juegos de 1984.\n\nFuente: https://fr.wikipedia.org/wiki/Volley-ball_aux_Jeux_olympiques",
+    "astuce": "Cuatro títulos y nunca un quinto: la campeona, la URSS, desapareció en 1991."
+  },
+  {
+    "id": "b5565590-0c36-4ceb-8a54-66728453e52f",
+    "statut": "traduite",
+    "enonce": "¿Qué selección tiene el récord de títulos en la Thomas Cup, el mundial masculino por equipos de bádminton, con 14?",
+    "reponse": "Indonesia",
+    "choix": [
+      "Indonesia",
+      "China",
+      "Malasia",
+      "Dinamarca"
+    ],
+    "notesParChoix": {
+      "China": "Segundo país con más Thomas Cups, con 12 títulos, el último en 2026 ante Francia.",
+      "Malasia": "Primera campeona de la historia, en 1949 (con el nombre de Malaya), pero con solo cinco títulos.",
+      "Dinamarca": "Único país no asiático campeón de la Thomas Cup, una sola vez, en 2016."
+    },
+    "explication": "Indonesia ha ganado 14 veces la Thomas Cup, la última en 2020, lo que la convierte en el país con más títulos en la historia de esta competición.\n\nFuente: https://fr.wikipedia.org/wiki/Championnat_du_monde_de_badminton_par_équipes_masculines",
+    "astuce": "Para los hombres la Thomas Cup, récord indonesio; para las mujeres la Uber Cup, donde reina China."
+  },
+  {
+    "id": "03993bf4-33e7-4a69-9252-c2bb5494ac46",
+    "statut": "traduite",
+    "enonce": "¿Qué variante del rugby nació de una escisión en Inglaterra a finales del siglo XIX, cuando clubes del norte quisieron indemnizar a sus jugadores?",
+    "reponse": "El rugby XIII",
+    "choix": [
+      "El rugby XIII",
+      "El rugby sevens",
+      "El rugby playa",
+      "El rugby en silla de ruedas"
+    ],
+    "notesParChoix": null,
+    "explication": "Esa escisión de 1895 se debió a un desacuerdo sobre el profesionalismo. La nueva federación jugó primero con quince: no pasó a trece hasta 1906.\n\nFuente: https://fr.wikipedia.org/wiki/Rugby_%C3%A0_XIII",
+    "astuce": null
+  },
+  {
+    "id": "1b8fa01c-dbb4-4af5-afab-4bb208628f1c",
+    "statut": "traduite",
+    "enonce": "¿Qué escudería tiene el récord de títulos mundiales de constructores en Fórmula 1?",
+    "reponse": "Ferrari",
+    "choix": [
+      "Ferrari",
+      "McLaren",
+      "Williams",
+      "Mercedes"
+    ],
+    "notesParChoix": {
+      "McLaren": "Segunda escudería con más títulos de constructores, muy lejos de Ferrari.",
+      "Williams": "Nueve títulos de constructores, el último en 1997.",
+      "Mercedes": "Ocho títulos seguidos, de 2014 a 2021 (récord de consecutivos), pero lejos del total de Ferrari."
+    },
+    "explication": "Única escudería presente en todas las temporadas desde 1950, Ferrari ganó su primer título de constructores en 1961 y sigue siendo, pese a una larga sequía desde 2008, la más laureada de la historia, con dieciséis.\n\nFuente: https://fr.wikipedia.org/wiki/Championnat_du_monde_de_Formule_1",
+    "astuce": null
+  },
+  {
+    "id": "64bfce69-adc3-4950-b5c5-ea6554840b9f",
+    "statut": "traduite",
+    "enonce": "¿Qué prueba combinada femenina de atletismo reúne siete disciplinas?",
+    "reponse": "El heptatlón",
+    "choix": [
+      "El heptatlón",
+      "El decatlón",
+      "El pentatlón",
+      "El octatlón"
+    ],
+    "notesParChoix": {
+      "El decatlón": "Diez pruebas: es la combinada masculina al aire libre.",
+      "El pentatlón": "Cinco pruebas: el antepasado olímpico del heptatlón, que hoy las mujeres disputan en pista cubierta.",
+      "El octatlón": "Ocho pruebas: una versión que disputan sobre todo los chicos jóvenes."
+    },
+    "explication": "Incluye, entre otras, los 100 m vallas, el lanzamiento de jabalina y los 800 m.\n\nFuente: https://fr.wikipedia.org/wiki/Heptathlon",
+    "astuce": "HEPTAtlón como HEPTÁgono: siete lados, siete pruebas."
+  },
+  {
+    "id": "f9e8d521-979e-4318-a695-56789e02ad3b",
+    "statut": "traduite",
+    "enonce": "¿Qué prueba de atletismo combina diez disciplinas distintas repartidas en dos días de competición?",
+    "reponse": "El decatlón",
+    "choix": [
+      "El decatlón",
+      "El heptatlón",
+      "El pentatlón",
+      "El triatlón"
+    ],
+    "notesParChoix": null,
+    "explication": "Desde 1912, quien gana su oro olímpico hereda tradicionalmente el título de «mejor atleta del mundo», que el rey de Suecia Gustavo V concedió ese año a Jim Thorpe.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9cathlon",
+    "astuce": "DECAtlón, del griego déka, «diez»: el mismo DECA de DÉCAda o DECAlitro."
+  },
+  {
+    "id": "9fef8af2-e03e-4439-b895-1b6c21ef7c98",
+    "statut": "traduite",
+    "enonce": "¿Qué prueba de atletismo, considerada la más prestigiosa, corona extraoficialmente a las personas más rápidas del mundo?",
+    "reponse": "Los 100 metros",
+    "choix": [
+      "Los 100 metros",
+      "Los 200 metros",
+      "Los 400 metros",
+      "Los 60 metros"
+    ],
+    "notesParChoix": {
+      "Los 200 metros": "Velocidad con curva, cuyo récord también es de Usain Bolt (19 s 19, 2009); pero la prueba reina son los 100 m.",
+      "Los 400 metros": "Una vuelta completa: una velocidad larga, no la carrera de pura velocidad.",
+      "Los 60 metros": "Se corre sobre todo en pista cubierta, donde sustituye a los 100 m: casi nunca hay 100 m de recta."
+    },
+    "explication": "El récord del mundo masculino es de Usain Bolt desde 2009, con 9 s 58.\n\nFuente: https://fr.wikipedia.org/wiki/100_mètres_(athlétisme)",
+    "astuce": null
+  },
+  {
+    "id": "315358ea-a5b0-4adc-9f89-4431c83a4063",
+    "statut": "traduite",
+    "enonce": "¿Qué prueba de atletismo, de 42,195 km, debe su nombre a una batalla de la Grecia antigua?",
+    "reponse": "El maratón",
+    "choix": [
+      "El maratón",
+      "El medio maratón",
+      "El campo a través",
+      "Los 10 000 metros"
+    ],
+    "notesParChoix": null,
+    "explication": "La leyenda dice que un mensajero griego corrió de Maratón a Atenas para anunciar la victoria sobre los persas en 490 a. C. La distancia de 42,195 km, en cambio, data de los Juegos de Londres de 1908: del castillo de Windsor al palco real.\n\nFuente: https://fr.wikipedia.org/wiki/Marathon_(sport)",
+    "astuce": null
+  },
+  {
+    "id": "8afb3a7e-caf0-4ecb-94ed-76c64e14d8bd",
+    "statut": "traduite",
+    "enonce": "¿Qué prueba olímpica combinaba, hasta los Juegos de París 2024, esgrima, natación, equitación, tiro y carrera?",
+    "reponse": "El pentatlón moderno",
+    "choix": [
+      "El pentatlón moderno",
+      "El decatlón",
+      "El heptatlón",
+      "El biatlón"
+    ],
+    "notesParChoix": null,
+    "explication": "Creada por Pierre de Coubertin para los Juegos de 1912, desde 2025 sustituye la equitación por una carrera de obstáculos, que debutará en los Juegos de Los Ángeles en 2028.\n\nFuente: https://fr.wikipedia.org/wiki/Pentathlon_moderne",
+    "astuce": "Cinco deportes, como los cinco lados del PENTÁgono: es el PENTAtlón moderno."
+  },
+  {
+    "id": "bde71a43-bc03-42b8-bf65-a247b1cd6a1b",
+    "statut": "traduite",
+    "enonce": "¿Qué equipo tiene el récord del mundo del relevo 4 × 100 metros masculino, con 36 s 84, establecido en Londres en 2012?",
+    "reponse": "Jamaica",
+    "choix": [
+      "Jamaica",
+      "Estados Unidos",
+      "Gran Bretaña",
+      "Canadá"
+    ],
+    "notesParChoix": {
+      "Estados Unidos": "Potencia histórica de la velocidad, pero sin el récord mundial del 4 x 100 m.",
+      "Gran Bretaña": "Campeona olímpica del relevo en 2004, sin tener el récord del mundo.",
+      "Canadá": "País competitivo en velocidad, lejos del récord jamaicano."
+    },
+    "explication": "El equipo de Nesta Carter, Michael Frater, Yohan Blake y Usain Bolt estableció este récord en los Juegos de Londres de 2012.\n\nFuente: https://fr.wikipedia.org/wiki/4_%C3%97_100_m%C3%A8tres",
+    "astuce": "Menos de 3 millones de habitantes y el relevo más rápido del mundo: Bolt es jamaicano."
+  },
+  {
+    "id": "454e7108-b702-4cdb-b509-63e420366e7c",
+    "statut": "traduite",
+    "enonce": "¿Qué dos franquicias de la NFL comparten el récord de títulos de Super Bowl, con seis victorias cada una?",
+    "reponse": "Los Steelers de Pittsburgh y los Patriots de New England",
+    "choix": [
+      "Los Steelers de Pittsburgh y los Patriots de New England",
+      "Los Cowboys de Dallas y los 49ers de San Francisco",
+      "Los Packers de Green Bay y los Giants de Nueva York",
+      "Los Broncos de Denver y los Raiders de Las Vegas"
+    ],
+    "notesParChoix": {
+      "Los Cowboys de Dallas y los 49ers de San Francisco": "Cada una ganó cinco Super Bowls, uno menos que el récord.",
+      "Los Packers de Green Bay y los Giants de Nueva York": "Franquicias históricas de la NFL, con cuatro Super Bowls cada una.",
+      "Los Broncos de Denver y los Raiders de Las Vegas": "Tres Super Bowls cada una (los Raiders ganaron dos como Oakland y uno como Los Ángeles): lejos de los seis del récord."
+    },
+    "explication": "Los Steelers ganaron sus seis títulos entre 1975 y 2009, los Patriots entre 2002 y 2019, en la era de Tom Brady y Bill Belichick. Derrotados 29-13 por Seattle en la Super Bowl LX, en febrero de 2026, los Patriots se quedaron sin el séptimo título que les habría dado el récord en solitario.\n\nFuente: https://fr.wikipedia.org/wiki/Super_Bowl",
+    "astuce": "Cowboys y 49ers tienen cinco cada uno: los seis están en Pittsburgh y Nueva Inglaterra."
+  },
+  {
+    "id": "755188bc-6e9a-476d-8029-79445246a10f",
+    "statut": "traduite",
+    "enonce": "¿Qué dos franquicias comparten el récord de títulos de la Indian Premier League (IPL) de críquet, con cinco cada una?",
+    "reponse": "Mumbai Indians y Chennai Super Kings",
+    "choix": [
+      "Mumbai Indians y Chennai Super Kings",
+      "Kolkata Knight Riders y Royal Challengers Bengaluru",
+      "Sunrisers Hyderabad y Rajasthan Royals",
+      "Delhi Capitals y Punjab Kings"
+    ],
+    "notesParChoix": {
+      "Kolkata Knight Riders y Royal Challengers Bengaluru": "Tres títulos para Kolkata (2012, 2014, 2024), dos para Bengaluru (2025, 2026): lejos de los cinco de MI y CSK.",
+      "Sunrisers Hyderabad y Rajasthan Royals": "Un solo título cada una: Rajasthan en 2008, Hyderabad en 2016.",
+      "Delhi Capitals y Punjab Kings": "Nunca campeonas: Delhi perdió la final de 2020, Punjab las de 2014 y 2025."
+    },
+    "explication": "Mumbai Indians (2013, 2015, 2017, 2019, 2020) y Chennai Super Kings (2010, 2011, 2018, 2021, 2023) suman cinco títulos cada una; la edición 2026, ganada por Royal Challengers Bengaluru (segundo título), no cambió nada.\n\nFuente: https://fr.wikipedia.org/wiki/Indian_Premier_League",
+    "astuce": "Cinco títulos cada una, todos con un solo capitán: Rohit Sharma en Mumbai, MS Dhoni en Chennai."
+  },
+  {
+    "id": "dad676ac-d2fd-4609-8309-8ab47c4b4a10",
+    "statut": "traduite",
+    "enonce": "¿Qué dos ciclistas comparten el récord de victorias en la clasificación general de la Vuelta a España, con cuatro cada uno?",
+    "reponse": "Roberto Heras y Primož Roglič",
+    "choix": [
+      "Roberto Heras y Primož Roglič",
+      "Alberto Contador y Chris Froome",
+      "Tony Rominger y Alex Zülle",
+      "Bernard Hinault y Freddy Maertens"
+    ],
+    "notesParChoix": {
+      "Alberto Contador y Chris Froome": "Contador suma tres victorias, Froome dos: ninguno llega a cuatro.",
+      "Tony Rominger y Alex Zülle": "Rominger suma tres victorias, Zülle dos (1996 y 1997).",
+      "Bernard Hinault y Freddy Maertens": "Hinault suma dos victorias, Maertens una sola (1977)."
+    },
+    "explication": "Roglič igualó el récord de Roberto Heras al ganar la Vuelta 2024, su cuarta victoria en la carrera.\n\nFuente: https://fr.wikipedia.org/wiki/Tour_d%27Espagne",
+    "astuce": "Un escalador español y un exsaltador de esquí esloveno: Heras y Roglič, cuatro Vueltas cada uno."
+  },
+  {
+    "id": "15dc02bd-efdc-4192-b840-7c6bc164acbd",
+    "statut": "traduite",
+    "enonce": "¿Qué juegos, organizados justo después de los Juegos Olímpicos en la misma ciudad, reúnen a deportistas con discapacidad?",
+    "reponse": "Los Juegos Paralímpicos",
+    "choix": [
+      "Los Juegos Paralímpicos",
+      "Los Juegos Mundiales",
+      "Los Invictus Games",
+      "Los Juegos de la Francofonía"
+    ],
+    "notesParChoix": null,
+    "explication": "Su origen es una competición deportiva organizada en 1948 para veteranos británicos heridos. El «para» del nombre venía primero de «parapléjico».\n\nFuente: https://fr.wikipedia.org/wiki/Jeux_paralympiques",
+    "astuce": "PARAlímpicos: hoy «para» se lee como «al lado de», los Juegos que van al lado de los olímpicos."
+  },
+  {
+    "id": "dfd08634-45a9-4c73-bf4f-3bf16d82f6a1",
+    "statut": "traduite",
+    "enonce": "¿Qué tres ciclistas comparten el récord de victorias en la clasificación general del Giro de Italia, con cinco cada uno?",
+    "reponse": "Alfredo Binda, Fausto Coppi y Eddy Merckx",
+    "choix": [
+      "Alfredo Binda, Fausto Coppi y Eddy Merckx",
+      "Gino Bartali, Fausto Coppi y Felice Gimondi",
+      "Fausto Coppi, Eddy Merckx y Bernard Hinault",
+      "Alfredo Binda, Gino Bartali y Jacques Anquetil"
+    ],
+    "notesParChoix": {
+      "Gino Bartali, Fausto Coppi y Felice Gimondi": "Bartali y Gimondi solo ganaron tres Giros cada uno.",
+      "Fausto Coppi, Eddy Merckx y Bernard Hinault": "Hinault ganó tres Giros, por debajo del récord de cinco.",
+      "Alfredo Binda, Gino Bartali y Jacques Anquetil": "Bartali y Anquetil ganaron tres y dos Giros respectivamente."
+    },
+    "explication": "Binda ganó en 1925, 1927, 1928, 1929 y 1933, Coppi en 1940, 1947, 1949, 1952 y 1953, y Merckx en 1968, 1970, 1972, 1973 y 1974. En 1930, los organizadores llegaron a pagar a Binda para que no tomara la salida.\n\nFuente: https://fr.wikipedia.org/wiki/Giro_d%27Italia",
+    "astuce": "Bartali, Gimondi e Hinault tienen tres; cinco, Binda, Coppi y Merckx."
+  },
+  {
+    "id": "3b601c0f-e939-4c26-b6a6-b06b0c1d8326",
+    "statut": "traduite",
+    "enonce": "¿Quién tiene el récord absoluto (entre hombres y mujeres) de victorias en la Copa del Mundo de esquí alpino?",
+    "reponse": "Mikaela Shiffrin",
+    "choix": [
+      "Mikaela Shiffrin",
+      "Lindsey Vonn",
+      "Ingemar Stenmark",
+      "Annemarie Moser-Pröll"
+    ],
+    "notesParChoix": {
+      "Lindsey Vonn": "Estadounidense: 82 victorias, récord femenino hasta que Shiffrin la superó en 2023; 84 desde su regreso, detrás de Stenmark (86).",
+      "Ingemar Stenmark": "El sueco tenía el récord absoluto desde 1989 (86 victorias), hasta que Shiffrin lo superó en marzo de 2023.",
+      "Annemarie Moser-Pröll": "Austriaca, dominadora de los años 1970: 62 victorias, muy lejos del total de Shiffrin."
+    },
+    "explication": "Shiffrin batió el récord de Ingemar Stenmark (86 victorias, la última en 1989) el 11 de marzo de 2023 al ganar el eslalon de Åre, en Suecia: su victoria número 87. Celebró la 100 en febrero de 2025 en Sestriere y suma 110 al final de la temporada 2025-2026.\n\nFuente: https://fr.wikipedia.org/wiki/Mikaela_Shiffrin ; https://www.npr.org/2023/01/24/1148181527/mikaela-shiffrin-world-cup-record-lindsey-vonn ; https://www.thestar.com.my/sport/others/2026/01/10/alpine-skiing-vonn-takes-zauchensee-downhill-for-84th-world-cup-win",
+    "astuce": "SHIFFRin suena a CIFRA: suya es la mayor cifra de victorias en la Copa del Mundo."
+  },
+  {
+    "id": "867077b9-7a09-48b2-9b2b-5c222b1b494a",
+    "statut": "traduite",
+    "enonce": "¿Quién tiene el récord de medallas olímpicas en hípica, con 14 en doma, 8 de ellas de oro?",
+    "reponse": "Isabell Werth",
+    "choix": [
+      "Isabell Werth",
+      "Anky van Grunsven",
+      "Reiner Klimke",
+      "Nicole Uphoff"
+    ],
+    "notesParChoix": {
+      "Anky van Grunsven": "Amazona neerlandesa, nueve medallas olímpicas, tres títulos individuales consecutivos en doma.",
+      "Reiner Klimke": "Legendario jinete alemán, seis oros olímpicos en doma por equipos e individual.",
+      "Nicole Uphoff": "Dos veces campeona olímpica alemana de doma individual, en 1988 y 1992."
+    },
+    "explication": "Amazona alemana, Isabell Werth ha ganado el oro por equipos en cada una de sus siete participaciones en los Juegos, de 1992 a 2024, además de un título y seis platas individuales.\n\nFuente: https://en.wikipedia.org/wiki/Isabell_Werth",
+    "astuce": "Van Grunsven tiene tres títulos individuales seguidos, pero el récord total es de la alemana Werth."
+  },
+  {
+    "id": "addaf92a-6e53-4481-b383-8b040dbaa6e2",
+    "statut": "traduite",
+    "enonce": "¿Quién se convirtió en 2015, con 17 años y 166 días, en el piloto más joven de la historia en tomar la salida de un Gran Premio de Fórmula 1?",
+    "reponse": "Max Verstappen",
+    "choix": [
+      "Max Verstappen",
+      "Lando Norris",
+      "Jaime Alguersuari",
+      "Sebastian Vettel"
+    ],
+    "notesParChoix": {
+      "Lando Norris": "Piloto británico de F1, debutó a los 19 años, mucho después que Verstappen.",
+      "Jaime Alguersuari": "Anterior poseedor del récord de precocidad (19 años), superado por Verstappen en 2015.",
+      "Sebastian Vettel": "El campeón del mundo de F1 más joven de la historia (23 años), pero no el piloto más joven en debutar."
+    },
+    "explication": "Su precocidad llevó a la FIA a exigir 18 años para la superlicencia a partir de 2016. Desde junio de 2024, sin embargo, puede concederla desde los 17 a un piloto considerado excepcional: el récord ya no es inalcanzable.\n\nFuente: https://fr.wikipedia.org/wiki/Super_Licence_de_la_FIA",
+    "astuce": "En su primer Gran Premio, Verstappen todavía no tenía carné de conducir."
+  },
+  {
+    "id": "ec1e9846-59b6-4687-a037-731a08046c30",
+    "statut": "traduite",
+    "enonce": "Según la leyenda, ¿en qué país nació el rugby, cuando un alumno del colegio que le dio nombre habría cogido con las manos el balón en un partido de fútbol, en 1823?",
+    "reponse": "Inglaterra",
+    "choix": [
+      "Inglaterra",
+      "Francia",
+      "Gales",
+      "Escocia"
+    ],
+    "notesParChoix": null,
+    "explication": "La leyenda señala a William Webb Ellis, alumno del colegio de Rugby, en Warwickshire. Solo se basa en un testimonio publicado más de medio siglo después de los hechos, y ningún historiador serio del deporte le da crédito.\n\nFuente: https://fr.wikipedia.org/wiki/William_Webb_Ellis",
+    "astuce": "RUGBY es una ciudad inglesa: el deporte lleva el nombre del colegio donde habría nacido."
+  },
+  {
+    "id": "f557b8df-bee1-42d6-a205-7a758af31b12",
+    "statut": "traduite",
+    "enonce": "¿Cada cuántos años se celebra la Copa del Mundo de rugby XV?",
+    "reponse": "4 años",
+    "choix": [
+      "4 años",
+      "2 años",
+      "3 años",
+      "5 años"
+    ],
+    "notesParChoix": null,
+    "explication": "La primera edición se disputó en 1987, organizada conjuntamente por Nueva Zelanda y Australia.\n\nFuente: https://fr.wikipedia.org/wiki/Coupe_du_monde_de_rugby_%C3%A0_XV",
+    "astuce": "Como el Mundial de fútbol y los Juegos Olímpicos: el rugby vuelve cada 4 años."
+  },
+  {
+    "id": "0b77eafd-db07-4e03-b7fc-ee444fe12b73",
+    "statut": "traduite",
+    "enonce": "¿Cada cuántos años se celebran los Juegos Olímpicos de verano?",
+    "reponse": "4 años",
+    "choix": [
+      "4 años",
+      "2 años",
+      "5 años",
+      "3 años"
+    ],
+    "notesParChoix": null,
+    "explication": "Este ciclo de cuatro años, llamado olimpiada, solo se ha roto por las dos guerras mundiales y, más recientemente, por el aplazamiento de un año de los Juegos de Tokio 2020 a causa de la pandemia de covid-19. Desde 1994, los Juegos de verano y de invierno se alternan, así que hay Juegos cada dos años.\n\nFuente: https://fr.wikipedia.org/wiki/Jeux_olympiques",
+    "astuce": "Los Juegos de verano vuelven cada 4 años, como el 29 de febrero."
+  },
+  {
+    "id": "2f8bb2e1-6c9d-49bf-83bf-c409680ffc2d",
+    "statut": "traduite",
+    "enonce": "Aprobada por el Congreso de Estados Unidos en junio de 1930, con la recesión ya instalada, ¿qué ley subió mucho los aranceles sobre miles de productos importados y desató represalias comerciales en cadena, agravando según muchos economistas la Gran Depresión?",
+    "reponse": "La ley Smoot-Hawley",
+    "choix": [
+      "La ley Smoot-Hawley",
+      "La ley Glass-Steagall",
+      "La ley Wagner",
+      "La ley Volstead"
+    ],
+    "notesParChoix": {
+      "La ley Glass-Steagall": "Ley bancaria de 1933, con Roosevelt: separó la banca de depósitos de la de inversión tras las quiebras de la crisis, sin tocar los aranceles.",
+      "La ley Wagner": "Ley de 1935, clave del New Deal: garantizó a los asalariados estadounidenses el derecho a sindicarse y negociar colectivamente.",
+      "La ley Volstead": "Ley de 1919 que organizó la Ley Seca en Estados Unidos, diez años antes de la crisis."
+    },
+    "explication": "Lleva el nombre de sus dos promotores republicanos, el senador Reed Smoot y el representante Willis Hawley. En respuesta a la subida de aranceles estadounidense, una veintena de países impusieron a su vez aranceles elevados en los dos años siguientes; el comercio mundial cayó más de un 60 % entre 1929 y 1934, lo que hizo de la ley Smoot-Hawley uno de los símbolos históricos del proteccionismo procíclico.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_Hawley-Smoot",
+    "astuce": null
+  },
+  {
+    "id": "30e4803e-db15-430f-8fdc-124c08f05ddc",
+    "statut": "traduite",
+    "enonce": "Autor en 1948 del manual «Economics», que popularizó la «síntesis neoclásica» de microeconomía estándar y macroeconomía keynesiana, ¿qué economista fue en 1970 el primer estadounidense en recibir el Nobel de Economía?",
+    "reponse": "Paul Samuelson",
+    "choix": [
+      "Paul Samuelson",
+      "John Hicks",
+      "Milton Friedman",
+      "Simon Kuznets"
+    ],
+    "notesParChoix": null,
+    "explication": "El manual de Samuelson, una de las obras económicas más vendidas del mundo, difundió ampliamente la idea de que la teoría neoclásica de los mercados era compatible con las políticas keynesianas de estabilización; Samuelson recibió el Nobel de Economía en 1970, el primero concedido a un estadounidense.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Samuelson",
+    "astuce": "SAMuelson, como el Tío SAM: el primer estadounidense en ganar el Nobel de Economía, en 1970."
+  },
+  {
+    "id": "e43d87c4-a460-4fdd-b0da-36360fbafc5d",
+    "statut": "traduite",
+    "enonce": "Coautora con Milton Friedman de «A Monetary History of the United States, 1867-1960» (1963), ¿qué economista estadounidense ayudó a demostrar que la contracción de un tercio de la masa monetaria, sin intervención de la Reserva Federal, había agravado la Gran Depresión?",
+    "reponse": "Anna Schwartz",
+    "choix": [
+      "Anna Schwartz",
+      "Alice Rivlin",
+      "Rose Friedman",
+      "Phyllis Deane"
+    ],
+    "notesParChoix": {
+      "Alice Rivlin": "También economista estadounidense, pero ajena a esta obra.",
+      "Rose Friedman": "Firmó otros libros con Milton Friedman, su marido, pero no este.",
+      "Phyllis Deane": "Historiadora británica de la economía, no estadounidense."
+    },
+    "explication": "El capítulo dedicado a la crisis de 1929-1933, «The Great Contraction», se reeditó aparte en 1965. En 2002, Ben Bernanke, entonces gobernador de la Reserva Federal, les dio la razón públicamente: «Tienen razón, fuimos nosotros. Lo lamentamos mucho».\n\nFuente: https://en.wikipedia.org/wiki/A_Monetary_History_of_the_United_States",
+    "astuce": "SCHWARTZ suena a schwarz, «negro» en alemán: la coautora de los años negros 1929-1933."
+  },
+  {
+    "id": "36aed325-7024-4215-9eca-38e0c52abf2e",
+    "statut": "traduite",
+    "enonce": "¿Cuántas veces fue ministro de Finanzas de Austria entre 1895 y 1904 el economista austriaco Eugen von Böhm-Bawerk, teórico del capital y del interés?",
+    "reponse": "Tres veces",
+    "choix": [
+      "Tres veces",
+      "Una vez",
+      "Dos veces",
+      "Cuatro veces"
+    ],
+    "notesParChoix": {
+      "Una vez": "Su mandato de 1900 a 1904 es el más largo, pero ya había sido ministro en 1895 y en 1897-1898.",
+      "Dos veces": "Hubo una más: un breve paso en 1895, otro en 1897-1898 y luego el largo mandato de 1900 a 1904.",
+      "Cuatro veces": "Una de más: tras dimitir en 1904 no vuelve al gobierno y enseña en la universidad de Viena hasta su muerte, en 1914."
+    },
+    "explication": "Böhm-Bawerk fue ministro de Finanzas de Austria (de la mitad austriaca de Austria-Hungría, no de todo el Imperio) en 1895, luego en 1897-1898 y una tercera vez de 1900 a 1904; consejero del ministerio desde 1889, allí había preparado la reforma de los impuestos directos. Su retrato adornaría más tarde el billete austriaco de 100 chelines.\n\nFuente: https://fr.wikipedia.org/wiki/Eugen_von_B%C3%B6hm-Bawerk",
+    "astuce": "Tres razones del interés en su teoría, tres pasos por Finanzas: Böhm-Bawerk va de tres en tres."
+  },
+  {
+    "id": "3d6df854-e064-4053-927a-fba096ee6e3f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el gráfico, elaborado por Branko Milanovic y Christoph Lakner, que muestra el crecimiento de los ingresos por tramos de la distribución mundial entre 1988 y 2008?",
+    "reponse": "La curva del elefante",
+    "choix": [
+      "La curva del elefante",
+      "La curva en J",
+      "La curva de la sonrisa",
+      "La curva en U"
+    ],
+    "notesParChoix": {
+      "La curva en J": "Una caída seguida de un rebote mayor: la más conocida muestra la balanza comercial que empeora y luego mejora tras devaluar la moneda.",
+      "La curva de la sonrisa": "Ideada por Stan Shih, fundador de Acer: en una cadena de producción mundial, el valor está en los extremos (investigación, marketing), no en el medio (fabricación, montaje).",
+      "La curva en U": "Una curva en U baja y sube; la de Lakner y Milanovic sube, se desploma y se dispara al final, como la trompa levantada de un elefante."
+    },
+    "explication": "Su forma, que recuerda a un elefante con la trompa en alto, ilustra el estancamiento relativo de las clases medias de los países ricos frente al fuerte avance de las clases medias emergentes y de las grandes fortunas del mundo. La cabeza son las clases medias de Asia; la trompa baja para las de los países ricos y vuelve a subir para el 1 % de la cima.\n\nFuente: https://fr.wikipedia.org/wiki/Branko_Milanovi%C4%87",
+    "astuce": null
+  },
+  {
+    "id": "dffe3119-f9dc-475f-80c3-b7cd9ce5a7b9",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la tendencia a sobrevalorar un bien por el simple hecho de poseerlo, ilustrada en 1990 por un famoso experimento en el que se repartían tazas?",
+    "reponse": "El efecto dotación",
+    "choix": [
+      "El efecto dotación",
+      "El efecto halo",
+      "El sesgo del superviviente",
+      "La heurística de disponibilidad"
+    ],
+    "notesParChoix": {
+      "El efecto halo": "Lleva a juzgar a alguien entero por un solo rasgo, sin relación con la posesión.",
+      "El sesgo del superviviente": "Consiste en mirar solo a quienes tuvieron éxito y olvidar los fracasos, que se vuelven invisibles.",
+      "La heurística de disponibilidad": "Lleva a creer más probable un suceso cuando sus ejemplos vienen fácilmente a la mente."
+    },
+    "explication": "El término lo acuñó en 1980 el economista Richard Thaler. En el experimento de 1990, quienes recibieron una taza al azar la valoraban más que el resto, y mucho menos de la mitad de las tazas cambió de manos. También se habla de aversión a desprenderse.\n\nFuente: https://fr.wikipedia.org/wiki/Aversion_à_la_dépossession",
+    "astuce": "Aquello de lo que te han DOTADO te parece que vale más: es el efecto DOTACIÓN."
+  },
+  {
+    "id": "6449cba4-6461-473d-b7de-1861e3b8cce5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la tendencia, formalizada sobre todo por el economista David Laibson, a dar un peso desproporcionado a las ganancias inmediatas frente a otras futuras pero mayores?",
+    "reponse": "El descuento hiperbólico",
+    "choix": [
+      "El descuento hiperbólico",
+      "La aversión a la ambigüedad",
+      "El efecto halo",
+      "La racionalidad limitada"
+    ],
+    "notesParChoix": {
+      "La aversión a la ambigüedad": "Preferir apostar con probabilidades conocidas a hacerlo con desconocidas (paradoja de Ellsberg): nada que ver con el tiempo.",
+      "El efecto halo": "Sesgo de percepción señalado por Thorndike en 1920: una primera impresión positiva tiñe todo el juicio.",
+      "La racionalidad limitada": "Idea de Herbert Simon: sin información ni tiempo suficientes, se elige una solución satisfactoria y no la óptima; un marco general, no este sesgo."
+    },
+    "explication": "También se llama sesgo del presente. A diferencia del descuento exponencial del modelo clásico, vuelve las preferencias incoherentes en el tiempo: mucha gente prefiere 1 dólar hoy a 3 mañana, pero espera sin problema un día más, dentro de un año, para tener 3.\n\nFuente: https://en.wikipedia.org/wiki/Hyperbolic_discounting",
+    "astuce": "Suena a HIPÉRBOLE: el presente exagerado, inflado, es el descuento HIPERBÓLICO."
+  },
+  {
+    "id": "475eed8a-b832-4c6d-b808-77bea3c31161",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la política monetaria no convencional por la que un banco central compra masivamente títulos, sobre todo bonos del Estado, para inyectar liquidez cuando sus tipos de referencia ya están cerca de cero?",
+    "reponse": "La expansión cuantitativa",
+    "choix": [
+      "La expansión cuantitativa",
+      "El control de la curva de tipos",
+      "La devaluación competitiva",
+      "El objetivo de inflación"
+    ],
+    "notesParChoix": {
+      "El control de la curva de tipos": "Otra política no convencional, del Banco de Japón de 2016 a 2024: se fija un nivel de tipos a largo plazo y solo se compra lo necesario. Apunta a un precio, no a una cantidad.",
+      "La devaluación competitiva": "Rebaja deliberada de una moneda para abaratar las exportaciones: un arma cambiaria, no una compra de títulos.",
+      "El objetivo de inflación": "Marco en el que el banco central anuncia una meta de inflación a medio plazo, como el 2 % del BCE: una meta, no un programa de compras."
+    },
+    "explication": "Usada por primera vez por el Banco de Japón en 2001 y luego masivamente por la Reserva Federal y el BCE tras la crisis de 2008, la expansión cuantitativa (quantitative easing o QE) busca sostener la actividad cuando la política de tipos llega a su límite.\n\nFuente: https://www.ecb.europa.eu/ecb-and-you/explainers/show-me/html/app_infographic.fr.html",
+    "astuce": "Expansión CUANTITATIVA: con el precio del dinero en cero, se juega con la CANTIDAD."
+  },
+  {
+    "id": "676f3941-9523-4d0d-9f2b-cb4d5c133328",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama en economía del comportamiento el sesgo por el que el dolor de una pérdida se siente más que el placer de una ganancia equivalente, clave en la teoría de las perspectivas (1979)?",
+    "reponse": "La aversión a las pérdidas",
+    "choix": [
+      "La aversión a las pérdidas",
+      "El efecto dotación",
+      "El sesgo de confirmación",
+      "La contabilidad mental"
+    ],
+    "notesParChoix": {
+      "El efecto dotación": "Tendencia a dar más valor a un bien porque se posee: la aversión a las pérdidas sirve para explicarla, pero es otro sesgo.",
+      "El sesgo de confirmación": "Tendencia a preferir la información que confirma lo que ya se piensa.",
+      "La contabilidad mental": "Concepto de Richard Thaler (años 1980): cómo se clasifican y valoran ganancias y gastos, como en cuentas separadas."
+    },
+    "explication": "Puesto de relieve por Daniel Kahneman y Amos Tversky, este sesgo hace que una pérdida pese unas dos veces más que una ganancia del mismo importe: perder 1 000 euros solo se compensaría con el placer de ganar 2 000.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_perspectives",
+    "astuce": null
+  },
+  {
+    "id": "3d4aba22-b88d-46fc-afc2-9b9a3ab24b41",
+    "statut": "traduite",
+    "enonce": "En sus «Principios de economía política» (1848), ¿qué economista distinguió las leyes de la producción, tan inmutables como las físicas, de las leyes de la distribución, fruto de las instituciones humanas y por tanto modificables?",
+    "reponse": "John Stuart Mill",
+    "choix": [
+      "John Stuart Mill",
+      "Nassau William Senior",
+      "Jean-Baptiste Say",
+      "Alfred Marshall"
+    ],
+    "notesParChoix": {
+      "Nassau William Senior": "Economista británico (1790-1864), primer titular de una cátedra de economía en Oxford, en 1825; la obra de 1848 no es suya.",
+      "Jean-Baptiste Say": "Economista francés muerto en 1832: su «Tratado de economía política» (1803) fijó el plan clásico producción-distribución-consumo, pero la obra de 1848 no es suya.",
+      "Alfred Marshall": "Nacido en 1842, tenía seis años en 1848. Sus «Principles of Economics» (1890) fueron después el manual dominante en Inglaterra."
+    },
+    "explication": "Esta distinción, central en la obra de John Stuart Mill, abría el camino a una reflexión reformista: si la producción obedece a límites naturales, el reparto de la riqueza depende de decisiones sociales y políticas modificables. La obra dominó la enseñanza de la economía política hasta principios del siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/John_Stuart_Mill",
+    "astuce": "En el molino (MILL), moler sigue la física; repartir la harina es cosa de la gente."
+  },
+  {
+    "id": "5c6c988b-e541-4aee-8fcf-5169568790b3",
+    "statut": "traduite",
+    "enonce": "En sus «Principles of Economics» (1890), ¿qué economista comparó la utilidad (demanda) y el coste de producción (oferta) con las dos hojas de unas tijeras, de las que no se sabría decir cuál corta el papel?",
+    "reponse": "Alfred Marshall",
+    "choix": [
+      "Alfred Marshall",
+      "Léon Walras",
+      "William Stanley Jevons",
+      "Arthur Cecil Pigou"
+    ],
+    "notesParChoix": {
+      "Léon Walras": "Economista francés de la universidad de Lausana, conocido por su teoría del equilibrio general, no autor de los Principles.",
+      "William Stanley Jevons": "Cofundador británico de la «revolución marginalista», centrada en la utilidad marginal; murió en 1882, ocho años antes de los Principles.",
+      "Arthur Cecil Pigou": "Alumno de Marshall, nacido en 1877, autor de «The Economics of Welfare» (1920): demasiado joven para los Principles de 1890."
+    },
+    "explication": "Marshall escribe que preguntarse si la utilidad o el coste de producción determina el valor sería tan absurdo como preguntarse si es la hoja de arriba o la de abajo de las tijeras la que corta el papel: ambas fuerzas actúan a la vez. Sus Principles reúnen así la utilidad marginal y los costes de producción en un mismo análisis de oferta y demanda.\n\nFuente: https://www.econlib.org/library/Marshall/marP.html?chapter_num=31",
+    "astuce": "MARshall suena a MARiscal: manda a la vez las dos hojas de sus tijeras, oferta y demanda."
+  },
+  {
+    "id": "3705c453-3786-4c42-8713-b89982c84914",
+    "statut": "traduite",
+    "enonce": "En su artículo de 1937 «Mr. Keynes and the “Classics”; A Suggested Interpretation», ¿qué economista propuso el modelo IS-LM, que durante décadas fue la herramienta estándar para interpretar la Teoría general de Keynes?",
+    "reponse": "John Hicks",
+    "choix": [
+      "John Hicks",
+      "Paul Samuelson",
+      "James Tobin",
+      "Roy Harrod"
+    ],
+    "notesParChoix": {
+      "Paul Samuelson": "Economista estadounidense, líder de la «síntesis neoclásica» y Nobel de 1970; no escribió el artículo de 1937.",
+      "James Tobin": "Economista keynesiano estadounidense, Nobel de 1981, conocido por la «tasa Tobin»; ajeno al artículo de 1937.",
+      "Roy Harrod": "Economista británico, biógrafo de Keynes: también presentó en Oxford en 1936 una formulación matemática de la Teoría general, pero el artículo de 1937 y su diagrama son de Hicks."
+    },
+    "explication": "Publicado en Econometrica en abril de 1937, el artículo de Hicks resume el argumento central de la Teoría general de Keynes (1936) mediante el equilibrio simultáneo de dos mercados: el de bienes (curva IS) y el del dinero (curva que Hicks llama LL, luego LM). Marco dominante del análisis macroeconómico hasta los años 1970, pese a la crítica de Axel Leijonhufvud en 1968, el modelo sigue siendo base de la enseñanza.\n\nFuente: https://fr.wikipedia.org/wiki/Modèle_IS/LM",
+    "astuce": "La X de HicKS: dos curvas, IS y LM, que se cruzan formando una equis."
+  },
+  {
+    "id": "e1ceb803-2ef5-4534-afed-523984f1aefe",
+    "statut": "traduite",
+    "enonce": "En su artículo fundador «Toward a Theory of Property Rights» (1967), ¿qué economista muestra que los derechos de propiedad surgen cuando las ganancias de definirlos superan los costes de establecerlos, apoyándose en el comercio de pieles entre los pueblos indígenas de América?",
+    "reponse": "Harold Demsetz",
+    "choix": [
+      "Harold Demsetz",
+      "Ronald Coase",
+      "Armen Alchian",
+      "Yoram Barzel"
+    ],
+    "notesParChoix": null,
+    "explication": "El artículo se apoya en los montagnais de la península del Labrador: el auge del comercio de pieles hizo rentable delimitar territorios de caza familiares. Demsetz figura entre los pioneros de la nueva economía institucional.\n\nFuente: https://en.wikipedia.org/wiki/Harold_Demsetz",
+    "astuce": "Coase tiene los costes de transacción; los castores de los montagnais son de Demsetz."
+  },
+  {
+    "id": "7b9a08de-2121-4fbc-af50-28047e04127b",
+    "statut": "traduite",
+    "enonce": "En su ensayo de 1920 «Die Wirtschaftsrechnung im sozialistischen Gemeinwesen», ¿qué economista austriaco sostuvo que una economía socialista, sin propiedad privada de los medios de producción ni precios de mercado, sería incapaz de hacer un cálculo económico racional?",
+    "reponse": "Ludwig von Mises",
+    "choix": [
+      "Ludwig von Mises",
+      "Friedrich Hayek",
+      "Carl Menger",
+      "Joseph Schumpeter"
+    ],
+    "notesParChoix": {
+      "Friedrich Hayek": "Del seminario de Mises, publicó en 1935 la traducción inglesa del ensayo en «Collectivist Economic Planning», pero no lo escribió.",
+      "Carl Menger": "Fundador de la escuela austriaca («Principios de economía política», 1871), muerto en 1921; no es el autor del ensayo.",
+      "Joseph Schumpeter": "Austriaco nacionalizado estadounidense, teórico de la destrucción creativa; asistió a la presentación del ensayo en Viena en 1920."
+    },
+    "explication": "Este ensayo, respuesta a las tesis del socialista Otto Neurath, sostiene que sin mercado ni precios libres la planificación central no puede asignar racionalmente los recursos escasos; desataría el «debate sobre el cálculo socialista», que ocupó a la economía durante décadas.\n\nFuente: https://en.wikipedia.org/wiki/Economic_Calculation_in_the_Socialist_Commonwealth",
+    "astuce": "Oskar Lange quería una estatua de Mises en la oficina del Plan, por haber planteado el problema."
+  }
+]

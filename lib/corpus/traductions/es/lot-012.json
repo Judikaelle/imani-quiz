@@ -1,0 +1,835 @@
+[
+  {
+    "id": "8767ab69-490c-4e14-b65e-e962cecab47f",
+    "statut": "traduite",
+    "enonce": "¿Qué rey griego, invitado por Zeus al Olimpo tras un primer crimen, intentó seducir a Hera y fue condenado a girar eternamente atado a una rueda en llamas?",
+    "reponse": "Ixión",
+    "choix": [
+      "Ixión",
+      "Tántalo",
+      "Sísifo",
+      "Salmoneo"
+    ],
+    "notesParChoix": {
+      "Tántalo": "Castigado por servir a su hijo a los dioses, un suplicio distinto.",
+      "Sísifo": "Empuja una roca, castigado por engañar a la muerte.",
+      "Salmoneo": "Rey fulminado por imitar el rayo de Zeus."
+    },
+    "explication": "Para desenmascararlo, Zeus formó una nube a imagen de Hera, Néfele: Ixión se unió a ella y de esa unión nació la estirpe de los centauros. Luego fue atado para toda la eternidad a una rueda en llamas en el Tártaro.\n\nFuente: https://fr.wikipedia.org/wiki/Ixion",
+    "astuce": "IXIÓN se parece a su rueda: una X de cuatro radios dentro de una O."
+  },
+  {
+    "id": "650c5283-83f0-462d-987a-91ff23539180",
+    "statut": "traduite",
+    "enonce": "¿Qué rey mitológico griego está condenado a empujar eternamente una roca hasta la cima de una montaña?",
+    "reponse": "Sísifo",
+    "choix": [
+      "Sísifo",
+      "Tántalo",
+      "Prometeo",
+      "Atlas"
+    ],
+    "notesParChoix": {
+      "Tántalo": "Su suplicio: hambre y sed eternas, pues el agua y la fruta se apartan cuando quiere tomarlas.",
+      "Prometeo": "Encadenado en el Cáucaso por robar el fuego, veía un águila devorarle el hígado cada día.",
+      "Atlas": "Titán que carga el cielo sobre los hombros."
+    },
+    "explication": "Según los relatos, Sísifo había delatado un rapto de Zeus y engañado dos veces a la muerte. Por desafiar a los dioses, empuja una roca que cae cada vez justo antes de la cima, y hay que volver a empezar.\n\nFuente: https://fr.wikipedia.org/wiki/Sisyphe",
+    "astuce": "Un «trabajo de Sísifo»: una tarea sin fin, como la roca que siempre hay que volver a subir."
+  },
+  {
+    "id": "ecb00fc7-0828-4361-af02-e3bab84a7a2d",
+    "statut": "traduite",
+    "enonce": "¿Qué serpiente gigante, personificación egipcia del caos, ataca cada noche la barca solar de Ra por el mundo subterráneo, hasta que la rechazan Seth, entre otros?",
+    "reponse": "Apofis",
+    "choix": [
+      "Apofis",
+      "Uadyet",
+      "Nejbet",
+      "Mehen"
+    ],
+    "notesParChoix": {
+      "Uadyet": "Diosa cobra protectora del Bajo Egipto, aliada del faraón, no una fuerza del caos.",
+      "Nejbet": "Diosa buitre protectora del Alto Egipto.",
+      "Mehen": "También serpiente, pero protege la barca de Ra en lugar de atacarla."
+    },
+    "explication": "Apofis (o Apep), serpiente gigantesca que encarna el caos, asalta cada noche la barca de Ra en su travesía por el mundo subterráneo; Seth, Isis o Bastet se cuentan entre las divinidades que la rechazan para que el sol renazca cada mañana.\n\nFuente: https://fr.wikipedia.org/wiki/Apophis",
+    "astuce": "El asteroide APOFIS, que rozará la Tierra en 2029, lleva el nombre de esta enemiga del Sol."
+  },
+  {
+    "id": "f8adff3d-a0b3-48f7-80da-1f09943c1716",
+    "statut": "traduite",
+    "enonce": "¿Qué titán griego, padre de Zeus, fue destronado por su propio hijo después de haber destronado él mismo a su padre Urano?",
+    "reponse": "Crono",
+    "choix": [
+      "Crono",
+      "Océano",
+      "Hiperión",
+      "Jápeto"
+    ],
+    "notesParChoix": null,
+    "explication": "Temiendo ser destronado, Crono devoraba a cada uno de sus hijos al nacer, hasta que su esposa Rea escondió a Zeus y lo sustituyó por una piedra envuelta en pañales; Zeus volvió más tarde y obligó a su padre a vomitar a sus hermanos.\n\nFuente: https://fr.wikipedia.org/wiki/Cronos",
+    "astuce": "Suena a CRONOS, el Tiempo: algunos antiguos ya veían en CRONO el tiempo que devora a sus hijos."
+  },
+  {
+    "id": "5c2469fd-9942-4252-a70b-bc8c8b42379d",
+    "statut": "traduite",
+    "enonce": "¿Qué ser mitad hombre y mitad águila, montura (vahana) de Vishnu y enemigo jurado de los nagas, es también el emblema nacional de Indonesia y Tailandia?",
+    "reponse": "Garuda",
+    "choix": [
+      "Garuda",
+      "Hanuman",
+      "Nandi",
+      "Airavata"
+    ],
+    "notesParChoix": {
+      "Hanuman": "Dios mono, distinto de Garuda, aunque igual de devoto.",
+      "Nandi": "Toro, montura de Shiva.",
+      "Airavata": "Elefante blanco, montura de Indra."
+    },
+    "explication": "Hijo de Kashyapa y Vinata, Garuda sirve de montura a Vishnu y encarna una enemistad ancestral con los nagas; hoy su figura es el emblema nacional de Indonesia y Tailandia.\n\nFuente: https://fr.wikipedia.org/wiki/Garuda",
+    "astuce": "La aerolínea Garuda Indonesia lleva su nombre: para volar, ¿qué mejor que el hombre águila?"
+  },
+  {
+    "id": "a8d13408-ba55-4e34-a048-ffc988883bda",
+    "statut": "traduite",
+    "enonce": "¿Qué ser nacido de la saliva mezclada de Ases y Vanes, tan sabio que ninguna pregunta lo sorprendía, fue muerto por enanos que hicieron con su sangre el hidromiel de la poesía?",
+    "reponse": "Kvasir",
+    "choix": [
+      "Kvasir",
+      "Mimir",
+      "Bragi",
+      "Heimdall"
+    ],
+    "notesParChoix": {
+      "Mimir": "Guardián del pozo de la sabiduría, decapitado por los Vanes.",
+      "Bragi": "Dios de la poesía, distinto de Kvasir.",
+      "Heimdall": "Guardián del Bifröst, de sentidos sobrehumanos."
+    },
+    "explication": "Nacido del escupitajo mezclado de los dioses al sellar la paz, Kvasir encarnaba una sabiduría absoluta; los enanos Fjalar y Galar lo mataron y su sangre, mezclada con miel, se convirtió en el hidromiel de la poesía que Odín codiciaba.\n\nFuente: https://fr.wikipedia.org/wiki/Kvasir",
+    "astuce": "KVASir suena a KVAS, bebida fermentada: su sangre acaba justamente en una bebida, el hidromiel."
+  },
+  {
+    "id": "26399284-32aa-4019-b9d1-813a466f8a9e",
+    "statut": "traduite",
+    "enonce": "¿Qué ser salvaje, modelado por los dioses para igualar al rey de Uruk y frenar su tiranía, fue su mejor amigo y con su muerte lanzó al héroe a buscar la inmortalidad?",
+    "reponse": "Enkidu",
+    "choix": [
+      "Enkidu",
+      "Humbaba",
+      "Utnapishtim",
+      "Shamhat"
+    ],
+    "notesParChoix": {
+      "Humbaba": "Guardián monstruoso del bosque de cedros, muerto a manos de Gilgamesh y Enkidu juntos.",
+      "Utnapishtim": "Superviviente del diluvio vuelto inmortal, a quien Gilgamesh consulta al final de su búsqueda.",
+      "Shamhat": "Cortesana sagrada que civiliza a Enkidu y lo lleva a Uruk, sin ser su amiga."
+    },
+    "explication": "Modelado en arcilla por la diosa Aruru para contener la tiranía de Gilgamesh, Enkidu, primero un hombre salvaje entre las bestias, se volvió tras un combate el amigo inseparable del rey de Uruk. Su muerte sumió a Gilgamesh en la angustia de su propia mortalidad y lo lanzó a buscar la inmortalidad.\n\nFuente: https://fr.wikipedia.org/wiki/Enkidu",
+    "astuce": "ENKIdu, como un «KIt» a medida: los dioses lo envían a Gilgamesh modelado en arcilla."
+  },
+  {
+    "id": "24834e96-1542-40a5-9eaa-1ad182ce4380",
+    "statut": "traduite",
+    "enonce": "¿Qué nereida intentó hacer invulnerable a su hijo sumergiéndolo, según la tradición más difundida, en las aguas de la Estigia sujetándolo por el talón?",
+    "reponse": "Tetis",
+    "choix": [
+      "Tetis",
+      "Anfítrite",
+      "Dóride",
+      "Galatea"
+    ],
+    "notesParChoix": {
+      "Anfítrite": "Nereida esposa de Poseidón y reina de los mares: hermana de Tetis, es tía de Aquiles, no su madre.",
+      "Dóride": "Oceánide, madre de las cincuenta nereidas, entre ellas Tetis, pero no madre de Aquiles.",
+      "Galatea": "Nereida amada por el cíclope Polifemo, ajena al mito de Aquiles y la Estigia."
+    },
+    "explication": "Esposa del rey Peleo, un mortal, la nereida Tetis habría sumergido a su hijo Aquiles en la Estigia, el río del inframundo, sujetándolo por el talón, que quedó así como su único punto vulnerable: una tradición tardía, pero hoy dominante.\n\nFuente: https://fr.wikipedia.org/wiki/Achille",
+    "astuce": "TETis, como «TETa»: es la madre, la que sumerge al bebé Aquiles en la Estigia."
+  },
+  {
+    "id": "0f19b5a9-3c83-447e-9fa2-38c5fd102733",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad sagrada maya, hoy famoso yacimiento de Yucatán, se asocia a un juego de sombras que representa al dios serpiente Kukulkán en los equinoccios?",
+    "reponse": "Chichén Itzá",
+    "choix": [
+      "Chichén Itzá",
+      "Tikal",
+      "Palenque",
+      "Copán"
+    ],
+    "notesParChoix": null,
+    "explication": "En los equinoccios, el juego de sombra y luz en la escalinata de la pirámide principal hace aparecer la silueta de una serpiente que desciende hacia el suelo.\n\nFuente: https://fr.wikipedia.org/wiki/Chich%C3%A9n_Itz%C3%A1",
+    "astuce": "Chichén Itzá suena como una serpiente que silba: allí baja la sombra del dios serpiente."
+  },
+  {
+    "id": "507e3435-72ce-4c45-9880-ed881261ba05",
+    "statut": "traduite",
+    "enonce": "¿Qué criatura de la mitología griega, un perro de varias cabezas, guarda la entrada del inframundo?",
+    "reponse": "Cerbero",
+    "choix": [
+      "Cerbero",
+      "La Hidra de Lerna",
+      "La Esfinge",
+      "Ortro"
+    ],
+    "notesParChoix": {
+      "La Hidra de Lerna": "Serpiente de agua de varias cabezas de los pantanos de Lerna, muerta por Heracles en su segundo trabajo: hermana de Cerbero, no un perro.",
+      "La Esfinge": "Monstruo con cuerpo de león y cabeza de mujer, vencido por Edipo al resolver su enigma: no guarda el inframundo.",
+      "Ortro": "Perro de dos cabezas y hermano de Cerbero, guardaba los bueyes de Gerión; Heracles lo mató al apoderarse del rebaño."
+    },
+    "explication": "Representado por lo general con tres cabezas, Cerbero impide que los vivos entren en el reino de los muertos y que las almas salgan; uno de los doce trabajos de Heracles consistía en capturarlo vivo.\n\nFuente: https://fr.wikipedia.org/wiki/Cerb%C3%A8re",
+    "astuce": "Un guardián severo es un «canCERBERO»: el can CERBERO que vigila el inframundo."
+  },
+  {
+    "id": "c15724d0-86af-41c3-a2d0-c5ea4d2826af",
+    "statut": "traduite",
+    "enonce": "¿Qué criatura griega, mitad hombre y mitad caballo, destaca por su sabiduría y bondad, a diferencia de los demás de su especie, y formó a héroes como Aquiles?",
+    "reponse": "Quirón",
+    "choix": [
+      "Quirón",
+      "Neso",
+      "Folo",
+      "Euritión"
+    ],
+    "notesParChoix": {
+      "Neso": "Centauro barquero del río Eveno, conocido sobre todo por su enfrentamiento con Heracles.",
+      "Folo": "Centauro hospitalario, anfitrión de Heracles en la caza del jabalí de Erimanto.",
+      "Euritión": "Centauro que desató la guerra contra los lápitas."
+    },
+    "explication": "A diferencia de los demás centauros, a menudo pintados como salvajes e impulsivos, era famoso por su dominio de la medicina, la música y el arte de la guerra.\n\nFuente: https://fr.wikipedia.org/wiki/Chiron_(mythologie)",
+    "astuce": "QUIRón y QUIRófano vienen del griego kheír, «mano»: el centauro que cura."
+  },
+  {
+    "id": "4d9afbf0-84cc-4cc9-a1e8-1d76302fc24f",
+    "statut": "traduite",
+    "enonce": "¿Qué criatura híbrida griega, león por delante, cabra en el medio y serpiente por detrás, escupía fuego antes de ser muerta por un héroe montado en un caballo alado?",
+    "reponse": "La Quimera",
+    "choix": [
+      "La Quimera",
+      "La Hidra de Lerna",
+      "La Esfinge",
+      "Medusa"
+    ],
+    "notesParChoix": {
+      "La Hidra de Lerna": "Serpiente de agua cuyas cabezas vuelven a crecer, muerta por Heracles, ayudado por Yolao, en su segundo trabajo: ningún caballo alado.",
+      "La Esfinge": "León alado con cabeza de mujer, que se arroja de su roca cuando Edipo resuelve su enigma: vencida por el ingenio, no por las armas.",
+      "Medusa": "Gorgona decapitada por Perseo, que volaba con las sandalias aladas de Hermes: el caballo alado Pegaso nace de su sangre."
+    },
+    "explication": "Belerofonte la venció volando a lomos del caballo alado Pegaso; hoy la palabra «quimera» designa un proyecto o una idea irrealizable.\n\nFuente: https://fr.wikipedia.org/wiki/Chim%C3%A8re_(mythologie)",
+    "astuce": "QUIMERA viene del griego khímaira, la cabra joven: la que el monstruo lleva en medio del cuerpo."
+  },
+  {
+    "id": "a5de9605-523c-448c-8457-a74614b89faa",
+    "statut": "traduite",
+    "enonce": "¿Qué criatura híbrida egipcia, leona, hipopótamo y cocodrilo a la vez, devora el corazón de los difuntos que pesa demasiado frente a la pluma de Maat?",
+    "reponse": "Ammit",
+    "choix": [
+      "Ammit",
+      "Tueris",
+      "Sekhmet",
+      "Sobek"
+    ],
+    "notesParChoix": {
+      "Tueris": "Diosa hipopótamo con patas de león y a veces cola de cocodrilo, pero protectora benévola del embarazo y el parto.",
+      "Sekhmet": "Diosa guerrera con cabeza de leona, sin relación directa con el pesaje del corazón.",
+      "Sobek": "Dios cocodrilo, sin papel en el juicio de los muertos."
+    },
+    "explication": "Ammit, con cabeza de cocodrilo, cuerpo y patas delanteras de leona y cuartos traseros de hipopótamo, esperaba junto a la balanza durante la psicostasis para devorar el corazón de todo difunto juzgado indigno y negarle el más allá.\n\nFuente: https://fr.wikipedia.org/wiki/Ammout",
+    "astuce": "Ammit, o Ammut: su nombre egipcio significa «la devoradora de los muertos»."
+  },
+  {
+    "id": "a801fb67-6280-44a2-9325-f961cc092f65",
+    "statut": "traduite",
+    "enonce": "¿Qué criatura mitad mujer y mitad serpiente, esposa de Tifón, se considera madre de la mayoría de los monstruos de la mitología griega?",
+    "reponse": "Equidna",
+    "choix": [
+      "Equidna",
+      "Ceto",
+      "Escila",
+      "Lamia"
+    ],
+    "notesParChoix": {
+      "Ceto": "Divinidad marina primordial, madre de las Gorgonas y las Grayas y, en Hesíodo, de la propia Equidna.",
+      "Escila": "Monstruo marino de seis cabezas, a veces dado como descendiente suyo.",
+      "Lamia": "Figura demoníaca devoradora de niños, reina de Libia."
+    },
+    "explication": "Esposa de Tifón, Equidna engendró con él a Cerbero, la Hidra de Lerna, la Quimera, la Esfinge y muchas otras criaturas, lo que le vale el título de «madre de todos los monstruos».\n\nFuente: https://fr.wikipedia.org/wiki/Échidna",
+    "astuce": "EQUIDNA significa «víbora» en griego: la mujer serpiente, madre de los monstruos."
+  },
+  {
+    "id": "90a755e8-39c0-4f16-a3b9-cb395211a9b7",
+    "statut": "traduite",
+    "enonce": "¿Qué divinidad del sintoísmo japonés, diosa del sol, se considera en la tradición antepasada directa de la familia imperial de Japón?",
+    "reponse": "Amaterasu",
+    "choix": [
+      "Amaterasu",
+      "Susanoo",
+      "Tsukuyomi",
+      "Izanami"
+    ],
+    "notesParChoix": {
+      "Susanoo": "Dios de las tormentas y turbulento hermano de Amaterasu: sus travesuras la llevan a esconderse en la cueva.",
+      "Tsukuyomi": "Dios de la Luna y la noche, hermano de Amaterasu; su nombre contiene tsuki, la luna.",
+      "Izanami": "Diosa de la creación y de la muerte, esposa del dios Izanagi."
+    },
+    "explication": "Según el mito, un día se escondió en una cueva y sumió al mundo en la oscuridad, hasta que las demás divinidades la hicieron salir picando su curiosidad.\n\nFuente: https://fr.wikipedia.org/wiki/Amaterasu",
+    "astuce": "AMATERASU viene de ama-teru, «brillar en el cielo»: su propio nombre irradia."
+  },
+  {
+    "id": "dfa6e2f1-26ec-4ff1-8fd3-3ab764500bd5",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa celta protectora de los caballos fue tan adoptada por el ejército romano que entró en el calendario de Roma, con una fiesta el 18 de diciembre?",
+    "reponse": "Epona",
+    "choix": [
+      "Epona",
+      "Rhiannon",
+      "Macha",
+      "Andarta"
+    ],
+    "notesParChoix": {
+      "Rhiannon": "Heroína de los relatos galeses medievales, a veces comparada con Epona, pero distinta.",
+      "Macha": "Diosa irlandesa asociada a los caballos y la realeza, en otro contexto.",
+      "Andarta": "Diosa gala de la guerra, honrada entre los voconcios, no de los caballos."
+    },
+    "explication": "Su culto, difundido por los jinetes galos alistados en el ejército romano, llegó a la propia Roma, y los emperadores lo unieron al culto imperial con el nombre de Epona Augusta. Su fiesta del 18 de diciembre se conoce por un calendario rústico de Guidizzolo, en Italia: quizá una celebración solo local.\n\nFuente: https://fr.wikipedia.org/wiki/Épona",
+    "astuce": "EPOna viene del galo EPOS, «caballo»: la diosa de los caballos lleva el caballo en el nombre."
+  },
+  {
+    "id": "d7bfa8ae-b4e9-41b6-8f5f-2777035819f6",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa celta irlandesa de la soberanía y la guerra suele asociarse a cuervos que anuncian la muerte en combate?",
+    "reponse": "La Morrígan",
+    "choix": [
+      "La Morrígan",
+      "Brigid",
+      "Étaín",
+      "Boann"
+    ],
+    "notesParChoix": null,
+    "explication": "Capaz de transformarse, suele aparecerse a los guerreros justo antes de su muerte en combate, en forma de corneja que sobrevuela el campo de batalla.\n\nFuente: https://fr.wikipedia.org/wiki/Morrigan",
+    "astuce": "MORrígan suena a MORir: sus cuervos anuncian la muerte a los guerreros."
+  },
+  {
+    "id": "6aac9cc9-a8c5-4e06-bba7-adeaf1d6f164",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa griega de la caza y de la luna, hermana gemela de Apolo, había jurado permanecer eternamente virgen?",
+    "reponse": "Artemisa",
+    "choix": [
+      "Artemisa",
+      "Hera",
+      "Deméter",
+      "Perséfone"
+    ],
+    "notesParChoix": {
+      "Hera": "Esposa de Zeus y diosa del matrimonio: todo lo contrario de un voto de virginidad.",
+      "Deméter": "Diosa de la agricultura y las cosechas, madre de Perséfone: ni cazadora ni virgen.",
+      "Perséfone": "Hija de Deméter, raptada por Hades, que la hace su esposa y reina del inframundo."
+    },
+    "explication": "Feroz protectora de los animales salvajes y las muchachas, Artemisa castigaba con dureza a quien la ofendía, como al cazador Acteón, convertido en ciervo y devorado por sus propios perros por sorprenderla en el baño.\n\nFuente: https://fr.wikipedia.org/wiki/Art%C3%A9mis",
+    "astuce": "Platón derivaba ARTEMisa de ARTEMḗs, «íntegro»: un nombre hecho para la diosa virgen."
+  },
+  {
+    "id": "924a0863-452a-4da1-9ef8-dc9790a34496",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa griega de la sabiduría y la guerra estratégica habría nacido directamente del cráneo de su padre Zeus, ya armada?",
+    "reponse": "Atenea",
+    "choix": [
+      "Atenea",
+      "Hera",
+      "Artemisa",
+      "Hestia"
+    ],
+    "notesParChoix": {
+      "Hera": "Hija de Crono y Rea, hermana y esposa de Zeus: la diosa del matrimonio.",
+      "Artemisa": "Hija de Zeus y Leto, gemela de Apolo: la diosa de la caza.",
+      "Hestia": "Hija mayor de Crono y Rea: la diosa del hogar."
+    },
+    "explication": "Zeus, que se había tragado a la diosa Metis embarazada por temor a una profecía, habría sufrido después terribles dolores de cabeza hasta que Hefesto le abrió el cráneo de un hachazo y surgió Atenea, adulta y armada.\n\nFuente: https://fr.wikipedia.org/wiki/Ath%C3%A9na",
+    "astuce": "ATENEA protege ATENAS, la ciudad de Sócrates y Platón: la diosa de la sabiduría es ella."
+  },
+  {
+    "id": "29038c03-f2ba-4e83-a0d9-699eea41aa4b",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa griega de la venganza y la justicia retributiva castigaba en concreto la hibris, la soberbia desmedida de los mortales?",
+    "reponse": "Némesis",
+    "choix": [
+      "Némesis",
+      "Temis",
+      "Dice",
+      "Éride"
+    ],
+    "notesParChoix": {
+      "Temis": "Titánide de la ley divina y la equidad, a menudo con una balanza: encarna el orden justo, no la venganza.",
+      "Dice": "Hija de Temis, personifica la justicia humana; castigar la desmesura le toca a Némesis.",
+      "Éride": "Diosa de la Discordia, la de la manzana de oro que originó la guerra de Troya."
+    },
+    "explication": "Su nombre pasó al idioma: una «némesis» es la venganza divina y, por extensión, el enemigo jurado.\n\nFuente: https://fr.wikipedia.org/wiki/N%C3%A9m%C3%A9sis_(mythologie)",
+    "astuce": "NéMESis castiga la desMESura: casi se oye en su nombre."
+  },
+  {
+    "id": "41ca7036-73cd-49bb-915a-c18d42406963",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa griega de las cosechas y la agricultura, de luto por su hija Perséfone, raptada por el dios del inframundo, habría provocado las estaciones?",
+    "reponse": "Deméter",
+    "choix": [
+      "Deméter",
+      "Hestia",
+      "Gea",
+      "Rea"
+    ],
+    "notesParChoix": {
+      "Hestia": "Hermana mayor de Deméter, diosa virgen del hogar: no tiene ninguna hija a la que llorar.",
+      "Gea": "La Tierra primordial, abuela de Deméter: madre de todas las cosas, no diosa de las cosechas.",
+      "Rea": "Titánide, madre de Deméter y, por tanto, abuela de Perséfone."
+    },
+    "explication": "Mientras su hija permanece cada año en el inframundo (por haber comido granos de granada que la atan a él), Deméter se niega a hacer crecer las cosechas: un mito que explica simbólicamente las estaciones, con el otoño y el invierno como su duelo.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9m%C3%A9ter",
+    "astuce": "En DeMÉTER está probablemente el griego mḗtēr, «madre»: su pena de madre trae el invierno."
+  },
+  {
+    "id": "31d0d398-8cc8-46bd-b43e-d0fbf5547d44",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa griega del hogar y del fuego doméstico es sustituida por Dioniso en algunas listas antiguas de los doce olímpicos?",
+    "reponse": "Hestia",
+    "choix": [
+      "Hestia",
+      "Deméter",
+      "Hera",
+      "Perséfone"
+    ],
+    "notesParChoix": null,
+    "explication": "Las listas antiguas de los doce grandes dioses varían: Hestia suele estar, pero en el friso del Partenón aparece Dioniso en su lugar. Que le cediera su sitio voluntariamente para huir de las disputas no lo dice ningún texto antiguo: la anécdota es del poeta Robert Graves («Los mitos griegos», 1955).\n\nFuente: https://fr.wikipedia.org/wiki/Divinit%C3%A9s_olympiennes",
+    "astuce": "HESTIA es «el hogar» en griego: la casera cuida el fuego y el juerguista Dioniso toma su lugar."
+  },
+  {
+    "id": "473140ed-610a-4dc0-b3ae-f9ff4d0fe64f",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa griega nació, según Hesíodo, de la espuma del mar?",
+    "reponse": "Afrodita",
+    "choix": [
+      "Afrodita",
+      "Hera",
+      "Atenea",
+      "Artemisa"
+    ],
+    "notesParChoix": {
+      "Hera": "Hija de Crono y Rea, hermana y esposa de Zeus, diosa del matrimonio: no hay espuma en su nacimiento.",
+      "Atenea": "Otro nacimiento célebre, pero no en el mar: Atenea sale del cráneo de Zeus.",
+      "Artemisa": "Hija de Zeus y Leto, gemela de Apolo y diosa de la caza: nada que ver con la espuma."
+    },
+    "explication": "Según Hesíodo, Afrodita nació de la espuma formada en torno a los genitales de Urano, arrojados al mar por su hijo Crono; los romanos la identificaban con su diosa Venus.\n\nFuente: https://fr.wikipedia.org/wiki/Aphrodite",
+    "astuce": "AFROdita nace del AFRÓS griego, la espuma: la etimología es de Hesíodo, y ella crea el mito."
+  },
+  {
+    "id": "141c4f8f-4b75-482d-9b5b-d1960e68f18c",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa guerrera, nacida de la energía unida de los dioses, con Brahma, Vishnu y Shiva a la cabeza, y armada por ellos, venció al demonio búfalo Mahishasura?",
+    "reponse": "Durga",
+    "choix": [
+      "Durga",
+      "Kali",
+      "Saraswati",
+      "Lakshmi"
+    ],
+    "notesParChoix": {
+      "Kali": "Forma oscura y destructora ligada a Durga, pero con otro mito de nacimiento.",
+      "Saraswati": "Diosa del saber y las artes, sin relación con este combate.",
+      "Lakshmi": "Diosa de la prosperidad, esposa de Vishnu."
+    },
+    "explication": "Ante el demonio Mahishasura, al que ningún dios podía vencer, Brahma, Vishnu, Shiva y los demás dioses unieron su energía (shakti) para crear a Durga y le entregaron sus armas: el tridente de Shiva, el disco de Vishnu, el rayo (vajra) de Indra... Abatió al demonio, victoria que celebran Navaratri y la Durga Puja.\n\nFuente: https://fr.wikipedia.org/wiki/Dourga",
+    "astuce": "DURga suena a «DURa», y su nombre significa «la inaccesible»: la guerrera de los dioses."
+  },
+  {
+    "id": "36ac6b02-c161-4a77-847d-d83a2cbf8891",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa mesopotámica del amor, la fertilidad y la guerra baja al inframundo para intentar destronar a su hermana Ereshkigal?",
+    "reponse": "Ishtar",
+    "choix": [
+      "Ishtar",
+      "Ninhursag",
+      "Ninlil",
+      "Gula"
+    ],
+    "notesParChoix": {
+      "Ninhursag": "Diosa madre sumeria, «Señora de la Montaña», ligada al parto y la fertilidad, pero no al amor ni a la guerra.",
+      "Ninlil": "«Señora del Viento», esposa del gran dios Enlil y reina de los dioses, no diosa del amor ni de la guerra.",
+      "Gula": "Principal diosa de la curación en Mesopotamia, patrona de los médicos."
+    },
+    "explication": "Conocida como Inanna en la mitología sumeria más antigua, debe ir despojándose de sus vestiduras en cada una de las siete puertas del inframundo para poder acceder a él.\n\nFuente: https://fr.wikipedia.org/wiki/Ishtar",
+    "astuce": "Su puerta azul abría Babilonia; en el inframundo, ISHTAR cruza siete."
+  },
+  {
+    "id": "1b270761-d48b-4941-8f62-11c84d422991",
+    "statut": "traduite",
+    "enonce": "¿A qué diosa nórdica le cortó Loki su cabellera de oro como broma pesada, sustituida luego por cabellos de oro forjados por enanos?",
+    "reponse": "Sif",
+    "choix": [
+      "Sif",
+      "Gerd",
+      "Skadi",
+      "Nanna"
+    ],
+    "notesParChoix": {
+      "Gerd": "Giganta casada con Freyr.",
+      "Skadi": "Giganta, exesposa de Njord, ligada a las montañas.",
+      "Nanna": "Esposa de Baldr."
+    },
+    "explication": "Amenazado por Thor por cortar con malicia la cabellera de Sif, Loki consiguió que unos enanos, los hijos de Ivaldi, le hicieran una nueva de oro, episodio ligado a la fabricación de otros tesoros como Mjöllnir. Entre los escaldos, al oro se lo llama «cabello de Sif».\n\nFuente: https://fr.wikipedia.org/wiki/Mjöllnir",
+    "astuce": "En los poemas nórdicos, «cabello de SIF» es oro: el que Loki cortó y los enanos rehicieron."
+  },
+  {
+    "id": "a1c46259-59b4-411a-be3d-c8f0da40e35c",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa nórdica, guardiana de las manzanas que mantienen jóvenes a los dioses, fue raptada por el gigante Thjazi y rescatada por Loki convertido en halcón?",
+    "reponse": "Idunn",
+    "choix": [
+      "Idunn",
+      "Freyja",
+      "Frigg",
+      "Nanna"
+    ],
+    "notesParChoix": {
+      "Freyja": "Diosa del amor y la magia: es ella quien presta a Loki su plumaje de halcón, pero las manzanas las guarda Idunn.",
+      "Frigg": "Esposa de Odín, diosa del hogar.",
+      "Nanna": "Esposa de Baldr, muerta de pena tras él."
+    },
+    "explication": "Sin las manzanas de la juventud de Idunn, raptada por el gigante Thjazi con la complicidad forzada de Loki, los dioses empezaron a envejecer; Loki la devolvió convirtiéndola en nuez y volando en forma de halcón.\n\nFuente: https://fr.wikipedia.org/wiki/Idunn",
+    "astuce": "IDUNN significaría «la que rejuvenece» en nórdico antiguo: su nombre promete la juventud."
+  },
+  {
+    "id": "cd346155-c329-4e81-bbf8-f4226a3c14e6",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa romana del hogar y del fuego sagrado era servida por sacerdotisas vírgenes encargadas de mantener un fuego perpetuo?",
+    "reponse": "Vesta",
+    "choix": [
+      "Vesta",
+      "Juno",
+      "Ceres",
+      "Minerva"
+    ],
+    "notesParChoix": null,
+    "explication": "Las vestales debían mantener siempre encendido el fuego sagrado de Roma y guardar un voto de castidad durante 30 años: romperlo las condenaba a ser enterradas vivas, y dejar apagar el fuego se pagaba con azotes.\n\nFuente: https://fr.wikipedia.org/wiki/Vesta_(mythologie)",
+    "astuce": "Las VESTAles llevan el nombre de la diosa a la que servían: VESTA."
+  },
+  {
+    "id": "9bd0cfe6-8423-47da-919f-568fb5550ee6",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa romana del matrimonio y reina de los dioses equivale a la griega Hera?",
+    "reponse": "Juno",
+    "choix": [
+      "Juno",
+      "Diana",
+      "Vesta",
+      "Ceres"
+    ],
+    "notesParChoix": {
+      "Diana": "Diosa de la caza y la luna, equivalente romano de Artemisa.",
+      "Vesta": "Diosa del hogar, equivalente romano de Hestia.",
+      "Ceres": "Diosa de las cosechas y la agricultura, equivalente romano de Deméter."
+    },
+    "explication": "Hermana y esposa de Júpiter, forma con él y Minerva la tríada capitolina. Bajo los nombres de Juga o Pronuba, velaba por los matrimonios.\n\nFuente: https://fr.wikipedia.org/wiki/Junon",
+    "astuce": "El mes de JUNIO llevaría el nombre de JUNO."
+  },
+  {
+    "id": "7c83ff44-3e80-4fdd-b973-157eea5a62c1",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa romana reina a la vez sobre la caza y sobre la luna?",
+    "reponse": "Diana",
+    "choix": [
+      "Diana",
+      "Ceres",
+      "Minerva",
+      "Vesta"
+    ],
+    "notesParChoix": {
+      "Ceres": "Diosa romana de la agricultura y las cosechas, equivalente de la griega Deméter.",
+      "Minerva": "Diosa romana de la sabiduría y la inteligencia, equivalente de la griega Atenea.",
+      "Vesta": "Diosa romana del hogar, servida por las vestales que mantenían su fuego sagrado."
+    },
+    "explication": "Asimilada a la griega Artemisa ya en 399 a. C., Diana velaba también por las parturientas y era muy querida por los esclavos: en Roma, su aniversario era además el «día de los esclavos».\n\nFuente: https://fr.wikipedia.org/wiki/Diane_(mythologie)",
+    "astuce": "«Diana cazadora»: la expresión consagrada deja la caza prendida a su nombre."
+  },
+  {
+    "id": "c1bd54fe-97f3-456e-837c-c3cadfd15fa4",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa egipcia del cielo se representa como una vaca celeste o una mujer arqueada cubierta de estrellas que protege la Tierra con su cuerpo?",
+    "reponse": "Nut",
+    "choix": [
+      "Nut",
+      "Hathor",
+      "Maat",
+      "Sekhmet"
+    ],
+    "notesParChoix": {
+      "Hathor": "También toma forma de vaca y hace renacer el sol cada día, pero se la figura como una mujer con cuernos de vaca y disco solar, no como una mujer arqueada y estrellada sobre la Tierra."
+    },
+    "explication": "Según el mito, cada noche se traga el sol para volver a darlo a luz por la mañana, lo que explica el ciclo del día y la noche.\n\nFuente: https://fr.wikipedia.org/wiki/Nout",
+    "astuce": "NUt suena a NUbe: la diosa cuyo cuerpo estrellado forma la bóveda del cielo."
+  },
+  {
+    "id": "3306ddf2-7216-468f-a57b-0de078e523b5",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa egipcia con cabeza de gata, al principio feroz leona y luego protectora más dulce del hogar y la maternidad, se celebraba en Bubastis con fiestas multitudinarias?",
+    "reponse": "Bastet",
+    "choix": [
+      "Bastet",
+      "Sekhmet",
+      "Nut",
+      "Neftis"
+    ],
+    "notesParChoix": {
+      "Sekhmet": "Diosa leona guerrera y también sanadora, con cabeza de leona y no de gata: Bastet solo se confunde con ella en su forma leonina.",
+      "Nut": "Diosa del cielo estrellado, sin vínculo felino.",
+      "Neftis": "Diosa funeraria, hermana de Isis."
+    },
+    "explication": "Bastet pasó de diosa leona guerrera a protectora más dulce del hogar, sin perder su lazo con Sekhmet cuando tomaba forma leonina; según Heródoto, su culto en Bubastis atraía multitudes.\n\nFuente: https://fr.wikipedia.org/wiki/Bastet",
+    "astuce": "BuBASTis lleva su nombre: Per-Bastet, «la casa de Bastet»."
+  },
+  {
+    "id": "f0d79063-a258-4de6-b950-c5368cae1a64",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa egipcia con cabeza de leona, enviada por Ra a castigar a la humanidad rebelde, solo detuvo la matanza al beber cerveza teñida de rojo que creyó sangre?",
+    "reponse": "Sekhmet",
+    "choix": [
+      "Sekhmet",
+      "Bastet",
+      "Neftis",
+      "Tueris"
+    ],
+    "notesParChoix": {
+      "Bastet": "También diosa egipcia, pero no es ella a quien este relato suelta contra las personas.",
+      "Neftis": "Casi siempre representada como mujer, sin cabeza de leona, y ausente de este relato.",
+      "Tueris": "Diosa hipopótamo protectora del parto."
+    },
+    "explication": "El relato viene del Libro de la Vaca celeste, grabado en varias tumbas reales: Sekhmet, «la poderosa», es en él el instrumento de la venganza de Ra, y solo la embriaguez acaba calmando su sed de sangre.\n\nFuente: https://fr.wikipedia.org/wiki/Sekhmet",
+    "astuce": "Bastet la gata, Sekhmet la leona: la venganza de Ra no podía tener cabeza de gata."
+  },
+  {
+    "id": "4214b9e7-b01e-4018-8afb-df3aa4d8133a",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa egipcia, que reunió el cuerpo despedazado de su esposo para devolverlo a la vida, es una figura capital de la magia y la maternidad?",
+    "reponse": "Isis",
+    "choix": [
+      "Isis",
+      "Hathor",
+      "Bastet",
+      "Sekhmet"
+    ],
+    "notesParChoix": {
+      "Hathor": "Diosa del amor, la música y la alegría, representada como vaca o con cuernos; a veces llamada madre o esposa de Horus, no interviene en la búsqueda del cuerpo de Osiris.",
+      "Bastet": "Diosa con cabeza de gata, protectora del hogar, las embarazadas y los niños; es ajena al mito de Osiris.",
+      "Sekhmet": "Diosa guerrera con cabeza de leona, «ojo de Ra» e instrumento de su venganza; esposa de Ptah en Menfis."
+    },
+    "explication": "Isis reunió los trozos del cuerpo despedazado de su marido Osiris y lo resucitó con magia el tiempo justo para concebir a su hijo Horus; su culto se extendió mucho más allá de Egipto, hasta el Imperio romano.\n\nFuente: https://fr.wikipedia.org/wiki/Isis",
+    "astuce": "IsIS y OsirIS, una pareja que rima: es ella quien reúne el cuerpo de su esposo."
+  },
+  {
+    "id": "3f7fed3f-b7c8-4a75-8dd1-df6f80269829",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el arma emblemática del dios griego Zeus, símbolo de su autoridad suprema sobre los demás dioses del Olimpo?",
+    "reponse": "El rayo",
+    "choix": [
+      "El rayo",
+      "El tridente",
+      "La espada",
+      "El arco"
+    ],
+    "notesParChoix": {
+      "El tridente": "Arma de Poseidón, hermano de Zeus y dios de los mares: según Apolodoro, los cíclopes se lo dieron a la vez que el rayo a Zeus.",
+      "La espada": "Arma de guerreros y héroes, ausente de los atributos de Zeus, a quien el arte griego muestra con el rayo, el cetro y el águila.",
+      "El arco": "Arma de Apolo y de su gemela Artemisa, hijos de Zeus y Leto, no el atributo de su padre."
+    },
+    "explication": "Forjado por los cíclopes en agradecimiento por haberlos liberado Zeus durante la guerra contra los titanes, se ha convertido en el atributo visual más reconocible del dios.\n\nFuente: https://fr.wikipedia.org/wiki/Zeus",
+    "astuce": "La Z de ZEUS tiene forma de rayo: su arma ya está en su inicial."
+  },
+  {
+    "id": "51d81950-e17a-4356-9c5e-9529053d1139",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la diosa griega de la suerte y el destino, a menudo representada con un timón o una cornucopia?",
+    "reponse": "Tique",
+    "choix": [
+      "Tique",
+      "Nike",
+      "Temis",
+      "Dice"
+    ],
+    "notesParChoix": {
+      "Nike": "Divinidad de la victoria y el triunfo, no del azar.",
+      "Temis": "Titánide de la justicia y la ley divina, a menudo representada con una balanza.",
+      "Dice": "Una de las Horas, hija de Zeus y Temis: personifica la justicia humana."
+    },
+    "explication": "Su equivalente romana, Fortuna, dio nombre al concepto moderno de fortuna, tanto económica como ligada al azar.\n\nFuente: https://fr.wikipedia.org/wiki/Tych%C3%A9",
+    "astuce": "TIQUE es «la suerte» en griego: la diosa lleva su dominio en el nombre."
+  },
+  {
+    "id": "18d21fde-a0e9-4b3f-8353-8e44d6f5c2e5",
+    "statut": "traduite",
+    "enonce": "¿Qué mujer crearon los magos Math y Gwydion con flores de retama, roble y reina de los prados para casarla con Lleu Llaw Gyffes, a quien traicionó antes de ser convertida en lechuza?",
+    "reponse": "Blodeuwedd",
+    "choix": [
+      "Blodeuwedd",
+      "Arianrhod",
+      "Rhiannon",
+      "Olwen"
+    ],
+    "notesParChoix": {
+      "Arianrhod": "Madre de Lleu Llaw Gyffes, se niega a ponerle nombre, pero no fue creada con flores.",
+      "Rhiannon": "Esposa de Pwyll y luego de Manawydan, madre de Pryderi: otra figura del ciclo del Mabinogion.",
+      "Olwen": "Hija del gigante Ysbaddaden en el relato de Culhwch y Olwen, sin relación con Lleu Llaw Gyffes."
+    },
+    "explication": "Como Lleu Llaw Gyffes no podía tener esposa humana, Math y Gwydion modelaron a Blodeuwedd con flores. Enamorada de Gronw Pebyr, tramó la muerte de su esposo antes de que Gwydion la convirtiera en lechuza como castigo.\n\nFuente: https://fr.wikipedia.org/wiki/Blodeuwedd",
+    "astuce": "Blodeuwedd significa «rostro de flores» en galés: la mujer hecha de flores."
+  },
+  {
+    "id": "317c7075-2a66-48d9-bca2-b8e01aae969d",
+    "statut": "traduite",
+    "enonce": "¿Qué figura de la mitología griega, capaz de petrificar a quien la mira, tiene serpientes en lugar de cabellos?",
+    "reponse": "Medusa",
+    "choix": [
+      "Medusa",
+      "La Sirena",
+      "La Esfinge",
+      "La Furia"
+    ],
+    "notesParChoix": {
+      "La Sirena": "Mitad mujer y mitad ave entre los griegos, atrae a los marinos con su canto: ni serpientes ni mirada petrificante.",
+      "La Esfinge": "Leona alada con rostro de mujer, plantea su enigma a los tebanos hasta que Edipo lo resuelve: mata, pero no petrifica.",
+      "La Furia": "Nombre romano de las erinias, que también tienen serpientes en el pelo; pero su mirada no petrifica: persiguen a los criminales."
+    },
+    "explication": "Única mortal de las tres gorgonas, Medusa fue decapitada por el héroe Perseo, que usó un escudo pulido como espejo para evitar su mirada petrificante; su cabeza cortada conservó ese poder.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9duse_(mythologie)",
+    "astuce": "La medusa marina debe su nombre a la gorgona: sus tentáculos ondulan como las serpientes de MEDUSA."
+  },
+  {
+    "id": "a3b5bd54-6107-41e7-949a-25a8fb7a7882",
+    "statut": "traduite",
+    "enonce": "¿Qué hija de Agamenón, a punto de ser sacrificada en Áulide para aplacar a Artemisa, fue reemplazada en el último momento por una cierva y llevada a Táuride?",
+    "reponse": "Ifigenia",
+    "choix": [
+      "Ifigenia",
+      "Electra",
+      "Criseida",
+      "Políxena"
+    ],
+    "notesParChoix": {
+      "Electra": "Otra hija de Agamenón, implicada en la venganza de Orestes.",
+      "Criseida": "Cautiva troyana en el centro del conflicto entre Agamenón y Aquiles en la Ilíada.",
+      "Políxena": "Princesa troyana sacrificada tras la caída de Troya."
+    },
+    "explication": "Para aplacar la cólera de Artemisa y obtener vientos favorables hacia Troya, Agamenón debió sacrificar a su hija Ifigenia; según Eurípides, la diosa la sustituyó en el último momento por una cierva y la llevó como sacerdotisa a Táuride.\n\nFuente: https://fr.wikipedia.org/wiki/Iphigénie",
+    "astuce": "«Ifigenia en TÁURIDE»: un título de Eurípides, de Goethe y de Gluck."
+  },
+  {
+    "id": "2241b0c4-1df7-4ec8-952d-f17cb736a1f4",
+    "statut": "traduite",
+    "enonce": "¿Qué hija de Loki, mitad viva y mitad cadáver, reina sobre el mundo subterráneo de los muertos que lleva su nombre?",
+    "reponse": "Hel",
+    "choix": [
+      "Hel",
+      "Freyja",
+      "Rán",
+      "Nótt"
+    ],
+    "notesParChoix": {
+      "Freyja": "Diosa nórdica del amor, hija de Njörd y no de Loki: acoge a la mitad de los caídos en combate en su dominio de Fólkvangr.",
+      "Rán": "Diosa nórdica del mar, esposa del gigante Ægir: recoge a los ahogados en su red, pero no es hija de Loki.",
+      "Nótt": "Personificación nórdica de la Noche."
+    },
+    "explication": "Hermana del lobo Fenrir y de la serpiente Jörmungandr, Hel fue enviada por Odín a reinar sobre el mundo de los muertos, donde acoge a quienes mueren de enfermedad o vejez.\n\nFuente: https://fr.wikipedia.org/wiki/Hel_(d%C3%A9esse)",
+    "astuce": "HEL reina sobre los muertos: el inglés HELL, «infierno», viene de la misma palabra germánica."
+  },
+  {
+    "id": "5661cf3d-25d4-448e-8008-cea1e9d3223b",
+    "statut": "traduite",
+    "enonce": "¿Qué guerra legendaria, de la que la Ilíada cuenta un episodio, habría durado diez años a raíz del rapto de Helena?",
+    "reponse": "La guerra de Troya",
+    "choix": [
+      "La guerra de Troya",
+      "La guerra de los Titanes",
+      "La guerra del Peloponeso",
+      "La gigantomaquia"
+    ],
+    "notesParChoix": {
+      "La guerra de los Titanes": "La Titanomaquia enfrentó a Zeus y los demás hijos de Crono con los titanes; también duró diez años según Hesíodo, pero sin Helena.",
+      "La guerra del Peloponeso": "Conflicto histórico entre Atenas y Esparta (431-404 a. C.), narrado por Tucídides.",
+      "La gigantomaquia": "Combate de los dioses del Olimpo contra los gigantes, librado tras vencer a los titanes."
+    },
+    "explication": "La Ilíada de Homero narra solo unas semanas de esta guerra, en su décimo año. El conflicto habría acabado gracias a la treta del caballo de madera, atribuida a Ulises, que permitió a los griegos colarse en la ciudad amurallada; excavaciones en Turquía han identificado luego un sitio que podría ser Troya.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_de_Troie",
+    "astuce": "La ILÍada toma su nombre de ILIÓN, el otro nombre de Troya."
+  },
+  {
+    "id": "dc37498e-89ed-484e-9bcb-52b8ae8726ca",
+    "statut": "traduite",
+    "enonce": "¿Qué giganta de la mitología nórdica, hija de Thjazi, vive en las montañas, donde caza con arco desplazándose en esquís?",
+    "reponse": "Skadi",
+    "choix": [
+      "Skadi",
+      "Gerd",
+      "Angrboda",
+      "Ull"
+    ],
+    "notesParChoix": {
+      "Gerd": "También giganta, pero hija de Gymir, no de Thjazi.",
+      "Angrboda": "También giganta, pero no es hija de Thjazi.",
+      "Ull": "Dios as de la caza y del invierno: un dios, no una giganta hija de Thjazi."
+    },
+    "explication": "La Edda de Snorri la sitúa en Thrymheim, la antigua morada de su padre, y la apoda Öndurguð, la «divinidad de los esquís».\n\nFuente: https://fr.wikipedia.org/wiki/Skadi",
+    "astuce": "Según una hipótesis, EsCAnDInavia sería la «isla de SKADI»."
+  },
+  {
+    "id": "7a64b136-1deb-43fd-aefc-d4af8e6565a5",
+    "statut": "traduite",
+    "enonce": "¿Qué giganta de Jötunheim, unida a Loki, es madre de sus tres hijos monstruosos: un lobo, una serpiente gigante y la soberana del reino de los muertos?",
+    "reponse": "Angrboda",
+    "choix": [
+      "Angrboda",
+      "Skadi",
+      "Gerd",
+      "Sigyn"
+    ],
+    "notesParChoix": {
+      "Skadi": "Giganta cazadora que se casa con Njord tras la muerte de su padre, sin relación con Fenrir.",
+      "Gerd": "Giganta casada con Freyr tras un cortejo llevado por su sirviente Skirnir.",
+      "Sigyn": "Fiel esposa de Loki que recoge el veneno de una serpiente suspendida sobre él."
+    },
+    "explication": "Angrboda, giganta de Jötunheim, tuvo de su unión con Loki tres hijos monstruosos: el lobo Fenrir, la serpiente del mundo Jörmungandr y Hel, soberana del reino de los muertos. A veces se la identifica con la vieja giganta que vive al este de Midgard, en el bosque de hierro, Járnviðr.\n\nFuente: https://fr.wikipedia.org/wiki/Angrboda",
+    "astuce": "ANGRboda, «la que anuncia pesar»: el nórdico angr dio el inglés ANGER, «ira»."
+  },
+  {
+    "id": "94188094-a6af-4920-a4ab-8351ee734bbb",
+    "statut": "traduite",
+    "enonce": "¿Qué muchacha legendaria, que huía con su hermano Frixo a lomos de un carnero alado de vellocino de oro, cayó al estrecho que desde entonces lleva su nombre?",
+    "reponse": "Hele",
+    "choix": [
+      "Hele",
+      "Europa",
+      "Ío",
+      "Atalanta"
+    ],
+    "notesParChoix": {
+      "Europa": "Princesa fenicia raptada por Zeus convertido en toro, sin relación con el carnero alado.",
+      "Ío": "Sacerdotisa convertida en ternera y perseguida por un tábano enviado por Hera.",
+      "Atalanta": "Cazadora griega famosa por ser imbatible en la carrera, ajena al episodio del carnero alado."
+    },
+    "explication": "Para escapar de su madrastra Ino, Hele y su hermano Frixo huyeron sobre el carnero alado Crisómalo. Presa del vértigo, Hele cayó al mar, que desde entonces se llamó Helesponto (el actual estrecho de los Dardanelos) en su memoria.\n\nFuente: https://fr.wikipedia.org/wiki/Hellé",
+    "astuce": "El HELEsponto es el «mar de HELE»: pontos significa «mar» en griego."
+  },
+  {
+    "id": "c035a935-a634-4e05-915e-34433d084ec0",
+    "statut": "traduite",
+    "enonce": "¿Qué hechicera, hija del rey Eetes de la Cólquida, ayudó a Jasón a apoderarse del vellocino de oro antes de casarse con él y seguirlo a Grecia?",
+    "reponse": "Medea",
+    "choix": [
+      "Medea",
+      "Circe",
+      "Ariadna",
+      "Hécate"
+    ],
+    "notesParChoix": {
+      "Circe": "Hechicera que convierte en cerdos a los compañeros de Ulises; hermana de Eetes, es tía de Medea y solo encuentra a los argonautas al regreso, para purificarlos de un asesinato.",
+      "Ariadna": "Princesa cretense que ayuda a Teseo contra el Minotauro con un hilo, no a Jasón.",
+      "Hécate": "Diosa griega de la magia a la que Medea invoca a veces, pero no actúa en el mito."
+    },
+    "explication": "Enamorada de Jasón, Medea puso sus poderes de hechicera a su servicio para superar las pruebas impuestas por su padre y hacerse con el vellocino de oro, antes de huir con él a Grecia.\n\nFuente: https://fr.wikipedia.org/wiki/Médée_(mythologie)",
+    "astuce": "MEDea, como MEDicina: su ungüento mágico hace invencible a Jasón."
+  }
+]

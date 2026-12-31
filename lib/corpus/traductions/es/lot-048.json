@@ -1,0 +1,825 @@
+[
+  {
+    "id": "5b272acd-b42f-4623-95fd-d9cecf6ff371",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés, resistente y filósofo del absurdo, es el autor de «La peste» y «El extranjero», premio Nobel en 1957?",
+    "reponse": "Albert Camus",
+    "choix": [
+      "Albert Camus",
+      "Jean-Paul Sartre",
+      "André Malraux",
+      "Georges Bernanos"
+    ],
+    "notesParChoix": {
+      "Jean-Paul Sartre": "Filósofo del existencialismo, autor de «La náusea» y «A puerta cerrada»; rechazó el Nobel de Literatura en 1964.",
+      "André Malraux": "Autor de «La condición humana» (Goncourt 1933), resistente y luego ministro de Cultura del general De Gaulle; nunca ganó el Nobel.",
+      "Georges Bernanos": "Novelista católico de «Bajo el sol de Satanás» y «Diario de un cura rural»; ni Nobel ni filósofo del absurdo."
+    },
+    "explication": "Camus murió en un accidente de coche en 1960, con solo 46 años, con un billete de tren sin usar en el bolsillo: aquel día podría haber tomado el tren en lugar del coche.\n\nFuente: https://fr.wikipedia.org/wiki/Albert_Camus",
+    "astuce": null
+  },
+  {
+    "id": "f29947d9-4662-47a4-9fee-6336e7ce38e6",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor germano-suizo, premio Nobel de Literatura 1946, es el autor de «Siddhartha» y «El lobo estepario»?",
+    "reponse": "Hermann Hesse",
+    "choix": [
+      "Hermann Hesse",
+      "Thomas Mann",
+      "Stefan Zweig",
+      "Rainer Maria Rilke"
+    ],
+    "notesParChoix": null,
+    "explication": "Su obra, marcada por el interés por las espiritualidades orientales, recobró popularidad en los años 1960-1970.\n\nFuente: https://fr.wikipedia.org/wiki/Hermann_Hesse",
+    "astuce": "Harry Haller, protagonista de El lobo estepario, lleva las iniciales de su autor: H. H."
+  },
+  {
+    "id": "342920e6-3efc-489c-8532-06aaaf2cedfa",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor irlandés es el autor de «Ulises», novela monumental que transcurre en un solo día en Dublín?",
+    "reponse": "James Joyce",
+    "choix": [
+      "James Joyce",
+      "Oscar Wilde",
+      "Samuel Beckett",
+      "Bram Stoker"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada en 1922, esta novela se inspira libremente en la Odisea de Homero y usa a fondo el monólogo interior; su complejidad estilística la convierte en una de las novelas más comentadas del siglo XX. Su único día, el 16 de junio de 1904, se celebra cada año en Dublín: es el Bloomsday.\n\nFuente: https://fr.wikipedia.org/wiki/Ulysse_(roman)",
+    "astuce": "Wilde el dandi, Stoker el vampiro, Beckett la espera, Joyce un día en Dublín."
+  },
+  {
+    "id": "ea44c984-3371-491b-af9a-62374af0c2db",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor italiano de la Edad Media, precursor del Renacimiento, es el autor del «Decamerón», colección de cien relatos?",
+    "reponse": "Boccaccio",
+    "choix": [
+      "Boccaccio",
+      "Dante Alighieri",
+      "Petrarca",
+      "Maquiavelo"
+    ],
+    "notesParChoix": null,
+    "explication": "Para huir de la peste de 1348, siete mujeres jóvenes y tres hombres jóvenes dejan Florencia: cada cual cuenta un relato al día, durante diez días. De ahí el título, del griego déka (diez) y hêméra (día).\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9cam%C3%A9ron",
+    "astuce": "Boccaccio, que llamó «divina» a la Comedia de Dante, escribe cien relatos muy terrenales."
+  },
+  {
+    "id": "19f9e93b-609e-4f97-96d9-8e5eec7bc531",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor italiano es el autor de «Los novios» (I promessi sposi), novela histórica publicada en 1827 y considerada fundacional del italiano literario moderno?",
+    "reponse": "Alessandro Manzoni",
+    "choix": [
+      "Alessandro Manzoni",
+      "Giacomo Leopardi",
+      "Ugo Foscolo",
+      "Silvio Pellico"
+    ],
+    "notesParChoix": {
+      "Giacomo Leopardi": "Poeta italiano contemporáneo de Manzoni, autor de poemas líricos breves.",
+      "Ugo Foscolo": "Escritor italiano algo mayor que Manzoni (nacido en 1778), autor de «Las últimas cartas de Jacopo Ortis».",
+      "Silvio Pellico": "Escritor italiano contemporáneo, autor de «Mis prisiones»."
+    },
+    "explication": "Manzoni reescribió la lengua de su novela inspirándose en el toscano hablado en Florencia, contribuyendo a unificar el italiano literario.\n\nFuente: https://fr.wikipedia.org/wiki/Alessandro_Manzoni",
+    "astuce": "Verdi escribió su Réquiem para el primer aniversario de la muerte de Manzoni."
+  },
+  {
+    "id": "fd34e23a-4ce6-4150-a63a-2cf316ab4a18",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor japonés, autor de «Confesiones de una máscara» (1949), se quitó la vida por seppuku en 1970 tras un intento fallido de sublevación militar?",
+    "reponse": "Yukio Mishima",
+    "choix": [
+      "Yukio Mishima",
+      "Kenzaburō Ōe",
+      "Kōbō Abe",
+      "Jun'ichirō Tanizaki"
+    ],
+    "notesParChoix": {
+      "Kenzaburō Ōe": "Novelista japonés, muerto de forma natural en 2023.",
+      "Kōbō Abe": "Novelista japonés, muerto de forma natural en 1993.",
+      "Jun'ichirō Tanizaki": "Novelista japonés anterior, muerto de forma natural en 1965."
+    },
+    "explication": "Tras tomar como rehén a un general en el cuartel general de las Fuerzas de Autodefensa, en Ichigaya (Tokio), Mishima cumplió el ritual del seppuku el 25 de noviembre de 1970.\n\nFuente: https://fr.wikipedia.org/wiki/Yukio_Mishima",
+    "astuce": "En 1966, Mishima ya interpretaba un seppuku en su propia película, «Patriotismo»."
+  },
+  {
+    "id": "57dea366-dc40-4905-ad33-e8f0628759fc",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor latinoamericano, premio Nobel de Literatura 1982, es el autor de «Cien años de soledad», emblema del realismo mágico?",
+    "reponse": "Gabriel García Márquez",
+    "choix": [
+      "Gabriel García Márquez",
+      "Mario Vargas Llosa",
+      "Pablo Neruda",
+      "Jorge Luis Borges"
+    ],
+    "notesParChoix": {
+      "Mario Vargas Llosa": "Escritor peruano, Nobel de Literatura 2010; figura del «boom» latinoamericano como García Márquez, pero no autor de «Cien años de soledad».",
+      "Pablo Neruda": "Poeta chileno, Nobel de Literatura 1971, autor del «Canto general»: poesía, no esta novela.",
+      "Jorge Luis Borges": "Escritor argentino, maestro del cuento («Ficciones»), varias veces candidato pero nunca ganó el Nobel."
+    },
+    "explication": "Esta novela del colombiano García Márquez recorre siete generaciones de la familia Buendía en el pueblo imaginario de Macondo, mezclando hechos históricos y elementos sobrenaturales tratados con la misma naturalidad, rasgo del realismo mágico latinoamericano.\n\nFuente: https://fr.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez",
+    "astuce": "1982 para García Márquez; Neruda lo tuvo en 1971, Vargas Llosa en 2010, Borges nunca."
+  },
+  {
+    "id": "d57eadbb-85a4-4e01-b214-ba721b554a4d",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor nigeriano, premio Nobel de Literatura 1986, fue el primer autor africano en recibir esta distinción?",
+    "reponse": "Wole Soyinka",
+    "choix": [
+      "Wole Soyinka",
+      "Chinua Achebe",
+      "Ngũgĩ wa Thiong'o",
+      "J. M. Coetzee"
+    ],
+    "notesParChoix": {
+      "Chinua Achebe": "También novelista nigeriano, pero nunca ganó el Nobel.",
+      "Ngũgĩ wa Thiong'o": "Escritor keniano, nunca ganó el Nobel.",
+      "J. M. Coetzee": "Sudafricano, premiado diecisiete años después."
+    },
+    "explication": "Dramaturgo, poeta y ensayista, también estuvo encarcelado por su compromiso durante la guerra civil nigeriana.\n\nFuente: https://fr.wikipedia.org/wiki/Wole_Soyinka",
+    "astuce": "Achebe, el de «Todo se desmorona», nunca lo tuvo: el primer Nobel africano fue Soyinka."
+  },
+  {
+    "id": "2b09c5da-014e-40a0-9392-e82f9bba472c",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor noruego, premio Nobel de Literatura 1920, publica ya en 1890 «Hambre», novela precursora del monólogo interior?",
+    "reponse": "Knut Hamsun",
+    "choix": [
+      "Knut Hamsun",
+      "Henrik Ibsen",
+      "Sigrid Undset",
+      "Bjørnstjerne Bjørnson"
+    ],
+    "notesParChoix": {
+      "Henrik Ibsen": "Dramaturgo noruego del siglo XIX, autor de «Casa de muñecas», no de «Hambre».",
+      "Sigrid Undset": "Novelista noruega, Nobel de Literatura 1928, de la generación siguiente.",
+      "Bjørnstjerne Bjørnson": "Escritor noruego, Nobel de Literatura 1903, un autor distinto."
+    },
+    "explication": "«Hambre» («Sult» en noruego) describe con gran modernidad los desvaríos mentales de un escritor hambriento que vaga por Christiania, la actual Oslo.\n\nFuente: https://fr.wikipedia.org/wiki/Knut_Hamsun",
+    "astuce": "Con hambre se sueña con jamón, HAM en inglés: «Hambre» es de Knut HAMsun."
+  },
+  {
+    "id": "5582ece9-2aa6-4e24-a6b8-4fa675c7c47c",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor recibe el Nobel de Literatura en 2008, elogiado como «el escritor de la ruptura, de la aventura poética y del éxtasis sensual»?",
+    "reponse": "J. M. G. Le Clézio",
+    "choix": [
+      "J. M. G. Le Clézio",
+      "Patrick Modiano",
+      "Michel Houellebecq",
+      "Amin Maalouf"
+    ],
+    "notesParChoix": {
+      "Patrick Modiano": "Escritor francés, Nobel de Literatura en 2014, seis años después.",
+      "Michel Houellebecq": "Novelista francés, Goncourt 2010 por «El mapa y el territorio»: no es el Nobel de 2008.",
+      "Amin Maalouf": "Escritor franco-libanés, Goncourt 1993 por «La roca de Tanios»: no es el Nobel de 2008."
+    },
+    "explication": "De nacionalidad francesa y mauriciana, Le Clézio nació en Niza en 1940 en una familia bretona instalada en la isla Mauricio en el siglo XVIII: un doble arraigo que alimenta una obra en la que escritura y viaje son inseparables.\n\nFuente: https://fr.wikipedia.org/wiki/J._M._G._Le_Clézio",
+    "astuce": null
+  },
+  {
+    "id": "9aeca0af-34be-4d1f-9968-f63b979e793f",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor ruso del siglo XIX es el autor de «Guerra y paz»?",
+    "reponse": "Lev Tolstói",
+    "choix": [
+      "Lev Tolstói",
+      "Fiódor Dostoyevski",
+      "Antón Chéjov",
+      "Iván Turguénev"
+    ],
+    "notesParChoix": {
+      "Fiódor Dostoyevski": "Autor de «Crimen y castigo» (1866) y «Los hermanos Karamázov» (1880).",
+      "Antón Chéjov": "Cuentista y dramaturgo, autor de «La gaviota» y «El jardín de los cerezos».",
+      "Iván Turguénev": "Novelista de «Padres e hijos», muerto en Bougival en 1883."
+    },
+    "explication": "Publicada de 1865 a 1869, Guerra y paz sigue a varias familias aristocráticas rusas durante las guerras napoleónicas y mezcla personajes inventados con figuras históricas como Napoleón, Alejandro I o Kutúzov.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_et_Paix",
+    "astuce": "Guerra y paz narra la guerra contra NapoLEÓN: a su autor se le conoce como LEÓN Tolstói."
+  },
+  {
+    "id": "88e82eaa-7ab4-49dd-90cf-5c532b5260e6",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor ruso es el autor de «Crimen y castigo» y «Los hermanos Karamázov»?",
+    "reponse": "Fiódor Dostoyevski",
+    "choix": [
+      "Fiódor Dostoyevski",
+      "Lev Tolstói",
+      "Nikolái Gógol",
+      "Aleksandr Pushkin"
+    ],
+    "notesParChoix": {
+      "Lev Tolstói": "Autor de «Guerra y paz» y «Anna Karénina».",
+      "Nikolái Gógol": "Autor de «Almas muertas» y «El inspector».",
+      "Aleksandr Pushkin": "Poeta, autor de «Eugenio Oneguin» y «La hija del capitán»."
+    },
+    "explication": "Condenado a muerte en 1849 por sus vínculos con un círculo de opositores al zar, Dostoyevski sufre un simulacro de ejecución: su pena, ya conmutada, solo se le anuncia ante el pelotón. Le siguen cuatro años de presidio en Omsk, en Siberia, cuyo eco guarda el epílogo de «Crimen y castigo».\n\nFuente: https://fr.wikipedia.org/wiki/Fiodor_Dosto%C3%AFevski",
+    "astuce": null
+  },
+  {
+    "id": "493730e5-78d5-4988-a1ad-5e68768fc5ae",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor, premio Nobel de Literatura 1988, es el primer autor en lengua árabe que recibió esta distinción?",
+    "reponse": "Naguib Mahfuz",
+    "choix": [
+      "Naguib Mahfuz",
+      "Taha Husein",
+      "Tayeb Salih",
+      "Adonis"
+    ],
+    "notesParChoix": {
+      "Taha Husein": "Escritor egipcio (1889-1973), apodado el «decano de la literatura árabe», autor de «Los días»: fue propuesto muchas veces para el Nobel y nunca lo recibió.",
+      "Tayeb Salih": "Novelista sudanés (1929-2009), autor de «Época de migración al norte»; nunca recibió el Nobel.",
+      "Adonis": "Poeta sirio nacionalizado libanés, nacido en 1930, citado casi cada año entre los aspirantes al Nobel; el primer premiado en lengua árabe, en 1988, es Mahfuz."
+    },
+    "explication": "Novelista egipcio, es conocido en particular por su «Trilogía de El Cairo», gran fresco de la sociedad egipcia del siglo XX. Ningún otro autor en lengua árabe había recibido el premio hasta 2025.\n\nFuente: https://fr.wikipedia.org/wiki/Naguib_Mahfouz",
+    "astuce": null
+  },
+  {
+    "id": "b7f90724-4fbc-4099-acdc-9a80b90c1f8d",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor, premio Nobel de Literatura 2001, es el autor de «Una casa para el señor Biswas» (1961)?",
+    "reponse": "V. S. Naipaul",
+    "choix": [
+      "V. S. Naipaul",
+      "Derek Walcott",
+      "Wilson Harris",
+      "George Lamming"
+    ],
+    "notesParChoix": {
+      "Derek Walcott": "Poeta de Santa Lucía, Nobel 1992, no es el autor de esta novela.",
+      "Wilson Harris": "Novelista guyanés, nunca ganó el Nobel de Literatura.",
+      "George Lamming": "Novelista de Barbados, nunca ganó el Nobel de Literatura."
+    },
+    "explication": "Nacido en 1932 en Chaguanas, en la isla de Trinidad, Naipaul se inspira en la vida de su propio padre para esta novela sobre un hombre que sueña con tener casa propia.\n\nFuente: https://fr.wikipedia.org/wiki/V._S._Naipaul",
+    "astuce": "Walcott, el poeta de Santa Lucía, Nobel 1992; Naipaul, el novelista de Trinidad, Nobel 2001."
+  },
+  {
+    "id": "46371b71-cf83-4012-b5f1-bccfa6cb1991",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor, superviviente de la deportación a Auschwitz, publica en 1947 el relato testimonial «Si esto es un hombre»?",
+    "reponse": "Primo Levi",
+    "choix": [
+      "Primo Levi",
+      "Elie Wiesel",
+      "Jorge Semprún",
+      "Robert Antelme"
+    ],
+    "notesParChoix": {
+      "Elie Wiesel": "Escritor rumano-estadounidense, autor de «La noche» (1958), otro testimonio de la deportación.",
+      "Jorge Semprún": "Escritor español, autor de «La escritura o la vida», deportado a Buchenwald.",
+      "Robert Antelme": "Escritor francés, autor de «La especie humana» (1947), deportado a Buchenwald y Dachau."
+    },
+    "explication": "Escrito a su regreso a Turín, entre diciembre de 1945 y enero de 1947, el relato del químico italiano Primo Levi, con una tirada de 2 500 ejemplares, pasa primero casi inadvertido antes de convertirse en una referencia mundial sobre el Holocausto.\n\nFuente: https://fr.wikipedia.org/wiki/Si_c'est_un_homme",
+    "astuce": "Primo en italiano es «primero»: «Si esto es un hombre» es el primer libro de Primo Levi."
+  },
+  {
+    "id": "1e7daa36-fde0-4316-bfcf-8cacab447b32",
+    "statut": "traduite",
+    "enonce": "¿Qué academia literaria, nacida del testamento de un escritor del siglo XIX, reúne a sus diez miembros en Drouant y concede cada año uno de los premios más prestigiosos en lengua francesa?",
+    "reponse": "La Academia Goncourt",
+    "choix": [
+      "La Academia Goncourt",
+      "La Academia Francesa",
+      "La Academia de Inscripciones y Bellas Letras",
+      "La Academia Mallarmé"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundada por el testamento de Edmond de Goncourt, concede el premio Goncourt desde 1903; sus diez miembros se reúnen en el restaurante Drouant, en París. La Academia Francesa, en cambio, tiene cuarenta sillones.\n\nFuente: https://fr.wikipedia.org/wiki/Acad%C3%A9mie_Goncourt",
+    "astuce": "Eran dos hermanos: Edmond fundó la academia en memoria de Jules, muerto antes que él."
+  },
+  {
+    "id": "6a3cf665-fdb2-45f8-a150-d05d1245151a",
+    "statut": "traduite",
+    "enonce": "¿Qué autora británica creó a los detectives Hércules Poirot y Miss Marple?",
+    "reponse": "Agatha Christie",
+    "choix": [
+      "Agatha Christie",
+      "Dorothy L. Sayers",
+      "P. D. James",
+      "Ruth Rendell"
+    ],
+    "notesParChoix": {
+      "Dorothy L. Sayers": "Novelista policiaca británica, creadora de lord Peter Wimsey; Agatha Christie la sucede en la presidencia del Detection Club en 1957.",
+      "P. D. James": "Novelista policiaca británica, creadora de Adam Dalgliesh, el investigador de casi todas sus novelas.",
+      "Ruth Rendell": "Novelista británica de intriga policiaca y psicológica, creadora del inspector Wexford."
+    },
+    "explication": "Según el libro Guinness de los récords, Agatha Christie es la autora de ficción más vendida de todos los tiempos; Hércules Poirot aparece ya en su primera novela, El misterioso caso de Styles (1920).\n\nFuente: https://fr.wikipedia.org/wiki/Agatha_Christie",
+    "astuce": null
+  },
+  {
+    "id": "5f63460e-b24f-462d-bb58-2841b0594585",
+    "statut": "traduite",
+    "enonce": "¿Qué autora británica del siglo XIX escribió «Cumbres borrascosas»?",
+    "reponse": "Emily Brontë",
+    "choix": [
+      "Emily Brontë",
+      "Charlotte Brontë",
+      "Jane Austen",
+      "George Eliot"
+    ],
+    "notesParChoix": {
+      "Charlotte Brontë": "Su hermana mayor, autora de «Jane Eyre», publicada el mismo año 1847.",
+      "Jane Austen": "Autora de «Orgullo y prejuicio» (1813), muerta en 1817, un año antes de nacer Emily Brontë.",
+      "George Eliot": "Seudónimo de Mary Ann Evans, autora de «Middlemarch» (1871-1872)."
+    },
+    "explication": "Emily Brontë solo publicó una novela, «Cumbres borrascosas» (1847), antes de morir prematuramente a los 30 años.\n\nFuente: https://fr.wikipedia.org/wiki/Emily_Bront%C3%AB",
+    "astuce": "La novela salió firmada por Ellis Bell: E de Emily; cada hermana conservó su inicial."
+  },
+  {
+    "id": "bf0daa6b-6f0d-49a9-93d6-8c440ef0b3e6",
+    "statut": "traduite",
+    "enonce": "¿Qué autora medieval, considerada la primera mujer de letras profesional de Francia, escribió «La ciudad de las damas» hacia 1405?",
+    "reponse": "Christine de Pizan",
+    "choix": [
+      "Christine de Pizan",
+      "María de Francia",
+      "Margarita de Navarra",
+      "Louise Labé"
+    ],
+    "notesParChoix": {
+      "María de Francia": "Poeta del siglo XII, autora de Lais, unos dos siglos anterior.",
+      "Margarita de Navarra": "Autora del «Heptamerón» en el siglo XVI, posterior a Christine de Pizan.",
+      "Louise Labé": "Poeta lionesa del siglo XVI, más de un siglo posterior."
+    },
+    "explication": "Viuda y sin recursos, Christine de Pizan vivió de su pluma, algo excepcional para una mujer de su tiempo.\n\nFuente: https://fr.wikipedia.org/wiki/Christine_de_Pizan",
+    "astuce": "Christine de Pizan defiende a las mujeres hasta el final: su último poema canta a Juana de Arco."
+  },
+  {
+    "id": "814f4b32-4616-4204-a012-03f5b02343e6",
+    "statut": "traduite",
+    "enonce": "¿Qué dama de la corte japonesa del siglo XI es la autora de «La historia de Genji», citada a menudo como una de las primeras novelas de la literatura mundial?",
+    "reponse": "Murasaki Shikibu",
+    "choix": [
+      "Murasaki Shikibu",
+      "Sei Shōnagon",
+      "Ono no Komachi",
+      "Izumi Shikibu"
+    ],
+    "notesParChoix": {
+      "Sei Shōnagon": "Otra dama de la corte del mismo siglo, autora de «El libro de la almohada», de otro género.",
+      "Ono no Komachi": "Poeta japonesa del siglo IX, más de un siglo anterior.",
+      "Izumi Shikibu": "Poeta japonesa contemporánea, autora de un diario poético distinto."
+    },
+    "explication": "Dama de compañía en la corte de la emperatriz Shōshi durante la era Heian, redactó este vasto fresco en 54 capítulos.\n\nFuente: https://fr.wikipedia.org/wiki/Murasaki_Shikibu",
+    "astuce": "Su verdadero nombre se ha perdido: se la llama Murasaki, como la heroína de su propia novela."
+  },
+  {
+    "id": "92d415ca-f29b-4fae-9129-abd73d240824",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el cantar de gesta más antiguo de la literatura francesa, sobre la batalla de Roncesvalles?",
+    "reponse": "El Cantar de Roldán",
+    "choix": [
+      "El Cantar de Roldán",
+      "El Cantar de Aspremont",
+      "El Cantar de los sajones",
+      "La Peregrinación de Carlomagno"
+    ],
+    "notesParChoix": {
+      "El Cantar de Aspremont": "Cantar de gesta compuesto hacia 1190: en él Carlomagno combate a los sarracenos en Calabria, no en Roncesvalles.",
+      "El Cantar de los sajones": "Cantar de gesta de Jean Bodel, anterior a 1200, sobre la guerra de Carlomagno contra los sajones.",
+      "La Peregrinación de Carlomagno": "Cantar de gesta de mediados del siglo XII, que precisamente parodia el ya famoso Cantar de Roldán."
+    },
+    "explication": "Compuesto hacia 1100, «El Cantar de Roldán» es el texto importante más antiguo que se conserva de la literatura francesa.\n\nFuente: https://fr.wikipedia.org/wiki/Chanson_de_Roland",
+    "astuce": "ROldán muere en ROncesvalles: los dos nombres empiezan por el mismo RO."
+  },
+  {
+    "id": "a1de821e-3fb1-4eed-9ee3-533dd872d221",
+    "statut": "traduite",
+    "enonce": "¿Qué periodista y escritora, autora de «Voces de Chernóbil» (1997), sobre la catástrofe nuclear, recibe el Nobel de Literatura en 2015?",
+    "reponse": "Svetlana Alexiévich",
+    "choix": [
+      "Svetlana Alexiévich",
+      "Herta Müller",
+      "Olga Tokarczuk",
+      "Elfriede Jelinek"
+    ],
+    "notesParChoix": {
+      "Herta Müller": "Escritora rumana en lengua alemana, Nobel de Literatura en 2009.",
+      "Olga Tokarczuk": "Novelista polaca, Nobel de Literatura concedido en 2019 por el año 2018.",
+      "Elfriede Jelinek": "Novelista y dramaturga austriaca, Nobel de Literatura en 2004."
+    },
+    "explication": "La bielorrusa Alexiévich se convierte en la primera autora en lengua rusa que recibe este premio.\n\nFuente: https://fr.wikipedia.org/wiki/Svetlana_Alexievitch",
+    "astuce": null
+  },
+  {
+    "id": "d817b391-de1d-474c-bf56-6d031d36a497",
+    "statut": "traduite",
+    "enonce": "¿Qué novela corta de Stefan Zweig, publicada en 1942 tras el suicidio del autor exiliado en Brasil, enfrenta a un autodidacta del ajedrez con el campeón del mundo?",
+    "reponse": "Novela de ajedrez",
+    "choix": [
+      "Novela de ajedrez",
+      "Confusión de sentimientos",
+      "Carta de una desconocida",
+      "Amok"
+    ],
+    "notesParChoix": {
+      "Confusión de sentimientos": "Relato de Zweig publicado en 1927, sobre la relación entre un estudiante y su profesor.",
+      "Carta de una desconocida": "Relato de Zweig publicado en 1922, en forma de carta de amor anónima.",
+      "Amok": "Relato de Zweig publicado en 1922, historia de una pasión obsesiva en las Indias Neerlandesas."
+    },
+    "explication": "Zweig se quita la vida el 22 de febrero de 1942; su última novela corta aparece en diciembre en Buenos Aires, con 300 ejemplares, y luego en Europa, en Estocolmo, en 1943.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Joueur_d'échecs",
+    "astuce": null
+  },
+  {
+    "id": "7f94cbd5-d572-4fe9-8d9e-4d88dafa0102",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofa y escritora francesa es la autora de «El segundo sexo», obra fundacional del feminismo del siglo XX?",
+    "reponse": "Simone de Beauvoir",
+    "choix": [
+      "Simone de Beauvoir",
+      "Simone Weil",
+      "Colette",
+      "Marguerite Duras"
+    ],
+    "notesParChoix": {
+      "Simone Weil": "Filósofa humanista francesa (1909-1943), pero no la autora de «El segundo sexo».",
+      "Colette": "Novelista francesa, presidenta de la academia Goncourt desde 1949, no filósofa.",
+      "Marguerite Duras": "Novelista y cineasta francesa, premio Goncourt 1984 por «El amante»."
+    },
+    "explication": "Publicada en 1949, la obra popularizó la fórmula «No se nace mujer: se llega a serlo».\n\nFuente: https://fr.wikipedia.org/wiki/Simone_de_Beauvoir",
+    "astuce": null
+  },
+  {
+    "id": "afa6a132-e779-45b0-a344-aced5e53404e",
+    "statut": "traduite",
+    "enonce": "¿Qué obra de Beaumarchais, aceptada por la Comédie-Française en 1781, no se estrenó hasta 1784 tras varios años de censura real?",
+    "reponse": "Las bodas de Fígaro",
+    "choix": [
+      "Las bodas de Fígaro",
+      "El barbero de Sevilla",
+      "La madre culpable",
+      "Eugenia"
+    ],
+    "notesParChoix": {
+      "El barbero de Sevilla": "Comedia anterior de Beaumarchais (1775), no censurada del mismo modo.",
+      "La madre culpable": "Tercera parte de la trilogía de Beaumarchais, estrenada en 1792.",
+      "Eugenia": "Primer drama de Beaumarchais (1767), sin relación con Fígaro."
+    },
+    "explication": "Dicen que Luis XVI sentenció: «Es detestable; no se representará jamás». Sin embargo, cedió, y la obra fue el gran éxito teatral del siglo.\n\nFuente: https://www.universalis.fr/encyclopedie/le-mariage-de-figaro/",
+    "astuce": "Dos años después de su estreno, Mozart la convierte en ópera, en 1786."
+  },
+  {
+    "id": "d5cca70b-a427-4c83-b6cb-40444e0fd17e",
+    "statut": "traduite",
+    "enonce": "¿Qué obra de Bertolt Brecht, escrita en el exilio en 1938-1939, sigue a una cantinera que atraviesa la guerra de los Treinta Años con su carro?",
+    "reponse": "Madre Coraje y sus hijos",
+    "choix": [
+      "Madre Coraje y sus hijos",
+      "El alma buena de Sezuan",
+      "Vida de Galileo",
+      "La ópera de cuatro cuartos"
+    ],
+    "notesParChoix": {
+      "El alma buena de Sezuan": "Obra de Brecht de la misma época (1938-1940), pero que transcurre en China.",
+      "Vida de Galileo": "Obra de Brecht escrita en 1938-1939, sobre el juicio de Galileo.",
+      "La ópera de cuatro cuartos": "Obra anterior de Brecht, estrenada en 1928."
+    },
+    "explication": "Escrita en Escandinavia, donde Brecht vivía exiliado, la obra se estrenó en Zúrich en 1941.\n\nFuente: https://fr.wikipedia.org/wiki/Mère_Courage_et_ses_enfants",
+    "astuce": "Hace falta CORAJE para tirar de un carro durante treinta años de guerra: Madre Coraje."
+  },
+  {
+    "id": "44dc9328-24e9-4899-a22e-cd07d8cbb88c",
+    "statut": "traduite",
+    "enonce": "¿Qué pluma francesa del siglo XVII es célebre por sus fábulas protagonizadas por animales con moraleja?",
+    "reponse": "Jean de La Fontaine",
+    "choix": [
+      "Jean de La Fontaine",
+      "Nicolas Boileau",
+      "Madame de La Fayette",
+      "Charles Perrault"
+    ],
+    "notesParChoix": {
+      "Nicolas Boileau": "Poeta y crítico, autor de las Sátiras y el Arte poética; no dejó un libro de fábulas.",
+      "Madame de La Fayette": "Novelista, autora de La princesa de Clèves (1678); su nombre se parece al de La Fontaine, pero no escribió fábulas.",
+      "Charles Perrault": "Autor de los cuentos de 1697 (Cenicienta, Caperucita Roja), que acaban cada uno con una moraleja: cuentos, no fábulas."
+    },
+    "explication": "Sus «Fábulas», publicadas entre 1668 y 1694, se inspiran en particular en Esopo y Fedro.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_de_La_Fontaine",
+    "astuce": null
+  },
+  {
+    "id": "4eb2ec38-26ba-480a-821f-b962f2b51e21",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta estadounidense, recluida en la casa familiar, solo vio publicados en vida un puñado de los casi 1800 poemas que escribió?",
+    "reponse": "Emily Dickinson",
+    "choix": [
+      "Emily Dickinson",
+      "Sylvia Plath",
+      "Edna St. Vincent Millay",
+      "Elizabeth Bishop"
+    ],
+    "notesParChoix": {
+      "Sylvia Plath": "Poeta y novelista estadounidense del siglo XX (1932-1963), autora de «La campana de cristal».",
+      "Edna St. Vincent Millay": "Poeta estadounidense (1892-1950), célebre en vida: premio Pulitzer de poesía en 1923.",
+      "Elizabeth Bishop": "Poeta estadounidense (1911-1979), premio Pulitzer de poesía en 1956; vivió mucho tiempo en Brasil."
+    },
+    "explication": "Recluida en Amherst, solo vio publicados en vida unos diez de sus cerca de 1800 poemas. La casi totalidad de su obra no se descubrió hasta después de su muerte, en 1886, gracias a su hermana Lavinia, que encontró sus cuadernillos; el primer volumen, editado por Mabel Loomis Todd y Thomas Wentworth Higginson, sale en 1890.\n\nFuente: https://fr.wikipedia.org/wiki/Emily_Dickinson",
+    "astuce": null
+  },
+  {
+    "id": "8ca9ba10-44bc-4739-ae0f-dc1dc0519539",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta y novelista estadounidense, autora de «La campana de cristal», se suicidó a los 30 años en 1963?",
+    "reponse": "Sylvia Plath",
+    "choix": [
+      "Sylvia Plath",
+      "Anne Sexton",
+      "Emily Dickinson",
+      "Elizabeth Bishop"
+    ],
+    "notesParChoix": {
+      "Anne Sexton": "Poeta confesional a la que Plath conoció en el taller de Robert Lowell; Pulitzer 1967, muerta en 1974.",
+      "Emily Dickinson": "Poeta recluida de Amherst, muerta en 1886: menos de una docena de sus poemas salieron en vida.",
+      "Elizabeth Bishop": "Poeta galardonada con el Pulitzer en 1956, muerta en 1979."
+    },
+    "explication": "Su única novela, en gran parte autobiográfica, describe la depresión y el internamiento psiquiátrico de su heroína. Plath recibió a título póstumo el premio Pulitzer de poesía en 1982, por sus «Collected Poems».\n\nFuente: https://fr.wikipedia.org/wiki/Sylvia_Plath ; https://en.wikipedia.org/wiki/Sylvia_Plath",
+    "astuce": null
+  },
+  {
+    "id": "c0135ce9-1b0c-4886-b04f-c39bc31ba636",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta griega, que vivió en la isla de Lesbos hacia 600 a. C., cantó al amor, en especial entre mujeres, en poemas de los que quedan sobre todo fragmentos?",
+    "reponse": "Safo",
+    "choix": [
+      "Safo",
+      "Corina",
+      "Erina",
+      "Praxila"
+    ],
+    "notesParChoix": {
+      "Corina": "Corina era una poeta de Tanagra, en Beocia, en la Grecia continental, y no de Lesbos.",
+      "Erina": "Erina, conocida por su poema «La rueca», venía de la islita de Telos, en el Dodecaneso.",
+      "Praxila": "Praxila era una poeta de Sición, en el Peloponeso, del siglo V a. C., muy posterior a la época de Lesbos."
+    },
+    "explication": "Los antiguos conocían nueve libros de sus poemas, clasificados por los filólogos de Alejandría; nos han llegado hechos jirones, citados por otros autores o hallados en papiros, y solo la Oda a Afrodita está completa. Un epigrama atribuido durante mucho tiempo a Platón hace de Safo «la décima Musa».\n\nFuente: https://fr.wikipedia.org/wiki/Sappho ; https://www.universalis.fr/encyclopedie/sappho/",
+    "astuce": "SAFO dio «sáfico», y su isla, LESBOS, la palabra «lesbiana»."
+  },
+  {
+    "id": "f341f814-d361-4982-a22b-325f39741592",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista afroamericana recibió el premio Nobel de Literatura en 1993?",
+    "reponse": "Toni Morrison",
+    "choix": [
+      "Toni Morrison",
+      "Maya Angelou",
+      "Alice Walker",
+      "Zora Neale Hurston"
+    ],
+    "notesParChoix": null,
+    "explication": "Octava mujer y primera afroamericana en recibirlo, es elogiada por unas novelas «caracterizadas por una fuerza visionaria y un alcance poético».\n\nFuente: https://fr.wikipedia.org/wiki/Toni_Morrison",
+    "astuce": "Walker tiene El color púrpura, Angelou el pájaro enjaulado: Beloved y el Nobel 1993, Morrison."
+  },
+  {
+    "id": "4148cda9-6768-47cd-b2d1-8c64daba6986",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista inglesa empezó a escribir «Frankenstein» con solo 18 años?",
+    "reponse": "Mary Shelley",
+    "choix": [
+      "Mary Shelley",
+      "Jane Austen",
+      "Emily Brontë",
+      "Ann Radcliffe"
+    ],
+    "notesParChoix": {
+      "Jane Austen": "Contemporánea de Mary Shelley (1775-1817), autora de «Orgullo y prejuicio» (1813); llegó a parodiar la novela gótica en «La abadía de Northanger».",
+      "Emily Brontë": "Autora de «Cumbres borrascosas» (1847), nacida el 30 de julio de 1818, unos meses después de salir «Frankenstein».",
+      "Ann Radcliffe": "Pionera de la novela gótica («Los misterios de Udolfo», 1794), influyó en Mary Shelley, pero no escribió «Frankenstein»."
+    },
+    "explication": "Nacida como Mary Wollstonecraft Godwin, empieza esta novela en el verano de 1816, durante una estancia en Suiza a orillas del lago Lemán, a raíz del reto de lord Byron de escribir una historia de fantasmas; hoy se considera una de las primeras novelas de ciencia ficción de la historia.\n\nFuente: https://fr.wikipedia.org/wiki/Mary_Shelley",
+    "astuce": null
+  },
+  {
+    "id": "3ff11dd4-fe4d-4870-b9b5-ac74a874ed80",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista inglesa del siglo XIX es la autora de «Orgullo y prejuicio»?",
+    "reponse": "Jane Austen",
+    "choix": [
+      "Jane Austen",
+      "Charlotte Brontë",
+      "Mary Shelley",
+      "George Eliot"
+    ],
+    "notesParChoix": {
+      "Charlotte Brontë": "Autora de «Jane Eyre» (1847); no le gustaba mucho «Orgullo y prejuicio», donde solo veía «un jardín perfectamente cuidado y cercado».",
+      "Mary Shelley": "Autora de «Frankenstein o el moderno Prometeo», publicada anónimamente en 1818, cinco años después de «Orgullo y prejuicio».",
+      "George Eliot": "Seudónimo de Mary Ann Evans, novelista victoriana de «Middlemarch» (1871-1872), nacida en 1819, dos años después de morir Jane Austen."
+    },
+    "explication": "Publicadas al principio de forma anónima, sus novelas, centradas en las costumbres y los matrimonios de la pequeña nobleza inglesa, se consideran hoy de las más influyentes en lengua inglesa.\n\nFuente: https://fr.wikipedia.org/wiki/Jane_Austen",
+    "astuce": "Jane AUSTEN no tiene nada de AUSTERA: su ironía retrata la carrera por el matrimonio."
+  },
+  {
+    "id": "77cfc676-cd7c-4490-9ccc-a50761ad004d",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista inglesa es la autora de «La inquilina de Wildfell Hall» (1848)?",
+    "reponse": "Anne Brontë",
+    "choix": [
+      "Anne Brontë",
+      "Charlotte Brontë",
+      "Emily Brontë",
+      "Elizabeth Gaskell"
+    ],
+    "notesParChoix": {
+      "Charlotte Brontë": "La hermana mayor, autora de «Jane Eyre» (1847).",
+      "Emily Brontë": "La hermana mediana, autora de «Cumbres borrascosas» (1847).",
+      "Elizabeth Gaskell": "Novelista inglesa contemporánea, biógrafa de Charlotte Brontë."
+    },
+    "explication": "Anne, la menor de las tres hermanas Brontë, publica esta novela en junio de 1848 con el seudónimo de Acton Bell; denuncia el alcoholismo y la degradación conyugal.\n\nFuente: https://fr.wikipedia.org/wiki/Anne_Brontë",
+    "astuce": "Los seudónimos guardan las iniciales: Currer por Charlotte, Ellis por Emily, Acton por Anne."
+  },
+  {
+    "id": "d48ed91d-eb3f-4e5b-a09b-2e0cd9c085eb",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británica, figura del grupo de Bloomsbury, es la autora de «La señora Dalloway» (1925) y «Al faro» (1927)?",
+    "reponse": "Virginia Woolf",
+    "choix": [
+      "Virginia Woolf",
+      "Katherine Mansfield",
+      "Vita Sackville-West",
+      "Dorothy Richardson"
+    ],
+    "notesParChoix": {
+      "Katherine Mansfield": "Cuentista neozelandesa contemporánea, cercana pero no autora de estas novelas.",
+      "Vita Sackville-West": "Escritora y amiga de Virginia Woolf, autora de obras distintas.",
+      "Dorothy Richardson": "También novelista británica, pero estas dos novelas no son suyas."
+    },
+    "explication": "«La señora Dalloway» cabe en un solo día de junio en Londres, y la narración pasa de una conciencia a otra según los encuentros: es el flujo de conciencia, del que Virginia Woolf se vuelve la figura inglesa. Publica sus propios libros en la Hogarth Press, que fundó en casa en 1917 con su marido Leonard y una prensa de segunda mano. Su ensayo «Una habitación propia» (1929) sostiene que una mujer necesita ingresos y una puerta que se cierre para escribir. Agotada por la guerra y la enfermedad, se ahoga en el Ouse en marzo de 1941.\n\nFuente: https://fr.wikipedia.org/wiki/Virginia_Woolf",
+    "astuce": "Woolf suena a wolf, lobo: «¿Quién teme a Virginia Woolf?» juega con el lobo feroz."
+  },
+  {
+    "id": "2a6cb0f5-5992-458f-a975-af2520bd72c4",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista, en «Ancho mar de los Sargazos» (1966), imagina la vida anterior de la «loca» encerrada en el desván de «Jane Eyre», de Charlotte Brontë?",
+    "reponse": "Jean Rhys",
+    "choix": [
+      "Jean Rhys",
+      "Daphne du Maurier",
+      "Angela Carter",
+      "Muriel Spark"
+    ],
+    "notesParChoix": {
+      "Daphne du Maurier": "Novelista británica cuya «Rebeca» (1938) recuerda a «Jane Eyre»: una recién casada ante el recuerdo obsesivo de la primera esposa. Pero esta novela no es suya.",
+      "Angela Carter": "Novelista británica, autora de cuentos reescritos, pero no de esta novela.",
+      "Muriel Spark": "Novelista escocesa, autora de «La plenitud de la señorita Brodie» (1961), de otro universo."
+    },
+    "explication": "El personaje central, Antoinette Cosway, se convertirá en la «Bertha Mason» recluida de la novela de Brontë.\n\nFuente: https://fr.wikipedia.org/wiki/La_Prisonnière_des_Sargasses",
+    "astuce": "Jean es la forma escocesa de Jane: Jean Rhys escribe el antes de «Jane Eyre»."
+  },
+  {
+    "id": "e51d35ab-ac07-492b-a7e0-43a3a0079e50",
+    "statut": "traduite",
+    "enonce": "¿Qué escritora británica, nacida en Persia y criada en Rodesia del Sur, recibe el Nobel de Literatura en 2007 con casi 88 años?",
+    "reponse": "Doris Lessing",
+    "choix": [
+      "Doris Lessing",
+      "Iris Murdoch",
+      "Muriel Spark",
+      "A. S. Byatt"
+    ],
+    "notesParChoix": {
+      "Iris Murdoch": "Novelista y filósofa británica, nunca ganó el Nobel de Literatura.",
+      "Muriel Spark": "Novelista escocesa, nacida en Edimburgo, nunca ganó el Nobel.",
+      "A. S. Byatt": "Novelista inglesa, nacida en Sheffield, nunca ganó el Nobel."
+    },
+    "explication": "Nacida en Kermanshah en 1919, Doris Lessing se convirtió entonces en la persona de más edad en ganar el Nobel de Literatura.\n\nFuente: https://fr.wikipedia.org/wiki/Doris_Lessing",
+    "astuce": "Lessing se entera de su Nobel al bajar de un taxi, por la prensa que la espera: «¡Oh, Cristo!»"
+  },
+  {
+    "id": "7708bc7e-e3d1-4aa0-9b66-2418745f4f37",
+    "statut": "traduite",
+    "enonce": "¿Qué escritora canadiense se convierte en 2013 en la primera autora esencialmente de cuentos en recibir el Nobel de Literatura?",
+    "reponse": "Alice Munro",
+    "choix": [
+      "Alice Munro",
+      "Margaret Atwood",
+      "Carol Shields",
+      "Mavis Gallant"
+    ],
+    "notesParChoix": {
+      "Margaret Atwood": "Reconocida novelista canadiense, autora de «El cuento de la criada», nunca ganó el Nobel.",
+      "Carol Shields": "Novelista canadiense de origen estadounidense, autora de «La memoria de las piedras» (Pulitzer 1995), sin Nobel.",
+      "Mavis Gallant": "Cuentista canadiense afincada en París, nunca ganó el Nobel."
+    },
+    "explication": "La Academia Sueca la saludó como «maestra del cuento contemporáneo».\n\nFuente: https://fr.wikipedia.org/wiki/Alice_Munro",
+    "astuce": "Alice Munro, ALICE en el país de los CUENTOS."
+  },
+  {
+    "id": "3e303e57-67af-4775-b735-c87be8489d8a",
+    "statut": "traduite",
+    "enonce": "¿Qué escritora francesa recibe el Nobel de Literatura en 2022, elogiada por el coraje con que explora la memoria personal, en obras como «El lugar» (1983)?",
+    "reponse": "Annie Ernaux",
+    "choix": [
+      "Annie Ernaux",
+      "Marguerite Duras",
+      "Nathalie Sarraute",
+      "Maryse Condé"
+    ],
+    "notesParChoix": {
+      "Marguerite Duras": "Gran novelista francesa, nunca ganó el Nobel de Literatura.",
+      "Nathalie Sarraute": "Pionera del Nouveau Roman, nunca ganó el Nobel de Literatura.",
+      "Maryse Condé": "Novelista de Guadalupe («Segú»), ganó en 2018 el premio de la Nueva Academia, un «Nobel alternativo» de una sola edición, pero nunca el Nobel."
+    },
+    "explication": "«El lugar», dedicado a su padre, obtiene el premio Renaudot en 1984 e inaugura su «escritura plana». En 2022, Annie Ernaux se convierte en la primera francesa en ganar el Nobel de Literatura.\n\nFuente: https://fr.wikipedia.org/wiki/Annie_Ernaux",
+    "astuce": null
+  },
+  {
+    "id": "096e4df3-b467-4993-97be-b1358d9bc55b",
+    "statut": "traduite",
+    "enonce": "¿Qué escritora francesa, con el libro «Tropismos» publicado en 1939, es considerada una pionera del Nouveau Roman?",
+    "reponse": "Nathalie Sarraute",
+    "choix": [
+      "Nathalie Sarraute",
+      "Marguerite Duras",
+      "Simone de Beauvoir",
+      "Françoise Sagan"
+    ],
+    "notesParChoix": {
+      "Marguerite Duras": "Novelista asociada a una escritura innovadora, pero no es la autora de «Tropismos».",
+      "Simone de Beauvoir": "Filósofa y novelista existencialista, ajena al movimiento del Nouveau Roman.",
+      "Françoise Sagan": "Novelista célebre por «Buenos días, tristeza» (1954), de un estilo clásico muy distinto."
+    },
+    "explication": "«Tropismos» explora breves movimientos psicológicos interiores; la obra anuncia el Nouveau Roman de los años 1950-1960. Rechazado por Gallimard y por Grasset, el libro no fue reconocido hasta quince años después de publicarse.\n\nFuente: https://fr.wikipedia.org/wiki/Nathalie_Sarraute",
+    "astuce": null
+  },
+  {
+    "id": "1db8312e-14a8-49fc-b8ec-715dd4211bc4",
+    "statut": "traduite",
+    "enonce": "¿Qué escritora sudafricana, premio Nobel de Literatura 1991, es conocida por sus obras contra el apartheid?",
+    "reponse": "Nadine Gordimer",
+    "choix": [
+      "Nadine Gordimer",
+      "Doris Lessing",
+      "J. M. Coetzee",
+      "Toni Morrison"
+    ],
+    "notesParChoix": null,
+    "explication": "Militante contra el apartheid, vio varios de sus libros censurados en Sudáfrica; su Nobel llega en 1991, el año en que se derogan las últimas leyes del apartheid.\n\nFuente: https://fr.wikipedia.org/wiki/Nadine_Gordimer",
+    "astuce": "Dos Nobel de Sudáfrica: Gordimer en 1991, Coetzee en 2003; la escritora primero."
+  },
+  {
+    "id": "7173937b-8788-46b1-beb6-c3ddb549ada1",
+    "statut": "traduite",
+    "enonce": "¿Quién escribió la saga «Harry Potter», una de las series de libros más vendidas de la historia?",
+    "reponse": "J. K. Rowling",
+    "choix": [
+      "J. K. Rowling",
+      "Suzanne Collins",
+      "Philip Pullman",
+      "Cassandra Clare"
+    ],
+    "notesParChoix": null,
+    "explication": "El manuscrito del primer tomo fue rechazado por una docena de editoriales antes de ser aceptado; la saga completa ha vendido desde entonces más de 600 millones de ejemplares en el mundo.\n\nFuente: https://fr.wikipedia.org/wiki/J._K._Rowling",
+    "astuce": null
+  },
+  {
+    "id": "92819ac1-4a73-474e-8589-16938c6cad9c",
+    "statut": "traduite",
+    "enonce": "¿Quién se convirtió en 1909 en la primera mujer en recibir el premio Nobel de Literatura?",
+    "reponse": "Selma Lagerlöf",
+    "choix": [
+      "Selma Lagerlöf",
+      "Sigrid Undset",
+      "Pearl Buck",
+      "Nelly Sachs"
+    ],
+    "notesParChoix": null,
+    "explication": "El comité Nobel elogia el elevado idealismo, la viva imaginación y la percepción espiritual de sus escritos, sin citar ninguna obra; la más célebre sigue siendo «El maravilloso viaje de Nils Holgersson a través de Suecia» (1906-1907).\n\nFuente: https://fr.wikipedia.org/wiki/Selma_Lagerl%C3%B6f",
+    "astuce": "LAGERlöf, «hoja de laurel» en sueco: la primera LAUREADA llevaba el laurel en el apellido."
+  },
+  {
+    "id": "153483b5-3e9f-46a5-bf62-f2093258dd01",
+    "statut": "traduite",
+    "enonce": "¿Quién recibe el premio Goncourt en 2006 por «Las benévolas», relato en primera persona de un oficial de las SS?",
+    "reponse": "Jonathan Littell",
+    "choix": [
+      "Jonathan Littell",
+      "Amin Maalouf",
+      "Andreï Makine",
+      "Yasmina Reza"
+    ],
+    "notesParChoix": {
+      "Amin Maalouf": "Escritor franco-libanés, Goncourt 1993 por «La roca de Tanios».",
+      "Andreï Makine": "Escritor ruso nacionalizado francés, Goncourt 1995 por «El testamento francés».",
+      "Yasmina Reza": "Dramaturga y novelista francesa, nunca ganó el premio Goncourt."
+    },
+    "explication": "Nacido en Nueva York en 1967, Littell escribe esta novela directamente en francés y obtiene la nacionalidad francesa en 2007.\n\nFuente: https://fr.wikipedia.org/wiki/Jonathan_Littell",
+    "astuce": "Littell no tiene nada de «little», pequeño: «Las benévolas» ronda las 900 páginas."
+  },
+  {
+    "id": "811bd81e-efd4-4f45-9c49-ef15d8510ad5",
+    "statut": "traduite",
+    "enonce": "¿Quién, con «Las gomas» (1953) y «La celosía» (1957), figura entre los líderes del Nouveau Roman?",
+    "reponse": "Alain Robbe-Grillet",
+    "choix": [
+      "Alain Robbe-Grillet",
+      "Michel Butor",
+      "Claude Simon",
+      "Nathalie Sarraute"
+    ],
+    "notesParChoix": {
+      "Michel Butor": "Otra figura del Nouveau Roman («La modificación»), pero no el autor de estas dos novelas.",
+      "Claude Simon": "Novelista del Nouveau Roman, Nobel 1985, pero no escribió estas obras.",
+      "Nathalie Sarraute": "Pionera del movimiento con «Tropismos», pero autora de novelas distintas."
+    },
+    "explication": "Robbe-Grillet teoriza el movimiento en el ensayo «Por una novela nueva» (1963) y se convierte en su figura más reconocida.\n\nFuente: https://fr.wikipedia.org/wiki/Alain_Robbe-Grillet",
+    "astuce": "Una celosía es también una especie de REJA, «grille» en francés: la de Robbe-GRILLET."
+  }
+]

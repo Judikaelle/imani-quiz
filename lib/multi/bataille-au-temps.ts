@@ -1,5 +1,5 @@
 import { fr } from "@/lib/i18n/fr";
-import type { Langue } from "@/lib/i18n/langues";
+import { type Langue, separateurDecimal } from "@/lib/i18n/langues";
 import { playerName } from "@/lib/duel/display";
 import type { Histoire, QuestionAuProjecteur, Vedette } from "@/lib/multi/reveal";
 
@@ -167,7 +167,7 @@ export function etireeDe(b: Bataille, f: number): Bataille {
 
 /** Au centième : un photo-finish se joue sous le dixième. */
 /** Les secondes au centième, avec la virgule du français ou le point de l'anglais. */
-export const auCentieme = (ms: number, langue: Langue = "fr") => `${(ms / 1000).toFixed(2).replace(".", langue === "fr" ? "," : ".")} s`;
+export const auCentieme = (ms: number, langue: Langue = "fr") => `${(ms / 1000).toFixed(2).replace(".", separateurDecimal(langue))} s`;
 
 /** Ce qu'affiche l'horloge, `t` millisecondes après le début de la bataille. */
 export function horlogeDe(b: Bataille, t: number): number {

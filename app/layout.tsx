@@ -73,7 +73,7 @@ const luciole = localFont({
 });
 
 /** La forme qu'Open Graph attend : langue et pays. */
-const LOCALE_OG: Record<Langue, string> = { fr: "fr_FR", en: "en_US" };
+const LOCALE_OG: Record<Langue, string> = { fr: "fr_FR", en: "en_US", es: "es_ES" };
 
 /**
  * Ce que lisent les moteurs de recherche, les IA et les aperçus de liens.

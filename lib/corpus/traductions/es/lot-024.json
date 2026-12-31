@@ -1,0 +1,845 @@
+[
+  {
+    "id": "3ce95523-cdac-4c5d-a4d0-ed210127fac0",
+    "statut": "traduite",
+    "enonce": "¿Qué enfermedad autoinmune se caracteriza por el ataque del sistema inmunitario a las células beta del páncreas?",
+    "reponse": "La diabetes tipo 1",
+    "choix": [
+      "La diabetes tipo 1",
+      "La diabetes tipo 2",
+      "La enfermedad celíaca",
+      "La artritis reumatoide"
+    ],
+    "notesParChoix": {
+      "La diabetes tipo 2": "No es autoinmune: se caracteriza por la resistencia a la insulina y depende sobre todo del estilo de vida.",
+      "La enfermedad celíaca": "También autoinmune, pero destruye la pared del intestino delgado en reacción al gluten.",
+      "La artritis reumatoide": "También autoinmune, pero ataca las articulaciones."
+    },
+    "explication": "A diferencia de la diabetes tipo 2, a menudo ligada al estilo de vida, esta forma viene de la destrucción, por el sistema inmunitario, de las células beta que producen la insulina: requiere insulina de por vida. Suele asociarse a la infancia, pero en más de la mitad de los casos se diagnostica en la edad adulta.\n\nFuente: https://www.inserm.fr/dossier/diabete-type-1/",
+    "astuce": "Tipo 1: la fábrica de insulina se destruye. Tipo 2: funciona, pero el cuerpo ya no escucha."
+  },
+  {
+    "id": "6bcfc881-6a97-4a45-96c4-3dbb318db6b1",
+    "statut": "traduite",
+    "enonce": "¿Qué enfermedad neurodegenerativa, con pérdida progresiva de la memoria, es la causa más frecuente de demencia en las personas mayores?",
+    "reponse": "La enfermedad de Alzheimer",
+    "choix": [
+      "La enfermedad de Alzheimer",
+      "La enfermedad de Parkinson",
+      "La esclerosis múltiple",
+      "La enfermedad de Huntington"
+    ],
+    "notesParChoix": {
+      "La enfermedad de Parkinson": "Segunda enfermedad neurodegenerativa más frecuente, marcada primero por trastornos motores: lentitud, rigidez, temblor en reposo.",
+      "La esclerosis múltiple": "Enfermedad inflamatoria, llamada autoinmune, que ataca la mielina del cerebro y la médula.",
+      "La enfermedad de Huntington": "Enfermedad hereditaria y rara, que suele aparecer entre los 30 y los 50 años, con graves trastornos motores."
+    },
+    "explication": "Descrita por primera vez en 1906 por el psiquiatra alemán Alois Alzheimer, se asocia a la acumulación de placas amiloides en el cerebro.\n\nFuente: https://fr.wikipedia.org/wiki/Maladie_d%27Alzheimer ; https://www.nhs.uk/conditions/huntingtons-disease/",
+    "astuce": null
+  },
+  {
+    "id": "8446efcc-aedd-4ae9-8825-eb5275c22913",
+    "statut": "traduite",
+    "enonce": "¿Qué particularidad de la pared de los capilares sanguíneos permite el intercambio de gases y nutrientes con los tejidos?",
+    "reponse": "Una pared de una sola capa de células",
+    "choix": [
+      "Una pared de una sola capa de células",
+      "Una pared de tres capas, una de músculo liso",
+      "Una pared gruesa y rica en fibras elásticas",
+      "La falta total de pared, con la sangre al descubierto"
+    ],
+    "notesParChoix": {
+      "Una pared de tres capas, una de músculo liso": "Es la pared de arterias y venas; el capilar solo conserva el endotelio, la capa más interna.",
+      "Una pared gruesa y rica en fibras elásticas": "La de las grandes arterias cercanas al corazón, llamadas elásticas, que aguantan la presión: demasiado gruesa para los intercambios.",
+      "La falta total de pared, con la sangre al descubierto": "Inexacto; los capilares siguen siendo vasos cerrados, solo que con una pared finísima."
+    },
+    "explication": "Su pared se reduce al endotelio, una sola capa de células aplanadas sobre una fina membrana basal: el oxígeno, el CO2 y los nutrientes la atraviesan por difusión entre la sangre y las células vecinas.\n\nFuente: https://fr.wikipedia.org/wiki/Capillaire_sanguin",
+    "astuce": "Capilar viene de capillus, «cabello»: un vaso tan fino que su pared cabe en una célula."
+  },
+  {
+    "id": "1ee85901-cbb0-4398-af30-312649be4d5e",
+    "statut": "traduite",
+    "enonce": "¿Qué fitohormona gaseosa desencadena la maduración de frutas llamadas «climatéricas», como el plátano o el aguacate?",
+    "reponse": "El etileno",
+    "choix": [
+      "El etileno",
+      "La auxina",
+      "La giberelina",
+      "El ácido abscísico"
+    ],
+    "notesParChoix": {
+      "La auxina": "Hormona implicada sobre todo en el crecimiento orientado (fototropismo, gravitropismo), no en la maduración.",
+      "La giberelina": "Hormona que estimula sobre todo el alargamiento de tallos y la germinación, no la maduración de las frutas.",
+      "El ácido abscísico": "Hormona del estrés hídrico y de la latencia de semillas y yemas, no de la maduración de las frutas climatéricas."
+    },
+    "explication": "El etileno, producido en un pico al madurar, activa los procesos bioquímicos de la maduración; por eso ventilar la fruta para sacar el gas la frena, y al revés. Un plátano maduro junto a un aguacate duro lo hace madurar antes.\n\nFuente: https://fr.wikipedia.org/wiki/Éthylène",
+    "astuce": "La única hormona gaseosa lleva nombre de hidrocarburo: etileno, como etano o propileno."
+  },
+  {
+    "id": "93d3c252-bd18-4543-a3f5-59738809c1bd",
+    "statut": "traduite",
+    "enonce": "¿Qué científica británica obtuvo las imágenes de difracción de rayos X clave para hallar la estructura del ADN, sin recibir un Nobel en vida?",
+    "reponse": "Rosalind Franklin",
+    "choix": [
+      "Rosalind Franklin",
+      "Dorothy Hodgkin",
+      "Barbara McClintock",
+      "Jane Goodall"
+    ],
+    "notesParChoix": {
+      "Dorothy Hodgkin": "Química británica, también pionera de la cristalografía de rayos X, pero recibió el Nobel de Química en 1964.",
+      "Barbara McClintock": "Citogenetista estadounidense, Nobel de Medicina en 1983 por descubrir los transposones.",
+      "Jane Goodall": "Primatóloga británica (1934-2025), conocida por observar chimpancés, sin relación con el ADN."
+    },
+    "explication": "Su fotografía 51, tomada en 1952, reveló la forma helicoidal del ADN. Muerta en 1958 de cáncer, no pudo compartir el Nobel de 1962 concedido a Watson, Crick y Wilkins: al premio solo pueden proponerse personas vivas.\n\nFuente: https://fr.wikipedia.org/wiki/Rosalind_Franklin",
+    "astuce": null
+  },
+  {
+    "id": "d948d254-92a5-42a5-979a-86dc1b97d302",
+    "statut": "traduite",
+    "enonce": "¿Qué estructura celular, apodada la «central energética de la célula», produce el ATP que necesita para sus actividades?",
+    "reponse": "La mitocondria",
+    "choix": [
+      "La mitocondria",
+      "El núcleo",
+      "El ribosoma",
+      "El aparato de Golgi"
+    ],
+    "notesParChoix": null,
+    "explication": "Su nombre, propuesto en 1898 por Carl Benda, viene del griego mitos, «hilo», y chondros, «gránulo». Una célula puede tener hasta 2000, agrupadas donde más ATP consume.\n\nFuente: https://fr.wikipedia.org/wiki/Mitochondrie",
+    "astuce": "Todas tus mitocondrias vienen de tu madre, con su propio ADN: una bacteria tragada."
+  },
+  {
+    "id": "7abcc5ce-cbe1-494c-9204-bdccd9c9ac49",
+    "statut": "traduite",
+    "enonce": "¿Qué estructura del cerebro regula la temperatura, el hambre y muchas hormonas, uniendo el sistema nervioso y el hormonal?",
+    "reponse": "El hipotálamo",
+    "choix": [
+      "El hipotálamo",
+      "El tálamo",
+      "La hipófisis",
+      "El hipocampo"
+    ],
+    "notesParChoix": {
+      "El tálamo": "Su vecino de arriba: transmite la información sensorial y motora y regula la vigilia y el sueño, no el hambre ni las hormonas.",
+      "La hipófisis": "La glándula hormonal justo debajo del hipotálamo, que la dirige; ella a su vez dirige la mayoría de las demás glándulas.",
+      "El hipocampo": "Estructura del lóbulo temporal, clave en la memoria y la orientación en el espacio."
+    },
+    "explication": "Situado en la base del cerebro, el hipotálamo controla la hipófisis, a menudo llamada «glándula maestra», que a su vez dirige la mayoría de las demás glándulas hormonales del cuerpo.\n\nFuente: https://fr.wikipedia.org/wiki/Hypothalamus",
+    "astuce": "HIPO-TÁLAMO, «bajo la cámara» en griego: este termostato vive justo debajo del tálamo."
+  },
+  {
+    "id": "ec2fd6e2-9307-4eae-8d2f-8afd938723bd",
+    "statut": "traduite",
+    "enonce": "¿Cuáles son las dos funciones principales del sistema linfático?",
+    "reponse": "Drenar líquidos y defender al organismo",
+    "choix": [
+      "Drenar líquidos y defender al organismo",
+      "Transportar oxígeno y eliminar CO2",
+      "Digerir grasas y producir orina",
+      "Regular la temperatura y coagular"
+    ],
+    "notesParChoix": {
+      "Transportar oxígeno y eliminar CO2": "Es la función del sistema circulatorio sanguíneo, no del linfático.",
+      "Digerir grasas y producir orina": "Los vasos linfáticos del intestino absorben las grasas, pero no las digieren; y la orina la producen los riñones.",
+      "Regular la temperatura y coagular": "Funciones de la piel y el hipotálamo y de las plaquetas, no del sistema linfático."
+    },
+    "explication": "El sistema linfático recoge el exceso de líquido intersticial (y lo devuelve a la circulación) y alberga buena parte del sistema inmunitario (ganglios linfáticos, linfocitos).\n\nFuente: https://fr.wikipedia.org/wiki/Syst%C3%A8me_lymphatique",
+    "astuce": null
+  },
+  {
+    "id": "7fac3cb8-3743-4796-a2f4-5ab1804f4646",
+    "statut": "traduite",
+    "enonce": "¿En qué principio inmunológico se basa la vacunación?",
+    "reponse": "Crear células de memoria contra el patógeno",
+    "choix": [
+      "Crear células de memoria contra el patógeno",
+      "Destruir de inmediato todos los patógenos",
+      "Reforzar la piel contra la entrada de microbios",
+      "Suprimir la inmunidad innata en favor de la adaptativa"
+    ],
+    "notesParChoix": {
+      "Destruir de inmediato todos los patógenos": "La vacuna no trata una infección ya instalada; prepara al sistema inmunitario para una exposición futura.",
+      "Reforzar la piel contra la entrada de microbios": "La vacunación actúa sobre la inmunidad adaptativa interna, no sobre la barrera de la piel.",
+      "Suprimir la inmunidad innata en favor de la adaptativa": "Ambos sistemas siguen coexistiendo y cooperando tras la vacunación."
+    },
+    "explication": "Al exponer el organismo a un agente atenuado, inactivado o a fragmentos suyos, la vacuna desencadena una respuesta adaptativa que deja células de memoria B y T, listas para reaccionar antes y con más fuerza ante la infección real.\n\nFuente: https://fr.wikipedia.org/wiki/Vaccination",
+    "astuce": "La vacuna le hace ensayar al cuerpo: guarda en la memoria al intruso."
+  },
+  {
+    "id": "82af06e4-62ed-4e5e-b1cd-873d4be367b6",
+    "statut": "traduite",
+    "enonce": "En el corazón de las estrellas masivas, ¿en qué elemento se detiene la cadena de fusiones, porque fusionarlo absorbería energía en vez de liberarla?",
+    "reponse": "El hierro",
+    "choix": [
+      "El hierro",
+      "El silicio",
+      "El carbono",
+      "El helio"
+    ],
+    "notesParChoix": {
+      "El silicio": "Es el último combustible: su fusión aún libera energía, y es la que forma el núcleo de hierro.",
+      "El carbono": "Su fusión, hacia 500-600 millones de kelvin, aún libera energía y da neón, sodio y magnesio.",
+      "El helio": "Se fusiona a su vez en carbono y oxígeno: es la segunda etapa, lejos del final de la cadena."
+    },
+    "explication": "En una estrella masiva, el hidrógeno se fusiona en helio, el helio en carbono, luego vienen el neón, el oxígeno y por último el silicio, cuya fusión forma un núcleo de hierro. Fusionar hierro costaría energía: sin combustible, el núcleo se derrumba y la estrella explota en supernova.\n\nFuente: https://fr.wikipedia.org/wiki/Nucl%C3%A9osynth%C3%A8se_stellaire ; https://en.wikipedia.org/wiki/Carbon-burning_process",
+    "astuce": "HIERRO rima con CIERRE: con él acaba la cadena, pues ya no da energía."
+  },
+  {
+    "id": "dcb9db7e-8553-475b-9867-2b7cdb4149f4",
+    "statut": "traduite",
+    "enonce": "¿Con qué físico desarrolló Robert Bunsen la espectroscopia, método que en 1860 llevó a descubrir el cesio y luego el rubidio?",
+    "reponse": "Gustav Kirchhoff",
+    "choix": [
+      "Gustav Kirchhoff",
+      "Max Planck",
+      "Wilhelm Röntgen",
+      "Heinrich Hertz"
+    ],
+    "notesParChoix": {
+      "Max Planck": "Nacido en 1858, tenía apenas un año cuando empezaron esos trabajos.",
+      "Wilhelm Röntgen": "Nacido en 1845, solo tenía catorce años cuando empezaron esos trabajos.",
+      "Heinrich Hertz": "Nacido en 1857, solo tenía dos años cuando empezaron esos trabajos."
+    },
+    "explication": "Su espectroscopio, perfeccionado en 1859, reveló en el agua mineral de Dürkheim líneas desconocidas: las del cesio, llamado así por el latín caesius, «azul cielo». El rubidio llegó en 1861.\n\nFuente: https://periodic-table.rsc.org/element/55/caesium",
+    "astuce": "Bunsen pone el mechero y Kirchhoff el prisma: entre los dos leen los colores de las llamas."
+  },
+  {
+    "id": "5eced887-fac1-4743-9e50-d1dc65f3a82a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el estado de la materia, a veces llamado «cuarto estado», en el que los átomos están ionizados y forman un gas conductor?",
+    "reponse": "El plasma",
+    "choix": [
+      "El plasma",
+      "El gas",
+      "El líquido",
+      "El sólido"
+    ],
+    "notesParChoix": {
+      "El gas": "El tercer estado clásico: en condiciones normales no conduce la electricidad. Muy ionizado, se vuelve precisamente plasma.",
+      "El líquido": "Uno de los tres estados clásicos, con el sólido y el gas: sus átomos no están ionizados.",
+      "El sólido": "Uno de los tres estados clásicos: átomos unidos entre sí, sin «sopa» de iones y electrones libres."
+    },
+    "explication": "En el plasma, los electrones se arrancan de los átomos y forman un gas de partículas cargadas que conduce la electricidad: los rayos, el Sol y los tubos de neón son ejemplos de plasma.\n\nFuente: https://fr.wikipedia.org/wiki/Plasma_(physique)",
+    "astuce": null
+  },
+  {
+    "id": "f2a37937-5614-4cfa-83a0-d3aadf27c163",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la reacción química entre un ácido y una base, que produce agua y una sal?",
+    "reponse": "Una reacción de neutralización",
+    "choix": [
+      "Una reacción de neutralización",
+      "Una reacción de combustión",
+      "Una reacción de precipitación",
+      "Una reacción de polimerización"
+    ],
+    "notesParChoix": null,
+    "explication": "Es el principio de los antiácidos, que neutralizan el exceso de ácido clorhídrico del estómago. También se usa para corregir el pH de aguas residuales o suelos agrícolas.\n\nFuente: https://fr.wikipedia.org/wiki/Neutralisation",
+    "astuce": "NEUTRALIZACIÓN: ácido y base se anulan, y el pH tiende a lo NEUTRO, 7."
+  },
+  {
+    "id": "533f53d2-3801-41b1-9eee-679a995390a1",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la teoría, que se remonta a Demócrito en la Antigüedad, según la cual la materia está hecha de partículas indivisibles?",
+    "reponse": "El atomismo",
+    "choix": [
+      "El atomismo",
+      "El materialismo",
+      "El empirismo",
+      "El estoicismo"
+    ],
+    "notesParChoix": {
+      "El materialismo": "Doctrina más amplia, para la que todo es materia: el atomismo de Demócrito es una forma suya, pero el materialismo no exige partículas indivisibles.",
+      "El empirismo": "Teoría del conocimiento, que lo hace venir de la experiencia sensible (Locke, Hume): no dice nada de la composición de la materia.",
+      "El estoicismo": "Escuela fundada por Zenón de Citio hacia el 300 a. C., conocida por su moral de la virtud y el autodominio, no por partículas indivisibles."
+    },
+    "explication": "La palabra «átomo» viene del griego atomos, «que no se puede cortar». Demócrito retomó y sistematizó la doctrina de su maestro Leucipo. Habrá que esperar al descubrimiento del electrón, en 1897, para saber que el átomo sí es divisible; protones y neutrones llegarán en el siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/Atomisme",
+    "astuce": null
+  },
+  {
+    "id": "75341591-cb77-44c6-9b9e-b6826e9aac11",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el paso directo del estado gaseoso al sólido, sin pasar por el líquido?",
+    "reponse": "La condensación sólida",
+    "choix": [
+      "La condensación sólida",
+      "La solidificación",
+      "La licuefacción",
+      "La sublimación"
+    ],
+    "notesParChoix": {
+      "La solidificación": "Paso de líquido a sólido, como el agua que se congela: parte de un líquido, no de un gas.",
+      "La licuefacción": "Paso de gas a líquido, también llamado condensación líquida.",
+      "La sublimación": "El camino inverso: de sólido directamente a gas, como el hielo seco que desaparece sin mojar."
+    },
+    "explication": "También se llama deposición o sublimación inversa. La escarcha de las mañanas de invierno es un ejemplo: el vapor de agua del aire se deposita directamente en cristales de hielo, sin formar nunca gotas.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9position_(physique)",
+    "astuce": "Condensar es hacer caer el gas: en gotas, o directo en sólido. Sublimar es lo contrario."
+  },
+  {
+    "id": "efdf1727-d6d4-4594-b104-f84124813eb6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los organomagnesianos mixtos, de fórmula R–Mg–X, que se preparan haciendo reaccionar un halogenuro orgánico con magnesio?",
+    "reponse": "Reactivos de Grignard",
+    "choix": [
+      "Reactivos de Grignard",
+      "Reactivos de Fehling",
+      "Reactivos de Tollens",
+      "Reactivos de Fenton"
+    ],
+    "notesParChoix": {
+      "Reactivos de Fehling": "Es una disolución para detectar azúcares reductores.",
+      "Reactivos de Tollens": "Es un reactivo usado en la prueba del espejo de plata.",
+      "Reactivos de Fenton": "Es una disolución de peróxido de hidrógeno y hierro que sirve para oxidar."
+    },
+    "explication": "Descubiertos en 1900 por el químico francés Victor Grignard, reaccionan con aldehídos y cetonas para formar alcoholes, creando un enlace carbono-carbono; le valieron el Premio Nobel de Química de 1912.\n\nFuente: https://fr.wikipedia.org/wiki/R%C3%A9actif_de_Grignard",
+    "astuce": "Fehling y Tollens detectan los aldehídos; Grignard, en cambio, los ataca para hacer alcoholes."
+  },
+  {
+    "id": "56b78cab-395f-432a-9d99-6d120a0cf810",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una reacción química en la que se transfieren electrones entre dos especies químicas?",
+    "reponse": "Una reacción de oxidorreducción",
+    "choix": [
+      "Una reacción de oxidorreducción",
+      "Una reacción de neutralización",
+      "Una reacción de disolución",
+      "Una reacción de sublimación"
+    ],
+    "notesParChoix": {
+      "Una reacción de neutralización": "Reacción ácido-base: intercambia protones (H+), no electrones.",
+      "Una reacción de disolución": "Un sólido se dispersa en un disolvente, como la sal en agua, sin transferir electrones.",
+      "Una reacción de sublimación": "Paso directo de sólido a gas: un cambio de estado, no una reacción química."
+    },
+    "explication": "Se dice que la especie que pierde electrones se oxida y la que los gana se reduce; la herrumbre del hierro es un ejemplo cotidiano.\n\nFuente: https://fr.wikipedia.org/wiki/Oxydor%C3%A9duction",
+    "astuce": "Electrones: oxidorreducción. Protones: neutralización. Disolver y sublimar son cambios físicos."
+  },
+  {
+    "id": "44c4a629-5d21-45d5-91b7-7abd82107556",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una sustancia que acelera una reacción química sin consumirse en ella?",
+    "reponse": "Un catalizador",
+    "choix": [
+      "Un catalizador",
+      "Un disolvente",
+      "Un reactivo",
+      "Un precipitado"
+    ],
+    "notesParChoix": {
+      "Un disolvente": "Disuelve otras sustancias sin modificarse, pero su papel es servir de medio a la reacción, como el agua en una disolución, no acelerarla.",
+      "Un reactivo": "Se consume en la reacción: sus átomos se reordenan para formar los productos. Todo lo contrario del catalizador.",
+      "Un precipitado": "Sólido que se forma dentro de una disolución durante una reacción: es un producto que aparece, no un acelerador."
+    },
+    "explication": "Los catalizadores de los coches y las enzimas de los seres vivos funcionan así, rebajando la energía que necesita la reacción.\n\nFuente: https://fr.wikipedia.org/wiki/Catalyseur",
+    "astuce": null
+  },
+  {
+    "id": "7a4bbc8a-ae51-4f39-ac31-deb5270270d8",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una sustancia que, disuelta en agua, libera iones H+ y vuelve rojo el papel de tornasol?",
+    "reponse": "Un ácido",
+    "choix": [
+      "Un ácido",
+      "Una base",
+      "Una sal",
+      "Un disolvente"
+    ],
+    "notesParChoix": {
+      "Una base": "Lo contrario de un ácido: libera iones hidroxilo (HO−) en el agua y vuelve azul el papel de tornasol.",
+      "Una sal": "El compuesto iónico que se obtiene al hacer reaccionar un ácido con una base.",
+      "Un disolvente": "La sustancia que disuelve a otra, como el agua de la pregunta; no es una propiedad ácida."
+    },
+    "explication": "La acidez de una disolución se mide por su concentración de iones H+ liberados: cuanto mayor es, más bajo es el pH.\n\nFuente: https://fr.wikipedia.org/wiki/Acide",
+    "astuce": null
+  },
+  {
+    "id": "ae4b5441-f5a5-48b7-b327-52301784d568",
+    "statut": "traduite",
+    "enonce": "En la ecuación de estado PV = nRT, ¿qué constante representa la letra R?",
+    "reponse": "La constante universal de los gases ideales",
+    "choix": [
+      "La constante universal de los gases ideales",
+      "La constante de Boltzmann",
+      "La constante de Avogadro",
+      "La constante de Rydberg"
+    ],
+    "notesParChoix": {
+      "La constante de Boltzmann": "Escrita k (o kB), es la misma magnitud referida a una sola molécula en vez de a un mol.",
+      "La constante de Avogadro": "Escrita NA, vale unos 6,022 × 10²³ mol⁻¹: es uno de los dos factores de R, no R.",
+      "La constante de Rydberg": "También escrita R (R∞), viene de la espectroscopia del hidrógeno, no de los gases."
+    },
+    "explication": "Vale unos 8,314 J·mol⁻¹·K⁻¹ y relaciona presión, volumen, temperatura y cantidad de gas. Es el producto de la constante de Avogadro por la de Boltzmann: R = NA × kB.\n\nFuente: https://fr.wikipedia.org/wiki/Constante_universelle_des_gaz_parfaits",
+    "astuce": null
+  },
+  {
+    "id": "ee7baa58-51bd-4ea8-a064-ba39bb38dbda",
+    "statut": "traduite",
+    "enonce": "¿Por el desarrollo de qué técnica de edición genética recibieron Emmanuelle Charpentier y Jennifer Doudna el Nobel de Química de 2020?",
+    "reponse": "CRISPR-Cas9",
+    "choix": [
+      "CRISPR-Cas9",
+      "La secuenciación de nueva generación",
+      "La PCR (reacción en cadena de la polimerasa)",
+      "La clonación por transferencia nuclear"
+    ],
+    "notesParChoix": {
+      "La secuenciación de nueva generación": "Esta familia de técnicas de secuenciación del ADN es distinta de la edición genética premiada en 2020.",
+      "La PCR (reacción en cadena de la polimerasa)": "Sirve para amplificar el ADN, no para modificarlo.",
+      "La clonación por transferencia nuclear": "Sirve para producir un clon, no para modificar con precisión el ADN."
+    },
+    "explication": "Estas «tijeras moleculares» salen del sistema inmunitario de las bacterias; publicado en 2012 en Science, su método revolucionó la ingeniería genética.\n\nFuente: https://fr.wikipedia.org/wiki/Emmanuelle_Charpentier",
+    "astuce": "La PCR copia el ADN (Nobel 1993) y CRISPR lo corta: el Nobel 2020 fue para las tijeras."
+  },
+  {
+    "id": "9c20f315-6d6d-42a3-bd34-21d7642883f3",
+    "statut": "traduite",
+    "enonce": "En 1911 Marie Curie fue la primera persona en recibir un segundo Nobel: ¿en qué disciplina, tras el de Física de 1903?",
+    "reponse": "Química",
+    "choix": [
+      "Química",
+      "Fisiología o Medicina",
+      "La Paz",
+      "Un segundo premio de Física"
+    ],
+    "notesParChoix": {
+      "Fisiología o Medicina": "Marie Curie nunca recibió un Nobel en ese campo.",
+      "La Paz": "El doblete de Química y Paz es el de Linus Pauling (1954 y 1962); Marie Curie nunca tuvo el Nobel de la Paz.",
+      "Un segundo premio de Física": "Su segundo premio, a diferencia del primero, es de Química, no de Física."
+    },
+    "explication": "Marie Curie recibió en 1911 el Nobel de Química «por el descubrimiento del radio y el polonio, el aislamiento del radio y el estudio de su naturaleza y sus compuestos», y fue la primera persona con dos premios Nobel en dos disciplinas distintas.\n\nFuente: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": "Una radiación es física; un elemento que se aísla, química: 1903 y luego 1911."
+  },
+  {
+    "id": "d35d90bf-0cb8-4f9c-a666-d2f70bfe63c1",
+    "statut": "traduite",
+    "enonce": "En homenaje a Alfred Nobel, ¿qué elemento químico de número atómico 102 lleva su nombre?",
+    "reponse": "El nobelio",
+    "choix": [
+      "El nobelio",
+      "El berkelio",
+      "El laurencio",
+      "El fermio"
+    ],
+    "notesParChoix": {
+      "El berkelio": "Debe su nombre a la ciudad de Berkeley, en California.",
+      "El laurencio": "Debe su nombre al físico Ernest Lawrence.",
+      "El fermio": "Debe su nombre al físico Enrico Fermi."
+    },
+    "explication": "El nombre lo propuso ya en 1957 el Instituto Nobel de Física de Estocolmo, cuyo resultado no pudo reproducirse; el descubrimiento se atribuye finalmente al instituto de Dubná, pero el nombre quedó.\n\nFuente: https://fr.wikipedia.org/wiki/Nob%C3%A9lium",
+    "astuce": "97 berkelio, 100 fermio, 101 mendelevio, 102 nobelio, 103 laurencio."
+  },
+  {
+    "id": "d2de8ed9-6e02-4e33-8385-f0f2e5c375a2",
+    "statut": "traduite",
+    "enonce": "¿En qué año logró Friedrich Wöhler la primera síntesis de urea a partir de compuestos inorgánicos, hito fundador de la química orgánica moderna?",
+    "reponse": "1828",
+    "choix": [
+      "1828",
+      "1811",
+      "1856",
+      "1897"
+    ],
+    "notesParChoix": {
+      "1811": "Demasiado pronto: Wöhler, nacido en 1800, era aún un niño.",
+      "1856": "Demasiado tarde: para entonces la síntesis de la urea tenía casi treinta años.",
+      "1897": "Demasiado tarde: Wöhler había muerto en 1882."
+    },
+    "explication": "Wöhler trata el ácido ciánico con amoníaco: el cianato de amonio obtenido se isomeriza en urea. Un compuesto orgánico nace así fuera de todo ser vivo, lo que anuncia el fin de la teoría de la fuerza vital.\n\nFuente: https://fr.wikipedia.org/wiki/Urée",
+    "astuce": "Urea «sin riñones», escribe Wöhler en 1828, el año en que nacen Julio Verne y Tolstói."
+  },
+  {
+    "id": "72698970-b4ae-4fec-b859-412a3aee149f",
+    "statut": "traduite",
+    "enonce": "¿En qué año recibieron juntos el premio Nobel Irène y Frédéric Joliot-Curie?",
+    "reponse": "1935",
+    "choix": [
+      "1935",
+      "1903",
+      "1911",
+      "1921"
+    ],
+    "notesParChoix": {
+      "1903": "Es el año del Nobel de Física de Pierre y Marie Curie.",
+      "1911": "Es el año del segundo Nobel, el de Química, de Marie Curie sola.",
+      "1921": "Es el año del Nobel de Química de Frederick Soddy."
+    },
+    "explication": "Este Nobel de Química premia «su síntesis de nuevos elementos radiactivos»: en 1934 la pareja había descubierto la radiactividad artificial.\n\nFuente: https://fr.wikipedia.org/wiki/Frédéric_Joliot-Curie",
+    "astuce": "Marie Curie muere en 1934; al año siguiente, su hija y su yerno logran el suyo."
+  },
+  {
+    "id": "2d3e903f-f42f-4999-a2e8-9ec9c9d30cbd",
+    "statut": "traduite",
+    "enonce": "¿En qué año propuso Niels Bohr su modelo del átomo de hidrógeno, en el que el electrón ocupa órbitas de energía cuantizada?",
+    "reponse": "1913",
+    "choix": [
+      "1913",
+      "1897",
+      "1932",
+      "1926"
+    ],
+    "notesParChoix": {
+      "1897": "Es el año en que J. J. Thomson descubrió el electrón, dieciséis años antes del modelo de Bohr.",
+      "1932": "Es el año en que James Chadwick descubrió el neutrón, mucho después del modelo de Bohr.",
+      "1926": "Es el año en que Erwin Schrödinger publicó su ecuación de ondas: con ella, la mecánica cuántica desplaza el modelo de Bohr."
+    },
+    "explication": "El modelo mantiene al electrón en órbitas de energía fija: solo radia al saltar de una a otra, y cada salto da una línea precisa del espectro del hidrógeno; la fórmula que Balmer había hallado sin explicarla encaja entonces. Bohr venía del laboratorio de Rutherford, en Mánchester, cuyo núcleo acababa de sustituir al átomo de «pudin»; el Nobel de Física le llegó en 1922. El modelo no resiste con átomos más pesados: la mecánica cuántica de 1925-1926 lo reemplaza y solo conserva los niveles de energía.\n\nFuente: https://fr.wikipedia.org/wiki/Modèle_de_Bohr",
+    "astuce": "Bohr cuantiza el átomo un año antes de la Gran Guerra: 1914 menos uno, 1913."
+  },
+  {
+    "id": "78754261-c4f8-4c90-8097-136d0ed39d1b",
+    "statut": "traduite",
+    "enonce": "¿En qué año se desarrolló la dinamita, invento de Alfred Nobel que después financiaría los premios que llevan su nombre?",
+    "reponse": "1866",
+    "choix": [
+      "1866",
+      "1886",
+      "1901",
+      "1912"
+    ],
+    "notesParChoix": {
+      "1886": "Es el año en que Henri Moissan aisló el flúor, sin relación con la dinamita.",
+      "1901": "Es el año de la primera entrega de los Nobel, no de la invención de la dinamita.",
+      "1912": "Es el año del Nobel de Química de Sabatier y Grignard."
+    },
+    "explication": "Alfred Nobel desarrolló la dinamita en 1866 y la patentó en 1867 en Inglaterra y luego en Suecia.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_Nobel",
+    "astuce": "En 1864 la nitroglicerina mató a su hermano Emil; dos años después, Nobel la domó como dinamita."
+  },
+  {
+    "id": "291e942c-2458-4405-8d08-46de8fe9b882",
+    "statut": "traduite",
+    "enonce": "¿En qué año formuló William Henry la ley de que el gas disuelto en un líquido es proporcional a su presión parcial, la que explica que salga CO2 al abrir un refresco?",
+    "reponse": "1803",
+    "choix": [
+      "1803",
+      "1662",
+      "1882",
+      "1913"
+    ],
+    "notesParChoix": {
+      "1662": "Es el año de la ley de Boyle, que relaciona presión y volumen de un gas a temperatura constante, distinta de la de Henry.",
+      "1882": "En 1882 François-Marie Raoult publicó su ley de la crioscopia (descenso del punto de congelación): otro fenómeno, no la disolución de un gas a presión.",
+      "1913": "Es el año del modelo atómico de Bohr, sin relación con la solubilidad de gases."
+    },
+    "explication": "William Henry formuló en 1803 la ley según la cual, a temperatura constante y en saturación, la cantidad de gas disuelto en un líquido es proporcional a la presión parcial del gas.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Henry",
+    "astuce": "1662 es la ley de Boyle; Henry escribe la suya en 1803, el año en que Francia vende Luisiana."
+  },
+  {
+    "id": "7ee31958-b754-4e88-ac7e-cbb63b34ddba",
+    "statut": "traduite",
+    "enonce": "¿En qué año estableció el químico francés François-Marie Raoult la ley que liga la presión de vapor de una disolución ideal a la fracción molar de sus componentes?",
+    "reponse": "1887",
+    "choix": [
+      "1887",
+      "1803",
+      "1913",
+      "1926"
+    ],
+    "notesParChoix": {
+      "1803": "Es el año en que William Henry formuló su ley de solubilidad de los gases, distinta de la de Raoult.",
+      "1913": "Es el año en que Niels Bohr propuso su modelo atómico cuantizado, sin relación con la ley de Raoult.",
+      "1926": "Es el año en que Erwin Schrödinger formuló su ecuación de ondas."
+    },
+    "explication": "Raoult la publicó en los Comptes rendus de la Academia de Ciencias del 23 de mayo de 1887, tras medir cómo cuerpos disueltos en agua y en once disolventes orgánicos rebajan la presión de vapor del disolvente.\n\nFuente: https://www.aps.org/apsnews/2011/05/this-month-in-physics-history",
+    "astuce": "Raoult publica su ley el año en que empiezan las obras de la Torre Eiffel: 1887."
+  },
+  {
+    "id": "8ebf3b75-3b56-40e8-9d03-4b83e3b4638f",
+    "statut": "traduite",
+    "enonce": "¿En qué año apareció por primera vez la ley según la cual, a temperatura constante, el producto de presión y volumen de un gas ideal se mantiene constante?",
+    "reponse": "1662",
+    "choix": [
+      "1662",
+      "1802",
+      "1787",
+      "1738"
+    ],
+    "notesParChoix": {
+      "1802": "Es el año en que Gay-Lussac publicó la ley de Charles, entre volumen y temperatura a presión constante.",
+      "1787": "Es el año en que Jacques Charles formuló su ley de los gases, mucho antes de que Gay-Lussac la publicara en 1802.",
+      "1738": "Es el año de publicación de la Hydrodynamica de Daniel Bernoulli, obra fundadora de la teoría cinética de los gases."
+    },
+    "explication": "Robert Boyle la publicó en 1662, en la segunda edición de sus «New Experiments» sobre el resorte del aire; el francés Edme Mariotte la enunció a su vez en 1676, de ahí el nombre de ley de Boyle-Mariotte.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Boyle-Mariotte",
+    "astuce": "Bernoulli 1738, Charles 1787, Gay-Lussac 1802: Boyle se les adelanta a todos, en 1662."
+  },
+  {
+    "id": "8818f956-95ed-4bd7-b144-7b9cc9237f4d",
+    "statut": "traduite",
+    "enonce": "¿Cuántos elementos químicos existen aproximadamente de forma natural en la Tierra?",
+    "reponse": "Unos 94",
+    "choix": [
+      "Unos 94",
+      "Unos 60",
+      "Unos 118",
+      "Unos 150"
+    ],
+    "notesParChoix": {
+      "Unos 60": "Cifra demasiado baja: en la Tierra existen de forma natural cerca de 94 elementos.",
+      "Unos 118": "Es el total de elementos conocidos, incluidos todos los sintéticos.",
+      "Unos 150": "Supera de largo el número de elementos conocidos, naturales o sintéticos."
+    },
+    "explication": "Se cuentan unos 94 elementos naturales en la Tierra: 83 primordiales (anteriores a la formación de la Tierra) y 11 generados continuamente por desintegración radiactiva.\n\nFuente: https://fr.wikipedia.org/wiki/Tableau_p%C3%A9riodique_des_%C3%A9l%C3%A9ments",
+    "astuce": null
+  },
+  {
+    "id": "ade7dda0-2a2e-4716-98e0-5b030bb00e98",
+    "statut": "traduite",
+    "enonce": "El uranio, descubierto por Klaproth en 1789, ¿a qué planeta, hallado ocho años antes por William Herschel, debe su nombre?",
+    "reponse": "Urano",
+    "choix": [
+      "Urano",
+      "Neptuno",
+      "Plutón",
+      "Saturno"
+    ],
+    "notesParChoix": {
+      "Neptuno": "Ese planeta dio nombre al neptunio, no al uranio.",
+      "Plutón": "Ese (ex)planeta dio nombre al plutonio, no al uranio.",
+      "Saturno": "Ningún elemento químico importante debe directamente su nombre a Saturno."
+    },
+    "explication": "En realidad Klaproth solo había obtenido un óxido, al que llamó «uranita»; el metal no se aisló hasta 1841, por el químico francés Eugène-Melchior Péligot.\n\nFuente: https://fr.wikipedia.org/wiki/Uranium",
+    "astuce": "Está en el nombre: URANio viene de URANo, y luego siguieron neptunio y plutonio."
+  },
+  {
+    "id": "7218481b-ac82-4959-b5ba-f3981e60c256",
+    "statut": "traduite",
+    "enonce": "El descubrimiento del bromo se publicó por primera vez en 1826. ¿A quién se reconoce como su descubridor?",
+    "reponse": "Antoine Balard",
+    "choix": [
+      "Antoine Balard",
+      "Carl Löwig",
+      "Bernard Courtois",
+      "Humphry Davy"
+    ],
+    "notesParChoix": {
+      "Carl Löwig": "Löwig había aislado el bromo ya en 1825, un año antes que Balard, pero el retraso en publicar le costó el reconocimiento oficial.",
+      "Bernard Courtois": "Courtois descubrió el yodo en 1811, otro halógeno, pero no el bromo.",
+      "Humphry Davy": "Davy confirmó que el yodo es un elemento y aisló varios metales, pero no descubrió el bromo."
+    },
+    "explication": "Antoine Jérôme Balard identificó el bromo en 1826 en las aguas madres de las salinas de Montpellier y publicó sus resultados antes que Carl Löwig, que lo había aislado ya en 1825.\n\nFuente: https://fr.wikipedia.org/wiki/Brome",
+    "astuce": "Liebig lo tenía en un frasco etiquetado «cloruro de yodo»: el bromo fue para el joven Balard."
+  },
+  {
+    "id": "a2acb4be-4c3d-4856-b13a-e92cd7e8420c",
+    "statut": "traduite",
+    "enonce": "La ley de Charles, entre volumen y temperatura absoluta de un gas a presión constante, la halló Jacques Charles en 1787. ¿Quién la publicó por primera vez, en 1802?",
+    "reponse": "Joseph Louis Gay-Lussac",
+    "choix": [
+      "Joseph Louis Gay-Lussac",
+      "Robert Boyle",
+      "Amedeo Avogadro",
+      "William Henry"
+    ],
+    "notesParChoix": {
+      "Robert Boyle": "Boyle es el autor, ya en 1662, de la ley entre presión y volumen a temperatura constante, una ley distinta.",
+      "Amedeo Avogadro": "Avogadro formuló en 1811 la hipótesis de que volúmenes iguales de gas tienen igual número de moléculas, distinta de la ley de Charles.",
+      "William Henry": "Henry formuló en 1803 la ley de solubilidad de los gases en un líquido, sin relación con la de Charles."
+    },
+    "explication": "Charles no había publicado nada de sus experimentos. De ahí el otro nombre que a veces recibe, «ley de Gay-Lussac», un nombre más bien reservado a la que une presión y temperatura a volumen constante.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Charles",
+    "astuce": "Único francés de la lista, fan del globo como Charles: Gay-Lussac subió a más de 7000 m en 1804."
+  },
+  {
+    "id": "477e3681-352e-4ed8-a0da-d2a5a9faa68b",
+    "statut": "traduite",
+    "enonce": "El Nobel de Química 2019, por la batería de iones de litio, lo comparten John Goodenough, Akira Yoshino y ¿quién más?",
+    "reponse": "Stanley Whittingham",
+    "choix": [
+      "Stanley Whittingham",
+      "Michael Grätzel",
+      "Alan Heeger",
+      "Robert Grubbs"
+    ],
+    "notesParChoix": {
+      "Michael Grätzel": "Grätzel es conocido por sus células solares de colorante, pero no recibió el Nobel de Química 2019.",
+      "Alan Heeger": "Heeger recibió el Nobel de Química de 2000 por los polímeros conductores, no el de 2019.",
+      "Robert Grubbs": "Grubbs recibió el Nobel de Química de 2005 por la metátesis, distinto del de 2019."
+    },
+    "explication": "En 2019, John Goodenough, Stanley Whittingham y Akira Yoshino recibieron el Nobel de Química por la batería de iones de litio: Whittingham puso la primera piedra durante la crisis del petróleo de los años 1970, Goodenough mejoró el cátodo y Yoshino logró un modelo comercializable.\n\nFuente: https://fr.wikipedia.org/wiki/John_B._Goodenough",
+    "astuce": "Goodenough, con 97 años, el cátodo; Yoshino, el producto; Whittingham, el pionero de Exxon."
+  },
+  {
+    "id": "803b8f4b-f500-45a6-b3e4-6b794ac87f17",
+    "statut": "traduite",
+    "enonce": "En una valoración ácido-base, ¿cómo se llama el punto en que las cantidades de ácido y de base han reaccionado exactamente?",
+    "reponse": "El punto de equivalencia",
+    "choix": [
+      "El punto de equivalencia",
+      "El punto de fusión",
+      "El punto crítico",
+      "El punto de semiequivalencia"
+    ],
+    "notesParChoix": {
+      "El punto de fusión": "Es la temperatura de cambio de sólido a líquido, sin relación con la valoración.",
+      "El punto crítico": "Es un concepto de los cambios de estado de los fluidos, sin relación con la valoración.",
+      "El punto de semiequivalencia": "Se alcanza cuando solo ha reaccionado la mitad del ácido: en un ácido débil, ahí el pH es igual al pKa."
+    },
+    "explication": "El punto de equivalencia de una valoración ácido-base es el momento en que los reactivos se han mezclado en las proporciones estequiométricas exactas de la reacción.\n\nFuente: https://fr.wikipedia.org/wiki/Titrage",
+    "astuce": "Equivalencia: se vierten ácido y base en cantidades equivalentes."
+  },
+  {
+    "id": "dcce85e2-4d87-4af6-b4bc-7913a15c6125",
+    "statut": "traduite",
+    "enonce": "En los reactores nucleares civiles de agua ligera, ¿a qué proporción de uranio-235 se suele enriquecer el uranio, frente al 0,7 % del natural?",
+    "reponse": "Entre el 3 y el 5 %",
+    "choix": [
+      "Entre el 3 y el 5 %",
+      "Entre el 20 y el 30 %",
+      "Entre el 80 y el 99 %",
+      "Cerca del 50 %"
+    ],
+    "notesParChoix": {
+      "Entre el 20 y el 30 %": "Por encima del 20 % de U-235, el uranio se considera muy enriquecido, una categoría que supera la de los reactores civiles habituales.",
+      "Entre el 80 y el 99 %": "Ese porcentaje tan alto es el del uranio de grado militar de las armas nucleares, no el del combustible civil.",
+      "Cerca del 50 %": "Muy por encima de lo usado en los reactores civiles de agua ligera, que no pasa del 5 %."
+    },
+    "explication": "El combustible de los reactores civiles de agua ligera contiene normalmente del 3 al 5 % de uranio-235, frente al 0,71 % del uranio natural extraído de las minas; se habla entonces de uranio poco enriquecido.\n\nFuente: https://fr.wikipedia.org/wiki/Enrichissement_de_l%27uranium",
+    "astuce": "Central: del 3 al 5 % de uranio-235. Bomba: en torno al 90 %. El mismo metal, otra dosis."
+  },
+  {
+    "id": "61ea2da1-b603-4ccf-84b2-f329f032dd0e",
+    "statut": "traduite",
+    "enonce": "¿Por sus trabajos en qué campo recibió Walther Nernst el Nobel de Química de 1920?",
+    "reponse": "La termoquímica",
+    "choix": [
+      "La termoquímica",
+      "La espectroscopia",
+      "La electroquímica industrial",
+      "La cinética de los gases"
+    ],
+    "notesParChoix": {
+      "La espectroscopia": "Campo asociado a Bunsen y Kirchhoff, no al premio de Nernst.",
+      "La electroquímica industrial": "La trampa: Nernst es célebre en electroquímica (la ecuación de Nernst), pero el comité Nobel cita la termoquímica.",
+      "La cinética de los gases": "La teoría cinética de los gases es obra de Maxwell y Boltzmann, no de Nernst."
+    },
+    "explication": "El Nobel de Química de 1920 premia a Walther Nernst «en reconocimiento de su trabajo en termoquímica»: hacia 1906, su teorema del calor anuncia el tercer principio de la termodinámica. Reservado en 1920, se le entregó en 1921.\n\nFuente: https://fr.wikipedia.org/wiki/Walther_Nernst",
+    "astuce": "Su ecuación es electroquímica, pero su Nobel saluda al calor: el tercer principio."
+  },
+  {
+    "id": "f99b48bd-831d-435b-8326-5260893ea9e0",
+    "statut": "traduite",
+    "enonce": "¿Qué muestra la célebre radiografía tomada el 22 de diciembre de 1895 por el descubridor de los rayos X?",
+    "reponse": "La mano de Anna Bertha Röntgen, con su anillo",
+    "choix": [
+      "La mano de Anna Bertha Röntgen, con su anillo",
+      "El cráneo de Anna Bertha Röntgen",
+      "La caja torácica de uno de sus estudiantes",
+      "El pie de un niño dentro del zapato"
+    ],
+    "notesParChoix": {
+      "El cráneo de Anna Bertha Röntgen": "Sí posó Anna Bertha, pero para su mano, no para su cabeza.",
+      "La caja torácica de uno de sus estudiantes": "Ni tórax ni estudiante: la imagen se tomó a Anna Bertha.",
+      "El pie de un niño dentro del zapato": "Es una mano, no un pie, lo que aparece en la imagen."
+    },
+    "explication": "Es la mano izquierda de Anna Bertha, esposa de Wilhelm Röntgen: la carne deja pasar los rayos mucho mejor que los huesos, que se dibujan en la placa junto con el anillo que lleva en el dedo.\n\nFuente: https://fr.wikipedia.org/wiki/Rayon_X",
+    "astuce": null
+  },
+  {
+    "id": "aa8b2bc7-e99f-4802-910a-b79f68b17f89",
+    "statut": "traduite",
+    "enonce": "¿Qué ácido fuerte y corrosivo, antiguamente llamado «aceite de vitriolo», se usa mucho en la industria?",
+    "reponse": "El ácido sulfúrico",
+    "choix": [
+      "El ácido sulfúrico",
+      "El ácido clorhídrico",
+      "El ácido nítrico",
+      "El ácido acético"
+    ],
+    "notesParChoix": {
+      "El ácido clorhídrico": "También ácido fuerte, pero antes llamado «ácido muriático» o «espíritu de sal».",
+      "El ácido nítrico": "También ácido fuerte, al que los grabadores en cobre llamaban «aguafuerte».",
+      "El ácido acético": "Ácido débil, principal componente del vinagre después del agua."
+    },
+    "explication": "El ácido sulfúrico es uno de los productos químicos más fabricados del mundo, usado en las baterías de plomo, los abonos y el refinado del petróleo.\n\nFuente: https://fr.wikipedia.org/wiki/Acide_sulfurique",
+    "astuce": "Los vitriolos, sulfatos brillantes como vidrio (vitrum), daban su aceite: el ácido sulfúrico."
+  },
+  {
+    "id": "ca26ace2-710d-400b-a109-1acdd4b23875",
+    "statut": "traduite",
+    "enonce": "¿Qué químico descubrió el oxígeno por su cuenta, pero no publicó el hallazgo hasta 1777, después que sus rivales?",
+    "reponse": "Carl Wilhelm Scheele",
+    "choix": [
+      "Carl Wilhelm Scheele",
+      "Joseph Priestley",
+      "Antoine Lavoisier",
+      "Humphry Davy"
+    ],
+    "notesParChoix": null,
+    "explication": "Químico sueco, Scheele aisló el oxígeno hacia 1771-1772, antes que Priestley; pero su único libro, el Tratado químico del aire y del fuego, no apareció hasta 1777, lo que le hizo perder la primacía del descubrimiento.\n\nFuente: https://fr.wikipedia.org/wiki/Carl_Wilhelm_Scheele",
+    "astuce": "Scheele obtiene el cloro y Davy lo reconoce; el oxígeno lo publica antes Priestley."
+  },
+  {
+    "id": "5b8e9777-5956-4ac9-8131-75dfb997e017",
+    "statut": "traduite",
+    "enonce": "¿Qué químico alemán contó en 1890 haber hallado la estructura cíclica del benceno (propuesta en 1865) soñando con una serpiente que se muerde la cola?",
+    "reponse": "August Kekulé",
+    "choix": [
+      "August Kekulé",
+      "Justus von Liebig",
+      "Robert Bunsen",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Justus von Liebig": "Es conocido sobre todo por sus trabajos de química agrícola, sin relación con el benceno.",
+      "Robert Bunsen": "Es conocido por el mechero Bunsen y la espectroscopia, no por la estructura del benceno.",
+      "Emil Fischer": "Es conocido por sus trabajos sobre azúcares y purinas, posteriores a Kekulé."
+    },
+    "explication": "Kekulé propuso en 1865 la estructura cíclica del benceno y contó en 1890 haberse inspirado en un sueño con un uróboros, un relato cuya autenticidad discute la historia de la ciencia.\n\nFuente: https://fr.wikipedia.org/wiki/August_Kekulé",
+    "astuce": "Kekulé soñaba mucho: antes de la serpiente, átomos bailando en cadena en un ómnibus de Londres."
+  },
+  {
+    "id": "e388862d-467c-442e-8157-934d43bd5be4",
+    "statut": "traduite",
+    "enonce": "¿Qué químico alemán logró en 1897 sintetizar el ácido acetilsalicílico en una forma estable y útil en medicina, para los laboratorios Bayer?",
+    "reponse": "Felix Hoffmann",
+    "choix": [
+      "Felix Hoffmann",
+      "Charles Gerhardt",
+      "Paul Ehrlich",
+      "Emil Fischer"
+    ],
+    "notesParChoix": {
+      "Charles Gerhardt": "Hizo una primera síntesis ya en 1853, pero obtuvo un compuesto impuro e inestable, luego abandonado.",
+      "Paul Ehrlich": "Es conocido por sus trabajos en inmunología y quimioterapia, no por la aspirina.",
+      "Emil Fischer": "Es conocido por sus trabajos sobre azúcares y purinas, no sobre la aspirina."
+    },
+    "explication": "Felix Hoffmann trabajaba a las órdenes de Arthur Eichengrün, cuya parte en el descubrimiento aún se discute. Bayer registró la marca Aspirin el 6 de marzo de 1899.\n\nFuente: https://fr.wikipedia.org/wiki/Acide_ac%C3%A9tylsalicylique",
+    "astuce": "Pocos días después de la aspirina, el mismo Hoffmann sintetiza en Bayer… la heroína."
+  },
+  {
+    "id": "db01315b-ba8c-4cdd-99b1-00a690aa6244",
+    "statut": "traduite",
+    "enonce": "¿Qué químico estadounidense lanzó la moda de las dosis altas de vitamina C contra el resfriado con su éxito «Vitamin C and the Common Cold» (1970)?",
+    "reponse": "Linus Pauling",
+    "choix": [
+      "Linus Pauling",
+      "Robert Millikan",
+      "Glenn Seaborg",
+      "Willard Libby"
+    ],
+    "notesParChoix": {
+      "Robert Millikan": "Físico, y muerto en 1953: no conoció este libro de 1970.",
+      "Glenn Seaborg": "También químico estadounidense, pero ajeno a la cruzada por la vitamina C.",
+      "Willard Libby": "También químico estadounidense, sin relación con la vitamina C."
+    },
+    "explication": "El propio Pauling tomaba varios gramos de vitamina C al día; el efecto de esas dosis contra el resfriado sigue discutido. Es además la única persona con dos premios Nobel no compartidos: Química en 1954 y Paz en 1962.\n\nFuente: https://fr.wikipedia.org/wiki/Linus_Pauling",
+    "astuce": null
+  },
+  {
+    "id": "2a767392-7654-4390-8616-b052af951e34",
+    "statut": "traduite",
+    "enonce": "¿Qué químico estadounidense inventó en 1935, en Du Pont de Nemours, el nailon, primera fibra totalmente sintética?",
+    "reponse": "Wallace Carothers",
+    "choix": [
+      "Wallace Carothers",
+      "Roy Plunkett",
+      "Leo Baekeland",
+      "Charles Goodyear"
+    ],
+    "notesParChoix": {
+      "Roy Plunkett": "Descubrió el PTFE (teflón) en 1938, tres años después del nailon.",
+      "Leo Baekeland": "Inventó en 1907 la baquelita, primer plástico totalmente sintético: un plástico, no una fibra.",
+      "Charles Goodyear": "Se le asocia a la vulcanización del caucho, no al nailon."
+    },
+    "explication": "Wallace Carothers inventó el nailon el 28 de febrero de 1935, cuando trabajaba para Du Pont de Nemours. La fibra llegó al gran público con las medias de nailon, en 1940.\n\nFuente: https://fr.wikipedia.org/wiki/Nylon",
+    "astuce": "Plunkett, el teflón; Baekeland, la baquelita; Goodyear, la vulcanización; el nailon, Carothers."
+  }
+]

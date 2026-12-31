@@ -1,0 +1,801 @@
+[
+  {
+    "id": "7358da9a-7849-447d-b8d4-32691ba0720f",
+    "statut": "traduite",
+    "enonce": "¿Qué joven de la mitología griega se enamoró de su propio reflejo en el agua hasta morir?",
+    "reponse": "Narciso",
+    "choix": [
+      "Narciso",
+      "Adonis",
+      "Jacinto",
+      "Ganimedes"
+    ],
+    "notesParChoix": {
+      "Adonis": "Amante de Afrodita, herido de muerte por un jabalí en una cacería.",
+      "Jacinto": "Amado por Apolo, muerto por un disco que el celoso Céfiro desvió; de su sangre nace una flor.",
+      "Ganimedes": "Joven mortal de belleza proverbial, convertido en copero de los dioses."
+    },
+    "explication": "Este mito dio origen al término psicológico moderno «narcisismo», el amor excesivo por uno mismo; según la leyenda, la flor del mismo nombre brotó en el lugar exacto de su muerte.\n\nFuente: https://fr.wikipedia.org/wiki/Narcisse_(mythologie)",
+    "astuce": null
+  },
+  {
+    "id": "2135a557-af9f-4ff8-b347-a3562a108ab7",
+    "statut": "traduite",
+    "enonce": "¿Qué lobo gigantesco de la mitología nórdica, hijo de Loki, está destinado a matar a Odín en el Ragnarök antes de caer a su vez?",
+    "reponse": "Fenrir",
+    "choix": [
+      "Fenrir",
+      "Sköll",
+      "Hati",
+      "Garm"
+    ],
+    "notesParChoix": null,
+    "explication": "Temiendo su fuerza creciente, los dioses lo habían encadenado con una atadura mágica hecha de cosas imposibles, como el ruido de las pisadas de un gato o la barba de una mujer.\n\nFuente: https://fr.wikipedia.org/wiki/Fenrir",
+    "astuce": "El hombre lobo de Harry Potter, Fenrir Greyback, lleva el nombre de este lobo que engulle a Odín."
+  },
+  {
+    "id": "6eca9808-0ef5-426e-bc90-3e95ac67fb63",
+    "statut": "traduite",
+    "enonce": "¿Qué mensajero de los dioses griegos, conocido por su rapidez, lleva sandalias y sombrero alados?",
+    "reponse": "Hermes",
+    "choix": [
+      "Hermes",
+      "Apolo",
+      "Eros",
+      "Céfiro"
+    ],
+    "notesParChoix": {
+      "Apolo": "Dios de las artes y la luz, al que el recién nacido Hermes robó cincuenta vacas.",
+      "Eros": "Dios del amor, representado como un joven alado, pero no es mensajero de los dioses.",
+      "Céfiro": "Dios alado del viento del oeste, no mensajero de los dioses."
+    },
+    "explication": "Su sombrero alado se llama pétaso. Hermes era también el dios de los viajeros, los comerciantes e incluso los ladrones; los romanos lo identificaban con Mercurio, cuyo nombre recibió el planeta que más rápido gira alrededor del Sol.\n\nFuente: https://fr.wikipedia.org/wiki/Herm%C3%A8s",
+    "astuce": null
+  },
+  {
+    "id": "bf12b809-8263-43e6-961e-f7948024f8fe",
+    "statut": "traduite",
+    "enonce": "¿Qué músico griego, cuyo canto encantaba a las fieras y a las rocas, perdió para siempre a su esposa al volverse a mirarla antes de salir del Inframundo?",
+    "reponse": "Orfeo",
+    "choix": [
+      "Orfeo",
+      "Anfión",
+      "Lino",
+      "Museo"
+    ],
+    "notesParChoix": {
+      "Anfión": "Levantó las murallas de Tebas al son de su lira: otro mito.",
+      "Lino": "Músico legendario muerto a manos de su alumno Heracles.",
+      "Museo": "Poeta legendario, discípulo de Orfeo según la tradición."
+    },
+    "explication": "Su esposa, la dríade Eurídice, había muerto por la mordedura de una serpiente el día de su boda. Conmovido por su música, Hades se la devolvió con una condición: no mirar atrás hasta regresar al mundo de los vivos.\n\nFuente: https://fr.wikipedia.org/wiki/Orphée",
+    "astuce": "Un orfeón es un coro: el músico del Inframundo es ORFEO."
+  },
+  {
+    "id": "85d0d537-1cf2-4aaa-940a-6ae8d6b8df41",
+    "statut": "traduite",
+    "enonce": "¿Qué personaje del Ramayana, hijo del dios del viento Vayu, saltó hasta Lanka para encontrar a Sita y se convirtió en el aliado más fiel de Rama?",
+    "reponse": "Hanuman",
+    "choix": [
+      "Hanuman",
+      "Garuda",
+      "Sugriva",
+      "Jatayu"
+    ],
+    "notesParChoix": {
+      "Garuda": "Ser mitad hombre y mitad águila, montura de Vishnu, distinto de Hanuman.",
+      "Sugriva": "Rey de los monos de Kishkindha y aliado de Rama, pero hijo del dios sol Surya, no de Vayu.",
+      "Jatayu": "Rey de los buitres, que intenta en vano salvar a Sita de su raptor."
+    },
+    "explication": "Hanuman tiene aspecto de mono, un langur de cara negra; a menudo se le representa abriéndose el pecho, donde están Rama y Sita, imagen de su devoción absoluta.\n\nFuente: https://fr.wikipedia.org/wiki/Hanumān",
+    "astuce": null
+  },
+  {
+    "id": "953a93ad-943e-47a6-be23-8b6c608ec2dc",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Yolco usurpó el trono de su medio hermano Esón y luego envió a su sobrino Jasón a buscar el vellocino de oro con la esperanza de que no volviera?",
+    "reponse": "Pelias",
+    "choix": [
+      "Pelias",
+      "Eetes",
+      "Laomedonte",
+      "Eneo"
+    ],
+    "notesParChoix": {
+      "Eetes": "Rey de Cólquide, guardián del vellocino de oro; no reina en Yolco.",
+      "Laomedonte": "Rey legendario de Troya, padre de Príamo, sin relación con el vellocino.",
+      "Eneo": "Rey de Calidón, padre de Meleagro, ajeno a la expedición de los argonautas."
+    },
+    "explication": "Pelias arrebató el trono de Yolco a su medio hermano Esón. Al reconocer en Jasón, que llegó calzado con una sola sandalia, al hombre que un oráculo anunciaba como su muerte, lo mandó a buscar el vellocino de oro a Cólquide, seguro de no volver a verlo.\n\nFuente: https://fr.wikipedia.org/wiki/Pélias",
+    "astuce": "Eetes guarda el vellocino en Cólquide; quien envía a Jasón es su tío de Yolco, Pelias."
+  },
+  {
+    "id": "19c059cc-63ba-4fa7-b405-d0bf523fa041",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Frigia, según el mito, convertía en oro todo lo que tocaba, incluida su propia comida?",
+    "reponse": "Midas",
+    "choix": [
+      "Midas",
+      "Príamo",
+      "Tántalo",
+      "Sísifo"
+    ],
+    "notesParChoix": null,
+    "explication": "Este don, que Dioniso le concedió como premio por un favor, pronto resultó una maldición cuando Midas comprendió que ya no podía ni comer ni beber: tuvo que suplicar al dios que se lo quitara. Para librarse de él se lavó en el río Pactolo, que se llenó de oro y quedó como símbolo de riqueza.\n\nFuente: https://fr.wikipedia.org/wiki/Midas",
+    "astuce": null
+  },
+  {
+    "id": "79c7d4da-f507-4241-bf9e-3b11086933b5",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de los Tuatha Dé Danann tuvo que ceder temporalmente el trono tras perder un brazo en la primera batalla de Mag Tured, un defecto incompatible con la realeza según la costumbre celta?",
+    "reponse": "Nuada",
+    "choix": [
+      "Nuada",
+      "Lug",
+      "Bres",
+      "Ogma"
+    ],
+    "notesParChoix": {
+      "Lug": "Sucesor de Nuada, que encabeza a los Tuatha Dé Danann contra los fomorianos.",
+      "Bres": "Rey impuesto a los Tuatha Dé Danann durante la incapacidad de Nuada, considerado un tirano.",
+      "Ogma": "Campeón de los Tuatha Dé Danann y hermano del Dagda, a quien se atribuye la invención de la escritura ogámica."
+    },
+    "explication": "Nuada recibió del médico Dian Cécht un brazo de plata, de ahí su apodo de Airgetlám, «el del brazo de plata», y luego un brazo de carne injertado por Miach, hijo de Dian Cécht, y recuperó el trono de manos de Bres.\n\nFuente: https://fr.wikipedia.org/wiki/Nuada",
+    "astuce": "Tyr pierde la mano en las fauces de Fenrir y Nuada el brazo en Mag Tured: dos dioses mancos."
+  },
+  {
+    "id": "e9cab951-d1f0-4e29-9976-94765d58b6b6",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de los devas, en los Vedas, abatió a la serpiente Vritra para liberar las aguas?",
+    "reponse": "Indra",
+    "choix": [
+      "Indra",
+      "Varuna",
+      "Agni",
+      "Vayu"
+    ],
+    "notesParChoix": {
+      "Varuna": "Dios védico del orden cósmico y de las aguas, distinto de Indra.",
+      "Agni": "Dios del fuego y de los sacrificios.",
+      "Vayu": "Dios védico del viento, no el vencedor de Vritra."
+    },
+    "explication": "Este combate, cantado en el Rig-veda, le vale el epíteto de Vritrahan, «matador de Vritra»; abate a la serpiente con el vajra, el rayo que Tvashtri forjó para él.\n\nFuente: https://fr.wikipedia.org/wiki/Indra",
+    "astuce": "En sánscrito, el arcoíris es «el arco de Indra»: el dios de la tormenta que libera las aguas."
+  },
+  {
+    "id": "db857fb4-7dbe-4713-be51-82388e147166",
+    "statut": "traduite",
+    "enonce": "¿Qué rey legendario de Tebas mató sin saberlo a su padre y se casó con su madre, un mito que retomó el psicoanálisis?",
+    "reponse": "Edipo",
+    "choix": [
+      "Edipo",
+      "Agamenón",
+      "Creonte",
+      "Layo"
+    ],
+    "notesParChoix": null,
+    "explication": "Abandonado al nacer por una profecía que anunciaba que mataría a su padre, Edipo acabó cumpliendo ese destino sin sospechar quiénes eran sus verdaderos padres; el psicoanálisis sacó de su historia el «complejo de Edipo».\n\nFuente: https://fr.wikipedia.org/wiki/%C5%92dipe",
+    "astuce": null
+  },
+  {
+    "id": "38925856-cfcf-49fd-baab-dc596b037d44",
+    "statut": "traduite",
+    "enonce": "¿Qué rey legendario se quitó la vida al ver las velas negras del barco de su hijo Teseo, que volvía de Creta?",
+    "reponse": "Egeo",
+    "choix": [
+      "Egeo",
+      "Minos",
+      "Príamo",
+      "Pélope"
+    ],
+    "notesParChoix": {
+      "Minos": "Rey de Creta, esposo de Pasífae, la madre del Minotauro: a él entregaba Atenas su tributo de jóvenes. No es el padre de Teseo.",
+      "Príamo": "Rey legendario de Troya durante la guerra de Troya, sin relación con Teseo.",
+      "Pélope": "Héroe fundador del linaje de los reyes de Micenas, sin relación con este episodio."
+    },
+    "explication": "Teseo había prometido izar velas blancas si vencía al Minotauro, pero olvidó su promesa. Al ver las velas negras, su padre Egeo, rey de Atenas, lo creyó muerto y se quitó la vida desesperado; según la tradición latina, de ahí viene el nombre del mar Egeo.\n\nFuente: https://fr.wikipedia.org/wiki/Égée_(mythologie)",
+    "astuce": "Minos reina en Creta, Príamo en Troya, Pélope nombra el Peloponeso: el padre de Teseo es Egeo."
+  },
+  {
+    "id": "627eb4c9-18ab-4729-8743-5addd54b4de1",
+    "statut": "traduite",
+    "enonce": "¿Qué serpiente o dragón marino nórdico, tan grande que rodea el mundo entero mordiéndose la cola, es el enemigo jurado del dios del trueno?",
+    "reponse": "Jörmungand",
+    "choix": [
+      "Jörmungand",
+      "Nidhogg",
+      "Fafnir",
+      "Ratatosk"
+    ],
+    "notesParChoix": {
+      "Nidhogg": "Dragón o serpiente que roe las raíces del árbol del mundo: vive bajo tierra, no en el océano que rodea las tierras.",
+      "Fafnir": "Enano convertido en dragón para guardar un tesoro maldito, muerto por el héroe Sigurd: nada que ver con Thor ni con el mar.",
+      "Ratatosk": "No es una serpiente: es la ardilla que corre por el árbol del mundo llevando palabras hirientes entre Nidhogg y el águila de la copa."
+    },
+    "explication": "Según la profecía del Ragnarök, Thor y Jörmungand están destinados a matarse mutuamente en la batalla final: la serpiente envenena a Thor, que la abate de un martillazo y da nueve pasos antes de morir. Odín había arrojado al mar a esta serpiente de Midgard, y allí creció hasta ceñir el mundo.\n\nFuente: https://fr.wikipedia.org/wiki/J%C3%B6rmungand",
+    "astuce": null
+  },
+  {
+    "id": "64a3e125-207e-417a-a656-24bd0bb9604d",
+    "statut": "traduite",
+    "enonce": "¿Qué cazadora griega, invencible en las carreras, solo fue derrotada cuando Hipómenes dejó caer por el camino tres manzanas de oro que le dio Afrodita?",
+    "reponse": "Atalanta",
+    "choix": [
+      "Atalanta",
+      "Camila",
+      "Cirene",
+      "Britomartis"
+    ],
+    "notesParChoix": {
+      "Camila": "Guerrera legendaria de los volscos en la Eneida de Virgilio.",
+      "Cirene": "Ninfa amada por Apolo, madre de Aristeo.",
+      "Britomartis": "Ninfa cretense asociada a Artemisa."
+    },
+    "explication": "Atalanta solo aceptaba por esposo a quien la venciera corriendo, y los vencidos morían. Hipómenes dejó caer por el camino tres manzanas de oro que le había dado Afrodita; ella se detuvo a recogerlas y perdió así la carrera.\n\nFuente: https://fr.wikipedia.org/wiki/Atalante",
+    "astuce": null
+  },
+  {
+    "id": "045b0c7e-54a8-41b4-a508-39ccfd8378a8",
+    "statut": "traduite",
+    "enonce": "¿Qué criatura de la mitología griega tiene cuerpo de león y cabeza de mujer y plantea enigmas a los viajeros?",
+    "reponse": "La Esfinge",
+    "choix": [
+      "La Esfinge",
+      "La Quimera",
+      "La Gorgona",
+      "El Minotauro"
+    ],
+    "notesParChoix": null,
+    "explication": "La Esfinge de Tebas planteaba a los viajeros un célebre enigma («¿Qué animal camina a cuatro patas por la mañana, a dos al mediodía y a tres por la tarde?») y devoraba a quien no lo resolvía; solo Edipo dio con la respuesta.\n\nFuente: https://fr.wikipedia.org/wiki/Sphinx_(cr%C3%A9ature)",
+    "astuce": null
+  },
+  {
+    "id": "068f51df-c18e-43ba-b84e-de94bc79df3d",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa hindú de la riqueza y la prosperidad suele representarse con cuatro brazos, sentada sobre un loto y rodeada de monedas de oro?",
+    "reponse": "Lakshmi",
+    "choix": [
+      "Lakshmi",
+      "Sarasvati",
+      "Kali",
+      "Durga"
+    ],
+    "notesParChoix": null,
+    "explication": "Se la venera especialmente durante el Diwali, la fiesta hindú de las luces, en la que se iluminan las casas para darle la bienvenida.\n\nFuente: https://fr.wikipedia.org/wiki/Lakshmi",
+    "astuce": null
+  },
+  {
+    "id": "f166c613-4e9f-4d68-ae42-e5e5e3127290",
+    "statut": "traduite",
+    "enonce": "¿Qué feroz diosa hindú, cuyo nombre evoca el tiempo, es representada bailando sobre el cuerpo de su esposo, con un collar de calaveras y la lengua fuera?",
+    "reponse": "Kali",
+    "choix": [
+      "Kali",
+      "Durga",
+      "Lakshmi",
+      "Sarasvati"
+    ],
+    "notesParChoix": {
+      "Durga": "Kali suele considerarse una emanación suya, pero la iconografía descrita no es la de Durga.",
+      "Lakshmi": "Diosa benévola, sin nada de esa iconografía macabra.",
+      "Sarasvati": "Diosa apacible, a la que nada muestra con calaveras."
+    },
+    "explication": "Su nombre viene del sánscrito kāla, el tiempo «que destruye todo». Según un relato, ebria de victoria, pisoteó sin verlo a su esposo, que había venido a detenerla, y al darse cuenta sacó la lengua avergonzada.\n\nFuente: https://fr.wikipedia.org/wiki/Kali",
+    "astuce": "Se dice que Jagger enseñó una imagen de Kali a su diseñador: de ahí la lengua de los Rolling Stones."
+  },
+  {
+    "id": "6e8804ca-36ea-4a79-8fcb-e5f71f7493b4",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa hindú, reencarnación de Sati y esposa de Shiva tras una larga ascesis para conquistarlo, es la madre de Ganesha?",
+    "reponse": "Parvati",
+    "choix": [
+      "Parvati",
+      "Saraswati",
+      "Lakshmi",
+      "Sita"
+    ],
+    "notesParChoix": {
+      "Saraswati": "Diosa del saber y las artes, esposa de Brahma según la tradición.",
+      "Lakshmi": "Diosa de la prosperidad, esposa de Vishnu.",
+      "Sita": "Esposa de Rama en el Ramayana, considerada un avatar de Lakshmi."
+    },
+    "explication": "Su nombre significa «mujer de la montaña»: es hija de Himavat, rey del Himalaya. Según el mito, concibió sola a Ganesha, a quien Shiva reconoció luego como hijo; Durga y Kali figuran entre sus otros nombres.\n\nFuente: https://fr.wikipedia.org/wiki/Parvati",
+    "astuce": "Brahma-Saraswati, Vishnu-Lakshmi, Rama-Sita, Shiva-Parvati: esta última pareja tiene a Ganesha."
+  },
+  {
+    "id": "df176284-5e27-4d59-9212-c726ab1479a8",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa romana, patrona de los artesanos, se celebraba cada año en las Quinquatrias?",
+    "reponse": "Minerva",
+    "choix": [
+      "Minerva",
+      "Juno",
+      "Ceres",
+      "Belona"
+    ],
+    "notesParChoix": null,
+    "explication": "Según Ovidio, artesanos, médicos y maestros la festejaban el 19 de marzo; ese día, los alumnos ofrecían a sus profesores un regalo llamado «minerval».\n\nFuente: https://fr.wikipedia.org/wiki/Minerve_(mythologie)",
+    "astuce": "Minerva es la Atenea de los romanos: la sabiduría, pero también el telar y el taller."
+  },
+  {
+    "id": "266bb240-478b-4897-b263-03c86baa7b44",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa vane del amor y la magia (seiðr), dueña del collar Brísingamen, acoge a la mitad de los guerreros caídos en combate en su morada, Fólkvangr?",
+    "reponse": "Freyja",
+    "choix": [
+      "Freyja",
+      "Frigg",
+      "Idunn",
+      "Sif"
+    ],
+    "notesParChoix": {
+      "Frigg": "Esposa de Odín, diosa del matrimonio y la maternidad.",
+      "Idunn": "Guardiana de las manzanas de la juventud.",
+      "Sif": "Esposa de Thor, conocida por su cabellera de oro."
+    },
+    "explication": "Freyja, hermana de Freyr, comparte con Odín los guerreros muertos en combate: la mitad va a su morada Fólkvangr y la otra al Valhalla. Su collar Brísingamen, forjado por enanos, es uno de sus atributos más célebres. Su nombre significa «la Señora» y está emparentado con el alemán Frau.\n\nFuente: https://fr.wikipedia.org/wiki/Freyja",
+    "astuce": "Frigg, la esposa de Odín, es de los Ases; la Vane del collar es Freyja."
+  },
+  {
+    "id": "2f0eae38-f66f-4b31-a889-9b37ad18a3d9",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa egipcia, personificación de la verdad y el orden cósmico, se representa con una pluma que se pesaba frente al corazón de los difuntos en el juicio del más allá?",
+    "reponse": "Maat",
+    "choix": [
+      "Maat",
+      "Isis",
+      "Neftis",
+      "Sejmet"
+    ],
+    "notesParChoix": {
+      "Isis": "Diosa de la magia y la maternidad, asociada al duelo por Osiris.",
+      "Neftis": "Diosa funeraria, hermana de Isis, que protege a los muertos sin encarnar el orden cósmico.",
+      "Sejmet": "Diosa guerrera, sin relación con el pesaje del corazón."
+    },
+    "explication": "Hija de Ra, Maat personificaba el orden, la verdad y el equilibrio cósmico frente al caos (isfet); en la psicostasia, su símbolo, una pluma de avestruz, se colocaba en el otro platillo de la balanza frente al corazón. Un corazón más pesado que la pluma lo devoraba Ammit; uno tan ligero como ella abría el más allá.\n\nFuente: https://fr.wikipedia.org/wiki/Maât",
+    "astuce": "Isis protege, Sejmet destruye, Maat mide: la balanza del más allá es ella."
+  },
+  {
+    "id": "6f59d0c8-1a67-4a19-aaf6-e76b3fd122ac",
+    "statut": "traduite",
+    "enonce": "¿Qué diosa egipcia, hermana de Isis, está asociada al duelo y a la protección de los muertos?",
+    "reponse": "Neftis",
+    "choix": [
+      "Neftis",
+      "Hathor",
+      "Sejmet",
+      "Bastet"
+    ],
+    "notesParChoix": {
+      "Hathor": "Diosa del amor, la belleza y la música, hija de Ra: no es hermana de Isis.",
+      "Sejmet": "Diosa guerrera con cabeza de leona, hija de Ra, que encarna la fuerza destructora del Sol.",
+      "Bastet": "Diosa con figura de gata, protectora del hogar y de las embarazadas, hija de Ra y no hermana de Isis."
+    },
+    "explication": "Tradicionalmente acompaña a Isis en los ritos funerarios, sobre todo al recomponer el cuerpo de Osiris, despedazado por Seth.\n\nFuente: https://fr.wikipedia.org/wiki/Nephtys",
+    "astuce": "Hathor el amor, Sejmet la guerra, Bastet los gatos, Neftis el duelo."
+  },
+  {
+    "id": "62b1e83b-61a3-4c0d-830e-8a48b9bd6cbc",
+    "statut": "traduite",
+    "enonce": "¿Qué guerrera legendaria, reina de las amazonas, habría combatido junto a los troyanos y murió a manos de Aquiles, que se habría enamorado de ella en el momento de matarla?",
+    "reponse": "Pentesilea",
+    "choix": [
+      "Pentesilea",
+      "Hipólita",
+      "Antíope",
+      "Camila"
+    ],
+    "notesParChoix": {
+      "Hipólita": "Reina de las amazonas cuyo cinturón debe traer Heracles (noveno trabajo); según varios autores, Pentesilea la mató por accidente cazando.",
+      "Antíope": "Amazona, hermana de Hipólita, esposa de Teseo y madre de su hijo Hipólito: no combatió en Troya.",
+      "Camila": "Guerrera volsca de la Eneida: lucha contra los troyanos de Eneas, en Italia, y Virgilio la compara justamente con Pentesilea."
+    },
+    "explication": "Este mito, narrado en textos posteriores a la Ilíada, muestra el remordimiento de Aquiles, abrumado al descubrir la belleza de la reina amazona que acababa de matar en combate. Pentesilea había acudido a socorrer Troya tras la muerte de Héctor.\n\nFuente: https://fr.wikipedia.org/wiki/Penth%C3%A9sil%C3%A9e",
+    "astuce": "Heracles se llevó el cinturón de Hipólita, Teseo raptó a Antíope; Aquiles mató a Pentesilea."
+  },
+  {
+    "id": "c49136d4-51d6-4211-8c3e-3890bac8740f",
+    "statut": "traduite",
+    "enonce": "¿Qué heroína de la epopeya hindú, raptada y luego liberada, tuvo que pasar una prueba del fuego (Agni Pariksha) para demostrar su fidelidad a su esposo?",
+    "reponse": "Sita",
+    "choix": [
+      "Sita",
+      "Draupadi",
+      "Radha",
+      "Savitri"
+    ],
+    "notesParChoix": {
+      "Draupadi": "Esposa común de los cinco hermanos Pandava en el Mahabharata.",
+      "Radha": "Compañera de juventud de Krishna, figura de la devoción amorosa.",
+      "Savitri": "Heroína conocida por salvar de la muerte a su esposo Satyavan con su astucia."
+    },
+    "explication": "Se arroja al fuego y sale ilesa, prueba de su pureza. Su nombre significa «surco»: según una leyenda, el rey Janaka la encontró mientras araba la tierra.\n\nFuente: https://fr.wikipedia.org/wiki/S%C4%ABt%C4%81",
+    "astuce": "Ravana rapta a Sita y Rama la libera: es el Ramayana; Draupadi es del Mahabharata."
+  },
+  {
+    "id": "de17483e-305f-4402-aa3d-eb12acf1fbf2",
+    "statut": "traduite",
+    "enonce": "¿Qué hechicera de la mitología griega, experta en venenos, convirtió en cerdos a los compañeros de Ulises?",
+    "reponse": "Circe",
+    "choix": [
+      "Circe",
+      "Medea",
+      "Hécate",
+      "Calipso"
+    ],
+    "notesParChoix": null,
+    "explication": "Ulises, protegido por una planta mágica que le dio el dios Hermes, resistió la transformación y obligó a Circe a devolver la forma humana a sus compañeros; después pasó un año en su isla antes de volver al mar.\n\nFuente: https://fr.wikipedia.org/wiki/Circ%C3%A9",
+    "astuce": "Medea sigue a Jasón y Calipso retiene a Ulises; Circe convierte a sus marinos en cerdos."
+  },
+  {
+    "id": "83ec51ff-817c-4a68-a76d-afb6ebe45985",
+    "statut": "traduite",
+    "enonce": "¿Qué reina de Tebas, por jactarse de tener más hijos que la diosa Leto, vio morir a sus hijos a manos de los gemelos de la diosa y acabó convertida en una roca que llora?",
+    "reponse": "Níobe",
+    "choix": [
+      "Níobe",
+      "Antíope",
+      "Alcmena",
+      "Ino"
+    ],
+    "notesParChoix": {
+      "Antíope": "Nombre de una reina amazona y de una princesa de Beocia, madre de Anfión, el esposo de Níobe.",
+      "Alcmena": "Madre de Heracles, seducida por Zeus.",
+      "Ino": "Tía y nodriza de Dioniso."
+    },
+    "explication": "Orgullosa de sus numerosos hijos (los Nióbidas) frente a Leto, madre solo de Apolo y Artemisa, Níobe vio a su familia exterminada por estos dos dioses vengadores y luego fue convertida en roca en el monte Sípilo.\n\nFuente: https://fr.wikipedia.org/wiki/Niobé_(fille_de_Tantale)",
+    "astuce": null
+  },
+  {
+    "id": "80fea4fd-8e5d-4629-9033-d93075a324fb",
+    "statut": "traduite",
+    "enonce": "¿Qué legendaria reina de Connacht desató la guerra del Táin Bó Cúailnge al intentar apoderarse del Toro Pardo de Cooley, pues no admitía que su esposo tuviera más riquezas que ella?",
+    "reponse": "Medb",
+    "choix": [
+      "Medb",
+      "Deirdre",
+      "Macha",
+      "Étaín"
+    ],
+    "notesParChoix": {
+      "Deirdre": "Heroína trágica del ciclo del Ulster, origen de una funesta huida de amor, no de esta guerra.",
+      "Macha": "Figura asociada a los caballos y a una maldición sobre los guerreros del Ulster.",
+      "Étaín": "Heroína de un mito de amor y reencarnación, sin relación con esta incursión."
+    },
+    "explication": "Para igualar la riqueza de su esposo Ailill, la reina Medb de Connacht codició el Toro Pardo de Cooley y levantó un ejército para hacerse con él, desatando la guerra del Táin Bó Cúailnge, en la que Cú Chulainn defendió solo el Ulster.\n\nFuente: https://fr.wikipedia.org/wiki/Medb",
+    "astuce": "MEDB, de la misma raíz que «mead», hidromiel en inglés: su nombre sería «la que embriaga»."
+  },
+  {
+    "id": "2296e53c-9e85-4b9b-be27-4040a862e9f5",
+    "statut": "traduite",
+    "enonce": "¿Qué enanos herreros forjaron el martillo del dios del trueno, el anillo Draupnir y el jabalí Gullinbursti, en una apuesta en la que Loki se jugó la cabeza?",
+    "reponse": "Brokk y Eitri",
+    "choix": [
+      "Brokk y Eitri",
+      "Fjalar y Galar",
+      "Durin y Dvalin",
+      "Fafnir y Regin"
+    ],
+    "notesParChoix": {
+      "Fjalar y Galar": "Enanos que mataron al sabio Kvasir para fabricar el hidromiel de la poesía.",
+      "Durin y Dvalin": "Enanos citados en la Völuspá y en las listas de nombres de la Edda; no son los herreros de la apuesta.",
+      "Fafnir y Regin": "Hermanos, uno convertido en dragón y otro herrero, ligados a la leyenda de Sigurd."
+    },
+    "explication": "Retados por Loki a superar a los hijos de Ivaldi, los hermanos Brokk y Eitri, a quien otros manuscritos llaman Sindri, forjaron Gullinbursti, Draupnir y Mjölnir. Loki, convertido en mosca, solo consiguió acortar el mango del martillo; perdió, pero salvó la cabeza alegando que no había apostado el cuello, y Brokk le cosió los labios.\n\nFuente: https://fr.wikipedia.org/wiki/Mjöllnir",
+    "astuce": "Fjalar y Galar hacen hidromiel, Fafnir guarda el oro; el martillo es de Brokk y Eitri."
+  },
+  {
+    "id": "72dd6c43-e19b-4fda-bf4b-b9e4e02fbf9b",
+    "statut": "traduite",
+    "enonce": "Según la leyenda irlandesa, ¿cuántos hijos del dios Lir fueron convertidos en cisnes durante novecientos años por su celosa madrastra Aoife?",
+    "reponse": "Cuatro",
+    "choix": [
+      "Cuatro",
+      "Tres",
+      "Cinco",
+      "Siete"
+    ],
+    "notesParChoix": {
+      "Tres": "Es el número de periodos de trescientos años de su exilio, no el de los hijos, que son cuatro.",
+      "Cinco": "Uno de más: Aoibh solo dio a Lir cuatro hijos, una niña y tres niños.",
+      "Siete": "La leyenda solo cuenta cuatro: Fionnuala, Aodh y los gemelos Fiachra y Conn."
+    },
+    "explication": "Aoibh había dado a Lir cuatro hijos: Fionnuala y sus hermanos Aodh, Fiachra y Conn, gemelos estos dos últimos. Convertidos en cisnes, pasan trescientos años en el lago Derravaragh, trescientos en el estrecho de Moyle y trescientos en la bahía de Erris.\n\nFuente: https://fr.wikipedia.org/wiki/Oidheadh_Chloinne_Lir",
+    "astuce": null
+  },
+  {
+    "id": "ee2ca0b2-ab8c-4020-8abc-f659cc6fa9ea",
+    "statut": "traduite",
+    "enonce": "Tras la guerra entre Ases y Vanes, ¿qué dios ase fue enviado como rehén a los Vanes, que lo juzgaron incapaz sin los consejos de Mimir y decapitaron a este último?",
+    "reponse": "Hœnir",
+    "choix": [
+      "Hœnir",
+      "Tyr",
+      "Vidar",
+      "Bragi"
+    ],
+    "notesParChoix": {
+      "Tyr": "También es un ase, pero no figura en el intercambio de rehenes que selló la paz con los Vanes.",
+      "Vidar": "Dios del silencio, vengador de Odín en el Ragnarök.",
+      "Bragi": "Dios de la poesía y la elocuencia."
+    },
+    "explication": "Para sellar la paz entre Ases y Vanes, Hœnir y Mimir fueron enviados a los Vanes a cambio de Njord y su hijo Freyr; al ver que Hœnir era mediocre sin los consejos de Mimir, los Vanes decapitaron a este y enviaron su cabeza a Odín, que la conservó para pedirle consejo.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_entre_les_Ases_et_les_Vanes",
+    "astuce": "Sin Mimir, Hœnir siempre respondía «que decidan otros»: los Vanes se hartaron."
+  },
+  {
+    "id": "71670ae2-50ee-4533-b73c-55a16b2f0fae",
+    "statut": "traduite",
+    "enonce": "Afirmar que una primera acción llevará inevitablemente, por una cadena de sucesos no demostrada, a una consecuencia extrema es una falacia llamada:",
+    "reponse": "La pendiente resbaladiza",
+    "choix": [
+      "La pendiente resbaladiza",
+      "El falso dilema",
+      "El hombre de paja",
+      "El post hoc ergo propter hoc"
+    ],
+    "notesParChoix": {
+      "El falso dilema": "Reduce la elección a dos opciones cuando hay más.",
+      "El hombre de paja": "Deforma la tesis contraria para refutarla más fácilmente.",
+      "El post hoc ergo propter hoc": "«Después de esto, luego por esto»: toma una simple sucesión en el tiempo por una causa."
+    },
+    "explication": "También se la llama pendiente fatal o «el dedo en el engranaje», y el dicho «Quien roba un huevo roba un buey» también puede describirla.\n\nFuente: https://fr.wikipedia.org/wiki/Pente_savonneuse",
+    "astuce": null
+  },
+  {
+    "id": "0f824423-e976-486c-a8ed-e17c20956a5d",
+    "statut": "traduite",
+    "enonce": "Atacar a la persona que plantea un argumento (su reputación, su carácter...) en vez del argumento mismo es una falacia que se suele llamar:",
+    "reponse": "El ad hominem",
+    "choix": [
+      "El ad hominem",
+      "La apelación a la autoridad",
+      "El hombre de paja",
+      "La petición de principio"
+    ],
+    "notesParChoix": null,
+    "explication": "Aunque la persona tenga un defecto real, eso no hace falso su argumento: deducir lo uno de lo otro es un razonamiento engañoso. En sentido estricto, heredado de Schopenhauer, el argumento ad hominem vuelve contra el adversario sus propias palabras o actos; el ataque a la persona en sí se llama entonces ad personam.\n\nFuente: https://fr.wikipedia.org/wiki/Argumentum_ad_hominem",
+    "astuce": "Ad hominem, en latín «al hombre»: se apunta a quien habla, no a su argumento."
+  },
+  {
+    "id": "b2bef7e3-edee-4786-918a-1210c332eed5",
+    "statut": "traduite",
+    "enonce": "¿Con qué matemático y filósofo colabora Bertrand Russell durante casi diez años para escribir los Principia Mathematica, una empresa que pretendía fundar las matemáticas en la lógica pura?",
+    "reponse": "Alfred North Whitehead",
+    "choix": [
+      "Alfred North Whitehead",
+      "Gottlob Frege",
+      "George Edward Moore",
+      "Ludwig Wittgenstein"
+    ],
+    "notesParChoix": null,
+    "explication": "Como Cambridge University Press preveía perder 600 libras, Russell y Whitehead tuvieron que poner 50 libras cada uno de su bolsillo para ver publicados los tres volúmenes, entre 1910 y 1913.\n\nFuente: https://fr.wikipedia.org/wiki/Principia_Mathematica",
+    "astuce": "Russell escribió a Frege por su paradoja, pero hizo los Principia con su antiguo maestro Whitehead."
+  },
+  {
+    "id": "5b01fdc6-245d-4abc-8b5a-62f61ed2f95c",
+    "statut": "traduite",
+    "enonce": "En Anaximandro, ¿cómo se llama el principio primero (arjé) de todas las cosas, concebido como una realidad ilimitada e indeterminada, distinta de los cuatro elementos?",
+    "reponse": "El ápeiron",
+    "choix": [
+      "El ápeiron",
+      "El logos",
+      "El átomo",
+      "El nous"
+    ],
+    "notesParChoix": {
+      "El logos": "Noción central de Heráclito de Éfeso: la razón universal, común a todos, que rige el devenir. No es el principio de Anaximandro.",
+      "El átomo": "Principio de los atomistas Leucipo y Demócrito, más de un siglo posterior a Anaximandro: cuerpos indivisibles que se mueven en el vacío, no una realidad única e indeterminada.",
+      "El nous": "El Intelecto de Anaxágoras, que ordena y pone en movimiento la mezcla original; de él sacó Anaxágoras su apodo."
+    },
+    "explication": "Anaximandro de Mileto llama ápeiron («lo ilimitado», «lo indefinido») al principio originario del que nacen todas las cosas y al que regresan, una realidad que no es agua, ni aire, ni fuego, ni tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Anaximandre",
+    "astuce": "Á-PEIRON: «a» privativa y peras, «límite»: lo ilimitado."
+  },
+  {
+    "id": "aa649df0-e872-4d30-92c9-8655bd00694f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el estado del debate público en el que la verdad pasa a ser un valor secundario, subordinado al deseo, a la imagen de sí o a la pertenencia a un grupo?",
+    "reponse": "La posverdad",
+    "choix": [
+      "La posverdad",
+      "El relativismo",
+      "El escepticismo",
+      "El nihilismo"
+    ],
+    "notesParChoix": {
+      "El relativismo": "Tesis filosófica según la cual la verdad depende del punto de vista o la cultura: una doctrina, no un estado del debate público.",
+      "El escepticismo": "Actitud de duda ante lo que se tiene por verdadero: valora tanto la verdad que duda de ella, no se desentiende.",
+      "El nihilismo": "Negación de todo valor y sentido, mucho más allá del lugar de los hechos en el debate público."
+    },
+    "explication": "La filósofa Myriam Revault d'Allonnes ve en ella no tanto un reino de la mentira como la época de una distinción que se ha vuelto secundaria entre lo verdadero y lo falso («La Faiblesse du vrai», 2018). El diccionario de Oxford eligió «post-truth» palabra del año 2016.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%88re_post-v%C3%A9rit%C3%A9",
+    "astuce": "POS, «después»: en la POSverdad, la verdad queda para después de todo lo demás."
+  },
+  {
+    "id": "d745d06f-87e6-4c29-91a3-19496fad370d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la falacia que consiste en deformar o caricaturizar el argumento del adversario para atacarlo más fácilmente, en vez de responder al argumento real?",
+    "reponse": "El hombre de paja",
+    "choix": [
+      "El hombre de paja",
+      "El ad hominem",
+      "El falso dilema",
+      "La pendiente resbaladiza"
+    ],
+    "notesParChoix": null,
+    "explication": "También se le llama «espantapájaros». Su inverso, el argumento del «hombre de acero», busca en cambio la mejor versión de la tesis contraria antes de discutirla.\n\nFuente: https://fr.wikipedia.org/wiki/Épouvantail_(rhétorique)",
+    "astuce": "Un hombre de PAJA cae de un soplo: se derriba un muñeco, no al adversario."
+  },
+  {
+    "id": "c536d3d3-bc7e-4288-9ed7-7b33b06fa682",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en filosofía política, la idea de que las personas aceptan limitar ciertas libertades a cambio de la protección y el orden que garantiza una autoridad común?",
+    "reponse": "El contrato social",
+    "choix": [
+      "El contrato social",
+      "El estado de naturaleza",
+      "La voluntad general",
+      "El pacto federativo"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta noción, teorizada sobre todo por Hobbes, Locke y Rousseau, es la base filosófica de la legitimidad de la autoridad política.\n\nFuente: https://fr.wikipedia.org/wiki/Contrat_social",
+    "astuce": null
+  },
+  {
+    "id": "56f72f80-ff02-4581-b389-490203096231",
+    "statut": "traduite",
+    "enonce": "Dar por cierta una afirmación solo porque la apoya alguien experto de prestigio o una personalidad destacada, sin examinar las pruebas, es:",
+    "reponse": "Una apelación a la autoridad",
+    "choix": [
+      "Una apelación a la autoridad",
+      "Un ad hominem",
+      "Un sesgo de confirmación",
+      "Una petición de principio"
+    ],
+    "notesParChoix": {
+      "Un ad hominem": "Atacar a quien habla en vez de sus argumentos, para rechazar lo que dice.",
+      "Un sesgo de confirmación": "Tendencia a retener sobre todo la información que confirma lo que ya se cree.",
+      "Una petición de principio": "Razonamiento circular que da por sentado lo que pretende demostrar."
+    },
+    "explication": "También se le llama argumento de autoridad (ad verecundiam). Una autoridad puede equivocarse o hablar fuera de su campo: su estatus no sustituye a una prueba.\n\nFuente: https://fr.wikipedia.org/wiki/Argument_d%27autorit%C3%A9",
+    "astuce": "El ad hominem rechaza una idea por quién la dice; la apelación a la autoridad la acepta por eso."
+  },
+  {
+    "id": "f5a26e89-19cb-4a02-82b9-eb550198c861",
+    "statut": "traduite",
+    "enonce": "Considerado el fundador del escepticismo antiguo, ¿qué filósofo griego enseñaba que, guardándose de toda opinión, se alcanza la tranquilidad del alma?",
+    "reponse": "Pirrón de Elis",
+    "choix": [
+      "Pirrón de Elis",
+      "Sexto Empírico",
+      "Arcesilao de Pitane",
+      "Timón de Fliunte"
+    ],
+    "notesParChoix": {
+      "Sexto Empírico": "Escéptico muy posterior, de los siglos II-III de nuestra era.",
+      "Arcesilao de Pitane": "También escéptico, pero nacido hacia 315 a. C., medio siglo después de Pirrón.",
+      "Timón de Fliunte": "Discípulo de Pirrón: transmite su pensamiento, no lo funda."
+    },
+    "explication": "Pirrón no escribió nada: lo conocemos por su discípulo Timón y por los escépticos tardíos. Diógenes Laercio cuenta que, en plena tormenta en el mar, permaneció tranquilo y señaló a sus compañeros un cerdo que comía a bordo: quien es sabio, decía, debe tener esa misma calma.\n\nFuente: https://fr.wikipedia.org/wiki/Pyrrhon_d'Élis",
+    "astuce": "El escepticismo total lleva su nombre: el PIRRONISMO, doctrina de PIRRÓN y sus discípulos."
+  },
+  {
+    "id": "31f5e61c-a057-4ce8-b776-d9b274e795e7",
+    "statut": "traduite",
+    "enonce": "En Así habló Zaratustra, ¿qué pensamiento, que Nietzsche presenta como el más vertiginoso que concibió, invita a vivir cada instante como si tuviera que repetirse idéntico para siempre?",
+    "reponse": "El eterno retorno",
+    "choix": [
+      "El eterno retorno",
+      "La voluntad de poder",
+      "La transvaloración de los valores",
+      "El nihilismo activo"
+    ],
+    "notesParChoix": {
+      "La voluntad de poder": "Otro concepto clave de Zaratustra («De la superación de sí mismo»): el impulso de todo ser vivo a aumentar su poder, no el retorno de lo mismo.",
+      "La transvaloración de los valores": "La inversión de los valores heredados, sobre todo cristianos, que Nietzsche quiere enderezar: nada que ver con una vida que se repite.",
+      "El nihilismo activo": "El nihilismo de los fuertes, que abandona los valores superados para inventar otros nuevos; se opone al nihilismo pasivo."
+    },
+    "explication": "El eterno retorno, expuesto por Zaratustra, es una prueba existencial que obliga a preguntarse si amas tanto tu vida como para querer revivirla eternamente igual: una prueba de la adhesión total a la existencia.\n\nFuente: https://fr.wikipedia.org/wiki/Éternel_retour_(concept_nietzschéen)",
+    "astuce": null
+  },
+  {
+    "id": "125ac3fa-3363-4c37-8790-3b422d2173e7",
+    "statut": "traduite",
+    "enonce": "En Temor y temblor (1843), publicada con el seudónimo Johannes de Silentio, ¿a qué figura bíblica erige Kierkegaard en «caballero de la fe», dispuesto a suspender la ética universal por obedecer paradójicamente a Dios?",
+    "reponse": "Abraham",
+    "choix": [
+      "Abraham",
+      "Moisés",
+      "Job",
+      "Jacob"
+    ],
+    "notesParChoix": null,
+    "explication": "Kierkegaard toma a Abraham, dispuesto a sacrificar a Isaac creyendo «en virtud del absurdo» que lo conservará, como figura del caballero de la fe, que realiza una «suspensión teleológica de lo ético»: un tema que anticipa el acento existencialista en la elección individual más allá de las reglas morales universales.\n\nFuente: https://fr.wikipedia.org/wiki/Crainte_et_Tremblement",
+    "astuce": "El caballero de la fe es el «padre de la fe», como lo llama san Pablo: Abraham."
+  },
+  {
+    "id": "622f4371-f386-4e4d-99ea-ea59d11675a3",
+    "statut": "traduite",
+    "enonce": "En Del espíritu de las leyes (1748), ¿qué teoría sostiene que el calor o el frío de un país moldean el carácter de sus habitantes y el régimen que les conviene, con los países cálidos inclinados al despotismo?",
+    "reponse": "La teoría de los climas",
+    "choix": [
+      "La teoría de los climas",
+      "La separación de poderes",
+      "La teoría de las costumbres nacionales",
+      "El relativismo político"
+    ],
+    "notesParChoix": {
+      "La separación de poderes": "Otra gran tesis de Del espíritu de las leyes (libro XI): distinguir legislativo, ejecutivo y judicial, sin relación con el clima.",
+      "La teoría de las costumbres nacionales": "No es un nombre consagrado: Montesquieu habla más bien del «espíritu general» de una nación (libro XIX), donde el clima es una causa entre otras.",
+      "El relativismo político": "Montesquieu admite que las leyes varían según los pueblos, pero ese término designa una postura filosófica general, no esta teoría del clima."
+    },
+    "explication": "Montesquieu dedica buena parte de Del espíritu de las leyes a la teoría de los climas, heredada de Hipócrates, según la cual las condiciones climáticas moldearían el temperamento de los pueblos y, por tanto, el régimen adecuado a cada uno.\n\nFuente: https://fr.wikipedia.org/wiki/Théorie_des_climats",
+    "astuce": "Klima, en griego, es la inclinación del sol: de ella vienen el calor y el frío, el clima."
+  },
+  {
+    "id": "e0e9b9b4-db33-4b17-b942-9bd95e5fb407",
+    "statut": "traduite",
+    "enonce": "En La genealogía de la moral (1887), ¿qué sentimiento identifica Nietzsche como origen de la «moral de los esclavos», que dice «no» a todo lo exterior antes siquiera de afirmarse a sí misma?",
+    "reponse": "El resentimiento",
+    "choix": [
+      "El resentimiento",
+      "La compasión",
+      "El orgullo aristocrático",
+      "La mala conciencia"
+    ],
+    "notesParChoix": null,
+    "explication": "Nietzsche muestra que la moral de los esclavos, a diferencia de la aristocrática, que nace de una afirmación triunfal de sí, necesita el resentimiento contra un mundo exterior y opuesto para engendrar sus propios valores.\n\nFuente: https://fr.wikipedia.org/wiki/Généalogie_de_la_morale",
+    "astuce": "Nietzsche escribe la palabra en francés en su texto alemán: RESSENTIMENT."
+  },
+  {
+    "id": "e5ca63eb-becd-437f-9c80-c0dda4cda70c",
+    "statut": "traduite",
+    "enonce": "En El nacimiento de la tragedia (1872), publicado con solo 27 años, ¿qué dos principios estéticos opuestos señala Nietzsche como origen de la tragedia griega, antes de que el racionalismo socrático precipitara su declive?",
+    "reponse": "Lo apolíneo y lo dionisíaco",
+    "choix": [
+      "Lo apolíneo y lo dionisíaco",
+      "Lo sublime y lo bello",
+      "Lo trágico y lo cómico",
+      "Lo finito y lo infinito"
+    ],
+    "notesParChoix": null,
+    "explication": "Nietzsche explica el nacimiento de la tragedia ática por la fusión de dos impulsos: lo apolíneo, principio de medida y forma, y lo dionisíaco, principio de embriaguez y desmesura; su declive lo provoca, según él, el «socratismo».\n\nFuente: https://fr.wikipedia.org/wiki/La_Naissance_de_la_tragédie",
+    "astuce": "La tragedia se representaba en las fiestas de DIONISO: lo DIONISÍACO frente a lo apolíneo."
+  },
+  {
+    "id": "2cd29c9e-a029-46be-9ab3-69756a479b75",
+    "statut": "traduite",
+    "enonce": "En El mundo como voluntad y representación (1818), ¿cómo califica Schopenhauer la voluntad, principio metafísico único que actúa detrás de todos los fenómenos?",
+    "reponse": "Una voluntad de vivir ciega y sin meta",
+    "choix": [
+      "Una voluntad de vivir ciega y sin meta",
+      "Una razón universal en marcha hacia la libertad",
+      "Una mónada dotada de percepción",
+      "Un espíritu absoluto que se realiza en la historia"
+    ],
+    "notesParChoix": {
+      "Una razón universal en marcha hacia la libertad": "Es Hegel, para quien la Razón, que es libertad, gobierna la historia. Schopenhauer, que lo tildaba de charlatán, solo ve una voluntad ciega.",
+      "Una mónada dotada de percepción": "Es Leibniz: en la Monadología (1714), las mónadas, sustancias simples, están dotadas de percepción y apetición.",
+      "Un espíritu absoluto que se realiza en la historia": "De nuevo Hegel: la historia como realización del Espíritu. La voluntad de Schopenhauer, en cambio, está fuera del tiempo y no va a ninguna parte."
+    },
+    "explication": "Para Schopenhauer, la voluntad como cosa en sí es una voluntad de vivir ciega y sin meta: inconsciente, fuera del espacio y del tiempo, fuente del egoísmo y del sufrimiento.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Monde_comme_volonté_et_comme_représentation",
+    "astuce": "Contra Hegel: no hay espíritu que sepa adónde va, sino una voluntad que quiere a ciegas."
+  },
+  {
+    "id": "9714ce19-546e-4e69-bdb5-5cf2168aaefa",
+    "statut": "traduite",
+    "enonce": "En Mil mesetas (1980), ¿qué imagen botánica oponen Deleuze y Guattari al modelo arbóreo del pensamiento occidental (tronco y ramas jerarquizadas) para describir multiplicidades sin centro ni jerarquía?",
+    "reponse": "El rizoma",
+    "choix": [
+      "El rizoma",
+      "La micorriza",
+      "El liquen",
+      "La liana"
+    ],
+    "notesParChoix": {
+      "La micorriza": "Asociación simbiótica entre hongos y raíces de plantas: un término botánico real, pero no la imagen de Mil mesetas.",
+      "El liquen": "Organismo nacido de la simbiosis de un hongo y células con clorofila, ausente del vocabulario de Deleuze y Guattari.",
+      "La liana": "Planta trepadora que se apoya en otras para subir hacia la luz; no es el modelo de Mil mesetas."
+    },
+    "explication": "En botánica, el rizoma es un tallo subterráneo, como el del jengibre; para Deleuze y Guattari, cualquier punto de un rizoma puede conectarse con cualquier otro, y debe serlo. Enumeran sus principios ya en la introducción de Mil mesetas.\n\nFuente: https://fr.wikipedia.org/wiki/Rhizome_(philosophie)",
+    "astuce": "Frente al árbol erguido, el RIZOma crece en hoRIZOntal."
+  }
+]

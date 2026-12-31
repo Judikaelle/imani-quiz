@@ -1,0 +1,785 @@
+[
+  {
+    "id": "24be0f37-60dd-44ae-a82b-8e048e2525f7",
+    "statut": "traduite",
+    "enonce": "En Teoría de la justicia (1971), ¿qué dispositivo hipotético imagina John Rawls para garantizar la equidad de los principios de justicia, haciendo que las personas ignoren su posición social, sus talentos y sus gustos?",
+    "reponse": "El velo de la ignorancia",
+    "choix": [
+      "El velo de la ignorancia",
+      "El contrato originario",
+      "La lotería natural",
+      "El equilibrio reflexivo"
+    ],
+    "notesParChoix": {
+      "El contrato originario": "Idea de Kant: un contrato nunca celebrado, simple idea de la razón que obliga a legislar como si todo el pueblo hubiera podido quererlo. Nada oculta a nadie su posición.",
+      "La lotería natural": "Noción del propio Rawls, pero designa el reparto arbitrario de talentos al nacer, que sus principios quieren corregir, no el dispositivo que lo oculta.",
+      "El equilibrio reflexivo": "Método del propio Rawls: ajustar principios y juicios ponderados hasta que concuerden. No es un dispositivo de ignorancia."
+    },
+    "explication": "Rawls concibe en su Teoría de la justicia (1971) la «posición original», en la que las personas eligen los principios de justicia tras un velo de ignorancia que les oculta su identidad, sus talentos y su posición social, garantizando así la equidad de la elección.\n\nFuente: https://fr.wikipedia.org/wiki/Voile_d'ignorance",
+    "astuce": "La Justicia lleva los ojos vendados; Rawls, por su parte, tiende un velo de ignorancia."
+  },
+  {
+    "id": "b09aeacc-2565-42d6-919d-997075a4f59a",
+    "statut": "traduite",
+    "enonce": "En la Ética a Nicómaco, Aristóteles define la virtud moral como una disposición a elegir un «justo medio» entre dos excesos. ¿Cómo se llama este concepto central de su ética?",
+    "reponse": "La mesótes",
+    "choix": [
+      "La mesótes",
+      "La eudaimonía",
+      "La phrónesis",
+      "La akrasía"
+    ],
+    "notesParChoix": {
+      "La eudaimonía": "Es la felicidad, la vida lograda, el fin al que apunta toda la ética de Aristóteles, no el justo medio.",
+      "La phrónesis": "Es la prudencia o sabiduría práctica: la virtud intelectual que permite discernir el justo medio, no el justo medio mismo.",
+      "La akrasía": "Es la incontinencia o debilidad de la voluntad: un estado menos censurable que el vicio, pero no una virtud."
+    },
+    "explication": "La mesótes (μεσότης, que las traducciones vierten como «término medio» o «justo medio») designa en Aristóteles la posición intermedia entre un vicio por exceso y otro por defecto: la valentía, por ejemplo, está entre la temeridad y la cobardía.\n\nFuente: https://fr.wikipedia.org/wiki/Éthique_à_Nicomaque",
+    "astuce": "MESOtes viene de mesos, «en medio», como MESOpotamia, la tierra entre ríos."
+  },
+  {
+    "id": "57c9afee-d713-4dc6-a26e-c3e29884c4b9",
+    "statut": "traduite",
+    "enonce": "En la Ética, ¿cómo llama Spinoza al esfuerzo por el que cada cosa tiende a perseverar en su ser, noción central de su teoría de los afectos?",
+    "reponse": "El conatus",
+    "choix": [
+      "El conatus",
+      "La sustancia",
+      "La intuición",
+      "La beatitud"
+    ],
+    "notesParChoix": {
+      "La sustancia": "En Spinoza, la sustancia única, «Dios o la Naturaleza», no el esfuerzo propio de cada cosa.",
+      "La intuición": "La «ciencia intuitiva», tercer género de conocimiento según Spinoza: una forma de conocer, no un esfuerzo por perseverar.",
+      "La beatitud": "La felicidad suprema, nacida del amor intelectual de Dios, a la que conduce el final de la Ética."
+    },
+    "explication": "Spinoza define en la Ética (parte III, proposiciones 6 y 7) el conatus como el esfuerzo por el que toda cosa tiende a perseverar en su ser, principio del que deduce el conjunto de los afectos humanos.\n\nFuente: https://fr.wikipedia.org/wiki/Conatus",
+    "astuce": "CONATUS viene del latín conari, «esforzarse»: el esfuerzo por perseverar en su ser."
+  },
+  {
+    "id": "24ba9e58-97ad-4284-9f0f-15fceb1dd6b7",
+    "statut": "traduite",
+    "enonce": "En la Doctrina de la ciencia (Wissenschaftslehre, 1794), ¿qué filósofo sitúa el «Yo absoluto» como principio primero e incondicionado, que se pone a sí mismo en un acto de libertad?",
+    "reponse": "Johann Gottlieb Fichte",
+    "choix": [
+      "Johann Gottlieb Fichte",
+      "Friedrich Schelling",
+      "Georg Wilhelm Friedrich Hegel",
+      "Immanuel Kant"
+    ],
+    "notesParChoix": null,
+    "explication": "Fichte desarrolla en su Wissenschaftslehre (1794) la idea de que el Yo absoluto se pone a sí mismo en un acto de libertad incondicionada, principio fundador del primer sistema del idealismo alemán poskantiano.\n\nFuente: https://fr.wikipedia.org/wiki/Moi_absolu_de_Fichte",
+    "astuce": "FICHte: como una FICHa que se coloca sola en el tablero, su Yo absoluto se pone a sí mismo."
+  },
+  {
+    "id": "31e90bcf-8002-4011-b62f-816471415305",
+    "statut": "traduite",
+    "enonce": "En la Fenomenología del espíritu (1807) de Hegel, ¿qué episodio muestra que quien domina, al no trabajar, acaba dependiendo de quien le sirve, que es quien accede a la libertad al transformar el mundo?",
+    "reponse": "La dialéctica del amo y el esclavo",
+    "choix": [
+      "La dialéctica del amo y el esclavo",
+      "La astucia de la razón",
+      "La Aufhebung",
+      "El alma bella"
+    ],
+    "notesParChoix": {
+      "La astucia de la razón": "Otra idea de Hegel, de sus lecciones de filosofía de la historia: la razón deja que las pasiones actúen en su lugar para cumplir sus fines.",
+      "La Aufhebung": "La «superación» dialéctica, que suprime y conserva a la vez: un concepto central de Hegel, no un episodio.",
+      "El alma bella": "También una figura de la Fenomenología, pero la de una conciencia que guarda su inocencia renunciando a actuar en el mundo."
+    },
+    "explication": "El pasaje viene del capítulo sobre la autoconciencia: dos conciencias se enfrentan para ser reconocidas, y la que cede por miedo a morir se vuelve sierva. Después todo se invierte: el señorío goza de cosas ya preparadas, deja de tocar el mundo y pierde su dominio sobre él; la servidumbre, al trabajar la materia, se descubre en ella como potencia y aprende lo que el amo ya no sabe hacer. Hegel escribe Herrschaft und Knechtschaft, señorío y servidumbre: no es una institución, sino dos posiciones. El texto debe su fortuna francesa al seminario de Alexandre Kojève, en los años 1930, al que asistían Lacan, Bataille y Queneau, desde donde pasó al existencialismo y al marxismo.\n\nFuente: https://fr.wikipedia.org/wiki/Dialectique_du_maître_et_de_l'esclave",
+    "astuce": null
+  },
+  {
+    "id": "5dce4fc1-d1b8-42d1-ba4e-a9d30346c112",
+    "statut": "traduite",
+    "enonce": "En la República, Platón distingue tres partes del alma humana. ¿Qué trío compone esta estructura?",
+    "reponse": "La razón, el ánimo y el deseo",
+    "choix": [
+      "La razón, el ánimo y el deseo",
+      "La sensación, la memoria y la imaginación",
+      "El intelecto, la voluntad y la conciencia",
+      "El cuerpo, el alma y el espíritu"
+    ],
+    "notesParChoix": {
+      "La sensación, la memoria y la imaginación": "Son facultades de conocimiento, no las tres partes del alma: falta el deseo.",
+      "El intelecto, la voluntad y la conciencia": "El intelecto recuerda a la razón, pero el trío deja fuera el deseo, la tercera parte del alma.",
+      "El cuerpo, el alma y el espíritu": "Este trío divide al ser humano entero, cuerpo incluido; Platón divide solo el alma."
+    },
+    "explication": "En el libro IV, Platón distingue la parte racional (logistikon), la parte irascible o fogosa (thymoeidés) y la parte apetitiva (epithymetikón). La sabiduría es la virtud de la razón, la valentía la del ánimo, y la templanza el acuerdo de las tres para que gobierne la razón.\n\nFuente: https://fr.wikipedia.org/wiki/La_République",
+    "astuce": "Cabeza, pecho y vientre: en el Timeo, Platón aloja ahí la razón, el ánimo y el deseo."
+  },
+  {
+    "id": "d5e61f6a-9127-4c96-b58f-e14cd0e14181",
+    "statut": "traduite",
+    "enonce": "En la disputa de los universales, ¿qué maestro parisino del siglo XII, autor del Sic et Non, buscó una vía intermedia entre el realismo y el nominalismo radical?",
+    "reponse": "Pedro Abelardo",
+    "choix": [
+      "Pedro Abelardo",
+      "Guillermo de Champeaux",
+      "Roscelino de Compiègne",
+      "Juan de Salisbury"
+    ],
+    "notesParChoix": {
+      "Guillermo de Champeaux": "Maestro de Abelardo y defensor del realismo: el Sic et Non no es suyo.",
+      "Roscelino de Compiègne": "Primer maestro de Abelardo, defensor del nominalismo radical, no de una vía intermedia.",
+      "Juan de Salisbury": "Alumno de Abelardo, una generación más joven: el Sic et Non no es suyo."
+    },
+    "explication": "Abelardo elabora una postura llamada conceptualista, entre el realismo de su maestro Guillermo de Champeaux y el nominalismo radical de Roscelino: el universal no es ni una cosa ni un simple sonido, sino un nombre (nomen) que significa, formado por abstracción.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_Abélard",
+    "astuce": "El amante de Eloísa fue también el gran dialéctico de París: Pedro Abelardo."
+  },
+  {
+    "id": "751617d4-5047-4c94-a8ba-14aa4b43ebb3",
+    "statut": "traduite",
+    "enonce": "En el Leviatán y el De Cive, ¿qué filósofo describe el estado de naturaleza, anterior a toda sociedad civil, como una «guerra de todos contra todos» en la que la vida humana sería «solitaria, pobre, desagradable, brutal y breve»?",
+    "reponse": "Thomas Hobbes",
+    "choix": [
+      "Thomas Hobbes",
+      "John Locke",
+      "Samuel von Pufendorf",
+      "Hugo Grocio"
+    ],
+    "notesParChoix": {
+      "John Locke": "También filósofo inglés, pero su estado de naturaleza es de igualdad y paz, regido por un derecho natural.",
+      "Samuel von Pufendorf": "Jurista y filósofo alemán del derecho natural, autor de «Del derecho de la naturaleza y de gentes» (1672).",
+      "Hugo Grocio": "Jurista neerlandés, autor de «Mare liberum» (1609) y del «Derecho de la guerra y de la paz» (1625)."
+    },
+    "explication": "Hobbes describe en el Leviatán (1651) el estado de naturaleza como una guerra de cada cual contra cada cual (la fórmula latina bellum omnium contra omnes aparece en el De Cive de 1642), que solo puede detener un poder soberano instituido por contrato.\n\nFuente: https://en.wikipedia.org/wiki/Bellum_omnium_contra_omnes",
+    "astuce": "El tigre de «Calvin y Hobbes» lleva el nombre de este filósofo pesimista: Thomas Hobbes."
+  },
+  {
+    "id": "6ba6803b-d3d9-4848-84bd-6092b7bee454",
+    "statut": "traduite",
+    "enonce": "En el Menón, Platón hace que Sócrates interrogue a un joven esclavo sin ninguna instrucción para que «redescubra» solo cómo construir un cuadrado de área doble. ¿Cómo llama a este conocimiento entendido como recuerdo?",
+    "reponse": "La anamnesis",
+    "choix": [
+      "La anamnesis",
+      "La mayéutica",
+      "La dialéctica",
+      "La catarsis"
+    ],
+    "notesParChoix": {
+      "La mayéutica": "Es «el arte de hacer parir a las mentes» con preguntas, el método de Sócrates; pero lo que hace el esclavo, recordar, se llama anamnesis.",
+      "La dialéctica": "Es el arte de razonar con preguntas y respuestas, no el nombre del recuerdo.",
+      "La catarsis": "Es la purificación de las pasiones, que debemos sobre todo a la Poética de Aristóteles."
+    },
+    "explication": "La experiencia del esclavo en el Menón ilustra la teoría de la anamnesis (reminiscencia): aprender sería recordar verdades que el alma contempló antes de encarnarse.\n\nFuente: https://fr.wikipedia.org/wiki/Ménon",
+    "astuce": "AnAMNESIS suena a lo contrario de AMNESIA: aprender sería recordar."
+  },
+  {
+    "id": "6f2967ae-2236-43df-8c37-796dd12410d4",
+    "statut": "traduite",
+    "enonce": "En el Proslogion, ¿qué teólogo intenta probar la existencia de Dios solo con el análisis de su concepto («un ser tal que nada mayor se puede pensar»), en lo que luego se llamaría el argumento ontológico?",
+    "reponse": "Anselmo de Canterbury",
+    "choix": [
+      "Anselmo de Canterbury",
+      "Pedro Lombardo",
+      "Juan Duns Escoto",
+      "Buenaventura"
+    ],
+    "notesParChoix": {
+      "Pedro Lombardo": "Teólogo y obispo del siglo XII, autor del Libro de las Sentencias.",
+      "Juan Duns Escoto": "Franciscano escocés (hacia 1266-1308), el «Doctor sutil», dos siglos posterior al Proslogion.",
+      "Buenaventura": "Franciscano italiano del siglo XIII, autor del Itinerario de la mente hacia Dios (1259)."
+    },
+    "explication": "Anselmo escribe el Proslogion en 1077-1078 en la abadía de Bec: no sería arzobispo de Canterbury hasta 1093. El monje Gaunilón le responde enseguida en su Liber pro Insipiente («En defensa del insensato»): concebir una isla perfecta no prueba que exista.\n\nFuente: https://plato.stanford.edu/entries/anselm/",
+    "astuce": "El nombre «argumento ontológico» viene de Kant, que lo refutó; el argumento es de Anselmo."
+  },
+  {
+    "id": "39fc4d8b-58d3-49ce-80f0-d3a2e745e3ce",
+    "statut": "traduite",
+    "enonce": "En el capítulo «De los caníbales» de los Ensayos, ¿qué frase de Montaigne denuncia la mirada de los europeos sobre los pueblos del Nuevo Mundo?",
+    "reponse": "«Cada cual llama barbarie a lo que no es de su costumbre»",
+    "choix": [
+      "«Cada cual llama barbarie a lo que no es de su costumbre»",
+      "«El hombre es un lobo para el hombre»",
+      "«¿Qué sé yo?»",
+      "«Hay que cultivar nuestro jardín»"
+    ],
+    "notesParChoix": {
+      "«El hombre es un lobo para el hombre»": "Locución latina de Plauto, retomada por Hobbes: habla de la hostilidad entre las personas, no de cómo se miran las costumbres ajenas.",
+      "«¿Qué sé yo?»": "Trampa: sí es de Montaigne, pero es su lema escéptico, de la «Apología de Raimundo Sabunde» (Ensayos, II, 12), no de «De los caníbales».",
+      "«Hay que cultivar nuestro jardín»": "Última moraleja de «Cándido» (1759), el cuento de Voltaire, casi dos siglos después de los Ensayos."
+    },
+    "explication": "Montaigne escribe en «De los caníbales» (Ensayos, I, 31) que cada cual llama bárbaro a lo que difiere de sus propias prácticas, y denuncia el etnocentrismo de los europeos que juzgan a los pueblos amerindios según sus costumbres.\n\nFuente: https://fr.wikipedia.org/wiki/Essais_(Montaigne)",
+    "astuce": "«Bárbaro» viene del griego bárbaros: quien habla haciendo «bar-bar», es decir, el extranjero."
+  },
+  {
+    "id": "38b51540-ff24-4cb4-a92e-3c6e6f52622c",
+    "statut": "traduite",
+    "enonce": "En los Pensamientos, Pascal llama al ser humano «caña», lo más débil de la naturaleza, pero que se distingue del resto del universo por una capacidad propia. ¿Cómo completa esa fórmula?",
+    "reponse": "«Caña pensante»",
+    "choix": [
+      "«Caña pensante»",
+      "«Caña libre»",
+      "«Caña infinita»",
+      "«Caña inmortal»"
+    ],
+    "notesParChoix": null,
+    "explication": "Pascal escribe: «El hombre no es más que una caña, la más débil de la naturaleza, pero es una caña pensante», y subraya así que la grandeza humana reside en la capacidad de pensar, no en la fuerza física.\n\nFuente: https://fr.wikipedia.org/wiki/Pessimisme_(philosophie)",
+    "astuce": "La caña de los PENSamientos es una caña PENSante."
+  },
+  {
+    "id": "d5512377-69d2-4775-9c30-a49820cd0bf3",
+    "statut": "traduite",
+    "enonce": "En su conferencia «La voluntad de creer» (1896), ¿qué filósofo estadounidense defiende el derecho a adoptar una creencia religiosa cuando ninguna prueba decisiva permite decidir?",
+    "reponse": "William James",
+    "choix": [
+      "William James",
+      "John Dewey",
+      "Ralph Waldo Emerson",
+      "George Santayana"
+    ],
+    "notesParChoix": null,
+    "explication": "James diría más tarde que debió titularla «el derecho de creer»: no sostiene que se crea por simple decisión, sino que se puede elegir ante una opción viva, forzosa y trascendental que la sola razón no resuelve.\n\nFuente: https://plato.stanford.edu/entries/james/",
+    "astuce": "The WILL to Believe: la voluntad (will) ya está en el nombre de WILLiam James."
+  },
+  {
+    "id": "817177ee-24ee-4ac1-85c0-1be8950ff603",
+    "statut": "traduite",
+    "enonce": "En su teoría política, Rousseau distingue la suma de los intereses particulares de la expresión del interés común, orientado al bien de la colectividad. ¿Cómo llama a esta segunda noción, base de la legitimidad política?",
+    "reponse": "La voluntad general",
+    "choix": [
+      "La voluntad general",
+      "El contrato originario",
+      "El interés público",
+      "La soberanía popular"
+    ],
+    "notesParChoix": {
+      "El contrato originario": "Expresión del contractualismo para el acto que funda la sociedad y el Estado, no el nombre de la voluntad que busca el interés común.",
+      "El interés público": "Es lo que busca la voluntad general (Rousseau dice «el interés común»), no el nombre que da a esa voluntad.",
+      "La soberanía popular": "En Rousseau, la soberanía consiste esencialmente en la voluntad general: se deriva de ella, no la nombra."
+    },
+    "explication": "En Del contrato social (1762), Rousseau distingue la voluntad general, que siempre busca el interés común y funda la legitimidad de la ley, de la simple voluntad de todos, suma de voluntades particulares.\n\nFuente: https://fr.wikipedia.org/wiki/Volonté_générale",
+    "astuce": "«La ley es la expresión de la voluntad general»: el artículo 6 de 1789 retoma a Rousseau."
+  },
+  {
+    "id": "d7071336-8446-407d-901f-2050e29aa447",
+    "statut": "traduite",
+    "enonce": "En su «Física» y su «Metafísica», Aristóteles distingue cuatro tipos de explicación para dar cuenta de la existencia de algo: la causa material, la causa formal, la causa eficiente y…",
+    "reponse": "La causa final",
+    "choix": [
+      "La causa final",
+      "La causa ocasional",
+      "La causa primera",
+      "La causa suficiente"
+    ],
+    "notesParChoix": null,
+    "explication": "La teoría aristotélica de las cuatro causas explica un ser por su materia, su forma, lo que produce el cambio (causa eficiente) y la meta por la que existe (causa final).\n\nFuente: https://fr.wikipedia.org/wiki/Théorie_aristotélicienne_de_la_causalité",
+    "astuce": "La estatua: el bronce, su forma, quien la esculpe… y su FIN, para lo que se hizo."
+  },
+  {
+    "id": "8c6ac1b3-0570-451e-bdcb-e3f14f569ae0",
+    "statut": "traduite",
+    "enonce": "En su Discurso sobre la dignidad del hombre (1486), ¿qué humanista italiano sostiene que Dios no asignó al ser humano, a diferencia de las demás criaturas, ni lugar ni naturaleza fijos, para que se forjara con su propia voluntad?",
+    "reponse": "Giovanni Pico della Mirandola",
+    "choix": [
+      "Giovanni Pico della Mirandola",
+      "Marsilio Ficino",
+      "Angelo Poliziano",
+      "Lorenzo Valla"
+    ],
+    "notesParChoix": {
+      "Marsilio Ficino": "Filósofo neoplatónico florentino, traductor de Platón: fue maestro de Pico, no el autor del Discurso.",
+      "Angelo Poliziano": "Humanista y poeta florentino, amigo de Pico, muerto el mismo año que él, en 1494.",
+      "Lorenzo Valla": "Filólogo romano célebre por desenmascarar la falsa Donación de Constantino; había muerto ya en 1457."
+    },
+    "explication": "Pico lo escribió para abrir en Roma el debate público de sus 900 tesis; el papa Inocencio VIII prohibió el debate, y el discurso, nunca pronunciado, no se publicó hasta 1496, tras la muerte de su autor, con un título que él no le había puesto.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_Pic_de_la_Mirandole",
+    "astuce": "A los 23 años proponía 900 tesis a debate: Pico della Mirandola, sinónimo de prodigio."
+  },
+  {
+    "id": "5736f2b9-096e-4fcb-8b73-e98d7bc226fd",
+    "statut": "traduite",
+    "enonce": "En su artículo de 1974 «What Is It Like to Be a Bat?», ¿qué filósofo sostiene que la experiencia subjetiva de un animal que percibe el mundo por ecolocalización escapa a toda explicación reduccionista?",
+    "reponse": "Thomas Nagel",
+    "choix": [
+      "Thomas Nagel",
+      "Daniel Dennett",
+      "Frank Jackson",
+      "David Chalmers"
+    ],
+    "notesParChoix": {
+      "Daniel Dennett": "Filósofo estadounidense, crítico del artículo: para él, los rasgos importantes de la conciencia de un murciélago siguen siendo accesibles a la ciencia.",
+      "Frank Jackson": "Filósofo australiano, autor del experimento mental del «cuarto de Mary», argumento del conocimiento contra el fisicalismo.",
+      "David Chalmers": "Filósofo australiano nacido en 1966, conocido por formular el «problema difícil de la conciencia» en los años 1990."
+    },
+    "explication": "Thomas Nagel sostiene que un organismo tiene estados mentales conscientes si y solo si hay algo que se siente al ser ese organismo; ese carácter subjetivo, propio de un único punto de vista, escaparía a toda teoría física objetiva, sin que él concluya que el fisicalismo es falso. El artículo se conoce en español como «¿Cómo es ser un murciélago?».\n\nFuente: https://fr.wikipedia.org/wiki/Quel_effet_cela_fait,_d%27%C3%AAtre_une_chauve-souris_%3F",
+    "astuce": "Jackson tiene a su Mary y Chalmers su problema difícil; el murciélago es de Nagel."
+  },
+  {
+    "id": "583e7bf5-1943-416e-a6b8-fd1903c2c277",
+    "statut": "traduite",
+    "enonce": "En un artículo de 1892, ¿qué distinción introduce Frege para explicar que «el lucero de la tarde» y «el lucero del alba» designan el mismo objeto (Venus) pero tienen significados distintos?",
+    "reponse": "La distinción entre sentido (Sinn) y referencia (Bedeutung)",
+    "choix": [
+      "La distinción entre sentido (Sinn) y referencia (Bedeutung)",
+      "La distinción entre analítico y sintético",
+      "La distinción entre significante y significado",
+      "La distinción entre proposición y enunciado"
+    ],
+    "notesParChoix": {
+      "La distinción entre analítico y sintético": "Distinción de Kant entre los juicios que explicitan un concepto y los que añaden conocimiento: no dice nada de dos nombres de un mismo objeto.",
+      "La distinción entre significante y significado": "Distinción de Ferdinand de Saussure entre la forma del signo y el concepto que evoca: el objeto designado, Venus, no entra.",
+      "La distinción entre proposición y enunciado": "Distinción entre la frase formulada y el contenido que afirma: no es la herramienta que Frege saca del lucero."
+    },
+    "explication": "En «Über Sinn und Bedeutung» (1892), traducido como «Sobre sentido y referencia», Frege distingue el sentido (Sinn), el modo en que la expresión presenta el objeto, de la referencia (Bedeutung), el objeto designado: dos expresiones pueden tener sentidos distintos y la misma referencia, como muestra el ejemplo de Venus.\n\nFuente: https://fr.wikipedia.org/wiki/Sens_et_D%C3%A9notation",
+    "astuce": "Saussure, significante y significado; Kant, analítico y sintético; Frege, sentido y referencia."
+  },
+  {
+    "id": "593df169-852f-4981-8988-50305fb6ab87",
+    "statut": "traduite",
+    "enonce": "En «La estructura de las revoluciones científicas» (1962), ¿qué término da Thomas Kuhn a los principios y métodos comunes de una comunidad científica antes de que las anomalías los pongan en crisis?",
+    "reponse": "El paradigma",
+    "choix": [
+      "El paradigma",
+      "La episteme",
+      "El programa de investigación",
+      "La teoría marco"
+    ],
+    "notesParChoix": {
+      "La episteme": "Concepto de Michel Foucault («Las palabras y las cosas»): la base de los saberes de toda una época, no el marco de una comunidad científica.",
+      "El programa de investigación": "Noción de Imre Lakatos, epistemólogo húngaro discípulo de Karl Popper, no de Kuhn.",
+      "La teoría marco": "Expresión general de la filosofía de la ciencia, sin autor propio: no es el término de Kuhn."
+    },
+    "explication": "Kuhn llama paradigma al modelo que tiene autoridad dentro de una comunidad científica; el progreso científico alterna según él entre una «ciencia normal» estable y «revoluciones científicas» desatadas por la acumulación de anomalías.\n\nFuente: https://fr.wikipedia.org/wiki/La_Structure_des_révolutions_scientifiques",
+    "astuce": "El «cambio de paradigma», hoy tan trillado, viene de Kuhn: paradeigma es «modelo» en griego."
+  },
+  {
+    "id": "b23aad84-b277-4b86-bf01-6b171994efff",
+    "statut": "traduite",
+    "enonce": "En «Fenomenología de la percepción», ¿qué concepto sitúa Merleau-Ponty en el centro de la experiencia perceptiva para superar tanto el empirismo como el intelectualismo?",
+    "reponse": "El cuerpo propio",
+    "choix": [
+      "El cuerpo propio",
+      "El Dasein",
+      "La mónada sin ventanas",
+      "El impulso vital"
+    ],
+    "notesParChoix": {
+      "El Dasein": "El «ser-ahí» de Heidegger, en «Ser y tiempo»: un concepto suyo, no de Merleau-Ponty.",
+      "La mónada sin ventanas": "Leibniz, «Monadología»: las mónadas no tienen ventanas por las que algo pueda entrar o salir.",
+      "El impulso vital": "Principio de Henri Bergson («La evolución creadora», 1907) para explicar la evolución de los seres vivos."
+    },
+    "explication": "Merleau-Ponty hace del cuerpo propio (el cuerpo vivido, frente al cuerpo objetivo de las ciencias) la base de la experiencia perceptiva y supera así la dicotomía entre sujeto que percibe y objeto percibido.\n\nFuente: https://fr.wikipedia.org/wiki/Corps_propre",
+    "astuce": "Merleau-PONTy: pont es «puente» en francés; el cuerpo propio une al sujeto y al mundo."
+  },
+  {
+    "id": "3535a2d0-1d32-452e-a251-1a2111c32073",
+    "statut": "traduite",
+    "enonce": "En «Razón, verdad e historia» (1981), ¿qué experimento mental vuelve Hilary Putnam contra la hipótesis escéptica, mostrando que ni siquiera podría formularse con coherencia que una computadora nos simula el mundo sin saberlo?",
+    "reponse": "El cerebro en una cubeta",
+    "choix": [
+      "El cerebro en una cubeta",
+      "La Tierra gemela",
+      "El espectro invertido",
+      "La habitación china"
+    ],
+    "notesParChoix": {
+      "La Tierra gemela": "Otro experimento mental de Putnam, de 1975 («The Meaning of 'Meaning'»): muestra que el significado no está «en la cabeza». El de la cubeta se apoya en esa idea, pero es otro escenario.",
+      "El espectro invertido": "Idea de John Locke (1689), así llamada por Sydney Shoemaker en 1982: dos personas podrían ver los colores invertidos sin que nada lo delatara.",
+      "La habitación china": "Experimento mental de John Searle (1980): manipular símbolos según un programa no basta para entender, objeción a la inteligencia artificial fuerte."
+    },
+    "explication": "Putnam sostiene que si un cerebro en una cubeta pensara «soy un cerebro en una cubeta», la palabra «cubeta» solo referiría, para él, a estímulos neuronales simulados y no a cubetas reales: el enunciado se refutaría a sí mismo, lo que invalida la hipótesis escéptica.\n\nFuente: https://fr.wikipedia.org/wiki/Cerveau_dans_une_cuve",
+    "astuce": "PUTnam, como el inglés «put», poner: pone un cerebro en una cubeta."
+  },
+  {
+    "id": "e3b01708-41a1-4363-8861-298f1a31eb1c",
+    "statut": "traduite",
+    "enonce": "En «Ser y tiempo» (1927), Heidegger ve en la muerte «la posibilidad de la imposibilidad de existir»: ¿con qué fórmula designa la relación del Dasein con su muerte, constitutiva desde el origen y no un simple hecho futuro?",
+    "reponse": "El ser-para-la-muerte (Sein zum Tode)",
+    "choix": [
+      "El ser-para-la-muerte (Sein zum Tode)",
+      "El ser-arrojado (Geworfenheit)",
+      "El cuidado (Sorge)",
+      "El uno (das Man)"
+    ],
+    "notesParChoix": null,
+    "explication": "Para Heidegger, la muerte es la posibilidad más propia del Dasein, «insuperable». «Sein zum Tode» se traduce como «ser-para-la-muerte» o «ser-hacia-la-muerte», según quien traduzca.\n\nFuente: https://fr.wikipedia.org/wiki/Être-vers-la-mort",
+    "astuce": "Se llega arrojado y se va hacia la muerte: Geworfenheit al principio, Sein zum Tode al final."
+  },
+  {
+    "id": "41de26b7-11be-4005-8b9a-ad716b68132e",
+    "statut": "traduite",
+    "enonce": "David Hume observa que muchos autores pasan sin justificarlo de proposiciones descriptivas («lo que es») a proposiciones normativas («lo que debe ser»). ¿Cómo se llama este problema lógico que plantea en el Tratado de la naturaleza humana?",
+    "reponse": "La ley de Hume",
+    "choix": [
+      "La ley de Hume",
+      "El problema de la inducción",
+      "El dilema de Eutifrón",
+      "La falacia naturalista"
+    ],
+    "notesParChoix": {
+      "El problema de la inducción": "Otro problema de Hume, pero sobre el conocimiento: nada justifica lógicamente concluir del pasado al futuro. Popper lo llamaba «el problema de Hume».",
+      "El dilema de Eutifrón": "Pregunta de Platón en el Eutifrón: ¿lo piadoso es amado por los dioses por ser piadoso, o es piadoso porque lo aman?",
+      "La falacia naturalista": "Expresión de G. E. Moore (Principia Ethica, 1903) para el error de definir el bien por una propiedad natural, como «agradable» o «deseable». A menudo se confunde con la ley de Hume, pero es más de siglo y medio posterior al Tratado."
+    },
+    "explication": "Hume señala, en el libro III del Tratado de la naturaleza humana, que no se puede deducir lógicamente un «deber ser» (ought) de un simple «ser» (is) sin una justificación adicional: desde entonces se conoce como la ley de Hume o la guillotina de Hume.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Hume",
+    "astuce": "La «falacia naturalista» es de G. E. Moore, en 1903; el abismo entre ser y deber, de Hume."
+  },
+  {
+    "id": "3e5fb0de-87c0-4ee3-a760-25d80ecfc822",
+    "statut": "traduite",
+    "enonce": "Empédocles explica la formación y disolución de las cosas a partir de cuatro «raíces» (fuego, aire, tierra y agua) movidas por dos fuerzas cósmicas opuestas. ¿Cómo llama a esas dos fuerzas?",
+    "reponse": "El Amor y el Odio",
+    "choix": [
+      "El Amor y el Odio",
+      "El Yin y el Yang",
+      "El Eros y el Tánatos",
+      "El Orden y el Caos"
+    ],
+    "notesParChoix": null,
+    "explication": "Empédocles de Agrigento postula que las cuatro raíces (rhizómata) son unidas o separadas por dos principios antagónicos: Philótes o Philía (el Amor), que une, y Neikos (el Odio), que separa.\n\nFuente: https://fr.wikipedia.org/wiki/Empédocle",
+    "astuce": "Eros y pulsión de muerte son de Freud, que los halló en Empédocles: el Amor y el Odio."
+  },
+  {
+    "id": "f67b1636-9b3a-4155-b749-ad5dd16956b1",
+    "statut": "traduite",
+    "enonce": "Al informar sobre el juicio de Adolf Eichmann para The New Yorker, ¿qué filósofa acuña la expresión «banalidad del mal» para describir a un criminal que no resulta ser un monstruo, sino un funcionario mediocre y obediente?",
+    "reponse": "Hannah Arendt",
+    "choix": [
+      "Hannah Arendt",
+      "Simone Weil",
+      "Edith Stein",
+      "Rosa Luxemburg"
+    ],
+    "notesParChoix": null,
+    "explication": "En Eichmann en Jerusalén: un estudio sobre la banalidad del mal (1963), Hannah Arendt muestra que el mal más terrible puede cometerlo un funcionario mediocre y obediente, sin hondura demoníaca: el mal reside entonces en una espantosa normalidad.\n\nFuente: https://fr.wikipedia.org/wiki/Banalité_du_mal",
+    "astuce": "Hannah ARENDt vio en Jerusalén a un burócrata gris, no a un demonio: el mal banal."
+  },
+  {
+    "id": "88d24a71-eca1-4110-b9db-f96a8342308d",
+    "statut": "traduite",
+    "enonce": "John Locke distingue en los objetos las cualidades inseparables de su materia (forma, extensión, movimiento) de las que solo son poderes de producir sensaciones en nosotros (color, sabor, olor). ¿Cómo llama a cada categoría?",
+    "reponse": "Cualidades primarias y cualidades secundarias",
+    "choix": [
+      "Cualidades primarias y cualidades secundarias",
+      "Cualidades sustanciales y cualidades accidentales",
+      "Ideas simples e ideas complejas",
+      "Cualidades primarias y cualidades innatas"
+    ],
+    "notesParChoix": {
+      "Cualidades sustanciales y cualidades accidentales": "Vocabulario de la tradición escolástica, heredada de Aristóteles, a la que precisamente se opone la distinción de Locke.",
+      "Ideas simples e ideas complejas": "Otra distinción de Locke, pero clasifica las ideas en la mente, no las cualidades de los objetos.",
+      "Cualidades primarias y cualidades innatas": "Lo de «primarias» está bien, pero en Locke no hay nada innato: el libro I del Ensayo combate las ideas innatas."
+    },
+    "explication": "Locke expone esta distinción en el libro II del Ensayo sobre el entendimiento humano (1690): nuestras ideas de las cualidades primarias se parecen a lo que hay en el objeto, mientras que las secundarias no tienen equivalente en la naturaleza.\n\nFuente: https://fr.wikipedia.org/wiki/Réalisme_(philosophie)",
+    "astuce": "Locke, enemigo de lo innato, ordena sus cualidades: primarias y luego secundarias."
+  },
+  {
+    "id": "9103b9a3-1488-441f-bde1-24ef1dd11f20",
+    "statut": "traduite",
+    "enonce": "Kierkegaard distingue tres estadios en el camino de la existencia, cada uno con una relación distinta con el tiempo: ¿cuáles?",
+    "reponse": "El estético, el ético y el religioso",
+    "choix": [
+      "El estético, el ético y el religioso",
+      "El sensible, el racional y el espiritual",
+      "La infancia, la madurez y la sabiduría",
+      "El deseo, la razón y la fe"
+    ],
+    "notesParChoix": {
+      "El sensible, el racional y el espiritual": "Una gradación parecida a la suya, pero no son sus palabras: Kierkegaard habla de estético, ético y religioso.",
+      "La infancia, la madurez y la sabiduría": "Son edades de la vida: los estadios de Kierkegaard no describen un crecimiento, son modos de existir.",
+      "El deseo, la razón y la fe": "Es lo que anima más o menos cada estadio, no su nombre: la fe es lo religioso, pero los dos primeros son el estético y el ético."
+    },
+    "explication": "Para Kierkegaard, el estadio estético (vivido en el instante), el ético (vivido en la duración mediante el compromiso) y el religioso (en el que la existencia temporal se relaciona con lo eterno, en la relación personal con Dios) son las tres etapas posibles de la existencia individual.\n\nFuente: https://fr.wikipedia.org/wiki/S%C3%B8ren_Kierkegaard",
+    "astuce": "Don Juan el esteta, el juez Wilhelm el ético, Abraham el creyente: tres figuras, tres estadios."
+  },
+  {
+    "id": "cba635ac-6636-4e55-be6b-9b5715dc68d4",
+    "statut": "traduite",
+    "enonce": "La escuela que Platón fundó en Atenas debe su nombre de «Academia» a un lugar con jardines consagrado a un héroe mítico. ¿Qué héroe?",
+    "reponse": "Academo",
+    "choix": [
+      "Academo",
+      "Teseo",
+      "Cécrope",
+      "Erecteo"
+    ],
+    "notesParChoix": null,
+    "explication": "Este héroe ateniense, llamado también Hecademo, habría librado a Atenas de un asedio, según Plutarco, al revelar a los Dioscuros dónde retenía Teseo a su hermana Helena. Sus jardines, al noroeste de la ciudad, acogieron después la escuela de Platón.\n\nFuente: https://fr.wikipedia.org/wiki/Acad%C3%A9mos",
+    "astuce": "ACADEMia viene de ACADEMo: el nombre del héroe quedó en el de la escuela."
+  },
+  {
+    "id": "9d1bd308-99e0-457d-88c2-ef17fc8abafd",
+    "statut": "traduite",
+    "enonce": "La doctrina antigua según la cual la realidad está hecha de partículas indivisibles que se mueven en el vacío se atribuye a Demócrito y a otro filósofo, considerado su fundador. ¿Cuál?",
+    "reponse": "Leucipo",
+    "choix": [
+      "Leucipo",
+      "Epicuro",
+      "Anaxágoras",
+      "Diágoras de Melos"
+    ],
+    "notesParChoix": {
+      "Epicuro": "Nacido hacia 341 a. C., retoma la física atomista de Demócrito un siglo después, sin haberla fundado.",
+      "Anaxágoras": "Contemporáneo de los primeros atomistas, explica el mundo con el Nous, la Inteligencia ordenadora, no con átomos.",
+      "Diágoras de Melos": "Poeta y sofista apodado «el Ateo», presentado como discípulo de Demócrito, no como fundador del atomismo."
+    },
+    "explication": "A Leucipo, de quien por lo demás se sabe muy poco, se le presenta tradicionalmente como el fundador del atomismo, doctrina que luego desarrolló y sistematizó su discípulo Demócrito de Abdera.\n\nFuente: https://fr.wikipedia.org/wiki/Leucippe",
+    "astuce": "Epicuro dudaba hasta de que hubiera existido: Leucipo, el maestro eclipsado por Demócrito."
+  },
+  {
+    "id": "47cdbc3a-7e8c-4ee9-946c-ab03379e616c",
+    "statut": "traduite",
+    "enonce": "El Manual de Epicteto se abre con una distinción fundamental entre lo que depende de nosotros (juicios, deseos) y lo que no (el cuerpo, la reputación, los sucesos externos). ¿Con qué nombre designa a menudo este principio el estoicismo moderno?",
+    "reponse": "La dicotomía del control",
+    "choix": [
+      "La dicotomía del control",
+      "El determinismo universal",
+      "El asentimiento (synkatáthesis)",
+      "La teoría de las pasiones"
+    ],
+    "notesParChoix": {
+      "El determinismo universal": "Los estoicos creen en un destino racional que lo encadena todo, pero no es el nombre de esta distinción.",
+      "El asentimiento (synkatáthesis)": "Es el acto de aceptar o rechazar una representación: forma parte de lo que depende de nosotros, sin nombrar la distinción.",
+      "La teoría de las pasiones": "Epicteto trata las pasiones en la disciplina del deseo; no es el nombre de esta distinción."
+    },
+    "explication": "La expresión traduce el inglés «dichotomy of control»; Epicteto, por su parte, opone simplemente lo que está «en nuestro poder» a lo demás. El filósofo William Irvine propone hacerla una «tricotomía», añadiendo lo que solo depende de nosotros en parte, como el resultado de un partido de tenis.\n\nFuente: https://iep.utm.edu/stoicism/",
+    "astuce": "DIcotomía, del griego díkha, «en dos»: todo se parte en dos, lo que depende de ti y lo demás."
+  },
+  {
+    "id": "9222911b-cc77-44a1-a6c7-ac0a1ba72052",
+    "statut": "traduite",
+    "enonce": "El sueño de d'Alembert, de Diderot, muestra el delirio nocturno del matemático d'Alembert, observado y comentado por otros dos personajes que hablan de materialismo junto a su cama. ¿Quiénes son?",
+    "reponse": "Julie de Lespinasse y el doctor Bordeu",
+    "choix": [
+      "Julie de Lespinasse y el doctor Bordeu",
+      "Sophie Volland y el barón de Holbach",
+      "Madame du Châtelet y Maupertuis",
+      "Madame d'Épinay y Grimm"
+    ],
+    "notesParChoix": null,
+    "explication": "En este diálogo filosófico publicado póstumamente, Diderot presenta a Julie de Lespinasse, que vela a d'Alembert enfermo y refiere sus palabras delirantes al doctor Théophile de Bordeu, médico vitalista y amigo del autor, para exponer una concepción monista de la materia sensible.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Rêve_de_D'Alembert",
+    "astuce": "Al BORDe de la cama de d'Alembert: BORDeu, el médico, y su amiga Julie de Lespinasse."
+  },
+  {
+    "id": "e47192f6-f3d0-4af8-a2ef-94edc332e19a",
+    "statut": "traduite",
+    "enonce": "El Tratado sobre la tolerancia de Voltaire (1763) se escribió tras un sonado error judicial: un protestante de Toulouse, acusado de matar a su hijo para impedirle hacerse católico, murió en la rueda antes de ser rehabilitado. ¿Cómo se llama el caso?",
+    "reponse": "El caso Calas",
+    "choix": [
+      "El caso Calas",
+      "El caso Fualdès",
+      "El caso La Barre",
+      "El caso Sirven"
+    ],
+    "notesParChoix": null,
+    "explication": "Jean Calas fue ejecutado en Toulouse en 1762 por acusaciones infundadas; Voltaire hizo campaña por su rehabilitación, lograda en 1765, y entretanto publicó el Tratado sobre la tolerancia.\n\nFuente: https://fr.wikipedia.org/wiki/Affaire_Calas",
+    "astuce": "Jean CALas, el CALvinista de Toulouse."
+  },
+  {
+    "id": "1d89e075-dd64-495e-81d1-7cedcbc9b7a4",
+    "statut": "traduite",
+    "enonce": "El décimo y último libro de la República de Platón termina con un mito escatológico sobre el viaje de un soldado al más allá y el juicio de las almas. ¿Cómo se llama ese soldado?",
+    "reponse": "Er",
+    "choix": [
+      "Er",
+      "Giges",
+      "Alcibíades",
+      "Critias"
+    ],
+    "notesParChoix": null,
+    "explication": "El mito de Er de Panfilia cierra la República: este guerrero, muerto en combate, vuelve a la vida doce días después para contar lo que ha visto de la suerte de las almas tras la muerte y de la elección de su nueva existencia. El anillo de Giges, en cambio, aparece en el libro II.\n\nFuente: https://fr.wikipedia.org/wiki/Mythe_d'Er",
+    "astuce": "Er va ERrante por el más allá y vuelve a la vida para contarlo."
+  },
+  {
+    "id": "e33a015a-2f45-41ae-8b5b-bde7883387ef",
+    "statut": "traduite",
+    "enonce": "El filósofo y médico de Córdoba Averroes (Ibn Rushd), gran comentarista de Aristóteles, defendió que el intelecto material es único y compartido por toda la humanidad. ¿Cómo se llama esta doctrina, combatida con fuerza por Tomás de Aquino?",
+    "reponse": "El monopsiquismo",
+    "choix": [
+      "El monopsiquismo",
+      "El ocasionalismo",
+      "El iluminacionismo",
+      "El traducianismo"
+    ],
+    "notesParChoix": {
+      "El ocasionalismo": "Doctrina defendida sobre todo por Malebranche según la cual Dios es la única causa verdadera, y las causas naturales, meras ocasiones.",
+      "El iluminacionismo": "Es la filosofía de la iluminación del pensador persa Sohrawardi, en la que la luz estructura toda la realidad.",
+      "El traducianismo": "Doctrina cristiana según la cual el alma se transmite de padres a hijos junto con el cuerpo."
+    },
+    "explication": "Para Averroes, un solo intelecto, eterno, piensa en todos los seres humanos; Tomás de Aquino le objeta, en La unidad del intelecto (1270), que cada persona piensa por sí misma. El término, acuñado mucho después por Leibniz, es discutido por los especialistas.\n\nFuente: https://fr.wikipedia.org/wiki/Monopsychisme",
+    "astuce": "MONOpsiquismo: MONO, «uno solo» en griego; un solo intelecto para toda la humanidad."
+  },
+  {
+    "id": "c132bcba-e2c2-4b16-8e46-b79613c5b525",
+    "statut": "traduite",
+    "enonce": "El filósofo persa Avicena (Ibn Sina) imagina un ser humano creado de golpe, adulto, con los ojos vendados y los miembros separados para no sentir su cuerpo, y así mostrar que la conciencia de sí no depende de los sentidos. ¿Cómo se llama?",
+    "reponse": "El argumento del hombre volante",
+    "choix": [
+      "El argumento del hombre volante",
+      "El genio maligno",
+      "La alegoría de la caverna",
+      "El relojero ciego"
+    ],
+    "notesParChoix": null,
+    "explication": "El ser imaginado flota en el aire sin tocar nada, de ahí el nombre. Avicena lo expone sobre todo en el Libro del alma para establecer que el alma es una sustancia inmaterial distinta del cuerpo, anticipando en varios siglos el cogito cartesiano.\n\nFuente: https://en.wikipedia.org/wiki/Floating_man",
+    "astuce": "AVIcena suena a AVIón: su hombre es VOLANTE."
+  },
+  {
+    "id": "20172d95-a850-496b-8fc0-0573d5767f67",
+    "statut": "traduite",
+    "enonce": "El estoicismo debe su nombre al pórtico pintado (la Stoa poikile) de Atenas donde enseñaba su fundador. ¿Quién es ese fundador, originario de Chipre?",
+    "reponse": "Zenón de Citio",
+    "choix": [
+      "Zenón de Citio",
+      "Crisipo de Solos",
+      "Cleantes de Asos",
+      "Panecio de Rodas"
+    ],
+    "notesParChoix": null,
+    "explication": "Zenón de Citio fundó la escuela estoica hacia 301 a. C. y enseñaba bajo el Pórtico pintado (Stoa poikile) del ágora de Atenas, que dio nombre al estoicismo. Sus discípulos se llamaron primero «zenonianos» y luego «los del Pórtico».\n\nFuente: https://fr.wikipedia.org/wiki/Zénon_de_Kition",
+    "astuce": "Al frente del Pórtico: primero Zenón, luego Cleantes y después Crisipo."
+  },
+  {
+    "id": "05c2ea15-aec3-4f4c-80ff-f5c1224762e1",
+    "statut": "traduite",
+    "enonce": "Los epicúreos resumían su ética de la felicidad en cuatro máximas terapéuticas sobre los dioses, la muerte, el placer y el dolor. ¿Cómo se llama esta fórmula conocida como «cuádruple remedio»?",
+    "reponse": "El tetrapharmakon",
+    "choix": [
+      "El tetrapharmakon",
+      "El telos",
+      "La ataraxia",
+      "El canon epicúreo"
+    ],
+    "notesParChoix": null,
+    "explication": "El tetrapharmakon («cuádruple remedio») resume la doctrina de Epicuro: no hay que temer a los dioses, la muerte no es nada para nosotros, el bien es fácil de conseguir y el mal fácil de soportar.\n\nFuente: https://fr.wikipedia.org/wiki/Épicure",
+    "astuce": "TETRA, cuatro; PHARMAKON, de donde viene «farmacia»: la botica de Epicuro."
+  },
+  {
+    "id": "7eb42171-fa7e-41c5-b12c-be35602af82f",
+    "statut": "traduite",
+    "enonce": "Para explicar el cambio, Aristóteles distingue lo que una cosa es actualmente de lo que es capaz de llegar a ser. ¿Cómo llama a estos dos estados?",
+    "reponse": "El acto y la potencia",
+    "choix": [
+      "El acto y la potencia",
+      "La esencia y la existencia",
+      "La sustancia y el accidente",
+      "La forma y la materia"
+    ],
+    "notesParChoix": {
+      "La esencia y la existencia": "Par de la escolástica medieval (Tomás de Aquino): lo que es una cosa y el hecho de que sea, no lo que puede llegar a ser.",
+      "La sustancia y el accidente": "Distinción de Aristóteles entre lo que es una cosa y lo que le pertenece sin necesidad y puede cambiar sin destruirla: no sus dos estados.",
+      "La forma y la materia": "Otro par de Aristóteles, ligado al primero (la materia del lado de la potencia, la forma del acto), pero designa los componentes, no los estados."
+    },
+    "explication": "La distinción entre acto (energeia/entelecheia) y potencia (dynamis) permite a Aristóteles pensar el movimiento como el paso de un ser de la potencia al acto, por ejemplo de la semilla al árbol.\n\nFuente: https://fr.wikipedia.org/wiki/Puissance_et_acte",
+    "astuce": "POTENCIA, dynamis en griego, dio DINAMITA: energía que espera pasar al ACTO."
+  },
+  {
+    "id": "b47a7b96-ee75-4272-bec9-63c997279bad",
+    "statut": "traduite",
+    "enonce": "Para justificar que «es mejor ser un humano insatisfecho que un cerdo satisfecho», John Stuart Mill introduce una distinción ausente en el utilitarismo de Bentham: ¿cuál?",
+    "reponse": "Una jerarquía de calidad entre placeres altos y bajos",
+    "choix": [
+      "Una jerarquía de calidad entre placeres altos y bajos",
+      "Una oposición entre placer individual y placer colectivo",
+      "Una distinción entre placer inmediato y placer diferido",
+      "Una separación entre placeres lícitos e ilícitos"
+    ],
+    "notesParChoix": null,
+    "explication": "A diferencia de Bentham, que solo medía los placeres en cantidad, Mill sostiene que algunos, los que movilizan las facultades superiores, son cualitativamente superiores, y que solo pueden juzgarlo «jueces competentes» que hayan conocido ambos tipos.\n\nFuente: https://fr.wikipedia.org/wiki/Utilitarisme",
+    "astuce": "Para Bentham, un juego infantil vale como la poesía; para Mill, la poesía es un placer SUPERIOR."
+  },
+  {
+    "id": "5ab1423d-6774-42b6-9d8b-bfa8a848a2ff",
+    "statut": "traduite",
+    "enonce": "Presentar una situación como si solo tuviera dos salidas posibles, cuando hay otras opciones, es una falacia llamada:",
+    "reponse": "El falso dilema",
+    "choix": [
+      "El falso dilema",
+      "La pendiente resbaladiza",
+      "La generalización apresurada",
+      "La petición de principio"
+    ],
+    "notesParChoix": {
+      "La pendiente resbaladiza": "Pretende que un primer paso llevará, poco a poco, a una catástrofe inevitable.",
+      "La generalización apresurada": "Saca una regla general de un caso aislado o de una muestra demasiado pequeña.",
+      "La petición de principio": "Da por supuesto en sus premisas lo que había que demostrar: un razonamiento circular."
+    },
+    "explication": "«O estás con nosotros o estás contra nosotros» es un falso dilema clásico: ignora toda postura intermedia o neutral.\n\nFuente: https://fr.wikipedia.org/wiki/Faux_dilemme",
+    "astuce": "Falso DIlema: «di-» es dos; solo dos puertas cuando hay otras."
+  },
+  {
+    "id": "d7dea099-a3b4-4e53-8a34-36ce7d209a06",
+    "statut": "traduite",
+    "enonce": "¿Qué criterio propone Karl Popper en 1934 para distinguir los enunciados científicos de los no científicos, sustituyendo la búsqueda de confirmación por la prueba de una posible refutación con la experiencia?",
+    "reponse": "La falsabilidad",
+    "choix": [
+      "La falsabilidad",
+      "La verificabilidad empírica",
+      "La coherencia axiomática",
+      "La reproducibilidad estadística"
+    ],
+    "notesParChoix": null,
+    "explication": "Popper apunta contra el verificacionismo del Círculo de Viena: ningún número finito de observaciones puede verificar un enunciado universal, pero una sola puede contradecirlo. También se le llama «refutabilidad», porque en español «falsificar» significa adulterar.\n\nFuente: https://fr.wikipedia.org/wiki/Réfutabilité",
+    "astuce": "Un solo cisne negro basta para refutar «todos los cisnes son blancos»: es la falsabilidad."
+  },
+  {
+    "id": "ccb32151-7c68-4528-83d4-a854497ad18c",
+    "statut": "traduite",
+    "enonce": "¿Qué dispositivo, imaginado por Jeremy Bentham como prisión ideal, permite a un mínimo de guardianes vigilar a un máximo de presos desde una torre central?",
+    "reponse": "El panóptico",
+    "choix": [
+      "El panóptico",
+      "El falansterio",
+      "La caverna",
+      "La ciudad radiante"
+    ],
+    "notesParChoix": null,
+    "explication": "Bentham concibe el panóptico, un edificio circular que permite vigilar constantemente desde una torre central, como una aplicación utilitarista a la arquitectura penitenciaria; no se construyó en vida suya, y en el siglo XX se volvió símbolo de la sociedad de la vigilancia.\n\nFuente: https://fr.wikipedia.org/wiki/Panoptique",
+    "astuce": "PANóptico, del griego panóptēs, «que todo lo ve»: desde su torre, el guardián lo ve TODO."
+  },
+  {
+    "id": "41342479-eed8-4b6a-ae4e-e219f040f2aa",
+    "statut": "traduite",
+    "enonce": "¿Qué franciscano del siglo XIV, figura del nominalismo, dio nombre a la «navaja», principio según el cual no hay que multiplicar las entidades explicativas más de lo necesario?",
+    "reponse": "Guillermo de Ockham",
+    "choix": [
+      "Guillermo de Ockham",
+      "Duns Escoto",
+      "Roger Bacon",
+      "Juan Buridán"
+    ],
+    "notesParChoix": {
+      "Duns Escoto": "También franciscano, pero escocés y muerto en 1308: el «Doctor sutil» influyó mucho en Ockham, sin dar nombre a la navaja.",
+      "Roger Bacon": "Franciscano inglés del siglo XIII (hacia 1220-hacia 1292), el «Doctor admirable», tenido por uno de los inventores del método científico; la navaja no es suya.",
+      "Juan Buridán": "Nominalista del siglo XIV, pero francés y clérigo secular, no franciscano; su nombre va unido a la paradoja del «asno de Buridán»."
+    },
+    "explication": "Guillermo de Ockham, que toma su nombre de un pueblo de Surrey, en Inglaterra, defendía un nominalismo riguroso y un principio de parsimonia explicativa («pluralitas non est ponenda sine necessitate»), popularizado después como la navaja de Ockham, aunque la fórmula latina habitual no aparece tal cual en sus escritos.\n\nFuente: https://fr.wikipedia.org/wiki/Rasoir_d'Ockham",
+    "astuce": "Buridán tiene su asno, Escoto su sutileza, Bacon sus experimentos: la navaja es de Ockham."
+  },
+  {
+    "id": "157e8ba7-1ba5-4c1c-8bed-e96a411292d1",
+    "statut": "traduite",
+    "enonce": "¿Qué ideal, anunciado por Zaratustra como «el sentido de la tierra», designa en Nietzsche a quien es capaz de crear sus propios valores más allá de la moral del rebaño?",
+    "reponse": "El superhombre",
+    "choix": [
+      "El superhombre",
+      "El último hombre",
+      "El espíritu libre",
+      "El sabio estoico"
+    ],
+    "notesParChoix": {
+      "El último hombre": "Es su contrario: quien solo desea bienestar y seguridad, que Zaratustra muestra a la multitud tras fracasar al enseñarle el superhombre.",
+      "El espíritu libre": "Otra figura de Nietzsche (Humano, demasiado humano, de 1878, es «un libro para espíritus libres»), pero no es la que Zaratustra anuncia como sentido de la tierra.",
+      "El sabio estoico": "Ideal de la escuela fundada por Zenón de Citio: vivir conforme a la naturaleza y aceptar el destino, no crear valores propios."
+    },
+    "explication": "En alemán, Übermensch. Zaratustra lo anuncia ya en el prólogo (§ 3): «Mirad, yo os enseño el superhombre. El superhombre es el sentido de la tierra». El ser humano debe superarse aquí abajo, sin esperar nada de un más allá.\n\nFuente: https://fr.wikipedia.org/wiki/Surhomme",
+    "astuce": "Zaratustra muestra los dos: el superhombre como modelo y el último hombre como lo que evitar."
+  },
+  {
+    "id": "2883a4bb-5767-42e2-af72-6e3e62ae97a8",
+    "statut": "traduite",
+    "enonce": "¿Qué lingüista de principios del siglo XX, considerado a menudo el padre de la lingüística moderna, distinguió el «significante» del «significado»?",
+    "reponse": "Ferdinand de Saussure",
+    "choix": [
+      "Ferdinand de Saussure",
+      "Noam Chomsky",
+      "Roland Barthes",
+      "Émile Benveniste"
+    ],
+    "notesParChoix": null,
+    "explication": "El ginebrino Saussure no redactó él mismo su «Curso de lingüística general»: publicado en 1916, tras su muerte, a partir de apuntes de estudiantes, pasa por ser el acta de nacimiento de la lingüística moderna y sienta las bases de la semiología. Para Saussure, significante (la forma sonora «árbol») y significado (la idea de árbol) son las dos caras de una misma hoja de papel: inseparables.\n\nFuente: https://fr.wikipedia.org/wiki/Ferdinand_de_Saussure",
+    "astuce": "SAUSSURE, SIGNIFICANTE, SIGNIFICADO: tres S para el padre de la lingüística moderna."
+  }
+]

@@ -31,7 +31,7 @@ export const fr = {
   matieres: {} as Record<string, string>,
   langue: {
     titre: "Langue",
-    aide: "La langue de l'interface. Les questions restent en français pour l'instant.",
+    aide: "La langue de l'interface et des questions.",
   },
   meta: {
     titre: "Imani Quiz",
@@ -53,7 +53,6 @@ export const fr = {
     intro:
       "Même question, même instant, pour toute la table. Choisis ta réponse, dis à quel point tu y crois : une bonne réponse assumée rapporte gros, une erreur assumée coûte cher. Les séries et la vitesse font le reste.",
     jouer: "Jouer",
-    autreLangue: "English version",
     /** L'essai de l'accueil (components/accueil/essai.tsx) : une vraie question, pour sentir la mise avant de jouer. */
     essai: {
       titre: "Essaie, là, tout de suite",
@@ -83,7 +82,7 @@ export const fr = {
       "Certitude à cinq niveaux, séries et bonus de vitesse.",
       "Jouable à la souris, au clavier et à la manette.",
       "Texte jusqu'à 200 %, polices pour la basse vision, mouvement réduit.",
-      "En français et en anglais.",
+      "En français, en anglais et en espagnol.",
     ],
     plus: "En savoir plus",
     /** Des réponses directes : la forme que les moteurs et les IA reprennent telle quelle. */
@@ -94,7 +93,7 @@ export const fr = {
       { q: "Peut-on jouer seul ?", r: "Oui, avec l'Entraînement : en solo, au rythme de son choix, même sans limite de temps, pour revoir les questions manquées." },
       { q: "Faut-il un compte ?", r: "Non. Un pseudo suffit pour jouer en invité, seul ou à plusieurs, sur les mêmes questions que tout le monde. La session d'invité dure un mois après la dernière visite." },
       { q: "Faut-il installer quelque chose ?", r: "Non. Imani Quiz se joue dans le navigateur, sur ordinateur comme sur téléphone, à la souris, au clavier ou à la manette." },
-      { q: "Dans quelles langues ?", r: "En français et en anglais : l'interface comme les questions." },
+      { q: "Dans quelles langues ?", r: "En français, en anglais et en espagnol : l'interface comme les questions." },
       { q: "D'où viennent les questions ?", r: "Elles sont écrites et vérifiées une à une, et chacune s'explique après la réponse, avec une astuce pour la retenir." },
     ],
   },
@@ -114,7 +113,6 @@ export const fr = {
     jouerTexte: "Un pseudo suffit pour jouer, sans compte, dans le navigateur.",
     jouer: "Jouer",
     toutes: "Toutes les questions",
-    autreLangue: "English version",
     descriptionDeLaPage: (question: string) => `${question} La réponse expliquée, avec une astuce pour la retenir et ses sources.`,
   },
   /** Le bouton « Un retour ? », sur tous les écrans hors partie (components/retours/bouton-de-retour.tsx). */

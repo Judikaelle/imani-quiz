@@ -1,0 +1,821 @@
+[
+  {
+    "id": "91ec6b5a-4d93-4086-8e63-d7d805cefa54",
+    "statut": "traduite",
+    "enonce": "¿Cuántos lados tiene un dodecágono?",
+    "reponse": "12",
+    "choix": [
+      "12",
+      "10",
+      "14",
+      "20"
+    ],
+    "notesParChoix": null,
+    "explication": "El prefijo «dodeca» viene del griego y significa doce: también aparece en «dodecaedro», un sólido de doce caras.\n\nFuente: https://fr.wikipedia.org/wiki/Dodécagone",
+    "astuce": "DODECA es DUO + DECA, dos y diez: 12 lados, no 10."
+  },
+  {
+    "id": "7d4122e9-6a1d-4f7d-b11b-395bcd66311a",
+    "statut": "traduite",
+    "enonce": "En el núcleo del Sol, ¿cuál es el balance de la cadena protón-protón, la serie de fusiones que produce su energía?",
+    "reponse": "Cuatro núcleos de hidrógeno se fusionan en uno de helio",
+    "choix": [
+      "Cuatro núcleos de hidrógeno se fusionan en uno de helio",
+      "Dos núcleos de helio se fusionan en uno de carbono",
+      "Un núcleo de helio y uno de hidrógeno se fusionan en litio",
+      "Dos núcleos de hidrógeno forman un deuterio estable"
+    ],
+    "notesParChoix": {
+      "Dos núcleos de helio se fusionan en uno de carbono": "Hacen falta tres: es el proceso triple alfa, propio de estrellas más evolucionadas, no del Sol actual.",
+      "Un núcleo de helio y uno de hidrógeno se fusionan en litio": "Reacción que no corresponde al mecanismo principal de producción de energía solar.",
+      "Dos núcleos de hidrógeno forman un deuterio estable": "El deuterio formado es solo un paso intermedio de la cadena protón-protón, no su producto final."
+    },
+    "explication": "Tras varias etapas, cuatro núcleos de hidrógeno (protio) dan un núcleo de helio 4, algo menos pesado que ellos: la masa perdida se convierte en la energía que hace brillar al Sol.\n\nFuente: https://fr.wikipedia.org/wiki/Fusion_nucléaire",
+    "astuce": "El HELIO debe su nombre a Helios, el Sol: es lo que el Sol forja con cuatro hidrógenos."
+  },
+  {
+    "id": "9e732702-3e3f-4cb2-b153-8536a36678a1",
+    "statut": "traduite",
+    "enonce": "¿Cuántas franjas de color tiene la versión más común de la bandera arcoíris del orgullo?",
+    "reponse": "Seis",
+    "choix": [
+      "Seis",
+      "Cinco",
+      "Siete",
+      "Ocho"
+    ],
+    "notesParChoix": {
+      "Cinco": "Cinco franjas, celeste, rosa y blanco: es la bandera trans, creada por Monica Helms en 1999.",
+      "Siete": "Siete es la versión que perdió el rosa, por falta de tela, antes de quitarse el turquesa en 1979.",
+      "Ocho": "Ocho es la bandera original izada en San Francisco el 25 de junio de 1978, con el rosa intenso y el turquesa."
+    },
+    "explication": "La bandera que Gilbert Baker iza en San Francisco el 25 de junio de 1978 tenía ocho franjas, cada una con un significado. El rosa intenso desaparece por falta de tela de ese color, y luego el turquesa, para tener un número par de franjas que colgar en las farolas de Market Street: quedan rojo, naranja, amarillo, verde, azul y violeta.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_arc-en-ciel_(LGBT) ; https://glbthistory.org/rainbow-flag",
+    "astuce": "Un color menos que el arcoíris de Newton: la bandera no tiene añil."
+  },
+  {
+    "id": "9a0d8f66-25c6-44e4-acfb-10364c8971b8",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la operación técnica que consiste en ensamblar y ordenar los planos rodados para construir la narración final de una película?",
+    "reponse": "El montaje",
+    "choix": [
+      "El montaje",
+      "La mezcla",
+      "El etalonaje",
+      "La localización"
+    ],
+    "notesParChoix": {
+      "La mezcla": "Operación sobre el sonido: se mezclan y equilibran las distintas fuentes de audio.",
+      "El etalonaje": "Ajuste de los colores y la luz de la imagen, que se hace después del montaje.",
+      "La localización": "Búsqueda de lugares de rodaje, en preproducción, antes de filmar."
+    },
+    "explication": "El director soviético Serguéi Eisenstein fue uno de los primeros grandes teóricos de este arte.\n\nFuente: https://fr.wikipedia.org/wiki/Montage",
+    "astuce": "Una película se MONTA como un mueble: ensamblando las piezas."
+  },
+  {
+    "id": "0aefda68-c89b-42e5-a5ad-0996fd712178",
+    "statut": "traduite",
+    "enonce": "Tras casi tres años de acceso anticipado, ¿en qué fecha exacta salió Baldur's Gate 3 (Larian Studios) en versión 1.0 para PC?",
+    "reponse": "3 de agosto de 2023",
+    "choix": [
+      "3 de agosto de 2023",
+      "31 de agosto de 2023",
+      "6 de septiembre de 2023",
+      "8 de diciembre de 2023"
+    ],
+    "notesParChoix": {
+      "31 de agosto de 2023": "Fecha anunciada inicialmente, antes de que Larian adelantara el lanzamiento.",
+      "6 de septiembre de 2023": "Fecha de salida de la versión de PlayStation 5, no de la de PC.",
+      "8 de diciembre de 2023": "Fecha de salida de la versión de Xbox Series, la última plataforma en recibirlo."
+    },
+    "explication": "Baldur's Gate 3 salió en versión 1.0 para PC el 3 de agosto de 2023, tras adelantarse el lanzamiento respecto a la fecha del 31 de agosto anunciada al principio.\n\nFuente: https://fr.wikipedia.org/wiki/Baldur%27s_Gate_III",
+    "astuce": "Baldur's Gate 3 sale un 3, no un 31: el 3 de agosto de 2023."
+  },
+  {
+    "id": "dc09625b-cdad-432c-b971-6b897dff79d9",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Abuya?",
+    "reponse": "Nigeria",
+    "choix": [
+      "Nigeria",
+      "Camerún",
+      "Ghana",
+      "Níger"
+    ],
+    "notesParChoix": null,
+    "explication": "El emplazamiento de Abuya se elige en 1976 y la ciudad pasa oficialmente a ser capital el 12 de diciembre de 1991: un terreno casi vacío, en el centro geográfico del país, entre el norte de mayoría musulmana y el sur de mayoría cristiana, fuera del territorio de los tres grandes grupos, hausas, yorubas e igbos. La roca de Aso, un enorme monolito de granito, domina la ciudad y dio nombre a la presidencia, «Aso Rock».",
+    "astuce": "Abuya ocupó el lugar de LAGOS, la megaciudad que todo el mundo sitúa: Nigeria, no Níger."
+  },
+  {
+    "id": "9d2522ac-b97b-4d7c-bda6-6b47616a4eca",
+    "statut": "traduite",
+    "enonce": "En el ser humano, ¿cuántas capas distintas tiene la epidermis de la palma de las manos?",
+    "reponse": "5",
+    "choix": [
+      "5",
+      "4",
+      "3",
+      "7"
+    ],
+    "notesParChoix": {
+      "4": "Es la cuenta de la piel fina, que cubre casi todo el cuerpo: la capa lúcida solo existe en la piel gruesa de palmas y plantas.",
+      "3": "Demasiado pocas: hasta la piel fina tiene cuatro.",
+      "7": "Demasiadas: la piel más gruesa solo tiene cinco."
+    },
+    "explication": "De la más profunda a la más superficial: capa basal (stratum germinativum), espinosa (spinosum), granulosa (granulosum), lúcida (lucidum) y córnea (corneum). La capa lúcida solo existe en la piel gruesa de palmas y plantas: en el resto, la epidermis tiene solo cuatro.\n\nFuente: https://fr.wikipedia.org/wiki/Épiderme_(anatomie)",
+    "astuce": "Cinco dedos en la mano, cinco capas en la epidermis de su palma."
+  },
+  {
+    "id": "61809987-4827-46ca-9079-6a1b96cdfc1e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la escena del juicio de los muertos egipcio en la que se pesa el corazón del difunto frente a la pluma de la diosa Maat?",
+    "reponse": "La psicostasia",
+    "choix": [
+      "La psicostasia",
+      "La metempsicosis",
+      "La apertura de la boca",
+      "La momificación"
+    ],
+    "notesParChoix": {
+      "La metempsicosis": "Paso de un alma a otro cuerpo tras la muerte, idea defendida en especial por Pitágoras: no hay pesaje.",
+      "La apertura de la boca": "Rito funerario muy real, practicado sobre la momia para que el difunto pueda volver a comer y beber en el más allá.",
+      "La momificación": "Conservación del cuerpo por los embalsamadores antes del entierro: un cuidado del cuerpo, no un juicio."
+    },
+    "explication": "Si el corazón resultaba más pesado que la pluma y revelaba una vida llena de faltas, lo devoraba la diosa Ammit, condenando al difunto a una segunda muerte definitiva.\n\nFuente: https://fr.wikipedia.org/wiki/Psychostasie",
+    "astuce": "PSICOstasia: de psyché, el alma, e histanai, poner en la balanza: se pesa el alma."
+  },
+  {
+    "id": "e73d5156-3de5-44d0-96b5-623c3ea62ee3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una nota atacada en un tiempo débil y prolongada sobre el tiempo fuerte siguiente, recurso muy presente en el jazz y el funk?",
+    "reponse": "La síncopa",
+    "choix": [
+      "La síncopa",
+      "La cadencia",
+      "El compás compuesto",
+      "La modulación"
+    ],
+    "notesParChoix": null,
+    "explication": "Percibida como un desplazamiento del acento esperado, la síncopa entra «en conflicto» con el compás: repetidas en una pieza, las síncopas dan ganas de marcar el ritmo con la cabeza o el pie.\n\nFuente: https://fr.wikipedia.org/wiki/Syncope_(musique)",
+    "astuce": "Como en un SÍNCOPE, la SÍNCOPA hace perder el tiempo fuerte, engullido por una nota larga."
+  },
+  {
+    "id": "9fb5d34a-d786-47ee-a861-09940a0662ee",
+    "statut": "traduite",
+    "enonce": "Además de la Q, ¿qué otra letra del alfabeto latino no aparece en ningún símbolo químico de la tabla periódica?",
+    "reponse": "J",
+    "choix": [
+      "J",
+      "W",
+      "X",
+      "Z"
+    ],
+    "notesParChoix": {
+      "W": "Símbolo del wolframio (tungsteno), tomado de su nombre alemán, Wolfram.",
+      "X": "Presente en Xe, el xenón.",
+      "Z": "Presente en Zn (zinc) y Zr (circonio)."
+    },
+    "explication": "La Q solo figuró en un símbolo provisional: Uuq, el ununquadio, convertido en Fl, el flerovio, en 2012.\n\nFuente: https://sciencenotes.org/what-letter-is-not-on-the-periodic-table/",
+    "astuce": "El yodo se escribía J en alemán, Jod: desde que es I, la J salió de la tabla."
+  },
+  {
+    "id": "7f613adb-9b49-43c7-b54e-158de8cba367",
+    "statut": "traduite",
+    "enonce": "¿Cuántos lados tiene un decágono?",
+    "reponse": "10",
+    "choix": [
+      "10",
+      "8",
+      "12",
+      "9"
+    ],
+    "notesParChoix": {
+      "8": "Ocho lados es el octógono.",
+      "12": "Doce lados es el dodecágono.",
+      "9": "Nueve lados es el eneágono."
+    },
+    "explication": "Además de sus diez lados, un decágono tiene 35 diagonales, y la suma de sus ángulos interiores es de 1440°.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9cagone",
+    "astuce": "DECA es diez: DECAtlón, diez pruebas; DECÁgono, diez lados."
+  },
+  {
+    "id": "fc35d4ac-da84-4c8f-9b43-8e39237bfaee",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los núcleos atómicos que tienen el mismo número de nucleones pero números atómicos distintos?",
+    "reponse": "Isóbaros",
+    "choix": [
+      "Isóbaros",
+      "Isótopos",
+      "Isótonos",
+      "Isómeros"
+    ],
+    "notesParChoix": {
+      "Isótopos": "Término cercano, pero que no encaja con esta definición.",
+      "Isótonos": "Son núcleos con el mismo número de neutrones, no de nucleones.",
+      "Isómeros": "En física nuclear, son dos estados de energía de un mismo núcleo."
+    },
+    "explication": "El potasio 40 y el argón 40 son isóbaros: 40 nucleones cada uno, pero 19 protones el primero y 18 el segundo. En una desintegración β, el núcleo padre y el hijo son isóbaros.\n\nFuente: https://fr.wikipedia.org/wiki/Isobare_(chimie)",
+    "astuce": "Isóbaro, del griego isos (igual) y baros (peso): mismo peso, o sea, mismos nucleones."
+  },
+  {
+    "id": "fda12bfe-c38b-4bb9-bfa3-ac7d7afe6ed5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llamaba el caballo de Alejandro Magno?",
+    "reponse": "Bucéfalo",
+    "choix": [
+      "Bucéfalo",
+      "Incitatus",
+      "Marengo",
+      "Babieca"
+    ],
+    "notesParChoix": {
+      "Incitatus": "Caballo de un emperador romano, más de tres siglos después de Alejandro.",
+      "Marengo": "También un caballo de guerra, pero de principios del siglo XIX.",
+      "Babieca": "Corcel que la leyenda atribuye a un caballero castellano del siglo XI."
+    },
+    "explication": "Según Plutarco, el joven Alejandro lo domó poniéndolo de cara al sol: el caballo tenía miedo de su propia sombra. A su muerte, Alejandro fundó en su honor una ciudad, Bucefalia.\n\nFuente: https://fr.wikipedia.org/wiki/Buc%C3%A9phale",
+    "astuce": "Bucéfalo, del griego bous (buey) y kephalé (cabeza): un caballo con «cabeza de buey»."
+  },
+  {
+    "id": "eaa46690-ba5a-4fdd-ac25-7742952435c9",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la pequeña pizarra que se hace sonar al empezar cada toma, con el número de escena y de toma, para facilitar la sincronización de sonido e imagen en el montaje?",
+    "reponse": "La claqueta",
+    "choix": [
+      "La claqueta",
+      "El storyboard",
+      "La pértiga",
+      "La orden de rodaje"
+    ],
+    "notesParChoix": null,
+    "explication": "En el cine mudo solo se usaba la pizarra, para clasificar las tomas; la claqueta articulada, con sus franjas, no apareció hasta el cine sonoro.\n\nFuente: https://fr.wikipedia.org/wiki/Clap",
+    "astuce": "La CLAqueta hace «¡clac!» al cerrarse: su nombre suena como su golpe."
+  },
+  {
+    "id": "4c5588d5-27df-4498-b3a3-2e0ef008e95c",
+    "statut": "traduite",
+    "enonce": "A 30 de junio de 2026, ¿cuántos ejemplares sumaban entre los dos Mario Kart 8 (Wii U, 2014) y Mario Kart 8 Deluxe (Switch, 2017)?",
+    "reponse": "Unos 80 millones",
+    "choix": [
+      "Unos 80 millones",
+      "Unos 50 millones",
+      "Unos 100 millones",
+      "Unos 35 millones"
+    ],
+    "notesParChoix": {
+      "Unos 50 millones": "Subestima el total acumulado de las dos versiones.",
+      "Unos 100 millones": "Sobrestima el total acumulado real.",
+      "Unos 35 millones": "Muy por debajo del total real acumulado."
+    },
+    "explication": "Nintendo cuenta 71,53 millones de Mario Kart 8 Deluxe y 8,46 millones de Mario Kart 8 en Wii U, es decir, 79,99 millones: con diferencia el Mario Kart más vendido, por delante de Mario Kart Wii (37,38 millones).\n\nFuente: https://fr.wikipedia.org/wiki/Liste_des_jeux_vidéo_les_plus_vendus",
+    "astuce": "¿Mario Kart 8? Añade un cero: casi 80 millones de ejemplares."
+  },
+  {
+    "id": "87d2fc9e-bb38-47b6-99aa-0fd282691916",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Acra?",
+    "reponse": "Ghana",
+    "choix": [
+      "Ghana",
+      "Costa de Marfil",
+      "Nigeria",
+      "Togo"
+    ],
+    "notesParChoix": {
+      "Costa de Marfil": "Su capital es Yamusukro; Abiyán es la capital económica.",
+      "Nigeria": "Su capital es Abuya; Lagos es su ciudad más grande.",
+      "Togo": "Su capital es Lomé."
+    },
+    "explication": "Acra nació de la unión de los barrios que habían crecido en torno a tres fuertes europeos: el neerlandés Crèvecœur, el danés Christiansborg y el británico James.\n\nFuente: https://fr.wikipedia.org/wiki/Accra ; https://en.wikipedia.org/wiki/Accra",
+    "astuce": "Acra: Ghana, uno de los primeros países del África subsahariana en independizarse, en 1957."
+  },
+  {
+    "id": "d492c7b9-5b15-4e12-8200-003e57941823",
+    "statut": "traduite",
+    "enonce": "En el ser humano, ¿qué cromosoma sexual desencadena, mediante el gen SRY que porta, el desarrollo masculino?",
+    "reponse": "El cromosoma Y",
+    "choix": [
+      "El cromosoma Y",
+      "El cromosoma X",
+      "El cromosoma Z",
+      "El cromosoma W"
+    ],
+    "notesParChoix": {
+      "El cromosoma X": "Presente en ambos sexos (XX y XY): es la ausencia de Y, y no el número de X, lo que orienta hacia el desarrollo femenino.",
+      "El cromosoma Z": "El sistema ZW determina el sexo en las aves y algunos reptiles o insectos, no en los humanos (sistema XY).",
+      "El cromosoma W": "Propio de las hembras en el sistema ZW de las aves; el ser humano sigue el sistema XY."
+    },
+    "explication": "El gen SRY del cromosoma Y activa el gen SOX9, lo que hace que las gónadas indiferenciadas se conviertan en testículos; si falta, el desarrollo sigue por defecto hacia el sexo femenino.\n\nFuente: https://fr.wikipedia.org/wiki/Chromosome_Y",
+    "astuce": "SRY significa Sex-determining Region Y: el cromosoma está escrito en el nombre del gen."
+  },
+  {
+    "id": "98f0143b-1885-4b31-a43e-f0e44f46ce96",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la tríada principal de dioses hindúes, asociada a la creación, la conservación y la destrucción del universo?",
+    "reponse": "La Trimurti",
+    "choix": [
+      "La Trimurti",
+      "El Samsara",
+      "El Dharma",
+      "El Atman"
+    ],
+    "notesParChoix": {
+      "El Samsara": "El ciclo de los renacimientos sucesivos, no una tríada de dioses.",
+      "El Dharma": "El conjunto de normas, deberes y leyes del orden del mundo, no una tríada de dioses.",
+      "El Atman": "El Yo, el principio vital de cada ser, no una tríada de dioses."
+    },
+    "explication": "Brahma se ocupa de la creación, Visnú de la conservación y Shiva de la destrucción. Este concepto, importante en el hinduismo clásico, es solo una de las muchas formas de concebir lo divino en una religión de múltiples corrientes.\n\nFuente: https://fr.wikipedia.org/wiki/Trimurti",
+    "astuce": "TRImurti, «tres formas» en sánscrito: TRI como en TRÍada."
+  },
+  {
+    "id": "1a2686d3-65b3-494d-89bf-723e64efc21f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se halla la tónica de la escala menor relativa a partir de la tónica de una escala mayor?",
+    "reponse": "Bajando una tercera menor",
+    "choix": [
+      "Bajando una tercera menor",
+      "Subiendo una quinta",
+      "Tomando la misma tónica",
+      "Bajando una octava"
+    ],
+    "notesParChoix": null,
+    "explication": "La tónica de la relativa menor es el 6.º grado de la escala mayor: una tercera menor por debajo de su tónica (o, lo que es lo mismo, una sexta mayor por encima). Do mayor y la menor comparten así la misma armadura y, en menor natural, exactamente las mismas notas: solo cambia la tónica, o sea, el «centro de gravedad» de la escala.\n\nFuente: https://fr.wikipedia.org/wiki/Tonalit%C3%A9_relative",
+    "astuce": "Para la relativa MENOR, una tercera MENOR hacia abajo: desde do, se baja a la."
+  },
+  {
+    "id": "3b8e95b0-1781-4d6c-9b48-eb1a78cc4535",
+    "statut": "traduite",
+    "enonce": "¿Cuántos átomos de carbono forman el anillo de la molécula de benceno, cuya estructura cíclica propone Kekulé en 1865?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "notesParChoix": {
+      "4": "Un anillo de 4 carbonos sería el ciclobutano, no el benceno.",
+      "5": "Un anillo de 5 carbonos sería el ciclopentano, no el benceno.",
+      "8": "Un anillo de 8 carbonos sería el ciclooctano, no el benceno."
+    },
+    "explication": "El benceno (C6H6) es un anillo de seis átomos de carbono, cada uno unido a un átomo de hidrógeno, con enlaces deslocalizados entre los carbonos.\n\nFuente: https://fr.wikipedia.org/wiki/Benz%C3%A8ne",
+    "astuce": "Benceno, C6H6: seis carbonos en hexágono, como una celda de panal."
+  },
+  {
+    "id": "b284eccd-8e1d-43fb-ac6f-6972d35e4832",
+    "statut": "traduite",
+    "enonce": "¿Cuántos lados tiene un heptágono?",
+    "reponse": "7",
+    "choix": [
+      "7",
+      "6",
+      "8",
+      "9"
+    ],
+    "notesParChoix": null,
+    "explication": "Las monedas británicas de 20 y 50 peniques son heptágonos de Reuleaux, de siete lados curvos; la moneda de 20 céntimos de euro es redonda, con siete muescas dispuestas sobre un heptágono regular. El heptágono es además el primer polígono regular imposible de construir con regla y compás.\n\nFuente: https://fr.wikipedia.org/wiki/Heptagone",
+    "astuce": "HEPTÁgono como HEPTAtlón: hepta es siete en griego: siete lados, siete pruebas."
+  },
+  {
+    "id": "a6e25179-c74d-48cc-af5c-ab9149fb55ba",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el efecto, predicho por la relatividad general, por el que un objeto celeste muy masivo desvía la luz de una fuente más lejana hasta deformar o multiplicar sus imágenes?",
+    "reponse": "La lente gravitacional",
+    "choix": [
+      "La lente gravitacional",
+      "El corrimiento al rojo",
+      "El efecto de marea",
+      "La precesión"
+    ],
+    "notesParChoix": {
+      "El corrimiento al rojo": "Alargamiento de la longitud de onda de la luz; la relatividad general predice una forma gravitacional (efecto Einstein), pero cambia la longitud de onda, no la trayectoria.",
+      "El efecto de marea": "Fuerza que deforma un cuerpo por la atracción de otro y causa las mareas: estira la materia, no curva la luz.",
+      "La precesión": "Giro lento de un eje o de una órbita: el avance del perihelio de Mercurio, explicado por Einstein en 1915, es un caso, sin relación con la luz."
+    },
+    "explication": "El primer espejismo gravitacional no se observó hasta 1979: dos imágenes de un mismo cuásar, Q0957+561. Cuando la alineación es perfecta, la imagen de la fuente lejana forma un anillo, el anillo de Einstein.\n\nFuente: https://fr.wikipedia.org/wiki/Lentille_gravitationnelle",
+    "astuce": "Una masa enorme hace de lupa: curva la luz como una LENTE de vidrio."
+  },
+  {
+    "id": "c87b6f72-41d8-4cb1-9441-69a41d90d026",
+    "statut": "traduite",
+    "enonce": "¿En qué ciudad estallaron en junio de 1969 los disturbios de Stonewall, punto de partida del movimiento moderno del orgullo?",
+    "reponse": "Nueva York",
+    "choix": [
+      "Nueva York",
+      "San Francisco",
+      "Los Ángeles",
+      "Chicago"
+    ],
+    "notesParChoix": {
+      "San Francisco": "En San Francisco Gilbert Baker iza la primera bandera arcoíris, el 25 de junio de 1978.",
+      "Los Ángeles": "Los Ángeles desfila el 28 de junio de 1970, en el primer aniversario de unos disturbios nacidos en Nueva York.",
+      "Chicago": "Unas 150 personas marchan allí el 27 de junio de 1970, en el aniversario de los disturbios neoyorquinos."
+    },
+    "explication": "En la madrugada del 28 de junio de 1969, una redada policial en el Stonewall Inn, un bar de Greenwich Village, acaba en disturbios, y la revuelta dura varias noches. Un año después, a fines de junio de 1970, hay marchas de aniversario en Nueva York, Los Ángeles, Chicago y San Francisco: por eso el orgullo suele celebrarse en junio.\n\nFuente: https://fr.wikipedia.org/wiki/Émeutes_de_Stonewall ; https://www.nps.gov/articles/stonewall-national-monument-rising-for-equality.htm",
+    "astuce": "Greenwich Village, el «pueblo» de Manhattan: el orgullo nació en Nueva York."
+  },
+  {
+    "id": "a98eab6d-c9a3-44ba-bf5d-e88914950392",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la serie de dibujos que representa, plano a plano, cómo se prevé que se desarrolle una película antes incluso de empezar el rodaje?",
+    "reponse": "El storyboard",
+    "choix": [
+      "El storyboard",
+      "La claqueta",
+      "El guion",
+      "El guion técnico"
+    ],
+    "notesParChoix": {
+      "La claqueta": "Pizarra articulada que se muestra ante la cámara en cada toma, para identificar el plano y sincronizar imagen y sonido.",
+      "El guion": "El texto de la película, con escenas y diálogos: palabras, no dibujos.",
+      "El guion técnico": "También describe la película plano a plano, pero por escrito: encuadre, focal y movimientos de cámara."
+    },
+    "explication": "Los estudios Disney contribuyeron mucho a popularizar esta herramienta ya en los años 1930 para sus películas de animación.\n\nFuente: https://fr.wikipedia.org/wiki/Storyboard",
+    "astuce": "STORY-BOARD, la historia clavada en un tablero; en español, guion gráfico."
+  },
+  {
+    "id": "6541d357-e79a-4c43-8e6f-1ce4318ee86c",
+    "statut": "traduite",
+    "enonce": "En Japón, el desplome del videojuego de 1983 lleva el nombre de un fabricante estadounidense: ¿cuál?",
+    "reponse": "Atari",
+    "choix": [
+      "Atari",
+      "Coleco",
+      "Mattel",
+      "Magnavox"
+    ],
+    "notesParChoix": {
+      "Coleco": "Fabricante de la ColecoVision, rival de la Atari 2600 a principios de los años 1980.",
+      "Mattel": "Fabricante de la Intellivision; vendió toda su división de videojuegos tras el desplome.",
+      "Magnavox": "Marca de la consola Odyssey²; su dueño, North American Philips, dejó los videojuegos tras el desplome."
+    },
+    "explication": "Atari, entonces líder mundial, sufrió allí pérdidas abismales; la crisis, fruto de un mercado saturado de juegos mediocres, abrió el camino al dominio de los fabricantes japoneses.\n\nFuente: https://fr.wikipedia.org/wiki/Krach_du_jeu_vid%C3%A9o_de_1983",
+    "astuce": "ATARI viene de un término del go japonés, y en Japón el desplome lleva su nombre."
+  },
+  {
+    "id": "ec9b5e9e-c58e-49c4-bf72-f12f0c581411",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Adís Abeba?",
+    "reponse": "Etiopía",
+    "choix": [
+      "Etiopía",
+      "Kenia",
+      "Somalia",
+      "Eritrea"
+    ],
+    "notesParChoix": {
+      "Kenia": "Su capital es Nairobi.",
+      "Somalia": "Su capital es Mogadiscio.",
+      "Eritrea": "Su capital es Asmara; el país se separó de Etiopía en 1993."
+    },
+    "explication": "Menelik II y la emperatriz Taytu la fundaron en 1886, junto a unas fuentes termales. A más de 2300 metros de altitud, es la capital más alta de África.\n\nFuente: https://fr.wikipedia.org/wiki/Addis-Abeba ; https://en.wikipedia.org/wiki/Addis_Ababa",
+    "astuce": "Adís Abeba, «la flor nueva»: Etiopía, y la sede de la Unión Africana."
+  },
+  {
+    "id": "f932b9e4-4af2-4ef5-808b-7028009eb5b7",
+    "statut": "traduite",
+    "enonce": "En las abejas, ¿cómo se determina generalmente el sexo de un individuo?",
+    "reponse": "Machos de huevos sin fecundar; hembras de fecundados",
+    "choix": [
+      "Machos de huevos sin fecundar; hembras de fecundados",
+      "Hembras de huevos sin fecundar; machos de fecundados",
+      "Solo la temperatura de incubación, como en ciertos reptiles",
+      "De un par de cromosomas sexuales XY, como en los humanos"
+    ],
+    "notesParChoix": {
+      "Hembras de huevos sin fecundar; machos de fecundados": "Es exactamente lo contrario del mecanismo real de reproducción de las abejas.",
+      "Solo la temperatura de incubación, como en ciertos reptiles": "Es el mecanismo de ciertos reptiles (tortugas, cocodrilos), no el de las abejas, basado en la fecundación.",
+      "De un par de cromosomas sexuales XY, como en los humanos": "Las abejas no tienen cromosomas XY; su sistema se basa en el número de juegos cromosómicos."
+    },
+    "explication": "Los himenópteros (abejas, hormigas, avispas) determinan el sexo por haplodiploidía: las hembras (diploides) nacen de huevos fecundados y los machos (haploides, sin padre), de huevos que la reina decide no fecundar.\n\nFuente: https://fr.wikipedia.org/wiki/Système_de_détermination_sexuelle_haplodiploïde",
+    "astuce": "El zángano no tiene padre, pero sí abuelo: nace de un huevo sin fecundar."
+  },
+  {
+    "id": "a54f5c95-4cf8-4997-9df7-0e296b474d26",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman las mujeres en trance que forman, con los sátiros, el cortejo de Dioniso?",
+    "reponse": "Las ménades",
+    "choix": [
+      "Las ménades",
+      "Las musas",
+      "Las erinias",
+      "Las sirenas"
+    ],
+    "notesParChoix": {
+      "Las musas": "Las nueve hijas de Zeus y Mnemósine, que presiden las artes.",
+      "Las erinias": "Divinidades vengadoras, las Furias de los romanos, que persiguen a los criminales.",
+      "Las sirenas": "Criaturas marinas mitad mujer mitad ave, cuyo canto hechizante perdía a los navegantes."
+    },
+    "explication": "Coronadas de hiedra y armadas con el tirso, también se las llama bacantes: así se titula la tragedia de Eurípides que describe sus ritos.\n\nFuente: https://fr.wikipedia.org/wiki/Ménades",
+    "astuce": "MÉNADE y MANÍA vienen del mismo verbo griego, mainomai: delirar."
+  },
+  {
+    "id": "1e78ad0e-bd5e-4397-82ca-6804be088c2d",
+    "statut": "traduite",
+    "enonce": "¿De dónde viene etimológicamente la palabra francesa «refrain» (estribillo)?",
+    "reponse": "Del latín «refringere», que significa «romper, quebrar»",
+    "choix": [
+      "Del latín «refringere», que significa «romper, quebrar»",
+      "Del latín «refrenare», que significa «retener, frenar»",
+      "Del italiano «ritornare», que significa «volver»",
+      "Del griego «rhythmos», que significa «medida»"
+    ],
+    "notesParChoix": null,
+    "explication": "«Refrain» viene del francés antiguo «refraindre», «romper», del latín «refringere», «romper, quebrar»: al volver a intervalos regulares, el estribillo rompe de algún modo la continuidad del canto.\n\nFuente: https://www.cnrtl.fr/etymologie/refrain",
+    "astuce": "«Refrain» y refracción vienen de refringere, «romper»: uno rompe el canto, la otra el rayo."
+  },
+  {
+    "id": "e92dbb08-1f92-4fe6-b93b-ea40b3ec2c8b",
+    "statut": "traduite",
+    "enonce": "¿Cuántos electrones de valencia tienden a reunir átomos como el carbono, el nitrógeno o el oxígeno al formar enlaces químicos?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "2",
+      "6",
+      "18"
+    ],
+    "notesParChoix": {
+      "2": "Es la cuenta del hidrógeno, al que le bastan dos electrones: la regla del dueto.",
+      "6": "Es el número de electrones de valencia del oxígeno aislado; completa su cuenta formando dos enlaces.",
+      "18": "Es la regla de los 18 electrones, que vale para los metales de transición."
+    },
+    "explication": "Es la regla del octeto: al compartir o intercambiar electrones, estos átomos completan su capa externa con ocho. Así, en el dióxido de carbono cada átomo tiene ocho, pues los electrones compartidos cuentan para ambos.\n\nFuente: https://fr.wikipedia.org/wiki/R%C3%A8gle_de_l%27octet",
+    "astuce": "Regla del OCTeto: octo es ocho en latín, como en OCTógono."
+  },
+  {
+    "id": "5613ab29-ddda-4a51-8fe1-8da1182d179d",
+    "statut": "traduite",
+    "enonce": "¿Cuántas caras tiene un cubo?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "8",
+      "12",
+      "4"
+    ],
+    "notesParChoix": {
+      "8": "Es el número de vértices del cubo.",
+      "12": "Es el número de sus aristas.",
+      "4": "Es el número de caras del tetraedro regular, el sólido platónico que menos tiene."
+    },
+    "explication": "Un cubo tiene además 8 vértices y 12 aristas. Es uno de los cinco sólidos platónicos, los únicos poliedros convexos cuyas caras son polígonos regulares idénticos y en cuyos vértices coincide el mismo número de caras.\n\nFuente: https://fr.wikipedia.org/wiki/Cube",
+    "astuce": "«Cubo» viene del griego kybos, «el dado»: como un dado, tiene 6 caras."
+  },
+  {
+    "id": "d3ee4497-3d60-4ce6-a4dc-390839724f4a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la explosión de una estrella masiva al final de su vida?",
+    "reponse": "Una supernova",
+    "choix": [
+      "Una supernova",
+      "Una nova",
+      "Un agujero negro",
+      "Una nebulosa"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta explosión, uno de los fenómenos más luminosos del universo, puede brillar durante unas semanas tanto como una galaxia entera, y esparce por el espacio los elementos pesados que formarán nuevos planetas.\n\nFuente: https://fr.wikipedia.org/wiki/Supernova",
+    "astuce": "SUPERnova: mucho más violenta que una simple nova, de ahí el «súper» de los astrónomos."
+  },
+  {
+    "id": "cb73fc0b-561c-4e51-8ee0-7c45446d6d10",
+    "statut": "traduite",
+    "enonce": "¿De qué origen era la dinastía de Cleopatra VII, que reinó en Egipto a partir del 305 a. C.?",
+    "reponse": "Macedonio",
+    "choix": [
+      "Macedonio",
+      "Egipcio",
+      "Nubio",
+      "Libio"
+    ],
+    "notesParChoix": {
+      "Egipcio": "La trampa: estos reyes gobernaban en griego, y Cleopatra es la primera de su linaje de la que se sabe que aprendió egipcio.",
+      "Nubio": "Los faraones nubios, procedentes del reino de Napata, forman la dinastía XXV, del 743 al 656 a. C.",
+      "Libio": "La dinastía XXII, fundada hacia el 943 a. C. por Sheshonq I, era de origen libio."
+    },
+    "explication": "La fundó Ptolomeo I, uno de los generales de Alejandro Magno, que se hizo con Egipto a la muerte del conquistador; todos los reyes del linaje llevaron después su nombre.\n\nFuente: https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_VII",
+    "astuce": "Cleopatra, «gloria del padre», es un nombre GRIEGO: su dinastía venía de Macedonia, no de Egipto."
+  },
+  {
+    "id": "0a0069f7-2508-42e0-8bef-3d3a44ffdffe",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la técnica de filmar a los actores ante un fondo de color liso (a menudo verde) para sustituirlo digitalmente por otro decorado en posproducción?",
+    "reponse": "La incrustación",
+    "choix": [
+      "La incrustación",
+      "La rotoscopia",
+      "El matte painting",
+      "El renderizado 3D"
+    ],
+    "notesParChoix": {
+      "La rotoscopia": "Técnica que consiste en redibujar fotograma a fotograma personajes filmados en imagen real, por ejemplo para una película de animación: no requiere fondo de color liso.",
+      "El matte painting": "Pintura o imagen digital que representa un decorado, usada como fondo de una escena.",
+      "El renderizado 3D": "Cálculo final de una imagen sintética a partir de un modelo 3D, etapa distinta del rodaje."
+    },
+    "explication": "La incrustación (chroma key) consiste en filmar ante un fondo verde o azul liso, color que luego se detecta y se sustituye digitalmente por otro decorado durante la composición en posproducción.\n\nFuente: https://fr.wikipedia.org/wiki/Incrustation",
+    "astuce": "Ante su fondo verde, quien presenta el tiempo se INCRUSTA en el mapa: es la incrustación."
+  },
+  {
+    "id": "1750d42c-6fbe-42bc-a4a8-5f3abcfb1f06",
+    "statut": "traduite",
+    "enonce": "¿Cuántos ejemplares de Terraria (2011) se habían vendido en mayo de 2026, al cumplirse quince años del juego?",
+    "reponse": "Unos 70 millones",
+    "choix": [
+      "Unos 70 millones",
+      "Unos 30 millones",
+      "Unos 100 millones",
+      "Unos 45 millones"
+    ],
+    "notesParChoix": {
+      "Unos 30 millones": "La marca anunciada por Re-Logic a fines de marzo de 2020: las ventas se han más que duplicado desde entonces.",
+      "Unos 100 millones": "Sobrestima: el juego iba por 70 millones en mayo de 2026.",
+      "Unos 45 millones": "El orden de magnitud de la primavera de 2022 (44,5 millones en abril), ampliamente superado."
+    },
+    "explication": "Para los quince años del juego, en mayo de 2026, Re-Logic anunció 70 millones de ejemplares vendidos en todas las plataformas: uno de los juegos independientes más vendidos de la historia.\n\nFuente: https://en.wikipedia.org/wiki/Terraria",
+    "astuce": "70 millones de ejemplares: más o menos uno por cada habitante de Francia."
+  },
+  {
+    "id": "293b3062-deeb-4c4d-b60f-cbb80a68ad28",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Argel?",
+    "reponse": "Argelia",
+    "choix": [
+      "Argelia",
+      "Libia",
+      "Marruecos",
+      "Túnez"
+    ],
+    "notesParChoix": {
+      "Libia": "Su capital es Trípoli.",
+      "Marruecos": "Su capital es Rabat, y no Casablanca.",
+      "Túnez": "Su capital es la ciudad de Túnez."
+    },
+    "explication": "La ciudad actual la fundó en el siglo X el soberano bereber Buluggin ibn Ziri, sobre las ruinas de Icosium, factoría fenicia que pasó a ser romana. Sus fachadas encaladas le valen el apodo de «Argel la Blanca».\n\nFuente: https://fr.wikipedia.org/wiki/Alger ; https://en.wikipedia.org/wiki/Algiers",
+    "astuce": "Argel, al-Yazā'ir, «las islas» en árabe, por los islotes de su bahía: dio nombre a Argelia."
+  },
+  {
+    "id": "6abce53d-de3c-464c-9b95-9d8430c8fd32",
+    "statut": "traduite",
+    "enonce": "En los eucariotas, ¿en qué compartimento celular tiene lugar el ciclo de Krebs?",
+    "reponse": "En la mitocondria",
+    "choix": [
+      "En la mitocondria",
+      "En el citoplasma",
+      "En el núcleo",
+      "En el aparato de Golgi"
+    ],
+    "notesParChoix": {
+      "En el citoplasma": "Ahí tiene lugar el ciclo de Krebs en los procariotas (sin mitocondrias), no en los eucariotas.",
+      "En el núcleo": "El núcleo alberga el ADN y la transcripción, no las reacciones del ciclo de Krebs.",
+      "En el aparato de Golgi": "Este orgánulo se ocupa de clasificar y modificar proteínas, no de la respiración celular."
+    },
+    "explication": "El ciclo de Krebs se desarrolla en la matriz mitocondrial en los eucariotas (frente al citoplasma en los procariotas, que carecen de mitocondrias).\n\nFuente: https://fr.wikipedia.org/wiki/Cycle_de_Krebs",
+    "astuce": "El ciclo de Krebs gira en la «central energética» de la célula: la mitocondria."
+  },
+  {
+    "id": "ad34c4c9-f9a4-4565-932b-e8be07b510da",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman las tres figuras femeninas de la mitología nórdica que tejen el destino de dioses y humanos al pie del árbol del mundo?",
+    "reponse": "Las nornas",
+    "choix": [
+      "Las nornas",
+      "Las valquirias",
+      "Las dísir",
+      "Las fylgjur"
+    ],
+    "notesParChoix": {
+      "Las valquirias": "Divinidades al servicio de Odín, que repartían la muerte entre los guerreros y llevaban al Valhalla el alma de los héroes.",
+      "Las dísir": "Divinidades femeninas comparables a las nornas, pero asociadas a la muerte y la decadencia; se sabe poco de ellas.",
+      "Las fylgjur": "Espíritus tutelares: cada fylgja es un doble que acompaña a una persona, o a un clan."
+    },
+    "explication": "Urd, Verdandi y Skuld —que suelen asociarse al pasado, el presente y el futuro— fijan juntas la suerte de cada ser vivo, dioses incluidos.\n\nFuente: https://fr.wikipedia.org/wiki/Nornes",
+    "astuce": "Las NORnas son las Parcas del NORte."
+  },
+  {
+    "id": "a310b3c4-564a-410c-a489-5894c3f39e1b",
+    "statut": "traduite",
+    "enonce": "En la construcción de una escala mayor, ¿entre qué grados consecutivos hay siempre un semitono (y no un tono entero)?",
+    "reponse": "Entre los grados 3-4 y 7-8",
+    "choix": [
+      "Entre los grados 3-4 y 7-8",
+      "Entre los grados 1-2 y 5-6",
+      "Entre los grados 2-3 y 6-7",
+      "Entre todos los grados, por igual"
+    ],
+    "notesParChoix": {
+      "Entre los grados 1-2 y 5-6": "Dos tonos enteros en mayor: do-re y sol-la en do mayor.",
+      "Entre los grados 2-3 y 6-7": "También dos tonos enteros (re-mi, la-si en do mayor): el semitono viene justo después de cada uno.",
+      "Entre todos los grados, por igual": "Una sucesión de semitonos iguales es la escala cromática, no la mayor."
+    },
+    "explication": "El esquema de una escala mayor es siempre: tono, tono, semitono, tono, tono, tono, semitono, sea cual sea la nota de partida.\n\nFuente: https://fr.wikipedia.org/wiki/Mode_majeur",
+    "astuce": "En el piano, do mayor no tiene tecla negra entre MI-FA ni entre SI-DO: grados 3-4 y 7-8."
+  },
+  {
+    "id": "af00af00-3e55-4e20-822c-b510846eee92",
+    "statut": "traduite",
+    "enonce": "¿Cuántos enlaces covalentes suele formar el átomo de carbono con otros átomos?",
+    "reponse": "4",
+    "choix": [
+      "4",
+      "2",
+      "6",
+      "8"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta tetravalencia, unida a su capacidad de formar largas cadenas, explica por qué el carbono es la base de toda la química orgánica y de la vida.\n\nFuente: https://fr.wikipedia.org/wiki/Carbone",
+    "astuce": "Piensa en el metano, CH4: un solo carbono sostiene cuatro hidrógenos, uno por enlace."
+  },
+  {
+    "id": "97d9abd0-5786-426b-8143-542f609cabf4",
+    "statut": "traduite",
+    "enonce": "¿Cuántas caras tiene un icosaedro, uno de los cinco sólidos platónicos?",
+    "reponse": "20",
+    "choix": [
+      "20",
+      "12",
+      "8",
+      "30"
+    ],
+    "notesParChoix": {
+      "12": "Número de vértices del icosaedro y de caras del dodecaedro.",
+      "8": "Número de caras del octaedro, otro sólido platónico.",
+      "30": "Número de aristas del icosaedro."
+    },
+    "explication": "Todas sus caras son triángulos equiláteros idénticos; este sólido se usa, por ejemplo, como dado de veinte caras en algunos juegos de rol.\n\nFuente: https://fr.wikipedia.org/wiki/Icosa%C3%A8dre",
+    "astuce": "ICOSA- significa «veinte» en griego y -edro «cara»: el icosaedro tiene veinte caras."
+  },
+  {
+    "id": "abe1577e-0ca3-484e-98d9-e4d287d43b09",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el objeto ideal cuya radiación electromagnética solo depende de su temperatura, y cuyo estudio revolucionó la física hacia 1900?",
+    "reponse": "El cuerpo negro",
+    "choix": [
+      "El cuerpo negro",
+      "El cuerpo gris",
+      "El cuerpo blanco",
+      "El cuerpo transparente"
+    ],
+    "notesParChoix": {
+      "El cuerpo gris": "Objeto teórico que absorbe la misma fracción de radiación en todas las longitudes de onda, sin absorberlo todo.",
+      "El cuerpo blanco": "Nombre que a veces se da al cuerpo gris que casi no absorbe nada: lo contrario del cuerpo negro.",
+      "El cuerpo transparente": "Deja pasar la radiación en vez de absorberla, al contrario que el cuerpo negro."
+    },
+    "explication": "La incapacidad de la física clásica para explicar su espectro de emisión llevó a Max Planck a introducir, el 14 de diciembre de 1900, la idea de una energía intercambiada en cuantos.\n\nFuente: https://fr.wikipedia.org/wiki/Corps_noir",
+    "astuce": "Cuerpo NEGRO: absorbe toda la luz que recibe sin devolver nada, de ahí su nombre."
+  },
+  {
+    "id": "ab3ed292-4777-47b8-8d74-3e952ec61540",
+    "statut": "traduite",
+    "enonce": "En 1358, durante la guerra de los Cien Años y con el rey Juan II cautivo de los ingleses, ¿qué nombre se dio a la revuelta campesina que incendió el norte de Francia?",
+    "reponse": "La Jacquerie",
+    "choix": [
+      "La Jacquerie",
+      "La Fronda",
+      "La Praguería",
+      "Los Bonetes Rojos"
+    ],
+    "notesParChoix": {
+      "La Fronda": "Revuelta de la nobleza y el Parlamento contra el poder real, en el siglo XVII, cuando Luis XIV era niño.",
+      "La Praguería": "Revuelta de grandes señores contra Carlos VII, en 1440, muy posterior.",
+      "Los Bonetes Rojos": "Revuelta antifiscal bretona de 1675, bajo el reinado de Luis XIV."
+    },
+    "explication": "En 1358, tras la captura del rey Juan II el Bueno en Poitiers, los campesinos del Beauvaisis se sublevan contra la nobleza; la revuelta, llamada Jacquerie, es aplastada ya en junio, en Mello y en Meaux.\n\nFuente: https://fr.wikipedia.org/wiki/Grande_Jacquerie",
+    "astuce": "La nobleza apodaba «Jacques» al campesino: su revuelta de 1358 fue la JACQUERIE."
+  },
+  {
+    "id": "2d46813e-4864-4047-b029-7b82966aeb21",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la técnica de recrear en estudio, después del rodaje, los ruidos de la vida corriente (pasos, roces, golpes) que acompañan las imágenes de una película?",
+    "reponse": "Los efectos de sala",
+    "choix": [
+      "Los efectos de sala",
+      "El doblaje",
+      "La mezcla",
+      "El etalonaje"
+    ],
+    "notesParChoix": {
+      "El doblaje": "Sustitución de los diálogos por una versión en otro idioma, no la recreación de ruidos.",
+      "La mezcla": "Equilibrio final de las distintas pistas de sonido (diálogos, música, efectos) entre sí.",
+      "El etalonaje": "Corrección y armonización de los colores de la imagen, una etapa visual de posproducción."
+    },
+    "explication": "Los efectos de sala, o foley (por Jack Foley, que sistematizó el método en Hollywood), consisten en recrear en estudio los ruidos ligados a la imagen, a menudo más eficaces en pantalla que los sonidos captados en el rodaje.\n\nFuente: https://fr.wikipedia.org/wiki/Bruitage",
+    "astuce": "Se rehacen los ruidos en una SALA, después del rodaje: efectos de SALA."
+  },
+  {
+    "id": "0028d695-6238-48ab-937d-1cfe2db106cc",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la práctica competitiva y organizada de los videojuegos, que enfrenta a jugadores o equipos profesionales en torneos a veces con premios millonarios?",
+    "reponse": "Los esports",
+    "choix": [
+      "Los esports",
+      "El retrogaming",
+      "El let's play",
+      "La gamificación"
+    ],
+    "notesParChoix": {
+      "El retrogaming": "Práctica de jugar a videojuegos antiguos, o de coleccionarlos.",
+      "El let's play": "Vídeo de una partida comentada por quien la juega, centrado en su experiencia del juego.",
+      "La gamificación": "Aplicación de los mecanismos del juego a otros ámbitos, como el trabajo."
+    },
+    "explication": "Algunos países, como Corea del Sur, reconocen desde hace tiempo a ciertos jugadores profesionales igual que a los deportistas tradicionales.\n\nFuente: https://fr.wikipedia.org/wiki/Sport_%C3%A9lectronique",
+    "astuce": "Los esports son el deporte (SPORT) electrónico: torneos y profesionales, pero en pantalla."
+  }
+]

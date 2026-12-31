@@ -204,7 +204,7 @@ function OuLOnPart({ questions }: { questions: [number, number][] }) {
   );
 }
 
-const LANGUES: Record<string, string> = { fr: "français", en: "anglais" };
+const LANGUES: Record<string, string> = { fr: "français", en: "anglais", es: "espagnol" };
 
 export function PartiesSePassent({ a, periode }: { a: Activite; periode: Periode }) {
   const tables = a.tables.reduce((s, t) => s + t.n, 0);

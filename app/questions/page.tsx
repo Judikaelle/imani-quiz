@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DuelStage } from "@/components/quiz/duel-stage";
+import { LANGUES, NOMS_DES_LANGUES } from "@/lib/i18n/langues";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
 import { adresseEn, alternatesDe } from "@/lib/seo/public";
 import { CHEMIN_DES_QUESTIONS } from "@/lib/seo/questions";
@@ -15,7 +16,6 @@ export default async function QuestionsDuJeu() {
   const [t, langue] = await Promise.all([traductions(), langueDeLaRequete()]);
   const p = t.questionsPubliques;
   const questions = await questionsPubliques(langue);
-  const autre = langue === "fr" ? "en" : "fr";
   return (
     <>
       <DuelStage />
@@ -26,7 +26,9 @@ export default async function QuestionsDuJeu() {
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">{p.intro}</p>
           <p className="flex flex-wrap gap-x-6 text-sm font-bold text-muted-foreground">
             <span>{p.compte(questions.length)}</span>
-            <a href={adresseEn(CHEMIN_DES_QUESTIONS, autre)} hrefLang={autre} lang={autre} className="underline">{p.autreLangue}</a>
+            {LANGUES.filter((l) => l !== langue).map((l) => (
+              <a key={l} href={adresseEn(CHEMIN_DES_QUESTIONS, l)} hrefLang={l} lang={l} className="underline">{NOMS_DES_LANGUES[l]}</a>
+            ))}
           </p>
         </header>
         <ul className="grid gap-3 md:grid-cols-2">

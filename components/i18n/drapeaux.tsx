@@ -31,7 +31,18 @@ function Britannique({ className }: Props) {
   );
 }
 
+/** Sans les armoiries : illisibles à 20 px. */
+function Espagnol({ className }: Props) {
+  return (
+    <svg viewBox="0 0 3 2" aria-hidden="true" focusable="false" className={className}>
+      <rect width="3" height="2" fill="#AA151B" />
+      <rect y="0.5" width="3" height="1" fill="#F1BF00" />
+    </svg>
+  );
+}
+
 export const DRAPEAUX: Record<Langue, (props: Props) => React.JSX.Element> = {
   fr: Francais,
   en: Britannique,
+  es: Espagnol,
 };

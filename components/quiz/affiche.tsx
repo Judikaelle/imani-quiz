@@ -56,7 +56,7 @@ export function Affiche({
             reste le nom de l'écran, et la variante dit ce que la porte lance. */}
         <h1 className="flex flex-col items-center gap-2 md:items-start">
           {surtitre && <span className="text-sm font-black uppercase tracking-[0.18em]">{surtitre}</span>}
-          <span className="candy-title text-6xl leading-[0.85]" style={{ color: teinte }}>
+          <span className="candy-title text-[min(3.75rem,10.5vw)] leading-[0.85]" style={{ color: teinte }}>
             {titre}
           </span>
         </h1>

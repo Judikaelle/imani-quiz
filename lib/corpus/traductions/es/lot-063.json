@@ -1,0 +1,805 @@
+[
+  {
+    "id": "1010f062-ebec-4515-8fb7-06d859130995",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense hizo en los años 1950-1960 polémicos experimentos sobre el apego con monos rhesus, separados de su madre y puestos ante madres sustitutas artificiales?",
+    "reponse": "Harry Harlow",
+    "choix": [
+      "Harry Harlow",
+      "John Bowlby",
+      "Mary Ainsworth",
+      "René Spitz"
+    ],
+    "notesParChoix": null,
+    "explication": "Sus crías preferían aferrarse a la madre sustituta de tela suave antes que a la que llevaba el biberón. Estos experimentos, hoy considerados éticamente inaceptables, demostraron de forma impactante que el consuelo del tacto importaba tanto o más que la simple alimentación en la formación del vínculo de apego.\n\nFuente: https://fr.wikipedia.org/wiki/Harry_Harlow",
+    "astuce": "Harlow pone los monos, Bowlby la teoría, Ainsworth la «situación extraña»."
+  },
+  {
+    "id": "9ceedf75-1e14-40e3-8303-cfa0e281f7de",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense demostró, con ratas expuestas a un sabor dulce y luego a radiación que les daba náuseas, la aversión condicionada al sabor tras una sola asociación?",
+    "reponse": "John García",
+    "choix": [
+      "John García",
+      "B. F. Skinner",
+      "Robert Rescorla",
+      "Martin Seligman"
+    ],
+    "notesParChoix": {
+      "B. F. Skinner": "Figura del conductismo y del condicionamiento operante; los resultados de García sacudieron precisamente a esa escuela.",
+      "Robert Rescorla": "Especialista en condicionamiento clásico, coautor del modelo Rescorla-Wagner, pero no de este hallazgo.",
+      "Martin Seligman": "Conocido por la indefensión aprendida; con Hager llamó «síndrome de la salsa bearnesa» a la aversión humana al sabor, sin haberla descubierto."
+    },
+    "explication": "Ya en 1955, John García muestra que basta una sola asociación entre un sabor y un malestar causado por radiación para crear una aversión, incluso con mucho tiempo entre ambos, un resultado que cuestionó principios clásicos del condicionamiento pavloviano. El fenómeno lleva su nombre: el «efecto García».\n\nFuente: https://en.wikipedia.org/wiki/Conditioned_taste_aversion",
+    "astuce": "El «síndrome de la salsa bearnesa» de Seligman es el efecto García vivido en la mesa."
+  },
+  {
+    "id": "220fe436-1ee1-407c-9207-0280b9f74f66",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense propuso una teoría de etapas del desarrollo moral, del nivel preconvencional al posconvencional?",
+    "reponse": "Lawrence Kohlberg",
+    "choix": [
+      "Lawrence Kohlberg",
+      "Jean Piaget",
+      "Erik Erikson",
+      "Albert Bandura"
+    ],
+    "notesParChoix": null,
+    "explication": "Su teoría se basa en cómo las personas justifican sus decisiones ante dilemas morales.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9orie_du_d%C3%A9veloppement_moral_de_Kohlberg",
+    "astuce": "En KohlBERG suena Berg, «montaña» en alemán: su moral se sube por escalones."
+  },
+  {
+    "id": "7197e070-45de-4ccf-a536-ffa3f9730734",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense realizó en los años 1970 un famoso experimento de cárcel simulada en la Universidad de Stanford, interrumpido a los seis días por derivas preocupantes?",
+    "reponse": "Philip Zimbardo",
+    "choix": [
+      "Philip Zimbardo",
+      "Stanley Milgram",
+      "Solomon Asch",
+      "Leon Festinger"
+    ],
+    "notesParChoix": {
+      "Stanley Milgram": "Autor del experimento de obediencia a la autoridad, en el que se creía dar descargas eléctricas.",
+      "Solomon Asch": "Autor del experimento sobre la conformidad dentro de un grupo, publicado en 1951.",
+      "Leon Festinger": "Autor de la teoría de la disonancia cognitiva."
+    },
+    "explication": "Estudiantes designados al azar como guardias pronto maltrataron a quienes hacían de reclusos; Zimbardo veía en ello la fuerza de la situación sobre la moral. Esa lectura hoy se discute: según la investigación de Thibault Le Texier (2018), los guardias habían recibido instrucciones.\n\nFuente: https://fr.wikipedia.org/wiki/Exp%C3%A9rience_de_Stanford",
+    "astuce": "En zimBARdo hay BARrotes: es el hombre de la cárcel simulada de Stanford."
+  },
+  {
+    "id": "fd4a7df4-38ab-4d8c-9c18-261c3f145753",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense teorizó el «pensamiento de grupo» (groupthink), que explica cómo un grupo muy unido puede decidir mal por exceso de conformismo interno?",
+    "reponse": "Irving Janis",
+    "choix": [
+      "Irving Janis",
+      "Solomon Asch",
+      "Kurt Lewin",
+      "Muzafer Sherif"
+    ],
+    "notesParChoix": null,
+    "explication": "Janis estudió varias decisiones políticas desastrosas, como el fallido desembarco de Bahía de Cochinos en Cuba en 1961, para mostrar cómo la cohesión de un grupo que decide puede ahogar las voces discrepantes y llevar a la ceguera colectiva.\n\nFuente: https://fr.wikipedia.org/wiki/Pens%C3%A9e_de_groupe",
+    "astuce": "En Asch, una sola persona cede ante el grupo; en Janis, todo el grupo se equivoca junto."
+  },
+  {
+    "id": "e5bd6558-c304-4eb1-9333-4d6b21597a28",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense de origen alemán desarrolló la teoría de las ocho etapas del desarrollo psicosocial, del nacimiento a la vejez?",
+    "reponse": "Erik Erikson",
+    "choix": [
+      "Erik Erikson",
+      "Jean Piaget",
+      "Lawrence Kohlberg",
+      "Urie Bronfenbrenner"
+    ],
+    "notesParChoix": null,
+    "explication": "Erikson popularizó el término «crisis de identidad», un concepto central de su teoría aplicado sobre todo a la adolescencia, cuando hay que construirse una identidad estable frente a las expectativas sociales.\n\nFuente: https://fr.wikipedia.org/wiki/Erik_Erikson",
+    "astuce": "ERIKSON, «hijo de Erik», es un apellido que se puso: el hombre de la identidad forjó la suya."
+  },
+  {
+    "id": "1808d446-dc01-49e6-8a84-0d4a60535306",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense de origen ruso desarrolló la teoría de los sistemas ecológicos del desarrollo, con microsistema, mesosistema, exosistema, macrosistema y cronosistema?",
+    "reponse": "Urie Bronfenbrenner",
+    "choix": [
+      "Urie Bronfenbrenner",
+      "Lev Vygotski",
+      "Jean Piaget",
+      "Erik Erikson"
+    ],
+    "notesParChoix": {
+      "Lev Vygotski": "Psicólogo soviético de la zona de desarrollo próximo, no de la teoría de los sistemas ecológicos.",
+      "Jean Piaget": "Psicólogo suizo de las etapas del desarrollo cognitivo, distinto del enfoque ecológico de Bronfenbrenner.",
+      "Erik Erikson": "Psicólogo de las ocho etapas del desarrollo psicosocial, teoría distinta del enfoque ecológico."
+    },
+    "explication": "Nacido en Moscú, Bronfenbrenner expuso este modelo, de sistemas encajados como muñecas rusas, en «The Ecology of Human Development» (1979), y en 1986 le añadió el cronosistema, que mete el tiempo en el análisis.\n\nFuente: https://fr.wikipedia.org/wiki/Urie_Bronfenbrenner",
+    "astuce": null
+  },
+  {
+    "id": "f314bcfd-06ce-4110-a55b-5c7c69fb5775",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense, tras teorizar la «indefensión aprendida», fundó en los años 1990 la corriente de la psicología positiva?",
+    "reponse": "Martin Seligman",
+    "choix": [
+      "Martin Seligman",
+      "Mihaly Csikszentmihalyi",
+      "Aaron Beck",
+      "Albert Bandura"
+    ],
+    "notesParChoix": {
+      "Mihaly Csikszentmihalyi": "También pionero de la psicología positiva, pero la indefensión aprendida no es suya.",
+      "Aaron Beck": "Psiquiatra y no psicólogo; ni la indefensión aprendida ni la psicología positiva son suyas.",
+      "Albert Bandura": "Psicólogo canadiense; la indefensión aprendida no es suya y no fundó la psicología positiva."
+    },
+    "explication": "Martin Seligman, conocido ya en los años 1960-1970 por su teoría de la indefensión aprendida (learned helplessness), fundó en los años 1990 la psicología positiva, centrada en estudiar el bienestar y el florecimiento y no solo los trastornos mentales.\n\nFuente: https://fr.wikipedia.org/wiki/Martin_Seligman",
+    "astuce": "SELIGman, como «selig», «muy feliz» en alemán: un apellido hecho para la psicología positiva."
+  },
+  {
+    "id": "f23bf156-b9e0-4f85-a7dd-dac99a129a5e",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense, figura central de la «revolución cognitiva» de los años 1950, teorizó el «andamiaje» (scaffolding), el apoyo de una persona adulta para que la criatura resuelva sola un problema?",
+    "reponse": "Jerome Bruner",
+    "choix": [
+      "Jerome Bruner",
+      "Lev Vygotski",
+      "Jean Piaget",
+      "Howard Gardner"
+    ],
+    "notesParChoix": {
+      "Lev Vygotski": "Psicólogo soviético muerto en 1934: ni estadounidense ni protagonista de la revolución cognitiva.",
+      "Jean Piaget": "Psicólogo suizo, no estadounidense.",
+      "Howard Gardner": "Psicólogo estadounidense, pero nacido en 1943: demasiado joven para la revolución cognitiva de los 50."
+    },
+    "explication": "Bruner lo une a un segundo concepto, el «formato»: intercambios regulares y ritualizados entre la persona adulta y la criatura, dentro de los cuales esta va ganando autonomía poco a poco.\n\nFuente: https://fr.wikipedia.org/wiki/Jerome_Bruner",
+    "astuce": "Vygotski traza la zona de desarrollo próximo; el andamio para subir a ella es de Bruner."
+  },
+  {
+    "id": "bc08f681-a15a-4928-90b7-a006722f079b",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo estadounidense, fundador del conductismo, hizo el polémico «experimento del pequeño Albert» sobre el condicionamiento del miedo en un bebé?",
+    "reponse": "John B. Watson",
+    "choix": [
+      "John B. Watson",
+      "B. F. Skinner",
+      "Iván Pávlov",
+      "Albert Bandura"
+    ],
+    "notesParChoix": null,
+    "explication": "John Broadus Watson lanza el conductismo en 1913 con un artículo-manifiesto, «La psicología tal como la ve el conductista»: la psicología solo debe estudiar conductas observables, no la conciencia. En 1920, con Rosalie Rayner, enseña a un bebé de once meses, «Albert», a temer a una rata blanca a la que hasta entonces se acercaba sin miedo, haciendo sonar un ruido violento cada vez que tiende la mano; el miedo se extiende luego a otros objetos peludos. El niño deja el estudio antes de cualquier intento de descondicionarlo: el experimento sigue siendo un caso de manual de faltas éticas.\n\nFuente: https://fr.wikipedia.org/wiki/John_B._Watson",
+    "astuce": "Pávlov el perro, Skinner la caja, Bandura el muñeco Bobo; el pequeño Albert es de Watson."
+  },
+  {
+    "id": "2d28f9d8-e575-4027-aaa0-a7e6bff0cc14",
+    "statut": "traduite",
+    "enonce": "¿A quién se considera el fundador de la teoría de la atribución, por sostener en «The Psychology of Interpersonal Relations» (1958) que actuamos como «psicólogos ingenuos» que buscan las causas de la conducta ajena?",
+    "reponse": "Fritz Heider",
+    "choix": [
+      "Fritz Heider",
+      "Harold Kelley",
+      "Edward E. Jones",
+      "Daryl Bem"
+    ],
+    "notesParChoix": {
+      "Harold Kelley": "Prolongó a Heider con su modelo de covariación: atribuimos una conducta a la causa presente cuando ocurre y ausente cuando no.",
+      "Edward E. Jones": "Con Keith Davis, propone en 1965 la teoría de las inferencias correspondientes: cómo deducimos los rasgos ajenos a partir de sus actos. Una prolongación de Heider.",
+      "Daryl Bem": "Autor de la teoría de la autopercepción: deducimos nuestras actitudes de nuestra conducta, como haríamos con otras personas."
+    },
+    "explication": "Fritz Heider sentó las bases de la teoría de la atribución al mostrar que la gente corriente intenta, como científicos aficionados, inferir las causas ocultas de la conducta ajena a partir de lo que observa. Ya en 1944, con Simmel, había mostrado que quienes miran atribuyen intenciones a simples figuras geométricas en movimiento.\n\nFuente: https://fr.wikipedia.org/wiki/Attribution_causale",
+    "astuce": "Kelley la covariación, Jones la inferencia, Bem la autopercepción; el psicólogo ingenuo, Heider."
+  },
+  {
+    "id": "306c0d32-524d-45ef-ad58-0e4ccad0fad9",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo es el autor de la teoría del aprendizaje social, ilustrada con el famoso experimento del muñeco Bobo?",
+    "reponse": "Albert Bandura",
+    "choix": [
+      "Albert Bandura",
+      "John B. Watson",
+      "B. F. Skinner",
+      "Jean Piaget"
+    ],
+    "notesParChoix": null,
+    "explication": "Realizado en 1961 por este psicólogo canadiense-estadounidense, el experimento muestra que las criaturas pueden aprender una conducta agresiva con solo observar a una persona adulta.\n\nFuente: https://fr.wikipedia.org/wiki/Albert_Bandura",
+    "astuce": "Bandura y Bobo, dos B: el psicólogo y su muñeco."
+  },
+  {
+    "id": "b7161721-dad5-4e3e-9945-f8560c18478a",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo es el autor de la teoría de las inteligencias múltiples, que distingue por ejemplo la inteligencia lógico-matemática de la corporal-cinestésica?",
+    "reponse": "Howard Gardner",
+    "choix": [
+      "Howard Gardner",
+      "Daniel Goleman",
+      "Jean Piaget",
+      "Albert Bandura"
+    ],
+    "notesParChoix": {
+      "Daniel Goleman": "Psicólogo estadounidense, autor de «Inteligencia emocional» (1995), no de las inteligencias múltiples.",
+      "Jean Piaget": "Psicólogo suizo, conocido por las etapas del desarrollo de la inteligencia infantil.",
+      "Albert Bandura": "Psicólogo canadiense de la Universidad Stanford, conocido por su teoría del aprendizaje social."
+    },
+    "explication": "Su teoría, publicada en 1983, cuestiona la idea de una inteligencia general única que se pueda medir solo con el CI.\n\nFuente: https://fr.wikipedia.org/wiki/Howard_Gardner",
+    "astuce": "GARDNER suena a gardener, «jardinero» en inglés: cultiva todo un jardín de inteligencias."
+  },
+  {
+    "id": "4430e15a-bd0a-4e84-825c-cd5b1416c6a1",
+    "statut": "traduite",
+    "enonce": "¿A qué psicólogo y filósofo, figura del pragmatismo y autor de «Principios de psicología» (1890), se presenta a menudo como el padre de la psicología estadounidense?",
+    "reponse": "William James",
+    "choix": [
+      "William James",
+      "Wilhelm Wundt",
+      "John Dewey",
+      "B. F. Skinner"
+    ],
+    "notesParChoix": {
+      "Wilhelm Wundt": "Psicólogo alemán, fundador en Leipzig, en 1879, del primer laboratorio de psicología experimental de Europa: un padre de la psicología, pero en Alemania y ajeno al pragmatismo.",
+      "John Dewey": "Filósofo y psicólogo estadounidense, también pragmatista, pero su manual se titula «Psychology» (1887); el título de padre de la psicología estadounidense es de William James, mayor que él.",
+      "B. F. Skinner": "Psicólogo estadounidense del siglo XX, figura del conductismo, muy posterior a James."
+    },
+    "explication": "Ya a mediados de los años 1870, William James funda en Harvard el primer laboratorio estadounidense de psicología; con Charles Sanders Peirce, funda además el pragmatismo. Sus «Principios de psicología» (1890) marcaron la disciplina.\n\nFuente: https://fr.wikipedia.org/wiki/William_James",
+    "astuce": "Wundt es el padre alemán; el estadounidense es William James, hermano del novelista Henry James."
+  },
+  {
+    "id": "cd436d07-c023-40ae-8ba6-011672e3e0ca",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo y psiquiatra francés creó el término «subconsciente» y la teoría de la disociación psíquica, expuestos en su obra «El automatismo psicológico» (1889)?",
+    "reponse": "Pierre Janet",
+    "choix": [
+      "Pierre Janet",
+      "Jean-Martin Charcot",
+      "Théodule Ribot",
+      "Hippolyte Bernheim"
+    ],
+    "notesParChoix": null,
+    "explication": "Pierre Janet acuñó el término «subconsciente» y desarrolló una teoría de la disociación basada en conceptos como el automatismo psicológico y el estrechamiento del campo de conciencia, ligada a su trabajo clínico sobre la histeria.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_Janet",
+    "astuce": "SUBconsciente para Janet, INconsciente para Freud: los dos se disputaron la primacía."
+  },
+  {
+    "id": "92c4d6c9-dbbb-429b-94dd-005133905b9a",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo germano-estadounidense, cofundador de la psicología de la forma (Gestalt), mostró en los años 1910 el aprendizaje por «insight» observando a chimpancés resolver problemas en Tenerife?",
+    "reponse": "Wolfgang Köhler",
+    "choix": [
+      "Wolfgang Köhler",
+      "Max Wertheimer",
+      "Kurt Koffka",
+      "Edward Thorndike"
+    ],
+    "notesParChoix": {
+      "Max Wertheimer": "Cofundador de la Gestalt con Köhler, pero conocido sobre todo por sus trabajos sobre la percepción del movimiento.",
+      "Kurt Koffka": "Tercer cofundador de la Gestalt, sin los experimentos con chimpancés de Tenerife.",
+      "Edward Thorndike": "Teorizó más bien un aprendizaje por ensayo y error progresivo (ley del efecto), sin insight súbito."
+    },
+    "explication": "Wolfgang Köhler (1887-1967), cofundador con Wertheimer y Koffka de la psicología de la forma (Gestalt), observó entre 1913 y 1920 en Tenerife a chimpancés que resolvían problemas reorganizando de golpe la situación (el «insight»), en ruptura con el conductismo dominante.\n\nFuente: https://fr.wikipedia.org/wiki/Wolfgang_K%C3%B6hler",
+    "astuce": "Köhler y su chimpancé Sultán, que encaja dos palos; Thorndike y sus gatos enjaulados."
+  },
+  {
+    "id": "35e4c666-4219-478d-8bd4-6e24d2101f2b",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo humanista estadounidense desarrolló el enfoque centrado en la persona en psicoterapia, basado en la empatía, la congruencia y la aceptación incondicional?",
+    "reponse": "Carl Rogers",
+    "choix": [
+      "Carl Rogers",
+      "Abraham Maslow",
+      "Erich Fromm",
+      "Rollo May"
+    ],
+    "notesParChoix": {
+      "Abraham Maslow": "Teórico de la jerarquía de necesidades, popularizada como pirámide (que nunca dibujó); no del enfoque centrado en la persona.",
+      "Erich Fromm": "Psicoanalista humanista, autor de «El miedo a la libertad», no de este enfoque terapéutico.",
+      "Rollo May": "Figura de la psicología existencial estadounidense, distinta del enfoque de Rogers."
+    },
+    "explication": "Carl Rogers (1902-1987), psicólogo humanista estadounidense, desarrolló desde los años 1940-1950 la «terapia no directiva», convertida en «enfoque centrado en la persona», que descansa en tres actitudes de quien hace terapia: empatía, congruencia y aceptación incondicional.\n\nFuente: https://fr.wikipedia.org/wiki/Carl_Rogers",
+    "astuce": "«Roger», mensaje recibido: en Carl Rogers, la terapia escucha y reformula sin juzgar."
+  },
+  {
+    "id": "c01d136a-496b-4483-a8be-d661ddd09a98",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo social estadounidense sentó en 1954 las bases de la teoría de la comparación social, según la cual evaluamos nuestras opiniones y aptitudes comparándonos con otras personas?",
+    "reponse": "Leon Festinger",
+    "choix": [
+      "Leon Festinger",
+      "Solomon Asch",
+      "Stanley Milgram",
+      "Philip Zimbardo"
+    ],
+    "notesParChoix": {
+      "Solomon Asch": "Conocido por sus experimentos sobre el conformismo, a principios de los 50: una persona se suma a la opinión falsa y unánime de un grupo.",
+      "Stanley Milgram": "Conocido por sus experimentos sobre la obediencia a la autoridad, de 1960 a 1963.",
+      "Philip Zimbardo": "Conocido por el experimento de la cárcel de Stanford, en 1971."
+    },
+    "explication": "La expone en el artículo «A Theory of Social Comparison Processes», publicado en la revista Human Relations; poco después, la revista Fortune lo incluye entre los diez científicos más prometedores de Estados Unidos.\n\nFuente: https://fr.wikipedia.org/wiki/Leon_Festinger",
+    "astuce": "En un FESTín se mira de reojo el plato ajeno: FESTinger es la comparación social."
+  },
+  {
+    "id": "263105d8-c9f6-413a-b913-49f7e096d43c",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo social estadounidense teorizó en 1995, con Joshua Aronson, la «amenaza del estereotipo», al ver que presentar un test como medida de la capacidad intelectual bajaba los resultados de estudiantes negros?",
+    "reponse": "Claude Steele",
+    "choix": [
+      "Claude Steele",
+      "Philip Zimbardo",
+      "Henri Tajfel",
+      "Albert Bandura"
+    ],
+    "notesParChoix": {
+      "Philip Zimbardo": "Psicólogo del experimento de la cárcel de Stanford (1971), sin relación con la amenaza del estereotipo.",
+      "Henri Tajfel": "Psicólogo social de la teoría de la identidad social y los grupos mínimos, un tema distinto.",
+      "Albert Bandura": "Psicólogo del aprendizaje social por imitación, no de la amenaza del estereotipo."
+    },
+    "explication": "Steele y Aronson publicaron este estudio en 1995 en el Journal of Personality and Social Psychology: con igual nivel escolar, el alumnado negro rendía peor que el blanco en un test presentado como medida de su capacidad intelectual, pero igual de bien cuando se presentaba como un simple ejercicio. Muy estudiado desde entonces, el efecto sigue en discusión: algunos metaanálisis lo consideran débil e inflado por el sesgo de publicación.\n\nFuente: https://fr.wikipedia.org/wiki/Menace_du_stéréotype",
+    "astuce": "STEELE suena a steal, «robar» en inglés: la amenaza del estereotipo ROBA puntos."
+  },
+  {
+    "id": "1354faf6-1dd1-487a-aeb6-1dc0509a2759",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo social estadounidense teorizó en «Influence» (1984), «Influencia» en español, seis principios fundamentales de persuasión, como la reciprocidad, la autoridad y la prueba social?",
+    "reponse": "Robert Cialdini",
+    "choix": [
+      "Robert Cialdini",
+      "Solomon Asch",
+      "Serge Moscovici",
+      "Irving Janis"
+    ],
+    "notesParChoix": {
+      "Solomon Asch": "Psicólogo de los experimentos de conformidad de grupo ante un juicio perceptivo erróneo.",
+      "Serge Moscovici": "Psicólogo social de la influencia minoritaria, distinta de los mecanismos de persuasión de masas de Cialdini.",
+      "Irving Janis": "Psicólogo del «pensamiento de grupo» (groupthink); también estudió la persuasión en Yale con Carl Hovland, pero los seis principios de 1984 son de Cialdini."
+    },
+    "explication": "Cialdini formalizó estos seis principios de persuasión en su libro de 1984, tras tres años infiltrado entre vendedores de autos usados y vendedores a domicilio; en 2016 propuso un séptimo, la unidad (el sentimiento de pertenecer al mismo grupo).\n\nFuente: https://en.wikipedia.org/wiki/Robert_Cialdini",
+    "astuce": "Asch el conformismo, Janis el grupo que piensa, Moscovici las minorías, Cialdini la persuasión."
+  },
+  {
+    "id": "e62d59de-8798-4d1f-9ec5-72be47ca6086",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo social franco-rumano teorizó la «influencia minoritaria», mostrando que una minoría coherente y constante puede hacer cambiar de postura a la mayoría?",
+    "reponse": "Serge Moscovici",
+    "choix": [
+      "Serge Moscovici",
+      "Henri Tajfel",
+      "Solomon Asch",
+      "Irving Janis"
+    ],
+    "notesParChoix": {
+      "Henri Tajfel": "Psicólogo social nacido en Polonia, no en Rumanía: la influencia minoritaria no es suya.",
+      "Solomon Asch": "Psicólogo estadounidense nacido en Polonia: la influencia minoritaria no es suya.",
+      "Irving Janis": "Psicólogo estadounidense nacido en Buffalo: la influencia minoritaria no es suya."
+    },
+    "explication": "Moscovici lo mostró en 1969: dos cómplices que llamaban sin variar «verdes» a unas diapositivas azules arrastraban a otras personas a decir «verde», mientras que si alternaban los dos colores, su influencia caía al nivel de los grupos de control. También fundó la teoría de las representaciones sociales.\n\nFuente: https://fr.wikipedia.org/wiki/Influence_minoritaire",
+    "astuce": "Asch: el grupo doblega a una persona. Moscovici: una minoría tenaz doblega al grupo."
+  },
+  {
+    "id": "fed58ee8-22e4-4f99-876d-02ed4cdc6a3c",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo suizo desarrolló una teoría de las etapas del desarrollo cognitivo infantil?",
+    "reponse": "Jean Piaget",
+    "choix": [
+      "Jean Piaget",
+      "Sigmund Freud",
+      "Lev Vygotski",
+      "Erik Erikson"
+    ],
+    "notesParChoix": null,
+    "explication": "Piaget mostró que las criaturas no piensan simplemente «peor» que las personas adultas, sino con lógicas cualitativamente distintas en cada edad, una idea que revolucionó la pedagogía del siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_Piaget",
+    "astuce": "Suizo como los relojes PIAGET: el psicólogo de las etapas lleva el mismo nombre."
+  },
+  {
+    "id": "66d3acf6-ae75-451c-923f-8099884098c4",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo, antiguo colaborador de Freud, teorizó el «complejo de inferioridad» y fundó la psicología individual?",
+    "reponse": "Alfred Adler",
+    "choix": [
+      "Alfred Adler",
+      "Carl Gustav Jung",
+      "Otto Rank",
+      "Wilhelm Reich"
+    ],
+    "notesParChoix": {
+      "Carl Gustav Jung": "Psiquiatra suizo, otro discípulo de Freud que se hizo disidente: funda la psicología analítica (inconsciente colectivo, arquetipos).",
+      "Otto Rank": "Psicoanalista austriaco del primer círculo freudiano, conocido por «El trauma del nacimiento» (1924), que lo separa de Freud.",
+      "Wilhelm Reich": "Psicoanalista austriaco de la generación siguiente, conocido por la «coraza caracterial» y el «orgón»."
+    },
+    "explication": "A diferencia de Freud, que ponía la sexualidad en el centro de la psique, Adler insistía en la voluntad de poder y en superar un sentimiento de inferioridad original como motor principal del desarrollo de la personalidad.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_Adler",
+    "astuce": "ADLER es «águila» en alemán: apuntar alto para compensar el sentimiento de inferioridad."
+  },
+  {
+    "id": "5ed8f272-079c-4d93-b85f-af212ba1c2f4",
+    "statut": "traduite",
+    "enonce": "¿Qué científico descubrió el reflejo condicionado al observar a perros que salivaban ante una señal sonora (metrónomo, timbre) que anunciaba su comida?",
+    "reponse": "Iván Pávlov",
+    "choix": [
+      "Iván Pávlov",
+      "B. F. Skinner",
+      "John B. Watson",
+      "Wilhelm Wundt"
+    ],
+    "notesParChoix": {
+      "B. F. Skinner": "Psicólogo estadounidense del condicionamiento operante: el animal aprende por las consecuencias de sus actos, en la «caja de Skinner», no salivando ante una señal.",
+      "John B. Watson": "Psicólogo estadounidense, fundador del conductismo: gracias sobre todo a sus escritos se conocieron en Occidente los trabajos de Pávlov.",
+      "Wilhelm Wundt": "Psicólogo alemán, fundador de la psicología experimental (laboratorio de Leipzig, 1879), ajeno a los perros de Pávlov."
+    },
+    "explication": "Pávlov descubrió el fenómeno casi por accidente al notar que sus perros empezaban a salivar antes incluso de recibir la comida, en cuanto aparecía el preparador que solía alimentarlos. Luego asoció la comida a sonidos: metrónomo, timbre, silbato, diapasón.\n\nFuente: https://fr.wikipedia.org/wiki/Ivan_Pavlov",
+    "astuce": "«Pávlov, y a babear»: sus perros salivaban con la señal que anunciaba la comida."
+  },
+  {
+    "id": "7fac34c4-db39-4907-8230-5eed8a46ec16",
+    "statut": "traduite",
+    "enonce": "¿Qué científico es famoso por sus experimentos de condicionamiento operante con ratas y palomas, en una caja que hoy lleva su nombre?",
+    "reponse": "B. F. Skinner",
+    "choix": [
+      "B. F. Skinner",
+      "Iván Pávlov",
+      "John B. Watson",
+      "Edward Thorndike"
+    ],
+    "notesParChoix": {
+      "Iván Pávlov": "Fisiólogo ruso del condicionamiento clásico (o respondiente), estudiado en la salivación de los perros: la caja no es suya.",
+      "John B. Watson": "Psicólogo estadounidense, fundador del conductismo, en el que Skinner se inspiró; ninguna caja lleva su nombre.",
+      "Edward Thorndike": "Autor de la ley del efecto (1911), sobre la que Skinner construyó el condicionamiento operante."
+    },
+    "explication": "Skinner mostró que la conducta se podía moldear con refuerzos positivos o negativos repetidos, una teoría conductista que influyó mucho en la pedagogía e incluso en el diseño de los videojuegos modernos.\n\nFuente: https://fr.wikipedia.org/wiki/Burrhus_Frederic_Skinner",
+    "astuce": "El perro de Pávlov saliva; la rata de Skinner, en su caja, aprieta una palanca."
+  },
+  {
+    "id": "8253a747-6c65-44f5-badd-9ba4002e316a",
+    "statut": "traduite",
+    "enonce": "¿Con qué objetivo inicial creó Alfred Binet, con Théodore Simon, su escala métrica de la inteligencia en 1905?",
+    "reponse": "Detectar al alumnado que necesitaba un apoyo especial",
+    "choix": [
+      "Detectar al alumnado que necesitaba un apoyo especial",
+      "Medir una inteligencia innata para separar al alumnado",
+      "Seleccionar a los reclutas más aptos para el ejército",
+      "Crear una clasificación mundial del CI de personas adultas"
+    ],
+    "notesParChoix": {
+      "Medir una inteligencia innata para separar al alumnado": "Binet creía que la inteligencia evoluciona y quería devolver a este alumnado a las clases ordinarias, no separarlo para siempre.",
+      "Seleccionar a los reclutas más aptos para el ejército": "El encargo venía del Ministerio de Instrucción Pública y apuntaba a escolares, no a soldados.",
+      "Crear una clasificación mundial del CI de personas adultas": "El cociente intelectual no aparece hasta 1912, con William Stern, y la escala de 1905 mide la edad mental infantil."
+    },
+    "explication": "Con la escuela ya obligatoria, el Ministerio de Instrucción Pública quería detectar a quienes no podían seguir la clase ordinaria. Binet se negaba a excluirlos: quería devolverlos cuanto antes a las clases normales. En Estados Unidos, Lewis Terman haría de su escala, convertida en el Stanford-Binet, un instrumento de selección.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_Binet",
+    "astuce": null
+  },
+  {
+    "id": "796cba74-27d6-44e3-aa87-03663443ce53",
+    "statut": "traduite",
+    "enonce": "¿Qué etólogo, Nobel de Medicina compartido en 1973, formuló en 1963 las «cuatro preguntas» que aún sirven de marco para estudiar la conducta animal?",
+    "reponse": "Niko Tinbergen",
+    "choix": [
+      "Niko Tinbergen",
+      "Konrad Lorenz",
+      "Karl von Frisch",
+      "B. F. Skinner"
+    ],
+    "notesParChoix": {
+      "Konrad Lorenz": "Etólogo austriaco, Nobel compartido de 1973 y cofundador de la etología con Tinbergen, famoso por la impronta en los gansitos.",
+      "Karl von Frisch": "Etólogo austriaco, tercer premiado del Nobel de 1973, pero no autor de las cuatro preguntas.",
+      "B. F. Skinner": "Psicólogo estadounidense, figura del conductismo; no compartió el Nobel de 1973."
+    },
+    "explication": "En «On aims and methods of ethology» (1963), Tinbergen propone estudiar cualquier conducta desde cuatro ángulos: sus causas inmediatas, su desarrollo en el individuo, su función y su evolución. Neerlandés instalado en Oxford en 1949, fundó la etología con Konrad Lorenz.\n\nFuente: https://fr.wikipedia.org/wiki/Nikolaas_Tinbergen",
+    "astuce": "Como TINtín el reportero, TINbergen hace preguntas: cuatro, sobre toda conducta animal."
+  },
+  {
+    "id": "f9c402b5-9c9b-48f8-8a61-94ba917c6afb",
+    "statut": "traduite",
+    "enonce": "¿Qué experimento de psicología social, hecho en 1954 por Muzafer Sherif en un campamento de Oklahoma, estudió cómo surgen conflictos entre grupos de chicos y cómo se resuelven cooperando?",
+    "reponse": "El experimento de la cueva de los ladrones",
+    "choix": [
+      "El experimento de la cueva de los ladrones",
+      "El experimento de Stanford",
+      "El experimento de Milgram",
+      "El experimento de Asch"
+    ],
+    "notesParChoix": {
+      "El experimento de Stanford": "Simulación carcelaria de 1971, sin relación con los conflictos entre grupos.",
+      "El experimento de Milgram": "Estudió la obediencia a la autoridad, no los conflictos entre grupos de niños.",
+      "El experimento de Asch": "Estudió la conformidad con el juicio erróneo de un grupo, no el origen de conflictos entre grupos."
+    },
+    "explication": "El nombre viene del parque estatal de Robbers Cave, que rodeaba el campamento. Sherif reunió allí a 22 chicos de unos 11 años que no se conocían; la competición enfrenta a los dos grupos, y solo unas metas comunes, inalcanzables para un grupo solo, los reconcilian.\n\nFuente: https://fr.wikipedia.org/wiki/Muzafer_Sherif",
+    "astuce": "Asaltos y cabañas destrozadas: en la cueva de los LADRONES, las dos bandas hacían honor al nombre."
+  },
+  {
+    "id": "55ced37d-1c11-476f-ad57-c7e685df32b1",
+    "statut": "traduite",
+    "enonce": "¿Qué figura del psicoanálisis teorizó en el bebé los conceptos de «posición esquizo-paranoide» y «posición depresiva»?",
+    "reponse": "Melanie Klein",
+    "choix": [
+      "Melanie Klein",
+      "Anna Freud",
+      "Donald Winnicott",
+      "Karen Horney"
+    ],
+    "notesParChoix": {
+      "Anna Freud": "Rival institucional de Klein en Londres, se centró en los mecanismos de defensa del yo.",
+      "Donald Winnicott": "Teórico del objeto transicional, influido por Klein pero autor de un concepto distinto.",
+      "Karen Horney": "Psicoanalista germano-estadounidense, conocida por criticar la «envidia del pene» freudiana y por su neofreudismo culturalista."
+    },
+    "explication": "Melanie Klein (1882-1960) desarrolló, a partir del psicoanálisis de criaturas muy pequeñas, las nociones de posición esquizo-paranoide (escisión y proyección) y de posición depresiva (integración de las ambivalencias), que marcaron a fondo la escuela británica de las relaciones de objeto.\n\nFuente: https://fr.wikipedia.org/wiki/Melanie_Klein",
+    "astuce": "«Klein» significa «pequeño» en alemán: Melanie KLEIN sondeó la mente de los más pequeños."
+  },
+  {
+    "id": "45524d64-e2fa-4e16-9d41-fe6ce831c46b",
+    "statut": "traduite",
+    "enonce": "¿Qué psicoanalista publicó en 1936 «El yo y los mecanismos de defensa», que describe los procesos inconscientes con que el yo se protege de la angustia?",
+    "reponse": "Anna Freud",
+    "choix": [
+      "Anna Freud",
+      "Melanie Klein",
+      "Karen Horney",
+      "Marie Bonaparte"
+    ],
+    "notesParChoix": {
+      "Melanie Klein": "Psicoanalista rival de Anna Freud, teórica de las posiciones esquizo-paranoide y depresiva del bebé.",
+      "Karen Horney": "Psicoanalista germano-estadounidense, opuesta a la «envidia del pene» freudiana; desde 1937 describe las estrategias infantiles de defensa contra la «angustia básica».",
+      "Marie Bonaparte": "Psicoanalista francesa, discípula y traductora de Freud, a quien ayudó a salir de Viena en 1938; el libro de 1936 no es suyo."
+    },
+    "explication": "Anna Freud (1895-1982), hija de Sigmund Freud, publicó en 1936 «El yo y los mecanismos de defensa», obra clásica que describe con ejemplos concretos las estrategias inconscientes del yo contra la angustia: represión, proyección, sublimación, identificación con el agresor…\n\nFuente: https://fr.wikipedia.org/wiki/Anna_Freud",
+    "astuce": "Bonaparte traducía al padre, Klein discutía a la hija: el libro de las defensas es de Anna Freud."
+  },
+  {
+    "id": "02209ef7-ebcc-4a74-b158-58c0c570e724",
+    "statut": "traduite",
+    "enonce": "¿Qué psicoanalista germano-estadounidense criticó la «envidia del pene» de Freud, opuso la idea de una envidia masculina de la maternidad reprimida por la sociedad y sentó las bases de un psicoanálisis feminista?",
+    "reponse": "Karen Horney",
+    "choix": [
+      "Karen Horney",
+      "Anna Freud",
+      "Melanie Klein",
+      "Margaret Mahler"
+    ],
+    "notesParChoix": {
+      "Anna Freud": "Hija de Freud, más fiel a la ortodoxia freudiana que Horney, centrada en los mecanismos de defensa.",
+      "Melanie Klein": "Teórica del psicoanálisis infantil, sin una crítica feminista central del freudismo clásico.",
+      "Margaret Mahler": "Psicoanalista del desarrollo del bebé (separación-individuación), ajena a la crítica de Horney."
+    },
+    "explication": "Karen Horney (1885-1952) rechazó la envidia del pene freudiana, argumentando que es la sociedad masculina la que reprime en el hombre una envidia de la maternidad, e insistió en los factores sociales y culturales de la neurosis: fue pionera del psicoanálisis feminista.\n\nFuente: https://fr.wikipedia.org/wiki/Karen_Horney",
+    "astuce": "A la envidia del pene de Freud, Karen Horney opone la del útero: el «womb envy» es suyo."
+  },
+  {
+    "id": "58b7f485-bc6a-44c4-8924-4c0d66a59745",
+    "statut": "traduite",
+    "enonce": "¿Qué psicóloga estadounidense de Berkeley diseñó el inventario de referencia para medir el desgaste profesional (burnout)?",
+    "reponse": "Christina Maslach",
+    "choix": [
+      "Christina Maslach",
+      "Elizabeth Loftus",
+      "Mary Ainsworth",
+      "Karen Horney"
+    ],
+    "notesParChoix": {
+      "Elizabeth Loftus": "Psicóloga cognitiva especialista en la fiabilidad de los recuerdos y los falsos recuerdos, no en el burnout.",
+      "Mary Ainsworth": "Psicóloga de la «situación extraña» sobre los estilos de apego, un tema distinto del burnout.",
+      "Karen Horney": "Psicoanalista crítica de la envidia del pene freudiana, sin relación con el desgaste profesional."
+    },
+    "explication": "Pionera en la investigación del burnout, Christina Maslach creó en 1981, con Susan E. Jackson, el Maslach Burnout Inventory (MBI), el instrumento más usado para medir el desgaste profesional.\n\nFuente: https://fr.wikipedia.org/wiki/Christina_Maslach",
+    "astuce": "Maslach hizo parar el experimento de Stanford y luego se casó con su autor, Philip Zimbardo."
+  },
+  {
+    "id": "538be373-b710-498b-b7da-3a5e2637a0ed",
+    "statut": "traduite",
+    "enonce": "¿Qué psicóloga estadounidense-canadiense creó el protocolo de la «situación extraña», que permite clasificar a las criaturas según estilos de apego?",
+    "reponse": "Mary Ainsworth",
+    "choix": [
+      "Mary Ainsworth",
+      "Elizabeth Loftus",
+      "Diana Baumrind",
+      "Eleanor Maccoby"
+    ],
+    "notesParChoix": {
+      "Elizabeth Loftus": "Psicóloga cognitiva estadounidense, especialista en memoria: conocida por los falsos recuerdos, no por el apego.",
+      "Diana Baumrind": "Psicóloga del desarrollo estadounidense: sus tres estilos de crianza (autoritario, permisivo, democrático) clasifican a madres y padres, no el apego infantil.",
+      "Eleanor Maccoby": "Psicóloga del desarrollo estadounidense, especialista en relaciones entre padres e hijos y diferencias entre sexos: la situación extraña no es suya."
+    },
+    "explication": "Trabajó con John Bowlby. En su «situación extraña», entra una persona desconocida, la madre sale y luego vuelve; según las reacciones de la criatura, distingue en particular los apegos seguro, evitativo y ambivalente.\n\nFuente: https://fr.wikipedia.org/wiki/Mary_Ainsworth",
+    "astuce": "Baumrind clasifica a quienes crían; Ainsworth, a quienes son criados: la situación extraña."
+  },
+  {
+    "id": "624abab8-ebac-4542-8410-3eac610f56b2",
+    "statut": "traduite",
+    "enonce": "¿Qué psicóloga cognitiva estadounidense es reconocida por sus trabajos sobre la fiabilidad de los recuerdos y los falsos recuerdos implantados?",
+    "reponse": "Elizabeth Loftus",
+    "choix": [
+      "Elizabeth Loftus",
+      "Mary Ainsworth",
+      "Elizabeth Spelke",
+      "Eleanor Gibson"
+    ],
+    "notesParChoix": {
+      "Mary Ainsworth": "Psicóloga del desarrollo estadounidense-canadiense: su «situación extraña» clasifica los estilos de apego, no la fiabilidad de los recuerdos.",
+      "Elizabeth Spelke": "Psicóloga cognitiva estadounidense, en Harvard: estudia lo que el bebé sabe desde sus primeros meses, no los falsos recuerdos.",
+      "Eleanor Gibson": "Psicóloga estadounidense de la percepción, conocida por el «abismo visual» creado con Richard Walk para probar a bebés: nada sobre memoria."
+    },
+    "explication": "Sus trabajos han tenido un gran impacto en la valoración de los testimonios de testigos en la justicia.\n\nFuente: https://fr.wikipedia.org/wiki/Elizabeth_Loftus",
+    "astuce": "En LOFTus suena LOST, «perdido»: su falso recuerdo típico, perderse de peque en un centro comercial."
+  },
+  {
+    "id": "99d5caf6-8425-4dc0-afc0-b4149f0bb255",
+    "statut": "traduite",
+    "enonce": "¿Cuáles son, en orden, las 5 etapas del design thinking según la d.school de la Universidad Stanford?",
+    "reponse": "Empatía, Definición, Ideación, Prototipo, Prueba",
+    "choix": [
+      "Empatía, Definición, Ideación, Prototipo, Prueba",
+      "Investigación, Ideación, Prueba, Definición, Prototipo",
+      "Definición, Empatía, Prueba, Ideación, Prototipo",
+      "Prototipo, Prueba, Empatía, Definición, Ideación"
+    ],
+    "notesParChoix": {
+      "Investigación, Ideación, Prueba, Definición, Prototipo": "No se prueba antes de haber hecho un prototipo: la prueba va al final.",
+      "Definición, Empatía, Prueba, Ideación, Prototipo": "El problema se define después de la fase de empatía, no antes.",
+      "Prototipo, Prueba, Empatía, Definición, Ideación": "El prototipo va después de la ideación, no al principio."
+    },
+    "explication": "Estas etapas no forman un proceso lineal: se puede y se debe volver a la empatía mientras se hacen prototipos. La agencia IDEO, de Tim Brown, solo cuenta tres: inspiración, ideación e implementación.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9marche_design",
+    "astuce": "EDIP, casi EDIPo: Empatía, Definición, Ideación, Prototipo y, al final, la Prueba."
+  },
+  {
+    "id": "31e78daa-d96e-4d8f-8c79-0e648d58b78c",
+    "statut": "traduite",
+    "enonce": "¿Cuáles son, según Eugen Bleuler, las cuatro formas clínicas de la esquizofrenia?",
+    "reponse": "Simple, hebefrénica, catatónica, paranoide",
+    "choix": [
+      "Simple, hebefrénica, catatónica, paranoide",
+      "Leve, moderada, grave, crónica",
+      "Positiva, negativa, mixta, residual",
+      "Precoz, tardía, aguda, latente"
+    ],
+    "notesParChoix": {
+      "Leve, moderada, grave, crónica": "Una escala de gravedad y duración, no una tipología: Bleuler distingue sus formas por los síntomas que dominan el cuadro.",
+      "Positiva, negativa, mixta, residual": "Categorías muy posteriores: positiva, negativa y mixta son los subtipos que propusieron Andreasen y Olsen en 1982; la forma residual viene de clasificaciones recientes.",
+      "Precoz, tardía, aguda, latente": "Referencias de edad y evolución. La trampa: Bleuler sí describe una esquizofrenia latente, que incluso cree la más frecuente, pero no es uno de sus cuatro subgrupos; y «precoz» recuerda la demencia precoz de Kraepelin."
+    },
+    "explication": "Bleuler retoma las tres formas de la demencia precoz descritas por Kraepelin (hebefrénica, catatónica, paranoide) y les añade la forma simple, sin delirios ni alucinaciones. Articula estas cuatro formas en torno a un rasgo común, la disociación psíquica, que da nombre a la enfermedad.\n\nFuente: https://en.wikipedia.org/wiki/Simple-type_schizophrenia",
+    "astuce": "HEBEfrénica viene de Hebe, diosa de la juventud: la forma que aparece en la adolescencia."
+  },
+  {
+    "id": "266825a5-8247-4111-be70-8db38ab183de",
+    "statut": "traduite",
+    "enonce": "¿Quién formuló los «diez principios del buen diseño», muy influyentes en el diseño industrial y en UX?",
+    "reponse": "Dieter Rams",
+    "choix": [
+      "Dieter Rams",
+      "Don Norman",
+      "Steve Jobs",
+      "Jony Ive"
+    ],
+    "notesParChoix": null,
+    "explication": "Diseñador industrial alemán que entró en Braun en 1955 y dirigió su diseño de 1961 a 1995, Dieter Rams formuló diez principios (innovador, útil, estético, comprensible, discreto, honesto, duradero, cuidado hasta el último detalle, respetuoso con el medio ambiente, «el menor diseño posible») que influyeron en particular en el diseño de Apple.\n\nFuente: https://fr.wikipedia.org/wiki/Dieter_Rams",
+    "astuce": "El iPod recuerda a su radio Braun T3 de 1958: Apple seguía a Dieter Rams, no al revés."
+  },
+  {
+    "id": "c9478126-1c7a-4c5b-b02e-fcdd718095bc",
+    "statut": "traduite",
+    "enonce": "¿A quién se considera el fundador de la escuela de las relaciones humanas, la corriente de gestión que destacó el peso de los factores sociales en el trabajo?",
+    "reponse": "Elton Mayo",
+    "choix": [
+      "Elton Mayo",
+      "Henri Fayol",
+      "Frederick Taylor",
+      "Herbert Simon"
+    ],
+    "notesParChoix": {
+      "Henri Fayol": "Ingeniero de minas francés, autor de «Administración industrial y general» (1916).",
+      "Frederick Taylor": "Ingeniero estadounidense, padre de la organización científica del trabajo, que la escuela de las relaciones humanas vino a completar.",
+      "Herbert Simon": "Economista estadounidense: no fundó esta corriente."
+    },
+    "explication": "Nacido en Australia en 1880, profesor en Harvard de 1926 a 1947, Mayo mostró que la motivación de quienes trabajan depende también del reconocimiento y la consideración que reciben, donde el taylorismo solo miraba las condiciones técnicas y materiales.\n\nFuente: https://fr.wikipedia.org/wiki/Elton_Mayo",
+    "astuce": "Como una MAYOnesa que liga aceite y huevo, MAYO apuesta por lo que une a la gente en el trabajo."
+  },
+  {
+    "id": "029a3d5a-f317-470a-b7e8-3891fceb6155",
+    "statut": "traduite",
+    "enonce": "Apoyarse en una muestra demasiado pequeña para sacar una conclusión estadística fiable, atribuyéndole la misma regularidad que a una grande, ilustra:",
+    "reponse": "La ley de los pequeños números",
+    "choix": [
+      "La ley de los pequeños números",
+      "La paradoja de Simpson",
+      "La regresión a la media",
+      "La falacia de la frecuencia base"
+    ],
+    "notesParChoix": {
+      "La paradoja de Simpson": "Una tendencia observada en cada uno de varios grupos se invierte al juntarlos: nada que ver con la regularidad que se atribuye a una muestra pequeña.",
+      "La regresión a la media": "Fenómeno estadístico real: a una medida extrema suele seguirle otra más cercana a la media. No es una creencia sobre el tamaño de las muestras.",
+      "La falacia de la frecuencia base": "Sesgo que consiste en juzgar un caso particular olvidando la frecuencia general del fenómeno, no el tamaño de la muestra."
+    },
+    "explication": "El término irónico «ley de los pequeños números» (Tversky y Kahneman, 1971) designa la creencia errónea de que las muestras pequeñas deben reflejar fielmente las proporciones de la población, cuando son mucho más propensas a desviaciones por azar.\n\nFuente: https://fr.wikipedia.org/wiki/Erreur_du_parieur",
+    "astuce": "Ley de los PEQUEÑOS números: creer que la de los GRANDES números vale también para los pequeños."
+  },
+  {
+    "id": "15bceda7-aa04-4dd2-99fe-51c1ab8dd22a",
+    "statut": "traduite",
+    "enonce": "Dejarse influir de forma desproporcionada por el primer dato recibido (una cifra, un precio...) al estimar algo después se llama:",
+    "reponse": "El sesgo de anclaje",
+    "choix": [
+      "El sesgo de anclaje",
+      "El sesgo de confirmación",
+      "El efecto halo",
+      "El sesgo retrospectivo"
+    ],
+    "notesParChoix": null,
+    "explication": "Un ejemplo clásico: un precio tachado artificialmente alto hace que el precio rebajado parezca más atractivo, aunque siga por encima del mercado.\n\nFuente: https://fr.wikipedia.org/wiki/Ancrage_(psychologie)",
+    "astuce": "La primera cifra actúa como un ANCLA en el fondo: te alejas de ella, pero demasiado poco."
+  },
+  {
+    "id": "0d11802d-e1cc-476d-9164-f84c8e75ef94",
+    "statut": "traduite",
+    "enonce": "Según Don Norman, ¿cuál es la reacción más inmediata e inconsciente ante un producto?",
+    "reponse": "La reacción visceral",
+    "choix": [
+      "La reacción visceral",
+      "La reacción conductual",
+      "La reacción reflexiva",
+      "La reacción cognitiva"
+    ],
+    "notesParChoix": null,
+    "explication": "Precede a la reacción conductual (ligada al uso) y luego a la reflexiva (el juicio posterior), en el modelo del diseño emocional.\n\nFuente: https://en.wikipedia.org/wiki/Emotional_Design",
+    "astuce": "Visceral viene de vísceras: la reacción visceral sale de las tripas, antes de pensar."
+  },
+  {
+    "id": "0b19b3b9-a42a-49a7-8d12-b2298c876bef",
+    "statut": "traduite",
+    "enonce": "Extender a todo un grupo lo observado en una muestra demasiado pequeña o poco representativa se llama:",
+    "reponse": "Una generalización apresurada",
+    "choix": [
+      "Una generalización apresurada",
+      "Una petición de principio",
+      "Una apelación a la autoridad",
+      "Un post hoc ergo propter hoc"
+    ],
+    "notesParChoix": null,
+    "explication": "«Me crucé con dos conductores maleducados de esta ciudad, así que toda su gente es maleducada» generaliza de forma abusiva a partir de una muestra diminuta.\n\nFuente: https://fr.wikipedia.org/wiki/Généralisation_abusive",
+    "astuce": "Una golondrina no hace verano: creer lo contrario es una generalización APRESURADA."
+  },
+  {
+    "id": "d16027fd-6b34-47b4-956c-c78070582260",
+    "statut": "traduite",
+    "enonce": "¿Con quién escribió William I. Thomas «The Polish Peasant in Europe and America» (1918-1920), estudio fundador de la sociología empírica basado en documentos personales de migrantes polacos?",
+    "reponse": "Florian Znaniecki",
+    "choix": [
+      "Florian Znaniecki",
+      "Robert Park",
+      "Everett Hughes",
+      "Louis Wirth"
+    ],
+    "notesParChoix": {
+      "Robert Park": "Colega de Thomas en la Universidad de Chicago, pero no coautor de este estudio.",
+      "Everett Hughes": "Nacido en 1897, de la generación siguiente de la escuela de Chicago: no firmó el estudio.",
+      "Louis Wirth": "Nacido en 1897, fue alumno de Thomas en Chicago, no su coautor."
+    },
+    "explication": "Realizado sobre todo en la Universidad de Chicago, este estudio en cinco volúmenes, unas 2200 páginas basadas en gran parte en cartas de inmigrantes, sigue siendo un clásico de la sociología empírica.\n\nFuente: https://en.wikipedia.org/wiki/The_Polish_Peasant_in_Europe_and_America",
+    "astuce": "Para estudiar al campesinado polaco hacía falta un polaco: Znaniecki, de Poznań."
+  },
+  {
+    "id": "62522621-3de7-42f7-9fe6-ae9bd90ef269",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la tendencia no consciente a atribuir menos emociones «secundarias» (vistas como propias del ser humano) a quienes forman parte de un exogrupo?",
+    "reponse": "La infrahumanización",
+    "choix": [
+      "La infrahumanización",
+      "El efecto de acentuación",
+      "La homogeneidad del exogrupo",
+      "El sesgo proendogrupo"
+    ],
+    "notesParChoix": {
+      "El efecto de acentuación": "Descrito por Henri Tajfel: clasificar en categorías agranda las diferencias entre ellas y borra las que hay dentro. No afecta a las emociones atribuidas al exogrupo.",
+      "La homogeneidad del exogrupo": "Ver a quienes son de otro grupo como iguales entre sí («se parecen, nosotros somos variados»): baja la diversidad percibida, no la humanidad atribuida.",
+      "El sesgo proendogrupo": "Favorecer al propio grupo en general, en los juicios o el reparto de recursos. Trabajos de 2021 reducen a esto la infrahumanización, pero la tendencia descrita lleva ese nombre."
+    },
+    "explication": "El término es de Jacques-Philippe Leyens y sus colegas, a principios de los años 2000: se atribuyen menos al exogrupo las emociones «secundarias», vistas como propias del ser humano (amor, arrepentimiento, nostalgia). Las primarias, compartidas con otras especies (alegría, ira, tristeza), se atribuyen en cambio por igual a ambos grupos. El efecto se discute: experimentos publicados en 2021 lo explican más bien por la preferencia por el propio grupo.\n\nFuente: https://en.wikipedia.org/wiki/Infrahumanisation",
+    "astuce": "INFRA, «por debajo» en latín: la infrahumanización sitúa al exogrupo un escalón bajo lo humano."
+  },
+  {
+    "id": "ca750cfa-e70d-4d74-ab00-e61a1d2bba6d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno, visto en los estudios de la fábrica Western Electric de Cicero entre 1924 y 1932, por el que el mero hecho de observar a la plantilla cambia su conducta en el trabajo?",
+    "reponse": "El efecto Hawthorne",
+    "choix": [
+      "El efecto Hawthorne",
+      "El efecto Pigmalión",
+      "El efecto halo",
+      "La profecía autocumplida"
+    ],
+    "notesParChoix": null,
+    "explication": "En los primeros experimentos, hechos por la propia Western Electric, se varía la iluminación: la productividad sube tanto cuando hay más luz como cuando hay menos. La plantilla reaccionaría al hecho de ser observada, no a las condiciones materiales en sí.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_Hawthorne",
+    "astuce": "La fábrica de Cicero se llamaba Hawthorne Works: el efecto lleva su nombre, no el de alguien."
+  }
+]

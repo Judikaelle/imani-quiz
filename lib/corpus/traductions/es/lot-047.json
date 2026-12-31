@@ -1,0 +1,813 @@
+[
+  {
+    "id": "f33a94ea-f6f9-4189-8aad-8148cdb55796",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico creó al detective Sherlock Holmes y a su fiel compañero el doctor Watson?",
+    "reponse": "Arthur Conan Doyle",
+    "choix": [
+      "Arthur Conan Doyle",
+      "Wilkie Collins",
+      "G. K. Chesterton",
+      "Edgar Allan Poe"
+    ],
+    "notesParChoix": null,
+    "explication": "Sherlock Holmes aparece por primera vez en «Estudio en escarlata» (1887).\n\nFuente: https://fr.wikipedia.org/wiki/Arthur_Conan_Doyle",
+    "astuce": "CONAN DOYLE, médico, calcó a Holmes de su profesor de Edimburgo, Joseph Bell."
+  },
+  {
+    "id": "e88cf97d-0655-445b-9d2b-b5f57cadb79f",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico del siglo XIX creó los personajes del doctor Jekyll y el señor Hyde?",
+    "reponse": "Robert Louis Stevenson",
+    "choix": [
+      "Robert Louis Stevenson",
+      "Bram Stoker",
+      "H. G. Wells",
+      "Wilkie Collins"
+    ],
+    "notesParChoix": null,
+    "explication": "Escocés de Edimburgo, Stevenson publica en 1886 este «shilling shocker», un libro de terror que se vendía a un chelín. El éxito es inmediato: los sermones lo citan, el teatro se apodera de él al año siguiente y los dos nombres pasan al lenguaje corriente para hablar de la doble vida. Enfermo de los pulmones toda su vida, el autor se instalará en Samoa, donde muere a los cuarenta y cuatro años.\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Louis_Stevenson",
+    "astuce": "Stevenson ya escondía un pirata en el cocinero de La isla del tesoro, antes de Hyde en Jekyll."
+  },
+  {
+    "id": "3e831dbf-bdf1-4b8f-b8d4-5c1a93e20e15",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico del siglo XIX, autor de «Oliver Twist» y «David Copperfield», denunciaba la miseria social de la época victoriana?",
+    "reponse": "Charles Dickens",
+    "choix": [
+      "Charles Dickens",
+      "Thomas Hardy",
+      "Anthony Trollope",
+      "Wilkie Collins"
+    ],
+    "notesParChoix": {
+      "Thomas Hardy": "Novelista inglés posterior (1840-1928), pintor de los campos de Wessex («Tess de los d'Urberville», «Jude el oscuro»).",
+      "Anthony Trollope": "Novelista victoriano muy prolífico, conocido por las «Crónicas de Barsetshire», en un condado imaginario.",
+      "Wilkie Collins": "Amigo y colaborador de Dickens, maestro de la novela de intriga («La dama de blanco», «La piedra lunar»)."
+    },
+    "explication": "Sus novelas salían por entregas, mensuales en su mayoría y semanales algunas («Tiempos difíciles», «Grandes esperanzas»), un formato que le obligaba a dejar suspense al final de cada entrega para fidelizar a sus lectores, un poco como las series de televisión actuales.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_Dickens",
+    "astuce": "David Copperfield, D. C.: las iniciales de Charles Dickens, C. D., al revés."
+  },
+  {
+    "id": "369a2bfd-8656-4890-9921-82485bd42818",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico es el autor de «1984» y «Rebelión en la granja», críticas del totalitarismo?",
+    "reponse": "George Orwell",
+    "choix": [
+      "George Orwell",
+      "Aldous Huxley",
+      "H. G. Wells",
+      "Anthony Burgess"
+    ],
+    "notesParChoix": {
+      "Aldous Huxley": "También británico y profesor de francés de Orwell en Eton: su «Un mundo feliz» (1932) imagina una sociedad totalitaria que se sostiene con el placer y el condicionamiento.",
+      "H. G. Wells": "Británico, pionero de la ciencia ficción («La máquina del tiempo», «La guerra de los mundos»), muerto en 1946, tres años antes de «1984».",
+      "Anthony Burgess": "Británico, autor de «La naranja mecánica» (1962); su novela «1985» (1978) homenajea a «1984», pero no es su autor."
+    },
+    "explication": "Antiguo policía colonial en Birmania y luego combatiente voluntario en la Guerra Civil española, Orwell se nutrió de su experiencia directa de los sistemas autoritarios para escribir sus obras más célebres.\n\nFuente: https://fr.wikipedia.org/wiki/George_Orwell",
+    "astuce": "«Orwelliano» habla de vigilancia: 1984 es de Orwell, Un mundo feliz de Huxley."
+  },
+  {
+    "id": "463a6c11-647a-4e1f-b536-b6172633a62e",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico es el autor de «Pasaje a la India» (1924), que retrata las tensiones entre colonos británicos e indios bajo el Raj?",
+    "reponse": "E. M. Forster",
+    "choix": [
+      "E. M. Forster",
+      "Rudyard Kipling",
+      "George Orwell",
+      "Somerset Maugham"
+    ],
+    "notesParChoix": {
+      "Rudyard Kipling": "Escritor británico nacido en Bombay, autor de «El libro de la selva» y «Kim» (1901), otra novela de la India británica.",
+      "George Orwell": "Escritor británico que sirvió en Birmania, autor de «1984».",
+      "Somerset Maugham": "Prolífico novelista británico, autor de «Servidumbre humana»."
+    },
+    "explication": "La novela explora la incomprensión colonial a través de la amistad imposible entre un médico indio y unos británicos.\n\nFuente: https://fr.wikipedia.org/wiki/Route_des_Indes_(roman)",
+    "astuce": "Kipling canta al Imperio; Forster toma su título de un poema de Whitman, Passage to India."
+  },
+  {
+    "id": "7d8e9687-1f10-4597-89b5-55356cb5177e",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico es el autor de «El señor de las moscas»?",
+    "reponse": "William Golding",
+    "choix": [
+      "William Golding",
+      "George Orwell",
+      "Aldous Huxley",
+      "Graham Greene"
+    ],
+    "notesParChoix": {
+      "George Orwell": "Autor de «1984» y de «Rebelión en la granja».",
+      "Aldous Huxley": "Autor de «Un mundo feliz» (1932).",
+      "Graham Greene": "Autor de «El poder y la gloria»; también escribió el guion de «El tercer hombre»."
+    },
+    "explication": "Primera novela de Golding, de 1954, muestra a unos niños abandonados a su suerte en una isla desierta que se hunden poco a poco en el salvajismo. En 1983, el Nobel de Literatura premia el conjunto de sus novelas.\n\nFuente: https://fr.wikipedia.org/wiki/Sa_Majest%C3%A9_des_mouches",
+    "astuce": "Un señor que vale oro, GOLD en inglés: GOLDing."
+  },
+  {
+    "id": "e39d03ae-60ae-4f41-9ed7-f4d898bec385",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico es el autor de «Tess de los d'Urberville» (1891), polémica por presentar a su heroína seducida como víctima y no como culpable?",
+    "reponse": "Thomas Hardy",
+    "choix": [
+      "Thomas Hardy",
+      "George Eliot",
+      "Anthony Trollope",
+      "Wilkie Collins"
+    ],
+    "notesParChoix": {
+      "George Eliot": "Novelista inglesa del siglo XIX, autora de «Middlemarch», no de «Tess».",
+      "Anthony Trollope": "Prolífico novelista victoriano, autor de las «Crónicas de Barsetshire».",
+      "Wilkie Collins": "Novelista británico, pionero de la novela policiaca con «La piedra lunar»."
+    },
+    "explication": "Publicada primero por entregas censuradas en The Graphic, la novela lleva un subtítulo que desafiaba la moral victoriana: «A Pure Woman Faithfully Presented» («Una mujer pura, fielmente presentada»).\n\nFuente: https://fr.wikipedia.org/wiki/Tess_d'Urberville",
+    "astuce": "HARDY en inglés es «resistente»: había que serlo para subtitular Tess «una mujer pura»."
+  },
+  {
+    "id": "c0ff237c-a60b-4dce-9975-9466c34d2e11",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista británico, autor de la distopía «Un mundo feliz», imaginó una sociedad futura controlada por el condicionamiento genético y el placer?",
+    "reponse": "Aldous Huxley",
+    "choix": [
+      "Aldous Huxley",
+      "George Orwell",
+      "H. G. Wells",
+      "Ray Bradbury"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada en 1932, esta novela anticipa una distopía basada no en el terror, como en Orwell, sino en el placer y la distracción permanente, una visión que hoy hay quien juzga asombrosamente premonitoria.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Meilleur_des_mondes",
+    "astuce": "Orwell temía que se prohibieran los libros; Huxley, que no apeteciera leerlos."
+  },
+  {
+    "id": "96d98c0f-4b00-4b96-b98d-06e2b30524c1",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista del siglo XVIII es el autor de «Pamela o la virtud recompensada» (1740), novela epistolar que ayuda a consolidar el género en Inglaterra?",
+    "reponse": "Samuel Richardson",
+    "choix": [
+      "Samuel Richardson",
+      "Henry Fielding",
+      "Tobias Smollett",
+      "Oliver Goldsmith"
+    ],
+    "notesParChoix": {
+      "Henry Fielding": "Novelista inglés rival, autor de «Tom Jones» (1749), que parodió «Pamela» ya en 1741 con «Shamela».",
+      "Tobias Smollett": "Novelista escocés del siglo XVIII, autor de novelas picarescas.",
+      "Oliver Goldsmith": "Escritor irlandés del siglo XVIII, autor de «El vicario de Wakefield»."
+    },
+    "explication": "Una joven criada cuenta, en cartas y luego en un diario dirigidos a sus padres, su resistencia a los avances de su amo. Fue el mayor éxito editorial de su época.\n\nFuente: https://fr.wikipedia.org/wiki/Paméla_ou_la_Vertu_récompensée",
+    "astuce": "RICHardson premia la virtud de Pamela con una boda con su amo, muy RICO."
+  },
+  {
+    "id": "b59ce16e-9ab3-4e10-89d4-b2a9d04294f7",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista y poeta francés, fundador del surrealismo antes de romper con el movimiento, es el autor de la novela «Aurélien» (1944)?",
+    "reponse": "Louis Aragon",
+    "choix": [
+      "Louis Aragon",
+      "André Breton",
+      "Philippe Soupault",
+      "René Char"
+    ],
+    "notesParChoix": {
+      "André Breton": "Fundador y teórico del surrealismo, autor del «Manifiesto del surrealismo» (1924).",
+      "Philippe Soupault": "Cofundador del surrealismo con Breton, pero no es el autor de «Aurélien».",
+      "René Char": "Poeta cercano un tiempo al surrealismo, nunca autor de la novela «Aurélien»."
+    },
+    "explication": "Miembro del Partido Comunista desde 1927, Aragon rompe con el surrealismo a principios de los años 1930, tras su poema «Frente rojo»; «Aurélien» pertenece a su ciclo novelístico «El mundo real».\n\nFuente: https://fr.wikipedia.org/wiki/Louis_Aragon",
+    "astuce": "Breton siguió siendo el papa del surrealismo; Aragon lo dejó por el Partido y cantó a Elsa."
+  },
+  {
+    "id": "689cd23c-4c72-49fb-bfa0-3b54db387d35",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista y semiólogo italiano publica en 1980 «El nombre de la rosa», intriga policiaca medieval en una abadía benedictina?",
+    "reponse": "Umberto Eco",
+    "choix": [
+      "Umberto Eco",
+      "Italo Calvino",
+      "Antonio Tabucchi",
+      "Alessandro Baricco"
+    ],
+    "notesParChoix": {
+      "Italo Calvino": "Novelista italiano, autor de «El barón rampante» (1957), no de esta intriga medieval.",
+      "Antonio Tabucchi": "Escritor italiano, autor de «Sostiene Pereira», de la generación siguiente.",
+      "Alessandro Baricco": "Novelista italiano posterior, autor de «Seda» (1996)."
+    },
+    "explication": "Es la primera novela de este profesor especialista en semiótica y un éxito mundial: su investigador, el franciscano Guillermo de Baskerville, rinde homenaje a la vez a Guillermo de Ockham y a Sherlock Holmes.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Nom_de_la_rose_(roman)",
+    "astuce": null
+  },
+  {
+    "id": "7ac0ae19-8495-40d2-a217-8af936daba8d",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista francés del siglo XIX es el autor de «La comedia humana», vasto conjunto de novelas que retrata la sociedad de su época?",
+    "reponse": "Honoré de Balzac",
+    "choix": [
+      "Honoré de Balzac",
+      "Gustave Flaubert",
+      "Stendhal",
+      "Guy de Maupassant"
+    ],
+    "notesParChoix": {
+      "Gustave Flaubert": "Autor de «Madame Bovary» y «La educación sentimental», novelas que no forman un ciclo.",
+      "Stendhal": "Autor de «Rojo y negro» y «La cartuja de Parma».",
+      "Guy de Maupassant": "Discípulo de Flaubert, maestro del cuento y autor de «Bel-Ami»."
+    },
+    "explication": "Este ciclo reúne más de 90 obras (novelas, relatos, cuentos y ensayos), como «Papá Goriot» y «Eugenia Grandet»; los mismos personajes, como Rastignac, reaparecen de un libro a otro.\n\nFuente: https://fr.wikipedia.org/wiki/La_Com%C3%A9die_humaine",
+    "astuce": null
+  },
+  {
+    "id": "36712ba9-7a50-4464-94d4-4e148b11cdd2",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista francés del siglo XIX es el autor de «Madame Bovary», retrato de una mujer consumida por el tedio y las ilusiones románticas?",
+    "reponse": "Gustave Flaubert",
+    "choix": [
+      "Gustave Flaubert",
+      "Stendhal",
+      "Honoré de Balzac",
+      "Guy de Maupassant"
+    ],
+    "notesParChoix": {
+      "Stendhal": "También novelista francés del siglo XIX, pero de la generación anterior: le debemos «Rojo y negro» y «La cartuja de Parma».",
+      "Honoré de Balzac": "Maestro de la novela realista, a quien Flaubert admiraba: su «Mujer de treinta años» ya trata de una esposa decepcionada, pero «Madame Bovary» no es suya.",
+      "Guy de Maupassant": "Discípulo de Flaubert, a quien tenía por maestro; su primera novela, «Una vida» (1883), también cuenta las desilusiones de una mujer."
+    },
+    "explication": "Flaubert fue procesado por ultraje a la moral pública tras salir la novela por entregas en la Revue de Paris, a finales de 1856; absuelto el 7 de febrero de 1857, la publicó en libro en abril, con una dedicatoria al abogado que logró su absolución.\n\nFuente: https://fr.wikipedia.org/wiki/Gustave_Flaubert",
+    "astuce": null
+  },
+  {
+    "id": "4fe40120-ece5-41f5-b295-d4e6593a5fc6",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista francés del siglo XIX, autor de «Rojo y negro», se considera un precursor de la novela psicológica moderna?",
+    "reponse": "Stendhal",
+    "choix": [
+      "Stendhal",
+      "Gustave Flaubert",
+      "Honoré de Balzac",
+      "Prosper Mérimée"
+    ],
+    "notesParChoix": {
+      "Gustave Flaubert": "Autor de «Madame Bovary» (1857) y «La educación sentimental»; tenía veinte años cuando murió Stendhal.",
+      "Honoré de Balzac": "Contemporáneo de Stendhal y autor de «La comedia humana»; en 1840 hizo un largo elogio de «La cartuja de Parma».",
+      "Prosper Mérimée": "Amigo de Stendhal, sobre todo autor de relatos («Carmen», «Colomba»); asistió a su entierro."
+    },
+    "explication": "En «Rojo y negro» (1830), explora el alma de Julien Sorel, dividido entre el ejército (el rojo) y la Iglesia (el negro). Poco reconocido en vida, Stendhal apostaba por la posteridad: en «Vida de Henry Brulard» (1835-1836) escribe que mete un billete en una lotería cuyo premio gordo es este: que le lean en 1935. La apuesta está ganada: es uno de los grandes novelistas franceses del siglo XIX.\n\nFuente: https://musee-stendhal.bm-grenoble.fr/musee-stendhal/henri-beyle-dit-stendhal-1783-1842.aspx",
+    "astuce": null
+  },
+  {
+    "id": "e176c4e2-39a8-4d76-97c0-44a5ddd5ae63",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista francés, autor de «Viaje al fin de la noche», desarrolló un estilo cercano al habla, salpicado de puntos suspensivos?",
+    "reponse": "Louis-Ferdinand Céline",
+    "choix": [
+      "Louis-Ferdinand Céline",
+      "Jean Genet",
+      "Georges Bataille",
+      "Jean Giono"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta novela de 1932, de un pesimismo y una negrura radicales sobre la guerra, la colonización y la miseria urbana, revolucionó el estilo literario francés al introducir en él un lenguaje argótico y oral inédito a ese nivel.\n\nFuente: https://fr.wikipedia.org/wiki/Voyage_au_bout_de_la_nuit",
+    "astuce": "Céline no es un apellido: es el nombre de la abuela de Louis-Ferdinand Destouches."
+  },
+  {
+    "id": "2fd023be-ca2a-4d86-b66e-e13f3ab4f3f7",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista francés, líder del naturalismo, es el autor de «Germinal», sobre la vida de los mineros del norte?",
+    "reponse": "Émile Zola",
+    "choix": [
+      "Émile Zola",
+      "Guy de Maupassant",
+      "Alphonse Daudet",
+      "Honoré de Balzac"
+    ],
+    "notesParChoix": null,
+    "explication": "Germinal lleva el nombre del mes republicano de primavera, en el que todo germina: en la novela, es la revuelta de los mineros del norte la que germina bajo tierra. Zola destacó también por su sonado compromiso político en el caso Dreyfus, con la publicación en 1898 de su carta abierta «J'accuse… !», que le valió una condena por difamación y un exilio en Inglaterra.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89mile_Zola",
+    "astuce": null
+  },
+  {
+    "id": "e1e49e8f-a892-49f3-ad5e-0afdf72eb252",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista francés, figura del Nouveau Roman y autor de «La ruta de Flandes» (1960), recibe el premio Nobel de Literatura en 1985?",
+    "reponse": "Claude Simon",
+    "choix": [
+      "Claude Simon",
+      "Michel Butor",
+      "Alain Robbe-Grillet",
+      "Julien Gracq"
+    ],
+    "notesParChoix": {
+      "Michel Butor": "Nunca recibió el Nobel de Literatura.",
+      "Alain Robbe-Grillet": "Tampoco ganó nunca el Nobel de Literatura.",
+      "Julien Gracq": "Se mantuvo al margen del Nouveau Roman y nunca ganó el Nobel."
+    },
+    "explication": "Claude Simon es premiado por una obra que mezcla memoria, guerra y experimentación narrativa.\n\nFuente: https://fr.wikipedia.org/wiki/Claude_Simon",
+    "astuce": "Soldado de caballería en 1940, Claude Simon sacó de la derrota La ruta de Flandes y el Nobel."
+  },
+  {
+    "id": "88b11e52-078f-4788-83ea-3894e3f34c4c",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista húngaro, superviviente del Holocausto y premio Nobel de Literatura 2002, es el autor de «Sin destino»?",
+    "reponse": "Imre Kertész",
+    "choix": [
+      "Imre Kertész",
+      "Sándor Márai",
+      "György Konrád",
+      "Péter Esterházy"
+    ],
+    "notesParChoix": {
+      "Sándor Márai": "Novelista húngaro de «El último encuentro» (1942), muerto en el exilio en Estados Unidos en 1989, nunca ganó el Nobel.",
+      "György Konrád": "Novelista húngaro, disidente bajo el régimen comunista, autor de «El visitante»; nunca ganó el Nobel.",
+      "Péter Esterházy": "Novelista húngaro nacido en 1950, autor de «Armonía celestial»; nunca ganó el Nobel."
+    },
+    "explication": "Escrita en los años 1960 y publicada en 1975 ante la indiferencia general, esta novela de inspiración autobiográfica sigue a un adolescente deportado a Auschwitz y luego a Buchenwald, como lo fue Kertész a los 14 años.\n\nFuente: https://fr.wikipedia.org/wiki/Imre_Kert%C3%A9sz",
+    "astuce": "KERTÉSZ significa «jardinero» en húngaro: el primer Nobel de Literatura de su país."
+  },
+  {
+    "id": "ecf21f6d-5cea-442a-a71d-8281b8875b15",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista japonés contemporáneo, a menudo citado entre los favoritos al Nobel, es el autor de «Kafka en la orilla» y «1Q84»?",
+    "reponse": "Haruki Murakami",
+    "choix": [
+      "Haruki Murakami",
+      "Kenzaburō Ōe",
+      "Yukio Mishima",
+      "Kazuo Ishiguro"
+    ],
+    "notesParChoix": null,
+    "explication": "Su obra mezcla a menudo realismo y elementos sobrenaturales, con la cultura pop y el jazz de fondo.\n\nFuente: https://fr.wikipedia.org/wiki/Haruki_Murakami",
+    "astuce": null
+  },
+  {
+    "id": "cf5b23f4-4199-4f65-806d-328d2efb5d2f",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista portugués, premio Nobel de Literatura 1998, es el autor de «Ensayo sobre la ceguera» (1995), sobre una epidemia de ceguera blanca?",
+    "reponse": "José Saramago",
+    "choix": [
+      "José Saramago",
+      "Fernando Pessoa",
+      "António Lobo Antunes",
+      "Eça de Queiroz"
+    ],
+    "notesParChoix": {
+      "Fernando Pessoa": "Poeta portugués de principios del siglo XX, nunca ganó el Nobel.",
+      "António Lobo Antunes": "Novelista portugués contemporáneo de Saramago, nunca ganó el Nobel.",
+      "Eça de Queiroz": "Novelista realista portugués del siglo XIX, muerto en 1900, antes del primer Nobel de Literatura (1901)."
+    },
+    "explication": "Titulada en portugués «Ensaio sobre a cegueira», esta novela alegórica sobre el derrumbe de una sociedad fue llevada al cine en 2008 por Fernando Meirelles con el título Blindness.\n\nFuente: https://fr.wikipedia.org/wiki/L'Aveuglement",
+    "astuce": "Pessoa murió en 1935 sin él: el único Nobel en lengua portuguesa es Saramago."
+  },
+  {
+    "id": "831ef385-7a5e-403b-aa31-46e13a46c510",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista recibe el premio Goncourt en 1993 por «La roca de Tanios», ambientada en las montañas de su infancia?",
+    "reponse": "Amin Maalouf",
+    "choix": [
+      "Amin Maalouf",
+      "Andreï Makine",
+      "Jonathan Littell",
+      "Tahar Ben Jelloun"
+    ],
+    "notesParChoix": {
+      "Andreï Makine": "Escritor de origen ruso nacionalizado francés, Goncourt 1995 por «El testamento francés».",
+      "Jonathan Littell": "Escritor francoestadounidense, Goncourt 2006 por «Las benévolas».",
+      "Tahar Ben Jelloun": "Escritor francomarroquí, Goncourt 1987 por «La noche sagrada»."
+    },
+    "explication": "Nacido en Beirut en 1949, Maalouf sitúa la novela en el siglo XIX en un pueblo de la montaña libanesa. En 2023 fue elegido secretario perpetuo de la Academia Francesa.\n\nFuente: https://fr.wikipedia.org/wiki/Amin_Maalouf",
+    "astuce": "Dos «Ma» en el Goncourt con dos años de diferencia: MAalouf en 1993 y MAkine en 1995."
+  },
+  {
+    "id": "6e5b9e5d-af87-43e3-b5b6-0a119bc9c3e3",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista checo-francés, autor de «La insoportable levedad del ser», vivió exiliado en Francia tras huir de la Checoslovaquia comunista?",
+    "reponse": "Milan Kundera",
+    "choix": [
+      "Milan Kundera",
+      "Václav Havel",
+      "Bohumil Hrabal",
+      "Ivan Klíma"
+    ],
+    "notesParChoix": {
+      "Václav Havel": "Dramaturgo disidente que se quedó en su país, encarcelado varias veces; fue presidente tras la Revolución de Terciopelo.",
+      "Bohumil Hrabal": "Autor de «Trenes rigurosamente vigilados», se quedó en Checoslovaquia pese a la censura.",
+      "Ivan Klíma": "A menudo comparado con Kundera, volvió a Checoslovaquia después de 1968 y allí le prohibieron publicar hasta la Revolución de Terciopelo."
+    },
+    "explication": "Emigrado a Francia en 1975, privado de la nacionalidad checoslovaca en 1979 y nacionalizado francés en 1981, Kundera escribe solo en francés desde «La lentitud» (1993), una transición rara para un escritor ya consagrado en su lengua materna.\n\nFuente: https://fr.wikipedia.org/wiki/Milan_Kundera",
+    "astuce": null
+  },
+  {
+    "id": "2d87967b-e501-46de-9bcf-37d243743a0b",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista, premio Nobel de Literatura 2010, es el autor de «La ciudad y los perros»?",
+    "reponse": "Mario Vargas Llosa",
+    "choix": [
+      "Mario Vargas Llosa",
+      "Julio Cortázar",
+      "Carlos Fuentes",
+      "Jorge Amado"
+    ],
+    "notesParChoix": {
+      "Julio Cortázar": "Argentino, autor de «Rayuela» (1963) y figura del boom latinoamericano como Vargas Llosa, pero nunca ganó el Nobel.",
+      "Carlos Fuentes": "Mexicano, otro pilar del boom latinoamericano y amigo de Vargas Llosa, nunca ganó el Nobel.",
+      "Jorge Amado": "Novelista brasileño de Bahía, nunca ganó el Nobel."
+    },
+    "explication": "Esta primera novela del peruano, publicada en 1963 e inspirada en su experiencia en una academia militar, lo dio a conocer: los «perros» del título son los cadetes del colegio militar de Lima donde estuvo interno.\n\nFuente: https://fr.wikipedia.org/wiki/Mario_Vargas_Llosa",
+    "astuce": "El puñetazo de 1976 en el ojo de García Márquez fue suyo: Mario Vargas Llosa."
+  },
+  {
+    "id": "d5225e1e-36e6-41f4-b7f9-d67043cc785e",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor recibió el primer premio Goncourt de todos, en 1903, por su novela «Fuerza enemiga»?",
+    "reponse": "John-Antoine Nau",
+    "choix": [
+      "John-Antoine Nau",
+      "Romain Gary",
+      "Marcel Proust",
+      "Anatole France"
+    ],
+    "notesParChoix": {
+      "Romain Gary": "Nacido en 1914, once años después de aquel primer premio.",
+      "Marcel Proust": "En 1903 todavía no había publicado ninguna novela.",
+      "Anatole France": "Nunca ganó el Goncourt: era miembro de la Academia Francesa desde 1896."
+    },
+    "explication": "Antiguo navegante nacido en San Francisco, John-Antoine Nau se impone el 21 de diciembre de 1903 por seis votos de diez, cuando solo había publicado unos relatos y un cuaderno de versos.\n\nFuente: https://fr.wikipedia.org/wiki/John-Antoine_Nau",
+    "astuce": "NAU como NÁUtico: el primerísimo Goncourt es para un antiguo marino."
+  },
+  {
+    "id": "f0267aa9-14cd-4c3e-a7b8-a001247c2e8e",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor afroamericano publicó en 1956 «La habitación de Giovanni», novela de un amor entre dos hombres en París?",
+    "reponse": "James Baldwin",
+    "choix": [
+      "James Baldwin",
+      "Richard Wright",
+      "Ralph Ellison",
+      "Langston Hughes"
+    ],
+    "notesParChoix": {
+      "Richard Wright": "Autor de «Hijo nativo» (Native Son, 1940); Richard Wright también vive en París tras la guerra, pero no escribió esta novela.",
+      "Ralph Ellison": "Autor de «El hombre invisible» (1952), premiado con el National Book Award en 1953.",
+      "Langston Hughes": "Poeta del Renacimiento de Harlem, conocido por «The Weary Blues» (1926), no novelista de París."
+    },
+    "explication": "James Baldwin llega a París el 11 de noviembre de 1948, a los 24 años, harto de la discriminación racial en Estados Unidos; Richard Wright, que había recomendado su primer manuscrito a sus editores, ya vive allí. El escritor pasa después gran parte de su vida en Francia y muere en Saint-Paul-de-Vence el 1 de diciembre de 1987.\n\nFuente: https://fr.wikipedia.org/wiki/James_Baldwin_(écrivain) ; https://www.paris.fr/pages/sur-les-traces-de-l-ecrivain-james-baldwin-a-paris-26658",
+    "astuce": "Baldwin tiene la Habitación, Ellison el Hombre invisible, Wright el Hijo nativo."
+  },
+  {
+    "id": "722e399b-9ea0-44a3-9df6-a998c904b6ef",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor estadounidense del siglo XIX, figura del trascendentalismo, es el autor de «Walden o la vida en los bosques»?",
+    "reponse": "Henry David Thoreau",
+    "choix": [
+      "Henry David Thoreau",
+      "Ralph Waldo Emerson",
+      "Walt Whitman",
+      "Nathaniel Hawthorne"
+    ],
+    "notesParChoix": {
+      "Ralph Waldo Emerson": "Mentor de Thoreau, que construyó su cabaña de Walden en un terreno de Emerson; no escribió el libro.",
+      "Walt Whitman": "Poeta de Hojas de hierba, también tocado por el trascendentalismo, pero no autor de Walden.",
+      "Nathaniel Hawthorne": "Novelista de La letra escarlata (1850), vecino de Thoreau en Concord, pero no autor de Walden."
+    },
+    "explication": "La obra relata su experiencia de vida sencilla y autosuficiente junto al estanque de Walden, en Massachusetts.\n\nFuente: https://fr.wikipedia.org/wiki/Henry_David_Thoreau",
+    "astuce": "Una cabaña, un estanque y mucho silencio: ThoREAU se retiró a Walden."
+  },
+  {
+    "id": "ce3f3183-9e29-44e8-a7cb-d45024d997a7",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor estadounidense es el autor de «Moby Dick», relato de la persecución obsesiva de una ballena blanca?",
+    "reponse": "Herman Melville",
+    "choix": [
+      "Herman Melville",
+      "Nathaniel Hawthorne",
+      "Mark Twain",
+      "Jack London"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada en 1851, la novela fue un fracaso comercial en vida de su autor antes de redescubrirse en el siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/Herman_Melville",
+    "astuce": "El músico MOBY nació como Richard MELVILLE Hall: su apodo viene de la ballena blanca."
+  },
+  {
+    "id": "899a4e9e-1001-4329-a489-b549dc7d5b37",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor estadounidense reivindica haber inventado la «novela de no ficción» con «A sangre fría» (1966), relato de un cuádruple asesinato en Kansas?",
+    "reponse": "Truman Capote",
+    "choix": [
+      "Truman Capote",
+      "Norman Mailer",
+      "Tom Wolfe",
+      "Gore Vidal"
+    ],
+    "notesParChoix": {
+      "Norman Mailer": "Escritor estadounidense que también practicó la novela-verdad, en particular con «Los ejércitos de la noche» (1968).",
+      "Tom Wolfe": "Figura del «Nuevo Periodismo», que Capote en 1966 se negaba a confundir con su «novela de no ficción».",
+      "Gore Vidal": "Escritor estadounidense contemporáneo, autor de novelas históricas, un género distinto."
+    },
+    "explication": "Capote investigó durante varios años el asesinato de una familia de Kansas para este relato que mezcla reportaje y escritura novelesca.\n\nFuente: https://fr.wikipedia.org/wiki/De_sang-froid_(roman)",
+    "astuce": "TRUman como TRUE: «A sangre fría» se subtitula «A True Account», un relato verdadero."
+  },
+  {
+    "id": "af84f751-9b66-4423-a512-dab94ecc8441",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor estadounidense, figura de la generación beat, es el autor de «En el camino»?",
+    "reponse": "Jack Kerouac",
+    "choix": [
+      "Jack Kerouac",
+      "Allen Ginsberg",
+      "William S. Burroughs",
+      "Charles Bukowski"
+    ],
+    "notesParChoix": null,
+    "explication": "La novela, publicada en 1957, se había mecanografiado en tres semanas, en abril de 1951, en un rollo de hojas pegadas una tras otra, de más de 36 metros.\n\nFuente: https://fr.wikipedia.org/wiki/Sur_la_route",
+    "astuce": "KEROUAC la tecleó en un ROLLO tan largo como una carretera."
+  },
+  {
+    "id": "1d2c1747-35f0-4d9f-bffd-75358dbdc498",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor angloirlandés del siglo XVIII es el autor de «Los viajes de Gulliver», sátira de la sociedad de su época?",
+    "reponse": "Jonathan Swift",
+    "choix": [
+      "Jonathan Swift",
+      "Daniel Defoe",
+      "Samuel Johnson",
+      "Laurence Sterne"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada en 1726, esta novela satírica multiplica los mundos imaginarios para criticar las costumbres inglesas; uno de ellos, Lilliput, dio a la lengua la palabra «liliputiense».\n\nFuente: https://fr.wikipedia.org/wiki/Jonathan_Swift",
+    "astuce": "Robinson es de Defoe; Gulliver, de Swift: «swift», veloz, para quien no para de viajar."
+  },
+  {
+    "id": "abbc1907-d9c4-41cc-ac7f-03b23b30a496",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor argentino, erudito y maestro del cuento fantástico, es el autor de «Ficciones» y «El Aleph»?",
+    "reponse": "Jorge Luis Borges",
+    "choix": [
+      "Jorge Luis Borges",
+      "Julio Cortázar",
+      "Adolfo Bioy Casares",
+      "Ernesto Sabato"
+    ],
+    "notesParChoix": {
+      "Julio Cortázar": "Compatriota y otro maestro del cuento fantástico, autor de «Rayuela», pero no de estos dos libros.",
+      "Adolfo Bioy Casares": "Amigo de Borges desde 1932 y su cómplice de escritura, autor de «La invención de Morel» (1940).",
+      "Ernesto Sabato": "Novelista argentino, autor de «El túnel» (1948) y «Sobre héroes y tumbas»."
+    },
+    "explication": "Casi totalmente ciego en la segunda parte de su vida, Borges siguió componiendo sus textos laberínticos y eruditos dictándolos, sin recibir nunca el Nobel pese a décadas de candidaturas.\n\nFuente: https://fr.wikipedia.org/wiki/Jorge_Luis_Borges",
+    "astuce": "El autor de «La biblioteca de Babel» acabó ciego dirigiendo la Biblioteca Nacional."
+  },
+  {
+    "id": "eec8ec4e-c066-4fdc-9102-4070e64d5faa",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor austriaco, muerto en el exilio en Suiza en 1942, es el autor de la novela inacabada «El hombre sin atributos», publicada en dos volúmenes entre 1930 y 1933?",
+    "reponse": "Robert Musil",
+    "choix": [
+      "Robert Musil",
+      "Stefan Zweig",
+      "Hermann Broch",
+      "Joseph Roth"
+    ],
+    "notesParChoix": {
+      "Stefan Zweig": "También muerto en el exilio en 1942, pero en Brasil, no en Suiza.",
+      "Hermann Broch": "También exiliado, pero en Estados Unidos, donde muere en 1951.",
+      "Joseph Roth": "Muerto en el exilio en París en 1939, no en Suiza en 1942."
+    },
+    "explication": "Musil, antiguo ingeniero, deja inacabada esta novela total a su muerte en Ginebra.\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Musil",
+    "astuce": "Zweig muere también en 1942, pero en Brasil; muerto en el exilio en Suiza es Musil."
+  },
+  {
+    "id": "fc415d53-0d5c-4efa-b6f0-6f94bfb2f8fa",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor británico es el autor de «El hobbit», novela publicada en 1937?",
+    "reponse": "J. R. R. Tolkien",
+    "choix": [
+      "J. R. R. Tolkien",
+      "C. S. Lewis",
+      "Terry Pratchett",
+      "Roald Dahl"
+    ],
+    "notesParChoix": {
+      "C. S. Lewis": "Amigo y colega de Tolkien en Oxford, leyó el manuscrito, pero no es el autor.",
+      "Terry Pratchett": "También novelista británico de fantasía, pero nacido en 1948, once años después de publicarse el libro.",
+      "Roald Dahl": "Escritor británico de literatura juvenil, pero no empieza a escribir libros hasta 1942."
+    },
+    "explication": "Profesor en Oxford, Tolkien escribió la historia para divertir a sus hijos; encontró la primera frase, «En un agujero en el suelo vivía un hobbit», corrigiendo exámenes, en una hoja en blanco.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Hobbit",
+    "astuce": "Tolkien y C. S. Lewis, amigos en Oxford: la Tierra Media para Tolkien, Narnia para Lewis."
+  },
+  {
+    "id": "d43c430c-5947-4945-ab66-4258ea9018fb",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor de origen polaco, nacionalizado británico en 1886 y que escribía en inglés, es el autor de «El corazón de las tinieblas» (1899)?",
+    "reponse": "Joseph Conrad",
+    "choix": [
+      "Joseph Conrad",
+      "Vladimir Nabokov",
+      "Arthur Koestler",
+      "Iván Turguénev"
+    ],
+    "notesParChoix": {
+      "Vladimir Nabokov": "Nacido en San Petersburgo y nacionalizado estadounidense: es ruso, no polaco.",
+      "Arthur Koestler": "También nacionalizado británico, pero nacido en Budapest en 1905: húngaro, no polaco.",
+      "Iván Turguénev": "Escritor ruso del siglo XIX, nunca se nacionalizó británico."
+    },
+    "explication": "Nacido como Józef Teodor Konrad Korzeniowski en la actual Ucrania, fue capitán de la marina mercante británica antes de escribir en inglés.\n\nFuente: https://fr.wikipedia.org/wiki/Joseph_Conrad",
+    "astuce": "Coppola la convirtió en «Apocalypse Now»: el Kurtz de Conrad pasa del Congo a Vietnam."
+  },
+  {
+    "id": "ffad7b9e-3fc7-4b25-bb42-e96520c4541b",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor español, capturado en el mar por corsarios berberiscos en 1575, pasó cinco años cautivo en Argel antes de ser rescatado en 1580?",
+    "reponse": "Miguel de Cervantes",
+    "choix": [
+      "Miguel de Cervantes",
+      "Lope de Vega",
+      "Pedro Calderón de la Barca",
+      "Francisco de Quevedo"
+    ],
+    "notesParChoix": {
+      "Lope de Vega": "Nacido en 1562, solo tenía doce años en 1575.",
+      "Pedro Calderón de la Barca": "Nacido en 1600, veinticinco años después de esta captura.",
+      "Francisco de Quevedo": "Nacido en 1580, el mismo año de este rescate."
+    },
+    "explication": "Intentó fugarse cuatro veces, asumiendo siempre a solas la responsabilidad ante sus carceleros; fueron los padres trinitarios quienes acabaron negociando su liberación. Varias de sus obras, como «Los baños de Argel», vuelven sobre este cautiverio.\n\nFuente: https://fr.wikipedia.org/wiki/Miguel_de_Cervantes",
+    "astuce": "Antes de Argel perdió el uso de la mano izquierda en Lepanto: «el manco de Lepanto»."
+  },
+  {
+    "id": "60423ba0-7274-4440-9bf6-2683dfefd5f5",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor es el autor de «La metamorfosis», publicada en 1915, en la que el viajante de comercio Gregor Samsa despierta convertido en un bicho?",
+    "reponse": "Franz Kafka",
+    "choix": [
+      "Franz Kafka",
+      "Milan Kundera",
+      "Stefan Zweig",
+      "Robert Musil"
+    ],
+    "notesParChoix": {
+      "Milan Kundera": "Novelista checo nacido en 1929 en Brno, autor de «La vida está en otra parte»: escribió en checo y desde 1993 solo en francés.",
+      "Stefan Zweig": "Escritor austriaco nacido en Viena, autor de biografías y relatos como «Amok», pero no de este.",
+      "Robert Musil": "Escritor austriaco, autor de «Las tribulaciones del estudiante Törless» y de «El hombre sin atributos», inacabada."
+    },
+    "explication": "Escritor de Praga en lengua alemana, Kafka solo publicó en vida algunos relatos, entre ellos «La metamorfosis». Había pedido a su amigo Max Brod que quemara sus manuscritos: Brod desobedeció, y las grandes novelas inacabadas, como «El castillo», salieron tras su muerte.\n\nFuente: https://fr.wikipedia.org/wiki/Franz_Kafka",
+    "astuce": "Una pesadilla absurda es «kafkiana»: como despertar convertido en bicho, en Kafka."
+  },
+  {
+    "id": "93191eea-f08c-414a-992c-31441c078962",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor es el autor de «Vida y opiniones del caballero Tristram Shandy», novela publicada en nueve volúmenes entre 1759 y 1767?",
+    "reponse": "Laurence Sterne",
+    "choix": [
+      "Laurence Sterne",
+      "Jonathan Swift",
+      "Henry Fielding",
+      "Samuel Johnson"
+    ],
+    "notesParChoix": {
+      "Jonathan Swift": "Autor satírico irlandés de «Los viajes de Gulliver», una generación anterior.",
+      "Henry Fielding": "Novelista inglés contemporáneo, autor de «Tom Jones».",
+      "Samuel Johnson": "Lexicógrafo y ensayista inglés del siglo XVIII, autor de un célebre diccionario."
+    },
+    "explication": "Novela muy digresiva y experimental, no cuenta el nacimiento de su héroe hasta el tercio del relato.\n\nFuente: https://fr.wikipedia.org/wiki/Vie_et_opinions_de_Tristram_Shandy,_gentilhomme",
+    "astuce": "Swift tiene Gulliver, Fielding Tom Jones, Johnson su diccionario: Tristram Shandy es de Sterne."
+  },
+  {
+    "id": "822eb42e-b309-45e2-83d4-16718496adac",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés contó en «Nadja» (1928) sus encuentros con una joven a la que conoció en las calles de París?",
+    "reponse": "André Breton",
+    "choix": [
+      "André Breton",
+      "Louis Aragon",
+      "Paul Éluard",
+      "Philippe Soupault"
+    ],
+    "notesParChoix": {
+      "Louis Aragon": "Su vagabundeo parisino es «El campesino de París», publicado en 1926.",
+      "Paul Éluard": "Poeta del grupo surrealista, publica en 1926 «Capital del dolor».",
+      "Philippe Soupault": "Coautor con Breton de «Los campos magnéticos» (1920), publica en 1928 «Las últimas noches de París», no «Nadja»."
+    },
+    "explication": "La joven, Léona Delcourt, a la que conoció en octubre de 1926, había elegido ese apodo, que según ella venía del principio de la palabra rusa para «esperanza». El libro acaba con una frase célebre: «La belleza será convulsiva o no será».\n\nFuente: https://fr.wikipedia.org/wiki/Nadja_(Andr%C3%A9_Breton)",
+    "astuce": null
+  },
+  {
+    "id": "3adda9a7-5b69-46a5-82bb-d3d16de8fb23",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés del Renacimiento es el autor de «Gargantúa» (1534) y «Pantagruel» (1532), relatos gigantescos y desenfadados?",
+    "reponse": "François Rabelais",
+    "choix": [
+      "François Rabelais",
+      "Clément Marot",
+      "Michel de Montaigne",
+      "Pierre de Ronsard"
+    ],
+    "notesParChoix": {
+      "Clément Marot": "Poeta de la misma época, pero autor de epigramas y poesía de corte.",
+      "Michel de Montaigne": "Ensayista de la segunda mitad del siglo XVI, autor de los «Ensayos».",
+      "Pierre de Ronsard": "Líder de la Pléyade, poeta y no novelista."
+    },
+    "explication": "Monje y luego médico, Rabelais publicó «Pantagruel» en 1532 y «Gargantúa» en 1534 (el hijo antes que el padre), mezclando erudición y exuberancia verbal.\n\nFuente: https://fr.wikipedia.org/wiki/François_Rabelais",
+    "astuce": "Un apetito gargantuesco, un ingenio rabelesiano: el gigante y su autor tienen su adjetivo."
+  },
+  {
+    "id": "fd067528-0324-42d6-83fa-ee4ff798fd88",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés del siglo XIX, discípulo de Flaubert y maestro del cuento realista, es el autor de «Bola de sebo»?",
+    "reponse": "Guy de Maupassant",
+    "choix": [
+      "Guy de Maupassant",
+      "Alphonse Daudet",
+      "Émile Zola",
+      "Prosper Mérimée"
+    ],
+    "notesParChoix": null,
+    "explication": "Este relato de 1880, publicado en el libro colectivo «Las veladas de Médan», lo hizo famoso.\n\nFuente: https://fr.wikipedia.org/wiki/Guy_de_Maupassant",
+    "astuce": "La diligencia de «Bola de sebo» solo PASA gracias al sacrificio de la heroína: MauPASSant."
+  },
+  {
+    "id": "de016baf-5f1a-4fe6-b861-052796deaf4f",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés es el autor de «En busca del tiempo perdido», novela río célebre por su escena de la magdalena?",
+    "reponse": "Marcel Proust",
+    "choix": [
+      "Marcel Proust",
+      "André Gide",
+      "Romain Rolland",
+      "Anatole France"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta obra en siete volúmenes, publicada entre 1913 y 1927, explora la memoria involuntaria.\n\nFuente: https://fr.wikipedia.org/wiki/Marcel_Proust",
+    "astuce": "«La magdalena de PROUST»: cualquier olor que trae un recuerdo lleva el nombre del escritor."
+  },
+  {
+    "id": "39e49e88-538d-4601-820a-e044b2a085ce",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés es el autor de «Los tres mosqueteros» y «La reina Margot»?",
+    "reponse": "Alexandre Dumas",
+    "choix": [
+      "Alexandre Dumas",
+      "Victor Hugo",
+      "Émile Zola",
+      "Gustave Flaubert"
+    ],
+    "notesParChoix": {
+      "Victor Hugo": "Romántico como Dumas, pero autor de «Los miserables» y «Nuestra Señora de París», no de los mosqueteros.",
+      "Émile Zola": "Líder del naturalismo, una generación después: «Germinal», «La taberna», la saga de los Rougon-Macquart.",
+      "Gustave Flaubert": "Autor de «Madame Bovary» y «La educación sentimental», lejos de la novela de capa y espada."
+    },
+    "explication": "Dumas, cuya abuela, Marie-Cessette Dumas, era una esclava de Santo Domingo, hizo fortuna gracias a sus folletines publicados por entregas en la prensa, un formato que mantenía en vilo a sus lectores semana tras semana.\n\nFuente: https://fr.wikipedia.org/wiki/Alexandre_Dumas",
+    "astuce": null
+  },
+  {
+    "id": "bb60496a-9006-47a2-9b97-3577a1b8697b",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés rechaza públicamente, en 1951, el premio Goncourt que se le concede por su novela «El mar de las Sirtes»?",
+    "reponse": "Julien Gracq",
+    "choix": [
+      "Julien Gracq",
+      "Michel Tournier",
+      "Claude Simon",
+      "Alain Robbe-Grillet"
+    ],
+    "notesParChoix": {
+      "Michel Tournier": "Novelista premiado con el Goncourt 1970 por «El rey de los alisos», que aceptó.",
+      "Claude Simon": "Aceptó su Nobel de Literatura en 1985, sin relación con este rechazo del Goncourt.",
+      "Alain Robbe-Grillet": "Figura del Nouveau Roman, nunca ganó el Goncourt; elegido para la Academia Francesa en 2004, nunca pronunció su discurso de ingreso."
+    },
+    "explication": "Gracq se había declarado «no candidato» antes incluso del fallo del jurado, denunciando la comedia de los premios literarios.\n\nFuente: https://fr.wikipedia.org/wiki/Julien_Gracq",
+    "astuce": "GRACQ suena a «crac»: el Goncourt de 1951 quebrado en seco por su rechazo."
+  },
+  {
+    "id": "3667a822-170a-40a2-a2d3-4e8bdf428180",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés recibe el Nobel de Literatura en 2014, elogiado por «el arte de la memoria» desplegado en obras como «Calle de las tiendas oscuras» (1978)?",
+    "reponse": "Patrick Modiano",
+    "choix": [
+      "Patrick Modiano",
+      "J.M.G. Le Clézio",
+      "Michel Houellebecq",
+      "Pascal Quignard"
+    ],
+    "notesParChoix": {
+      "J.M.G. Le Clézio": "Escritor francomauriciano, Nobel de Literatura en 2008, seis años antes.",
+      "Michel Houellebecq": "Novelista francés contemporáneo, nunca ganó el Nobel de Literatura.",
+      "Pascal Quignard": "Escritor francés, premio Goncourt 2002, nunca ganó el Nobel."
+    },
+    "explication": "«Calle de las tiendas oscuras», en la que un detective amnésico investiga su propio pasado, obtiene el premio Goncourt el año de su publicación, 1978, y supone la consagración de Modiano.\n\nFuente: https://fr.wikipedia.org/wiki/Patrick_Modiano",
+    "astuce": "Le Clézio 2008, Modiano 2014, Ernaux 2022: de Modiano es el París turbio de la Ocupación."
+  },
+  {
+    "id": "5f8310ff-58e3-4c2c-abfd-9833468122ca",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor francés, autor del relato «René» (1802), es considerado un precursor del romanticismo?",
+    "reponse": "Chateaubriand",
+    "choix": [
+      "Chateaubriand",
+      "Benjamin Constant",
+      "Alphonse de Lamartine",
+      "Victor Hugo"
+    ],
+    "notesParChoix": {
+      "Benjamin Constant": "Autor de «Adolfo» (1816), novela posterior al «René» de Chateaubriand.",
+      "Alphonse de Lamartine": "Poeta romántico de la generación siguiente, «Meditaciones poéticas» en 1820.",
+      "Victor Hugo": "Líder del romanticismo, nacido en 1802, una generación después de Chateaubriand."
+    },
+    "explication": "Incluido en «El genio del cristianismo», «René» anuncia el «mal del siglo» e influye en toda la generación romántica.\n\nFuente: https://fr.wikipedia.org/wiki/Fran%C3%A7ois-Ren%C3%A9_de_Chateaubriand",
+    "astuce": "René es el propio Chateaubriand: su nombre de pila era François-René."
+  }
+]

@@ -1,0 +1,769 @@
+[
+  {
+    "id": "29e241f6-70b1-470c-ba64-dbc2b19e0a16",
+    "statut": "traduite",
+    "enonce": "¿En qué lugar de Estados Unidos, cuyo punto más bajo está 86 metros por debajo del nivel del mar, se registró en 1913 la temperatura del aire más alta jamás medida en la Tierra (56,7 °C), récord que aún discuten algunos climatólogos?",
+    "reponse": "El Valle de la Muerte",
+    "choix": [
+      "El Valle de la Muerte",
+      "El desierto de Sonora",
+      "El valle Imperial",
+      "La cuenca del Gran Lago Salado"
+    ],
+    "notesParChoix": {
+      "El desierto de Sonora": "Gran desierto cálido de Arizona, California y el norte de México, pero el Valle de la Muerte no forma parte de él: pertenece al desierto de Mojave, más al norte.",
+      "El valle Imperial": "Llanura agrícola de regadío del sur de California, casi toda bajo el nivel del mar (−72 m a orillas del mar de Salton), pero no es el lugar del récord.",
+      "La cuenca del Gran Lago Salado": "Cuenca de Utah, mucho más elevada: el lago está a 1280 m."
+    },
+    "explication": "El récord de 56,7 °C se midió el 10 de julio de 1913 en Furnace Creek, entonces llamado Greenland Ranch, a 54 m bajo el nivel del mar; la Organización Meteorológica Mundial aún lo reconoce. El Valle de la Muerte, en el desierto de Mojave, en California, alberga también el punto más bajo de Norteamérica: Badwater, a 86 m bajo el nivel del mar.\n\nFuente: https://fr.wikipedia.org/wiki/Vall%C3%A9e_de_la_Mort",
+    "astuce": "Un calor de MUERTE: el récord de 56,7 °C está en el Valle de la MUERTE."
+  },
+  {
+    "id": "87c7e270-5e5b-4cbb-b139-38721a9e6fde",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital la ciudad de Yibuti?",
+    "reponse": "Yibuti",
+    "choix": [
+      "Yibuti",
+      "Somalia",
+      "Eritrea",
+      "Etiopía"
+    ],
+    "notesParChoix": {
+      "Somalia": "La capital de Somalia es Mogadiscio.",
+      "Eritrea": "La capital de Eritrea es Asmara.",
+      "Etiopía": "La capital de Etiopía es Adís Abeba."
+    },
+    "explication": "Los franceses la fundaron en 1888 y en 1896 la hicieron cabecera de la Costa Francesa de los Somalíes.\n\nFuente: https://fr.wikipedia.org/wiki/Djibouti_(ville) ; https://en.wikipedia.org/wiki/Djibouti_(city)",
+    "astuce": "Yibuti: la ciudad y el país se llaman igual, como Kuwait, Panamá o Singapur."
+  },
+  {
+    "id": "2a1e8e8f-de32-4f21-bbde-cd0a03a24a53",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Dusambé?",
+    "reponse": "Tayikistán",
+    "choix": [
+      "Tayikistán",
+      "Afganistán",
+      "Kirguistán",
+      "Uzbekistán"
+    ],
+    "notesParChoix": {
+      "Afganistán": "La capital de Afganistán es Kabul.",
+      "Kirguistán": "La capital de Kirguistán es Biskek.",
+      "Uzbekistán": "La capital de Uzbekistán es Taskent."
+    },
+    "explication": "De 1929 a 1961 la ciudad se llamó Stalinabad, en honor de Stalin, antes de recuperar su nombre.\n\nFuente: https://fr.wikipedia.org/wiki/Douchanb%C3%A9 ; https://en.wikipedia.org/wiki/Dushanbe",
+    "astuce": "Dusambé significa «lunes» en persa: la ciudad nació de un mercado de los lunes. Tayikistán."
+  },
+  {
+    "id": "4e1c247c-9ca1-4f85-9ad4-8ca3a3c7156f",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Dublín?",
+    "reponse": "Irlanda",
+    "choix": [
+      "Irlanda",
+      "Islandia",
+      "Países Bajos",
+      "Reino Unido"
+    ],
+    "notesParChoix": {
+      "Islandia": "La capital de Islandia es Reikiavik.",
+      "Países Bajos": "La capital de los Países Bajos es Ámsterdam.",
+      "Reino Unido": "La capital del Reino Unido es Londres."
+    },
+    "explication": "Los vikingos establecieron allí una base fortificada en el siglo IX. En irlandés la ciudad también se llama Baile Átha Cliath, «la ciudad del vado de las vallas».\n\nFuente: https://fr.wikipedia.org/wiki/Dublin ; https://en.wikipedia.org/wiki/Dublin",
+    "astuce": "Dublín, del gaélico dubh linn, «la charca negra»: la poza oscura del Liffey. Irlanda."
+  },
+  {
+    "id": "a359fce8-d44a-4d24-9d00-4993d2476632",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Ereván?",
+    "reponse": "Armenia",
+    "choix": [
+      "Armenia",
+      "Azerbaiyán",
+      "Georgia",
+      "Turquía"
+    ],
+    "notesParChoix": {
+      "Azerbaiyán": "La capital de Azerbaiyán es Bakú.",
+      "Georgia": "La capital de Georgia es Tiflis.",
+      "Turquía": "La capital de Turquía es Ankara."
+    },
+    "explication": "Su nombre viene de Erebuni, la fortaleza levantada por el rey Argishti I de Urartu. Ereván es la capital de Armenia desde 1918.\n\nFuente: https://fr.wikipedia.org/wiki/Erevan ; https://en.wikipedia.org/wiki/Yerevan",
+    "astuce": "Ereván, fundada en el 782 antes de nuestra era, es una de las ciudades más viejas: Armenia."
+  },
+  {
+    "id": "fbe88109-a0c3-4223-b44e-4d1e7e43e959",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Gaborone?",
+    "reponse": "Botsuana",
+    "choix": [
+      "Botsuana",
+      "Namibia",
+      "Zambia",
+      "Zimbabue"
+    ],
+    "notesParChoix": {
+      "Namibia": "La capital de Namibia es Windhoek.",
+      "Zambia": "La capital de Zambia es Lusaka.",
+      "Zimbabue": "La capital de Zimbabue es Harare."
+    },
+    "explication": "Construida a partir de 1964, poco antes de la independencia de 1966, Gaborone sustituyó a Mafeking como capital del protectorado de Bechuanalandia. Lleva el nombre de Gaborone, jefe del pueblo tlokwa.\n\nFuente: https://fr.wikipedia.org/wiki/Gaborone ; https://en.wikipedia.org/wiki/Gaborone",
+    "astuce": "Gaborone: Botsuana, cuya mayor parte está cubierta por el desierto del Kalahari."
+  },
+  {
+    "id": "c14bbfec-427a-4468-8bb0-f74c11ed6309",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Gitega?",
+    "reponse": "Burundi",
+    "choix": [
+      "Burundi",
+      "Ruanda",
+      "Tanzania",
+      "República Democrática del Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "A siete kilómetros de Gitega, en el centro del país, el santuario de Gishora guarda los tambores sagrados de Burundi, cuya danza ritual es Patrimonio Cultural Inmaterial de la UNESCO desde 2014. Buyumbura, a orillas del lago Tanganica, capital desde la independencia de 1962, sigue siendo la capital económica y la ciudad más grande del país.",
+    "astuce": "En 2019, Gitega le quitó a Buyumbura el título de capital política: estamos en Burundi."
+  },
+  {
+    "id": "88f27a9d-0248-4c9e-97c1-1aa0749bd687",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Hanói?",
+    "reponse": "Vietnam",
+    "choix": [
+      "Vietnam",
+      "Camboya",
+      "Laos",
+      "Tailandia"
+    ],
+    "notesParChoix": null,
+    "explication": "Hanói significa «dentro del río»: el casco antiguo cabe en un meandro del río Rojo. Fue capital desde 1010 con el nombre de Thang Long, «el dragón que se eleva», cedió el puesto a Hué en el siglo XIX y volvió a serlo de todo el país en 1976, con la reunificación. Saigón, más poblada, tomó ese año el nombre de Ciudad Ho Chi Minh.",
+    "astuce": "En la guerra, Hanói contra Saigón: el Norte y el Sur del mismo Vietnam."
+  },
+  {
+    "id": "ea2adda9-4ccf-4731-9f30-5df77449ef67",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Harare?",
+    "reponse": "Zimbabue",
+    "choix": [
+      "Zimbabue",
+      "Botsuana",
+      "Mozambique",
+      "Zambia"
+    ],
+    "notesParChoix": {
+      "Botsuana": "La capital de Botsuana es Gaborone.",
+      "Mozambique": "La capital de Mozambique es Maputo.",
+      "Zambia": "La capital de Zambia es Lusaka."
+    },
+    "explication": "Fundada en 1890 con el nombre de Fort Salisbury, en honor del primer ministro británico, la ciudad tomó en 1982 el nombre de Harare, por el jefe shona Neharawa.\n\nFuente: https://fr.wikipedia.org/wiki/Harare ; https://en.wikipedia.org/wiki/Harare",
+    "astuce": "Harare: Zimbabue, por las ruinas de piedra del Gran Zimbabue."
+  },
+  {
+    "id": "33d1887d-c0d2-4ed1-85b4-e419a9d7c2bc",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Helsinki?",
+    "reponse": "Finlandia",
+    "choix": [
+      "Finlandia",
+      "Estonia",
+      "Noruega",
+      "Suecia"
+    ],
+    "notesParChoix": {
+      "Estonia": "La capital de Estonia es Tallin.",
+      "Noruega": "La capital de Noruega es Oslo.",
+      "Suecia": "La capital de Suecia es Estocolmo."
+    },
+    "explication": "El rey de Suecia Gustavo Vasa la fundó en 1550 con el nombre de Helsingfors, para competir con Reval, la actual Tallin. Helsingfors sigue siendo su nombre en sueco.\n\nFuente: https://fr.wikipedia.org/wiki/Helsinki ; https://en.wikipedia.org/wiki/Helsinki",
+    "astuce": "Helsinki está frente a Tallin, ochenta kilómetros al sur: Finlandia."
+  },
+  {
+    "id": "c4f0998c-43ea-4838-a756-26f7d2689291",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Islamabad?",
+    "reponse": "Pakistán",
+    "choix": [
+      "Pakistán",
+      "Afganistán",
+      "Bangladés",
+      "India"
+    ],
+    "notesParChoix": {
+      "Afganistán": "La capital de Afganistán es Kabul.",
+      "Bangladés": "La capital de Bangladés es Daca.",
+      "India": "La capital de India es Nueva Delhi."
+    },
+    "explication": "Su nombre significa «ciudad del islam». Su plan urbanístico es obra del estudio del urbanista Constantinos Doxiadis.\n\nFuente: https://fr.wikipedia.org/wiki/Islamabad ; https://en.wikipedia.org/wiki/Islamabad",
+    "astuce": "Islamabad, hecha de la nada en los años 1960 junto a Rawalpindi, reemplazó a Karachi: Pakistán."
+  },
+  {
+    "id": "2dbabe5e-b2a5-403f-867b-e38fb5ef9731",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Yakarta?",
+    "reponse": "Indonesia",
+    "choix": [
+      "Indonesia",
+      "Brunéi",
+      "Malasia",
+      "Filipinas"
+    ],
+    "notesParChoix": {
+      "Brunéi": "La capital de Brunéi es Bandar Seri Begawan.",
+      "Malasia": "La capital de Malasia es Kuala Lumpur.",
+      "Filipinas": "La capital de Filipinas es Manila."
+    },
+    "explication": "En 1619, la Compañía Neerlandesa de las Indias Orientales tomó Jayakarta y reconstruyó la ciudad con el nombre de Batavia. Jayakarta significaba «acto victorioso» en sánscrito.\n\nFuente: https://fr.wikipedia.org/wiki/Jakarta ; https://en.wikipedia.org/wiki/Jakarta",
+    "astuce": "Yakarta, en la isla de Java: Indonesia, el mayor Estado archipiélago del mundo."
+  },
+  {
+    "id": "be325314-b5d8-4abe-8045-761b46085c6a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Kabul?",
+    "reponse": "Afganistán",
+    "choix": [
+      "Afganistán",
+      "Irán",
+      "Pakistán",
+      "Tayikistán"
+    ],
+    "notesParChoix": {
+      "Irán": "La capital de Irán es Teherán.",
+      "Pakistán": "La capital de Pakistán es Islamabad.",
+      "Tayikistán": "La capital de Tayikistán es Dusambé."
+    },
+    "explication": "Babur, fundador del Imperio mogol, tomó Kabul en 1504 y la hizo su base antes de conquistar la India; quiso ser enterrado allí.\n\nFuente: https://fr.wikipedia.org/wiki/Kaboul ; https://en.wikipedia.org/wiki/Kabul",
+    "astuce": "Kabul, en un valle a 1800 metros que cierra los pasos hacia la India: Afganistán."
+  },
+  {
+    "id": "5a529828-d249-43f2-a8c9-c0d1bbd8c6b6",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Kampala?",
+    "reponse": "Uganda",
+    "choix": [
+      "Uganda",
+      "Ruanda",
+      "Tanzania",
+      "República Democrática del Congo"
+    ],
+    "notesParChoix": {
+      "Ruanda": "La capital de Ruanda es Kigali.",
+      "Tanzania": "La capital de Tanzania es Dodoma; su ciudad más grande es Dar es Salam.",
+      "República Democrática del Congo": "La capital de la República Democrática del Congo es Kinsasa."
+    },
+    "explication": "Su nombre viene de una expresión luganda, «la colina de los impalas». La colina de Mengo albergaba la corte del rey de Buganda, alrededor de la cual creció la ciudad.\n\nFuente: https://fr.wikipedia.org/wiki/Kampala ; https://en.wikipedia.org/wiki/Kampala",
+    "astuce": "Kampala está construida sobre colinas junto al lago Victoria: Uganda."
+  },
+  {
+    "id": "175dfd46-16a2-491e-9550-686e637496c3",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Katmandú?",
+    "reponse": "Nepal",
+    "choix": [
+      "Nepal",
+      "Bangladés",
+      "Bután",
+      "India"
+    ],
+    "notesParChoix": null,
+    "explication": "El nombre de Katmandú vendría del Kasthamandap, «el refugio de madera», un pabellón que según la tradición se talló en un solo árbol; se derrumbó en el terremoto de abril de 2015, que causó casi 9000 muertes en Nepal. La ciudad ocupa un valle a unos 1400 m de altitud, desde donde parten la mayoría de las expediciones al Everest; siete conjuntos de templos y palacios del valle son Patrimonio Mundial de la UNESCO.",
+    "astuce": "Katmandú, capital del único país con bandera no rectangular: dos triángulos, Nepal."
+  },
+  {
+    "id": "1ada52e2-7287-431c-98d8-d1ba46a83c39",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Jartum?",
+    "reponse": "Sudán",
+    "choix": [
+      "Sudán",
+      "Chad",
+      "Egipto",
+      "Eritrea"
+    ],
+    "notesParChoix": {
+      "Chad": "Vecino occidental de Sudán, cuya capital es Yamena.",
+      "Egipto": "Vecino del norte, cuya capital es El Cairo.",
+      "Eritrea": "País del mar Rojo, cuya capital es Asmara."
+    },
+    "explication": "Fundada en 1821 por las tropas de Mehmet Alí, virrey de Egipto, Jartum fue tomada en enero de 1885 por las fuerzas del Mahdi, tras un largo asedio a la guarnición angloegipcia del general británico Gordon.\n\nFuente: https://fr.wikipedia.org/wiki/Khartoum ; https://en.wikipedia.org/wiki/Khartoum",
+    "astuce": "Jartum, «la trompa de elefante»: la lengua de tierra donde el Nilo Blanco se une al Azul. Sudán."
+  },
+  {
+    "id": "4e0a8749-ace4-4dc5-9d80-d5dfa1094ca6",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Kiev?",
+    "reponse": "Ucrania",
+    "choix": [
+      "Ucrania",
+      "Bielorrusia",
+      "Polonia",
+      "Rusia"
+    ],
+    "notesParChoix": {
+      "Bielorrusia": "Vecina del norte, cuya capital es Minsk.",
+      "Polonia": "Vecina del oeste, cuya capital es Varsovia.",
+      "Rusia": "Vecina del este, cuya capital es Moscú."
+    },
+    "explication": "La catedral de Santa Sofía de Kiev, levantada bajo Yaroslav el Sabio, conserva unos 260 m² de mosaicos del siglo XI; en 1990 fue el primer sitio de Ucrania inscrito en el Patrimonio Mundial de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/Cathédrale_Sainte-Sophie_de_Kiev ; https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Kyiv",
+    "astuce": "Kiev, a orillas del Dniéper, fue en la Edad Media la capital de la Rus de Kiev: Ucrania."
+  },
+  {
+    "id": "491008dd-a207-488b-aee5-6bfd165593f4",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Kigali?",
+    "reponse": "Ruanda",
+    "choix": [
+      "Ruanda",
+      "Burundi",
+      "Uganda",
+      "Tanzania"
+    ],
+    "notesParChoix": {
+      "Burundi": "Vecino del sur, cuya capital es Gitega.",
+      "Uganda": "Vecino del norte, cuya capital es Kampala.",
+      "Tanzania": "Vecina del este, cuya capital es Dodoma."
+    },
+    "explication": "Kigali nace en 1907 alrededor del puesto de Richard Kandt, primer residente alemán de Ruanda. Con la independencia, en 1962, se la prefiere a Nyanza, sede real, y a Butare por su posición más céntrica.\n\nFuente: https://fr.wikipedia.org/wiki/Kigali ; https://en.wikipedia.org/wiki/Kigali",
+    "astuce": "Kigali, sobre sus colinas: Ruanda, «el país de las mil colinas»."
+  },
+  {
+    "id": "e459cdad-ae7d-4961-ab17-0ce62ff2c0dd",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Kinsasa?",
+    "reponse": "República Democrática del Congo",
+    "choix": [
+      "República Democrática del Congo",
+      "Angola",
+      "Uganda",
+      "República del Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundada en 1881 por el explorador Henry Morton Stanley con el nombre de Léopoldville, en honor del rey de los belgas Leopoldo II, la ciudad toma el nombre de Kinsasa en 1966. Con más de quince millones de habitantes según las estimaciones, es la ciudad francófona más grande del mundo, por delante de París.",
+    "astuce": "Frente a Brazzaville, al otro lado del río: Kinsasa, la gigante, capital de la RDC."
+  },
+  {
+    "id": "4fb2a311-441b-403d-b68f-7b7ae416cc7b",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital la ciudad de Kuwait?",
+    "reponse": "Kuwait",
+    "choix": [
+      "Kuwait",
+      "Arabia Saudí",
+      "Irak",
+      "Irán"
+    ],
+    "notesParChoix": {
+      "Arabia Saudí": "Gran vecino del sur, cuya capital es Riad.",
+      "Irak": "Vecino del norte, cuya capital es Bagdad.",
+      "Irán": "País de la otra orilla del golfo Pérsico, cuya capital es Teherán."
+    },
+    "explication": "El nombre Kuwait es un diminutivo árabe: designa una pequeña fortaleza construida cerca del agua.\n\nFuente: https://fr.wikipedia.org/wiki/Koweït ; https://en.wikipedia.org/wiki/Kuwait",
+    "astuce": "Kuwait: la ciudad y el país se llaman igual, como San Marino, Yibuti, Panamá o Singapur."
+  },
+  {
+    "id": "42a8636d-6745-4828-bc7d-484f224e1398",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Kuala Lumpur?",
+    "reponse": "Malasia",
+    "choix": [
+      "Malasia",
+      "Brunéi",
+      "Indonesia",
+      "Singapur"
+    ],
+    "notesParChoix": null,
+    "explication": "Kuala Lumpur es la capital de Malasia, en la península malaya. Nació hacia 1857 de un campamento de mineros de estaño. Sus torres gemelas Petronas (452 m) fueron las más altas del mundo de 1998 a 2004. El gobierno federal se instaló desde 1999 en Putrajaya, una ciudad nueva vecina, pero Kuala Lumpur sigue siendo la capital oficial.",
+    "astuce": "Kuala Lumpur, «confluencia fangosa» en malayo: la ciudad nace donde se juntan dos ríos."
+  },
+  {
+    "id": "0e9362e3-c3e0-49b8-9748-d1b95c085228",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital La Habana?",
+    "reponse": "Cuba",
+    "choix": [
+      "Cuba",
+      "Costa Rica",
+      "Reino Unido",
+      "Estados Unidos"
+    ],
+    "notesParChoix": {
+      "Costa Rica": "País centroamericano, cuya capital es San José.",
+      "Reino Unido": "Su capital es Londres.",
+      "Estados Unidos": "El gran vecino del norte, cuya capital es Washington."
+    },
+    "explication": "La Habana fue fundada primero por Diego Velázquez en la costa sur de Cuba y trasladada en 1519 a su emplazamiento actual, al otro lado de la isla. Su casco antiguo, La Habana Vieja, es Patrimonio Mundial de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/La_Havane ; https://en.wikipedia.org/wiki/Havana",
+    "astuce": "La Habana: el puerto que abrigaba los galeones de España antes de cruzar el océano. Cuba."
+  },
+  {
+    "id": "5719a102-8964-4d30-9981-910c087fc274",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital La Valeta?",
+    "reponse": "Malta",
+    "choix": [
+      "Malta",
+      "Chipre",
+      "Italia",
+      "Túnez"
+    ],
+    "notesParChoix": {
+      "Chipre": "Otro Estado insular del Mediterráneo, cuya capital es Nicosia.",
+      "Italia": "Vecina del norte, más allá de Sicilia; capital Roma.",
+      "Túnez": "País del norte de África, cuya capital es la ciudad de Túnez."
+    },
+    "explication": "La Valeta se fundó en 1566, tras el Gran Sitio de 1565, como ciudad fortificada. Es Patrimonio Mundial de la UNESCO desde 1980.\n\nFuente: https://fr.wikipedia.org/wiki/La_Valette ; https://en.wikipedia.org/wiki/Valletta",
+    "astuce": "La Valeta lleva el nombre del gran maestre Jean de La Valette, que resistió el sitio: Malta."
+  },
+  {
+    "id": "040a086e-b848-475c-9c47-29ceac80a0d1",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital El Cairo?",
+    "reponse": "Egipto",
+    "choix": [
+      "Egipto",
+      "Jordania",
+      "Libia",
+      "Sudán"
+    ],
+    "notesParChoix": {
+      "Jordania": "País de Oriente Próximo, cuya capital es Amán.",
+      "Libia": "Vecina del oeste, cuya capital es Trípoli.",
+      "Sudán": "Vecino del sur, cuya capital es Jartum."
+    },
+    "explication": "Al construir El Cairo, el general Yáuhar hizo levantar la mezquita de al-Azhar, hacia 970. Convertida en universidad, es una de las más antiguas del mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Caire ; https://en.wikipedia.org/wiki/Cairo",
+    "astuce": "El Cairo, al-Qāhira, «la Victoriosa», a orillas del Nilo."
+  },
+  {
+    "id": "9dd0d8d3-1189-4769-9e8d-25aead0b3287",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la OCDE?",
+    "reponse": "Rusia",
+    "choix": [
+      "Rusia",
+      "Francia",
+      "Turquía",
+      "Estados Unidos"
+    ],
+    "notesParChoix": null,
+    "explication": "Rusia no es miembro de la OCDE, a diferencia de Francia, Estados Unidos y Turquía. La organización tenía 38 Estados miembros en 2025.\n\nFuente: https://www.wikidata.org/wiki/Q159 ; https://www.oecd.org/en/about/members-partners.html",
+    "astuce": "La adhesión de Rusia a la OCDE, en discusión desde 2007, se suspendió en 2014: no es miembro."
+  },
+  {
+    "id": "0dcddf55-08b1-4799-a7e5-1ade837ad45f",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la OCDE?",
+    "reponse": "India",
+    "choix": [
+      "India",
+      "Alemania",
+      "Italia",
+      "Japón"
+    ],
+    "notesParChoix": null,
+    "explication": "La India no es miembro de la OCDE, a diferencia de Japón, Italia y Alemania. La organización tenía 38 Estados miembros en 2025.\n\nFuente: https://www.wikidata.org/wiki/Q668 ; https://www.oecd.org/en/about/members-partners.html",
+    "astuce": "La OCDE reúne economías de ingresos altos: pese a su peso, la India no es miembro."
+  },
+  {
+    "id": "b2a0d37d-cc79-4697-83d3-fc315d5c6203",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la OCDE?",
+    "reponse": "República Popular China",
+    "choix": [
+      "República Popular China",
+      "Australia",
+      "Finlandia",
+      "México"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundada en 1961 para suceder a la OECE, que había repartido la ayuda del plan Marshall, la OCDE reúne economías de mercado: Australia, Finlandia y México son miembros; la República Popular China, no. La organización tenía 38 países miembros en 2025, desde la entrada de Colombia, en 2020, y de Costa Rica, en 2021; otros, como Brasil, Argentina e Indonesia, negocian su adhesión.",
+    "astuce": "La OCDE, «club de países ricos»: China, segunda economía mundial, es solo socio."
+  },
+  {
+    "id": "2764c7df-f1da-4a7c-baa6-68e2cea6945e",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la OCDE?",
+    "reponse": "Egipto",
+    "choix": [
+      "Egipto",
+      "Canadá",
+      "España",
+      "Reino Unido"
+    ],
+    "notesParChoix": null,
+    "explication": "Egipto no es miembro de la OCDE, a diferencia de Canadá, España y Reino Unido. La organización tenía 38 Estados miembros en 2025.\n\nFuente: https://www.wikidata.org/wiki/Q79 ; https://www.oecd.org/en/about/members-partners.html",
+    "astuce": "La OCDE reúne economías de ingresos altos: Egipto, pese a su tamaño, no es miembro."
+  },
+  {
+    "id": "4b62453e-4a1f-4b7d-a348-636f37134ac1",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la OTAN?",
+    "reponse": "Argentina",
+    "choix": [
+      "Argentina",
+      "Montenegro",
+      "Eslovaquia",
+      "Turquía"
+    ],
+    "notesParChoix": null,
+    "explication": "Argentina no es miembro de la OTAN, a diferencia de Eslovaquia, Turquía y Montenegro. La organización tiene 32 Estados miembros.",
+    "astuce": "La OTAN es del Atlántico Norte: Argentina está en el hemisferio sur y no es miembro."
+  },
+  {
+    "id": "14bf9d98-941b-485b-88aa-e17fe3742e81",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la OTAN?",
+    "reponse": "Ucrania",
+    "choix": [
+      "Ucrania",
+      "Alemania",
+      "Finlandia",
+      "Italia"
+    ],
+    "notesParChoix": null,
+    "explication": "Ucrania no es miembro de la OTAN, a diferencia de Italia, Alemania y Finlandia. La organización tiene 32 Estados miembros.\n\nFuente: https://www.wikidata.org/wiki/Q212 ; https://www.nato.int/cps/en/natohq/topics_52044.htm",
+    "astuce": "Ucrania pide entrar en la OTAN, lo que supone justamente no ser miembro."
+  },
+  {
+    "id": "49ab2c6e-d6ca-4c8f-b5a3-26aac4a4b2bd",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la OTAN?",
+    "reponse": "Suiza",
+    "choix": [
+      "Suiza",
+      "Canadá",
+      "España",
+      "Reino Unido"
+    ],
+    "notesParChoix": null,
+    "explication": "Suiza no es miembro de la OTAN, a diferencia de Canadá, España y Reino Unido. La organización tiene 32 Estados miembros.\n\nFuente: https://www.wikidata.org/wiki/Q39 ; https://www.nato.int/cps/en/natohq/topics_52044.htm",
+    "astuce": "Suiza es neutral desde 1815: ni OTAN, y hasta 2002 ni siquiera la ONU."
+  },
+  {
+    "id": "6a828a17-8f1d-4cb1-b3d0-2c1997cea855",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la Organización Mundial del Comercio?",
+    "reponse": "Irán",
+    "choix": [
+      "Irán",
+      "Angola",
+      "Guinea",
+      "Haití"
+    ],
+    "notesParChoix": null,
+    "explication": "Irán no es miembro de la Organización Mundial del Comercio, a diferencia de Angola, Haití y Guinea. La organización tiene 166 miembros.\n\nFuente: https://www.wikidata.org/wiki/Q794 ; https://www.wto.org/english/thewto_e/whatis_e/tif_e/org6_e.htm",
+    "astuce": "Irán negocia su adhesión a la OMC desde 1996 sin lograrla: observador, no miembro."
+  },
+  {
+    "id": "5afcff6b-90b4-4880-b618-f7dd144e0999",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la Unión Europea?",
+    "reponse": "Turquía",
+    "choix": [
+      "Turquía",
+      "Bulgaria",
+      "Chipre",
+      "Malta"
+    ],
+    "notesParChoix": null,
+    "explication": "Turquía no es miembro de la Unión Europea, a diferencia de Malta, Bulgaria y Chipre. La organización tiene 27 Estados miembros.",
+    "astuce": "Turquía es candidata desde 1999 y negocia desde 2005: candidata, o sea, no es miembro."
+  },
+  {
+    "id": "af2276f8-cecb-4261-8adf-9dedaeaf2641",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la Unión Europea?",
+    "reponse": "Noruega",
+    "choix": [
+      "Noruega",
+      "Estonia",
+      "Finlandia",
+      "Polonia"
+    ],
+    "notesParChoix": null,
+    "explication": "Noruega no es miembro de la Unión Europea, a diferencia de Estonia, Finlandia y Polonia. La organización tiene 27 Estados miembros.\n\nFuente: https://www.wikidata.org/wiki/Q20 ; https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+    "astuce": "Dos referéndums, en 1972 y 1994, dijeron no a la UE: Noruega no es miembro."
+  },
+  {
+    "id": "99af301a-322a-4ea5-affa-e80c87c06c28",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro de la Unión Europea?",
+    "reponse": "Ucrania",
+    "choix": [
+      "Ucrania",
+      "Austria",
+      "Portugal",
+      "Suecia"
+    ],
+    "notesParChoix": null,
+    "explication": "Ucrania no es miembro de la Unión Europea, a diferencia de Austria, Portugal y Suecia. La organización tiene 27 Estados miembros.\n\nFuente: https://www.wikidata.org/wiki/Q212 ; https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+    "astuce": "Ucrania es candidata desde 2022: candidata, o sea, todavía no es miembro."
+  },
+  {
+    "id": "c0d3ac1b-8741-4845-adef-9883eca8a807",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro del G20?",
+    "reponse": "España",
+    "choix": [
+      "España",
+      "Arabia Saudí",
+      "Indonesia",
+      "Turquía"
+    ],
+    "notesParChoix": null,
+    "explication": "España no es miembro del G20, a diferencia de Arabia Saudí, Indonesia y Turquía. La organización tiene 19 Estados miembros.",
+    "astuce": "Invitada permanente, pero no miembro: España se sienta en el G20 sin formar parte de él."
+  },
+  {
+    "id": "2fbb6f9b-2d46-4a2f-b494-9980a4324d35",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro del G20?",
+    "reponse": "Polonia",
+    "choix": [
+      "Polonia",
+      "Alemania",
+      "India",
+      "México"
+    ],
+    "notesParChoix": null,
+    "explication": "El G20 nació en 1999 de una reunión de ministros de Finanzas y solo se celebra a nivel de jefes de Estado y de gobierno desde la crisis financiera de 2008. Sus miembros suman alrededor del 85 % de la producción mundial y dos tercios de la población. Además de los diecinueve Estados, participan dos organizaciones: la Unión Europea desde el origen y la Unión Africana desde 2023.",
+    "astuce": "La Unión Europea está en el G20: de ella, solo Alemania, Francia e Italia tienen asiento propio."
+  },
+  {
+    "id": "a98e66e3-6e2f-4f02-b250-06d6d137beb5",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro del G20?",
+    "reponse": "Noruega",
+    "choix": [
+      "Noruega",
+      "Italia",
+      "Japón",
+      "Rusia"
+    ],
+    "notesParChoix": null,
+    "explication": "El G20 reúne a diecinueve Estados, la Unión Europea y, desde 2023, la Unión Africana: juntos, alrededor del 85 % del producto interior bruto mundial y dos tercios de la población. Nacido en 1999 como reunión de ministros de Finanzas, tras las crisis asiática y rusa, en 2008 pasó a ser una cumbre de jefes de Estado y de gobierno. Su lista de miembros se fijó en 1999 y apenas ha cambiado: refleja el mundo de entonces más que la clasificación económica de hoy.",
+    "astuce": "Ni del G7, ni de los BRICS, ni de la UE: Noruega no tiene puerta de entrada al G20."
+  },
+  {
+    "id": "106d4de9-7498-4bee-87db-4dbc075f706e",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos países no es miembro del G20?",
+    "reponse": "Egipto",
+    "choix": [
+      "Egipto",
+      "Australia",
+      "Canadá",
+      "República Popular China"
+    ],
+    "notesParChoix": null,
+    "explication": "El G20 nació en 1999 como una simple reunión de ministros de Finanzas; solo se celebra a nivel de jefes de Estado y de gobierno desde la crisis de 2008. Reúne a diecinueve países, la Unión Europea y, desde 2023, la Unión Africana, cerca del 85 % del producto interior bruto mundial. Sus decisiones no son vinculantes: todo depende de lo que cada miembro acepte aplicar en casa.",
+    "astuce": "Un solo país de África en el G20: Sudáfrica. Egipto se queda en la puerta."
+  },
+  {
+    "id": "24d42e4f-22a2-4365-98da-4d3817de2bf3",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Lima?",
+    "reponse": "Perú",
+    "choix": [
+      "Perú",
+      "Bolivia",
+      "Chile",
+      "Ecuador"
+    ],
+    "notesParChoix": null,
+    "explication": "Fundada en 1535 por Francisco Pizarro con el nombre de «Ciudad de los Reyes», Lima se convierte en la capital del virreinato del Perú, desde donde España gobierna casi todas sus posesiones de Sudamérica. Levantada en una costa donde casi nunca llueve, su área metropolitana tiene unos diez millones de habitantes, lo que la hace una de las mayores ciudades del mundo en zona desértica.",
+    "astuce": "Pizarro fundó Lima, en Perú, en la costa y no en los Andes: el mar la unía con España."
+  },
+  {
+    "id": "79de7e54-d90a-4e3f-8b24-a35507023d37",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Lisboa?",
+    "reponse": "Portugal",
+    "choix": [
+      "Portugal",
+      "Brasil",
+      "España",
+      "Marruecos"
+    ],
+    "notesParChoix": {
+      "Brasil": "Antigua colonia portuguesa, cuya capital es Brasilia.",
+      "España": "Único vecino terrestre de Portugal; capital Madrid.",
+      "Marruecos": "País del norte de África, cuya capital es Rabat."
+    },
+    "explication": "El 1 de noviembre de 1755, un terremoto seguido de un maremoto e incendios destruyó cerca del 85 % de Lisboa. El marqués de Pombal hizo reconstruir el centro en cuadrícula: es la Baixa pombalina.\n\nFuente: https://fr.wikipedia.org/wiki/Lisbonne ; https://en.wikipedia.org/wiki/Lisbon",
+    "astuce": "Lisboa, a orillas del Tajo, la capital más occidental del continente: Portugal."
+  },
+  {
+    "id": "31f49b82-ba0c-4c1d-9886-9c843129cf80",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Liubliana?",
+    "reponse": "Eslovenia",
+    "choix": [
+      "Eslovenia",
+      "Austria",
+      "Croacia",
+      "Eslovaquia"
+    ],
+    "notesParChoix": {
+      "Austria": "Vecina del norte, cuya capital es Viena.",
+      "Croacia": "Vecina del sur, cuya capital es Zagreb.",
+      "Eslovaquia": "El nombre que se confunde con Eslovenia; capital Bratislava."
+    },
+    "explication": "Liubliana sucede a Emona, un campamento romano del siglo I a. C. convertido en ciudad. Es la capital de Eslovenia desde la independencia del país, al salir de Yugoslavia en 1991.\n\nFuente: https://fr.wikipedia.org/wiki/Ljubljana ; https://en.wikipedia.org/wiki/Ljubljana",
+    "astuce": "Liubliana lleva un dragón en su escudo y en su puente: Eslovenia, entre Alpes y Adriático."
+  },
+  {
+    "id": "51dc8aa3-96f9-448a-b698-de928b594478",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Lomé?",
+    "reponse": "Togo",
+    "choix": [
+      "Togo",
+      "Burkina Faso",
+      "Benín",
+      "Ghana"
+    ],
+    "notesParChoix": {
+      "Burkina Faso": "Vecino del norte, sin salida al mar; capital Uagadugú.",
+      "Benín": "Vecino del este; capital Porto Novo, con el gobierno en Cotonú.",
+      "Ghana": "Vecino del oeste, cuya capital es Acra."
+    },
+    "explication": "Lomé pasó a ser en 1897 la capital de Togo, entonces colonia alemana. Su puerto, abierto en 1904, la convirtió en la única salida al mar del país y arruinó a su rival Aného, hasta entonces mucho más importante.\n\nFuente: https://fr.wikipedia.org/wiki/Lomé ; https://en.wikipedia.org/wiki/Lomé",
+    "astuce": "Lomé, en el golfo de Guinea: Togo, una franja estrecha entre Ghana y Benín."
+  },
+  {
+    "id": "61e3b77c-9f48-4aba-a3b2-31eeecef6f60",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Londres?",
+    "reponse": "Reino Unido",
+    "choix": [
+      "Reino Unido",
+      "Australia",
+      "Canadá",
+      "Irlanda"
+    ],
+    "notesParChoix": null,
+    "explication": "El Reino Unido agrupa cuatro naciones: Inglaterra, Escocia, Gales e Irlanda del Norte. Londres es la capital del conjunto y alberga el Parlamento de Westminster, donde también se tratan los asuntos de Inglaterra, que no tiene parlamento propio. Dublín, en cambio, es la capital de otro Estado, Irlanda, independiente desde los años 1920.",
+    "astuce": "Edimburgo, Cardiff y Belfast tienen asamblea; Londres las corona a todas: el Reino Unido."
+  },
+  {
+    "id": "a4b803b2-5cb6-4982-a86b-5a83e329b9ee",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Luanda?",
+    "reponse": "Angola",
+    "choix": [
+      "Angola",
+      "Mozambique",
+      "Namibia",
+      "Zambia"
+    ],
+    "notesParChoix": {
+      "Mozambique": "El otro gran país lusófono del África austral; capital Maputo.",
+      "Namibia": "Vecina del sur, cuya capital es Windhoek.",
+      "Zambia": "Vecina del este, cuya capital es Lusaka."
+    },
+    "explication": "Luanda fue fundada por el navegante portugués Paulo Dias de Novais con el nombre de São Paulo da Assunção de Loanda. Durante mucho tiempo fue un centro de la trata de esclavos hacia Brasil.\n\nFuente: https://fr.wikipedia.org/wiki/Luanda ; https://en.wikipedia.org/wiki/Luanda",
+    "astuce": "Luanda, en el Atlántico: Angola, lusófona, colonia portuguesa hasta 1975."
+  }
+]

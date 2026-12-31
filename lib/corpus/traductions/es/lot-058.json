@@ -1,0 +1,853 @@
+[
+  {
+    "id": "67efa0b6-bdb2-4f41-91ff-6a66547b15fe",
+    "statut": "traduite",
+    "enonce": "En 1960, ¿qué físico estadounidense construye el primer láser que funciona, con un cristal de rubí?",
+    "reponse": "Theodore Maiman",
+    "choix": [
+      "Theodore Maiman",
+      "Albert Einstein",
+      "Charles Townes",
+      "Arthur Schawlow"
+    ],
+    "notesParChoix": {
+      "Albert Einstein": "Puso la base teórica (la emisión estimulada) en 1917, pero no construyó ningún láser.",
+      "Charles Townes": "Desarrolló el máser (antecesor del láser en microondas) y teorizó el láser, pero no construyó el primer ejemplar.",
+      "Arthur Schawlow": "Firmó con Townes la teoría del láser en 1958, pero no construyó el primer ejemplar."
+    },
+    "explication": "En este láser de rubí, el más antiguo de todos, la luz proviene de los iones de cromo del cristal. La palabra «láser» es el acrónimo de «light amplification by stimulated emission of radiation».\n\nFuente: https://fr.wikipedia.org/wiki/Laser",
+    "astuce": "MAiman disparó el primer destello láser en MAyo: el 16 de mayo de 1960."
+  },
+  {
+    "id": "90a92a46-5cfe-4644-b428-7097b1480db9",
+    "statut": "traduite",
+    "enonce": "En 1966, Alfred Kastler recibe el Nobel de Física por desarrollar ¿qué técnica, que permite estudiar las resonancias atómicas con la luz?",
+    "reponse": "El bombeo óptico",
+    "choix": [
+      "El bombeo óptico",
+      "La resonancia magnética nuclear",
+      "La espectroscopia Raman",
+      "La interferometría láser"
+    ],
+    "notesParChoix": {
+      "La resonancia magnética nuclear": "Técnica desarrollada por Rabi, Bloch y Purcell, distinta del bombeo óptico de Kastler.",
+      "La espectroscopia Raman": "La descubrió el físico indio Chandrasekhara Raman en los años 1920, sin relación con Kastler.",
+      "La interferometría láser": "Técnica posterior usada sobre todo para detectar ondas gravitacionales, sin relación con el Nobel de Kastler."
+    },
+    "explication": "Propuesta por Kastler en 1950 y desarrollada con Jean Brossel, esta técnica usa la luz para cambiar la población de los niveles de energía de los átomos; permitió construir relojes atómicos y pesó mucho en la creación del láser.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_Kastler",
+    "astuce": "La luz BOMBEA los átomos a niveles altos, como una bomba sube el agua a un depósito."
+  },
+  {
+    "id": "b6d92f71-a33d-4973-87f4-ac994a72e1fb",
+    "statut": "traduite",
+    "enonce": "En 1967, Jocelyn Bell Burnell descubre el primer púlsar. ¿Quién recibe el Nobel de Física de 1974 por este descubrimiento?",
+    "reponse": "Antony Hewish, su director de tesis",
+    "choix": [
+      "Antony Hewish, su director de tesis",
+      "Jocelyn Bell Burnell, la doctoranda",
+      "Fred Hoyle, astrofísico de Cambridge",
+      "Thomas Gold, teórico de los púlsares"
+    ],
+    "notesParChoix": {
+      "Jocelyn Bell Burnell, la doctoranda": "Fue ella quien detectó la señal, pero el Nobel de 1974 no la incluyó; en 2018 recibe el premio de física fundamental.",
+      "Fred Hoyle, astrofísico de Cambridge": "No recibió este Nobel: fue él quien denunció la omisión de Bell Burnell.",
+      "Thomas Gold, teórico de los púlsares": "Ya en 1968 propuso que eran estrellas de neutrones en rotación rápida, pero no recibió el Nobel."
+    },
+    "explication": "El premio reconoce a Antony Hewish «por su papel decisivo en el descubrimiento de los púlsares», y a Martin Ryle por otros trabajos de radioastronomía; Bell Burnell, que había detectado la señal, queda fuera, y Fred Hoyle denuncia la omisión, lo que abre una polémica célebre.\n\nFuente: https://fr.wikipedia.org/wiki/Jocelyn_Bell",
+    "astuce": "En HEwish está HE, «él» en inglés: fue él, y no ella, quien recibió el Nobel de 1974."
+  },
+  {
+    "id": "507f347b-b283-40e3-9b2b-2723dc6051be",
+    "statut": "traduite",
+    "enonce": "En 1978, Arno Penzias y Robert Wilson reciben el Nobel de Física por descubrir, casi por azar mientras estudiaban un ruido de radio persistente, ¿qué fenómeno?",
+    "reponse": "El fondo cósmico de microondas",
+    "choix": [
+      "El fondo cósmico de microondas",
+      "Los púlsares",
+      "Las ondas gravitacionales",
+      "La radiación de Cherenkov"
+    ],
+    "notesParChoix": {
+      "Los púlsares": "Los descubrió en 1967 Jocelyn Bell Burnell, un hallazgo distinto.",
+      "Las ondas gravitacionales": "Se detectaron por primera vez en 2015 con LIGO, un siglo después de que Einstein las predijera en 1916.",
+      "La radiación de Cherenkov": "Se observa en el agua de los reactores nucleares; la explicaron Frank y Tamm en 1937."
+    },
+    "explication": "Al apuntar su antena de radio al cielo, Penzias y Wilson detectan en 1964-1965 un ruido de fondo uniforme en todas direcciones: la radiación fósil del Big Bang. Antes habían echado a las palomas que anidaban en la antena, pero el ruido seguía.\n\nFuente: https://fr.wikipedia.org/wiki/Fond_diffus_cosmologique",
+    "astuce": "Un ruido de FONDO que llega de todas partes: el FONDO cósmico de microondas."
+  },
+  {
+    "id": "33e59df7-5106-4886-ae6f-7e28a3dcdbb2",
+    "statut": "traduite",
+    "enonce": "En 1983, el descubrimiento de los bosones W y Z en el CERN vale el Nobel de Física de 1984 ¿a qué dos científicos?",
+    "reponse": "Carlo Rubbia y Simon van der Meer",
+    "choix": [
+      "Carlo Rubbia y Simon van der Meer",
+      "Peter Higgs y François Englert",
+      "Sheldon Glashow y Steven Weinberg",
+      "Murray Gell-Mann y Richard Feynman"
+    ],
+    "notesParChoix": {
+      "Peter Higgs y François Englert": "Recibieron el Nobel de 2013 por la teoría del bosón de Higgs, un hallazgo distinto de 2012.",
+      "Sheldon Glashow y Steven Weinberg": "Recibieron el Nobel de 1979, con Abdus Salam, por la teoría de la unificación electrodébil, antes del descubrimiento experimental de 1983.",
+      "Murray Gell-Mann y Richard Feynman": "Juntos propusieron una descripción de la interacción débil que anunciaba estos bosones, pero nunca compartieron un Nobel: Feynman lo ganó en 1965 y Gell-Mann en 1969, por otros trabajos."
+    },
+    "explication": "Rubbia propuso convertir el Supersincrotrón de Protones del CERN en un colisionador protón-antiprotón, y Van der Meer desarrolló la técnica de enfriamiento del haz que permitió observar los bosones W y Z en 1983.\n\nFuente: https://fr.wikipedia.org/wiki/Carlo_Rubbia",
+    "astuce": "Glashow y Weinberg predicen W y Z (Nobel 1979); Rubbia y Van der Meer los encuentran."
+  },
+  {
+    "id": "96a4d4e0-ae83-4cfc-87b3-f4310af88fff",
+    "statut": "traduite",
+    "enonce": "En 1991, Pierre-Gilles de Gennes recibe el Nobel de Física por extender el estudio de los fenómenos de orden ¿a qué tipos de materia compleja?",
+    "reponse": "Los cristales líquidos y los polímeros",
+    "choix": [
+      "Los cristales líquidos y los polímeros",
+      "Los superconductores de alta temperatura",
+      "Los semiconductores y los transistores",
+      "Los plasmas y la fusión nuclear"
+    ],
+    "notesParChoix": {
+      "Los superconductores de alta temperatura": "Un tema de estudio distinto, premiado con otros Nobel (Bednorz y Müller, 1987).",
+      "Los semiconductores y los transistores": "Campo premiado, entre otros, con el Nobel de 1956 (Bardeen, Brattain, Shockley), no con el de De Gennes.",
+      "Los plasmas y la fusión nuclear": "Campo de investigación distinto, sin relación con los trabajos premiados de De Gennes."
+    },
+    "explication": "Sus trabajos explican las transiciones de los cristales líquidos, con un gran futuro en las pantallas, y luego la dinámica de las cadenas de polímeros: con él nace la física de la «materia blanda».\n\nFuente: https://fr.wikipedia.org/wiki/Pierre-Gilles_de_Gennes",
+    "astuce": "Pantallas LCD y bolsas de plástico: los cristales líquidos y los polímeros de De Gennes."
+  },
+  {
+    "id": "0cab1073-a072-40ad-b9ee-a138d30966f1",
+    "statut": "traduite",
+    "enonce": "En 1992, Georges Charpak recibe el Nobel de Física por inventar ¿qué detector de partículas, que revolucionó la física experimental?",
+    "reponse": "La cámara proporcional multihilos",
+    "choix": [
+      "La cámara proporcional multihilos",
+      "La cámara de burbujas",
+      "El contador Geiger-Müller",
+      "El calorímetro electromagnético"
+    ],
+    "notesParChoix": {
+      "La cámara de burbujas": "Tecnología anterior, inventada por Donald Glaser en 1952, a la que el invento de Charpak vino a superar.",
+      "El contador Geiger-Müller": "Detector de radiactividad más antiguo (años 1920), con un hilo fino en un gas: la cámara de Charpak multiplica los hilos, pero este contador no es invento suyo.",
+      "El calorímetro electromagnético": "Otro tipo de instrumento de física de partículas, pero no es el invento premiado de Charpak."
+    },
+    "explication": "Puesto a punto en el CERN en 1968, este invento localiza las partículas en un gas y envía sus trayectorias directamente a la computadora: un procesamiento de datos mil veces más rápido que con las fotos de las cámaras de burbujas usadas hasta entonces, que transformó la detección en física de altas energías.\n\nFuente: https://fr.wikipedia.org/wiki/Georges_Charpak",
+    "astuce": "Charpak tiende cientos de hilos en un gas: cada hilo es un contador, de ahí MULTIHILOS."
+  },
+  {
+    "id": "440ea332-e2c0-4905-b258-91a42f52c5d5",
+    "statut": "traduite",
+    "enonce": "En 1995, Michel Mayor y Didier Queloz descubren 51 Pegasi b, un exoplaneta que orbita una estrella parecida al Sol. ¿En qué año reciben el Nobel de Física por este hallazgo?",
+    "reponse": "2019",
+    "choix": [
+      "2019",
+      "1995",
+      "2006",
+      "2011"
+    ],
+    "notesParChoix": {
+      "1995": "Año del propio descubrimiento, pero no el de la concesión del Nobel.",
+      "2006": "Año de la reclasificación de Plutón, sin relación con este Nobel.",
+      "2011": "Año del Nobel por el descubrimiento de la expansión acelerada del universo (Perlmutter, Schmidt y Riess), un tema distinto."
+    },
+    "explication": "Aunque se descubrió en 1995 desde el Observatorio de Alta Provenza, este primer exoplaneta en torno a una estrella de tipo solar no les vale el Nobel a Mayor y Queloz hasta 2019, veinticuatro años después.\n\nFuente: https://fr.wikipedia.org/wiki/51_Pegasi_b",
+    "astuce": "51 Pegasi b, descubierto en 1995, Nobel en 2019: el 19 pasa de delante a detrás."
+  },
+  {
+    "id": "9d2833c4-9cda-456b-b320-0dc1df4dd4e6",
+    "statut": "traduite",
+    "enonce": "En 1995, ¿en qué laboratorio se producen los primerísimos átomos de antihidrógeno de la historia?",
+    "reponse": "El CERN",
+    "choix": [
+      "El CERN",
+      "El Fermilab",
+      "El DESY",
+      "El Laboratorio Nacional de Brookhaven"
+    ],
+    "notesParChoix": {
+      "El Fermilab": "El laboratorio estadounidense también produjo antihidrógeno, pero después del CERN: su experimento E862 lo anuncia en 1997.",
+      "El DESY": "Gran laboratorio alemán de física de partículas, en Hamburgo, ajeno a esta primicia.",
+      "El Laboratorio Nacional de Brookhaven": "Laboratorio estadounidense de Long Island, conocido por su colisionador de iones pesados, el RHIC; el antihidrógeno no nació allí."
+    },
+    "explication": "En septiembre de 1995 se obtienen nueve átomos en LEAR, el anillo de antiprotones de baja energía del CERN, haciendo que los antiprotones atraviesen un chorro de xenón; cada uno vive solo unas cuarenta milmillonésimas de segundo antes de aniquilarse.\n\nFuente: https://home.cern/fr/first-atoms-antimatter-produced-cern/",
+    "astuce": "En «Ángeles y demonios», Dan Brown hace fabricar antimateria en el CERN, y luego la roban."
+  },
+  {
+    "id": "42cf224b-20a4-4213-9b8d-01521506ed2f",
+    "statut": "traduite",
+    "enonce": "En 2011, Saul Perlmutter, Brian Schmidt y Adam Riess reciben el Nobel de Física por haber descubierto en 1998 ¿qué fenómeno cosmológico inesperado?",
+    "reponse": "La expansión acelerada del universo",
+    "choix": [
+      "La expansión acelerada del universo",
+      "La existencia del fondo cósmico de microondas",
+      "La materia oscura que rodea las galaxias",
+      "Las primeras ondas gravitacionales"
+    ],
+    "notesParChoix": {
+      "La existencia del fondo cósmico de microondas": "Lo descubrieron Penzias y Wilson en 1965, un fenómeno muy anterior.",
+      "La materia oscura que rodea las galaxias": "La teorizó Zwicky (1933) y la confirmó Rubin (años 1970), antes de este hallazgo de 1998.",
+      "Las primeras ondas gravitacionales": "No se detectaron hasta 2015 con LIGO, diecisiete años después."
+    },
+    "explication": "Al observar supernovas de tipo Ia lejanas, estos equipos descubren en 1998 que la expansión del universo se acelera, en contra de la hipótesis de un frenado por la gravedad. Esa aceleración se atribuye a una energía oscura cuya naturaleza sigue siendo desconocida.\n\nFuente: https://fr.wikipedia.org/wiki/Accélération_de_l'expansion_de_l'Univers",
+    "astuce": "Las supernovas se veían demasiado tenues: más lejos de lo previsto, una expansión desbocada."
+  },
+  {
+    "id": "1e750194-4529-4f5f-8e6f-e474c817738e",
+    "statut": "traduite",
+    "enonce": "En 2012, Serge Haroche comparte el Nobel de Física con David Wineland por métodos experimentales que permiten ¿qué?",
+    "reponse": "Medir y manipular sistemas cuánticos individuales",
+    "choix": [
+      "Medir y manipular sistemas cuánticos individuales",
+      "Detectar por primera vez las ondas gravitacionales",
+      "Construir el primer microscopio de efecto túnel",
+      "Descubrir el bosón de Higgs"
+    ],
+    "notesParChoix": {
+      "Detectar por primera vez las ondas gravitacionales": "Lo logró LIGO en 2015, premiado con otro Nobel en 2017.",
+      "Construir el primer microscopio de efecto túnel": "Logro de Binnig y Rohrer en 1981, premiado con el Nobel de 1986, no el de Haroche.",
+      "Descubrir el bosón de Higgs": "Anunciado en 2012 por el CERN, confirmó el mecanismo predicho por Englert y Higgs, premiados en 2013 por esa predicción; nada que ver con Haroche."
+    },
+    "explication": "Con átomos de Rydberg acoplados a cavidades superconductoras, Haroche consigue observar fotones individuales sin destruirlos, un avance clave para la información cuántica.\n\nFuente: https://fr.wikipedia.org/wiki/Serge_Haroche",
+    "astuce": "HAroche HAce posible medir y manipular los fotones uno a uno."
+  },
+  {
+    "id": "52f64b2d-4878-4d17-b0c3-a17d8a3935b1",
+    "statut": "traduite",
+    "enonce": "En 2017, el Nobel de Física premia la detección directa de las ondas gravitacionales. ¿Qué tres físicos lo reciben?",
+    "reponse": "Rainer Weiss, Barry Barish y Kip Thorne",
+    "choix": [
+      "Rainer Weiss, Barry Barish y Kip Thorne",
+      "Arno Penzias, Robert Wilson y George Smoot",
+      "Saul Perlmutter, Brian Schmidt y Adam Riess",
+      "Andrea Ghez, Roger Penrose y Reinhard Genzel"
+    ],
+    "notesParChoix": {
+      "Arno Penzias, Robert Wilson y George Smoot": "Trío mezclado: Penzias y Wilson ganaron el Nobel de 1978 por descubrir el fondo cósmico de microondas; Smoot el de 2006, con John Mather, por su forma de cuerpo negro y sus anisotropías.",
+      "Saul Perlmutter, Brian Schmidt y Adam Riess": "Este trío ganó el Nobel de 2011 por la expansión acelerada del universo, no por las ondas gravitacionales.",
+      "Andrea Ghez, Roger Penrose y Reinhard Genzel": "Los premiados de 2020, por los agujeros negros: Penrose por mostrar que la relatividad general predice su formación; Genzel y Ghez por el objeto supermasivo del centro de nuestra galaxia."
+    },
+    "explication": "LIGO detectó las ondas gravitacionales el 14 de septiembre de 2015; el Nobel de Física de 2017 premió a Weiss, Barish y Thorne por esa detección. Kip Thorne fue además el asesor científico de la película «Interstellar».\n\nFuente: https://fr.wikipedia.org/wiki/Prix_Nobel_de_physique",
+    "astuce": "Tres nombres para LIGO: Weiss lo concibió, Barish lo construyó, Thorne puso la teoría."
+  },
+  {
+    "id": "fa137025-c5e1-41bf-af69-e6226c3b31c1",
+    "statut": "traduite",
+    "enonce": "En 2018, Gérard Mourou comparte el Nobel de Física con Donna Strickland por inventar ¿qué técnica láser?",
+    "reponse": "La amplificación de pulsos gorjeados (CPA)",
+    "choix": [
+      "La amplificación de pulsos gorjeados (CPA)",
+      "El láser de rubí",
+      "El láser de excímero",
+      "La fibra óptica"
+    ],
+    "notesParChoix": {
+      "El láser de rubí": "El primer láser que funcionó, hecho por Theodore Maiman en 1960, mucho antes de los trabajos de Mourou.",
+      "El láser de excímero": "Láser ultravioleta de la cirugía ocular, desarrollado por otros equipos, sin relación con el Nobel de Mourou.",
+      "La fibra óptica": "No es una técnica láser: es el tema del Nobel de 2009 concedido a Charles Kao."
+    },
+    "explication": "Puesta a punto en 1985 con Donna Strickland, entonces su doctoranda, la CPA (chirped pulse amplification) estira el pulso láser en el tiempo, lo amplifica y lo vuelve a comprimir: se logran pulsos ultracortos de altísima potencia sin destruir el amplificador. Se usa hasta en cirugía ocular.\n\nFuente: https://fr.wikipedia.org/wiki/Gérard_Mourou",
+    "astuce": "Chirp, en inglés, es el gorjeo: la frecuencia del pulso se desliza como el canto de un pájaro."
+  },
+  {
+    "id": "3e8337d7-bdb1-4293-aaeb-33ca34416c12",
+    "statut": "traduite",
+    "enonce": "En abril de 1820, ¿qué descubrimiento capital hace Hans Christian Ørsted ante sus estudiantes, que funda el electromagnetismo?",
+    "reponse": "Una corriente eléctrica desvía una brújula cercana",
+    "choix": [
+      "Una corriente eléctrica desvía una brújula cercana",
+      "La luz se propaga a una velocidad finita",
+      "Un imán en movimiento genera una corriente eléctrica",
+      "Dos cargas interactúan según la inversa del cuadrado"
+    ],
+    "notesParChoix": {
+      "La luz se propaga a una velocidad finita": "Este hallazgo es de Ole Rømer, en 1676, mucho antes de Ørsted.",
+      "Un imán en movimiento genera una corriente eléctrica": "Es el descubrimiento de la inducción electromagnética por Faraday, en 1831.",
+      "Dos cargas interactúan según la inversa del cuadrado": "Es la ley de Coulomb, enunciada en 1785, antes del hallazgo de Ørsted."
+    },
+    "explication": "Ørsted publica el experimento el 21 de julio de 1820; en septiembre la noticia llega a la Academia de Ciencias de París, donde Ampère saca de ella su propia teoría. Un italiano, Romagnosi, ya lo había notado en 1802, pero fue Ørsted quien dio a conocer el fenómeno.\n\nFuente: https://fr.wikipedia.org/wiki/Hans_Christian_Ørsted",
+    "astuce": "Ørsted: la corriente mueve la aguja. Faraday, once años después: el imán crea la corriente."
+  },
+  {
+    "id": "4028deab-136d-4af1-bccd-904e84c85c09",
+    "statut": "traduite",
+    "enonce": "En abril de 2019, una colaboración internacional que une radiotelescopios de todo el mundo publica la primera imagen directa ¿de qué?",
+    "reponse": "Un agujero negro supermasivo, en el centro de la galaxia M87",
+    "choix": [
+      "Un agujero negro supermasivo, en el centro de la galaxia M87",
+      "Un exoplaneta que orbita otra estrella",
+      "El fondo cósmico de microondas",
+      "La superficie de una estrella de neutrones"
+    ],
+    "notesParChoix": {
+      "Un exoplaneta que orbita otra estrella": "Las primeras imágenes directas de exoplanetas son de 2004; la mayoría se siguen detectando de forma indirecta.",
+      "El fondo cósmico de microondas": "Lo han cartografiado satélites como COBE, WMAP y Planck, no el Event Horizon Telescope.",
+      "La superficie de una estrella de neutrones": "Objeto compacto distinto de los agujeros negros, que esta colaboración no fotografió."
+    },
+    "explication": "Esta imagen, obtenida por la colaboración Event Horizon Telescope («telescopio del horizonte de sucesos», por el punto de no retorno de un agujero negro) combinando radiotelescopios de toda la Tierra, muestra la sombra del agujero negro M87* rodeada de su disco de acreción luminoso.\n\nFuente: https://fr.wikipedia.org/wiki/Event_Horizon_Telescope",
+    "astuce": null
+  },
+  {
+    "id": "be149c47-b451-4e79-8827-213dae4aaad4",
+    "statut": "traduite",
+    "enonce": "En diciembre de 1938, dos químicos de Berlín observan en el laboratorio la fisión nuclear. ¿Quién da poco después la primera interpretación teórica?",
+    "reponse": "Lise Meitner y Otto Frisch",
+    "choix": [
+      "Lise Meitner y Otto Frisch",
+      "Albert Einstein y Leo Szilard",
+      "Enrico Fermi y Niels Bohr",
+      "J. Robert Oppenheimer y Edward Teller"
+    ],
+    "notesParChoix": {
+      "Albert Einstein y Leo Szilard": "En 1939 alertan al presidente Roosevelt del potencial militar de la fisión, pero no dieron la interpretación teórica inicial.",
+      "Enrico Fermi y Niels Bohr": "Aportaron a la física nuclear de la época, pero fueron Meitner y Frisch quienes explicaron la fisión de 1938.",
+      "J. Robert Oppenheimer y Edward Teller": "Vinculados al Proyecto Manhattan unos años después, no a la interpretación teórica de la fisión."
+    },
+    "explication": "Refugiada en Suecia tras huir de la Alemania nazi, Meitner comprende con su sobrino Frisch que el núcleo de uranio se ha partido en dos, liberando una energía enorme, aunque no figura en la publicación de sus antiguos colegas de Berlín.\n\nFuente: https://fr.wikipedia.org/wiki/Fission_nucléaire",
+    "astuce": "Navidad de 1938, Frisch en esquís, su tía Meitner a pie: en la nieve entienden la fisión."
+  },
+  {
+    "id": "7e511a9c-ff2d-4f57-8264-2f90c571a475",
+    "statut": "traduite",
+    "enonce": "En diciembre de 1947, ¿qué tres físicos de los laboratorios Bell inventan el primer transistor, lo que les vale el Nobel de Física de 1956?",
+    "reponse": "John Bardeen, William Shockley y Walter Brattain",
+    "choix": [
+      "John Bardeen, William Shockley y Walter Brattain",
+      "Jack Kilby, Robert Noyce y Gordon Moore",
+      "Charles Townes, Arthur Schawlow y Theodore Maiman",
+      "Claude Shannon, Harry Nyquist y Hendrik Bode"
+    ],
+    "notesParChoix": {
+      "Jack Kilby, Robert Noyce y Gordon Moore": "Pioneros del circuito integrado y de la industria de los semiconductores, pero no inventaron el primer transistor.",
+      "Charles Townes, Arthur Schawlow y Theodore Maiman": "Pioneros del láser y el máser, un campo distinto de la electrónica de semiconductores.",
+      "Claude Shannon, Harry Nyquist y Hendrik Bode": "También investigadores de los laboratorios Bell, pero famosos por la teoría de la información (Shannon), el ruido térmico (Nyquist) y los diagramas de Bode, no por el transistor."
+    },
+    "explication": "Bardeen y Brattain hacen funcionar este primer transistor, un cristal de germanio y dos contactos de oro, bajo la dirección de Shockley, que poco después concibe el transistor de unión. El transistor irá sustituyendo a las válvulas electrónicas.\n\nFuente: https://fr.wikipedia.org/wiki/Transistor_bipolaire",
+    "astuce": "En Bell, dos B y una S: Bardeen, Brattain, Shockley; Kilby y Noyce son el chip, más tarde."
+  },
+  {
+    "id": "f7cd3dd2-9639-4d5c-8117-d088e72581f6",
+    "statut": "traduite",
+    "enonce": "En física, ¿cómo se llama la cantidad indivisible más pequeña de una magnitud, por ejemplo la energía?",
+    "reponse": "Un cuanto",
+    "choix": [
+      "Un cuanto",
+      "Un fotón",
+      "Un bosón",
+      "Un fermión"
+    ],
+    "notesParChoix": null,
+    "explication": "En latín es «quantum», y su plural, «quanta»: una magnitud cuantizada no varía de forma continua, sino a saltos, sin poder bajar de ese mínimo.\n\nFuente: https://fr.wikipedia.org/wiki/Quantum",
+    "astuce": "CUANTo viene de «CUÁNTo», en latín quantum: el paquete más pequeño que se puede contar."
+  },
+  {
+    "id": "9b6b9130-2e62-4272-8860-4d281f7108b2",
+    "statut": "traduite",
+    "enonce": "¿En qué año formula Erwin Schrödinger la ecuación que describe la evolución de la función de onda de un sistema cuántico?",
+    "reponse": "1926",
+    "choix": [
+      "1926",
+      "1913",
+      "1900",
+      "1935"
+    ],
+    "notesParChoix": {
+      "1913": "Año del modelo atómico de Bohr, anterior a la ecuación de Schrödinger.",
+      "1900": "Año de la hipótesis de los cuantos de Planck, origen de la física cuántica, pero muy anterior a Schrödinger.",
+      "1935": "Año en que Schrödinger publica su famoso experimento mental del gato, no su ecuación."
+    },
+    "explication": "Schrödinger publica en 1926 su ecuación fundamental de la mecánica cuántica ondulatoria, un año después de los trabajos matriciales de Heisenberg.\n\nFuente: https://fr.wikipedia.org/wiki/Équation_de_Schrödinger",
+    "astuce": "Planck 1900, Bohr 1913, la ecuación de Schrödinger 1926; su gato no llega hasta 1935."
+  },
+  {
+    "id": "cacfb9f2-df46-4cdf-a9da-c11c085c7ca3",
+    "statut": "traduite",
+    "enonce": "¿En qué año demuestra Evangelista Torricelli la presión atmosférica al inventar el barómetro de mercurio?",
+    "reponse": "1644",
+    "choix": [
+      "1644",
+      "1600",
+      "1687",
+      "1543"
+    ],
+    "notesParChoix": {
+      "1600": "Demasiado pronto: Torricelli no nació hasta 1608.",
+      "1687": "Año de publicación de los Principia de Newton, sin relación con Torricelli.",
+      "1543": "Año en que Copérnico publica sobre el heliocentrismo, mucho antes de Torricelli."
+    },
+    "explication": "Torricelli describe su tubo de mercurio en dos cartas a Michelangelo Ricci, en junio de 1644 (también se lee 1643); una unidad de presión, el torr, lleva su nombre.\n\nFuente: https://fr.wikipedia.org/wiki/Evangelista_Torricelli",
+    "astuce": "Galileo muere en 1642; dos años después, su discípulo Torricelli logra el vacío en el tubo."
+  },
+  {
+    "id": "eee08629-80fe-4670-afd3-24e81a410de3",
+    "statut": "traduite",
+    "enonce": "¿En qué año descubre James Chadwick el neutrón?",
+    "reponse": "1932",
+    "choix": [
+      "1932",
+      "1897",
+      "1911",
+      "1938"
+    ],
+    "notesParChoix": {
+      "1897": "Treinta y cinco años demasiado pronto para el neutrón.",
+      "1911": "Demasiado pronto: el neutrón no se detecta hasta dos décadas después.",
+      "1938": "Demasiado tarde: Chadwick ya había recibido el Nobel por este hallazgo en 1935."
+    },
+    "explication": "Demuestra que la radiación que estudia está formada por partículas sin carga eléctrica, de masa parecida a la del protón. El hallazgo le vale el Nobel de Física de 1935.\n\nFuente: https://fr.wikipedia.org/wiki/James_Chadwick",
+    "astuce": "Electrón 1897, núcleo 1911, neutrón 1932, fisión 1938: el átomo se abre paso a paso."
+  },
+  {
+    "id": "6eaf5796-2f5d-42eb-a073-a1a4147fb5fc",
+    "statut": "traduite",
+    "enonce": "¿En qué año publica Sadi Carnot «Reflexiones sobre la potencia motriz del fuego», que funda la termodinámica y describe el ciclo que lleva su nombre?",
+    "reponse": "1824",
+    "choix": [
+      "1824",
+      "1850",
+      "1799",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1850": "Año en que Clausius formula el segundo principio de la termodinámica, no la publicación de Carnot.",
+      "1799": "Demasiado pronto: Carnot no nació hasta 1796.",
+      "1789": "Año de la Revolución francesa, sin relación con esta publicación."
+    },
+    "explication": "Sadi Carnot publica esta obra fundadora en 1824, con 27 años; en ella describe el ciclo teórico ideal entre dos fuentes de calor.\n\nFuente: https://fr.wikipedia.org/wiki/Sadi_Carnot_(physicien)",
+    "astuce": "1824 es Carnot; en 1850, Clausius lo relee y saca el segundo principio."
+  },
+  {
+    "id": "cd2d3618-f39c-4330-b71b-1f9d5ab4c10d",
+    "statut": "traduite",
+    "enonce": "¿En qué año se convierte la Voyager 1 en el primer objeto de fabricación humana en llegar al espacio interestelar?",
+    "reponse": "2012",
+    "choix": [
+      "2012",
+      "1990",
+      "1977",
+      "2018"
+    ],
+    "notesParChoix": {
+      "1990": "Demasiado pronto: la sonda tardaría más de veinte años en salir de la heliosfera.",
+      "1977": "Año de su lanzamiento, 35 años antes de llegar al espacio interestelar.",
+      "2018": "Año en que la Voyager 2, su gemela, cruza a su vez la heliopausa, en noviembre."
+    },
+    "explication": "A finales de agosto de 2012, los instrumentos de la Voyager 1 detectan una caída en el número de partículas energéticas que señala su salida de la heliosfera; la NASA confirmará oficialmente el cruce en septiembre de 2013.\n\nFuente: https://fr.wikipedia.org/wiki/Voyager_1",
+    "astuce": "2012, el año del «fin del mundo» maya: la Voyager 1 salía de la burbuja del Sol."
+  },
+  {
+    "id": "6c78dcf4-196c-436a-ab3a-466d61a85815",
+    "statut": "traduite",
+    "enonce": "¿En qué año recibe Wolfgang Pauli el Nobel de Física por su principio de exclusión?",
+    "reponse": "1945",
+    "choix": [
+      "1945",
+      "1925",
+      "1932",
+      "1954"
+    ],
+    "notesParChoix": {
+      "1925": "Año en que formula el principio de exclusión, pero no el de la concesión del Nobel.",
+      "1932": "Año en que Chadwick descubre el neutrón, sin relación con el Nobel de Pauli.",
+      "1954": "Año del Nobel de Max Born y Walther Bothe, no de Pauli."
+    },
+    "explication": "El principio de Pauli, según el cual dos fermiones idénticos no pueden ocupar el mismo estado cuántico, se formula en 1925; le vale el Nobel en 1945, veinte años después.\n\nFuente: https://fr.wikipedia.org/wiki/Wolfgang_Pauli",
+    "astuce": "El Nobel de Pauli llega el año en que termina la Segunda Guerra Mundial: 1945."
+  },
+  {
+    "id": "e48b34db-7c11-4d79-b6ab-19728e3c79b3",
+    "statut": "traduite",
+    "enonce": "¿En qué año se publica el artículo fundador de la relatividad especial, «Sobre la electrodinámica de los cuerpos en movimiento»?",
+    "reponse": "1905",
+    "choix": [
+      "1905",
+      "1915",
+      "1895",
+      "1921"
+    ],
+    "notesParChoix": {
+      "1915": "Diez años tarde: es el año de la relatividad general, que incorpora la gravitación.",
+      "1895": "Diez años pronto: el artículo aún no existe.",
+      "1921": "Dieciséis años tarde: la teoría ya estaba asentada hacía tiempo."
+    },
+    "explication": "Enviado en junio a la revista alemana Annalen der Physik, el artículo sale en septiembre. El adjetivo «especial» (o «restringida») llegó después, para distinguirla de la relatividad general.\n\nFuente: https://fr.wikipedia.org/wiki/Sur_l%27%C3%A9lectrodynamique_des_corps_en_mouvement",
+    "astuce": "Especial en 1905, general en 1915: diez años para pasar del movimiento uniforme a la gravedad."
+  },
+  {
+    "id": "884ba7f5-48d7-404a-b19b-72885fd76ca1",
+    "statut": "traduite",
+    "enonce": "En electricidad, la ley de los nudos de Kirchhoff dice que la suma de las corrientes que entran en un nudo es igual ¿a qué?",
+    "reponse": "La suma de las corrientes que salen de él",
+    "choix": [
+      "La suma de las corrientes que salen de él",
+      "El producto de la tensión por la resistencia del nudo",
+      "La suma de las tensiones a lo largo de la malla",
+      "La corriente de la rama con menos resistencia"
+    ],
+    "notesParChoix": {
+      "El producto de la tensión por la resistencia del nudo": "Formulación errónea que mezcla la ley de Ohm con la ley de los nudos, dos leyes distintas.",
+      "La suma de las tensiones a lo largo de la malla": "Confusión con la ley de las mallas, la otra ley de Kirchhoff: trata de las tensiones, cuya suma algebraica a lo largo de una malla es nula.",
+      "La corriente de la rama con menos resistencia": "La corriente se reparte entre todas las ramas que salen del nudo, no solo la de menor resistencia."
+    },
+    "explication": "Esta ley expresa la conservación de la carga eléctrica: no puede acumularse carga en un punto de un circuito; no hay que confundirla con la ley de las mallas, que trata de las tensiones.\n\nFuente: https://fr.wikipedia.org/wiki/Lois_de_Kirchhoff",
+    "astuce": "En el nudo nada se pierde ni se crea: todo lo que ENTRA vuelve a SALIR."
+  },
+  {
+    "id": "1e1eb020-5179-4daa-90c3-22bf8732715a",
+    "statut": "traduite",
+    "enonce": "Ernest Lawrence idea en 1929 el ciclotrón, primer acelerador de partículas circular. ¿En qué año recibe el Nobel de Física por este invento?",
+    "reponse": "1939",
+    "choix": [
+      "1939",
+      "1929",
+      "1945",
+      "1950"
+    ],
+    "notesParChoix": {
+      "1929": "El Nobel de Física de 1929 premia a Louis de Broglie por la naturaleza ondulatoria de los electrones; Lawrence apenas acaba de imaginar el ciclotrón.",
+      "1945": "El Nobel de Física de 1945 premia a Wolfgang Pauli por su principio de exclusión, sin relación con el ciclotrón.",
+      "1950": "El Nobel de Física de 1950 premia a Cecil Powell por su método fotográfico para estudiar partículas."
+    },
+    "explication": "Ernest Lawrence idea el ciclotrón en 1929, lo hace construir desde el otoño de 1930 y recibe el Nobel de Física en 1939 por este invento y las investigaciones que permitió. Por la guerra, recibe su medalla en Berkeley, no en Estocolmo.\n\nFuente: https://fr.wikipedia.org/wiki/Ernest_Orlando_Lawrence",
+    "astuce": "Nobel 1939: diez años justos tras el ciclotrón de 1929, y el año en que estalla la guerra."
+  },
+  {
+    "id": "a6cd263a-79a7-4cd1-98d7-7bc38470959f",
+    "statut": "traduite",
+    "enonce": "Inventado en 1981 en IBM por Binnig y Rohrer, ¿qué instrumento permite ver superficies a escala atómica gracias a la corriente que pasa entre una punta y la superficie?",
+    "reponse": "El microscopio de efecto túnel",
+    "choix": [
+      "El microscopio de efecto túnel",
+      "El microscopio electrónico de barrido",
+      "El microscopio de fuerza atómica",
+      "El microscopio electrónico de transmisión"
+    ],
+    "notesParChoix": {
+      "El microscopio electrónico de barrido": "Instrumento anterior (años 1930) que funciona según otro principio (haz de electrones).",
+      "El microscopio de fuerza atómica": "Inventado en 1985 por Binnig, Quate y Gerber, derivado del de efecto túnel: la punta mide una fuerza entre átomos, no una corriente.",
+      "El microscopio electrónico de transmisión": "Puesto a punto en 1931 por Max Knoll y Ernst Ruska: un haz de electrones atraviesa la muestra. Ruska compartió el Nobel de 1986 con Binnig y Rohrer."
+    },
+    "explication": "Esa corriente cruza por efecto túnel el estrecho espacio entre la punta y la superficie, y cae muy rápido al aumentar la distancia: manteniéndola constante, se traza el relieve átomo a átomo. Binnig y Rohrer recibieron el Nobel de Física de 1986, compartido con Ernst Ruska, pionero del microscopio electrónico.\n\nFuente: https://fr.wikipedia.org/wiki/Microscope_à_effet_tunnel",
+    "astuce": "El electrón atraviesa su «montaña» de potencial como por un TÚNEL."
+  },
+  {
+    "id": "08c2c7d0-a42b-4bad-b6cb-46a96f9626e2",
+    "statut": "traduite",
+    "enonce": "Irène y Frédéric Joliot-Curie descubren la radiactividad artificial bombardeando aluminio con partículas alfa. ¿En qué disciplina reciben el Nobel por este hallazgo?",
+    "reponse": "Química",
+    "choix": [
+      "Química",
+      "Física",
+      "Fisiología o medicina",
+      "Paz"
+    ],
+    "notesParChoix": {
+      "Física": "Este Nobel se les concedió en Química, como a Marie Curie en 1911, no en Física.",
+      "Fisiología o medicina": "No se concedió ningún Nobel de Medicina por este hallazgo de la radiactividad artificial.",
+      "Paz": "Frédéric Joliot-Curie presidiría tras la guerra el Consejo Mundial de la Paz, pero ninguno de los dos recibió el Nobel de la Paz: su premio de 1935 es el de Química."
+    },
+    "explication": "Irène y Frédéric Joliot-Curie descubren la radiactividad artificial en 1934 y reciben, ya en 1935, el Nobel de Química por sintetizar nuevos elementos radiactivos. El de Física de 1935 es para James Chadwick, por descubrir el neutrón.\n\nFuente: https://fr.wikipedia.org/wiki/Irène_Joliot-Curie",
+    "astuce": "Madre e hija, mismo Nobel de Química: Marie en 1911, Irène en 1935."
+  },
+  {
+    "id": "817fec26-3efc-4bdb-842a-02c8ac20b7ae",
+    "statut": "traduite",
+    "enonce": "Isidor Rabi recibe el Nobel de Física de 1944 por un método de resonancia que permite estudiar ¿qué propiedad de los núcleos atómicos?",
+    "reponse": "Sus propiedades magnéticas",
+    "choix": [
+      "Sus propiedades magnéticas",
+      "Su carga eléctrica total",
+      "Su semivida radiactiva",
+      "Su masa exacta por espectrometría"
+    ],
+    "notesParChoix": {
+      "Su carga eléctrica total": "La carga del núcleo ya se conocía desde los trabajos de Moseley, sin relación con el método de Rabi.",
+      "Su semivida radiactiva": "La semivida se mide siguiendo la desintegración, un método distinto de la resonancia de Rabi.",
+      "Su masa exacta por espectrometría": "La espectrometría de masas, desarrollada por Aston y Thomson, es una técnica distinta y anterior."
+    },
+    "explication": "El método de resonancia de Rabi, desarrollado en 1938, permite medir las propiedades magnéticas de los núcleos atómicos y está en el origen de la resonancia magnética nuclear (RMN).\n\nFuente: https://fr.wikipedia.org/wiki/Isidor_Isaac_Rabi",
+    "astuce": "Piensa en la resonancia MAGNÉTICA de los hospitales, heredera del método de Rabi."
+  },
+  {
+    "id": "5be103f8-3088-40bd-93df-a0ae2815d67f",
+    "statut": "traduite",
+    "enonce": "Klaus von Klitzing descubre en 1980 el efecto Hall cuántico, que le vale el Nobel de Física ¿en qué año?",
+    "reponse": "1985",
+    "choix": [
+      "1985",
+      "1980",
+      "1990",
+      "2000"
+    ],
+    "notesParChoix": {
+      "1980": "Entre el descubrimiento (1980) y la concesión del Nobel (1985) pasan cinco años.",
+      "1990": "El Nobel de 1990 premia a Friedman, Kendall y Taylor por la dispersión profundamente inelástica.",
+      "2000": "El Nobel de 2000 premia a Alferov, Kroemer y Kilby por los semiconductores y el circuito integrado."
+    },
+    "explication": "Klaus von Klitzing descubrió el efecto Hall cuántico entero la noche del 4 al 5 de febrero de 1980, y recibió el Nobel de Física en 1985. El efecto es tan preciso que sirve como patrón de resistencia eléctrica.\n\nFuente: https://fr.wikipedia.org/wiki/Klaus_von_Klitzing",
+    "astuce": null
+  },
+  {
+    "id": "a03d4df2-2310-48a9-9cf7-03159c1de80f",
+    "statut": "traduite",
+    "enonce": "El avance anómalo del perihelio de Mercurio, inexplicable con la mecánica de Newton pero explicado por la relatividad general de Einstein, ¿de cuántos segundos de arco por siglo es, aproximadamente?",
+    "reponse": "43 segundos de arco por siglo",
+    "choix": [
+      "43 segundos de arco por siglo",
+      "430 segundos de arco por siglo",
+      "4,3 segundos de arco por siglo",
+      "1 grado por siglo"
+    ],
+    "notesParChoix": {
+      "430 segundos de arco por siglo": "Este valor es diez veces mayor que la anomalía realmente medida.",
+      "4,3 segundos de arco por siglo": "Este valor es diez veces menor que la anomalía realmente medida.",
+      "1 grado por siglo": "Un grado equivale a 3600 segundos de arco, un valor muy superior a la anomalía medida."
+    },
+    "explication": "Urbain Le Verrier había detectado la anomalía en 1859 y creía que delataba un planeta desconocido más cercano al Sol, bautizado Vulcano, que nunca se encontró. La relatividad general, en 1915, la explica con la precisión de las medidas.\n\nFuente: https://fr.wikipedia.org/wiki/Tests_expérimentaux_de_la_relativité_générale",
+    "astuce": "43″ por siglo: harían falta más de 8000 años para que el desfase llegara a un solo grado."
+  },
+  {
+    "id": "6cc9d97c-00de-490b-b78d-8cf90ced28c5",
+    "statut": "traduite",
+    "enonce": "El efecto Meissner, descubierto en 1933 por Walther Meissner y Robert Ochsenfeld, distingue a un superconductor de un simple conductor perfecto ¿por qué propiedad?",
+    "reponse": "Expulsa activamente el campo magnético de su volumen",
+    "choix": [
+      "Expulsa activamente el campo magnético de su volumen",
+      "Conduce el calor sin ninguna resistencia térmica",
+      "Se vuelve magnético de forma permanente",
+      "Pierde toda masa aparente bajo una temperatura crítica"
+    ],
+    "notesParChoix": {
+      "Conduce el calor sin ninguna resistencia térmica": "El efecto Meissner trata del campo magnético, no de la conducción térmica del material.",
+      "Se vuelve magnético de forma permanente": "El superconductor repele el campo magnético, no se convierte él mismo en un imán permanente.",
+      "Pierde toda masa aparente bajo una temperatura crítica": "La masa de un superconductor no cambia; solo cambian su respuesta al campo magnético y su resistencia eléctrica."
+    },
+    "explication": "Enfriado bajo su temperatura crítica dentro de un campo magnético, un superconductor lo expulsa en la transición, mientras que un material con simple resistencia nula dejaría el campo congelado dentro. Unas corrientes en la superficie anulan el campo interior: se habla de diamagnetismo perfecto.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_Meissner",
+    "astuce": "Es lo que hace levitar un imán sobre un superconductor: el campo expulsado lo sostiene."
+  },
+  {
+    "id": "941aff95-0047-48e5-9cc2-4612e7d2e1d2",
+    "statut": "traduite",
+    "enonce": "La constante de estructura fina, un número sin dimensión que caracteriza la intensidad de la interacción electromagnética, ¿a qué fracción se acerca?",
+    "reponse": "1/137",
+    "choix": [
+      "1/137",
+      "1/1000",
+      "1/12",
+      "1/300 000"
+    ],
+    "notesParChoix": {
+      "1/1000": "Este valor es unas siete veces menor que la constante de estructura fina real.",
+      "1/12": "Este valor es más de diez veces mayor que la constante de estructura fina real.",
+      "1/300 000": "Esta cifra recuerda más a la velocidad de la luz en km/s, sin relación con esta constante sin dimensión."
+    },
+    "explication": "Introducida por Arnold Sommerfeld en 1916 para explicar la estructura fina de las líneas del espectro del hidrógeno, de ahí su nombre, vale cerca de 1/137,036. Sin dimensión, es la misma en cualquier sistema de unidades, algo que fascinó a Eddington, Pauli o Feynman, para quien era uno de los grandes misterios de la física.\n\nFuente: https://fr.wikipedia.org/wiki/Constante_de_structure_fine",
+    "astuce": "Pauli, obsesionado con este número, murió en 1958 en la habitación 137 de un hospital de Zúrich."
+  },
+  {
+    "id": "f64635e5-91c7-4eba-9eda-3fdad917be02",
+    "statut": "traduite",
+    "enonce": "La ley del desplazamiento de Wien, formulada en 1893, relaciona la temperatura de un cuerpo ideal que absorbe toda la radiación que recibe ¿con qué magnitud de su radiación?",
+    "reponse": "La longitud de onda de su emisión máxima",
+    "choix": [
+      "La longitud de onda de su emisión máxima",
+      "La potencia total radiada por unidad de superficie",
+      "La frecuencia mínima de su espectro de emisión",
+      "Su índice de refracción aparente"
+    ],
+    "notesParChoix": {
+      "La potencia total radiada por unidad de superficie": "Esa relación, proporcional a T⁴, la describe la ley de Stefan-Boltzmann, no la de Wien.",
+      "La frecuencia mínima de su espectro de emisión": "La ley de Wien describe el pico de emisión de un cuerpo negro, no una frecuencia mínima del espectro.",
+      "Su índice de refracción aparente": "El índice de refracción es propiedad de un medio transparente, sin relación con la radiación de un cuerpo negro."
+    },
+    "explication": "Cuanto más caliente está un cuerpo, más se desplaza su pico de emisión hacia las longitudes de onda cortas (λmax·T ≈ 2,898 × 10⁻³ m·K): el Sol, a 5780 K, emite sobre todo cerca de 500 nm, y nuestro entorno, a unos 300 K, en el infrarrojo, alrededor de 10 µm.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_du_d%C3%A9placement_de_Wien",
+    "astuce": "Estrella roja, tibia; estrella azul, ardiente: el calor DESPLAZA el pico de longitud de onda."
+  },
+  {
+    "id": "1253aa16-c3a2-4c77-b139-4141fe94c6df",
+    "statut": "traduite",
+    "enonce": "¿A partir de cuántos periodos de la radiación emitida por el átomo de cesio 133 se define el segundo?",
+    "reponse": "9 192 631 770",
+    "choix": [
+      "9 192 631 770",
+      "1 000 000 000",
+      "6 834 682 611",
+      "299 792 458"
+    ],
+    "notesParChoix": {
+      "1 000 000 000": "Mil millones redondos, un valor inventado sin relación con la definición real.",
+      "6 834 682 611": "Es, redondeada al hercio, la frecuencia de la misma transición hiperfina del rubidio 87: una representación secundaria del segundo, no su definición.",
+      "299 792 458": "Es el valor en m/s de la velocidad de la luz, no la definición del segundo."
+    },
+    "explication": "Desde 1967, el segundo es la duración de 9 192 631 770 periodos de la radiación correspondiente a la transición entre los dos niveles hiperfinos del estado fundamental del átomo de cesio 133. Desde 2019, la definición fija en 9 192 631 770 el valor numérico de esa frecuencia, ΔνCs, expresada en hercios: el número no ha cambiado.\n\nFuente: https://fr.wikipedia.org/wiki/Système_international_d'unités",
+    "astuce": "La trampa 6 834 682 611 es el rubidio; el cesio pasa de los nueve mil millones."
+  },
+  {
+    "id": "7d4cf129-4946-4e69-b481-502640a6d077",
+    "statut": "traduite",
+    "enonce": "El 12 de diciembre de 1901, ¿entre qué dos puntos realiza Guglielmo Marconi la primera transmisión de radio transatlántica?",
+    "reponse": "Terranova (hoy Canadá) y Cornualles (Inglaterra)",
+    "choix": [
+      "Terranova (hoy Canadá) y Cornualles (Inglaterra)",
+      "Nueva York (Estados Unidos) y Londres (Inglaterra)",
+      "París (Francia) y Nueva York (Estados Unidos)",
+      "Lisboa (Portugal) y Río de Janeiro (Brasil)"
+    ],
+    "notesParChoix": {
+      "Nueva York (Estados Unidos) y Londres (Inglaterra)": "Ninguna de las dos: el emisor estaba en Cornualles, y Marconi, que pensaba recibir en Cape Cod, Massachusetts, se trasladó a Terranova después de que las tormentas dañaran su material.",
+      "París (Francia) y Nueva York (Estados Unidos)": "Trayecto inventado, sin relación con esta transmisión histórica.",
+      "Lisboa (Portugal) y Río de Janeiro (Brasil)": "Trayecto inventado que cruza el Atlántico Sur, no el de Marconi."
+    },
+    "explication": "Marconi dice haber captado en Signal Hill, en San Juan de Terranova (hoy Canadá), la letra S en morse emitida desde Poldhu, en Cornualles. Él y su asistente la oyeron en un auricular de teléfono, y la recepción aún se discute. En 1909 compartiría el Nobel de Física con Ferdinand Braun.\n\nFuente: https://fr.wikipedia.org/wiki/Guglielmo_Marconi ; https://www.thecanadianencyclopedia.ca/en/article/newfoundland-and-labrador-and-confederation",
+    "astuce": "Nada de grandes ciudades: dos puntas frente a frente, el oeste de Inglaterra y el este de Canadá."
+  },
+  {
+    "id": "53ea28f0-64be-4f93-af83-f2f3c4def8c7",
+    "statut": "traduite",
+    "enonce": "El 14 de enero de 2005, ¿en qué luna se posa la sonda europea Huygens, primer aterrizaje en el sistema solar exterior?",
+    "reponse": "Titán",
+    "choix": [
+      "Titán",
+      "Encélado",
+      "Europa",
+      "Tritón"
+    ],
+    "notesParChoix": {
+      "Encélado": "Luna de Saturno conocida por sus géiseres de hielo, pero Huygens no llegó a ella.",
+      "Europa": "Luna de Júpiter con un océano bajo la superficie, que ningún módulo de aterrizaje ha visitado aún.",
+      "Tritón": "La principal luna de Neptuno, nunca visitada por una sonda de aterrizaje."
+    },
+    "explication": "Desprendida de la sonda Cassini, Huygens desciende durante 2 horas y 27 minutos antes de posarse en Titán, la mayor luna de Saturno y la única del sistema solar con una atmósfera densa.\n\nFuente: https://fr.wikipedia.org/wiki/Huygens_(sonde_spatiale)",
+    "astuce": "La sonda Huygens se posó en la luna que Christiaan Huygens descubrió en 1655: Titán."
+  },
+  {
+    "id": "0048ae2b-1339-485f-8eca-cf805541540b",
+    "statut": "traduite",
+    "enonce": "El 14 de julio de 2015, la sonda New Horizons pasa lo más cerca posible ¿de qué (ex)planeta del sistema solar?",
+    "reponse": "Plutón",
+    "choix": [
+      "Plutón",
+      "Neptuno",
+      "Eris",
+      "Ceres"
+    ],
+    "notesParChoix": {
+      "Neptuno": "New Horizons cruzó la órbita de Neptuno por el camino, pero su objetivo y su sobrevuelo cercano eran Plutón.",
+      "Eris": "Planeta enano más lejano y masivo que Plutón, que ninguna sonda ha visitado.",
+      "Ceres": "Planeta enano del cinturón de asteroides, visitado por la sonda Dawn, no por New Horizons."
+    },
+    "explication": "Tras nueve años y medio de viaje, New Horizons pasa a unos 12 500 km de Plutón y ofrece las primeras imágenes cercanas de este planeta enano.\n\nFuente: https://fr.wikipedia.org/wiki/New_Horizons ; https://en.wikipedia.org/wiki/Eris_(dwarf_planet)",
+    "astuce": "New Horizons, «nuevos horizontes»: el último de los nueve planetas clásicos sin ver de cerca."
+  },
+  {
+    "id": "1365bee9-a9ee-4d58-a0c9-ae68246010d2",
+    "statut": "traduite",
+    "enonce": "El 14 de octubre de 1947, ¿qué piloto de pruebas estadounidense rompe por primera vez, de forma comprobada, la barrera del sonido a bordo del Bell X-1?",
+    "reponse": "Chuck Yeager",
+    "choix": [
+      "Chuck Yeager",
+      "Neil Armstrong",
+      "John Glenn",
+      "Scott Crossfield"
+    ],
+    "notesParChoix": {
+      "Neil Armstrong": "Armstrong fue piloto de pruebas y luego astronauta, pero no hizo el primer vuelo supersónico en 1947.",
+      "John Glenn": "Glenn es conocido sobre todo por ser el primer estadounidense en órbita, en 1962, no en 1947.",
+      "Scott Crossfield": "Crossfield es famoso por superar Mach 2 en 1953, varios años después de Yeager."
+    },
+    "explication": "El 14 de octubre de 1947, con las costillas rotas, Chuck Yeager cierra la escotilla de la cabina con un trozo de palo de escoba y se convierte oficialmente en el primer piloto en romper la barrera del sonido en vuelo, a bordo del Bell X-1 bautizado «Glamorous Glennis».\n\nFuente: https://fr.wikipedia.org/wiki/Chuck_Yeager",
+    "astuce": null
+  },
+  {
+    "id": "1a59bd85-cc04-46b5-827b-a7206a8f34b6",
+    "statut": "traduite",
+    "enonce": "El 14 de septiembre de 2015, LIGO detecta por primera vez ondas gravitacionales. ¿De qué tipo de suceso cósmico provienen?",
+    "reponse": "La fusión de dos agujeros negros",
+    "choix": [
+      "La fusión de dos agujeros negros",
+      "La explosión de una supernova en la Vía Láctea",
+      "La colisión de dos estrellas de neutrones",
+      "El paso de un cometa cerca del Sol"
+    ],
+    "notesParChoix": {
+      "La explosión de una supernova en la Vía Láctea": "En esa fecha no se observó ninguna supernova galáctica cercana; GW150914 proviene de una fusión de agujeros negros.",
+      "La colisión de dos estrellas de neutrones": "Un suceso así (GW170817) no se detectaría hasta 2017, distinto de GW150914.",
+      "El paso de un cometa cerca del Sol": "Un fenómeno del sistema solar sin relación con la producción de ondas gravitacionales."
+    },
+    "explication": "El suceso GW150914, anunciado el 11 de febrero de 2016, es la fusión de dos agujeros negros de unas 36 y 29 masas solares: el agujero negro final solo pesa 62, pues el equivalente a 3 masas solares se fue en ondas gravitacionales.\n\nFuente: https://fr.wikipedia.org/wiki/GW150914",
+    "astuce": "Agujeros negros en 2015, estrellas de neutrones en 2017: la primera detección no tuvo luz."
+  },
+  {
+    "id": "6cb58d64-7d25-4cf3-b0b5-bd0e3ba28b80",
+    "statut": "traduite",
+    "enonce": "El 23 de marzo de 1989, los químicos Stanley Pons y Martin Fleischmann anuncian, en la prensa y no en una publicación científica, haber logrado ¿qué polémico experimento?",
+    "reponse": "Una fusión nuclear a temperatura ambiente",
+    "choix": [
+      "Una fusión nuclear a temperatura ambiente",
+      "La creación de un elemento transuránico estable",
+      "La detección de un bosón de Higgs a baja energía",
+      "La superconductividad a temperatura ambiente"
+    ],
+    "notesParChoix": {
+      "La creación de un elemento transuránico estable": "No hubo ningún anuncio así en esa fecha; los elementos transuránicos siguen siendo inestables.",
+      "La detección de un bosón de Higgs a baja energía": "El bosón de Higgs no se detectó hasta 2012, a muy alta energía, en el LHC del CERN.",
+      "La superconductividad a temperatura ambiente": "Esta hazaña nunca se ha demostrado de forma reproducible y pertenece a otro campo."
+    },
+    "explication": "El caso hace famosa la expresión «fusión fría». Su montaje, una electrólisis de agua pesada con un electrodo de paladio, nunca dio un resultado reproducible; Nature les pidió corregir su artículo, que jamás le devolvieron.\n\nFuente: https://fr.wikipedia.org/wiki/Fusion_froide",
+    "astuce": "El Sol fusiona a 15 millones de grados; ellos lo anunciaban a 20 °C, en un vaso de laboratorio."
+  },
+  {
+    "id": "22642312-ad87-4833-a3f4-9e0f000b519b",
+    "statut": "traduite",
+    "enonce": "El 4 de julio de 2012, el CERN anuncia el hallazgo de una partícula compatible con el bosón de Higgs. ¿Qué dos experimentos la observaron, cada uno por su lado?",
+    "reponse": "ATLAS y CMS",
+    "choix": [
+      "ATLAS y CMS",
+      "LIGO y Virgo",
+      "IceCube y Super-Kamiokande",
+      "ALICE y LHCb"
+    ],
+    "notesParChoix": {
+      "LIGO y Virgo": "Detectores de ondas gravitacionales, sin relación con la física de partículas del LHC.",
+      "IceCube y Super-Kamiokande": "Detectores de neutrinos, en la Antártida y en Japón, distintos de los experimentos del LHC.",
+      "ALICE y LHCb": "Otros dos experimentos reales del LHC, pero especializados en el plasma de quarks y gluones y en el quark b, no en descubrir el Higgs."
+    },
+    "explication": "Estos dos experimentos independientes del LHC, sus dos detectores de uso general, con los mismos objetivos pero técnicas distintas, observan cada uno, con una confianza de 5 sigma, un nuevo bosón de unos 125-126 GeV de masa, y confirman juntos el hallazgo.\n\nFuente: https://fr.wikipedia.org/wiki/Boson_de_Higgs",
+    "astuce": "ALICE va por iones pesados, LHCb por el quark b: quedan los dos generalistas, ATLAS y CMS."
+  },
+  {
+    "id": "91d161b1-dab1-45cb-8311-390cc03bc646",
+    "statut": "traduite",
+    "enonce": "El Gran Colisionador de Hadrones (LHC) del CERN, el acelerador de partículas más grande del mundo, mide unos 27 km de circunferencia y está sobre todo ¿en qué país?",
+    "reponse": "Francia",
+    "choix": [
+      "Francia",
+      "Suiza",
+      "Alemania",
+      "Italia"
+    ],
+    "notesParChoix": {
+      "Suiza": "El CERN tiene su sede en Ginebra, pero la mayor parte del anillo pasa bajo el País de Gex, en el lado francés.",
+      "Alemania": "El LHC está a caballo de la frontera franco-suiza: Alemania no interviene.",
+      "Italia": "El LHC está a caballo de la frontera franco-suiza: Italia no interviene."
+    },
+    "explication": "Aunque el CERN tiene su sede en Suiza, la mayor parte del túnel circular del LHC pasa bajo territorio francés, en el País de Gex, entre Ginebra y el Jura.\n\nFuente: https://fr.wikipedia.org/wiki/Grand_collisionneur_de_hadrons",
+    "astuce": null
+  },
+  {
+    "id": "6847df77-ee4a-460d-93fd-e8bb66ea3092",
+    "statut": "traduite",
+    "enonce": "El faradio, unidad de capacidad eléctrica del Sistema Internacional, rinde homenaje ¿a qué científico?",
+    "reponse": "Michael Faraday",
+    "choix": [
+      "Michael Faraday",
+      "Nikola Tesla",
+      "Alessandro Volta",
+      "Charles-Augustin de Coulomb"
+    ],
+    "notesParChoix": {
+      "Nikola Tesla": "Dio su nombre al tesla, unidad de campo magnético, no al faradio.",
+      "Alessandro Volta": "Dio su nombre al voltio, unidad de tensión eléctrica, no al faradio.",
+      "Charles-Augustin de Coulomb": "Dio su nombre al culombio, unidad de carga eléctrica, no al faradio."
+    },
+    "explication": "Propuesto en 1861 por Latimer Clark y Charles Bright, al principio para una unidad de carga eléctrica, el nombre «farad» honra los trabajos de Michael Faraday en electricidad.\n\nFuente: https://fr.wikipedia.org/wiki/Farad",
+    "astuce": "El FARADio es FARADay con otra cola."
+  }
+]

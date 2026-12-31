@@ -1,0 +1,816 @@
+[
+  {
+    "id": "0df0022a-d606-4300-92c1-d4932ad71bb2",
+    "statut": "traduite",
+    "enonce": "¿Qué ley dice que, a igual temperatura y presión, volúmenes iguales de gases distintos contienen el mismo número de moléculas?",
+    "reponse": "La ley de Avogadro",
+    "choix": [
+      "La ley de Avogadro",
+      "La ley de Boyle-Mariotte",
+      "La ley de Charles",
+      "La ley de Gay-Lussac"
+    ],
+    "notesParChoix": null,
+    "explication": "Enunciada en 1811, la hipótesis de Avogadro fue recibida durante mucho tiempo con indiferencia: fue Cannizzaro quien, en 1858 y luego en el congreso de Karlsruhe en 1860, la utilizó para fijar las masas atómicas relativas de los elementos, un paso clave hacia la tabla periódica de Mendeléiev.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_d%27Avogadro",
+    "astuce": "El número de Avogadro cuenta las moléculas de un mol; su ley también cuenta moléculas."
+  },
+  {
+    "id": "75c79a73-ad01-4fc7-9fb8-d43bfa61980c",
+    "statut": "traduite",
+    "enonce": "¿Qué partícula subatómica, con carga negativa, forma la nube que rodea el núcleo del átomo?",
+    "reponse": "El electrón",
+    "choix": [
+      "El electrón",
+      "El protón",
+      "El neutrón",
+      "El positrón"
+    ],
+    "notesParChoix": {
+      "El protón": "Tiene carga positiva y está en el núcleo, junto a los neutrones.",
+      "El neutrón": "Sin carga eléctrica, forma el núcleo con los protones.",
+      "El positrón": "Antipartícula del electrón, con carga positiva."
+    },
+    "explication": "Los electrones más externos determinan las propiedades químicas de un elemento y su capacidad de enlazarse con otros átomos.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89lectron",
+    "astuce": "Protón, Positivo; NEUTrón, NEUTro: al electrón le toca lo negativo."
+  },
+  {
+    "id": "ec8684d9-456e-425e-a096-452ea0b3e325",
+    "statut": "traduite",
+    "enonce": "¿Qué partícula elemental, descubierta en 1936 en los rayos cósmicos, se parece a un electrón unas 200 veces más pesado?",
+    "reponse": "El muon",
+    "choix": [
+      "El muon",
+      "El pion",
+      "El tau",
+      "El neutrino"
+    ],
+    "notesParChoix": {
+      "El pion": "No es elemental: es un mesón, formado por un quark y un antiquark.",
+      "El tau": "Otro primo del electrón, pero unas 3500 veces más pesado que él.",
+      "El neutrino": "Eléctricamente neutro y casi sin masa: nada de un electrón engordado."
+    },
+    "explication": "Inestable, solo vive unos 2,2 microsegundos: si aun así llega al suelo desde la alta atmósfera, es gracias a la dilatación del tiempo que predice la relatividad especial.\n\nFuente: https://fr.wikipedia.org/wiki/Muon",
+    "astuce": "Un electrón que hubiera MUtado en peso pesado: el MUon."
+  },
+  {
+    "id": "336020fe-9ac2-42e2-9dca-d2b8d649a319",
+    "statut": "traduite",
+    "enonce": "¿Qué científica es célebre por haber descubierto el radio y el polonio junto a Pierre Curie?",
+    "reponse": "Marie Curie",
+    "choix": [
+      "Marie Curie",
+      "Rosalind Franklin",
+      "Lise Meitner",
+      "Irène Joliot-Curie"
+    ],
+    "notesParChoix": null,
+    "explication": "Marie Curie sigue siendo la única persona que ha recibido dos premios Nobel en dos disciplinas científicas distintas (Física en 1903 y Química en 1911).\n\nFuente: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": "POLOnio, como POLOnia: Marie Curie dio al elemento el nombre de su país natal."
+  },
+  {
+    "id": "a0bc206c-d7a7-4109-9afa-a4375351ece0",
+    "statut": "traduite",
+    "enonce": "¿Qué técnica permite separar los componentes de una mezcla líquida según su punto de ebullición?",
+    "reponse": "La destilación",
+    "choix": [
+      "La destilación",
+      "La filtración",
+      "La decantación",
+      "La cromatografía"
+    ],
+    "notesParChoix": {
+      "La filtración": "Retiene con un filtro lo que está en suspensión en un líquido o un gas: separa por tamaño, sin hervir nada.",
+      "La decantación": "Deja que productos no miscibles se separen por gravedad según su densidad: nada hierve.",
+      "La cromatografía": "Separa las sustancias según su velocidad de migración entre una fase móvil y una estacionaria."
+    },
+    "explication": "Este principio permite obtener alcohol concentrado a partir de vino fermentado, o separar en una refinería el petróleo crudo en gasolina, queroseno y fuelóleo.\n\nFuente: https://fr.wikipedia.org/wiki/Distillation",
+    "astuce": "DESTILAR viene del latín destillare, «gotear»: el vapor vuelve a caer en gotas."
+  },
+  {
+    "id": "ff1b23b4-0749-4b19-a12a-ec62428f6590",
+    "statut": "traduite",
+    "enonce": "¿Qué vitamina es imprescindible para la coagulación de la sangre?",
+    "reponse": "La vitamina K",
+    "choix": [
+      "La vitamina K",
+      "La vitamina C",
+      "La vitamina A",
+      "La vitamina B12"
+    ],
+    "notesParChoix": null,
+    "explication": "El bioquímico danés Henrik Dam la descubrió en los años 1930 en pollos con una dieta pobre en grasas, que sangraban durante mucho tiempo; le valió el Premio Nobel de Medicina de 1943, compartido con Edward Doisy.\n\nFuente: https://fr.wikipedia.org/wiki/Vitamine_K",
+    "astuce": "K de «Koagulation», coagulación en alemán y en danés."
+  },
+  {
+    "id": "1cd32395-7e13-42b7-a7f7-b78593d0f77c",
+    "statut": "traduite",
+    "enonce": "En la ecuación general de la fotosíntesis (6 CO2 + 6 H2O + luz → ...), ¿cuáles son los dos productos obtenidos?",
+    "reponse": "Glucosa y oxígeno",
+    "choix": [
+      "Glucosa y oxígeno",
+      "Glucosa y dióxido de carbono",
+      "Almidón y nitrógeno",
+      "Etanol y oxígeno"
+    ],
+    "notesParChoix": {
+      "Glucosa y dióxido de carbono": "El CO2 es un reactivo que la fotosíntesis consume, no un producto que libere.",
+      "Almidón y nitrógeno": "El almidón es una reserva derivada de la glucosa, no el producto directo; el nitrógeno no interviene en esta ecuación.",
+      "Etanol y oxígeno": "El etanol no es un producto de la fotosíntesis, sino de la fermentación."
+    },
+    "explication": "La ecuación general de la fotosíntesis es 6 CO2 + 6 H2O + luz → C6H12O6 + 6 O2: las plantas producen glucosa y liberan oxígeno.\n\nFuente: https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+    "astuce": "Tu aliento al revés: la planta traga tu CO2, fabrica azúcar y te devuelve el oxígeno."
+  },
+  {
+    "id": "d3732fe2-b81a-4bf5-b1f0-3e1c423eda40",
+    "statut": "traduite",
+    "enonce": "¿Quién descubrió el yodo en 1811 al ver vapores violetas salir de cenizas de algas destinadas a fabricar salitre?",
+    "reponse": "Bernard Courtois",
+    "choix": [
+      "Bernard Courtois",
+      "Antoine Balard",
+      "Humphry Davy",
+      "Joseph Louis Gay-Lussac"
+    ],
+    "notesParChoix": {
+      "Antoine Balard": "Químico francés también, pero nacido en 1802: no tenía ni diez años en 1811.",
+      "Humphry Davy": "Davy ayudó a confirmar que el yodo es un elemento, pero no fue el primero en aislarlo.",
+      "Joseph Louis Gay-Lussac": "Gay-Lussac dio nombre formal al yodo en 1814 y confirmó su naturaleza elemental, pero no fue su descubridor."
+    },
+    "explication": "Bernard Courtois, fabricante de salitre, aisló el yodo en 1811 a partir de cenizas de algas marinas; Gay-Lussac y Davy confirmaron después que era un elemento nuevo.\n\nFuente: https://fr.wikipedia.org/wiki/Iode",
+    "astuce": "Como por CORTESÍA, COURTOIS dejó a otros químicos el estudio del yodo que acababa de descubrir."
+  },
+  {
+    "id": "88321eba-147f-4d2a-9465-3de3f297e6d4",
+    "statut": "traduite",
+    "enonce": "¿Quién publicó en 1869 la tabla periódica de los elementos en la que se basa la versión moderna?",
+    "reponse": "Dmitri Mendeléiev",
+    "choix": [
+      "Dmitri Mendeléiev",
+      "Antoine Lavoisier",
+      "Marie Curie",
+      "John Dalton"
+    ],
+    "notesParChoix": {
+      "Antoine Lavoisier": "Padre de la química moderna, guillotinado en 1794, tres cuartos de siglo antes de la tabla de 1869.",
+      "Marie Curie": "Nacida en 1867, descubrirá el polonio y el radio mucho después de la tabla.",
+      "John Dalton": "Autor de la teoría atómica publicada en 1808, muerto en 1844."
+    },
+    "explication": "Mendeléiev dejó casillas vacías en su tabla para elementos aún desconocidos y predijo con éxito sus propiedades; el galio y el germanio, descubiertos poco después, confirmaron su método.\n\nFuente: https://fr.wikipedia.org/wiki/Dmitri_Mendele%C3%AFev",
+    "astuce": "La tabla le guardó una casilla: el elemento 101, el MENDELEVio, lleva el nombre de MENDELÉIEV."
+  },
+  {
+    "id": "ce6eb8ee-3146-48a0-a478-b45f87d5e497",
+    "statut": "traduite",
+    "enonce": "En la escala de Mohs, que mide la dureza de los minerales por rayado, ¿qué valor tiene el diamante, el material natural más duro conocido?",
+    "reponse": "10",
+    "choix": [
+      "10",
+      "9",
+      "7",
+      "12"
+    ],
+    "notesParChoix": {
+      "9": "El 9 corresponde al corindón (rubí y zafiro), justo debajo del diamante en la escala de Mohs.",
+      "7": "El 7 corresponde al cuarzo, que raya el vidrio pero es mucho más blando que el diamante.",
+      "12": "La escala de Mohs solo tiene 10 niveles, de 1 (talco) a 10 (diamante)."
+    },
+    "explication": "La escala de Mohs ordena la dureza de los minerales de 1 (talco, que se raya con la uña) a 10 (diamante, que solo otro diamante puede rayar).\n\nFuente: https://fr.wikipedia.org/wiki/Échelle_de_Mohs",
+    "astuce": "DIamante empieza casi como DIez: la cima de la escala."
+  },
+  {
+    "id": "f27056e4-7868-4236-b873-299bef70952e",
+    "statut": "traduite",
+    "enonce": "¿En qué isótopo del carbono se basa la definición de la unidad de masa atómica (dalton)?",
+    "reponse": "El carbono-12",
+    "choix": [
+      "El carbono-12",
+      "El carbono-14",
+      "El carbono-13",
+      "El carbono-11"
+    ],
+    "notesParChoix": null,
+    "explication": "Por definición, un átomo de carbono-12 pesa exactamente 12 unidades de masa atómica: es la referencia de todas las masas atómicas de la tabla periódica.\n\nFuente: https://fr.wikipedia.org/wiki/Unit%C3%A9_de_masse_atomique",
+    "astuce": "Un DOCEavo de carbono-DOCE: eso es el dalton."
+  },
+  {
+    "id": "e44b1fec-a5d6-4227-9f86-21d6cd02ef2f",
+    "statut": "traduite",
+    "enonce": "¿En el descubrimiento de cuántos elementos químicos, entre ellos el plutonio, participó el químico estadounidense Glenn Seaborg?",
+    "reponse": "Diez",
+    "choix": [
+      "Diez",
+      "Dos",
+      "Cinco",
+      "Veinte"
+    ],
+    "notesParChoix": {
+      "Dos": "Demasiado poco: Seaborg participó en el descubrimiento de diez elementos.",
+      "Cinco": "Esos son los cinco primeros, del plutonio (94) al californio (98); la serie siguió hasta el nobelio (102) y luego el seaborgio (106).",
+      "Veinte": "Demasiados: a Seaborg se le atribuyen diez elementos."
+    },
+    "explication": "Del plutonio (94) al nobelio (102) y luego el elemento 106: diez en total. El último, llamado seaborgio en su honor, es el primer elemento que lleva el nombre de una persona viva.\n\nFuente: https://fr.wikipedia.org/wiki/Glenn_Theodore_Seaborg",
+    "astuce": "Seaborg puede contar sus elementos con los DIEZ dedos, del plutonio al seaborgio."
+  },
+  {
+    "id": "fdbe4419-aeca-416c-a7b9-46f26e458e64",
+    "statut": "traduite",
+    "enonce": "¿A qué temperatura aproximada se licúa el nitrógeno a presión atmosférica normal?",
+    "reponse": "Unos -196 °C",
+    "choix": [
+      "Unos -196 °C",
+      "Unos -78 °C",
+      "Unos -273 °C",
+      "Unos -100 °C"
+    ],
+    "notesParChoix": {
+      "Unos -78 °C": "Es la temperatura de sublimación del hielo seco (CO2 sólido), no la de licuefacción del nitrógeno.",
+      "Unos -273 °C": "Es un valor cercano al cero absoluto, muy por debajo de la temperatura de licuefacción del nitrógeno.",
+      "Unos -100 °C": "Esta temperatura es demasiado alta para licuar el nitrógeno."
+    },
+    "explication": "El nitrógeno se licúa a -195,8 °C (77 K) a presión atmosférica normal, temperatura muy usada en criogenia.\n\nFuente: https://fr.wikipedia.org/wiki/Diazote",
+    "astuce": "Para el nitrógeno líquido, el hielo seco (-78 °C) está ardiendo: él hierve a -196 °C."
+  },
+  {
+    "id": "bb60f383-3f3a-4269-80f5-b88ebe544629",
+    "statut": "traduite",
+    "enonce": "¿A qué temperatura alcanza el agua pura su densidad máxima, un comportamiento atípico entre los líquidos?",
+    "reponse": "4 °C",
+    "choix": [
+      "4 °C",
+      "0 °C",
+      "10 °C",
+      "20 °C"
+    ],
+    "notesParChoix": {
+      "0 °C": "Es la temperatura de fusión del hielo, pero no la de densidad máxima del agua líquida.",
+      "10 °C": "No es la temperatura de densidad máxima del agua.",
+      "20 °C": "Se acerca a la temperatura ambiente, pero no es la de densidad máxima del agua."
+    },
+    "explication": "El agua a 4 °C, más densa que a 0 °C, baja al fondo de los lagos: por eso se congelan por la superficie. Que el hielo flote se debe a otra anomalía: el agua sólida es menos densa que la líquida.\n\nFuente: https://www.usgs.gov/special-topics/water-science-school/science/water-density",
+    "astuce": "4 °C, el tope de la zona más fría de la nevera: ahí el agua es también la más densa."
+  },
+  {
+    "id": "89f64b7c-177c-4101-93e5-d06ba7b7136b",
+    "statut": "traduite",
+    "enonce": "¿Cuántos vértices tiene un cubo?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "6",
+      "12",
+      "10"
+    ],
+    "notesParChoix": {
+      "6": "Es el número de caras del cubo.",
+      "12": "Es el número de aristas del cubo.",
+      "10": "Nada suma 10 en un cubo: 6 caras, 12 aristas, 8 vértices."
+    },
+    "explication": "También tiene 12 aristas y 6 caras cuadradas, conforme a la fórmula de Euler para los poliedros convexos: vértices - aristas + caras = 2.\n\nFuente: https://fr.wikipedia.org/wiki/Cube",
+    "astuce": "Dos al CUBO son 8: tantos como los vértices de un CUBO."
+  },
+  {
+    "id": "09572de7-0c9b-4073-b3eb-5878b8ebd762",
+    "statut": "traduite",
+    "enonce": "¿Cuánto vale el número áureo, esa proporción asociada a menudo con la armonía estética?",
+    "reponse": "Aproximadamente 1,618",
+    "choix": [
+      "Aproximadamente 1,618",
+      "Aproximadamente 3,14",
+      "Aproximadamente 2,718",
+      "Aproximadamente 1,414"
+    ],
+    "notesParChoix": null,
+    "explication": "Este número irracional, a menudo llamado phi (φ), está estrechamente ligado a la sucesión de Fibonacci: la razón entre dos términos consecutivos se le acerca cada vez más.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_d%27or",
+    "astuce": "El número áureo, 1,618, tiene un truco: su inverso vale 0,618, con los mismos decimales."
+  },
+  {
+    "id": "c902090c-8201-48a9-adba-0d31cb2f1727",
+    "statut": "traduite",
+    "enonce": "¿Cómo llamaba Isaac Newton a su propia versión del cálculo infinitesimal?",
+    "reponse": "El método de las fluxiones",
+    "choix": [
+      "El método de las fluxiones",
+      "El método de los indivisibles",
+      "El método de exhaución",
+      "El método de mínimos cuadrados"
+    ],
+    "notesParChoix": {
+      "El método de los indivisibles": "Método para calcular áreas y volúmenes inventado por Bonaventura Cavalieri en el siglo XVII, antecesor del cálculo integral.",
+      "El método de exhaución": "Procedimiento antiguo para calcular áreas, atribuido a Eudoxo de Cnido e ilustrado por Arquímedes.",
+      "El método de mínimos cuadrados": "Método de ajuste de datos de principios del siglo XIX, muy posterior a la muerte de Newton."
+    },
+    "explication": "Para Newton, la fluxión es la velocidad a la que varía una magnitud: nuestra derivada. Su tratado, fechado en 1671, no se publicó hasta 1736, después de su muerte; Buffon lo tradujo al francés en 1740.\n\nFuente: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": "FLUXIÓN viene del latín fluere, fluir: en Newton, las magnitudes fluyen con el tiempo."
+  },
+  {
+    "id": "bd4f2937-cc2c-4345-b0ec-a3d9a702ef1d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman dos ángulos cuya suma es exactamente 90°?",
+    "reponse": "Ángulos complementarios",
+    "choix": [
+      "Ángulos complementarios",
+      "Ángulos suplementarios",
+      "Ángulos opuestos",
+      "Ángulos alternos"
+    ],
+    "notesParChoix": {
+      "Ángulos suplementarios": "Su suma es 180°, no 90°.",
+      "Ángulos opuestos": "Opuestos por el vértice, miden lo mismo: nada obliga a que sumen 90°.",
+      "Ángulos alternos": "Se definen por su posición, a ambos lados de una secante que corta dos rectas, no por su suma."
+    },
+    "explication": "No hay que confundirlos con los ángulos suplementarios, cuya suma es 180°.\n\nFuente: https://fr.wikipedia.org/wiki/Angles_compl%C3%A9mentaires",
+    "astuce": "C antes que S en el alfabeto, 90° antes que 180°: primero Complementarios, luego Suplementarios."
+  },
+  {
+    "id": "f2703717-026a-475c-9ed0-b6651261fd56",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el conjunto de puntos de un plano situados a la misma distancia de un punto central?",
+    "reponse": "Una circunferencia",
+    "choix": [
+      "Una circunferencia",
+      "Una elipse",
+      "Una parábola",
+      "Una hipérbola"
+    ],
+    "notesParChoix": null,
+    "explication": "En tres dimensiones, el conjunto de puntos a la misma distancia de un centro ya no forma una circunferencia, sino una esfera.\n\nFuente: https://fr.wikipedia.org/wiki/Cercle",
+    "astuce": "Clavada la punta y fija la abertura, el COMPÁS traza una CIRCUNFERENCIA."
+  },
+  {
+    "id": "a6d5a2d2-98f0-4663-aca1-e711fd9b3213",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el conjunto formado exactamente por los números de contar, sus opuestos negativos y el cero?",
+    "reponse": "Los números enteros",
+    "choix": [
+      "Los números enteros",
+      "Los números racionales",
+      "Los números naturales",
+      "Los números reales"
+    ],
+    "notesParChoix": {
+      "Los números racionales": "Los cocientes de enteros (ℚ), como 1/3: incluyen todos los enteros, pero también todas las fracciones.",
+      "Los números naturales": "Los enteros positivos y el cero (ℕ): les faltan los negativos.",
+      "Los números reales": "Todos los números de la recta (ℝ), incluidos √2 y π: contienen a los enteros, y mucho más."
+    },
+    "explication": "Designado ℤ (del alemán «Zahlen», números), este conjunto se distingue del de los números naturales (ℕ), que no incluye valores negativos.\n\nFuente: https://fr.wikipedia.org/wiki/Entier_relatif",
+    "astuce": "ENTEROS: de una pieza, sin fracciones ni decimales, a ambos lados del cero."
+  },
+  {
+    "id": "de653f67-9377-4e8f-9b21-4b9be7bc8ea4",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el número, escrito i, cuyo cuadrado es -1 y que es la base de los números complejos?",
+    "reponse": "La unidad imaginaria",
+    "choix": [
+      "La unidad imaginaria",
+      "La unidad real",
+      "El número áureo",
+      "La constante de Euler"
+    ],
+    "notesParChoix": null,
+    "explication": "Introducido para resolver ecuaciones sin solución en los números reales, durante mucho tiempo se consideró «imaginario», antes de convertirse en una herramienta esencial de la física y la ingeniería modernas.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_imaginaire_pur",
+    "astuce": "«i» de IMAGINARIA: la unidad cuyo cuadrado vale -1."
+  },
+  {
+    "id": "9fc2fa58-39ae-4392-9eaf-c32ae6d0a489",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el mayor entero que divide a la vez a dos números enteros y sirve para simplificar fracciones?",
+    "reponse": "El MCD",
+    "choix": [
+      "El MCD",
+      "El MCM",
+      "El denominador común",
+      "El factor primo"
+    ],
+    "notesParChoix": {
+      "El MCM": "El mínimo común múltiplo: un múltiplo de los dos números, no un número que los divida.",
+      "El denominador común": "Se busca para sumar fracciones: es un múltiplo de los denominadores, no simplifica nada.",
+      "El factor primo": "Un factor primo común divide a los dos, pero no es forzosamente el mayor: simplificar por él no siempre deja la fracción irreducible."
+    },
+    "explication": "Su complemento, el MCM (mínimo común múltiplo), se usa por ejemplo para sumar fracciones con distinto denominador.\n\nFuente: https://fr.wikipedia.org/wiki/Plus_grand_commun_diviseur",
+    "astuce": "MCD acaba en D de Divisor; MCM acaba en M de Múltiplo."
+  },
+  {
+    "id": "d7695740-d217-4223-851e-ec05a224012a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la razón constante entre la longitud de una circunferencia y su diámetro?",
+    "reponse": "Pi (π)",
+    "choix": [
+      "Pi (π)",
+      "El número áureo",
+      "La constante de Euler",
+      "El número e"
+    ],
+    "notesParChoix": null,
+    "explication": "El símbolo π no adquirió este significado hasta 1706, de la pluma del matemático galés William Jones; antes se hablaba, por ejemplo, de «constante del círculo».\n\nFuente: https://fr.wikipedia.org/wiki/Pi",
+    "astuce": "π de Periferia: es la inicial de la palabra griega que designa el contorno del círculo."
+  },
+  {
+    "id": "67415c07-9dc7-4564-9532-c721846cc484",
+    "statut": "traduite",
+    "enonce": "¿Cómo llama Edward Tylor a una costumbre o creencia que persiste por la fuerza del hábito pese a la evolución de la sociedad, como un curandero junto a quien ejerce la medicina?",
+    "reponse": "La supervivencia",
+    "choix": [
+      "La supervivencia",
+      "La difusión",
+      "La unidad psíquica",
+      "El etnocentrismo"
+    ],
+    "notesParChoix": {
+      "La difusión": "Tesis rival del evolucionismo de Tylor: los rasgos culturales pasan de una sociedad a otra por préstamo.",
+      "La unidad psíquica": "Idea, defendida entre otros por Adolf Bastian, de una misma mente humana en todas partes: explica semejanzas, no lo que persiste.",
+      "El etnocentrismo": "Tendencia a juzgar otras culturas según la propia; noción introducida por William Graham Sumner a principios del siglo XX."
+    },
+    "explication": "En «Primitive Culture» (1871), Tylor llama «supervivencias» a las costumbres, creencias o prácticas que una sociedad conserva por la fuerza del hábito después de haber cambiado: para él, son testigos de un estado anterior de la cultura.\n\nFuente: https://en.wikipedia.org/wiki/Edward_Burnett_Tylor",
+    "astuce": null
+  },
+  {
+    "id": "61e6d658-2888-46ff-821b-086f10e41b94",
+    "statut": "traduite",
+    "enonce": "Entre los azande de África central, ¿qué oráculo —dar un preparado a una gallina y leer la respuesta en su supervivencia o su muerte— zanjaba las acusaciones de brujería y los pleitos?",
+    "reponse": "El oráculo del veneno",
+    "choix": [
+      "El oráculo del veneno",
+      "El oráculo de las termitas",
+      "El oráculo de la tablilla de frotar",
+      "La adivinación con huesecillos"
+    ],
+    "notesParChoix": {
+      "El oráculo de las termitas": "Otro oráculo azande, abierto a todos, incluidas mujeres y niños: se clavaban dos ramas en un termitero y se miraba cuál se habían comido las termitas.",
+      "El oráculo de la tablilla de frotar": "Otro oráculo azande, el más barato pero menos fiable: dos trozos de madera que se frotan y se enganchan o se deslizan.",
+      "La adivinación con huesecillos": "Practicada en muchas culturas, no recurre ni a un ave ni a un veneno."
+    },
+    "explication": "El benge, un veneno vegetal, se daba a una gallina: la respuesta se leía en su muerte o su supervivencia, y a veces una segunda gallina debía dar el resultado inverso para confirmar el veredicto. Era el más poderoso de los oráculos azande, reservado a los hombres. Evans-Pritchard, que lo describió en 1937, veía en él una pieza de un sistema de pensamiento coherente.\n\nFuente: https://en.wikipedia.org/wiki/Azande_witchcraft",
+    "astuce": null
+  },
+  {
+    "id": "d833d209-c7e3-4a5d-b120-93bc3b18eea4",
+    "statut": "traduite",
+    "enonce": "Entre los trobriandeses que estudió Malinowski, ¿qué creencia sobre la concepción estructura un parentesco matrilineal en el que el tío materno, y no el padre, tiene la autoridad legal sobre el hijo?",
+    "reponse": "El padre no contribuye biológicamente al hijo",
+    "choix": [
+      "El padre no contribuye biológicamente al hijo",
+      "La sangre del hijo viene solo del padre",
+      "La concepción exige un rito del jefe del clan",
+      "El lazo de sangre pasa por la leche materna"
+    ],
+    "notesParChoix": {
+      "La sangre del hijo viene solo del padre": "Es al revés: según Malinowski, solo la madre construye el cuerpo del hijo.",
+      "La concepción exige un rito del jefe del clan": "Ningún jefe interviene: para los trobriandeses, un espíritu ancestral del linaje entra en la mujer."
+    },
+    "explication": "Para Malinowski es «el factor más importante de la organización social de los trobriandeses»: solo la madre construiría el cuerpo del hijo. Esta ignorancia de la paternidad, que él llama absoluta, fue cuestionada ya en 1918 y luego en 1931 por un magistrado destinado en las Trobriand.\n\nFuente: https://www.persee.fr/doc/rfsoc_0035-2969_2002_num_43_4_5539",
+    "astuce": "Para los trobriandeses, un espíritu, el baloma, deposita al bebé en la madre: el padre no cuenta."
+  },
+  {
+    "id": "1f90f5d7-e6c2-44e4-9583-62dad45d095c",
+    "statut": "traduite",
+    "enonce": "¿Entre qué pueblo de Pakistán hizo el antropólogo noruego Fredrik Barth el trabajo de campo de su tesis, publicada en 1959?",
+    "reponse": "Los pastunes",
+    "choix": [
+      "Los pastunes",
+      "Los kalash",
+      "Los burushos",
+      "Los hazaras"
+    ],
+    "notesParChoix": {
+      "Los kalash": "Pequeño pueblo de Chitral, en el noroeste de Pakistán, de lengua indoaria; Barth no hizo allí su tesis.",
+      "Los burushos": "Pueblo del valle de Hunza, al norte de Pakistán, que habla burushaski; no es el terreno de Barth.",
+      "Los hazaras": "Pueblo de lengua persa, sobre todo afgano, pero presente también en Pakistán, en especial en Quetta; no es el terreno de Barth."
+    },
+    "explication": "Barth realiza este trabajo en el valle de Swat, al norte de Pakistán, entre los patanes, otro nombre de los pastunes, para una tesis defendida en Cambridge con Edmund Leach; se publicó en 1959 con el título «Political Leadership among Swat Pathans».\n\nFuente: https://en.wikipedia.org/wiki/Fredrik_Barth",
+    "astuce": "Swat es el valle de Malala Yousafzai, pastún como los patanes de Barth."
+  },
+  {
+    "id": "849fdd6b-a9c9-4b8f-b8ac-df648724f3e2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la prohibición, casi universal en las sociedades humanas, de las relaciones sexuales entre parientes cercanos, estudiada entre otros por Claude Lévi-Strauss?",
+    "reponse": "La prohibición del incesto",
+    "choix": [
+      "La prohibición del incesto",
+      "La exogamia",
+      "El tabú alimentario",
+      "El totemismo"
+    ],
+    "notesParChoix": {
+      "La exogamia": "Regla matrimonial que obliga a buscar pareja fuera del propio grupo: para Lévi-Strauss, la prohibición del incesto empuja a ella, pero no es la prohibición en sí.",
+      "El tabú alimentario": "Prohibición sobre ciertos alimentos, no sobre las relaciones entre parientes.",
+      "El totemismo": "Vínculo instituido entre un clan y un animal o una planta, su tótem."
+    },
+    "explication": "Lévi-Strauss la ve como la regla fundamental que obliga a los grupos humanos a intercambiar a sus miembros y, así, a crear alianzas sociales entre familias.\n\nFuente: https://fr.wikipedia.org/wiki/Prohibition_de_l%27inceste",
+    "astuce": "No confundir: la prohibición es el veto; la exogamia, su efecto: casarse fuera del grupo."
+  },
+  {
+    "id": "a79a85c4-0112-44db-8358-0f7c1bb54a76",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el método etnográfico de vivir largo tiempo en la sociedad estudiada participando en su vida diaria, popularizado por una estancia en las islas Trobriand durante la Primera Guerra Mundial?",
+    "reponse": "La observación participante",
+    "choix": [
+      "La observación participante",
+      "La etnometodología",
+      "La descripción densa",
+      "El relativismo cultural"
+    ],
+    "notesParChoix": {
+      "La etnometodología": "Corriente fundada por Harold Garfinkel, que estudia los métodos ordinarios del sentido común; no es propiamente un método de campo.",
+      "La descripción densa": "Método de escritura etnográfica teorizado por Clifford Geertz, posterior y distinto de la observación participante.",
+      "El relativismo cultural": "Principio metodológico defendido por Franz Boas, según el cual cada cultura debe juzgarse por sus propias normas; no es un método de campo."
+    },
+    "explication": "La observación participante, popularizada por Bronisław Malinowski durante su trabajo en las islas Trobriand en la Primera Guerra Mundial, consiste en vivir inmerso largo tiempo en la sociedad estudiada participando en su vida diaria, en ruptura con la antropología «de gabinete» practicada hasta entonces.\n\nFuente: https://fr.wikipedia.org/wiki/Bronis%C5%82aw_Malinowski",
+    "astuce": "Malinowski planta su tienda en plena aldea: observa participando, no desde la veranda."
+  },
+  {
+    "id": "81acef97-8db3-41c3-b5cc-505e79f8f1fd",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los sistemas de parentesco, uno matrilineal y otro patrilineal, que «telescopan» generaciones y nombran con un mismo término a parientes de distintas edades del lado opuesto a la filiación?",
+    "reponse": "Los sistemas crow y omaha",
+    "choix": [
+      "Los sistemas crow y omaha",
+      "Los sistemas esquimal y hawaiano",
+      "Los sistemas iroqués y sudanés",
+      "Los sistemas bifurcado-colateral y lineal"
+    ],
+    "notesParChoix": {
+      "Los sistemas esquimal y hawaiano": "Otros dos tipos de la clasificación de Morgan, sin telescopaje: el hawaiano solo distingue sexo y generación.",
+      "Los sistemas iroqués y sudanés": "Otros dos tipos de Morgan: el iroqués separa primos paralelos y cruzados; el sudanés da un término propio a casi cada pariente.",
+      "Los sistemas bifurcado-colateral y lineal": "«Bifurcado-colateral» es otro nombre del sistema sudanés, el más descriptivo: nada de telescopaje de generaciones."
+    },
+    "explication": "Llamados así por dos pueblos de América del Norte, los sistemas crow (variante matrilineal) y omaha (variante patrilineal) ignoran las generaciones en un lado del parentesco: entre los omaha, el hermano de la madre y su hijo llevan el mismo término.\n\nFuente: https://en.wikipedia.org/wiki/Kinship_terminology",
+    "astuce": "En espejo: el omaha funde al tío materno con su hijo; el crow, a la tía paterna con su hija."
+  },
+  {
+    "id": "07ef5cd3-1f9f-44a1-b891-cc0c120562b5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la ceremonia de dones competitivos que observó Franz Boas entre los kwakiutl del Pacífico noroeste, donde repartir o incluso destruir bienes en masa afianza en público el rango?",
+    "reponse": "El potlatch",
+    "choix": [
+      "El potlatch",
+      "El kula",
+      "El moka",
+      "La danza del Sol"
+    ],
+    "notesParChoix": {
+      "El kula": "Circuito de intercambios ceremoniales de collares y brazaletes de concha entre las islas del este de Papúa Nueva Guinea, descrito por Malinowski en 1922.",
+      "El moka": "También es un intercambio ceremonial competitivo, pero en Papúa Nueva Guinea, cerca del monte Hagen: se gana prestigio devolviendo más cerdos de los recibidos.",
+      "La danza del Sol": "Ritual religioso de los indígenas de las Llanuras, celebrado cada año en el solsticio de verano; no tiene nada de don competitivo."
+    },
+    "explication": "La palabra potlatch viene de la jerga chinook, donde evoca el don. Boas interpretó al principio el potlatch kwakiutl como una inversión con intereses; en sus formas agonísticas, se vuelve una rivalidad de prestigio con dones masivos e incluso destrucción de cobres ceremoniales. Este pueblo, que Boas llamaba kwakiutl, se denomina hoy kwakwaka'wakw.\n\nFuente: https://www.persee.fr/doc/hom_0439-4216_1986_num_26_100_368658",
+    "astuce": "Boas y el potlatch, Malinowski y el kula: cada gran don tiene su etnólogo."
+  },
+  {
+    "id": "e8f10bbd-e201-4068-8a0b-2235d7b71799",
+    "statut": "traduite",
+    "enonce": "En una conferencia de 1934, ¿cómo llama Marcel Mauss a las maneras, aprendidas y propias de cada sociedad, de nadar, caminar o dormir?",
+    "reponse": "Las técnicas del cuerpo",
+    "choix": [
+      "Las técnicas del cuerpo",
+      "La proxémica",
+      "La kinésica",
+      "El esquema corporal"
+    ],
+    "notesParChoix": {
+      "La proxémica": "La palabra aún no existía en 1934: otro antropólogo la acuñó unos treinta años después.",
+      "La kinésica": "La palabra aún no existía en 1934: aparece en 1952, en otro investigador.",
+      "El esquema corporal": "Noción venida de la neurología: la representación que cada cual tiene de su cuerpo, no de usos aprendidos en sociedad."
+    },
+    "explication": "Para Mauss, estos gestos se aprenden: se transmiten por la educación y la imitación, y tienen a la vez algo de biológico, psicológico y social.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Techniques_du_corps",
+    "astuce": "Hospitalizado en Nueva York, Mauss ve a las enfermeras andar como en el cine: andar es una técnica."
+  },
+  {
+    "id": "3f0ecb98-3cc3-4d09-a46f-85c5de0ac3f3",
+    "statut": "traduite",
+    "enonce": "En «Political Systems of Highland Burma» (1954), ¿quién describe entre los kachin de Birmania una oscilación entre un sistema igualitario (gumlao) y uno aristocrático tomado de los shan (gumsa)?",
+    "reponse": "Edmund Leach",
+    "choix": [
+      "Edmund Leach",
+      "Raymond Firth",
+      "Max Gluckman",
+      "Meyer Fortes"
+    ],
+    "notesParChoix": {
+      "Raymond Firth": "Etnólogo neozelandés, maestro de Leach en la London School of Economics y director de su tesis; estudió Tikopia, en Polinesia, no a los kachin.",
+      "Max Gluckman": "Antropólogo sudafricano, fundador de la escuela de Mánchester y especialista en los lozi; Leach lo atacó en la introducción añadida a la reedición de 1964.",
+      "Meyer Fortes": "Antropólogo sudafricano de Cambridge, especialista en los tallensi de Ghana, que codirigió «Sistemas políticos africanos» (1940) con Evans-Pritchard: título parecido, pero no los kachin."
+    },
+    "explication": "Antiguo oficial al mando de tropas kachin durante la guerra, Edmund Leach rompe con los modelos estáticos del funcionalismo clásico y analiza la estructura social kachin como un equilibrio inestable que oscila entre los polos gumlao y gumsa.\n\nFuente: https://www.timeshighereducation.com/books/speaking-volumes-edmund-leachs-political-systems-of-highland-burma/160494.article",
+    "astuce": null
+  },
+  {
+    "id": "ff3256d8-035f-4c83-a8ca-8208907198e8",
+    "statut": "traduite",
+    "enonce": "En «The Mountain People» (1972), ¿cómo describe un antropólogo la sociedad de los ik de Uganda, expulsados a la fuerza de sus tierras de caza tradicionales?",
+    "reponse": "Un individualismo extremo, hasta abandonar a sus hijos",
+    "choix": [
+      "Un individualismo extremo, hasta abandonar a sus hijos",
+      "Una resistencia ejemplar al hambre con el reparto ritual",
+      "Su cosmología, intacta pese a volverse sedentarios",
+      "Una reorganización pacífica en torno a un nuevo mesías"
+    ],
+    "notesParChoix": null,
+    "explication": "Testigo de la hambruna de 1965-1966, el antropólogo pinta a un pueblo empujado a un egoísmo radical para sobrevivir, sin preocuparse por nadie, ni siquiera por sus hijos. El retrato es discutido: el lingüista Bernd Heine, que estuvo con los ik en 1983, señala muchas inexactitudes, y un estudio de 2020 mide en ellos una generosidad en la media mundial.\n\nFuente: https://en.wikipedia.org/wiki/Ik_people",
+    "astuce": "Tras los alegres mbuti, Turnbull pinta en los ik su reverso: cada cual a lo suyo, hijos incluidos."
+  },
+  {
+    "id": "b393031a-926a-4c83-93ba-8dca4384fcbd",
+    "statut": "traduite",
+    "enonce": "¿De qué lengua viene la palabra «chamán», que dio nombre al chamanismo estudiado en Siberia, donde designa a especialistas rituales que viajan en trance al mundo de los espíritus?",
+    "reponse": "El tungús",
+    "choix": [
+      "El tungús",
+      "El turco",
+      "El árabe",
+      "El quechua"
+    ],
+    "notesParChoix": {
+      "El turco": "Las lenguas túrquicas llaman al chamán con otra palabra, kam.",
+      "El árabe": "Sin relación: la palabra pasó del tungús al ruso y luego a las lenguas de Europa.",
+      "El quechua": "Lengua de los Andes: la palabra se aplicó allí por extensión, sin venir de ella."
+    },
+    "explication": "El término vendría del evenki saman («el que sabe» o «agitarse, bailar»), lengua tungúsica de Siberia oriental, antes de que la antropología lo extendiera a prácticas rituales comparables de otros continentes.\n\nFuente: https://fr.wikipedia.org/wiki/Chamanisme",
+    "astuce": "Tungús como Tunguska, el río siberiano de la explosión de 1908."
+  },
+  {
+    "id": "4d9e8252-5d70-41aa-b5b9-f7398571f7a9",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo formuló el «perspectivismo amerindio», según el cual muchos pueblos amazónicos atribuyen a animales y espíritus un punto de vista de sujeto?",
+    "reponse": "Eduardo Viveiros de Castro",
+    "choix": [
+      "Eduardo Viveiros de Castro",
+      "Philippe Descola",
+      "Bruno Latour",
+      "Tim Ingold"
+    ],
+    "notesParChoix": {
+      "Philippe Descola": "Antropólogo francés, discípulo de Lévi-Strauss, conocido por sus cuatro «modos de identificación» (animismo, totemismo, analogismo, naturalismo): discute el perspectivismo, pero no lo formuló.",
+      "Bruno Latour": "Sociólogo y filósofo de la ciencia francés, cercano a esta corriente, pero el perspectivismo no es suyo.",
+      "Tim Ingold": "Antropólogo británico de la Universidad de Aberdeen, cuyo terreno fueron los samis de Finlandia, no la Amazonia."
+    },
+    "explication": "Antropólogo brasileño, Viveiros de Castro cuestiona, como Philippe Descola y Bruno Latour, la universalidad de la separación naturaleza/cultura; su «multinaturalismo» invierte el esquema occidental —una sola naturaleza, muchas culturas— al plantear una cultura común y naturalezas múltiples según el punto de vista. Para muchos pueblos amazónicos, el animal ve así al ser humano como un animal: es «La mirada del jaguar», título de uno de sus libros.\n\nFuente: https://fr.wikipedia.org/wiki/Eduardo_Viveiros_de_Castro",
+    "astuce": "El único brasileño de los cuatro, Viveiros de Castro: el perspectivismo amazónico es suyo."
+  },
+  {
+    "id": "02c2ab1a-22d6-41bd-9483-66fff059f32d",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo teorizó el «don» y el «contradón» para explicar los intercambios en las sociedades tradicionales, en su «Ensayo sobre el don» (1925)?",
+    "reponse": "Marcel Mauss",
+    "choix": [
+      "Marcel Mauss",
+      "Claude Lévi-Strauss",
+      "Bronisław Malinowski",
+      "Franz Boas"
+    ],
+    "notesParChoix": null,
+    "explication": "Mauss muestra que en muchas sociedades el don nunca es gratuito: obliga a recibir y luego a devolver, y así teje el vínculo social. Explica la obligación de devolver mediante el «hau» de los maoríes, el espíritu de la cosa dada. La idea se ha retomado desde entonces en campos tan variados como la economía o la antropología del deporte.\n\nFuente: https://fr.wikipedia.org/wiki/Marcel_Mauss",
+    "astuce": null
+  },
+  {
+    "id": "1640e169-e018-4afa-b953-1e9525962610",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estudió los efectos cognitivos y sociales del paso de la oralidad a la escritura y mostró la influencia de la Iglesia en el parentesco y el matrimonio en Europa?",
+    "reponse": "Jack Goody",
+    "choix": [
+      "Jack Goody",
+      "Ernest Gellner",
+      "Fredrik Barth",
+      "Louis Dumont"
+    ],
+    "notesParChoix": {
+      "Ernest Gellner": "También antropólogo británico, pero esos trabajos sobre la escritura no son suyos.",
+      "Fredrik Barth": "Antropólogo noruego, sin trabajos centrales sobre los efectos cognitivos de la escritura.",
+      "Louis Dumont": "Antropólogo francés, ajeno a esos trabajos sobre la escritura."
+    },
+    "explication": "Jack Goody (1919-2015), antropólogo británico. En «La domesticación del pensamiento salvaje» muestra que la escritura, que ordena las palabras en listas y las listas en tablas, transforma el pensamiento; en «La evolución de la familia y del matrimonio en Europa» vincula la extensión de las prohibiciones matrimoniales, desde el siglo IV, con los intereses de la Iglesia por la tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Jack_Goody",
+    "astuce": null
+  },
+  {
+    "id": "6bd84cef-042f-4f87-943b-543c006350de",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense de origen austríaco, en «Europe and the People Without History» (1982), criticó la idea de que las sociedades no europeas quedaron al margen de la historia mundial?",
+    "reponse": "Eric Wolf",
+    "choix": [
+      "Eric Wolf",
+      "Marshall Sahlins",
+      "Maurice Godelier",
+      "David Graeber"
+    ],
+    "notesParChoix": {
+      "Marshall Sahlins": "Antropólogo de la abundancia de las sociedades cazadoras-recolectoras, tema distinto de la historia global de Wolf.",
+      "Maurice Godelier": "Antropólogo marxista francés, con trabajo de campo entre los baruya de Nueva Guinea; no es autor de este libro.",
+      "David Graeber": "Antropólogo estadounidense de «En deuda», un tema distinto del de Wolf."
+    },
+    "explication": "Nacido en Viena en 1923 y refugiado en Estados Unidos en 1940, Wolf recorre en este libro la historia del mundo desde 1400 con conceptos marxistas, mostrando el papel activo de esas sociedades en procesos como la trata de esclavos; antes se le conocía sobre todo por sus estudios del campesinado latinoamericano.\n\nFuente: https://fr.wikipedia.org/wiki/Eric_Wolf",
+    "astuce": null
+  },
+  {
+    "id": "fb43c2af-a270-4d41-9bf9-fbcb11945a8b",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense del siglo XIX, pionero del estudio del parentesco, teorizó en «Ancient Society» (1877) una evolución universal del «salvajismo» a la «civilización»?",
+    "reponse": "Lewis Henry Morgan",
+    "choix": [
+      "Lewis Henry Morgan",
+      "Edward Tylor",
+      "Franz Boas",
+      "James Frazer"
+    ],
+    "notesParChoix": {
+      "Edward Tylor": "Antropólogo británico, no estadounidense: «Ancient Society» no es suyo.",
+      "Franz Boas": "Nacido en 1858, no tenía ni veinte años cuando apareció «Ancient Society».",
+      "James Frazer": "Antropólogo escocés, no estadounidense: «Ancient Society» no es suyo."
+    },
+    "explication": "Abogado en Rochester, estudió primero a sus vecinos iroqueses y luego el parentesco en todo el planeta, con un cuestionario enviado a misiones y embajadas. Friedrich Engels hizo de «Ancient Society» la base de «El origen de la familia, la propiedad privada y el Estado» (1884).\n\nFuente: https://fr.wikipedia.org/wiki/Lewis_Henry_Morgan",
+    "astuce": "Salvajismo, barbarie, civilización: la escalera de Morgan, que Boas combatirá."
+  },
+  {
+    "id": "f7b02584-38f2-4544-b7dd-fb98ac906e78",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense, conocido por su ensayo sobre las peleas de gallos en Bali, teorizó la antropología interpretativa basada en la «descripción densa» (thick description)?",
+    "reponse": "Clifford Geertz",
+    "choix": [
+      "Clifford Geertz",
+      "Marshall Sahlins",
+      "Victor Turner",
+      "Marc Augé"
+    ],
+    "notesParChoix": {
+      "Marshall Sahlins": "También antropólogo estadounidense, pero la descripción densa no es suya.",
+      "Victor Turner": "Antropólogo británico: la descripción densa no es suya.",
+      "Marc Augé": "Antropólogo francés: la descripción densa no es suya."
+    },
+    "explication": "Clifford Geertz (1926-2006) toma la noción de descripción densa del filósofo Gilbert Ryle; su ensayo sobre las peleas de gallos, «Deep Play», figura en «The Interpretation of Cultures» (1973). Sus primeros trabajos de campo, desde 1952, fueron en Java y Bali.\n\nFuente: https://fr.wikipedia.org/wiki/Clifford_Geertz",
+    "astuce": "Augé tiene sus no lugares y Turner su liminalidad; las peleas de gallos de Bali son de Geertz."
+  },
+  {
+    "id": "a808f939-1e2b-4235-9918-8c32ddc8155d",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense, fundador del «materialismo cultural», explica en «Cows, Pigs, Wars, and Witches» el carácter sagrado de la vaca en India por su valor económico?",
+    "reponse": "Marvin Harris",
+    "choix": [
+      "Marvin Harris",
+      "Julian Steward",
+      "Leslie White",
+      "Eric Wolf"
+    ],
+    "notesParChoix": {
+      "Julian Steward": "Antropólogo estadounidense conocido por desarrollar la ecología cultural, otro enfoque de la relación entre cultura y medio.",
+      "Leslie White": "Antropólogo estadounidense, figura del neoevolucionismo y de la evolución cultural.",
+      "Eric Wolf": "Antropólogo conocido por sus estudios del campesinado latinoamericano y su perspectiva marxista."
+    },
+    "explication": "Según Marvin Harris, la prohibición de comer vacuno en India responde ante todo a una lógica económica y ecológica: un bovino vivo (tiro, leche, estiércol) vale más que muerto.\n\nFuente: https://en.wikipedia.org/wiki/Marvin_Harris",
+    "astuce": "Steward, la ecología cultural; White, la energía; la vaca sagrada pero rentable, Marvin Harris."
+  },
+  {
+    "id": "b3241162-ddcd-41d8-a3fd-c7124d991793",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense, discípulo de Ruth Benedict, acuñó el polémico concepto de «cultura de la pobreza» a partir de sus estudios de familias pobres de Tepoztlán y Ciudad de México?",
+    "reponse": "Oscar Lewis",
+    "choix": [
+      "Oscar Lewis",
+      "Robert Redfield",
+      "William Foote Whyte",
+      "Michael Harrington"
+    ],
+    "notesParChoix": {
+      "Robert Redfield": "Antropólogo de Chicago, el primero en estudiar Tepoztlán (desde 1926); se le debe la noción de «sociedad folk».",
+      "William Foote Whyte": "Sociólogo estadounidense, autor de Street Corner Society (1943), sobre un barrio italiano de Boston.",
+      "Michael Harrington": "Ensayista socialista estadounidense: popularizó la expresión en The Other America (1962), sin haberla acuñado."
+    },
+    "explication": "Oscar Lewis había retomado el estudio de Tepoztlán (1951) para cuestionar la imagen armoniosa que había dado Robert Redfield; luego desarrolló la noción de «cultura de la pobreza» en Five Families (1959) y The Children of Sanchez (1961).\n\nFuente: https://www.universalis.fr/encyclopedie/oscar-lewis/",
+    "astuce": "Harrington retomó la «cultura de la pobreza» en 1962; el término es del antropólogo Oscar Lewis."
+  },
+  {
+    "id": "bbc55383-a2c1-4d6f-9bf8-7b22ef3f9119",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo británico es autor de «La rama dorada», vasta síntesis comparativa sobre la magia, la religión y los mitos, publicada a partir de 1890?",
+    "reponse": "James Frazer",
+    "choix": [
+      "James Frazer",
+      "Edward Tylor",
+      "Lewis Henry Morgan",
+      "Bronisław Malinowski"
+    ],
+    "notesParChoix": {
+      "Edward Tylor": "Antropólogo británico anterior, pero «La rama dorada» no es suya.",
+      "Lewis Henry Morgan": "Antropólogo estadounidense, no británico: «La rama dorada» no es suya.",
+      "Bronisław Malinowski": "Antropólogo una generación más joven: «La rama dorada» no es suya."
+    },
+    "explication": "Escocés, James George Frazer (1854-1941) publicó la primera edición de «La rama dorada» (The Golden Bough) en 1890; la tercera tiene doce volúmenes (1911-1915). Reúne en ella datos sacados de sus lecturas o enviados por corresponsales: diplomáticos, misioneros, administradores coloniales.\n\nFuente: https://fr.wikipedia.org/wiki/James_George_Frazer",
+    "astuce": "Frazer, antropólogo de sillón: ¿conocer a esos pueblos? «¡Dios me libre!», habría dicho."
+  },
+  {
+    "id": "92c9c638-a6a7-4287-92ff-606f278df1b7",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo británico, inspirado en la sociología de Durkheim, fundó el funcionalismo estructural, que analiza las instituciones según su función para mantener la estructura social?",
+    "reponse": "Alfred Radcliffe-Brown",
+    "choix": [
+      "Alfred Radcliffe-Brown",
+      "Bronisław Malinowski",
+      "Edward Evans-Pritchard",
+      "Meyer Fortes"
+    ],
+    "notesParChoix": {
+      "Bronisław Malinowski": "Fundador de un funcionalismo centrado en las necesidades individuales, más cercano a la psicología que a la estructura social de Durkheim.",
+      "Edward Evans-Pritchard": "Formado con Seligman y Malinowski, aplicó después a los nuer las ideas de Radcliffe-Brown, sin fundar el estructural-funcionalismo.",
+      "Meyer Fortes": "Antropólogo del parentesco africano, prolongó el estructural-funcionalismo sin ser su iniciador."
+    },
+    "explication": "Tras una investigación en las islas Andamán desde 1906, Alfred Radcliffe-Brown (1881-1955) toma de Durkheim su noción de función: la contribución de una institución al mantenimiento de la estructura social, frente al funcionalismo de Malinowski, más orientado a la psicología.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_Reginald_Radcliffe-Brown",
+    "astuce": null
+  }
+]

@@ -1,0 +1,845 @@
+[
+  {
+    "id": "11e85084-c45e-4312-930c-2af03a02a50e",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta francés es el autor del libro «Caligramas» (1918), en el que algunos poemas están dispuestos dibujando la forma de su tema?",
+    "reponse": "Guillaume Apollinaire",
+    "choix": [
+      "Guillaume Apollinaire",
+      "André Breton",
+      "Paul Éluard",
+      "Louis Aragon"
+    ],
+    "notesParChoix": {
+      "André Breton": "Fundador del surrealismo, movimiento posterior influido por Apollinaire.",
+      "Paul Éluard": "Poeta surrealista y luego resistente, no es el autor de «Caligramas».",
+      "Louis Aragon": "Poeta y novelista surrealista y después comunista, sin relación con este libro."
+    },
+    "explication": "El libro, subtitulado «Poemas de la paz y de la guerra 1913-1916», popularizó el caligrama, palabra inventada por Apollinaire, igual que «surrealismo», que Breton retomaría después.\n\nFuente: https://fr.wikipedia.org/wiki/Guillaume_Apollinaire",
+    "astuce": null
+  },
+  {
+    "id": "7654b6b3-ba3f-4b9c-8dc7-15fb4483fe0c",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta francés, implicado en la Resistencia, escribió el célebre poema «Libertad», difundido clandestinamente y lanzado en paracaídas sobre la Francia ocupada?",
+    "reponse": "Paul Éluard",
+    "choix": [
+      "Paul Éluard",
+      "Louis Aragon",
+      "René Char",
+      "Robert Desnos"
+    ],
+    "notesParChoix": {
+      "Louis Aragon": "También poeta de la Resistencia, autor de «La rosa y la reseda».",
+      "René Char": "Poeta y jefe de maquis, autor de «Hojas de Hipnos», sacadas de sus cuadernos de resistente.",
+      "Robert Desnos": "Poeta resistente, deportado, muerto de tifus en Theresienstadt en junio de 1945."
+    },
+    "explication": "El poema, publicado en 1942 en el libro clandestino «Poesía y verdad 1942», fue difundido masivamente por la Royal Air Force.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_%C3%89luard",
+    "astuce": "Éluard iba a acabar su poema con el nombre de Nusch, su amada; al final eligió «Libertad»."
+  },
+  {
+    "id": "0be15371-1f3d-4d56-a93c-2d2c00284e66",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta francés, resistente con el nombre de «capitán Alexandre», es el autor del libro «Hojas de Hipnos», publicado en 1946?",
+    "reponse": "René Char",
+    "choix": [
+      "René Char",
+      "Paul Éluard",
+      "Louis Aragon",
+      "Robert Desnos"
+    ],
+    "notesParChoix": {
+      "Paul Éluard": "Poeta resistente, autor del poema «Libertad», pero no de «Hojas de Hipnos».",
+      "Louis Aragon": "Poeta y novelista resistente, autor de «Aurélien», una obra distinta.",
+      "Robert Desnos": "Poeta surrealista resistente, muerto en la deportación en 1945, no es el autor de este libro."
+    },
+    "explication": "Char anota en él fragmentos escritos mientras mandaba un maquis en la región de Céreste. Publicados en 1946, se recogen en 1948 en el libro «Furor y misterio».\n\nFuente: https://fr.wikipedia.org/wiki/Feuillets_d'Hypnos",
+    "astuce": "En francés, CHAR es un carro de combate: nombre blindado para el capitán del maquis."
+  },
+  {
+    "id": "8737c4f8-01a3-4a57-a52a-f5e8692ed5f4",
+    "statut": "traduite",
+    "enonce": "¿A qué poeta de la antigua Grecia se atribuyen tradicionalmente «La Ilíada» y «La Odisea»?",
+    "reponse": "Homero",
+    "choix": [
+      "Homero",
+      "Hesíodo",
+      "Sófocles",
+      "Eurípides"
+    ],
+    "notesParChoix": {
+      "Hesíodo": "Poeta griego de finales del siglo VIII o principios del VII a. C., autor de la Teogonía y Los trabajos y los días.",
+      "Sófocles": "Dramaturgo ateniense del siglo V a. C.: tragedias, no epopeyas.",
+      "Eurípides": "Uno de los tres grandes trágicos de la Atenas clásica, con Esquilo y Sófocles."
+    },
+    "explication": "La existencia histórica de Homero sigue debatiéndose; hay quien piensa que estas epopeyas, transmitidas oralmente durante siglos, son obra de varios autores sucesivos y no de una sola persona.\n\nFuente: https://fr.wikipedia.org/wiki/Hom%C3%A8re",
+    "astuce": "Una risa HOMÉRICA es la de los dioses de la Ilíada ante el cojear de Hefesto."
+  },
+  {
+    "id": "9098f53b-3944-448f-8f86-e765b40c1d3f",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta latino es el autor de la Eneida, epopeya fundacional que narra los orígenes míticos de Roma?",
+    "reponse": "Virgilio",
+    "choix": [
+      "Virgilio",
+      "Ovidio",
+      "Horacio",
+      "Lucrecio"
+    ],
+    "notesParChoix": {
+      "Ovidio": "Poeta de las Metamorfosis y El arte de amar, muerto en el exilio en Tomis.",
+      "Horacio": "Amigo íntimo de Virgilio, a quien llamaba «la mitad de mi alma».",
+      "Lucrecio": "Autor de De rerum natura, un poema filosófico, no una epopeya sobre Roma."
+    },
+    "explication": "Se dice que Virgilio pidió en su lecho de muerte que se destruyera el manuscrito inacabado, un deseo que Augusto ignoró.\n\nFuente: https://fr.wikipedia.org/wiki/Virgile",
+    "astuce": "Dante toma a Virgilio como guía en el Infierno: su Eneas había bajado allí, en el libro VI."
+  },
+  {
+    "id": "4edbcec6-7b31-447d-8415-fcd0cd730929",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta latino es el autor de las «Metamorfosis», vasto poema mitológico en quince libros que narra transformaciones?",
+    "reponse": "Ovidio",
+    "choix": [
+      "Ovidio",
+      "Virgilio",
+      "Horacio",
+      "Lucano"
+    ],
+    "notesParChoix": {
+      "Virgilio": "Poeta latino autor de la Eneida, una epopeya distinta de las Metamorfosis.",
+      "Horacio": "Poeta latino autor de las Odas y del Arte poética, no de relatos mitológicos narrativos.",
+      "Lucano": "Poeta latino autor de «La Farsalia», epopeya histórica sobre la guerra civil romana."
+    },
+    "explication": "Compuesto a principios del siglo I, este poema de casi doce mil versos enlaza varios cientos de relatos mitológicos, desde el Caos originario hasta la apoteosis de César.\n\nFuente: https://fr.wikipedia.org/wiki/Métamorphoses_(Ovide)",
+    "astuce": "Virgilio cuenta a Eneas; Ovidio, los cuerpos que cambian: Dafne en laurel, Narciso en flor."
+  },
+  {
+    "id": "ac9c1e82-8179-4db9-8a1d-517e67878d67",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta de Santa Lucía, premio Nobel de Literatura 1992, es el autor de «Omeros» (1990), vasta epopeya caribeña en 64 capítulos?",
+    "reponse": "Derek Walcott",
+    "choix": [
+      "Derek Walcott",
+      "V. S. Naipaul",
+      "Kamau Brathwaite",
+      "Aimé Césaire"
+    ],
+    "notesParChoix": {
+      "V. S. Naipaul": "Escritor de Trinidad, Nobel en 2001, pero novelista más que poeta épico.",
+      "Kamau Brathwaite": "Reconocido poeta de Barbados, nunca ganó el Nobel de Literatura.",
+      "Aimé Césaire": "Poeta martiniqués fundador de la Negritud, nunca ganó el Nobel de Literatura."
+    },
+    "explication": "Este largo poema épico traslada las figuras homéricas al universo antillano contemporáneo.\n\nFuente: https://fr.wikipedia.org/wiki/Derek_Walcott",
+    "astuce": "Santa Lucía tiene dos Nobel nacidos un 23 de enero: el economista Arthur Lewis y Walcott."
+  },
+  {
+    "id": "2ddcb40b-6a12-4058-b514-c1ab5ee54534",
+    "statut": "traduite",
+    "enonce": "¿Qué poeta, premio Nobel de Literatura en 1971, es célebre por sus poemas de amor y su compromiso político?",
+    "reponse": "Pablo Neruda",
+    "choix": [
+      "Pablo Neruda",
+      "Octavio Paz",
+      "Gabriela Mistral",
+      "César Vallejo"
+    ],
+    "notesParChoix": {
+      "Octavio Paz": "Poeta mexicano, Nobel de Literatura en 1990, diecinueve años después de Neruda.",
+      "Gabriela Mistral": "También poeta chilena, pero Nobel ya en 1945: la primera persona de Latinoamérica en ganarlo.",
+      "César Vallejo": "Poeta peruano, muerto en 1938, nunca ganó el Nobel."
+    },
+    "explication": "El chileno es en particular el autor de los «Veinte poemas de amor y una canción desesperada» (1924); elegido senador en 1945, ese mismo año ingresa en el Partido Comunista.\n\nFuente: https://fr.wikipedia.org/wiki/Pablo_Neruda",
+    "astuce": null
+  },
+  {
+    "id": "2d03ab98-c54c-416f-ba1c-323713ef0cd0",
+    "statut": "traduite",
+    "enonce": "¿Qué premio literario francés, creado en 1904 por colaboradoras de la revista La Vie heureuse, lo otorga cada año un jurado exclusivamente femenino?",
+    "reponse": "El premio Femina",
+    "choix": [
+      "El premio Femina",
+      "El premio Goncourt",
+      "El premio Renaudot",
+      "El premio Médicis"
+    ],
+    "notesParChoix": {
+      "El premio Goncourt": "Premio literario creado en 1903, otorgado por la Academia Goncourt, con jurado mixto.",
+      "El premio Renaudot": "Creado en 1926 por diez periodistas y críticos que esperaban el fallo del Goncourt; su jurado es mixto.",
+      "El premio Médicis": "Premio creado en 1958, con un jurado mixto de escritores y críticos."
+    },
+    "explication": "Creado como reacción al Goncourt, considerado misógino (su jurado de diez hombres ignoraba a las novelistas), el premio Femina lo otorga hoy un jurado de doce mujeres de letras; eran veintidós en su fundación.\n\nFuente: https://fr.wikipedia.org/wiki/Prix_Femina",
+    "astuce": "Femina es «mujer» en latín: el premio lleva en el nombre su jurado, solo femenino."
+  },
+  {
+    "id": "0db8e39f-8be1-4850-a330-2b9bac2262d1",
+    "statut": "traduite",
+    "enonce": "¿Qué novela autobiográfica de Marguerite Duras, sobre su adolescencia en Indochina, recibió el premio Goncourt en 1984?",
+    "reponse": "El amante",
+    "choix": [
+      "El amante",
+      "Hiroshima mon amour",
+      "Un dique contra el Pacífico",
+      "Moderato cantabile"
+    ],
+    "notesParChoix": {
+      "Hiroshima mon amour": "Guion de cine de Duras (1959), no una novela premiada.",
+      "Un dique contra el Pacífico": "Novela anterior de Duras (1950), que también evoca Indochina, sin premio.",
+      "Moderato cantabile": "Novela de Duras de 1958, que no transcurre en Indochina."
+    },
+    "explication": "La novela cuenta la relación de una joven de quince años con su amante chino, en Indochina. «El amante» recibió el premio Goncourt en 1984 (Duras lo había perdido en 1950 con «Un dique contra el Pacífico») y fue un enorme éxito internacional.\n\nFuente: https://fr.wikipedia.org/wiki/Marguerite_Duras",
+    "astuce": "Un transbordador en el Mekong, un sombrero de hombre, una limusina negra: es El amante."
+  },
+  {
+    "id": "5497e73f-6b8e-447c-b470-131ed311e058",
+    "statut": "traduite",
+    "enonce": "¿Qué novela corta de Colette, publicada en 1944, cuenta cómo una adolescente parisina aprende de su abuela y su tía abuela los usos del «demi-monde»?",
+    "reponse": "Gigi",
+    "choix": [
+      "Gigi",
+      "Chéri",
+      "La vagabunda",
+      "El trigo verde"
+    ],
+    "notesParChoix": {
+      "Chéri": "Novela de Colette de 1920, sobre la relación entre una cortesana madura y un joven.",
+      "La vagabunda": "Novela de Colette de 1910, inspirada en su propia carrera en el music-hall.",
+      "El trigo verde": "Novela de Colette de 1923, sobre el despertar amoroso de dos adolescentes."
+    },
+    "explication": "La heroína, Gilberte, llamada Gigi, acaba rechazando el papel de querida para casarse con su rico pretendiente.\n\nFuente: https://fr.wikipedia.org/wiki/Gigi_(nouvelle)",
+    "astuce": null
+  },
+  {
+    "id": "9cc3203d-7421-4ec0-bf37-0f3707e966d9",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Andreï Makine, escritor ruso nacionalizado francés, obtiene en 1995 a la vez el premio Goncourt y el premio Médicis?",
+    "reponse": "El testamento francés",
+    "choix": [
+      "El testamento francés",
+      "La roca de Tanios",
+      "Las benévolas",
+      "El crimen de Olga Arbélina"
+    ],
+    "notesParChoix": {
+      "La roca de Tanios": "Novela de Amin Maalouf, premio Goncourt 1993.",
+      "Las benévolas": "Novela de Jonathan Littell, Goncourt y gran premio de novela de la Academia Francesa en 2006.",
+      "El crimen de Olga Arbélina": "Novela de Andreï Makine, pero publicada en 1998, tres años después de El testamento francés."
+    },
+    "explication": "La novela recibe además el Goncourt de los estudiantes, y este éxito le vale a Makine la nacionalidad francesa al año siguiente, tras varias negativas desde 1991.\n\nFuente: https://fr.wikipedia.org/wiki/Andreï_Makine",
+    "astuce": "El ruso nacionalizado FRANCÉS firmó «El testamento FRANCÉS»."
+  },
+  {
+    "id": "42413f50-3df1-4542-bf8a-24d1a6754294",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Italo Calvino, publicada en 1957, cuenta la historia de un joven noble del siglo XVIII que sube a un árbol a los doce años y no vuelve a bajar jamás?",
+    "reponse": "El barón rampante",
+    "choix": [
+      "El barón rampante",
+      "El vizconde demediado",
+      "El caballero inexistente",
+      "Si una noche de invierno un viajero"
+    ],
+    "notesParChoix": {
+      "El vizconde demediado": "Primera entrega de la misma trilogía de Calvino, publicada en 1952.",
+      "El caballero inexistente": "Tercera entrega de la trilogía, publicada en 1959.",
+      "Si una noche de invierno un viajero": "Novela tardía y experimental de Calvino, publicada en 1979."
+    },
+    "explication": "Segunda entrega de la trilogía «Nuestros antepasados», la novela usa la fábula para interrogar la libertad individual.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Baron_perché",
+    "astuce": null
+  },
+  {
+    "id": "8cf5059f-267c-4af3-8726-7bf279868e06",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Borís Pasternak, publicada en Italia en 1957 por no poder salir en la URSS, contribuyó a valerle el Nobel que tuvo que rechazar por la presión soviética?",
+    "reponse": "El doctor Zhivago",
+    "choix": [
+      "El doctor Zhivago",
+      "Mi hermana la vida",
+      "Salvoconducto",
+      "La infancia de Luvers"
+    ],
+    "notesParChoix": {
+      "Mi hermana la vida": "Libro de poemas de Pasternak publicado en 1922, no una novela.",
+      "Salvoconducto": "Relato autobiográfico de Pasternak publicado en 1931.",
+      "La infancia de Luvers": "Relato de 1922 sobre la mirada de una niña que descubre el mundo, no una novela."
+    },
+    "explication": "La Academia Sueca lo premió en 1958 «por su importante logro, tanto en la poesía lírica contemporánea como en la gran tradición épica rusa»; Pasternak aceptó al principio, pero tuvo que rechazarlo por la presión de las autoridades.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Docteur_Jivago_(roman)",
+    "astuce": "La que el cine hizo célebre de las cuatro: David Lean, 1965, Omar Sharif como Zhivago."
+  },
+  {
+    "id": "7004428f-1d1a-4e84-95a8-577e15c50b54",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Boris Vian, publicada en 1947, cuenta la historia de amor de Colin y Chloé, consumida por una flor que crece en el pulmón de la joven?",
+    "reponse": "La espuma de los días",
+    "choix": [
+      "La espuma de los días",
+      "Vercoquin y el plancton",
+      "La hierba roja",
+      "El otoño en Pekín"
+    ],
+    "notesParChoix": {
+      "Vercoquin y el plancton": "Novela de Boris Vian de 1946: una farsa sobre las fiestas juveniles de 1945.",
+      "La hierba roja": "Novela de Boris Vian publicada en 1950, en torno a una máquina para explorar el pasado.",
+      "El otoño en Pekín": "Novela de Boris Vian publicada en 1947, sin relación con Colin y Chloé."
+    },
+    "explication": "Raymond Queneau calificó esta novela como «la más conmovedora de las novelas de amor contemporáneas».\n\nFuente: https://fr.wikipedia.org/wiki/L'Écume_des_jours",
+    "astuce": "La espuma de los días: a Chloé le crece un nenúfar en el pulmón."
+  },
+  {
+    "id": "0bee5314-3253-4d5b-ab29-b5b43be680f8",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de D. H. Lawrence, publicada en Florencia en 1928, estuvo prohibida íntegra en el Reino Unido hasta un sonado juicio en 1960?",
+    "reponse": "El amante de lady Chatterley",
+    "choix": [
+      "El amante de lady Chatterley",
+      "Hijos y amantes",
+      "Mujeres enamoradas",
+      "La serpiente emplumada"
+    ],
+    "notesParChoix": {
+      "Hijos y amantes": "Novela anterior de Lawrence (1913), autobiográfica, no censurada del mismo modo.",
+      "Mujeres enamoradas": "Novela de Lawrence publicada en 1920, continuación de «El arcoíris».",
+      "La serpiente emplumada": "Novela de Lawrence publicada en 1926, ambientada en México."
+    },
+    "explication": "La novela cuenta la relación de una dama con su guardabosques. La absolución de la editorial Penguin Books en 1960 sentó precedente sobre la libertad de expresión en el Reino Unido.\n\nFuente: https://fr.wikipedia.org/wiki/L'Amant_de_lady_Chatterley",
+    "astuce": null
+  },
+  {
+    "id": "58715b3a-c0b4-46df-8ca8-008732a9b107",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Georges Perec, publicada en 1969, es un lipograma escrito sin usar nunca la letra «e»?",
+    "reponse": "La Disparition",
+    "choix": [
+      "La Disparition",
+      "Las cosas",
+      "La vida instrucciones de uso",
+      "W o el recuerdo de la infancia"
+    ],
+    "notesParChoix": {
+      "Las cosas": "Primera novela de Perec (1965), sin restricción lipogramática.",
+      "La vida instrucciones de uso": "La novela más célebre de Perec (1978), estructurada de otra manera.",
+      "W o el recuerdo de la infancia": "Relato autobiográfico de Perec (1975), no un lipograma."
+    },
+    "explication": "Proeza oulipiana, «La Disparition» no contiene ni una sola «e», la letra más frecuente en francés.\n\nFuente: https://fr.wikipedia.org/wiki/La_Disparition_(roman)",
+    "astuce": "En «La Disparition» (La desaparición) desaparece la «e»: ni una, ni siquiera en el título."
+  },
+  {
+    "id": "59903ab6-9e33-4cab-98ac-475b61c36105",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Harper Lee, publicada en 1960 y premiada con el Pulitzer en 1961, denuncia el racismo en el sur de Estados Unidos a través de la mirada de una niña?",
+    "reponse": "Matar a un ruiseñor",
+    "choix": [
+      "Matar a un ruiseñor",
+      "Ve y pon un centinela",
+      "El ruido y la furia",
+      "¡Absalón, Absalón!"
+    ],
+    "notesParChoix": {
+      "Ve y pon un centinela": "Primer borrador de «Matar a un ruiseñor», escrito en los años 1950 pero publicado en 2015.",
+      "El ruido y la furia": "Novela de William Faulkner publicada en 1929, un universo sureño distinto.",
+      "¡Absalón, Absalón!": "Novela de William Faulkner publicada en 1936, no de Harper Lee."
+    },
+    "explication": "Inspirada en la infancia de la autora en Alabama, la novela se volvió un clásico escolar en Estados Unidos. El título viene de una frase de Atticus: «Matar a un ruiseñor es pecado», un pájaro que solo canta, inocente como Tom Robinson.\n\nFuente: https://fr.wikipedia.org/wiki/Ne_tirez_pas_sur_l'oiseau_moqueur",
+    "astuce": "Lee solo tuvo una novela antes de 2015; «Centinela» es la tardía y las otras dos son de Faulkner."
+  },
+  {
+    "id": "98506ad6-858e-4e63-b9ca-89477a5cef8c",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Kazuo Ishiguro, publicada en 1989 y premiada con el Booker, adopta la mirada de un mayordomo inglés que reevalúa su vida de servicio?",
+    "reponse": "Los restos del día",
+    "choix": [
+      "Los restos del día",
+      "Un artista del mundo flotante",
+      "Nunca me abandones",
+      "Klara y el Sol"
+    ],
+    "notesParChoix": {
+      "Un artista del mundo flotante": "Novela anterior de Ishiguro (1986), ambientada en el Japón de la posguerra.",
+      "Nunca me abandones": "Novela de Ishiguro publicada en 2005, de ciencia ficción.",
+      "Klara y el Sol": "Novela tardía de Ishiguro publicada en 2021."
+    },
+    "explication": "Título original: «The Remains of the Day». James Ivory la lleva al cine en 1993, con Anthony Hopkins como el mayordomo Stevens.\n\nFuente: https://fr.wikipedia.org/wiki/Kazuo_Ishiguro",
+    "astuce": "Al atardecer de su vida, el mayordomo hace balance de lo que queda: LOS RESTOS del DÍA."
+  },
+  {
+    "id": "e0b291ef-b3f9-4f7c-bf72-9b4a4cf76162",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Madame de La Fayette, publicada anónimamente en 1678, suele considerarse la primera novela psicológica francesa?",
+    "reponse": "La princesa de Clèves",
+    "choix": [
+      "La princesa de Clèves",
+      "La princesa de Montpensier",
+      "Zaïde",
+      "Clélie"
+    ],
+    "notesParChoix": {
+      "La princesa de Montpensier": "Relato anterior de Madame de La Fayette (1662), más corto.",
+      "Zaïde": "Novela anterior de Madame de La Fayette (1670), de ambiente español.",
+      "Clélie": "Larga novela preciosista de Madeleine de Scudéry, no de Madame de La Fayette."
+    },
+    "explication": "En la corte de Enrique II, la heroína, casada sin amor con el príncipe de Clèves, confiesa a su marido su pasión por el duque de Nemours; ya viuda, se niega sin embargo a casarse con él.\n\nFuente: https://fr.wikipedia.org/wiki/La_Princesse_de_Clèves",
+    "astuce": "Madame de La Fayette escribió las dos princesas: Montpensier es el relato, Clèves la novela."
+  },
+  {
+    "id": "dc82888a-7331-4fc1-83d5-fc078c946f59",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Marguerite Duras, publicada en 1964, sigue a una joven que ve en un baile cómo otra mujer le quita a su prometido?",
+    "reponse": "El arrebato de Lol V. Stein",
+    "choix": [
+      "El arrebato de Lol V. Stein",
+      "El amante",
+      "Moderato cantabile",
+      "Un dique contra el Pacífico"
+    ],
+    "notesParChoix": {
+      "El amante": "También novela de Duras, más tardía, en la que Lol V. Stein no aparece.",
+      "Moderato cantabile": "Novela de Duras unos años anterior, sin Lol V. Stein.",
+      "Un dique contra el Pacífico": "Novela de Duras muy anterior, sin Lol V. Stein."
+    },
+    "explication": "La heroína se llama Lola Valérie Stein, o Lol V. Stein; su historia la cuenta Jacques Hold, un hombre enamorado de ella que la reconstruye y en parte la inventa.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Ravissement_de_Lol_V._Stein",
+    "astuce": "El ARREBATO de Lol V. Stein: en el baile, otra le ARREBATA a su prometido."
+  },
+  {
+    "id": "1fc5f15d-9f54-4af6-b497-135fe3c39557",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Marguerite Yourcenar, publicada en 1951, da voz a un emperador romano que, en el ocaso de su vida, escribe al joven Marco Aurelio?",
+    "reponse": "Memorias de Adriano",
+    "choix": [
+      "Memorias de Adriano",
+      "Opus nigrum",
+      "Alexis o el tratado del inútil combate",
+      "El tiro de gracia"
+    ],
+    "notesParChoix": {
+      "Opus nigrum": "Novela de Yourcenar publicada en 1968, ambientada en el Renacimiento, sin relación con Adriano.",
+      "Alexis o el tratado del inútil combate": "Primera novela de Yourcenar, publicada en 1929, de forma epistolar.",
+      "El tiro de gracia": "Novela de Yourcenar publicada en 1939, ambientada en la guerra civil en los países bálticos."
+    },
+    "explication": "Esta obra total, fruto de largos años de gestación (Yourcenar rescató in extremis un borrador entre viejos papeles que estaba quemando), consolida su fama mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Marguerite_Yourcenar",
+    "astuce": "Marco Aurelio escribe sus Meditaciones; de Adriano son las Memorias que escribe Yourcenar."
+  },
+  {
+    "id": "776fa473-d7fd-4423-a330-304c682eb73b",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Michel Butor, publicada en 1957 y premiada con el Renaudot, está escrita casi por completo en segunda persona de cortesía («vous», usted)?",
+    "reponse": "La modificación",
+    "choix": [
+      "La modificación",
+      "La celosía",
+      "Tropismos",
+      "El mar de las Sirtes"
+    ],
+    "notesParChoix": {
+      "La celosía": "Novela de Robbe-Grillet (1957), narrada sin ningún pronombre personal identificable, no en segunda persona.",
+      "Tropismos": "Libro de Nathalie Sarraute (1939), no escrito en segunda persona.",
+      "El mar de las Sirtes": "Novela de Julien Gracq (1951), un relato clásico en primera persona."
+    },
+    "explication": "Esta insólita elección narrativa instala a quien lee en la conciencia del protagonista, un viajero en un tren hacia Roma.\n\nFuente: https://fr.wikipedia.org/wiki/La_Modification",
+    "astuce": "Usted cambia de opinión entre París y Roma: eso es toda La MODIFICACIÓN."
+  },
+  {
+    "id": "352127d0-90a2-4bb6-a203-c8ff3a279b61",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Michel Tournier, publicada en 1967, reescribe el mito de Robinson Crusoe invirtiendo la relación entre el náufrago y el indígena que salvó?",
+    "reponse": "Viernes o los limbos del Pacífico",
+    "choix": [
+      "Viernes o los limbos del Pacífico",
+      "El rey de los alisos",
+      "La gota de oro",
+      "Los meteoros"
+    ],
+    "notesParChoix": {
+      "El rey de los alisos": "Novela de Tournier publicada en 1970, premio Goncourt, de otro tema.",
+      "La gota de oro": "Novela de Tournier publicada en 1985, sin relación con el mito de Robinson.",
+      "Los meteoros": "Novela de Tournier publicada en 1975, centrada en unos gemelos, no en una isla desierta."
+    },
+    "explication": "Esta primera gran novela de Tournier le vale el Gran Premio de novela de la Academia Francesa.\n\nFuente: https://fr.wikipedia.org/wiki/Michel_Tournier",
+    "astuce": "«Viernes o la vida salvaje», lectura escolar, es la versión juvenil del mismo libro."
+  },
+  {
+    "id": "874cb7af-e1b9-4afc-8a9a-96d3093694e8",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Mijaíl Bulgákov, escrita bajo Stalin pero publicada solo tras la muerte de su autor, presenta al diablo de visita en Moscú?",
+    "reponse": "El maestro y Margarita",
+    "choix": [
+      "El maestro y Margarita",
+      "Corazón de perro",
+      "La guardia blanca",
+      "Los huevos fatídicos"
+    ],
+    "notesParChoix": {
+      "Corazón de perro": "Novela corta satírica de 1925 en la que un cirujano de Moscú trasplanta órganos humanos a un perro; no hay diablo.",
+      "La guardia blanca": "Primera novela de Bulgákov (1925), sobre la guerra civil rusa.",
+      "Los huevos fatídicos": "Novela corta de ciencia ficción satírica de Bulgákov, publicada en 1925."
+    },
+    "explication": "Escrita por Bulgákov desde 1928 hasta su muerte en 1940, la novela no se publicó, al principio censurada, hasta 1966-1967.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Maître_et_Marguerite",
+    "astuce": "El diablo y una MARGARITA, como en el Fausto de Goethe, del que Bulgákov toma su epígrafe."
+  },
+  {
+    "id": "bf7a2ffb-3a5e-4fc3-96ff-1931ad0e0349",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Salman Rushdie, publicada en 1981 y premiada con el Booker, fue elegida en 2008 «la mejor de la historia del premio» en su cuadragésimo aniversario?",
+    "reponse": "Hijos de la medianoche",
+    "choix": [
+      "Hijos de la medianoche",
+      "Los versos satánicos",
+      "Vergüenza",
+      "El último suspiro del moro"
+    ],
+    "notesParChoix": {
+      "Los versos satánicos": "Novela de Rushdie publicada en 1988, origen de una fetua contra él.",
+      "Vergüenza": "Novela de Rushdie publicada en 1983, ambientada en Pakistán.",
+      "El último suspiro del moro": "Novela de Rushdie publicada en 1995."
+    },
+    "explication": "«Midnight's Children» ganó el Booker al publicarse en 1981, fue elegida «Booker of Bookers» en 1993 por los 25 años del premio y «Best of the Booker» en 2008 por voto del público.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Enfants_de_minuit",
+    "astuce": "Saleem nace al dar la medianoche del 15 de agosto de 1947, cuando India se independiza."
+  },
+  {
+    "id": "75f30aa4-5857-42cb-b05b-cec72c3e45c6",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Thomas Mann, publicada en 1924 y ambientada en un sanatorio suizo, reflexiona sobre el tiempo y la enfermedad?",
+    "reponse": "La montaña mágica",
+    "choix": [
+      "La montaña mágica",
+      "Los Buddenbrook",
+      "La muerte en Venecia",
+      "Doktor Faustus"
+    ],
+    "notesParChoix": {
+      "Los Buddenbrook": "Primera gran novela de Thomas Mann, publicada en 1901.",
+      "La muerte en Venecia": "Novela corta de Thomas Mann publicada en 1912.",
+      "Doktor Faustus": "Novela tardía de Thomas Mann publicada en 1947."
+    },
+    "explication": "El joven Hans Castorp va a pasar tres semanas con su primo en el sanatorio de Davos y no baja hasta siete años después.\n\nFuente: https://fr.wikipedia.org/wiki/La_Montagne_magique",
+    "astuce": "Venecia, a ras de agua: la muerte. Davos, en las alturas: la montaña."
+  },
+  {
+    "id": "a89b1946-9ef1-4b8a-896b-6211f48443d5",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Toni Morrison, publicada en 1987 y premiada con el Pulitzer en 1988, se inspira en la historia real de una esclava fugitiva?",
+    "reponse": "Beloved",
+    "choix": [
+      "Beloved",
+      "Sula",
+      "Ojos azules",
+      "Paraíso"
+    ],
+    "notesParChoix": {
+      "Sula": "Novela anterior de Toni Morrison, publicada en 1973.",
+      "Ojos azules": "Primera novela de Toni Morrison, publicada en 1970.",
+      "Paraíso": "Novela de Toni Morrison de 1998, última de la trilogía que abrió «Beloved»."
+    },
+    "explication": "La novela se inspira en el destino de Margaret Garner, una esclava que mató a su hija en 1856 para librarla de la esclavitud.\n\nFuente: https://fr.wikipedia.org/wiki/Beloved_(roman)",
+    "astuce": "En la tumba de su hija, Sethe solo pudo pagar una palabra grabada: Beloved, la amada."
+  },
+  {
+    "id": "27307ca8-cd30-4048-abb9-a44c44c91326",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Virginia Woolf, publicada en 1928, sigue durante más de tres siglos a un personaje que un día despierta mujer tras haber vivido como hombre?",
+    "reponse": "Orlando",
+    "choix": [
+      "Orlando",
+      "La señora Dalloway",
+      "Las olas",
+      "Al faro"
+    ],
+    "notesParChoix": {
+      "La señora Dalloway": "La señora Dalloway, de 1925, cuenta un solo día en la vida de una mujer de la alta sociedad inglesa.",
+      "Las olas": "Las olas no aparece hasta 1931, tres años después de Orlando.",
+      "Al faro": "Al faro (To the Lighthouse) aparece en 1927, el año anterior a Orlando."
+    },
+    "explication": "El libro está dedicado a la poeta Vita Sackville-West, con quien Virginia Woolf vivió una historia de amor, y tres fotografías suyas ilustran la edición original. Nigel Nicolson, hijo de Vita, vio en él «la carta de amor más larga y encantadora de la literatura».\n\nFuente: https://fr.wikipedia.org/wiki/Orlando_(roman) ; https://www.smith.edu/libraries/libs/rarebook/exhibitions/penandpress/case11a.htm",
+    "astuce": "En el cine, en 1992, Tilda Swinton presta un solo rostro a las dos vidas de Orlando."
+  },
+  {
+    "id": "14514abb-8450-4531-a4f0-e2c9503715ca",
+    "statut": "traduite",
+    "enonce": "¿Qué novela de Vladimir Nabokov, publicada en París en 1955 tras ser rechazada por editores estadounidenses, narra la obsesión de un hombre por una niña?",
+    "reponse": "Lolita",
+    "choix": [
+      "Lolita",
+      "Pálido fuego",
+      "Ada o el ardor",
+      "Desesperación"
+    ],
+    "notesParChoix": {
+      "Pálido fuego": "Novela experimental de Nabokov publicada en 1962, estructurada como un poema anotado.",
+      "Ada o el ardor": "Novela tardía de Nabokov publicada en 1969, de un universo distinto.",
+      "Desesperación": "Novela rusa de Nabokov publicada por entregas en 1934 y en libro en 1936, sin relación con Lolita."
+    },
+    "explication": "Lolita es el apodo que Humbert da a Dolores. Rechazado por varias grandes editoriales estadounidenses, como Viking, Simon & Schuster y Doubleday, el manuscrito salió en Olympia Press, en París, en 1955, antes de publicarse en Estados Unidos en 1958.\n\nFuente: https://fr.wikipedia.org/wiki/Lolita",
+    "astuce": null
+  },
+  {
+    "id": "f68017f5-b806-48da-b36d-f68100a15c86",
+    "statut": "traduite",
+    "enonce": "¿Qué novela del escritor argentino Julio Cortázar, publicada en 1963, puede leerse en dos órdenes de capítulos distintos, uno lineal y otro no?",
+    "reponse": "Rayuela",
+    "choix": [
+      "Rayuela",
+      "Las armas secretas",
+      "62/Modelo para armar",
+      "Libro de Manuel"
+    ],
+    "notesParChoix": {
+      "Las armas secretas": "Libro de cuentos de Cortázar publicado en 1959.",
+      "62/Modelo para armar": "Novela posterior de Cortázar (1968), con otra estructura experimental.",
+      "Libro de Manuel": "Novela de Cortázar publicada en 1973, de carácter político."
+    },
+    "explication": "«Rayuela» tiene 155 capítulos que pueden leerse de forma lineal (1 a 56) o según un tablero de dirección a partir del capítulo 73.\n\nFuente: https://fr.wikipedia.org/wiki/Marelle_(roman)",
+    "astuce": "RAYUELA se lee como se juega: saltando de casilla en casilla, aquí de capítulo en capítulo."
+  },
+  {
+    "id": "6ec47d17-6148-4536-9a2c-88dd99ce325f",
+    "statut": "traduite",
+    "enonce": "¿Qué novela distópica de la escritora canadiense Margaret Atwood, publicada en 1985, retrata una teocracia donde las mujeres fértiles se reducen a la reproducción forzada?",
+    "reponse": "El cuento de la criada",
+    "choix": [
+      "El cuento de la criada",
+      "Alias Grace",
+      "Oryx y Crake",
+      "El asesino ciego"
+    ],
+    "notesParChoix": {
+      "Alias Grace": "Novela histórica de Atwood publicada en 1996, basada en un suceso del siglo XIX.",
+      "Oryx y Crake": "Novela posapocalíptica de Atwood (2003), sin teocracia.",
+      "El asesino ciego": "Novela de Atwood premiada con el Booker en 2000."
+    },
+    "explication": "Publicada primero en Canadá en el otoño de 1985, esta novela se ha convertido en una referencia de la distopía feminista.\n\nFuente: https://fr.wikipedia.org/wiki/La_Servante_écarlate",
+    "astuce": "Las criadas de Gilead visten largas túnicas rojas: la criada de rojo cuenta su historia."
+  },
+  {
+    "id": "e4718164-0381-40a6-8f5b-cbf25684961e",
+    "statut": "traduite",
+    "enonce": "¿Qué novela en verso de Aleksandr Pushkin apareció por capítulos de 1825 a 1832 y después en edición completa en 1833?",
+    "reponse": "Eugenio Oneguin",
+    "choix": [
+      "Eugenio Oneguin",
+      "Borís Godunov",
+      "La dama de picas",
+      "El jinete de bronce"
+    ],
+    "notesParChoix": {
+      "Borís Godunov": "Obra de teatro histórica de Pushkin publicada en 1831, no una novela en verso.",
+      "La dama de picas": "Relato fantástico en prosa de Pushkin publicado en 1834.",
+      "El jinete de bronce": "Poema narrativo escrito en 1833 pero publicado entero en 1837, tras la muerte de Pushkin: no es una novela en verso."
+    },
+    "explication": "Casi toda la novela cabe en 389 estrofas de catorce versos, una forma original llamada desde entonces «estrofa oneguiniana»; Pushkin quemó casi todo un décimo capítulo, demasiado crítico con el poder.\n\nFuente: https://en.wikipedia.org/wiki/Eugene_Onegin",
+    "astuce": "Godunov, teatro; Dama de picas, relato; Jinete de bronce, poema. La novela en verso: Oneguin."
+  },
+  {
+    "id": "7fa6e611-bec5-4100-b248-58d678cb9215",
+    "statut": "traduite",
+    "enonce": "¿Qué novela inacabada de Franz Kafka presenta a un hombre detenido y juzgado por una justicia absurda, sin saber nunca cuál es su delito?",
+    "reponse": "El proceso",
+    "choix": [
+      "El proceso",
+      "El castillo",
+      "América",
+      "Un artista del hambre"
+    ],
+    "notesParChoix": {
+      "El castillo": "Otra novela inacabada de Kafka, publicada en 1926: en ella el agrimensor K. intenta en vano llegar a las autoridades del castillo, sin que le juzguen.",
+      "América": "Primera novela de Kafka, inacabada, publicada por Max Brod en 1927: su protagonista, Karl Rossmann, es un joven exiliado, no un acusado.",
+      "Un artista del hambre": "Relato de Kafka publicado en 1922: ni novela ni juicio."
+    },
+    "explication": "Publicada póstumamente en 1925 por Max Brod, amigo de Kafka, que se negó a destruir sus manuscritos.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Proc%C3%A8s",
+    "astuce": null
+  },
+  {
+    "id": "84a188e5-b975-4a32-8c11-0fb0cf1abb9b",
+    "statut": "traduite",
+    "enonce": "¿Qué novela italiana, publicada póstumamente en 1958, narra el declive de la aristocracia siciliana a través del príncipe Fabrizio Salina?",
+    "reponse": "El Gatopardo",
+    "choix": [
+      "El Gatopardo",
+      "El nombre de la rosa",
+      "Chavales del arroyo",
+      "El desierto de los tártaros"
+    ],
+    "notesParChoix": {
+      "El nombre de la rosa": "Novela de Umberto Eco publicada en 1980, un universo medieval distinto.",
+      "Chavales del arroyo": "Novela de Pier Paolo Pasolini (Ragazzi di vita) de 1955, sobre la juventud pobre de Roma.",
+      "El desierto de los tártaros": "Novela de Dino Buzzati publicada en 1940, de ambiente militar."
+    },
+    "explication": "Giuseppe Tomasi di Lampedusa murió un año después de que dos editoriales rechazaran su manuscrito; Giorgio Bassani logró que Feltrinelli lo publicara en 1958.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Guépard",
+    "astuce": "«Fuimos los Gatopardos, los Leones», dice el príncipe; vendrán «los chacales, las hienas»."
+  },
+  {
+    "id": "ffd92f30-c944-4d3c-be01-30ee4915ee32",
+    "statut": "traduite",
+    "enonce": "¿Qué novela narra la trágica historia de amor de una mujer casada de la aristocracia rusa?",
+    "reponse": "Anna Karénina",
+    "choix": [
+      "Anna Karénina",
+      "Guerra y paz",
+      "Sonata a Kreutzer",
+      "Resurrección"
+    ],
+    "notesParChoix": {
+      "Guerra y paz": "Sigue a varias familias a la vez, sin hacer de una esposa adúltera su heroína.",
+      "Sonata a Kreutzer": "En ella un marido confiesa haber matado a su mujer por celos: el relato es suyo, no el de una enamorada.",
+      "Resurrección": "Su heroína es una antigua criada, no una esposa de la aristocracia."
+    },
+    "explication": "Publicada por entregas de 1875 a 1877, la novela empieza con una frase célebre: «Todas las familias felices se parecen, pero cada familia infeliz lo es a su manera».\n\nFuente: https://fr.wikipedia.org/wiki/Anna_Kar%C3%A9nine",
+    "astuce": null
+  },
+  {
+    "id": "eb1b5a6f-f37c-4d67-a184-4b607f19683a",
+    "statut": "traduite",
+    "enonce": "¿Qué novela narra las aventuras de un hidalgo convertido en caballero andante, acompañado de su escudero Sancho Panza?",
+    "reponse": "Don Quijote",
+    "choix": [
+      "Don Quijote",
+      "El Cid",
+      "La Celestina",
+      "Lazarillo de Tormes"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada en dos partes (1605 y 1615), Don Quijote se considera una de las primeras novelas modernas.\n\nFuente: https://fr.wikipedia.org/wiki/Don_Quichotte_de_la_Manche",
+    "astuce": "Un quijote es la pieza de la armadura que cubre el muslo: un nombre de caballero de hojalata."
+  },
+  {
+    "id": "63b7ebcd-3e64-499b-843b-84006f2a5cff",
+    "statut": "traduite",
+    "enonce": "¿Qué novela narra las tribulaciones sentimentales de Elizabeth Bennet y el señor Darcy en la Inglaterra de principios del siglo XIX?",
+    "reponse": "Orgullo y prejuicio",
+    "choix": [
+      "Orgullo y prejuicio",
+      "Sentido y sensibilidad",
+      "Emma",
+      "Persuasión"
+    ],
+    "notesParChoix": {
+      "Sentido y sensibilidad": "Primera novela publicada de Jane Austen (1811), centrada en las hermanas Elinor y Marianne Dashwood.",
+      "Emma": "Novela de Austen aparecida a finales de 1815, cuya heroína se dedica a casar a la gente soltera de su entorno.",
+      "Persuasión": "Última novela de Austen, publicada tras su muerte, a finales de 1817: en ella Anne Elliot se reencuentra con el capitán Wentworth."
+    },
+    "explication": "Publicada en 1813, esta novela de Jane Austen empieza con una frase célebre según la cual un hombre soltero con una buena fortuna necesariamente busca esposa.\n\nFuente: https://fr.wikipedia.org/wiki/Orgueil_et_Pr%C3%A9jug%C3%A9s",
+    "astuce": "El ORGULLO de Darcy y el PREJUICIO de Elizabeth: el título nombra los dos defectos de la pareja."
+  },
+  {
+    "id": "19e48de6-2ccc-465d-87f9-3868ab978ad1",
+    "statut": "traduite",
+    "enonce": "¿Qué novela satírica latina, atribuida tradicionalmente a Petronio, cortesano de Nerón, contiene el célebre episodio del «Banquete de Trimalción»?",
+    "reponse": "El Satiricón",
+    "choix": [
+      "El Satiricón",
+      "El asno de oro",
+      "Las metamorfosis de Ovidio",
+      "La Farsalia"
+    ],
+    "notesParChoix": {
+      "El asno de oro": "Otro nombre de las Metamorfosis de Apuleyo, una novela latina distinta y posterior.",
+      "Las metamorfosis de Ovidio": "Poema mitológico latino, no una novela satírica en prosa.",
+      "La Farsalia": "Epopeya histórica latina de Lucano sobre la guerra civil romana."
+    },
+    "explication": "El episodio del banquete ocupa una parte importante del texto conservado, sátira de los nuevos ricos de la Roma imperial. Petronio era el «árbitro de la elegancia» de la corte de Nerón.\n\nFuente: https://fr.wikipedia.org/wiki/Satyricon",
+    "astuce": "El asno de oro es de Apuleyo, la Farsalia de Lucano, las Metamorfosis de Ovidio: queda el Satiricón."
+  },
+  {
+    "id": "8956bdc4-b09d-4178-8f29-576f25211360",
+    "statut": "traduite",
+    "enonce": "¿Qué novela sigue la trayectoria del expresidiario Jean Valjean, perseguido por el inspector Javert?",
+    "reponse": "Los miserables",
+    "choix": [
+      "Los miserables",
+      "Nuestra Señora de París",
+      "Los trabajadores del mar",
+      "El hombre que ríe"
+    ],
+    "notesParChoix": {
+      "Nuestra Señora de París": "Novela de Hugo publicada en 1831, en torno a Quasimodo y Esmeralda.",
+      "Los trabajadores del mar": "Novela de Hugo publicada en 1866, escrita en el exilio en Guernsey.",
+      "El hombre que ríe": "Novela de Hugo publicada en 1869, cuyo protagonista, Gwynplaine, lleva una risa mutilada."
+    },
+    "explication": "Publicada en 1862, esta novela río de Victor Hugo traza un vasto retrato social de la Francia del siglo XIX.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Mis%C3%A9rables",
+    "astuce": "Un pan robado y diecinueve años de presidio: Jean Valjean es uno de LOS MISERABLES."
+  },
+  {
+    "id": "402a429c-6876-4cc2-9fad-45137253c57b",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista alemán, premio Nobel de Literatura 1999, es el autor de «El tambor de hojalata», de 1959, protagonizada por Oskar, que se niega a crecer?",
+    "reponse": "Günter Grass",
+    "choix": [
+      "Günter Grass",
+      "Heinrich Böll",
+      "Martin Walser",
+      "Siegfried Lenz"
+    ],
+    "notesParChoix": {
+      "Heinrich Böll": "Novelista alemán, Nobel de Literatura en 1972, con una obra distinta.",
+      "Martin Walser": "Novelista alemán contemporáneo de Grass, sin Nobel.",
+      "Siegfried Lenz": "Novelista alemán, autor de «Lección de alemán» (1968), sin Nobel."
+    },
+    "explication": "«Die Blechtrommel» hizo famoso a Günter Grass ya en 1959; recibió el Nobel cuarenta años después, en 1999.\n\nFuente: https://fr.wikipedia.org/wiki/Günter_Grass",
+    "astuce": "GRASS es hierba en inglés: la hierba crece, Oskar no."
+  },
+  {
+    "id": "b80e9afc-e0db-4bd3-b41c-c9270e546b30",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista estadounidense es el autor de «El gran Gatsby», retrato de los excesos de los felices años veinte?",
+    "reponse": "Francis Scott Fitzgerald",
+    "choix": [
+      "Francis Scott Fitzgerald",
+      "Ernest Hemingway",
+      "William Faulkner",
+      "John Dos Passos"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada en 1925, esta novela se ha convertido en uno de los símbolos literarios de la era del jazz estadounidense.\n\nFuente: https://fr.wikipedia.org/wiki/Francis_Scott_Fitzgerald",
+    "astuce": "Dos FITZGERALD para el jazz: Ella lo canta, Scott cuenta su era con Gatsby."
+  },
+  {
+    "id": "a6859de9-bc2f-4ff9-aae9-122af82bba1a",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista estadounidense, premio Nobel 1954, es el autor de «El viejo y el mar» y «Por quién doblan las campanas»?",
+    "reponse": "Ernest Hemingway",
+    "choix": [
+      "Ernest Hemingway",
+      "William Faulkner",
+      "John Steinbeck",
+      "F. Scott Fitzgerald"
+    ],
+    "notesParChoix": {
+      "William Faulkner": "Novelista estadounidense, Nobel de Literatura en 1949, autor de «El ruido y la furia».",
+      "John Steinbeck": "Novelista estadounidense, Nobel de Literatura en 1962, autor de «Las uvas de la ira».",
+      "F. Scott Fitzgerald": "Autor de «El gran Gatsby» (1925), a quien Hemingway conoció en París; nunca recibió el Nobel."
+    },
+    "explication": "Su estilo desnudo, llamado «del iceberg» (mostrar solo la superficie y dejar lo esencial implícito), influyó profundamente en la literatura del siglo XX; Hemingway se suicidó en 1961, como su padre antes que él.\n\nFuente: https://fr.wikipedia.org/wiki/Ernest_Hemingway",
+    "astuce": null
+  },
+  {
+    "id": "1df88b6b-69b4-4a4b-a793-8ee0bec15b33",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista estadounidense, premio Nobel de Literatura 1962, es el autor de «De ratones y hombres» y «Las uvas de la ira»?",
+    "reponse": "John Steinbeck",
+    "choix": [
+      "John Steinbeck",
+      "Ernest Hemingway",
+      "William Faulkner",
+      "Sinclair Lewis"
+    ],
+    "notesParChoix": null,
+    "explication": "«Las uvas de la ira» (1939) describe el éxodo hacia California de los agricultores arruinados por el Dust Bowl.\n\nFuente: https://fr.wikipedia.org/wiki/John_Steinbeck",
+    "astuce": null
+  },
+  {
+    "id": "179d91d8-a6be-49cf-8132-cbf81b7260f6",
+    "statut": "traduite",
+    "enonce": "¿Qué novelista australiano se convierte en 1973 en el primer escritor de su país en recibir el premio Nobel de Literatura?",
+    "reponse": "Patrick White",
+    "choix": [
+      "Patrick White",
+      "Thomas Keneally",
+      "Peter Carey",
+      "Colleen McCullough"
+    ],
+    "notesParChoix": {
+      "Thomas Keneally": "Novelista australiano, autor de «El arca de Schindler», nunca ganó el Nobel.",
+      "Peter Carey": "Novelista australiano, dos veces premio Booker, nunca ganó el Nobel.",
+      "Colleen McCullough": "Novelista australiana, autora de «El pájaro espino», nunca ganó el Nobel."
+    },
+    "explication": "La Academia Sueca elogió «un arte narrativo épico y psicológico» que introdujo un nuevo continente en la literatura.\n\nFuente: https://fr.wikipedia.org/wiki/Patrick_White",
+    "astuce": "Destinó el dinero de su Nobel a un premio para plumas poco reconocidas: el premio Patrick White."
+  }
+]

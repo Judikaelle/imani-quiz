@@ -36,11 +36,11 @@ describe("ce qu'on montre sans compte", () => {
     assert.deepEqual(aiguiller("/en/accueil", false), { type: "rediriger", vers: "/en" });
   });
 
-  it("dit à chaque page ses deux versions", () => {
+  it("dit à chaque page ses versions", () => {
     assert.equal(adresseEn("/", "en"), "/en");
     assert.deepEqual(alternatesDe("/a-propos", "en"), {
       canonical: "/en/a-propos",
-      languages: { fr: "/a-propos", en: "/en/a-propos", "x-default": "/a-propos" },
+      languages: { fr: "/a-propos", en: "/en/a-propos", es: "/es/a-propos", "x-default": "/a-propos" },
     });
   });
 
@@ -95,6 +95,11 @@ describe("adresseApresChoix — changer de langue sur une page publique", () => 
     assert.equal(adresseApresChoix("/en/questions/abuja", "fr"), "/questions/abuja");
   });
 
+  it("passe d'une langue préfixée à l'autre", () => {
+    assert.equal(adresseApresChoix("/en/a-propos", "es"), "/es/a-propos");
+    assert.equal(adresseApresChoix("/es", "en"), "/en");
+  });
+
   it("laisse le cookie faire ailleurs", () => {
     for (const chemin of ["/jouer", "/options", "/solo/abc", "/debug"]) assert.equal(adresseApresChoix(chemin, "en"), null, chemin);
   });
@@ -102,15 +107,26 @@ describe("adresseApresChoix — changer de langue sur une page publique", () => 
 
 describe("la première visite d'un navigateur anglophone", () => {
   it("arrive sur la version anglaise d'une page publique", () => {
-    assert.deepEqual(aiguiller("/", false, "public", true), { type: "rediriger", vers: "/en" });
-    assert.deepEqual(aiguiller("/a-propos", false, "public", true), { type: "rediriger", vers: "/en/a-propos" });
+    assert.deepEqual(aiguiller("/", false, "public", "en"), { type: "rediriger", vers: "/en" });
+    assert.deepEqual(aiguiller("/a-propos", false, "public", "en"), { type: "rediriger", vers: "/en/a-propos" });
   });
 
   it("ne bouge ni l'anglais déjà là, ni le jeu, ni le français par défaut", () => {
-    assert.deepEqual(aiguiller("/en", false, "public", true), { type: "reecrire", vers: "/accueil", langue: "en" });
-    assert.deepEqual(aiguiller("/jouer", false, "public", true), { type: "connexion", suite: "/jouer" });
-    assert.deepEqual(aiguiller("/jouer", true, "public", true), { type: "suite" });
-    assert.deepEqual(aiguiller("/", false, "public", false), { type: "reecrire", vers: "/accueil", langue: "fr" });
+    assert.deepEqual(aiguiller("/en", false, "public", "en"), { type: "reecrire", vers: "/accueil", langue: "en" });
+    assert.deepEqual(aiguiller("/jouer", false, "public", "en"), { type: "connexion", suite: "/jouer" });
+    assert.deepEqual(aiguiller("/jouer", true, "public", "en"), { type: "suite" });
+    assert.deepEqual(aiguiller("/", false, "public", "fr"), { type: "reecrire", vers: "/accueil", langue: "fr" });
   });
 });
 
+describe("l'espagnol", () => {
+  it("a ses adresses sous /es, et un navigateur hispanophone y arrive", () => {
+    assert.deepEqual(aiguiller("/es", false), { type: "reecrire", vers: "/accueil", langue: "es" });
+    assert.deepEqual(aiguiller("/es/questions/abuja", false), { type: "reecrire", vers: "/questions/abuja", langue: "es" });
+    assert.deepEqual(aiguiller("/", false, "public", "es"), { type: "rediriger", vers: "/es" });
+    // Une adresse choisie ne se rediscute pas : ni l'anglaise, ni un mot qui commence pareil.
+    assert.deepEqual(aiguiller("/en", false, "public", "es"), { type: "reecrire", vers: "/accueil", langue: "en" });
+    assert.equal(aiguiller("/escape", false).type, "connexion");
+    assert.deepEqual(aiguiller("/es/jouer", true), { type: "rediriger", vers: "/jouer" });
+  });
+});

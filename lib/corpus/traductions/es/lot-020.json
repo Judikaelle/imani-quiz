@@ -1,0 +1,821 @@
+[
+  {
+    "id": "b58c0f29-8920-4fe5-aaee-226b9828274b",
+    "statut": "traduite",
+    "enonce": "¿Cuántas exposiciones impresionistas se organizaron entre 1874 y 1886?",
+    "reponse": "Ocho",
+    "choix": [
+      "Ocho",
+      "Cinco",
+      "Diez",
+      "Doce"
+    ],
+    "notesParChoix": null,
+    "explication": "Solo Camille Pissarro participó en las ocho; Degas y Morisot en siete, Monet en apenas cinco, y Manet nunca expuso en ellas.\n\nFuente: https://www.culture.gouv.fr/thematiques/musees/Les-musees-en-France/les-collections-des-musees-de-france/decouvrir-les-collections/les-huit-expositions-impressionnistes-1874-1886",
+    "astuce": "La octava y última, en 1886, revela «Un domingo en la Grande Jatte» de Seurat."
+  },
+  {
+    "id": "7ba6b711-04c9-4706-85ee-51c5a0ee391b",
+    "statut": "traduite",
+    "enonce": "¿Cuántas vistas de la catedral de Ruan pintó Claude Monet en su célebre serie de 1892-1894?",
+    "reponse": "Unas treinta",
+    "choix": [
+      "Unas treinta",
+      "Unas diez",
+      "Unas cincuenta",
+      "Unas cien"
+    ],
+    "notesParChoix": {
+      "Unas diez": "Muy pocas: Monet expuso por sí solo veinte en Durand-Ruel en 1895.",
+      "Unas cincuenta": "Demasiadas: la serie tiene 30 lienzos, 28 de los cuales muestran el pórtico occidental.",
+      "Unas cien": "Muchísimas de más: la serie se queda en unas treinta."
+    },
+    "explication": "Monet pintó estos lienzos de febrero a abril de 1892 y de nuevo en 1893, desde alojamientos y tiendas frente a la fachada, y los retocó en el taller hasta 1894; expuso veinte en Durand-Ruel en mayo de 1895.\n\nFuente: https://fr.wikipedia.org/wiki/S%C3%A9rie_des_Cath%C3%A9drales_de_Rouen",
+    "astuce": "Unas treinta fachadas, tantas como días tiene un mes: Monet llegó a tener pesadillas con ellas."
+  },
+  {
+    "id": "cb73348e-972f-4133-8455-62604fc29b70",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el estudio que designa los acordes de una pieza con números romanos, según su grado en la tonalidad, en lugar de por su nombre?",
+    "reponse": "El análisis armónico",
+    "choix": [
+      "El análisis armónico",
+      "El contrapunto",
+      "La orquestación",
+      "La modulación"
+    ],
+    "notesParChoix": null,
+    "explication": "Los números romanos indican el grado de la fundamental de cada acorde en la tonalidad (I, II, III…): así el análisis armónico revela la función de los acordes, y una misma progresión se reconoce de una tonalidad a otra.\n\nFuente: https://fr.wikipedia.org/wiki/Analyse_harmonique_(musique)",
+    "astuce": "El contrapunto sigue las líneas; la armonía, los acordes: I, IV, V es análisis armónico."
+  },
+  {
+    "id": "dd5823aa-f869-4f5c-b159-cb4fe890ad90",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el procedimiento de composición que retoma una melodía o un motivo alargando la duración de cada una de sus notas?",
+    "reponse": "La aumentación",
+    "choix": [
+      "La aumentación",
+      "La disminución",
+      "La modulación",
+      "La cadencia rota"
+    ],
+    "notesParChoix": {
+      "La disminución": "Es el procedimiento contrario: acorta la duración de las notas.",
+      "La modulación": "No toca la duración de las notas.",
+      "La cadencia rota": "No toca la duración de las notas: es cosa de acordes."
+    },
+    "explication": "Cuatro corcheas pasan, por ejemplo, a ser cuatro negras: la melodía conserva su dibujo, pero avanza el doble de despacio. Johann Sebastian Bach da ejemplos en El arte de la fuga.\n\nFuente: https://fr.wikipedia.org/wiki/Augmentation_(musique)",
+    "astuce": null
+  },
+  {
+    "id": "60522571-b99e-4698-b22c-9c3c005405fa",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la cadencia que va del acorde de grado IV al de grado I, de sonoridad solemne y apodada a veces cadencia «Amén»?",
+    "reponse": "La cadencia plagal",
+    "choix": [
+      "La cadencia plagal",
+      "La cadencia rota",
+      "La cadencia perfecta",
+      "La semicadencia"
+    ],
+    "notesParChoix": {
+      "La cadencia rota": "El V va a un grado distinto del I, muy a menudo el VI: se esquiva la conclusión esperada.",
+      "La cadencia perfecta": "Es V-I, con ambos acordes en estado fundamental: el «punto» de la frase, que la plagal suele prolongar.",
+      "La semicadencia": "Se detiene en el V, la dominante: una simple «coma», en suspenso."
+    },
+    "explication": "Suele aparecer en la música religiosa, en el «Amén» final; casi siempre sigue a una cadencia perfecta (V-I), cuyo efecto de conclusión refuerza.\n\nFuente: https://fr.wikipedia.org/wiki/Cadence_harmonique",
+    "astuce": "PLAGAL viene del griego plagios, «oblicuo»: se llega a la tónica de lado, por la subdominante."
+  },
+  {
+    "id": "0cfd1d3f-85d9-4ed8-a4a8-a2ecf278b3f1",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el mayor galardón internacional que se concede cada año a arquitectos por el conjunto de su obra, apodado a menudo el «Nobel de arquitectura»?",
+    "reponse": "El premio Pritzker",
+    "choix": [
+      "El premio Pritzker",
+      "El premio Turner",
+      "La medalla Fields",
+      "El León de Oro de arquitectura"
+    ],
+    "notesParChoix": null,
+    "explication": "Fue creado en 1979 por la familia Pritzker, dueña de la cadena hotelera Hyatt.\n\nFuente: https://fr.wikipedia.org/wiki/Prix_Pritzker",
+    "astuce": "Pulitzer escribe, Pritzker construye: dos nombres parecidos, dos oficios."
+  },
+  {
+    "id": "61ca19e1-f7e1-45ed-a9b5-330bbbf42f8a",
+    "statut": "traduite",
+    "enonce": "¿En el antiguo estudio de qué fotógrafo francés, pionero del retrato y de la foto aérea en globo desde 1858, se abrió en 1874 la primera exposición impresionista?",
+    "reponse": "Nadar",
+    "choix": [
+      "Nadar",
+      "Gustave Le Gray",
+      "Eugène Atget",
+      "Étienne Carjat"
+    ],
+    "notesParChoix": {
+      "Gustave Le Gray": "Fotógrafo francés nacido el mismo año que Nadar (1820), célebre por sus marinas; murió en El Cairo en 1884 y no tiene relación con la exposición de 1874.",
+      "Eugène Atget": "Fotógrafo francés posterior, célebre por sus imágenes del viejo París.",
+      "Étienne Carjat": "Retratista fotográfico francés contemporáneo de Nadar, pero sin ese vínculo."
+    },
+    "explication": "Nadar (Gaspard-Félix Tournachon, 1820-1910) hizo en 1858 la primera fotografía aérea, desde un globo cautivo sobre Petit-Bicêtre. Del 15 de abril al 15 de mayo de 1874, la primera exposición impresionista tuvo lugar en sus antiguos talleres del 35 del boulevard des Capucines, alquilados para la ocasión: no los prestó, al contrario de lo que dice la leyenda. Michel Ardan, héroe de Julio Verne, lleva un anagrama de Nadar.\n\nFuente: https://fr.wikipedia.org/wiki/Nadar_(photographe)",
+    "astuce": "Nadar rima con radar: el primero en fotografiar la tierra desde el cielo, en globo."
+  },
+  {
+    "id": "a38cf7a5-2a13-4e0d-884e-8951f2224a2f",
+    "statut": "traduite",
+    "enonce": "En la escala mayor, ¿cómo se llama el VII grado, atraído por la tónica a la que precede?",
+    "reponse": "La sensible",
+    "choix": [
+      "La sensible",
+      "La subdominante",
+      "La mediante",
+      "La superdominante"
+    ],
+    "notesParChoix": {
+      "La subdominante": "El IV grado de la escala (fa en do mayor), justo debajo de la dominante.",
+      "La mediante": "El III grado (mi en do mayor), a medio camino entre la tónica y la dominante.",
+      "La superdominante": "El VI grado (la en do mayor), justo encima de la dominante."
+    },
+    "explication": "Solo un semitono la separa de la tónica, hacia la que tiende a resolver: en do mayor, es el si. Cuando el VII grado está un tono entero por debajo de la tónica, como en la escala menor natural, se habla de subtónica.\n\nFuente: https://fr.wikipedia.org/wiki/Sensible_(musique)",
+    "astuce": "Canta do-re-mi-fa-sol-la-si y para: el oído pide el do, ¡tan SENSIBLE es el si!"
+  },
+  {
+    "id": "1765d0b5-fa52-4d04-90d0-0fcdd6326bb2",
+    "statut": "traduite",
+    "enonce": "En la estructura de una canción, ¿qué parte sirve de transición dinámica y ascendente entre la estrofa y el estribillo, sin ser obligatoria?",
+    "reponse": "El preestribillo",
+    "choix": [
+      "El preestribillo",
+      "El postestribillo",
+      "La outro",
+      "El solo"
+    ],
+    "notesParChoix": null,
+    "explication": "El preestribillo, opcional, une la estrofa con el estribillo haciendo subir la tensión; se distingue de la estrofa por su letra y su música. A veces se le llama «puente», pero es un uso impropio: el puente es una sección contrastante, con acordes distintos, que suele venir tras el segundo estribillo, antes del último.\n\nFuente: https://fr.wikipedia.org/wiki/Pont_(musique)",
+    "astuce": "PREestribillo: va justo ANTES del estribillo, para que suba la tensión."
+  },
+  {
+    "id": "82d179cd-df58-460b-991b-2946fe2fc3e5",
+    "statut": "traduite",
+    "enonce": "¿En qué capilla del Vaticano eligen al papa los cardenales reunidos en cónclave?",
+    "reponse": "La Capilla Sixtina",
+    "choix": [
+      "La Capilla Sixtina",
+      "La Capilla Paulina",
+      "La Capilla Niccolina",
+      "La Capilla Redemptoris Mater"
+    ],
+    "notesParChoix": {
+      "La Capilla Paulina": "Los cardenales se reúnen allí al abrirse el cónclave y luego van en procesión a la Capilla Sixtina, donde se celebra la elección.",
+      "La Capilla Niccolina": "Pequeña capilla privada del papa Nicolás V, conocida por sus frescos de Fra Angélico; allí no se celebra el cónclave.",
+      "La Capilla Redemptoris Mater": "Capilla del palacio apostólico reservada al uso del papa, adornada con mosaicos; allí no se vota."
+    },
+    "explication": "Construida hacia 1475-1481 para el papa Sixto IV, de quien toma el nombre, acoge la elección de los papas desde el siglo XV, y obligatoriamente desde la constitución Universi Dominici gregis de Juan Pablo II, de 1996.\n\nFuente: https://fr.wikipedia.org/wiki/Chapelle_Sixtine",
+    "astuce": "La Capilla Sixtina, del papa Sixto IV: allí se elige a los papas."
+  },
+  {
+    "id": "c88c5d27-b3dc-429c-88f3-7bf412b90e99",
+    "statut": "traduite",
+    "enonce": "En una escala mayor, ¿cuáles son los tres acordes «principales» que, por sí solos, contienen todas las notas de la escala?",
+    "reponse": "Los de los grados I, IV y V",
+    "choix": [
+      "Los de los grados I, IV y V",
+      "Los de los grados I, III y V",
+      "Los de los grados II, IV y VI",
+      "Los de los grados I, IV y VI"
+    ],
+    "notesParChoix": {
+      "Los de los grados I, III y V": "En do mayor: do-mi-sol, mi-sol-si y sol-si-re. Faltan fa y la.",
+      "Los de los grados II, IV y VI": "En do mayor: re-fa-la, fa-la-do y la-do-mi. Faltan sol y si.",
+      "Los de los grados I, IV y VI": "En do mayor: do-mi-sol, fa-la-do y la-do-mi. Faltan re y si."
+    },
+    "explication": "En do mayor son do-mi-sol, fa-la-do y sol-si-re: cada nota de la escala pertenece al menos a uno de ellos, así que bastan para acompañar una melodía sencilla.\n\nFuente: https://en.wikipedia.org/wiki/Three-chord_song",
+    "astuce": "El blues de doce compases cabe en tres acordes: I, IV y V, tónica, subdominante y dominante."
+  },
+  {
+    "id": "41326e58-e595-4bf9-b232-81c4ae055edf",
+    "statut": "traduite",
+    "enonce": "En batería, ¿cómo se llama un redoble de final de compás que anuncia el paso a una nueva parte de la canción?",
+    "reponse": "Un fill",
+    "choix": [
+      "Un fill",
+      "Un groove",
+      "Un acento",
+      "Un rimshot"
+    ],
+    "notesParChoix": {
+      "Un groove": "Es el patrón rítmico de base, en bucle, que el fill viene justamente a interrumpir un instante.",
+      "Un acento": "Es el golpe de platillo y bombo que suele seguir al fill, en el primer tiempo de la nueva parte: cierra la transición, no la toca.",
+      "Un rimshot": "Es un golpe simultáneo en el aro y el parche de la caja, de sonido más seco: un golpe aislado, no un pasaje de transición."
+    },
+    "explication": "Un fill (del inglés to fill, «rellenar») llena el final de una frase y anuncia la parte siguiente; muchos bateristas lo llaman también «relleno» o «break». Suele ir seguido de un acento (platillo crash + bombo) en el primer tiempo del compás siguiente, para marcar la llegada de la nueva parte.\n\nFuente: https://fr.wikipedia.org/wiki/Fill_(musique)",
+    "astuce": null
+  },
+  {
+    "id": "787f4a1a-08fd-4b28-a5bc-0972e8a9c843",
+    "statut": "traduite",
+    "enonce": "En contrapunto, ¿cómo se llama el desplazamiento en el que una voz sube mientras la otra baja?",
+    "reponse": "El movimiento contrario",
+    "choix": [
+      "El movimiento contrario",
+      "El movimiento oblicuo",
+      "El movimiento paralelo",
+      "El movimiento directo"
+    ],
+    "notesParChoix": {
+      "El movimiento oblicuo": "Una voz se mantiene en la misma nota mientras la otra sube o baja.",
+      "El movimiento paralelo": "Las dos voces van en el mismo sentido manteniendo el mismo intervalo.",
+      "El movimiento directo": "Las dos voces suben o bajan juntas, en el mismo sentido."
+    },
+    "explication": "Considerado el más rico de los movimientos entre dos voces, el movimiento contrario aparece ya en el siglo XI y se impone desde el XII, sobre todo en el discanto. Los otros tres son el paralelo, el directo y el oblicuo.\n\nFuente: https://fr.wikipedia.org/wiki/Conduite_des_voix",
+    "astuce": null
+  },
+  {
+    "id": "0d38c5d0-2da4-4e85-a3e8-7363f46e4551",
+    "statut": "traduite",
+    "enonce": "En armonía, ¿cómo se llama poner en el bajo una nota del acorde distinta de la fundamental (por ejemplo, la tercera), sin cambiar la naturaleza del acorde?",
+    "reponse": "Una inversión",
+    "choix": [
+      "Una inversión",
+      "Una modulación",
+      "Una cadencia",
+      "Una alteración"
+    ],
+    "notesParChoix": null,
+    "explication": "La nota del bajo es la que define la inversión: la tercera en la primera, la quinta en la segunda. Así, do-mi-sol pasa a ser mi-sol-do: mismas notas, mismo acorde, pero la tercera baja al bajo. El estado fundamental da sensación de estabilidad; la primera inversión, una sonoridad más ligera; la segunda, una inestable que parece pedir otro acorde.\n\nFuente: https://fr.wikipedia.org/wiki/Renversement_(musique)",
+    "astuce": "Cadencia: se concluye. Modulación: cambia el tono. Inversión: la fundamental deja el bajo."
+  },
+  {
+    "id": "ff6db08e-0233-43a0-8f7c-31e32da3228f",
+    "statut": "traduite",
+    "enonce": "El 6/8, un compás compuesto, ¿en grupos de cuántas agrupa sus corcheas?",
+    "reponse": "Grupos de tres",
+    "choix": [
+      "Grupos de tres",
+      "Grupos de dos",
+      "Grupos de cuatro",
+      "Grupos de seis"
+    ],
+    "notesParChoix": null,
+    "explication": "El 6/8 tiene dos tiempos, cada uno de una negra con puntillo, es decir, tres corcheas; un compás simple como el 4/4 divide en cambio cada tiempo en dos corcheas.\n\nFuente: https://fr.wikipedia.org/wiki/Mesure_(musique)",
+    "astuce": "La giga y la tarantela brincan en 6/8: TA-ta-ta, TA-ta-ta, las corcheas van de tres en tres."
+  },
+  {
+    "id": "b4db9ae3-1bf6-4cb9-9756-28d90c23bfc7",
+    "statut": "traduite",
+    "enonce": "El modo frigio, muy presente en la música española, ¿qué intervalo sobre su tónica lo caracteriza?",
+    "reponse": "Una segunda menor",
+    "choix": [
+      "Una segunda menor",
+      "Una cuarta aumentada",
+      "Una séptima mayor",
+      "Una sexta mayor"
+    ],
+    "notesParChoix": {
+      "Una cuarta aumentada": "La nota característica del modo lidio; la cuarta del frigio es justa.",
+      "Una séptima mayor": "No está en el frigio, cuya séptima es menor.",
+      "Una sexta mayor": "La nota característica del modo dórico; la sexta del frigio es menor."
+    },
+    "explication": "Mi, fa, sol, la, si, do, re: tocado en las teclas blancas desde mi, el modo frigio empieza con un semitono. Ese segundo grado rebajado es lo que lo distingue del menor natural.\n\nFuente: https://fr.wikipedia.org/wiki/Mode_phrygien",
+    "astuce": "Las dos notas de Tiburón, a un semitono: la segunda menor que abre el frigio."
+  },
+  {
+    "id": "ba8e46cd-d1f9-4d9f-b47f-4257762a62ce",
+    "statut": "traduite",
+    "enonce": "De los siete modos diatónicos, ¿cuál corresponde a la escala menor natural?",
+    "reponse": "El modo eólico",
+    "choix": [
+      "El modo eólico",
+      "El modo frigio",
+      "El modo lidio",
+      "El modo mixolidio"
+    ],
+    "notesParChoix": {
+      "El modo frigio": "También menor, pero con segunda menor: de mi a mi en las teclas blancas.",
+      "El modo lidio": "Modo mayor con cuarta aumentada: de fa a fa en las teclas blancas.",
+      "El modo mixolidio": "Modo mayor con séptima menor: de sol a sol en las teclas blancas."
+    },
+    "explication": "El modo eólico, o modo de la, se toca de la a la sin alteraciones: es la escala mayor tomada desde su 6.º grado. Se distingue del dórico por su sexta menor y del frigio por su segunda mayor.\n\nFuente: https://fr.wikipedia.org/wiki/Mode_éolien",
+    "astuce": "Jónico en do, eólico en la: añadidos por Glarean en 1547, son el mayor y el menor."
+  },
+  {
+    "id": "56fe2847-1223-4be8-ac91-0e687bacd834",
+    "statut": "traduite",
+    "enonce": "¿Qué muestran las curvas de Fletcher-Munson, establecidas en los años 1930?",
+    "reponse": "El oído capta cada frecuencia distinto según el volumen",
+    "choix": [
+      "El oído capta cada frecuencia distinto según el volumen",
+      "La frecuencia máxima que puede oír el ser humano",
+      "El tiempo de propagación del sonido en el aire",
+      "La relación entre el tempo y la percepción del ritmo"
+    ],
+    "notesParChoix": {
+      "La frecuencia máxima que puede oír el ser humano": "Las curvas comparan la sonoridad percibida entre frecuencias; el límite agudo de la audición, en cambio, baja con la edad.",
+      "El tiempo de propagación del sonido en el aire": "Cosa de la velocidad del sonido, unos 340 m/s en el aire: nada que ver con la percepción.",
+      "La relación entre el tempo y la percepción del ritmo": "Cuestión de psicología de la música; las curvas solo tratan de frecuencia y nivel sonoro."
+    },
+    "explication": "Establecidas por Harvey Fletcher y Wilden Munson en 1933, estas curvas isofónicas muestran que a bajo volumen el oído pierde sensibilidad en graves y agudos: hay que reforzarlos para oírlos al mismo nivel que los medios. Es la función del botón «loudness» de los equipos de alta fidelidad.\n\nFuente: https://fr.wikipedia.org/wiki/Correcteur_physiologique",
+    "astuce": "Curvas ISOFÓNICAS, igual sonoridad: cuanto más bajo, más decibelios piden graves y agudos."
+  },
+  {
+    "id": "43ae5cfc-c23d-43fe-8786-9e9a7ca4b6e3",
+    "statut": "traduite",
+    "enonce": "¿Qué abad mandó reconstruir, entre 1135 y 1144, la basílica de Saint-Denis, considerada la primera manifestación del arte gótico?",
+    "reponse": "Suger",
+    "choix": [
+      "Suger",
+      "Alcuino",
+      "Dionisio Areopagita",
+      "Bernardo de Claraval"
+    ],
+    "notesParChoix": {
+      "Alcuino": "Erudito inglés, consejero de Carlomagno y abad de San Martín de Tours, muerto en 804: más de tres siglos antes del gótico.",
+      "Dionisio Areopagita": "Ateniense convertido por san Pablo en el siglo I. La Edad Media lo confundió con san Dionisio, primer obispo de París, y con el Pseudo-Dionisio, cuya mística de la luz inspiró a Suger.",
+      "Bernardo de Claraval": "Abad cisterciense, contemporáneo de Suger, que defendía al contrario la austeridad de las iglesias y rechazaba su lujo."
+    },
+    "explication": "Abad de Saint-Denis de 1122 a 1151 y consejero de Luis VI y luego de Luis VII, Suger hizo reconstruir la abadía: la fachada occidental, consagrada en 1140, y después la cabecera, consagrada en 1144, cuyo deambulatorio bañado por la luz de las vidrieras marca el nacimiento del gótico.\n\nFuente: https://fr.wikipedia.org/wiki/Suger",
+    "astuce": "Dionisio vivió en el siglo I, Bernardo criticaba el lujo: el abad constructor es Suger."
+  },
+  {
+    "id": "6400fc63-540d-454f-bce1-3b0f4f6dafb9",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto diseñó la Ópera de Sídney, pero no asistió a su inauguración en 1973?",
+    "reponse": "Jørn Utzon",
+    "choix": [
+      "Jørn Utzon",
+      "Arne Jacobsen",
+      "Alvar Aalto",
+      "Renzo Piano"
+    ],
+    "notesParChoix": {
+      "Arne Jacobsen": "Arquitecto y diseñador danés contemporáneo, no el autor de la Ópera de Sídney.",
+      "Alvar Aalto": "Arquitecto finlandés del siglo XX, de otro estilo, sin relación con Sídney.",
+      "Renzo Piano": "Arquitecto italiano, coautor del Centro Pompidou, no de la Ópera de Sídney."
+    },
+    "explication": "Jørn Utzon (1918-2008), arquitecto danés, abandonó la obra en 1966, enemistado con el gobierno de Nueva Gales del Sur. Contra una leyenda tenaz, sí fue invitado a la inauguración de 1973: declinó para no criticar en público al ministro que lo había apartado.\n\nFuente: https://mhnsw.au/stories/general/the-myth-of-a-non-invitation-utzon/",
+    "astuce": null
+  },
+  {
+    "id": "764b5085-321e-4b29-8463-e4ed6b32f179",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto diseñó la pirámide de cristal del Louvre, en París, inaugurada en 1989?",
+    "reponse": "Ieoh Ming Pei",
+    "choix": [
+      "Ieoh Ming Pei",
+      "Frank Gehry",
+      "Renzo Piano",
+      "Jean Nouvel"
+    ],
+    "notesParChoix": {
+      "Frank Gehry": "Arquitecto canadiense-estadounidense, autor del Guggenheim de Bilbao, no de esta pirámide.",
+      "Renzo Piano": "Arquitecto italiano, coautor del Centro Pompidou, no de la pirámide del Louvre.",
+      "Jean Nouvel": "Arquitecto francés contemporáneo, autor del Instituto del Mundo Árabe."
+    },
+    "explication": "El arquitecto sinoestadounidense (1917-2019) presentó su proyecto a François Mitterrand en 1983; con 21,64 m de altura, la pirámide desató una viva polémica desde 1984, antes de acoger la entrada principal del museo.\n\nFuente: https://fr.wikipedia.org/wiki/Pyramide_du_Louvre",
+    "astuce": "Beaubourg es de Piano, Branly de Nouvel, la Fundación Vuitton de Gehry: el Louvre es de Pei."
+  },
+  {
+    "id": "361639cd-e2d7-4a33-96f2-28752a5e3fe2",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto diseñó los principales edificios de Brasilia, como el Congreso Nacional y la catedral?",
+    "reponse": "Oscar Niemeyer",
+    "choix": [
+      "Oscar Niemeyer",
+      "Lúcio Costa",
+      "Le Corbusier",
+      "Roberto Burle Marx"
+    ],
+    "notesParChoix": {
+      "Lúcio Costa": "Urbanista brasileño autor del plan general de Brasilia, no de los edificios.",
+      "Le Corbusier": "Arquitecto francosuizo, gran influencia de Niemeyer, sin relación directa con Brasilia.",
+      "Roberto Burle Marx": "Paisajista brasileño, diseñador de los jardines de Brasilia."
+    },
+    "explication": "Oscar Niemeyer (1907-2012) diseñó los edificios emblemáticos de Brasilia (catedral, palacio presidencial, Congreso Nacional), fiel a «la curva libre y sensual», que prefería al ángulo recto, junto al urbanista Lúcio Costa, que trazó el plano de la ciudad en forma de avión; la ciudad se inauguró el 21 de abril de 1960.\n\nFuente: https://fr.wikipedia.org/wiki/Oscar_Niemeyer",
+    "astuce": null
+  },
+  {
+    "id": "e3c6defa-3662-4c80-9f16-cfba2a3c9549",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto inglés reconstruyó la catedral de San Pablo de Londres tras el gran incendio de 1666, además de una cincuentena de iglesias?",
+    "reponse": "Christopher Wren",
+    "choix": [
+      "Christopher Wren",
+      "Inigo Jones",
+      "Nicholas Hawksmoor",
+      "John Vanbrugh"
+    ],
+    "notesParChoix": {
+      "Inigo Jones": "Arquitecto inglés anterior, introductor del clasicismo palladiano en Inglaterra.",
+      "Nicholas Hawksmoor": "Arquitecto inglés, colaborador de Wren, no el principal artífice de San Pablo.",
+      "John Vanbrugh": "Arquitecto inglés del barroco, autor del palacio de Blenheim."
+    },
+    "explication": "Christopher Wren (1632-1723), primero profesor de astronomía, dirigió la reconstrucción de 51 iglesias de Londres. Reposa en la cripta de San Pablo, bajo un epitafio latino: «Lector, si monumentum requiris, circumspice» («Lector, si buscas su monumento, mira a tu alrededor»).\n\nFuente: https://fr.wikipedia.org/wiki/Christopher_Wren",
+    "astuce": null
+  },
+  {
+    "id": "10b388f8-3588-4355-9090-6b9a54edf66e",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto español, figura clave del modernismo catalán, es autor de la basílica de la Sagrada Familia de Barcelona, aún inacabada?",
+    "reponse": "Antoni Gaudí",
+    "choix": [
+      "Antoni Gaudí",
+      "Santiago Calatrava",
+      "Rafael Moneo",
+      "Ricardo Bofill"
+    ],
+    "notesParChoix": null,
+    "explication": "La construcción del edificio, iniciada en 1882, sigue hoy, financiada únicamente con donativos y visitas.\n\nFuente: https://fr.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+    "astuce": null
+  },
+  {
+    "id": "2bd7d3e8-c229-44e0-a065-eab4c86a1296",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto florentino, que levantó la cúpula de Santa María del Fiore sin andamios, es considerado también el inventor de la perspectiva lineal?",
+    "reponse": "Filippo Brunelleschi",
+    "choix": [
+      "Filippo Brunelleschi",
+      "Leon Battista Alberti",
+      "Donatello",
+      "Lorenzo Ghiberti"
+    ],
+    "notesParChoix": {
+      "Leon Battista Alberti": "Arquitecto y teórico, codificó la perspectiva en 1435, pero después de Brunelleschi.",
+      "Donatello": "Escultor florentino contemporáneo, no el arquitecto de la cúpula.",
+      "Lorenzo Ghiberti": "Escultor florentino, autor de las puertas del baptisterio, rival de Brunelleschi en un concurso."
+    },
+    "explication": "Filippo Brunelleschi (1377-1446) concibió la cúpula de Santa María del Fiore (1420-1436), levantada sin cimbra ni andamio desde el suelo, e inventó hacia 1415 la perspectiva lineal, codificada luego por Alberti. Para demostrarla, hacía mirar por un agujero su cuadro del baptisterio de Florencia, reflejado en un espejo.\n\nFuente: https://fr.wikipedia.org/wiki/Filippo_Brunelleschi",
+    "astuce": "Ghiberti gana las puertas del baptisterio; Brunelleschi se desquita con la cúpula."
+  },
+  {
+    "id": "96f46cb1-5716-4ce2-aba4-f19d2e59b2f4",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto fundó en 1919 en Weimar la escuela Bauhaus, tan influyente en el diseño y la arquitectura modernos?",
+    "reponse": "Walter Gropius",
+    "choix": [
+      "Walter Gropius",
+      "Ludwig Mies van der Rohe",
+      "Le Corbusier",
+      "Hannes Meyer"
+    ],
+    "notesParChoix": {
+      "Ludwig Mies van der Rohe": "Arquitecto alemán, último director de la Bauhaus, pero no su fundador.",
+      "Le Corbusier": "Arquitecto francosuizo moderno, sin relación directa con la fundación de la Bauhaus.",
+      "Hannes Meyer": "Arquitecto suizo, segundo director de la Bauhaus tras Gropius."
+    },
+    "explication": "La Bauhaus, la «casa de la construcción», nació en Weimar de la fusión de la escuela de artes aplicadas y la academia de bellas artes. Gropius quería reunir allí a artistas y artesanos, y diseñó en 1925-1926 el edificio de Dessau al que se mudó la escuela. Exiliado, enseñó en Harvard desde 1937.\n\nFuente: https://fr.wikipedia.org/wiki/Walter_Gropius",
+    "astuce": "Gropius funda en 1919, Meyer releva en 1928 y Mies cierra en 1933: tres directores, en orden."
+  },
+  {
+    "id": "c6f79ee0-9473-4a58-8f20-962e4670d6b6",
+    "statut": "traduite",
+    "enonce": "¿Qué artista estadounidense del pop art creó un estilo inspirado en el cómic, con contornos negros y puntos Ben-Day, como en «Whaam!»?",
+    "reponse": "Roy Lichtenstein",
+    "choix": [
+      "Roy Lichtenstein",
+      "Andy Warhol",
+      "Keith Haring",
+      "Jasper Johns"
+    ],
+    "notesParChoix": {
+      "Andy Warhol": "Otra gran figura del pop art, pero con la técnica de la serigrafía fotográfica.",
+      "Keith Haring": "Artista estadounidense posterior, de estilo callejero con figuras estilizadas.",
+      "Jasper Johns": "Artista estadounidense precursor del pop art, conocido por sus banderas y dianas."
+    },
+    "explication": "Whaam! (1963), su lienzo más célebre, conservado en la Tate Modern de Londres, se inspira en All-American Men of War, un cómic de DC Comics: un caza derriba un avión enemigo.\n\nFuente: https://fr.wikipedia.org/wiki/Roy_Lichtenstein",
+    "astuce": "Warhol, las sopas; Haring, los monigotes; Johns, las banderas; las viñetas, Lichtenstein."
+  },
+  {
+    "id": "cc05aa88-f853-4271-9b36-ab437963aaf4",
+    "statut": "traduite",
+    "enonce": "¿Qué artista estadounidense, figura del minimalismo, creaba «objetos específicos» (volúmenes geométricos simples y repetidos en metal o plexiglás) contrarios al ilusionismo de la pintura?",
+    "reponse": "Donald Judd",
+    "choix": [
+      "Donald Judd",
+      "Carl Andre",
+      "Sol LeWitt",
+      "Dan Flavin"
+    ],
+    "notesParChoix": {
+      "Carl Andre": "Escultor minimalista estadounidense, con obras en el suelo de placas metálicas, no estos objetos.",
+      "Sol LeWitt": "Artista minimalista y conceptual estadounidense, de estructuras en cuadrícula, con otro enfoque.",
+      "Dan Flavin": "Artista minimalista estadounidense, con instalaciones de tubos fluorescentes comerciales."
+    },
+    "explication": "El término viene de su ensayo «Specific Objects» (1965), el más leído de sus textos. Donald Judd (1928-1994) instaló después sus obras de forma permanente en Marfa, Texas, donde su fundación las conserva.\n\nFuente: https://fr.wikipedia.org/wiki/Donald_Judd",
+    "astuce": "Flavin, los neones; Andre, los ladrillos; LeWitt, los murales dibujados; las cajas, Judd."
+  },
+  {
+    "id": "fcdaecf9-3888-4f2f-86f5-7924f97f1579",
+    "statut": "traduite",
+    "enonce": "¿Qué artista estadounidense, apodado el «papa del pop art», expuso en 1962 treinta y dos lienzos de latas de sopa Campbell?",
+    "reponse": "Andy Warhol",
+    "choix": [
+      "Andy Warhol",
+      "Roy Lichtenstein",
+      "Robert Rauschenberg",
+      "Claes Oldenburg"
+    ],
+    "notesParChoix": {
+      "Roy Lichtenstein": "Otra figura del pop art estadounidense, pero estas latas de sopa no son suyas.",
+      "Robert Rauschenberg": "Artista estadounidense cercano al pop art, pero estos lienzos no son suyos.",
+      "Claes Oldenburg": "También del pop art estadounidense, pero es ante todo escultor: estos lienzos no son suyos."
+    },
+    "explication": "Contra una idea extendida, estos lienzos no son serigrafías: calcados y pintados a mano, con la flor de lis dorada puesta con sello, se presentaron en julio de 1962 en la galería Ferus de Los Ángeles.\n\nFuente: https://en.wikipedia.org/wiki/Campbell%27s_Soup_Cans",
+    "astuce": "Pop art: de Lichtenstein, el globo de cómic; de Warhol, la lata de sopa y Marilyn."
+  },
+  {
+    "id": "f04f9867-a64e-4fc1-8eea-10070c4d5b11",
+    "statut": "traduite",
+    "enonce": "¿Qué artista indo-británico es autor de «Cloud Gate», escultura de acero inoxidable apodada «The Bean», inaugurada en Chicago en 2006?",
+    "reponse": "Anish Kapoor",
+    "choix": [
+      "Anish Kapoor",
+      "Jeff Koons",
+      "Richard Serra",
+      "Antony Gormley"
+    ],
+    "notesParChoix": {
+      "Jeff Koons": "Artista estadounidense contemporáneo, también de esculturas pulidas, pero no de esta obra de Chicago.",
+      "Richard Serra": "Escultor estadounidense de grandes estructuras de acero corten, de otro estilo.",
+      "Antony Gormley": "Escultor británico contemporáneo, conocido por sus figuras humanas, no por el Bean."
+    },
+    "explication": "Formada por 168 placas de acero pulido soldadas entre sí, la obra, de unas 100 toneladas, se inspira en el mercurio líquido y refleja, deformándolo, el perfil de la ciudad.\n\nFuente: https://fr.wikipedia.org/wiki/Cloud_Gate",
+    "astuce": "El perro de globo espejado es de Koons; el «frijol» espejado de Chicago, de Kapoor."
+  },
+  {
+    "id": "c7fbeee7-ad5f-4144-9c4f-8e2cb03b1d18",
+    "statut": "traduite",
+    "enonce": "¿Qué artista neoyorquino, que pasó del grafiti firmado «SAMO» al neoexpresionismo, murió de sobredosis en 1988 a los 27 años?",
+    "reponse": "Jean-Michel Basquiat",
+    "choix": [
+      "Jean-Michel Basquiat",
+      "Keith Haring",
+      "Jean-Michel Folon",
+      "Kenny Scharf"
+    ],
+    "notesParChoix": {
+      "Keith Haring": "Artista estadounidense contemporáneo del mundo underground neoyorquino, con otro estilo y otra firma.",
+      "Jean-Michel Folon": "Ilustrador y pintor belga, de universo poético, sin relación con SAMO.",
+      "Kenny Scharf": "Artista estadounidense cercano a Haring y Basquiat, pero no el autor de SAMO."
+    },
+    "explication": "SAMO, de «Same Old Shit», es la firma seguida de un © que trazaba con su amigo Al Diaz en los muros del sur de Manhattan a finales de los años 1970; un «SAMO IS DEAD» marcó su final.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Michel_Basquiat",
+    "astuce": "Dos Jean-Michel: Folon, el belga de las acuarelas; Basquiat, el neoyorquino de la corona."
+  },
+  {
+    "id": "eda8c1e9-61a0-467d-a303-86c51e05a470",
+    "statut": "traduite",
+    "enonce": "¿Qué artista ruso, fundador del constructivismo, diseñó el proyecto nunca realizado del «Monumento a la Tercera Internacional», una torre en espiral emblema del movimiento?",
+    "reponse": "Vladímir Tatlin",
+    "choix": [
+      "Vladímir Tatlin",
+      "Kazimir Malévich",
+      "El Lissitzky",
+      "Aleksandr Ródchenko"
+    ],
+    "notesParChoix": {
+      "Kazimir Malévich": "También pintor de la vanguardia rusa, pero esta torre no es suya.",
+      "El Lissitzky": "Artista constructivista ruso, pero este monumento no es suyo.",
+      "Aleksandr Ródchenko": "Artista ruso constructivista, sobre todo fotógrafo y diseñador gráfico."
+    },
+    "explication": "Con 400 metros, la torre debía superar a la Torre Eiffel; dentro de su doble espiral metálica, tres grandes volúmenes habrían girado sobre sí mismos en un año, un mes y un día.\n\nFuente: https://fr.wikipedia.org/wiki/Monument_%C3%A0_la_Troisi%C3%A8me-Internationale",
+    "astuce": "Malévich pinta el Cuadrado negro; la torre en espiral se llama sencillamente torre Tatlin."
+  },
+  {
+    "id": "998e0a2e-b0df-442f-b688-203e8fe769c5",
+    "statut": "traduite",
+    "enonce": "¿Qué químico francés, encargado de los tintes en la manufactura de los Gobelinos, publicó en 1839 un libro sobre los colores yuxtapuestos que inspiraría el divisionismo?",
+    "reponse": "Eugène Chevreul",
+    "choix": [
+      "Eugène Chevreul",
+      "Louis Pasteur",
+      "Louis Joseph Gay-Lussac",
+      "Marcellin Berthelot"
+    ],
+    "notesParChoix": {
+      "Louis Pasteur": "Nacido en 1822, solo tenía dieciséis años en 1839.",
+      "Louis Joseph Gay-Lussac": "Químico y físico contemporáneo de Chevreul, conocido por sus estudios sobre los gases.",
+      "Marcellin Berthelot": "Nacido en 1827, era aún un niño en 1839."
+    },
+    "explication": "En los Gobelinos, los tintoreros se quejaban de tintes que no daban el matiz esperado: Chevreul comprendió que la culpa no era de los pigmentos, sino de la visión de colores puestos uno al lado del otro. Su ley del contraste simultáneo marcó a los pintores hasta finales del siglo XIX.\n\nFuente: https://fr.wikipedia.org/wiki/Michel-Eug%C3%A8ne_Chevreul",
+    "astuce": "Muerto a los 102 años en 1889, Chevreul es uno de los 72 sabios inscritos en la Torre Eiffel."
+  },
+  {
+    "id": "f5c4e87a-8f42-492f-bfeb-2f5b48db36b5",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor escribió la música incidental de «Peer Gynt», obra de Henrik Ibsen estrenada en 1876?",
+    "reponse": "Edvard Grieg",
+    "choix": [
+      "Edvard Grieg",
+      "Jean Sibelius",
+      "Carl Nielsen",
+      "Christian Sinding"
+    ],
+    "notesParChoix": {
+      "Jean Sibelius": "Compositor finlandés: Ibsen hizo el encargo a un noruego.",
+      "Carl Nielsen": "Compositor danés: Ibsen hizo el encargo a un noruego.",
+      "Christian Sinding": "Compositor noruego contemporáneo de Grieg, pero no el autor de Peer Gynt."
+    },
+    "explication": "Ibsen pidió él mismo a Grieg, su compatriota, música para su obra, y el compositor trabajó en ella en 1874 y 1875; Peer Gynt se estrenó en Cristianía, la actual Oslo, en febrero de 1876. Grieg sacó más tarde dos suites para orquesta, donde están las piezas que todo el mundo conoce sin saber nombrarlas: «La mañana», que abre la primera, «La muerte de Åse», «La danza de Anitra», «En la gruta del rey de la montaña» y la «Canción de Solveig». Son ellas, mucho más que la obra, las que han dado la vuelta al mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Edvard_Grieg",
+    "astuce": "«En la gruta del rey de la montaña», la melodía que se acelera hasta desbocarse: es de Grieg."
+  },
+  {
+    "id": "8db71e70-8e10-4f10-bc77-82b475a6d7d9",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor alemán siguió componiendo después de quedarse casi totalmente sordo?",
+    "reponse": "Ludwig van Beethoven",
+    "choix": [
+      "Ludwig van Beethoven",
+      "Wolfgang Amadeus Mozart",
+      "Johann Sebastian Bach",
+      "Johannes Brahms"
+    ],
+    "notesParChoix": {
+      "Wolfgang Amadeus Mozart": "Compositor austríaco muerto a los 35 años, en 1791, sin haber conocido la sordera.",
+      "Johann Sebastian Bach": "Bach perdió la vista a partir de 1745, no el oído.",
+      "Johannes Brahms": "Sin sordera, pero con un vínculo con Beethoven: Hans von Bülow llamaba a su Primera «la Décima de Beethoven»."
+    },
+    "explication": "Beethoven compuso parte de sus obras más célebres, entre ellas la Novena Sinfonía (1824), cuando ya casi no oía su propia música: su sordera, aparecida hacia los veintisiete años, era casi total antes de 1820.\n\nFuente: https://fr.wikipedia.org/wiki/Ludwig_van_Beethoven",
+    "astuce": null
+  },
+  {
+    "id": "5ee8d5d6-ee1c-4fad-bae4-197082c43081",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor alemán escribió la «Marcha nupcial» de «El sueño de una noche de verano», muy tocada a la salida de las bodas?",
+    "reponse": "Felix Mendelssohn",
+    "choix": [
+      "Felix Mendelssohn",
+      "Richard Wagner",
+      "Johannes Brahms",
+      "Robert Schumann"
+    ],
+    "notesParChoix": {
+      "Richard Wagner": "La otra gran «marcha nupcial»: el coro nupcial de su ópera Lohengrin (1850), que tradicionalmente acompaña la entrada de la novia.",
+      "Johannes Brahms": "Compositor romántico alemán, nacido en Hamburgo como Mendelssohn, pero sin música para El sueño de una noche de verano.",
+      "Robert Schumann": "Compositor y pianista romántico alemán, marido de Clara Schumann; no es autor de esta marcha."
+    },
+    "explication": "Sacada de la música incidental para la comedia de Shakespeare El sueño de una noche de verano, esta marcha es ya un clásico de las bodas. Se la asocia a menudo con la de Wagner, el coro nupcial de Lohengrin: tradicionalmente, Wagner acompaña la entrada y Mendelssohn la salida.\n\nFuente: https://fr.wikipedia.org/wiki/Marche_nuptiale",
+    "astuce": "Felix significa «feliz» en latín: el nombre que le venía bien a la marcha de las bodas."
+  },
+  {
+    "id": "b5535f11-2e31-4be2-bc0d-17b0b1c2773d",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor alemán del siglo XIX, autor de la tetralogía «El anillo del nibelungo», desarrolló la idea de «obra de arte total» (Gesamtkunstwerk)?",
+    "reponse": "Richard Wagner",
+    "choix": [
+      "Richard Wagner",
+      "Johannes Brahms",
+      "Richard Strauss",
+      "Robert Schumann"
+    ],
+    "notesParChoix": null,
+    "explication": "Hizo construir en Bayreuth, Alemania, un teatro concebido especialmente para sus obras.\n\nFuente: https://fr.wikipedia.org/wiki/Richard_Wagner",
+    "astuce": "Valquirias, Wotan, Wagner: las W van juntas, y el Anillo es su historia."
+  },
+  {
+    "id": "769a5c84-491e-4ef2-9fed-625846a838df",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor estadounidense, que mezcló jazz y música clásica en el llamado «jazz sinfónico», es autor de «Rhapsody in Blue» (1924)?",
+    "reponse": "George Gershwin",
+    "choix": [
+      "George Gershwin",
+      "Leonard Bernstein",
+      "Aaron Copland",
+      "Duke Ellington"
+    ],
+    "notesParChoix": {
+      "Leonard Bernstein": "Compositor estadounidense posterior, autor de West Side Story.",
+      "Aaron Copland": "Contemporáneo de Gershwin, autor de Appalachian Spring y Fanfare for the Common Man.",
+      "Duke Ellington": "Pianista y director de orquesta de jazz; se inspiró en la obra para su Creole Rhapsody (1931)."
+    },
+    "explication": "Encargada por el director Paul Whiteman, la obra se estrenó el 12 de febrero de 1924 en el Aeolian Hall de Nueva York, con el propio Gershwin al piano.\n\nFuente: https://fr.wikipedia.org/wiki/George_Gershwin",
+    "astuce": null
+  },
+  {
+    "id": "9d90a8ab-3574-4f26-a8ba-66e70025d879",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor austríaco inventó hacia 1923 el dodecafonismo, método de composición basado en una serie de los doce sonidos de la escala cromática?",
+    "reponse": "Arnold Schönberg",
+    "choix": [
+      "Arnold Schönberg",
+      "Alban Berg",
+      "Anton Webern",
+      "Ígor Stravinski"
+    ],
+    "notesParChoix": {
+      "Alban Berg": "Discípulo de Schönberg, de la segunda escuela de Viena, no el inventor del método.",
+      "Anton Webern": "También discípulo de Schönberg, aplicó el método sin haberlo inventado.",
+      "Ígor Stravinski": "Compositor ruso contemporáneo, que adoptó tarde el dodecafonismo."
+    },
+    "explication": "Arnold Schönberg (1874-1951) elaboró hacia 1923 el dodecafonismo para emancipar la música de la tonalidad, y fundó con Berg y Webern la segunda escuela de Viena.\n\nFuente: https://fr.wikipedia.org/wiki/Arnold_Sch%C3%B6nberg",
+    "astuce": "Schönberg, el hombre de los doce sonidos, temía al 13: murió un viernes 13, en 1951."
+  },
+  {
+    "id": "11d711e8-b68a-4241-be18-b823d5b31fc2",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor austríaco, autor de «La flauta mágica», murió a los 35 años?",
+    "reponse": "Wolfgang Amadeus Mozart",
+    "choix": [
+      "Wolfgang Amadeus Mozart",
+      "Joseph Haydn",
+      "Franz Schubert",
+      "Antonio Salieri"
+    ],
+    "notesParChoix": null,
+    "explication": "Mozart compuso más de 600 obras en una carrera que empezó a los 5 años. «La flauta mágica» triunfó en Viena el 30 de septiembre de 1791; dos meses después murió, en circunstancias en parte misteriosas, dejando inacabado su Réquiem.\n\nFuente: https://fr.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+    "astuce": null
+  },
+  {
+    "id": "879095a3-c8a7-49b8-a1d5-838f51fad8f1",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor austríaco, niño prodigio convertido en maestro del lied, es autor de «La trucha» y de la «Sinfonía inconclusa»?",
+    "reponse": "Franz Schubert",
+    "choix": [
+      "Franz Schubert",
+      "Joseph Haydn",
+      "Anton Bruckner",
+      "Johannes Brahms"
+    ],
+    "notesParChoix": {
+      "Joseph Haydn": "Compositor austríaco del clasicismo vienés, apodado «el padre de la sinfonía».",
+      "Anton Bruckner": "Sinfonista austríaco de finales del XIX; su Novena quedó inacabada, pero «la Inconclusa» es la de Schubert.",
+      "Johannes Brahms": "Compositor alemán, nacido en Hamburgo y muerto en Viena; editó las sinfonías de Schubert."
+    },
+    "explication": "Muerto con solo 31 años, oficialmente de fiebre tifoidea, con la salud ya minada por la sífilis, Schubert compuso aun así más de 600 lieder (canciones para voz y piano), un corpus de rara riqueza para una vida tan breve.\n\nFuente: https://fr.wikipedia.org/wiki/Franz_Schubert",
+    "astuce": null
+  },
+  {
+    "id": "d2e9551b-185a-474f-8364-8b1c2bc597d9",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor barroco inglés es autor de «Dido y Eneas», considerada la primera gran ópera inglesa?",
+    "reponse": "Henry Purcell",
+    "choix": [
+      "Henry Purcell",
+      "Georg Friedrich Händel",
+      "Claudio Monteverdi",
+      "John Blow"
+    ],
+    "notesParChoix": {
+      "Georg Friedrich Händel": "Nacido en 1685, era aún un niño cuando se estrenó esta ópera.",
+      "Claudio Monteverdi": "Compositor italiano muerto en 1643: no escribió ninguna ópera inglesa.",
+      "John Blow": "Compositor inglés, maestro de Purcell, menos célebre que su discípulo."
+    },
+    "explication": "Henry Purcell (1659-1695) la escribió para el internado de señoritas que Josias Priest dirigía en Chelsea, donde se estrenó hacia 1689, con libreto de Nahum Tate.\n\nFuente: https://fr.wikipedia.org/wiki/Henry_Purcell",
+    "astuce": "Händel llega a Londres en 1710 y Blow firma «Venus y Adonis»: «Dido» es de Purcell."
+  },
+  {
+    "id": "769d5749-6e1c-4e0a-a6a6-dc183b6a6224",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor barroco es autor de «Las cuatro estaciones»?",
+    "reponse": "Antonio Vivaldi",
+    "choix": [
+      "Antonio Vivaldi",
+      "Johann Sebastian Bach",
+      "Georg Friedrich Händel",
+      "Arcangelo Corelli"
+    ],
+    "notesParChoix": {
+      "Johann Sebastian Bach": "Alemán, gran admirador de Vivaldi, de quien transcribió al menos diez conciertos.",
+      "Georg Friedrich Händel": "Sajón nacionalizado inglés, autor de la Música acuática.",
+      "Arcangelo Corelli": "Violinista italiano (1653-1713), maestro del concerto grosso, muerto doce años antes de publicarse Las estaciones."
+    },
+    "explication": "Publicados en 1725 en Ámsterdam, estos cuatro conciertos para violín figuran entre las obras clásicas más tocadas y grabadas del mundo, cada uno asociado a un soneto que describe su estación.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Quatre_Saisons_(Vivaldi)",
+    "astuce": "Vivaldi, el «cura rojo» de Venecia, compone Las cuatro estaciones."
+  },
+  {
+    "id": "a55c90d0-c745-4359-830a-ef992d418760",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor de origen alemán, nacionalizado británico, es autor del oratorio «El Mesías» y de su célebre «Aleluya»?",
+    "reponse": "Georg Friedrich Händel",
+    "choix": [
+      "Georg Friedrich Händel",
+      "Johann Sebastian Bach",
+      "Henry Purcell",
+      "Joseph Haydn"
+    ],
+    "notesParChoix": {
+      "Johann Sebastian Bach": "Compositor alemán nacido el mismo año que Händel, 1685, autor de la «Pasión según san Mateo».",
+      "Henry Purcell": "Compositor inglés muerto en 1695, autor de la ópera «Dido y Eneas».",
+      "Joseph Haydn": "Compositor austríaco, autor del oratorio «La Creación»."
+    },
+    "explication": "Estrenado en Dublín en 1742, «El Mesías» se dio en Londres al año siguiente: la leyenda dice que Jorge II se puso en pie durante el «Aleluya», de ahí la costumbre de escucharlo de pie, pero nada prueba que el rey estuviera en la sala.\n\nFuente: https://en.wikipedia.org/wiki/Messiah_(Handel)",
+    "astuce": "Nacidos en 1685, él y Bach nunca se vieron: Bach se quedó en Alemania, Händel se fue a Londres."
+  },
+  {
+    "id": "54a286b3-6aae-4f00-b87d-e69ec374c815",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor del siglo XX, ligado al teatro de Bertolt Brecht, escribió la música de «La ópera de los tres centavos» y su célebre «Balada de Mackie»?",
+    "reponse": "Kurt Weill",
+    "choix": [
+      "Kurt Weill",
+      "Paul Hindemith",
+      "Hanns Eisler",
+      "Arnold Schönberg"
+    ],
+    "notesParChoix": {
+      "Paul Hindemith": "Compositor y violista alemán, autor de la ópera «Mathis el pintor»; la música de La ópera de los tres centavos no es suya.",
+      "Hanns Eisler": "Otro gran compositor de Brecht (La medida, La madre), discípulo de Schönberg; pero La ópera de los tres centavos es de Weill.",
+      "Arnold Schönberg": "Compositor austríaco, inventor del dodecafonismo y maestro de Hanns Eisler."
+    },
+    "explication": "Estrenada en 1928 en Berlín, dos siglos después de «The Beggar's Opera» de John Gay (1728), de la que Brecht y Weill parten, la obra mezcla jazz, cabaré y una mordaz crítica social; su canción inicial se convirtió en un estándar versionado por muchos artistas, como Louis Armstrong con el título «Mack the Knife».\n\nFuente: https://fr.wikipedia.org/wiki/L%27Op%C3%A9ra_de_quat%27sous",
+    "astuce": "Con Brecht, Weill firma el cabaré y a Mackie; Eisler, los cantos de lucha."
+  }
+]

@@ -1,0 +1,821 @@
+[
+  {
+    "id": "01213add-5469-4ada-9668-7c0f7c8892c4",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor es célebre por sus cuadros de relojes blandos, como «La persistencia de la memoria»?",
+    "reponse": "Salvador Dalí",
+    "choix": [
+      "Salvador Dalí",
+      "René Magritte",
+      "Max Ernst",
+      "Joan Miró"
+    ],
+    "notesParChoix": null,
+    "explication": "Figura clave del surrealismo, Dalí cultivó un personaje público excéntrico casi tanto como su pintura, de imágenes oníricas y técnica muy cuidada. Contaba que los relojes blandos de «La persistencia de la memoria» se los había inspirado un camembert derritiéndose.\n\nFuente: https://fr.wikipedia.org/wiki/Salvador_Dal%C3%AD",
+    "astuce": "Los relojes de DALÍ se derriten como un camembert al sol: lo decía él mismo."
+  },
+  {
+    "id": "ac05450a-e84e-40d4-b951-82377e151cc8",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor es autor de «La Libertad guiando al pueblo», inspirado en las Tres Gloriosas de 1830?",
+    "reponse": "Eugène Delacroix",
+    "choix": [
+      "Eugène Delacroix",
+      "Théodore Géricault",
+      "Jacques-Louis David",
+      "Jean-Auguste-Dominique Ingres"
+    ],
+    "notesParChoix": {
+      "Théodore Géricault": "Autor de «La balsa de la Medusa», cuya composición piramidal retoma Delacroix; murió en 1824, seis años antes de las Tres Gloriosas.",
+      "Jacques-Louis David": "Líder del neoclasicismo, pintor de «La coronación de Napoleón»; murió en Bruselas en 1825.",
+      "Jean-Auguste-Dominique Ingres": "Defensor del clasicismo, opuesto a Delacroix en el Salón de 1824; autor de «La gran odalisca»."
+    },
+    "explication": "La figura alegórica de la Libertad, con el pecho descubierto y la bandera tricolor en la mano, se volvió una de las imágenes más reconocibles de la República francesa, reproducida en los billetes de 100 francos.\n\nFuente: https://fr.wikipedia.org/wiki/La_Libert%C3%A9_guidant_le_peuple",
+    "astuce": "Géricault pinta la balsa; Delacroix, la barricada: dos románticos que se confunden."
+  },
+  {
+    "id": "9f945101-b88c-4042-b915-01c0b580a859",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor es autor de «El caminante sobre el mar de nubes»?",
+    "reponse": "Caspar David Friedrich",
+    "choix": [
+      "Caspar David Friedrich",
+      "William Turner",
+      "John Constable",
+      "Philipp Otto Runge"
+    ],
+    "notesParChoix": {
+      "William Turner": "Pintor romántico británico, maestro de la luz, otro cuadro.",
+      "John Constable": "Paisajista británico, autor de El carro de heno.",
+      "Philipp Otto Runge": "Pintor romántico alemán contemporáneo, menos célebre."
+    },
+    "explication": "Caspar David Friedrich (1774-1840), gran figura del romanticismo alemán, pintó El caminante sobre el mar de nubes hacia 1818.\n\nFuente: https://fr.wikipedia.org/wiki/Caspar_David_Friedrich",
+    "astuce": "Una silueta de espaldas ante la inmensidad: la firma de Friedrich, que vuelve a ella sin cesar."
+  },
+  {
+    "id": "38ffe228-ab3e-4e4c-962b-b560ff66ea82",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor y escultor de la Escuela de París es célebre por sus retratos y desnudos de rostros alargados y cuellos estirados?",
+    "reponse": "Amedeo Modigliani",
+    "choix": [
+      "Amedeo Modigliani",
+      "Chaïm Soutine",
+      "Marc Chagall",
+      "Moïse Kisling"
+    ],
+    "notesParChoix": {
+      "Chaïm Soutine": "Pintor de la Escuela de París, de estilo expresionista atormentado, sin esos rostros estirados.",
+      "Marc Chagall": "Pintor de la Escuela de París, de universo onírico distinto, sin esas deformaciones.",
+      "Moïse Kisling": "Retratista de la Escuela de París, de estilo más realista que Modigliani."
+    },
+    "explication": "Amedeo Modigliani (1884-1920), pintor italiano de la Escuela de París, desarrolló un estilo reconocible por sus formas estiradas hasta la deformación, sobre todo los cuellos largos, que ya se ven en las cabezas de piedra que esculpió entre 1909 y 1914.\n\nFuente: https://fr.wikipedia.org/wiki/Amedeo_Modigliani",
+    "astuce": null
+  },
+  {
+    "id": "0aa13eb7-70b3-4168-9021-e4008acf2243",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor flamenco barroco, activo en Amberes y autor de «El descendimiento» de su catedral, dirigía un enorme taller y trabajó para las grandes cortes de Europa?",
+    "reponse": "Pedro Pablo Rubens",
+    "choix": [
+      "Pedro Pablo Rubens",
+      "Anton van Dyck",
+      "Jacob Jordaens",
+      "Frans Hals"
+    ],
+    "notesParChoix": {
+      "Anton van Dyck": "Discípulo de Rubens, retratista que llegó a pintor de la corte de Inglaterra.",
+      "Jacob Jordaens": "Pintor flamenco contemporáneo, menos prestigioso que Rubens.",
+      "Frans Hals": "Pintor del Siglo de Oro neerlandés, nacido en Amberes pero afincado en Haarlem desde niño, donde hizo toda su carrera de retratista."
+    },
+    "explication": "Pedro Pablo Rubens (1577-1640), gran pintor flamenco del barroco, pintó «El descendimiento» para la catedral de Amberes entre 1611 y 1614. Su casa-taller de Amberes es hoy un museo.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_Paul_Rubens",
+    "astuce": null
+  },
+  {
+    "id": "a9d9de1c-a99f-43d9-b931-a5df6e81cfe3",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés del siglo XVII, célebre por sus escenas nocturnas a la luz de las velas, es autor de «El tramposo del as de diamantes»?",
+    "reponse": "Georges de La Tour",
+    "choix": [
+      "Georges de La Tour",
+      "Nicolas Poussin",
+      "Valentin de Boulogne",
+      "Philippe de Champaigne"
+    ],
+    "notesParChoix": {
+      "Nicolas Poussin": "Pintor francés clásico instalado en Roma, sin escenas nocturnas a la luz de velas.",
+      "Valentin de Boulogne": "Caravaggista francés muerto en Roma en 1632: también pintó «Tramposos» (Dresde), pero no el del as de diamantes.",
+      "Philippe de Champaigne": "Pintor francés de origen flamenco, cercano a los jansenistas, de estilo muy distinto."
+    },
+    "explication": "El Louvre fecha su «Tramposo del as de diamantes» hacia 1636-1640 y lo compró en 1972; La Tour pintó otra versión, «El tramposo del as de tréboles», conservada en Fort Worth.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Tricheur_%C3%A0_l%27as_de_carreau",
+    "astuce": "TOUR es «torre» en francés: La TOUR, como un faro, ilumina sus noches con velas."
+  },
+  {
+    "id": "5fadb494-db35-487b-b203-5b05309d3c5c",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés neoclásico, defensor de la primacía del dibujo sobre el color, es autor de «La gran odalisca»?",
+    "reponse": "Ingres",
+    "choix": [
+      "Ingres",
+      "David",
+      "Delacroix",
+      "Chassériau"
+    ],
+    "notesParChoix": {
+      "David": "Maestro de Ingres, líder del neoclasicismo, autor de El juramento de los Horacios.",
+      "Delacroix": "Líder del romanticismo, rival de Ingres, defensor del color.",
+      "Chassériau": "Pintor francés, discípulo de Ingres, que mezcló clasicismo y romanticismo."
+    },
+    "explication": "Jean-Auguste-Dominique Ingres (1780-1867), discípulo de David, pintó La gran odalisca en 1814 (expuesta en el Salón de 1819); defendió la primacía del dibujo frente al romanticismo de Delacroix y sacrificaba gustoso la anatomía a la línea: su Odalisca tiene la espalda varias vértebras de más.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Auguste-Dominique_Ingres",
+    "astuce": null
+  },
+  {
+    "id": "1ba1211f-f8e6-4c4f-8b9d-086441dd4d73",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor posimpresionista francés, que se fue a vivir a Tahití y luego a las Marquesas, consideraba «¿De dónde venimos? ¿Quiénes somos? ¿Adónde vamos?» su testamento pictórico?",
+    "reponse": "Paul Gauguin",
+    "choix": [
+      "Paul Gauguin",
+      "Paul Cézanne",
+      "Henri Rousseau",
+      "Émile Bernard"
+    ],
+    "notesParChoix": {
+      "Paul Cézanne": "Posimpresionista que se quedó en Francia y nunca fue a la Polinesia.",
+      "Henri Rousseau": "Pintor naíf francés que nunca fue a Tahití; pintaba sus selvas en París.",
+      "Émile Bernard": "Pintor francés, amigo y corresponsal de Gauguin, cofundador del sintetismo."
+    },
+    "explication": "Paul Gauguin (1848-1903) pintó «¿De dónde venimos? ¿Quiénes somos? ¿Adónde vamos?» en 1897-1898; lo consideraba su obra mayor, hoy en el Museum of Fine Arts de Boston.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Gauguin",
+    "astuce": null
+  },
+  {
+    "id": "17416a54-2fca-4e7f-8f23-830fd2d95f59",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, líder del neoclasicismo y cercano a la Revolución, es autor de «La muerte de Marat» y «La coronación de Napoleón»?",
+    "reponse": "Jacques-Louis David",
+    "choix": [
+      "Jacques-Louis David",
+      "Jean-Auguste-Dominique Ingres",
+      "Antoine-Jean Gros",
+      "François Gérard"
+    ],
+    "notesParChoix": {
+      "Jean-Auguste-Dominique Ingres": "Discípulo de David, continuó el neoclasicismo, autor de La gran odalisca.",
+      "Antoine-Jean Gros": "Discípulo de David, pintor de las epopeyas napoleónicas (Los apestados de Jaffa), que anuncian el romanticismo.",
+      "François Gérard": "Discípulo de David, retratista neoclásico del Imperio (Madame Récamier), apodado «pintor de reyes, rey de los pintores»."
+    },
+    "explication": "Jacques-Louis David (1748-1825), diputado que votó la muerte de Luis XVI, es considerado el líder del neoclasicismo; El juramento de los Horacios (1785) y La muerte de Marat (1793) figuran entre sus obras mayores.\n\nFuente: https://fr.wikipedia.org/wiki/Jacques-Louis_David",
+    "astuce": "Ingres, Gros y Gérard fueron sus alumnos: el maestro del neoclasicismo es David."
+  },
+  {
+    "id": "d3fcd2c4-be10-4ec4-84b7-6baf7f0504ca",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, «padre del arte moderno», invitó a tratar la naturaleza «con el cilindro, la esfera y el cono» y pintó una serie de la montaña Sainte-Victoire?",
+    "reponse": "Paul Cézanne",
+    "choix": [
+      "Paul Cézanne",
+      "Claude Monet",
+      "Vincent van Gogh",
+      "Paul Gauguin"
+    ],
+    "notesParChoix": {
+      "Claude Monet": "Ni la fórmula geométrica ni la serie de la Sainte-Victoire son suyas.",
+      "Vincent van Gogh": "No era francés, y ni la fórmula ni la Sainte-Victoire son suyas.",
+      "Paul Gauguin": "También francés, pero ni la fórmula ni la serie de la Sainte-Victoire son suyas."
+    },
+    "explication": "La fórmula viene de una carta de 1904 al pintor Émile Bernard, y los cubistas se reclamarán herederos suyos. Desde 1886 representó la montaña Sainte-Victoire en casi ochenta obras, la mitad en acuarela.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+    "astuce": "Nacido y muerto en Aix-en-Provence, amigo de infancia de Zola: Cézanne pintaba su montaña."
+  },
+  {
+    "id": "e16bb975-5d2d-45cd-8009-14c3d5c24f7a",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, muerto en 1891 con solo 31 años, pintó «Tarde de domingo en la isla de la Grande Jatte»?",
+    "reponse": "Georges Seurat",
+    "choix": [
+      "Georges Seurat",
+      "Paul Signac",
+      "Camille Pissarro",
+      "Paul Cézanne"
+    ],
+    "notesParChoix": null,
+    "explication": "Seurat trabajó en ella de 1884 a 1886 y la presentó en 1886 en la octava exposición impresionista; el lienzo, de más de tres metros de ancho, está en el Art Institute of Chicago.\n\nFuente: https://fr.wikipedia.org/wiki/Un_dimanche_apr%C3%A8s-midi_%C3%A0_l%27%C3%AEle_de_la_Grande_Jatte",
+    "astuce": "La Grande Jatte, toda a puntos: Seurat los inventa; su discípulo Signac los prolonga."
+  },
+  {
+    "id": "4c745c3b-9421-45df-8083-4ac8ca9f6bb7",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor francés, muerto a los 32 años, es autor de «La balsa de la Medusa», inspirado en el naufragio de una fragata francesa en 1816?",
+    "reponse": "Théodore Géricault",
+    "choix": [
+      "Théodore Géricault",
+      "Eugène Delacroix",
+      "Jacques-Louis David",
+      "Horace Vernet"
+    ],
+    "notesParChoix": {
+      "Eugène Delacroix": "Pintor romántico de la generación siguiente, autor de La Libertad guiando al pueblo.",
+      "Jacques-Louis David": "Pintor neoclásico anterior, no romántico.",
+      "Horace Vernet": "Pintor francés contemporáneo, especialista en escenas militares."
+    },
+    "explication": "Théodore Géricault (1791-1824), figura del romanticismo, pintó La balsa de la Medusa (1818-1819), inspirada en el naufragio de la fragata Medusa frente a Mauritania en 1816.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9odore_G%C3%A9ricault",
+    "astuce": "Se confunden: La Libertad guiando al pueblo es de Delacroix; la Balsa, de Géricault."
+  },
+  {
+    "id": "add6761a-60ad-4acc-8edd-eae1128be8d6",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor italiano del Quattrocento, maestro de la perspectiva y la geometría, es autor de «La flagelación de Cristo» y «La leyenda de la Vera Cruz»?",
+    "reponse": "Piero della Francesca",
+    "choix": [
+      "Piero della Francesca",
+      "Paolo Uccello",
+      "Andrea Mantegna",
+      "Fra Angélico"
+    ],
+    "notesParChoix": {
+      "Paolo Uccello": "Pintor florentino también apasionado por la perspectiva, pero autor de La batalla de San Romano.",
+      "Andrea Mantegna": "Pintor de Mantua, maestro del escorzo, no autor de La flagelación de Cristo.",
+      "Fra Angélico": "Fraile dominico y pintor, autor de La Anunciación, no de La flagelación."
+    },
+    "explication": "Pintor y matemático, Piero della Francesca (h. 1415-1492) escribió también el «De prospectiva pingendi», un tratado que explica a los artistas cómo usar la perspectiva en sus cuadros.\n\nFuente: https://fr.wikipedia.org/wiki/Piero_della_Francesca",
+    "astuce": "Uccello, «el pájaro», pinta batallas; el matemático de la Flagelación es Piero."
+  },
+  {
+    "id": "b53bf16e-6886-4632-9e53-19f605cd3410",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor japonés, maestro de la estampa, es autor de «La gran ola de Kanagawa»?",
+    "reponse": "Katsushika Hokusai",
+    "choix": [
+      "Katsushika Hokusai",
+      "Utagawa Hiroshige",
+      "Kitagawa Utamaro",
+      "Utagawa Kuniyoshi"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta estampa, hecha hacia 1831, forma parte de una serie llamada Treinta y seis vistas del monte Fuji, visible al fondo bajo la ola; la serie inspiró a pintores europeos como Monet o Van Gogh.\n\nFuente: https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa",
+    "astuce": "Hokusai, la Ola y el Fuji; Hiroshige, las postas del Tōkaidō; Utamaro, las bellas mujeres."
+  },
+  {
+    "id": "ea36a554-0ecb-42fe-b88b-8db806b0bf76",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor mexicano, líder del muralismo, pintó el fresco «Epopeya del pueblo mexicano» en el Palacio Nacional de México entre 1929 y 1935?",
+    "reponse": "Diego Rivera",
+    "choix": [
+      "Diego Rivera",
+      "David Alfaro Siqueiros",
+      "José Clemente Orozco",
+      "Rufino Tamayo"
+    ],
+    "notesParChoix": {
+      "David Alfaro Siqueiros": "Otro gran muralista mexicano, pero no el autor de este fresco.",
+      "José Clemente Orozco": "Otro gran muralista mexicano, de estilo más sombrío y dramático.",
+      "Rufino Tamayo": "Pintor mexicano que se mantuvo al margen del muralismo político."
+    },
+    "explication": "El fresco cubre las paredes de la escalera principal del palacio, en 276 m²: el México prehispánico al norte, de la Conquista a la Revolución al oeste y una visión marxista del siglo XX al sur.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89pop%C3%A9e_du_peuple_mexicain",
+    "astuce": "«El elefante y la paloma»: Diego Rivera, coloso de los muros, y su mujer Frida Kahlo."
+  },
+  {
+    "id": "ee1b07a4-ce7d-401d-9ac3-cf0d66f9d0b3",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor nacido en Kiev, fundador del suprematismo, pintó en 1915 «Cuadrado negro sobre fondo blanco», hoy en la galería Tretiakov de Moscú?",
+    "reponse": "Kazimir Malévich",
+    "choix": [
+      "Kazimir Malévich",
+      "Vasili Kandinsky",
+      "Vladímir Tatlin",
+      "El Lissitzky"
+    ],
+    "notesParChoix": {
+      "Vasili Kandinsky": "También pintor ruso, pero el suprematismo no es suyo.",
+      "Vladímir Tatlin": "Artista de la vanguardia rusa, pero el Cuadrado negro no es suyo.",
+      "El Lissitzky": "Artista ruso influido por Malévich, no el autor del Cuadrado negro."
+    },
+    "explication": "Mostrado por primera vez a finales de 1915 en Petrogrado, en la exposición «0,10», el cuadro colgaba en lo alto de una esquina de la sala: el lugar de los iconos en las casas campesinas rusas.\n\nFuente: https://fr.wikipedia.org/wiki/Carr%C3%A9_noir_sur_fond_blanc",
+    "astuce": "Hasta el coche fúnebre llevaba un cuadrado negro: Malévich, suprematista hasta su funeral (1935)."
+  },
+  {
+    "id": "bc820337-ca4e-45d5-8b5e-b5c34b491d29",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor neerlandés, cofundador de De Stijl, teorizó el «neoplasticismo», hecho de líneas negras horizontales y verticales y planos de colores primarios?",
+    "reponse": "Piet Mondrian",
+    "choix": [
+      "Piet Mondrian",
+      "Theo van Doesburg",
+      "Vasili Kandinsky",
+      "Kazimir Malévich"
+    ],
+    "notesParChoix": {
+      "Theo van Doesburg": "Cofundador de De Stijl con Mondrian; introdujo luego la diagonal en sus lienzos, lo que llevó a Mondrian a dejar el grupo.",
+      "Vasili Kandinsky": "Pionero de la abstracción, pero de estilo lírico, no geométrico estricto.",
+      "Kazimir Malévich": "Fundador del suprematismo ruso, no del neoplasticismo neerlandés."
+    },
+    "explication": "Piet Mondrian (1872-1944) fue renunciando a la curva y la diagonal para quedarse solo con la línea recta y el color primario; la revista De Stijl, fundada en 1917, fue la plataforma de sus escritos.\n\nFuente: https://fr.wikipedia.org/wiki/Piet_Mondrian",
+    "astuce": null
+  },
+  {
+    "id": "233e750d-0547-40cc-8de5-d084fa0f2e80",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor neerlandés, célebre por «La noche estrellada», se cortó un día parte de la oreja?",
+    "reponse": "Vincent van Gogh",
+    "choix": [
+      "Vincent van Gogh",
+      "Rembrandt",
+      "Johannes Vermeer",
+      "Piet Mondrian"
+    ],
+    "notesParChoix": null,
+    "explication": "Van Gogh se mutiló la oreja en Arlés en diciembre de 1888; unos meses después ingresó en el asilo de Saint-Rémy, donde pintó La noche estrellada en 1889. En vida apenas vendió un puñado de obras, entre ellas un solo cuadro documentado, La viña roja, que la pintora Anna Boch compró por 400 francos en 1890, pese a haber producido más de 2000 obras. Su reconocimiento póstumo contrasta violentamente con la miseria y la enfermedad mental que marcaron su vida.\n\nFuente: https://fr.wikipedia.org/wiki/Vincent_van_Gogh",
+    "astuce": null
+  },
+  {
+    "id": "5ff42a41-1470-475c-a7b3-0b5d34ac7dc5",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor rococó francés es autor de «El columpio», escena galante con una joven balanceándose?",
+    "reponse": "Jean-Honoré Fragonard",
+    "choix": [
+      "Jean-Honoré Fragonard",
+      "Antoine Watteau",
+      "François Boucher",
+      "Jean-Baptiste Greuze"
+    ],
+    "notesParChoix": {
+      "Antoine Watteau": "Pintor rococó anterior, creador de las fiestas galantes.",
+      "François Boucher": "Pintor rococó, maestro de Fragonard, de estilo igual de galante.",
+      "Jean-Baptiste Greuze": "Pintor francés del XVIII, más bien moralizante, no del rococó galante."
+    },
+    "explication": "Jean-Honoré Fragonard (1732-1806) pintó El columpio hacia 1767-1768, hoy en la Wallace Collection de Londres: la zapatilla de la joven sale volando hacia el amante escondido en el arbusto.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Honor%C3%A9_Fragonard",
+    "astuce": "Nacido en Grasse, dio nombre a una casa de perfumes de la ciudad: Fragonard."
+  },
+  {
+    "id": "03afad28-e54a-44de-ab18-232409fcb3f9",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor surrealista belga es autor de «La traición de las imágenes», con una pipa y la frase «Esto no es una pipa»?",
+    "reponse": "René Magritte",
+    "choix": [
+      "René Magritte",
+      "Salvador Dalí",
+      "Max Ernst",
+      "Yves Tanguy"
+    ],
+    "notesParChoix": null,
+    "explication": "El cuadro juega con la diferencia entre un objeto real y su mera representación pictórica. Dalí, en cambio, era español.\n\nFuente: https://fr.wikipedia.org/wiki/Ren%C3%A9_Magritte",
+    "astuce": null
+  },
+  {
+    "id": "529b7842-6416-4198-b23d-fd7c0225add8",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor, afincado en Toledo, donde pintó «El entierro del conde de Orgaz», es conocido por sus figuras alargadas y su luz irreal?",
+    "reponse": "El Greco",
+    "choix": [
+      "El Greco",
+      "Diego Velázquez",
+      "Francisco de Goya",
+      "Bartolomé Esteban Murillo"
+    ],
+    "notesParChoix": {
+      "Diego Velázquez": "Pintor español posterior (siglo XVII), autor de Las meninas.",
+      "Francisco de Goya": "Pintor español de los siglos XVIII-XIX, muy posterior al Greco.",
+      "Bartolomé Esteban Murillo": "Pintor barroco de Sevilla (1617-1682), conocido por «Niño espulgándose»: nació más de tres años después de la muerte del Greco."
+    },
+    "explication": "El Greco (Domínikos Theotokópoulos, 1541-1614), «el griego», nacido en Creta, trabajó en Toledo desde 1577 y vivió allí hasta su muerte; pintó allí «El entierro del conde de Orgaz» (1586-1588). Firmaba sus lienzos en letras griegas.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Greco",
+    "astuce": null
+  },
+  {
+    "id": "355d7018-23d5-4f69-987c-55ab9b83f964",
+    "statut": "traduite",
+    "enonce": "¿Qué pintor, teórico del arte espiritual, es considerado uno de los pioneros de la pintura abstracta a principios de los años 1910?",
+    "reponse": "Vasili Kandinsky",
+    "choix": [
+      "Vasili Kandinsky",
+      "Kazimir Malévich",
+      "Piet Mondrian",
+      "Marc Chagall"
+    ],
+    "notesParChoix": {
+      "Kazimir Malévich": "Otro pionero ruso de la abstracción, pero posterior: presentó su Cuadrado negro, emblema del suprematismo, a finales de 1915. «De lo espiritual en el arte» (1911) es de Kandinsky.",
+      "Piet Mondrian": "Pintor neerlandés pionero de la abstracción geométrica, fundador del neoplasticismo.",
+      "Marc Chagall": "También nacido en el Imperio ruso y contemporáneo de Kandinsky, pero siguió siendo figurativo y onírico."
+    },
+    "explication": "El pintor ruso Vasili Kandinsky (1866-1944), autor de «De lo espiritual en el arte» (1911), es reconocido como uno de los pioneros del arte abstracto. Titulaba muchos lienzos como piezas musicales, «Improvisación» o «Composición»: su Composición VII (1913) es un paso clave hacia la no figuración.\n\nFuente: https://fr.wikipedia.org/wiki/Vassily_Kandinsky",
+    "astuce": "Abstracto hacia 1911, Kandinsky precede al Cuadrado negro (1915) y a las rejillas de Mondrian."
+  },
+  {
+    "id": "25ba63d0-d651-4c43-816f-2f7348f3ecc5",
+    "statut": "traduite",
+    "enonce": "¿Qué fotógrafo francés documentó sistemáticamente las calles del viejo París antes de su transformación y vendía en vida copias a la Biblioteca Nacional y al museo Carnavalet?",
+    "reponse": "Eugène Atget",
+    "choix": [
+      "Eugène Atget",
+      "Nadar",
+      "Robert Doisneau",
+      "Brassaï"
+    ],
+    "notesParChoix": {
+      "Nadar": "Fotógrafo francés anterior, pionero del retrato, sin esta documentación del viejo París.",
+      "Robert Doisneau": "Fotógrafo francés posterior (siglo XX), con escenas de calle pero de otra época.",
+      "Brassaï": "Fotógrafo francohúngaro, célebre por el París nocturno, con otro enfoque."
+    },
+    "explication": "Eugène Atget (1857-1927) documentó metódicamente el viejo París antes de su modernización y dejó una obra de varios miles de negativos, como la serie «París pintoresco». A su muerte, Monumentos Históricos adquirió 2000 de sus placas; en 1928, la estadounidense Berenice Abbott compró parte del resto de su taller, que el MoMA adquirió en 1968. El cartel de su estudio anunciaba «Documentos para artistas»: sus vistas servían de modelos, y pintores como Utrillo o Braque se las compraban.\n\nFuente: https://fr.wikipedia.org/wiki/Eug%C3%A8ne_Atget",
+    "astuce": "Nadar hace los retratos; Brassaï, el París nocturno; Atget, las calles vacías al amanecer."
+  },
+  {
+    "id": "5030e0ee-83d3-4e70-aa54-52d74e255141",
+    "statut": "traduite",
+    "enonce": "¿Qué escultor inventó el «móvil», escultura suspendida que anima el movimiento del aire, con un nombre propuesto por Marcel Duchamp?",
+    "reponse": "Alexander Calder",
+    "choix": [
+      "Alexander Calder",
+      "Isamu Noguchi",
+      "David Smith",
+      "Jean Tinguely"
+    ],
+    "notesParChoix": {
+      "Isamu Noguchi": "Escultor y diseñador japonés-estadounidense, no el inventor del móvil.",
+      "David Smith": "Escultor estadounidense de estructuras metálicas soldadas, no de estos móviles colgantes.",
+      "Jean Tinguely": "Escultor suizo de máquinas cinéticas, posterior al móvil de Calder."
+    },
+    "explication": "El escultor estadounidense Alexander Calder (1898-1976), ingeniero de formación, creó esculturas en movimiento que Marcel Duchamp bautizó «móviles» en 1931; Calder las expuso con ese nombre en París, en la galería Vignon, en 1932. A las que no se mueven, Arp las llamó «stabiles».\n\nFuente: https://calder.org/historical-photos/calder-ses-mobiles-1932",
+    "astuce": null
+  },
+  {
+    "id": "b77176a1-7ba5-4a05-b33a-9d1fad7f54c6",
+    "statut": "traduite",
+    "enonce": "¿Qué escultor y arquitecto italiano del barroco, el «segundo Miguel Ángel», diseñó la columnata de la plaza de San Pedro y esculpió «El éxtasis de santa Teresa»?",
+    "reponse": "Bernini",
+    "choix": [
+      "Bernini",
+      "Alessandro Algardi",
+      "Francesco Borromini",
+      "Donatello"
+    ],
+    "notesParChoix": {
+      "Alessandro Algardi": "Escultor y arquitecto barroco boloñés, rival de Bernini en Roma y favorito de Inocencio X.",
+      "Francesco Borromini": "Arquitecto barroco nacido en el Tesino, activo en Roma, rival de Bernini.",
+      "Donatello": "Escultor del primer Renacimiento, muy anterior al barroco."
+    },
+    "explication": "Gian Lorenzo Bernini (1598-1680) diseñó la columnata de la plaza de San Pedro y esculpió El éxtasis de santa Teresa, obra emblemática del barroco romano.\n\nFuente: https://fr.wikipedia.org/wiki/Gian_Lorenzo_Bernini",
+    "astuce": "Bernini esculpe Y construye; Borromini, su gran rival, solo construye."
+  },
+  {
+    "id": "d1230173-393a-4f05-b4d9-b3bd1df75af2",
+    "statut": "traduite",
+    "enonce": "¿Qué escultor y diseñador creó las lámparas «Akari», inspiradas en los farolillos tradicionales de la ciudad japonesa de Gifu?",
+    "reponse": "Isamu Noguchi",
+    "choix": [
+      "Isamu Noguchi",
+      "George Nakashima",
+      "Yoshitomo Nara",
+      "Takashi Murakami"
+    ],
+    "notesParChoix": {
+      "George Nakashima": "Diseñador y ebanista japonés-estadounidense, de muebles de madera, no de estas lámparas.",
+      "Yoshitomo Nara": "Nacido en 1959, después de las primeras Akari.",
+      "Takashi Murakami": "Nacido en 1962, mucho después de las primeras Akari."
+    },
+    "explication": "Isamu Noguchi (1904-1988), escultor y diseñador japonés-estadounidense, creó las lámparas Akari desde los años 1950, inspiradas en los farolillos de la pesca con cormoranes de Gifu.\n\nFuente: https://fr.wikipedia.org/wiki/Isamu_Noguchi",
+    "astuce": "Akari significa «luz»; la mesa baja de cristal Noguchi también es de Isamu Noguchi."
+  },
+  {
+    "id": "d7db9c40-04e5-48c6-a8ce-d4d6c1aa9d38",
+    "statut": "traduite",
+    "enonce": "¿Qué estilo arquitectónico, de arcos apuntados, domina las grandes catedrales europeas del siglo XII al XV?",
+    "reponse": "El gótico",
+    "choix": [
+      "El gótico",
+      "El románico",
+      "El barroco",
+      "El neoclásico"
+    ],
+    "notesParChoix": null,
+    "explication": "Con el arco apuntado y las nuevas bóvedas, el peso del edificio se concentra en los pilares: descargados, los muros se abren con grandes ventanas, de ahí las inmensas vidrieras de catedrales como Notre-Dame de París o Chartres.\n\nFuente: https://fr.wikipedia.org/wiki/Architecture_gothique",
+    "astuce": "«Gótico» fue primero un insulto: arte de bárbaros, aunque los godos no tienen nada que ver."
+  },
+  {
+    "id": "a88a71fd-7fbe-4b95-aebf-84e4df9af98e",
+    "statut": "traduite",
+    "enonce": "¿Qué estilo artístico y arquitectónico de los años 1920-1930 destaca por formas geométricas depuradas y materiales lujosos, como en el edificio Chrysler de Nueva York?",
+    "reponse": "El art déco",
+    "choix": [
+      "El art déco",
+      "El art nouveau",
+      "La Bauhaus",
+      "El brutalismo"
+    ],
+    "notesParChoix": {
+      "El art nouveau": "Estilo de volutas y formas orgánicas, dominante hacia 1900; el art déco le responde con la geometría.",
+      "La Bauhaus": "Escuela alemana de arquitectura y artes aplicadas fundada en 1919 por Walter Gropius, más funcional que lujosa.",
+      "El brutalismo": "Estilo arquitectónico sin ornamentos, que exalta el hormigón, en boga de los años 1950 a los 1970."
+    },
+    "explication": "El nombre viene de la Exposición Internacional de Artes Decorativas de 1925, celebrada en París.\n\nFuente: https://fr.wikipedia.org/wiki/Art_d%C3%A9co",
+    "astuce": "Art nouveau, la curva de las plantas; art déco, el ángulo y el zigzag trazados con regla."
+  },
+  {
+    "id": "aebd1f80-52af-4d67-8257-c27120d4b6fe",
+    "statut": "traduite",
+    "enonce": "¿Qué estilo musical, nacido en los años 1970 en el Bronx de Nueva York, une rap, DJing y baile (break dance)?",
+    "reponse": "El hip-hop",
+    "choix": [
+      "El hip-hop",
+      "El funk",
+      "El disco",
+      "El reggae"
+    ],
+    "notesParChoix": {
+      "El funk": "Los DJ de las fiestas de barrio ponían funk y soul, de los que aislaban los «breaks»: una materia prima del hip-hop, no el género nacido en el Bronx.",
+      "El disco": "El hip-hop nació en parte contra él, como una «respuesta directa a la música disco europeizada».",
+      "El reggae": "Música jamaicana: DJ Kool Herc, nacido en Kingston, llevó al Bronx los sound systems y el toasting, pero el break prolongado fue invento suyo."
+    },
+    "explication": "Nacido en fiestas de barrio organizadas por jóvenes DJ afroamericanos y latinos, el hip-hop llegó desde los años 1980 a los barrios populares del mundo entero, hasta volverse una de las culturas urbanas dominantes.\n\nFuente: https://fr.wikipedia.org/wiki/Hip-hop ; https://en.wikipedia.org/wiki/DJ_Kool_Herc",
+    "astuce": null
+  },
+  {
+    "id": "26176568-94c9-43d4-aa78-a01f0add6806",
+    "statut": "traduite",
+    "enonce": "¿Qué tipo de bóveda, emblema del arte gótico, se apoya en arcos entrecruzados que se unen en la clave?",
+    "reponse": "La bóveda de crucería",
+    "choix": [
+      "La bóveda de crucería",
+      "La bóveda de cañón",
+      "La bóveda de horno",
+      "La bóveda de arista"
+    ],
+    "notesParChoix": {
+      "La bóveda de cañón": "Bóveda semicilíndrica continua, sin arcos cruzados: muy usada en el románico, pesa en toda la longitud de los muros.",
+      "La bóveda de horno": "Media cúpula (un cuarto de esfera) que cubre los ábsides, de la Antigüedad al final del románico.",
+      "La bóveda de arista": "Nacida del cruce de dos bóvedas de cañón: sus aristas solo son líneas de intersección, sin arcos portantes. La de crucería deriva de ella, pero sus nervios son arcos de verdad que sostienen la bóveda."
+    },
+    "explication": "En la bóveda de crucería, arcos diagonales, los nervios, se cruzan en la clave y sostienen plementos ligeros; los empujes se concentran en los pilares, apoyados en arbotantes, y los muros pueden abrirse con grandes vanos. Aparecida ya a finales del siglo XI, en pleno románico (Durham, Lessay), se volvió el emblema de la arquitectura gótica.\n\nFuente: https://fr.wikipedia.org/wiki/Croisée_d'ogives",
+    "astuce": null
+  },
+  {
+    "id": "c8485615-9e85-4d19-8050-c1802e31fdac",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecta, primera mujer en recibir el prestigioso premio Pritzker, en 2004, es conocida por sus formas fluidas y futuristas?",
+    "reponse": "Zaha Hadid",
+    "choix": [
+      "Zaha Hadid",
+      "Kazuyo Sejima",
+      "Odile Decq",
+      "Denise Scott Brown"
+    ],
+    "notesParChoix": null,
+    "explication": "Durante mucho tiempo fue más conocida por sus proyectos no construidos que por sus edificios: su club de Hong Kong, premiado en 1983, nunca se levantó, y su primera gran obra, el cuartel de bomberos de Vitra, en Alemania, es de 1993.\n\nFuente: https://fr.wikipedia.org/wiki/Zaha_Hadid",
+    "astuce": "Apodada «la reina de la curva», nacida en Bagdad: Zaha Hadid."
+  },
+  {
+    "id": "70a5d99b-f652-4805-9ef1-f0ed9dea20b5",
+    "statut": "traduite",
+    "enonce": "¿Qué artista francesa, nacionalizada estadounidense, es autora de «Maman», escultura monumental de una araña gigante, creada en 1999?",
+    "reponse": "Louise Bourgeois",
+    "choix": [
+      "Louise Bourgeois",
+      "Niki de Saint Phalle",
+      "Camille Claudel",
+      "Germaine Richier"
+    ],
+    "notesParChoix": {
+      "Niki de Saint Phalle": "También francoestadounidense, pero autora de las coloridas Nanas.",
+      "Camille Claudel": "Escultora francesa (1864-1943), colaboradora de Rodin, muerta mucho antes de «Maman».",
+      "Germaine Richier": "Escultora francesa (1902-1959) de figuras híbridas, con una «Araña» ya en 1946, pero no «Maman»."
+    },
+    "explication": "«La araña es una oda a mi madre», decía Louise Bourgeois: su madre restauraba tapices, tejedora como la araña. La versión original de Maman, de acero inoxidable, pertenece a la Tate de Londres.\n\nFuente: https://fr.wikipedia.org/wiki/Maman_(sculpture)",
+    "astuce": "Las Nanas de colores son de Niki de Saint Phalle; la araña gigante, de Louise Bourgeois."
+  },
+  {
+    "id": "8bded073-ed46-4abc-8be7-098a1c6182e9",
+    "statut": "traduite",
+    "enonce": "¿Qué cantante de ópera, nacida en Nueva York en 1923 y apodada «La Divina», es considerada una de las mayores sopranos del siglo XX?",
+    "reponse": "Maria Callas",
+    "choix": [
+      "Maria Callas",
+      "Renata Tebaldi",
+      "Joan Sutherland",
+      "Montserrat Caballé"
+    ],
+    "notesParChoix": {
+      "Renata Tebaldi": "Soprano italiana nacida en Pésaro, presentada un tiempo como la gran rival de Callas.",
+      "Joan Sutherland": "Soprano australiana nacida en Sídney, apodada «La Stupenda».",
+      "Montserrat Caballé": "Soprano española nacida en Barcelona, apodada «La Superba»."
+    },
+    "explication": "Hija de inmigrantes griegos, renunció en 1966 a la nacionalidad estadounidense; su relación con el armador Aristóteles Onassis marcó tanto como su carrera lírica.\n\nFuente: https://fr.wikipedia.org/wiki/Maria_Callas",
+    "astuce": "Única griega de las cuatro: su padre había acortado Kalogeropoulos a CALLAS."
+  },
+  {
+    "id": "016641f9-f640-4f95-85c5-97683c215ff9",
+    "statut": "traduite",
+    "enonce": "¿Qué bailarina estadounidense, pionera de la danza moderna, bailaba descalza y con túnica griega, rechazando los códigos del ballet clásico y las puntas?",
+    "reponse": "Isadora Duncan",
+    "choix": [
+      "Isadora Duncan",
+      "Martha Graham",
+      "Loïe Fuller",
+      "Ruth St. Denis"
+    ],
+    "notesParChoix": {
+      "Martha Graham": "Bailarina estadounidense de la generación siguiente, otra pionera de la danza moderna.",
+      "Loïe Fuller": "Bailarina estadounidense de la misma época, otra pionera, célebre por su «danza serpentina» y sus velos.",
+      "Ruth St. Denis": "Bailarina estadounidense de la misma época, otra pionera, conocida por danzas inspiradas en Oriente como «Radha» (1906)."
+    },
+    "explication": "Isadora Duncan (nacida en 1877 o 1878, muerta en 1927) rechazó los códigos del ballet clásico y bailó descalza en un estilo inspirado en las figuras de la antigua Grecia, sentando las bases de la danza moderna.\n\nFuente: https://fr.wikipedia.org/wiki/Isadora_Duncan",
+    "astuce": null
+  },
+  {
+    "id": "ec473d92-940c-48fb-b36a-1c9a6127a5a7",
+    "statut": "traduite",
+    "enonce": "¿Qué bailarina y coreógrafa estadounidense, elegida «bailarina del siglo» por Time en 1998, creó la técnica «contraction-release», centrada en la pelvis?",
+    "reponse": "Martha Graham",
+    "choix": [
+      "Martha Graham",
+      "Isadora Duncan",
+      "Doris Humphrey",
+      "Katherine Dunham"
+    ],
+    "notesParChoix": {
+      "Isadora Duncan": "También estadounidense, pero ni la «contraction-release» ni el título de Time son suyos.",
+      "Doris Humphrey": "Bailarina y coreógrafa estadounidense de la misma generación, pero la «contraction-release» no es su técnica.",
+      "Katherine Dunham": "Bailarina y coreógrafa estadounidense también, pero no es a ella a quien Time distinguió en 1998."
+    },
+    "explication": "Time la distinguió a título póstumo: había muerto en 1991, tras crear 181 coreografías.\n\nFuente: https://fr.wikipedia.org/wiki/Martha_Graham",
+    "astuce": null
+  },
+  {
+    "id": "b25b3a5e-a551-4af7-b1cb-0600c1644327",
+    "statut": "traduite",
+    "enonce": "¿Qué pintora mexicana, que aprendió a pintar postrada en cama tras un grave accidente de autobús en 1925, dejó 55 autorretratos?",
+    "reponse": "Frida Kahlo",
+    "choix": [
+      "Frida Kahlo",
+      "Remedios Varo",
+      "Leonora Carrington",
+      "Tina Modotti"
+    ],
+    "notesParChoix": null,
+    "explication": "Inmovilizada en la cama tras el accidente, pintaba con ayuda de un espejo fijado sobre ella: de sus 143 cuadros, 55 son autorretratos. En 1929 se casó con el muralista Diego Rivera.\n\nFuente: https://fr.wikipedia.org/wiki/Frida_Kahlo",
+    "astuce": null
+  },
+  {
+    "id": "e4979886-e9cd-468a-b044-7c8dc8f8ef1e",
+    "statut": "traduite",
+    "enonce": "¿Qué estatua de mármol, en el centro de la tumba del papa Julio II en San Pietro in Vincoli, en Roma, representa a un profeta con cuernos?",
+    "reponse": "El Moisés",
+    "choix": [
+      "El Moisés",
+      "El David",
+      "El Pensador",
+      "El Zuccone"
+    ],
+    "notesParChoix": {
+      "El David": "Un héroe bíblico sin cuernos, que no pertenece a la tumba de Julio II.",
+      "El Pensador": "No representa a un profeta ni figura en la tumba de Julio II.",
+      "El Zuccone": "También una estatua de mármol de un profeta, pero sin cuernos y hecha para un campanario, no para una tumba."
+    },
+    "explication": "Los cuernos vienen de la Vulgata, la Biblia latina de san Jerónimo, que llama «cornudo» al rostro de Moisés al bajar del Sinaí, donde el hebreo sugiere más bien un rostro radiante; la estatua es de las últimas en seguir esa tradición.\n\nFuente: https://en.wikipedia.org/wiki/Horns_of_Moses",
+    "astuce": "Según la leyenda, Miguel Ángel golpeó la rodilla de su Moisés: «¿Por qué no hablas?»."
+  },
+  {
+    "id": "9292e01d-5777-4ffe-b438-3f030fcde76e",
+    "statut": "traduite",
+    "enonce": "¿Qué estructura de canción, como en «Over the Rainbow», repite tres veces la misma sección, con un puente antes de la última?",
+    "reponse": "La estructura AABA",
+    "choix": [
+      "La estructura AABA",
+      "La estructura estrofa/estribillo",
+      "La estructura ABAB",
+      "La estructura AABABA"
+    ],
+    "notesParChoix": {
+      "La estructura estrofa/estribillo": "Alterna estrofas y estribillo; la forma AABA no tiene estribillo, sino un puente.",
+      "La estructura ABAB": "Dos secciones que se alternan por igual: la principal solo vuelve dos veces.",
+      "La estructura AABABA": "Una AABA prolongada con un segundo puente y un último regreso de A, como «Yesterday» de los Beatles."
+    },
+    "explication": "La sección A lleva la melodía principal; la B, el puente (o «middle eight»), aporta el contraste antes del último regreso de A. Con secciones de ocho compases se llama también forma de 32 compases: es la de la mayoría de los estándares de jazz salidos de Broadway.\n\nFuente: https://fr.wikipedia.org/wiki/Forme_AABA",
+    "astuce": null
+  },
+  {
+    "id": "5490e730-dff3-4378-8ee0-f58bf67a2fa9",
+    "statut": "traduite",
+    "enonce": "¿Qué obra de Masaccio, pintada en Florencia hacia 1425-1428, es de las primeras pinturas con perspectiva lineal, con su bóveda de casetones en trampantojo?",
+    "reponse": "La Santísima Trinidad",
+    "choix": [
+      "La Santísima Trinidad",
+      "El tributo de la moneda",
+      "La Adoración de los Magos",
+      "Adán y Eva expulsados del Edén"
+    ],
+    "notesParChoix": {
+      "El tributo de la moneda": "Fresco de Masaccio en la capilla Brancacci (1424-1427), también en perspectiva, con las líneas de fuga hacia el rostro de Cristo, pero sin bóveda en trampantojo.",
+      "La Adoración de los Magos": "Panel central de la predela del políptico de Pisa, pintado por Masaccio en 1426, hoy en Berlín.",
+      "Adán y Eva expulsados del Edén": "Fresco de Masaccio en la capilla Brancacci (1424-1425), célebre por la desesperación de Adán y Eva."
+    },
+    "explication": "En la iglesia de Santa Maria Novella, Dios Padre sostiene la cruz de Cristo bajo una bóveda de cañón con casetones pintada en trampantojo: según Vasari, «parece que la bóveda horada la pared». El tributo de la moneda, también de Masaccio, aplica igualmente la perspectiva.\n\nFuente: https://fr.wikipedia.org/wiki/La_Trinit%C3%A9_(Masaccio)",
+    "astuce": "Padre, Hijo y paloma: la Trinidad; debajo, un esqueleto dice «Fui lo que tú eres»."
+  },
+  {
+    "id": "37e79af5-e5d6-4a97-8b00-f05bf10a1841",
+    "statut": "traduite",
+    "enonce": "¿Quién pintó La Gioconda?",
+    "reponse": "Leonardo da Vinci",
+    "choix": [
+      "Leonardo da Vinci",
+      "Miguel Ángel",
+      "Rafael",
+      "Sandro Botticelli"
+    ],
+    "notesParChoix": {
+      "Miguel Ángel": "Rival y contemporáneo de Leonardo, escultor del David (1504) y pintor del techo de la Capilla Sixtina (1508-1512), pero no de La Gioconda.",
+      "Rafael": "Se inspiró en ella: hacia 1504 dibujó una «Mona Lisa» según Leonardo, que le habría servido para su «Dama con unicornio» (1505).",
+      "Sandro Botticelli": "Florentino de la generación anterior (1445-1510), pintor de «El nacimiento de Venus»; no pintó La Gioconda."
+    },
+    "explication": "Realizada hacia 1503-1519, nunca se separó de Leonardo, que aún la tenía consigo en Amboise, donde murió en 1519. Hoy está protegida tras un cristal blindado en el Louvre tras varios actos de vandalismo. Su sonrisa enigmática, lograda con la técnica del sfumato, alimenta interpretaciones desde hace siglos.\n\nFuente: https://fr.wikipedia.org/wiki/La_Joconde",
+    "astuce": null
+  },
+  {
+    "id": "ae11291f-287f-4e30-814c-f3223cf10d65",
+    "statut": "traduite",
+    "enonce": "¿Quién pintó «Guernica», que denuncia los bombardeos de la guerra civil española?",
+    "reponse": "Pablo Picasso",
+    "choix": [
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Francisco de Goya",
+      "Joan Miró"
+    ],
+    "notesParChoix": null,
+    "explication": "Pintado en pocas semanas en 1937 para la Exposición Universal de París, este cuadro monumental en blanco, negro y gris denuncia el bombardeo de la villa vasca de Guernica por la aviación alemana e italiana.\n\nFuente: https://fr.wikipedia.org/wiki/Guernica_(Picasso)",
+    "astuce": "Los fusilamientos de Madrid son de Goya; Guernica, del cubista Picasso."
+  },
+  {
+    "id": "80bf1406-d70d-4bc1-b7cf-ce89d28600db",
+    "statut": "traduite",
+    "enonce": "¿Quién pintó «La creación de Adán», en la bóveda de una capilla del Vaticano, entre 1508 y 1512?",
+    "reponse": "Miguel Ángel",
+    "choix": [
+      "Miguel Ángel",
+      "Rafael",
+      "Tiziano",
+      "Leonardo da Vinci"
+    ],
+    "notesParChoix": {
+      "Rafael": "Pintaba al mismo tiempo, en el Vaticano, la Estancia de la Signatura (1508-1511), no La creación de Adán.",
+      "Tiziano": "Maestro veneciano del color, no participó en esta bóveda.",
+      "Leonardo da Vinci": "Su gran pintura mural es la Última Cena, en Milán; no trabajó en esta bóveda."
+    },
+    "explication": "Contra la leyenda, Miguel Ángel no pintó la bóveda de la Capilla Sixtina tumbado de espaldas: trabajaba de pie, con la cabeza echada hacia atrás, sobre un andamio de su invención. Pintó allí, casi solo, unas 350 figuras.\n\nFuente: https://fr.wikipedia.org/wiki/Plafond_de_la_chapelle_Sixtine",
+    "astuce": null
+  },
+  {
+    "id": "4a947a9f-f443-4260-b2be-1189fa878e28",
+    "statut": "traduite",
+    "enonce": "¿Quién esculpió el David de mármol de más de cinco metros?",
+    "reponse": "Miguel Ángel",
+    "choix": [
+      "Miguel Ángel",
+      "Donatello",
+      "Bernini",
+      "Auguste Rodin"
+    ],
+    "notesParChoix": {
+      "Donatello": "Su célebre David de bronce, de 1,58 m, también está en Florencia, en el Bargello, pero el gigante de mármol de más de cinco metros es de Miguel Ángel.",
+      "Bernini": "Su David de mármol (1623-1624), captado al lanzar la piedra, mide 1,70 m y está en Roma, en la galería Borghese.",
+      "Auguste Rodin": "Escultor francés del siglo XIX, autor de «El pensador»: fue a estudiar a Miguel Ángel a Italia en 1875, casi cuatro siglos después del David."
+    },
+    "explication": "Tallada en un solo bloque de mármol de Carrara entre 1501 y 1504, esta estatua de más de 5 metros representa al héroe bíblico justo antes de combatir contra Goliat.\n\nFuente: https://fr.wikipedia.org/wiki/David_(Michel-Ange)",
+    "astuce": null
+  },
+  {
+    "id": "4172feef-98a9-4b1d-8a4a-89c21c3bb164",
+    "statut": "traduite",
+    "enonce": "¿Quién esculpió «El pensador»?",
+    "reponse": "Auguste Rodin",
+    "choix": [
+      "Auguste Rodin",
+      "Camille Claudel",
+      "Antoine Bourdelle",
+      "Aristide Maillol"
+    ],
+    "notesParChoix": {
+      "Camille Claudel": "Alumna, ayudante y compañera de Rodin, escultora de «El vals» y «La edad madura»: trabajó en su taller, pero «El pensador» es de él.",
+      "Antoine Bourdelle": "Ayudante en el taller de Rodin desde 1893, autor de «Heracles arquero» (1909).",
+      "Aristide Maillol": "Escultor de desnudos femeninos de formas llenas, como «El Mediterráneo», triunfo del Salón de Otoño de 1905."
+    },
+    "explication": "La escultura, titulada al principio «El poeta», representaba originalmente a Dante contemplando el Infierno, sentado sobre «La puerta del Infierno», antes de convertirse en una obra autónoma que simboliza la reflexión filosófica universal.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Penseur",
+    "astuce": null
+  },
+  {
+    "id": "924bcdbd-2e60-4c40-9da1-9b217d87c344",
+    "statut": "traduite",
+    "enonce": "¿A qué edad terminó Miguel Ángel la Piedad, hoy en la basílica de San Pedro de Roma?",
+    "reponse": "24 años",
+    "choix": [
+      "24 años",
+      "34 años",
+      "45 años",
+      "19 años"
+    ],
+    "notesParChoix": {
+      "34 años": "En 1509, a los 34 años, pintaba el techo de la Capilla Sixtina (1508-1512).",
+      "45 años": "En 1520, a los 45 años, empezó la Sacristía Nueva de San Lorenzo, en Florencia.",
+      "19 años": "En 1494, a los 19 años, dejó Florencia por Bolonia."
+    },
+    "explication": "Encargada por el cardenal Jean Bilhères de Lagraulas para la capilla de Santa Petronilla, anexa a la antigua basílica de San Pedro, la Piedad se terminó en 1499: Miguel Ángel, nacido el 6 de marzo de 1475, tenía entonces 24 años. Es la única obra que firmó.\n\nFuente: https://fr.wikipedia.org/wiki/Piet%C3%A0_(Michel-Ange)",
+    "astuce": "Molesto porque se la atribuían a otro, con 24 años grabó su nombre en la Piedad, cuenta Vasari."
+  }
+]

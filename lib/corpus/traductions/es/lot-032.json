@@ -1,0 +1,792 @@
+[
+  {
+    "id": "4379d43a-7494-46d9-be8b-fb634f041fda",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "India",
+    "choix": [
+      "India",
+      "Níger",
+      "Irlanda",
+      "Birmania"
+    ],
+    "notesParChoix": {
+      "Níger": "Franjas horizontales naranja, blanca y verde, como India, pero en el centro un disco naranja —el sol—, no una rueda azul.",
+      "Irlanda": "También verde, blanco y naranja, pero en franjas verticales y sin emblema en el centro.",
+      "Birmania": "Franjas horizontales amarilla, verde y roja, con una gran estrella blanca de cinco puntas."
+    },
+    "explication": "La rueda azul del centro, el «Chakra de Ashoka», tiene veinticuatro radios y simboliza el movimiento perpetuo.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_l%27Inde",
+    "astuce": null
+  },
+  {
+    "id": "56398514-653d-4ab9-94ed-bd149b9c78ac",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Kenia",
+    "choix": [
+      "Kenia",
+      "Malaui",
+      "Tanzania",
+      "Sudán del Sur"
+    ],
+    "notesParChoix": {
+      "Malaui": "Las mismas franjas negra, roja y verde, pero con un sol naciente rojo en la franja negra, sin escudo ni lanzas.",
+      "Tanzania": "Una diagonal negra bordeada de amarillo separa en ella un triángulo verde y uno azul.",
+      "Sudán del Sur": "Inspirada en la bandera keniana, retoma sus franjas ribeteadas de blanco, pero con un triángulo azul y una estrella amarilla en lugar del escudo."
+    },
+    "explication": "El escudo masái y las dos lanzas del centro simbolizan la defensa de la libertad conquistada con la independencia en 1963.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_du_Kenya",
+    "astuce": "Malaui tiene un sol, Tanzania una diagonal, Sudán del Sur un triángulo azul."
+  },
+  {
+    "id": "6610d7d6-bfaf-4283-ba06-38351c6b748a",
+    "statut": "traduite",
+    "enonce": "¿A qué país corresponde esta bandera?",
+    "reponse": "Corea del Sur",
+    "choix": [
+      "Corea del Sur",
+      "Japón",
+      "Mongolia",
+      "Taiwán"
+    ],
+    "notesParChoix": {
+      "Japón": "Su bandera, el Hinomaru, es un gran disco rojo sobre fondo blanco, sin trigramas.",
+      "Mongolia": "Tres franjas verticales roja, azul y roja, con el Soyombo amarillo junto al asta, que también contiene un yin-yang.",
+      "Taiwán": "Fondo rojo, con un cantón azul marino que lleva un sol blanco de doce rayos."
+    },
+    "explication": "El círculo central rojo y azul representa el «Taegeuk», el equilibrio del yin y el yang; los cuatro trigramas de las esquinas proceden del I Ching.\n\nFuente: https://fr.wikipedia.org/wiki/Drapeau_de_la_Cor%C3%A9e_du_Sud",
+    "astuce": null
+  },
+  {
+    "id": "87fce39a-762d-422b-9fa7-2f84272f8460",
+    "statut": "traduite",
+    "enonce": "¿Qué país de África tiene más pirámides antiguas que Egipto, con más de 200 todavía en pie?",
+    "reponse": "Sudán",
+    "choix": [
+      "Sudán",
+      "Etiopía",
+      "Argelia",
+      "Malí"
+    ],
+    "notesParChoix": {
+      "Etiopía": "El reino de Aksum levantó allí estelas gigantes, no pirámides.",
+      "Argelia": "Sus djeddars, mausoleos bereberes de forma piramidal cerca de Tiaret, son solo trece.",
+      "Malí": "La tumba de los Askia, en Gao, es una sola tumba piramidal, levantada en 1495."
+    },
+    "explication": "Construidas en Nubia para los reyes y reinas de Napata y Meroe, las pirámides nubias son más pequeñas y puntiagudas que las egipcias. Se cuentan unas 255; el Guinness World Records recoge al menos 230 todavía en pie, frente a entre 120 y 140 en Egipto.\n\nFuente: https://fr.wikipedia.org/wiki/Pyramides_nubiennes",
+    "astuce": "El vecino de Egipto remontando el Nilo: Sudán, la antigua Nubia."
+  },
+  {
+    "id": "a0eeeabd-1c9a-4a8e-8d0c-e86e464cb96d",
+    "statut": "traduite",
+    "enonce": "¿Qué país de Centroamérica abolió oficialmente su ejército en 1948 y destinó el presupuesto militar a la educación y la salud?",
+    "reponse": "Costa Rica",
+    "choix": [
+      "Costa Rica",
+      "Panamá",
+      "Belice",
+      "Honduras"
+    ],
+    "notesParChoix": {
+      "Panamá": "Disolvió su ejército en 1990, decisión confirmada en 1994: más de cuarenta años después de Costa Rica.",
+      "Belice": "Tiene un ejército, la Fuerza de Defensa de Belice.",
+      "Honduras": "Todavía tiene ejército: fue el que derrocó al gobierno electo en 1963."
+    },
+    "explication": "El 1 de diciembre de 1948, José Figueres, jefe de la junta surgida de la guerra civil, anunció la disolución del ejército; la Constitución de 1949 lo proscribe «como institución permanente» y solo conserva una fuerza policial. El 1 de diciembre sigue siendo el día de la abolición del ejército.\n\nFuente: https://fr.wikipedia.org/wiki/Costa_Rica",
+    "astuce": "Costa RICA: rica gracias al presupuesto del ejército, pasado a escuelas y hospitales."
+  },
+  {
+    "id": "170ec7b3-9666-4793-b551-0942b0d4e173",
+    "statut": "traduite",
+    "enonce": "¿Qué país de Sudamérica es el único del mundo atravesado a la vez por el ecuador y por un trópico (el de Capricornio)?",
+    "reponse": "Brasil",
+    "choix": [
+      "Brasil",
+      "Argentina",
+      "Perú",
+      "Bolivia"
+    ],
+    "notesParChoix": null,
+    "explication": "Brasil, el quinto país del mundo por superficie, se extiende desde unos 5° de latitud norte hasta casi 34° sur: el ecuador lo cruza por el norte, en Macapá, y el trópico de Capricornio por el sur, cerca de São Paulo. No llega al trópico de Cáncer, y ningún otro país está atravesado a la vez por el ecuador y por un trópico.\n\nFuente: https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Br%C3%A9sil",
+    "astuce": "Brasil es tan grande que toca el ecuador por el norte y el trópico por el sur."
+  },
+  {
+    "id": "2c5a0407-a5b3-4051-a395-05da7b574688",
+    "statut": "traduite",
+    "enonce": "¿Qué país de Sudamérica toma su nombre de la línea geográfica imaginaria que lo atraviesa?",
+    "reponse": "Ecuador",
+    "choix": [
+      "Ecuador",
+      "Colombia",
+      "Perú",
+      "Venezuela"
+    ],
+    "notesParChoix": null,
+    "explication": "El país debe su nombre a los trabajos de la misión geodésica franco-española que llegó en el siglo XVIII a medir un arco de meridiano cerca de la línea. Su capital, Quito, está a unos 25 km al sur del ecuador. La vecina Colombia, en cambio, debe su nombre a Cristóbal Colón.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89quateur_(pays)",
+    "astuce": null
+  },
+  {
+    "id": "5fc86b77-beb2-418b-aea5-226a2aa49934",
+    "statut": "traduite",
+    "enonce": "¿Qué país de Asia Central, el más poblado de la región, tiene por capital Taskent?",
+    "reponse": "Uzbekistán",
+    "choix": [
+      "Uzbekistán",
+      "Kazajistán",
+      "Turkmenistán",
+      "Kirguistán"
+    ],
+    "notesParChoix": {
+      "Kazajistán": "Capital Astaná. Más extenso, pero mucho menos poblado: 20,6 millones de habitantes en 2024, frente a 36,4 millones de Uzbekistán.",
+      "Turkmenistán": "Capital Asjabad; unos 7,5 millones de habitantes en 2024.",
+      "Kirguistán": "Capital Biskek; unos 7,2 millones de habitantes en 2024."
+    },
+    "explication": "El país es además, con Liechtenstein, uno de los dos únicos del mundo «doblemente sin salida al mar»: rodeado solo por países que tampoco tienen costa. El nombre de su capital, Taskent, significa «ciudad de piedra» en las lenguas túrquicas (tash, piedra; kent, ciudad).\n\nFuente: https://fr.wikipedia.org/wiki/Ouzb%C3%A9kistan",
+    "astuce": "Taskent, Samarcanda, Bujará: el trío de la Ruta de la Seda es uzbeko."
+  },
+  {
+    "id": "df2df1fb-9ccd-4d30-a823-2936f03e6fc9",
+    "statut": "traduite",
+    "enonce": "¿Qué país de Asia Central, el más extenso sin salida al mar, es rico en recursos naturales como el uranio y el petróleo?",
+    "reponse": "Kazajistán",
+    "choix": [
+      "Kazajistán",
+      "Uzbekistán",
+      "Turkmenistán",
+      "Kirguistán"
+    ],
+    "notesParChoix": null,
+    "explication": "Bordea un mar cerrado, sin salida al océano: sigue, pues, sin litoral. Noveno país del mundo por superficie, es además el primer productor mundial de uranio.\n\nFuente: https://fr.wikipedia.org/wiki/Kazakhstan",
+    "astuce": "Kazajistán es cinco veces Francia, y ni un metro de costa en el océano."
+  },
+  {
+    "id": "869ad845-ff64-4027-b284-2a1ebe03de0c",
+    "statut": "traduite",
+    "enonce": "¿Qué país del Sudeste Asiático está formado por más de 7 000 islas, con Luzón y Mindanao como las dos principales?",
+    "reponse": "Filipinas",
+    "choix": [
+      "Filipinas",
+      "Indonesia",
+      "Malasia",
+      "Vietnam"
+    ],
+    "notesParChoix": {
+      "Indonesia": "El mayor archipiélago del mundo, con unas 17 000 islas, pero sus grandes islas son Sumatra, Célebes y sus partes de Borneo y Nueva Guinea.",
+      "Malasia": "Se extiende por la península Malaya y el norte de Borneo: ni Luzón ni Mindanao.",
+      "Vietnam": "País del este de la península de Indochina, con larga costa, pero no un archipiélago."
+    },
+    "explication": "Archipiélago colonizado por España, que lo bautizó en honor del futuro rey Felipe II, y luego por Estados Unidos, hoy es el tercer país del mundo por número de católicos, tras Brasil y México.\n\nFuente: https://fr.wikipedia.org/wiki/Philippines",
+    "astuce": null
+  },
+  {
+    "id": "f001427d-ea80-4fcc-858f-89f9ab016df4",
+    "statut": "traduite",
+    "enonce": "¿Qué país del norte de Europa está formado por la península de Jutlandia y cientos de islas?",
+    "reponse": "Dinamarca",
+    "choix": [
+      "Dinamarca",
+      "Países Bajos",
+      "Bélgica",
+      "Irlanda"
+    ],
+    "notesParChoix": null,
+    "explication": "Su capital, Copenhague, está en Selandia, la mayor de esas islas; y el país es tan llano que su punto más alto apenas supera los 170 metros.\n\nFuente: https://fr.wikipedia.org/wiki/Danemark",
+    "astuce": "JUTLANDIA, tierra de los jutos: el único país escandinavo que toca Alemania, DINAMARCA."
+  },
+  {
+    "id": "c645dcfc-39c2-4691-a8cc-d1890fda4710",
+    "statut": "traduite",
+    "enonce": "¿Qué país del norte de Europa se apoda el «país del sol de medianoche», por el fenómeno que se ve en verano más allá del círculo polar?",
+    "reponse": "Noruega",
+    "choix": [
+      "Noruega",
+      "Dinamarca",
+      "Estonia",
+      "Letonia"
+    ],
+    "notesParChoix": {
+      "Dinamarca": "Salvo Groenlandia, región autónoma del reino, Dinamarca queda entera al sur del círculo polar.",
+      "Estonia": "Al sur del círculo polar: Tallin tiene noches blancas, no sol de medianoche.",
+      "Letonia": "Al sur del círculo polar: Riga tiene noches blancas, no sol de medianoche."
+    },
+    "explication": "En el norte del país, el Sol no se pone durante varias semanas en torno al solsticio de verano.\n\nFuente: https://fr.wikipedia.org/wiki/Norv%C3%A8ge",
+    "astuce": "NORuega, «el camino del NORte» en nórdico antiguo: su norte pasa el círculo polar."
+  },
+  {
+    "id": "db78d0ae-74a3-46de-8f30-beb85ba9a2fd",
+    "statut": "traduite",
+    "enonce": "¿Qué país europeo cuenta con varios miles de islas e islotes y un litoral de más de 13 000 km?",
+    "reponse": "Grecia",
+    "choix": [
+      "Grecia",
+      "Italia",
+      "Croacia",
+      "Malta"
+    ],
+    "notesParChoix": null,
+    "explication": "Solo unas doscientas de esas islas están habitadas. Este reguero de islas da a Grecia el litoral más largo de la cuenca mediterránea.\n\nFuente: https://en.wikipedia.org/wiki/Greece ; https://www.cia.gov/the-world-factbook/countries/greece/",
+    "astuce": "La palabra ARCHIPIÉLAGO designaba primero el mar Egeo, sembrado de islas griegas."
+  },
+  {
+    "id": "71b126a2-b675-47f2-9c82-79f10c99256c",
+    "statut": "traduite",
+    "enonce": "¿Qué país insular de Oceanía, formado por dos islas principales, tiene unas cuatro veces más ovejas que habitantes?",
+    "reponse": "Nueva Zelanda",
+    "choix": [
+      "Nueva Zelanda",
+      "Australia",
+      "Fiyi",
+      "Samoa"
+    ],
+    "notesParChoix": {
+      "Australia": "País-continente: casi todo su territorio es una sola masa continental, no dos islas.",
+      "Fiyi": "También dos grandes islas, Viti Levu y Vanua Levu, pero sus divisas vienen sobre todo del azúcar y el turismo, no de las ovejas.",
+      "Samoa": "También dos grandes islas, Savai'i y Upolu, pero sus principales exportaciones son copra, cacao, plátano y café."
+    },
+    "explication": "La proporción alcanzó su máximo en 1982, con 22 ovejas por habitante. A 30 de junio de 2025, Stats NZ contaba 23,3 millones de ovejas para 5,3 millones de habitantes, algo más de cuatro por habitante.\n\nFuente: https://fr.wikipedia.org/wiki/Nouvelle-Z%C3%A9lande",
+    "astuce": null
+  },
+  {
+    "id": "d05d9a2a-d014-4b08-a986-ae52894d3080",
+    "statut": "traduite",
+    "enonce": "¿Qué país nórdico registra cerca de 188 000 lagos, contando todos los de más de 500 m²?",
+    "reponse": "Finlandia",
+    "choix": [
+      "Finlandia",
+      "Suecia",
+      "Noruega",
+      "Dinamarca"
+    ],
+    "notesParChoix": {
+      "Suecia": "Tiene casi 100 000 lagos de más de una hectárea, más que Finlandia con ese umbral (unos 57 000).",
+      "Noruega": "Su registro nacional recoge unos 243 000 lagos de más de 2 500 m²: otra cifra, e incluso mayor."
+    },
+    "explication": "Estos lagos nacieron del deshielo de los glaciares, que inundó las depresiones del relieve; la mayoría se comunican entre sí, y el país tiene además cerca de 180 000 islas.\n\nFuente: https://fr.wikipedia.org/wiki/Finlande",
+    "astuce": "Finlandia, el país de los «mil lagos»: en realidad unos 188 000, vaya eufemismo."
+  },
+  {
+    "id": "57dd5252-6068-461d-825d-25783b1d66c2",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene la particularidad de contar con tres capitales distintas: ejecutiva, legislativa y judicial?",
+    "reponse": "Sudáfrica",
+    "choix": [
+      "Sudáfrica",
+      "Nigeria",
+      "Kenia",
+      "Tanzania"
+    ],
+    "notesParChoix": {
+      "Nigeria": "Una sola capital, Abuya, que reemplazó a Lagos en 1991.",
+      "Kenia": "Una sola capital, Nairobi.",
+      "Tanzania": "Capital oficial Dodoma; Dar es-Salam, la antigua, sigue siendo el polo económico: dos ciudades, no tres capitales."
+    },
+    "explication": "Pretoria alberga el gobierno, Ciudad del Cabo el parlamento y Bloemfontein el Tribunal Supremo de Apelación, herencia de un compromiso entre antiguas colonias al unificarse el país en 1910.\n\nFuente: https://fr.wikipedia.org/wiki/Afrique_du_Sud",
+    "astuce": null
+  },
+  {
+    "id": "30a541aa-7084-4336-814e-58bd46f06314",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene el mayor número de husos horarios en un territorio continuo, sin contar los de ultramar?",
+    "reponse": "Rusia",
+    "choix": [
+      "Rusia",
+      "Estados Unidos",
+      "China",
+      "Canadá"
+    ],
+    "notesParChoix": null,
+    "explication": "Rusia tiene 11 husos horarios, de Kaliningrado (UTC+2) a Kamchatka (UTC+12); pero Kaliningrado es un exclave, encajado entre Lituania y Polonia. En territorio continuo quedan 10, de UTC+3 a UTC+12: ningún otro país reúne tantos.\n\nFuente: https://fr.wikipedia.org/wiki/Liste_des_fuseaux_horaires_par_pays",
+    "astuce": null
+  },
+  {
+    "id": "ef3bc938-fe4d-44df-853a-2bc5853c5312",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene el mayor número de vecinos terrestres del mundo, empatado con Rusia (14 cada uno)?",
+    "reponse": "China",
+    "choix": [
+      "China",
+      "Brasil",
+      "India",
+      "República Democrática del Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "De Corea del Norte a Vietnam, pasando por Rusia, India y Kazajistán, sus fronteras tocan un mosaico excepcional de países y culturas.\n\nFuente: https://fr.wikipedia.org/wiki/Chine",
+    "astuce": "China toca hasta Afganistán, al final del estrecho corredor de Wakhán: catorce vecinos."
+  },
+  {
+    "id": "9db8117d-9fa3-4e32-a837-a134af36b170",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene el mayor número de volcanes con actividad histórica, es decir, con alguna erupción recogida en textos escritos?",
+    "reponse": "Indonesia",
+    "choix": [
+      "Indonesia",
+      "Japón",
+      "Filipinas",
+      "Chile"
+    ],
+    "notesParChoix": {
+      "Japón": "Segundo, por delante de Estados Unidos, según el USGS.",
+      "Filipinas": "Fuera del trío de cabeza del USGS: Indonesia, Japón, Estados Unidos.",
+      "Chile": "También muy volcánico, pero fuera del trío de cabeza del USGS: Indonesia, Japón, Estados Unidos."
+    },
+    "explication": "Se cuentan unos 75, entre ellos el Tambora y el Krakatoa, de erupciones célebres en 1815 y 1883; le siguen Japón y luego Estados Unidos.\n\nFuente: https://pubs.usgs.gov/publication/fs20193074",
+    "astuce": "El «año sin verano» de 1816, cuando nació Frankenstein, lo causó un volcán indonesio."
+  },
+  {
+    "id": "57d8b377-52a9-4d20-a878-13eaf2b68e2d",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene el litoral más largo del mundo, contando todas sus costas y sus innumerables islas?",
+    "reponse": "Canadá",
+    "choix": [
+      "Canadá",
+      "Rusia",
+      "Indonesia",
+      "Australia"
+    ],
+    "notesParChoix": {
+      "Rusia": "El país más grande del mundo por superficie, pero solo unos 37 650 km de costa.",
+      "Indonesia": "Archipiélago de miles de islas, con unos 54 700 km de costa: muy por detrás de Canadá.",
+      "Australia": "Isla-continente con unos 25 760 km de costa, sin contar territorios exteriores."
+    },
+    "explication": "Con más de 200 000 km de costa, sobre todo gracias a las 36 563 islas de su archipiélago ártico, supera ampliamente a todos los demás países en este criterio.\n\nFuente: https://fr.wikipedia.org/wiki/G%C3%A9ographie_du_Canada ; https://www150.statcan.gc.ca/n1/pub/11-402-x/2012000/chap/geo/geo-fra.htm",
+    "astuce": "Puestas en fila, las costas canadienses darían más de cinco vueltas a la Tierra."
+  },
+  {
+    "id": "589b5969-09f0-476f-aa36-a27808ceb302",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene frente a su costa noreste la mayor barrera de coral del mundo, visible incluso desde el espacio?",
+    "reponse": "Australia",
+    "choix": [
+      "Australia",
+      "Filipinas",
+      "Indonesia",
+      "Belice"
+    ],
+    "notesParChoix": {
+      "Filipinas": "País del Triángulo de Coral, la zona más rica del mundo en biodiversidad marina, pero sin una barrera comparable a la Gran Barrera.",
+      "Indonesia": "En el corazón del Triángulo de Coral, con la mayor biodiversidad marina del mundo y cerca del 30 % de sus arrecifes, pero no la mayor barrera.",
+      "Belice": "Su barrera, tramo del arrecife mesoamericano, es el mayor arrecife barrera del hemisferio norte o el segundo conjunto coralino del mundo, tras la Gran Barrera."
+    },
+    "explication": "Con más de 2 300 km de extensión, este ecosistema está hoy amenazado por el calentamiento global y el blanqueamiento del coral.\n\nFuente: https://fr.wikipedia.org/wiki/Grande_Barri%C3%A8re_de_corail",
+    "astuce": "Nemo vive junto a la Gran Barrera y su padre lo busca hasta Sídney: es Australia."
+  },
+  {
+    "id": "03e66206-e23f-4845-b49c-94ad67f0260a",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene, gracias a sus territorios de ultramar, el mayor número de husos horarios del mundo?",
+    "reponse": "Francia",
+    "choix": [
+      "Francia",
+      "Rusia",
+      "Estados Unidos",
+      "Reino Unido"
+    ],
+    "notesParChoix": null,
+    "explication": "Francia, gracias a sus territorios repartidos por todo el globo, tiene 12 husos horarios (13 con el horario de verano en San Pedro y Miquelón), más que ningún otro país, incluida Rusia, que tiene 11. Sus territorios van de Tahití (UTC−10) a Wallis y Futuna (UTC+12).\n\nFuente: https://fr.wikipedia.org/wiki/Heure_en_France",
+    "astuce": null
+  },
+  {
+    "id": "c9682382-fb09-4591-b21e-29e8136cabc8",
+    "statut": "traduite",
+    "enonce": "¿Qué cumbre de los Andes, de 6 962 metros, es el punto más alto de todo el continente americano?",
+    "reponse": "El Aconcagua",
+    "choix": [
+      "El Aconcagua",
+      "El Chimborazo",
+      "El Ojos del Salado",
+      "El Huascarán"
+    ],
+    "notesParChoix": {
+      "El Chimborazo": "Volcán ecuatoriano (6 263 m), el punto más alejado del centro de la Tierra.",
+      "El Ojos del Salado": "Segunda cumbre de las Américas, en la frontera entre Chile y Argentina: es el punto más alto de Chile.",
+      "El Huascarán": "La cumbre más alta de Perú (6 768 m), en la cordillera Blanca."
+    },
+    "explication": "Situado enteramente en territorio argentino, no lejos de la frontera chilena, el Aconcagua es además la cumbre más alta del hemisferio sur y la montaña más alta del mundo fuera de Asia.\n\nFuente: https://fr.wikipedia.org/wiki/Aconcagua",
+    "astuce": "El Chimborazo es el más lejano del centro de la Tierra; el más alto sobre el mar, el Aconcagua."
+  },
+  {
+    "id": "b43dfd74-4180-4310-a7de-fedff19b6021",
+    "statut": "traduite",
+    "enonce": "¿Qué cumbre, de 3 404 metros, es el punto más alto de la cordillera de los Pirineos?",
+    "reponse": "Pico de Aneto",
+    "choix": [
+      "Pico de Aneto",
+      "Pico del Midi d'Ossau",
+      "Pico del Canigó",
+      "Vignemale"
+    ],
+    "notesParChoix": {
+      "Pico del Midi d'Ossau": "Cumbre emblemática de los Pirineos franceses, pero de solo 2 884 m.",
+      "Pico del Canigó": "Cumbre de los Pirineos Orientales, 2 785 m.",
+      "Vignemale": "Punto más alto de los Pirineos franceses, pero de solo 3 298 m."
+    },
+    "explication": "El pico de Aneto está en el macizo de la Maladeta, en Aragón (España), y alberga en su cara norte el mayor glaciar de los Pirineos.\n\nFuente: https://fr.wikipedia.org/wiki/Pic_d'Aneto",
+    "astuce": "3 404 m, como el error 404: no se halla en Francia, el techo pirenaico es el Aneto, en España."
+  },
+  {
+    "id": "eebfaa85-6c89-418e-9668-24284832bc11",
+    "statut": "traduite",
+    "enonce": "¿Qué viaducto ferroviario chino, récord mundial desde 2011 con unos 164,8 km, forma parte de la línea de alta velocidad Pekín-Shanghái?",
+    "reponse": "El puente Danyang-Kunshan",
+    "choix": [
+      "El puente Danyang-Kunshan",
+      "El puente del lago Pontchartrain",
+      "El puente de la bahía de Jiaozhou",
+      "El puente Hong Kong-Zhuhai-Macao"
+    ],
+    "notesParChoix": {
+      "El puente del lago Pontchartrain": "Largo puente de carretera de Luisiana (~38 km), mucho más corto.",
+      "El puente de la bahía de Jiaozhou": "Puente de carretera chino de 26,7 km (41,6 km con sus enlaces), mucho más corto.",
+      "El puente Hong Kong-Zhuhai-Macao": "Puente-túnel marítimo (~55 km), también más corto."
+    },
+    "explication": "Este viaducto cruza, entre otros, el lago Yangcheng a lo largo de casi 9 km. Su construcción movilizó a más de 10 000 obreros para una obra acabada en solo cuatro años.\n\nFuente: https://fr.wikipedia.org/wiki/Pont_Danyang-Kunshan",
+    "astuce": "Sus dos extremos están en el nombre: Danyang, hacia Nankín, y Kunshan, a las puertas de Shanghái."
+  },
+  {
+    "id": "f446b58e-b2f6-4946-b547-2ee57d95d77a",
+    "statut": "traduite",
+    "enonce": "¿Qué pueblo de Siberia oriental, en Rusia, reivindica el récord de la temperatura más baja jamás registrada en un lugar habitado de forma permanente (-67,8 °C en 1933)?",
+    "reponse": "Oimiakón",
+    "choix": [
+      "Oimiakón",
+      "Verjoyansk",
+      "Norilsk",
+      "Yakutsk"
+    ],
+    "notesParChoix": {
+      "Verjoyansk": "Comparte el récord, pero su medición es de 1892, no de 1933.",
+      "Norilsk": "Gran ciudad industrial siberiana, muy fría pero sin el récord.",
+      "Yakutsk": "La mayor ciudad construida sobre permafrost continuo, muy fría, pero sin el récord."
+    },
+    "explication": "Oimiakón comparte este récord con Verjoyansk, a más de 600 km al noroeste, donde en 1892 se registró un frío equivalente. El pueblo debe sus temperaturas extremas a su situación en un valle entre dos cadenas montañosas, que retienen un aire gélido y denso.\n\nFuente: https://fr.wikipedia.org/wiki/O%C3%AFmiakon",
+    "astuce": "Verjoyansk es una ciudad y Yakutsk una gran ciudad: el pueblo del récord es Oimiakón."
+  },
+  {
+    "id": "920082d2-498e-4642-9509-36c4d181eb8c",
+    "statut": "traduite",
+    "enonce": "¿Qué pueblo del noreste de India, en el estado de Meghalaya, tiene fama de recibir las precipitaciones anuales medias más abundantes del planeta, con unos 11 872 mm al año?",
+    "reponse": "Mawsynram",
+    "choix": [
+      "Mawsynram",
+      "Cherrapunji",
+      "Bombay (Mumbai)",
+      "Chennai"
+    ],
+    "notesParChoix": {
+      "Cherrapunji": "Pueblo vecino, a unos quince kilómetros al este, antiguo poseedor del récord, a menudo citado como referencia oficial.",
+      "Bombay (Mumbai)": "Ciudad muy lluviosa durante el monzón, pero muy lejos de ese nivel.",
+      "Chennai": "Gran ciudad costera del sur de India, de clima mucho menos lluvioso."
+    },
+    "explication": "Mawsynram supera por poco al pueblo vecino de Cherrapunji, considerado durante mucho tiempo el lugar más lluvioso del mundo. Al no haber una estación meteorológica oficial en Mawsynram, los climatólogos aún discuten este récord.\n\nFuente: https://fr.wikipedia.org/wiki/Mawsynram",
+    "astuce": null
+  },
+  {
+    "id": "e5e22324-6420-479b-8b84-a9e99a86eea7",
+    "statut": "traduite",
+    "enonce": "¿Qué volcán italiano sepultó Pompeya y Herculano?",
+    "reponse": "El Vesubio",
+    "choix": [
+      "El Vesubio",
+      "El Etna",
+      "El Estrómboli",
+      "El Vulcano"
+    ],
+    "notesParChoix": null,
+    "explication": "La misma erupción del Vesubio sepultó también Oplontis y Estabia; todavía activo, el volcán que domina la bahía de Nápoles entró en erupción por última vez en 1944.\n\nFuente: https://fr.wikipedia.org/wiki/V%C3%A9suve",
+    "astuce": "En 79, el Vesubio mata a Plinio el Viejo; su sobrino lo cuenta, de ahí erupción pliniana."
+  },
+  {
+    "id": "eeda8c33-3afa-4df9-a1fb-f32965783282",
+    "statut": "traduite",
+    "enonce": "¿Qué volcán italiano, en actividad casi continua desde hace siglos, se apoda el «faro del Mediterráneo»?",
+    "reponse": "El Estrómboli",
+    "choix": [
+      "El Estrómboli",
+      "El Etna",
+      "El Vesubio",
+      "El Vulcano"
+    ],
+    "notesParChoix": {
+      "El Etna": "También muy activo, pero ese apodo no es suyo.",
+      "El Vesubio": "Inactivo desde mediados del siglo XX: nada de actividad continua.",
+      "El Vulcano": "Vecino en el archipiélago de las Eolias, pero sin erupciones desde finales del siglo XIX."
+    },
+    "explication": "Sus explosiones moderadas, que lanzan chorros de lava incandescente varias veces por hora, se ven de lejos en la noche; dieron nombre a las erupciones llamadas «estrombolianas».\n\nFuente: https://fr.wikipedia.org/wiki/Stromboli",
+    "astuce": "ESTRÓMBOli suena a ESTROBOscopio: destellos breves y regulares, como los de un faro."
+  },
+  {
+    "id": "631b9e19-cd2e-4e30-9df9-deeb27d47958",
+    "statut": "traduite",
+    "enonce": "¿Qué islote rocoso normando, coronado por una abadía medieval y rodeado por el mar en las mareas vivas, es uno de los lugares más visitados de Francia?",
+    "reponse": "El Mont-Saint-Michel",
+    "choix": [
+      "El Mont-Saint-Michel",
+      "El islote de Tombelaine",
+      "La isla Tatihou",
+      "Las islas Chausey"
+    ],
+    "notesParChoix": {
+      "El islote de Tombelaine": "Islote de granito de la misma bahía, a unos kilómetros al norte del Monte: el mar también lo rodea, pero ninguna abadía lo corona.",
+      "La isla Tatihou": "Isla normanda de 29 hectáreas, al noreste del Cotentin, accesible a pie en algunas bajamares; no tiene abadía.",
+      "Las islas Chausey": "Archipiélago normando frente a Granville, al norte de la bahía del Mont-Saint-Michel: una veintena de islas y un centenar de islotes, no una roca con abadía."
+    },
+    "explication": "El lugar tiene una de las mayores amplitudes de marea de la Europa continental, que puede alcanzar quince metros en las mareas vivas.\n\nFuente: https://fr.wikipedia.org/wiki/Mont-Saint-Michel",
+    "astuce": null
+  },
+  {
+    "id": "b6ab05ac-6726-4a4c-93ff-0ebb11063825",
+    "statut": "traduite",
+    "enonce": "¿Qué capital del Sudeste Asiático, construida sobre numerosos canales, se apoda a veces la «Venecia de Oriente»?",
+    "reponse": "Bangkok",
+    "choix": [
+      "Bangkok",
+      "Hanói",
+      "Yakarta",
+      "Nom Pen"
+    ],
+    "notesParChoix": null,
+    "explication": "Antaño surcaban la ciudad muchos canales («khlongs»), aunque la mayoría se han rellenado desde entonces para dar paso a calles.\n\nFuente: https://fr.wikipedia.org/wiki/Bangkok",
+    "astuce": "En tailandés, BANG es un pueblo junto al agua: BANGkok, la Venecia de Oriente."
+  },
+  {
+    "id": "9908a870-e25b-4197-92a1-261df1f669ad",
+    "statut": "traduite",
+    "enonce": "¿Qué capital de Europa central se apoda la «ciudad de las cien torres» por sus numerosas iglesias?",
+    "reponse": "Praga",
+    "choix": [
+      "Praga",
+      "Viena",
+      "Varsovia",
+      "Bratislava"
+    ],
+    "notesParChoix": {
+      "Viena": "Capital de Austria, bombardeada en la Segunda Guerra Mundial, cuando Praga sufrió poco.",
+      "Varsovia": "Capital de Polonia, apodada la «ciudad fénix»: el 84 % de sus edificios fueron destruidos en la Segunda Guerra Mundial.",
+      "Bratislava": "Capital de Eslovaquia, a orillas del Danubio, en la frontera con Austria y Hungría."
+    },
+    "explication": "La capital checa escapó a las destrucciones masivas de las dos guerras mundiales, conservando un centro histórico medieval y barroco excepcionalmente bien preservado, Patrimonio Mundial de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/Prague",
+    "astuce": null
+  },
+  {
+    "id": "3b999a28-add3-444f-9d25-9029849308fc",
+    "statut": "traduite",
+    "enonce": "¿Qué capital del continente americano está construida a gran altitud, sobre un antiguo lago desecado desde la época colonial, y es una de las zonas urbanas más pobladas del mundo?",
+    "reponse": "Ciudad de México",
+    "choix": [
+      "Ciudad de México",
+      "Bogotá",
+      "Ciudad de Guatemala",
+      "Ottawa"
+    ],
+    "notesParChoix": {
+      "Bogotá": "Tercera capital más alta del mundo (2 640 m); su sabana fue un lago, pero prehistórico, desaparecido hace unos 30 000 años, mucho antes de la época colonial.",
+      "Ciudad de Guatemala": "La capital más alta de Centroamérica, pero a unos 1 500 m, muy por debajo de Ciudad de México, en el valle de la Ermita.",
+      "Ottawa": "Capital de Canadá, en la confluencia de los ríos Ottawa y Rideau, a baja altitud; su área metropolitana tiene menos de 1,5 millones de habitantes."
+    },
+    "explication": "Levantada sobre las ruinas de Tenochtitlan, la capital azteca fundada en un islote del lago de Texcoco —un lago que se fue secando durante cuatro siglos para combatir las inundaciones—, la ciudad se hunde poco a poco cada año por la explotación de sus acuíferos.\n\nFuente: https://fr.wikipedia.org/wiki/Mexico",
+    "astuce": null
+  },
+  {
+    "id": "ef70a9de-627e-4fde-84aa-e3dc08c8463a",
+    "statut": "traduite",
+    "enonce": "¿Qué capital europea está atravesada por el Támesis?",
+    "reponse": "Londres",
+    "choix": [
+      "Londres",
+      "París",
+      "Ámsterdam",
+      "Dublín"
+    ],
+    "notesParChoix": null,
+    "explication": "Este río, de unos 340 km, ha sido esencial para el desarrollo del puerto de Londres y su comercio desde la época romana.\n\nFuente: https://fr.wikipedia.org/wiki/Tamise",
+    "astuce": "El Sena en París, el Liffey en Dublín, el Amstel en Ámsterdam: el Támesis es Londres."
+  },
+  {
+    "id": "2f407004-7741-4763-8f58-5e78e7066a0a",
+    "statut": "traduite",
+    "enonce": "¿Qué capital europea, atravesada por el Danubio, nació en 1873 de la fusión de tres ciudades, dos de las cuales le dieron su nombre?",
+    "reponse": "Budapest",
+    "choix": [
+      "Budapest",
+      "Viena",
+      "Belgrado",
+      "Bratislava"
+    ],
+    "notesParChoix": null,
+    "explication": "Buda, Óbuda (la «vieja Buda») y Pest, a ambos lados del río, se fusionaron oficialmente en 1873 para formar la actual capital húngara; el nuevo nombre solo conserva Buda y Pest.\n\nFuente: https://fr.wikipedia.org/wiki/Budapest",
+    "astuce": "Buda al oeste, Pest al este y el Danubio en medio: Budapest, unidas en 1873."
+  },
+  {
+    "id": "953801a3-cb7d-4b65-868d-75bf1b79b2d8",
+    "statut": "traduite",
+    "enonce": "¿Qué capital escandinava está construida sobre unas catorce islas?",
+    "reponse": "Estocolmo",
+    "choix": [
+      "Estocolmo",
+      "Copenhague",
+      "Oslo",
+      "Helsinki"
+    ],
+    "notesParChoix": {
+      "Copenhague": "Construida en la costa oriental de la isla de Selandia y en la isla de Amager: dos islas, no catorce.",
+      "Oslo": "Al fondo del fiordo de Oslo, en tierra firme; la rodean unas cuarenta islas sin sostenerla.",
+      "Helsinki": "Construida sobre una península rodeada de unas 330 islas."
+    },
+    "explication": "Sus islas, unidas por 57 puentes en la desembocadura del lago Mälar en el mar Báltico, valen a Estocolmo el apodo de «Venecia del Norte».\n\nFuente: https://fr.wikipedia.org/wiki/Stockholm",
+    "astuce": "EstocOLMo recuerda a «holm», islote en sueco: una capital de islas hasta en el nombre."
+  },
+  {
+    "id": "8eb57323-49ba-4419-89b2-2cb985739301",
+    "statut": "traduite",
+    "enonce": "¿Qué capital, a orillas del Vístula, fue destruida en más del 80 % durante la Segunda Guerra Mundial, antes de que se reconstruyera idéntico su casco antiguo?",
+    "reponse": "Varsovia",
+    "choix": [
+      "Varsovia",
+      "Cracovia",
+      "Gdansk",
+      "Breslavia"
+    ],
+    "notesParChoix": {
+      "Cracovia": "Antigua capital, también a orillas del Vístula, pero la corte la dejó por Varsovia en 1596.",
+      "Gdansk": "Puerto del Báltico, destruido en parte en 1945 y reconstruido; pero no es una capital.",
+      "Breslavia": "Ciudad de Silesia atravesada por el Óder, no por el Vístula; fue la alemana Breslau hasta 1945."
+    },
+    "explication": "La minuciosa reconstrucción de su casco antiguo, a partir de pinturas y planos de archivo, le valió la inscripción en el Patrimonio Mundial de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/Varsovie",
+    "astuce": "Cracovia fue la capital de los reyes; la corte se mudó a Varsovia a finales del siglo XVI."
+  },
+  {
+    "id": "aebc49f3-5210-4784-8514-a91105fd61e7",
+    "statut": "traduite",
+    "enonce": "¿Qué cordillera continental, la más larga del mundo, se extiende por la costa oeste de Sudamérica?",
+    "reponse": "La cordillera de los Andes",
+    "choix": [
+      "La cordillera de los Andes",
+      "Las Rocosas",
+      "Los Apalaches",
+      "La Sierra Madre"
+    ],
+    "notesParChoix": null,
+    "explication": "De unos 7 000 km de longitud, esta cordillera cruza siete países y alberga el Aconcagua, la cumbre más alta de las Américas, de 6 962 metros.\n\nFuente: https://fr.wikipedia.org/wiki/Andes",
+    "astuce": "Rocosas al norte, Andes al sur: una sola fachada al Pacífico, cortada en Panamá."
+  },
+  {
+    "id": "107d96ce-942e-4460-9b28-7507dbadcb83",
+    "statut": "traduite",
+    "enonce": "¿Qué cordillera separa Francia de España?",
+    "reponse": "Los Pirineos",
+    "choix": [
+      "Los Pirineos",
+      "Los Alpes",
+      "El Macizo Central",
+      "El Jura"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta cordillera de más de 400 km, que va del Mediterráneo al Atlántico, alberga también el pequeño Estado soberano de Andorra, encajado entre los dos países; culmina en el pico de Aneto, a 3 404 metros, del lado español.\n\nFuente: https://fr.wikipedia.org/wiki/Pyr%C3%A9n%C3%A9es",
+    "astuce": null
+  },
+  {
+    "id": "8d53d099-b319-4542-9dc9-a5e4b4605940",
+    "statut": "traduite",
+    "enonce": "¿Qué cadena montañosa separa tradicionalmente Europa de Asia en Rusia?",
+    "reponse": "Los Urales",
+    "choix": [
+      "Los Urales",
+      "El Altái",
+      "Los Cárpatos",
+      "Los Alpes"
+    ],
+    "notesParChoix": {
+      "El Altái": "Cadena compartida entre Rusia, Kazajistán, Mongolia y China, toda en Asia.",
+      "Los Cárpatos": "Cadena de Europa central y oriental (Rumanía, Ucrania, Eslovaquia…), fuera de Rusia.",
+      "Los Alpes": "Cadena de Europa occidental, lejos de Rusia."
+    },
+    "explication": "De más de 2 000 km, desde el mar de Kara hasta el río Ural, que toma luego el relevo hasta el Caspio, la cadena marca tradicionalmente el límite entre Europa y Asia.\n\nFuente: https://fr.wikipedia.org/wiki/Monts_Oural",
+    "astuce": "Ponle una M a URAL y sale MURAL: como un muro entre Europa y Asia."
+  },
+  {
+    "id": "9273dedb-d7e3-4f03-ba80-61343ab600ca",
+    "statut": "traduite",
+    "enonce": "¿Qué cascada tiene, con unos 807 metros, el récord mundial del salto ininterrumpido más alto?",
+    "reponse": "Las cataratas Ángel (Salto Ángel)",
+    "choix": [
+      "Las cataratas Ángel (Salto Ángel)",
+      "Las cataratas Kaieteur",
+      "Las cataratas Tugela",
+      "Las cataratas del Iguazú"
+    ],
+    "notesParChoix": {
+      "Las cataratas Kaieteur": "Cascada de Guyana impresionante por su caudal, pero mucho menos alta (~226 m).",
+      "Las cataratas Tugela": "En Sudáfrica: 948 m en total, quizá más que el Ángel, pero en varios saltos, el mayor de unos 411 m.",
+      "Las cataratas del Iguazú": "Famosas por su anchura y caudal, no por su altura (~80 m)."
+    },
+    "explication": "En el parque nacional Canaima, en Venezuela, el Salto Ángel se precipita desde la cima del Auyán-tepui. A menudo se le atribuyen 979 metros en total, pero esa medición de 1949, tomada lejos de la base, casi seguro es excesiva: en total, las cataratas Tugela, en Sudáfrica, podrían ser más altas.\n\nFuente: https://fr.wikipedia.org/wiki/Salto_%C3%81ngel",
+    "astuce": "Como un ÁNGEL caído del cielo: el Salto ÁNGEL tiene el salto de un tirón más largo."
+  },
+  {
+    "id": "bd9c36fb-7227-4155-8b0c-7e31b521b86e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la isla más extensa de Oceanía?",
+    "reponse": "Nueva Guinea",
+    "choix": [
+      "Nueva Guinea",
+      "Isla de Tasmania",
+      "Isla del Norte",
+      "Isla del Sur"
+    ],
+    "notesParChoix": null,
+    "explication": "Nueva Guinea —785 753 km²— supera a la isla del Sur (150 437 km²), la isla del Norte (113 729 km²) y la isla de Tasmania (65 022 km²).",
+    "astuce": "Segunda isla del mundo tras Groenlandia: Nueva Guinea. Australia cuenta como continente."
+  },
+  {
+    "id": "cb1a64c5-9fb8-4db4-864f-2a2dddc44a2b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Estado soberano más septentrional del mundo?",
+    "reponse": "Reikiavik",
+    "choix": [
+      "Reikiavik",
+      "Helsinki",
+      "Oslo",
+      "Ottawa"
+    ],
+    "notesParChoix": null,
+    "explication": "Solo Nuuk, capital de Groenlandia, que no es un Estado soberano, está unos kilómetros más al norte. La ciudad se calienta en gran parte gracias a la geotermia local.\n\nFuente: https://fr.wikipedia.org/wiki/Reykjavik",
+    "astuce": "Reikiavik, «la bahía de los humos»: Islandia humea y está más al norte que Oslo o Helsinki."
+  },
+  {
+    "id": "6044f7b1-2aef-4bd1-92f8-415d8ed5d940",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Mónaco?",
+    "reponse": "Mónaco",
+    "choix": [
+      "Mónaco",
+      "Fontvieille",
+      "La Condamine",
+      "Montecarlo"
+    ],
+    "notesParChoix": {
+      "Fontvieille": "Barrio de Mónaco ganado al mar.",
+      "La Condamine": "Barrio portuario de Mónaco, en torno al puerto Hércules.",
+      "Montecarlo": "Barrio de Mónaco famoso por su casino."
+    },
+    "explication": "Su corazón es Mónaco-Ville, «la Roca», que alberga el palacio del príncipe y el gobierno. Los Grimaldi reinan allí desde 1297, cuando Francisco Grimaldi tomó la fortaleza disfrazado de monje franciscano.\n\nFuente: https://fr.wikipedia.org/wiki/Monaco-Ville ; https://en.wikipedia.org/wiki/Monaco-Ville",
+    "astuce": "Mónaco es una ciudad-Estado: la ciudad es el país, no hay otra cosa que nombrar."
+  },
+  {
+    "id": "790dcb58-6774-48c3-aeea-06a3be9902d3",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la capital de Singapur?",
+    "reponse": "Singapur",
+    "choix": [
+      "Singapur",
+      "Batam",
+      "Johor Bahru",
+      "Kuala Lumpur"
+    ],
+    "notesParChoix": {
+      "Batam": "Isla indonesia, justo al sur de Singapur.",
+      "Johor Bahru": "Ciudad malasia, al otro lado del estrecho de Johor.",
+      "Kuala Lumpur": "Capital de Malasia."
+    },
+    "explication": "Su nombre viene del sánscrito Singapura, «la ciudad del león». La ciudad moderna nace en 1819, cuando Stamford Raffles funda allí un puesto comercial británico.\n\nFuente: https://en.wikipedia.org/wiki/Singapore ; https://fr.wikipedia.org/wiki/Singapour",
+    "astuce": "Singapur es una ciudad-Estado: la isla entera es el país, no hay otra ciudad que nombrar."
+  }
+]

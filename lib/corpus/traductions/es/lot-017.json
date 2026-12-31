@@ -1,0 +1,801 @@
+[
+  {
+    "id": "789fbe66-13ba-4b4d-b864-165a6f14b25d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del plomo, heredado del latín «plumbum»?",
+    "reponse": "Pb",
+    "choix": [
+      "Pb",
+      "Pl",
+      "Po",
+      "Pt"
+    ],
+    "notesParChoix": {
+      "Pl": "No es el símbolo de ningún elemento de la tabla periódica.",
+      "Po": "Es el símbolo del polonio, no del plomo.",
+      "Pt": "Es el símbolo del platino, no del plomo."
+    },
+    "explication": "El símbolo Pb y la palabra «plomo» vienen del latín plumbum, que designa este metal desde la Antigüedad; su número atómico es 82.\n\nFuente: https://fr.wikipedia.org/wiki/Plomb",
+    "astuce": "PlumBum, el nombre latino del plomo: su P y su B forman el símbolo Pb."
+  },
+  {
+    "id": "4d7ad67a-cdbb-40e3-9758-ae9ef01ef174",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del potasio?",
+    "reponse": "K",
+    "choix": [
+      "K",
+      "P",
+      "Po",
+      "Pt"
+    ],
+    "notesParChoix": {
+      "P": "Símbolo del fósforo, del griego phosphoros, «portador de luz»: brilla en la oscuridad.",
+      "Po": "Símbolo del polonio, descubierto en 1898 por Marie Curie y llamado así por Polonia, su país natal.",
+      "Pt": "Símbolo del platino, metal precioso que el astrónomo español Antonio de Ulloa encontró en Perú en 1735."
+    },
+    "explication": "El símbolo K viene del latín kalium, derivado a su vez del árabe «al-qali» (la ceniza vegetal), de donde se extraía históricamente el potasio.\n\nFuente: https://fr.wikipedia.org/wiki/Potassium",
+    "astuce": "K de kalium, de la misma familia que «álcali»: ambas vienen del árabe al-qali."
+  },
+  {
+    "id": "36f72f22-eb94-4dd8-ad8f-5b5eeae1f118",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el símbolo químico del sodio?",
+    "reponse": "Na",
+    "choix": [
+      "Na",
+      "K",
+      "Sn",
+      "S"
+    ],
+    "notesParChoix": {
+      "K": "Símbolo del potasio, el otro metal alcalino con símbolo de origen latino (kalium).",
+      "Sn": "Símbolo del estaño, del latín stannum.",
+      "S": "Símbolo del azufre."
+    },
+    "explication": "El símbolo Na viene del latín natrium, tomado del natrón, que los egipcios usaban para momificar. El sodio metálico puro reacciona violentamente con el agua: la reacción libera hidrógeno, que puede inflamarse e incluso explotar.\n\nFuente: https://fr.wikipedia.org/wiki/Sodium",
+    "astuce": "La sal de mesa, cloruro de sodio, se escribe NaCl: el Na es el sodio."
+  },
+  {
+    "id": "029bf5c2-4a6e-4c8a-82ee-fda2d589b109",
+    "statut": "traduite",
+    "enonce": "¿Qué gas se detectó en el espectro de la cromosfera solar en 1868, antes incluso de aislarlo en la Tierra?",
+    "reponse": "El helio",
+    "choix": [
+      "El helio",
+      "El neón",
+      "El argón",
+      "El xenón"
+    ],
+    "notesParChoix": null,
+    "explication": "Su nombre viene del griego «helios» (sol); no se aisló en la Tierra hasta 1895, en un mineral de uranio.\n\nFuente: https://fr.wikipedia.org/wiki/H%C3%A9lium",
+    "astuce": "HELIo viene de HELIos, el Sol: el gas lleva el nombre del astro donde se vio por primera vez."
+  },
+  {
+    "id": "066735cc-cc85-484a-9ec8-fe5971ba3f1f",
+    "statut": "traduite",
+    "enonce": "¿Qué médico escocés aisló el nitrógeno en 1772, con el nombre de «aire mefítico»?",
+    "reponse": "Daniel Rutherford",
+    "choix": [
+      "Daniel Rutherford",
+      "Antoine Lavoisier",
+      "Joseph Priestley",
+      "Henry Cavendish"
+    ],
+    "notesParChoix": {
+      "Antoine Lavoisier": "Llamó a este gas «ázoe», «sin vida», pero no fue el primero en aislarlo.",
+      "Joseph Priestley": "Estudiaba el mismo gas en la misma época, pero se le conoce sobre todo por el oxígeno, en 1774.",
+      "Henry Cavendish": "Había obtenido este gas sin publicarlo; se le conoce sobre todo por el hidrógeno, en 1766."
+    },
+    "explication": "En su tesis de Edimburgo, Daniel Rutherford describe el aire que queda después de que un ratón y una vela hayan consumido el resto: apaga las llamas y asfixia a los seres vivos. Lavoisier lo llamó «ázoe»; la palabra «nitrógeno» viene del «nitrogène» de Chaptal (1790).\n\nFuente: https://en.wikipedia.org/wiki/Daniel_Rutherford ; https://www.lindahall.org/about/news/scientist-of-the-day/daniel-rutherford/",
+    "astuce": "Daniel, no Ernest: un Rutherford aísla el nitrógeno en 1772; otro halla el núcleo atómico en 1911."
+  },
+  {
+    "id": "1c779e5d-cbe2-4af3-bbe2-6f39a81e5bea",
+    "statut": "traduite",
+    "enonce": "¿Qué gas incoloro e inodoro, especialmente peligroso, resulta de una combustión incompleta y puede ser mortal en un espacio cerrado?",
+    "reponse": "El monóxido de carbono",
+    "choix": [
+      "El monóxido de carbono",
+      "El dióxido de carbono",
+      "El metano",
+      "El ozono"
+    ],
+    "notesParChoix": null,
+    "explication": "Su peligro se debe a que se fija a la hemoglobina de la sangre en lugar del oxígeno, sin que la víctima perciba ningún olor de alerta.\n\nFuente: https://fr.wikipedia.org/wiki/Monoxyde_de_carbone",
+    "astuce": "MONóxido: un solo oxígeno, cuando falta aire en la combustión; CO en vez de CO2."
+  },
+  {
+    "id": "1c8a13cf-c75e-4557-ad64-3eb96040f112",
+    "statut": "traduite",
+    "enonce": "¿Qué gas noble produce tradicionalmente la luz rojo anaranjada de los letreros luminosos?",
+    "reponse": "El neón",
+    "choix": [
+      "El neón",
+      "El helio",
+      "El argón",
+      "El xenón"
+    ],
+    "notesParChoix": null,
+    "explication": "El neón emite una luz rojo anaranjada característica cuando una corriente eléctrica atraviesa el gas ionizado; otros gases nobles producen colores distintos en el mismo tipo de tubo. El azul, en cambio, viene del argón mezclado con un poco de mercurio.\n\nFuente: https://fr.wikipedia.org/wiki/N%C3%A9on",
+    "astuce": "A los letreros luminosos se les llama «de neón» por el gas que brilla dentro, rojo anaranjado."
+  },
+  {
+    "id": "b5547704-8413-43af-a092-08d5533fdaf6",
+    "statut": "traduite",
+    "enonce": "¿Qué gas representa alrededor del 78 % de la atmósfera terrestre?",
+    "reponse": "El nitrógeno",
+    "choix": [
+      "El nitrógeno",
+      "El oxígeno",
+      "El dióxido de carbono",
+      "El argón"
+    ],
+    "notesParChoix": null,
+    "explication": "El nitrógeno del aire es nitrógeno molecular (N2), un gas muy poco reactivo. Le siguen el oxígeno (cerca del 21 %), el argón (0,93 %) y, muy por detrás, el dióxido de carbono (0,04 %).\n\nFuente: https://fr.wikipedia.org/wiki/Atmosph%C3%A8re_terrestre",
+    "astuce": "El nitrógeno se llamó ÁZOE, «sin vida»: el aire está hecho sobre todo de ese gas."
+  },
+  {
+    "id": "9615a2c3-c49c-4f50-a4d9-fb9bead1aa08",
+    "statut": "traduite",
+    "enonce": "¿Qué gas, segundo en el efecto invernadero añadido por la actividad humana, emiten la ganadería y los arrozales?",
+    "reponse": "El metano",
+    "choix": [
+      "El metano",
+      "El óxido nitroso",
+      "El hexafluoruro de azufre",
+      "El dióxido de azufre"
+    ],
+    "notesParChoix": {
+      "El óxido nitroso": "Sus emisiones humanas vienen sobre todo de los abonos nitrogenados; queda muy por detrás del metano.",
+      "El hexafluoruro de azufre": "El que más calienta a igual masa (unas 23 000 veces el CO2 en cien años), pero hay cantidades ínfimas.",
+      "El dióxido de azufre": "Contaminante del carbón y del fuelóleo: sus aerosoles reflejan la luz solar y más bien enfrían el clima."
+    },
+    "explication": "Supone cerca de un sexto del calentamiento debido a los gases de efecto invernadero de origen humano, frente a los dos tercios del CO2. A igual masa calienta mucho más que el CO2, pero solo permanece unos diez años en la atmósfera.\n\nFuente: https://fr.wikipedia.org/wiki/Gaz_%C3%A0_effet_de_serre",
+    "astuce": "Las vacas eructan metano: la medalla de plata del efecto invernadero, detrás del CO2."
+  },
+  {
+    "id": "28e11db4-1fde-4de6-9488-2dd9509a1e4a",
+    "statut": "traduite",
+    "enonce": "¿Qué inventor descubrió por casualidad, en 1839, la vulcanización del caucho?",
+    "reponse": "Charles Goodyear",
+    "choix": [
+      "Charles Goodyear",
+      "Thomas Hancock",
+      "John Dunlop",
+      "Alexander Parkes"
+    ],
+    "notesParChoix": {
+      "Thomas Hancock": "Comprendió mejor el mecanismo y registró la primera patente, pero el hallazgo casual inicial es de Goodyear.",
+      "John Dunlop": "Es conocido por el neumático de aire (patente de 1888), no por la vulcanización.",
+      "Alexander Parkes": "Patentó en 1846 una vulcanización «en frío», pero se le conoce sobre todo por la parkesina, uno de los primeros plásticos; el hallazgo de 1839 es de Goodyear."
+    },
+    "explication": "El estadounidense Charles Goodyear descubrió por casualidad en 1839 el principio de la vulcanización, pero fue el británico Thomas Hancock quien comprendió mejor el mecanismo y obtuvo la primera patente, en 1844, unas semanas antes que Goodyear.\n\nFuente: https://fr.wikipedia.org/wiki/Vulcanisation",
+    "astuce": "GOODYEAR, «buen año» en inglés: el suyo fue 1839, el de la vulcanización."
+  },
+  {
+    "id": "91b830f5-31aa-41c6-a4e8-f48c300f0083",
+    "statut": "traduite",
+    "enonce": "¿Qué metal es el mejor conductor de la electricidad y del calor?",
+    "reponse": "La plata",
+    "choix": [
+      "La plata",
+      "El cobre",
+      "El oro",
+      "El aluminio"
+    ],
+    "notesParChoix": {
+      "El cobre": "Va justo después de la plata en conductividad y se usa mucho por su mejor relación entre coste y rendimiento.",
+      "El oro": "Su conductividad es inferior a la de la plata y la del cobre.",
+      "El aluminio": "Su conductividad es claramente inferior a la de la plata."
+    },
+    "explication": "La plata es el metal que mejor conduce el calor y la electricidad en condiciones normales, por delante del cobre.\n\nFuente: https://fr.wikipedia.org/wiki/Argent",
+    "astuce": "El mejor conductor cuesta demasiada PLATA para nuestros cables: nos conformamos con cobre."
+  },
+  {
+    "id": "03f280aa-3d3a-40e6-917a-978a590415f9",
+    "statut": "traduite",
+    "enonce": "¿Qué metal es líquido a temperatura ambiente?",
+    "reponse": "El mercurio",
+    "choix": [
+      "El mercurio",
+      "El plomo",
+      "El estaño",
+      "El cinc"
+    ],
+    "notesParChoix": null,
+    "explication": "El mercurio sigue líquido hasta -39 °C porque los enlaces metálicos entre sus átomos son muy débiles. Su toxicidad llevó a prohibirlo poco a poco en los termómetros.\n\nFuente: https://fr.wikipedia.org/wiki/Mercure_(chimie)",
+    "astuce": "Su símbolo, Hg, viene de hydrargyros, «plata líquida» en griego: el metal que fluye."
+  },
+  {
+    "id": "752985a0-32c8-4ad8-80c6-132d7b7add25",
+    "statut": "traduite",
+    "enonce": "¿Qué metal tiene el punto de fusión más alto, 3422 °C?",
+    "reponse": "El tungsteno",
+    "choix": [
+      "El tungsteno",
+      "El platino",
+      "El titanio",
+      "El cromo"
+    ],
+    "notesParChoix": {
+      "El platino": "Su punto de fusión (unos 1768 °C) es muy inferior al del tungsteno.",
+      "El titanio": "Su punto de fusión (unos 1668 °C) es muy inferior al del tungsteno.",
+      "El cromo": "Su punto de fusión (unos 1907 °C) es muy inferior al del tungsteno."
+    },
+    "explication": "Su nombre viene del sueco tung sten, «piedra pesada»: es un metal gris acero, muy duro y pesado.\n\nFuente: https://fr.wikipedia.org/wiki/Tungst%C3%A8ne",
+    "astuce": "El filamento de las bombillas incandescentes es de tungsteno: al rojo blanco, brilla sin fundirse."
+  },
+  {
+    "id": "6ddb8686-729e-409d-8476-930fcdd1d336",
+    "statut": "traduite",
+    "enonce": "¿Qué metal, muy ligero y resistente a la corrosión, se usa en aeronáutica y para fabricar papel para envolver alimentos?",
+    "reponse": "El aluminio",
+    "choix": [
+      "El aluminio",
+      "El titanio",
+      "El magnesio",
+      "El cinc"
+    ],
+    "notesParChoix": {
+      "El titanio": "También resiste la corrosión y es clave en aeronáutica, pero es más denso que el aluminio y no se usa para envolver alimentos.",
+      "El magnesio": "Aún más ligero y usado en aeronáutica (ruedas de avión, cárteres), pero no sirve para envolver alimentos.",
+      "El cinc": "Denso (unos 7,1), sirve sobre todo para proteger el hierro de la corrosión, mediante galvanizado."
+    },
+    "explication": "El aluminio es unas tres veces más ligero que el acero, y una fina capa de óxido, que se forma sola al contacto con el aire, lo protege de la corrosión.\n\nFuente: https://fr.wikipedia.org/wiki/Aluminium",
+    "astuce": "El «papel ALUMINIO» lleva el nombre de su metal."
+  },
+  {
+    "id": "098df602-6f38-4481-b96e-96c36f5e09d0",
+    "statut": "traduite",
+    "enonce": "¿Qué proceso, en el corazón del Sol, libera energía al unir núcleos atómicos ligeros en un núcleo más pesado?",
+    "reponse": "La fusión nuclear",
+    "choix": [
+      "La fusión nuclear",
+      "La fisión nuclear",
+      "La radiactividad",
+      "La ionización"
+    ],
+    "notesParChoix": null,
+    "explication": "En el corazón del Sol, núcleos de hidrógeno se fusionan en helio a temperaturas de varios millones de grados y liberan la energía que, incluso en la Tierra, nos alumbra y nos calienta.\n\nFuente: https://fr.wikipedia.org/wiki/Fusion_nucl%C3%A9aire",
+    "astuce": "La FISión parte (del latín fissus, «partido»); el Sol, en cambio, suelda núcleos: es la fusión."
+  },
+  {
+    "id": "7f11e0f7-7918-4235-bd45-e5863dd04669",
+    "statut": "traduite",
+    "enonce": "¿Qué científico británico describió en 1794 la anomalía en la visión de los colores que él mismo padecía?",
+    "reponse": "John Dalton",
+    "choix": [
+      "John Dalton",
+      "Robert Boyle",
+      "Joseph Priestley",
+      "Humphry Davy"
+    ],
+    "notesParChoix": {
+      "Robert Boyle": "Físico y químico angloirlandés, muerto en 1691, más de un siglo antes del estudio de 1794.",
+      "Joseph Priestley": "Químico inglés que produjo oxígeno en 1774; a él envió Joseph Huddart en 1777 una carta sobre un zapatero y sus hermanos incapaces de distinguir ciertos colores.",
+      "Humphry Davy": "Nacido en diciembre de 1778, solo tenía quince años cuando se hizo el estudio de 1794; aisló el sodio y el potasio por electrólisis en 1807."
+    },
+    "explication": "Dalton presentó su estudio el 31 de octubre de 1794 ante la Sociedad Literaria y Filosófica de Mánchester; había notado la misma anomalía en su hermano y la suponía hereditaria. En 1995, el análisis del ADN de sus ojos confirmó una deuteranopía.\n\nFuente: https://fr.wikipedia.org/wiki/John_Dalton",
+    "astuce": "El DALTONismo, la confusión de ciertos colores, lleva el nombre de John DALTON."
+  },
+  {
+    "id": "40d109a7-9c02-4852-80b2-4cb98a014819",
+    "statut": "traduite",
+    "enonce": "¿Qué compuestos, hoy prohibidos por el Protocolo de Montreal (1987), fueron los principales responsables del «agujero» que se abre cada primavera austral sobre la Antártida?",
+    "reponse": "Los clorofluorocarbonos (CFC)",
+    "choix": [
+      "Los clorofluorocarbonos (CFC)",
+      "Los hidrocarburos aromáticos",
+      "Los compuestos de azufre",
+      "Los metales pesados"
+    ],
+    "notesParChoix": {
+      "Los hidrocarburos aromáticos": "No son los compuestos a los que apunta el Protocolo de Montreal.",
+      "Los compuestos de azufre": "Son más bien responsables de la lluvia ácida, no del deterioro de la capa de ozono.",
+      "Los metales pesados": "Causan otros problemas ambientales, pero no destruyen la capa de ozono."
+    },
+    "explication": "Los CFC se usaban como gases refrigerantes, propelentes de aerosoles y espumas aislantes. Muy estables, suben intactos hasta la estratosfera, donde la radiación ultravioleta libera su cloro: un solo átomo de cloro destruye miles de moléculas de ozono antes de neutralizarse. El agujero se abre sobre la Antártida porque las nubes del largo invierno austral hacen allí la reacción tremendamente eficaz. Desde la prohibición, la capa se recupera lentamente: se espera que vuelva al estado de los años 1980 hacia mediados de siglo.\n\nFuente: https://fr.wikipedia.org/wiki/Protocole_de_Montr%C3%A9al",
+    "astuce": "El CLORO se esconde en los CLOROfluorocarbonos: el culpable está en el nombre."
+  },
+  {
+    "id": "b9cc7028-4bef-419e-b4cc-03a528490554",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico lleva el símbolo «W», heredado de su nombre alemán «Wolfram»?",
+    "reponse": "El tungsteno",
+    "choix": [
+      "El tungsteno",
+      "El tantalio",
+      "El vanadio",
+      "El circonio"
+    ],
+    "notesParChoix": null,
+    "explication": "El nombre «tungsteno» viene del sueco «tung sten», «piedra pesada». Los hermanos Elhúyar lo aislaron en 1783, en España, a partir de la wolframita.\n\nFuente: https://fr.wikipedia.org/wiki/Tungst%C3%A8ne",
+    "astuce": "La W, como el zigzag del filamento de una bombilla: un filamento de TUNGSTENO."
+  },
+  {
+    "id": "0af2c097-5e33-4f88-9bb3-f279493d8c56",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento químico representa por sí solo cerca del 74 % de la masa de la materia ordinaria (bariónica) del universo?",
+    "reponse": "El hidrógeno",
+    "choix": [
+      "El hidrógeno",
+      "El helio",
+      "El oxígeno",
+      "El carbono"
+    ],
+    "notesParChoix": {
+      "El helio": "Ocupa el segundo puesto, con cerca del 24 % de la masa de la materia ordinaria.",
+      "El oxígeno": "Abunda en la corteza terrestre, pero es una parte ínfima de la masa del universo.",
+      "El carbono": "Es esencial para la vida, pero es una parte ínfima de la masa del universo."
+    },
+    "explication": "El hidrógeno y el helio suman respectivamente cerca del 74 % y el 24 % de toda la materia bariónica del universo, y dejan apenas un 2 % para los demás elementos.\n\nFuente: https://fr.wikipedia.org/wiki/Abondance_des_%C3%A9l%C3%A9ments_chimiques",
+    "astuce": "N.º 1 de la tabla periódica, el hidrógeno es también el n.º 1 del universo: un protón, nada más."
+  },
+  {
+    "id": "154a9429-f255-4622-85c9-290bbd6bcf53",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento, descubierto en 1886 por Clemens Winkler, es el que Mendeléiev había predicho en 1871 con el nombre de «eka-silicio»?",
+    "reponse": "El germanio",
+    "choix": [
+      "El germanio",
+      "El galio",
+      "El silicio",
+      "El escandio"
+    ],
+    "notesParChoix": {
+      "El galio": "Corresponde al «eka-aluminio» predicho por Mendeléiev, no al «eka-silicio».",
+      "El silicio": "Es el elemento de referencia de la predicción, no el elemento predicho.",
+      "El escandio": "Corresponde al «eka-boro» predicho por Mendeléiev."
+    },
+    "explication": "Winkler aisló en 1886 el germanio a partir del mineral argirodita y confirmó las propiedades que Mendeléiev había previsto quince años antes para su «eka-silicio».\n\nFuente: https://fr.wikipedia.org/wiki/Germanium",
+    "astuce": "El alemán Winkler lo llamó así por Germania, Alemania en latín: GERMANIO."
+  },
+  {
+    "id": "05107207-1ebc-4717-8d83-68499ab1115d",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento, descubierto en 1937 por Carlo Perrier y Emilio Segrè, fue el primero producido artificialmente, antes incluso de detectarse en trazas en la naturaleza?",
+    "reponse": "El tecnecio",
+    "choix": [
+      "El tecnecio",
+      "El francio",
+      "El astato",
+      "El prometio"
+    ],
+    "notesParChoix": {
+      "El francio": "Lo descubrió en 1939 Marguerite Perey en estado natural; no fue el primero producido artificialmente.",
+      "El astato": "Se produjo por primera vez en 1940, después del tecnecio.",
+      "El prometio": "Se aisló por primera vez en 1945, después del tecnecio."
+    },
+    "explication": "El tecnecio, cuyo nombre viene del griego «artificial», fue aislado en 1937 por Perrier y Segrè a partir de molibdeno irradiado en el ciclotrón de Berkeley.\n\nFuente: https://fr.wikipedia.org/wiki/Technetium",
+    "astuce": "TECNecio, la misma raíz que TÉCNica: el primer elemento fabricado por manos humanas."
+  },
+  {
+    "id": "bd452388-196f-4350-b25f-cfd4f3b73ca6",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento, el segundo más abundante del universo, representa cerca del 24 % de la masa de la materia ordinaria?",
+    "reponse": "El helio",
+    "choix": [
+      "El helio",
+      "El oxígeno",
+      "El carbono",
+      "El neón"
+    ],
+    "notesParChoix": {
+      "El oxígeno": "Es mucho más escaso que el helio a escala del universo.",
+      "El carbono": "Es mucho más escaso que el helio a escala del universo.",
+      "El neón": "Es mucho más escaso que el helio a escala del universo."
+    },
+    "explication": "Producido sobre todo en los primeros minutos del universo, durante la nucleosíntesis primordial, el helio representa cerca del 24 % de la masa de la materia bariónica, muy por delante de los elementos más pesados.\n\nFuente: https://fr.wikipedia.org/wiki/Abondance_des_%C3%A9l%C3%A9ments_chimiques",
+    "astuce": "El HELIO toma su nombre de helios, el Sol: escaso en la Tierra, abunda en el universo."
+  },
+  {
+    "id": "f8642958-76bc-443b-b759-1fb87b32a4d1",
+    "statut": "traduite",
+    "enonce": "¿Qué elemento, usado en semiconductores, es el segundo más abundante en masa de la corteza terrestre, después del oxígeno?",
+    "reponse": "El silicio",
+    "choix": [
+      "El silicio",
+      "El hierro",
+      "El aluminio",
+      "El carbono"
+    ],
+    "notesParChoix": null,
+    "explication": "Su dominio industrial dio nombre a Silicon Valley, cuna de la industria de los semiconductores y los microprocesadores.\n\nFuente: https://fr.wikipedia.org/wiki/Silicium",
+    "astuce": "SILICio viene del latín SILEX, «pedernal»: el elemento de las piedras abunda en la corteza."
+  },
+  {
+    "id": "ff0ee031-1def-4df8-9d01-ec001acd9a8c",
+    "statut": "traduite",
+    "enonce": "¿Qué estado de la materia, predicho en los años 1920, se logró por primera vez en 1995 en un gas de átomos de rubidio enfriados cerca del cero absoluto?",
+    "reponse": "El condensado de Bose-Einstein",
+    "choix": [
+      "El condensado de Bose-Einstein",
+      "El plasma",
+      "El cristal líquido",
+      "El fluido supercrítico"
+    ],
+    "notesParChoix": {
+      "El plasma": "Suele formarse a alta temperatura y se estudiaba mucho antes de 1995.",
+      "El cristal líquido": "Estudiado desde 1888, se observa sin ningún frío extremo.",
+      "El fluido supercrítico": "Descubierto en 1822, se obtiene calentando y comprimiendo un fluido, no enfriándolo."
+    },
+    "explication": "Cerca del cero absoluto, los átomos se reúnen en un mismo estado cuántico, el de menor energía; la hazaña valió el Premio Nobel de Física de 2001 a Eric Cornell, Carl Wieman y Wolfgang Ketterle.\n\nFuente: https://fr.wikipedia.org/wiki/Condensat_de_Bose-Einstein",
+    "astuce": "Como el vapor que se CONDENSA en gotas, átomos muy fríos se juntan: de ahí CONDENSADO."
+  },
+  {
+    "id": "3f91c86d-722e-488e-941b-5da5f793f7d5",
+    "statut": "traduite",
+    "enonce": "¿Qué color de llama es característico del sodio en un ensayo a la llama y se usa en algunos fuegos artificiales?",
+    "reponse": "Amarillo anaranjado",
+    "choix": [
+      "Amarillo anaranjado",
+      "Verde intenso",
+      "Rojo carmesí",
+      "Violeta"
+    ],
+    "notesParChoix": {
+      "Verde intenso": "Color del bario, que da el verde a los fuegos artificiales; el cobre, en cambio, tiñe la llama de verde azulado.",
+      "Rojo carmesí": "Color del litio y del estroncio; este último da el rojo a los fuegos artificiales.",
+      "Violeta": "Color del potasio, que el amarillo del sodio basta para ocultar: por eso se observa a través de un vidrio de cobalto, que filtra ese amarillo."
+    },
+    "explication": "Este tono, tan intenso que puede ocultar el color de otros elementos presentes en una muestra, se debe a una transición electrónica característica del átomo de sodio.\n\nFuente: https://fr.wikipedia.org/wiki/Sodium",
+    "astuce": "Las viejas farolas anaranjadas son lámparas de SODIO: su luz tiene el color de su llama."
+  },
+  {
+    "id": "031018b7-7dec-4c72-85e0-b5cdc3a3e399",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad básica del Sistema Internacional para la cantidad de sustancia?",
+    "reponse": "El mol",
+    "choix": [
+      "El mol",
+      "El gramo",
+      "El litro",
+      "El amperio"
+    ],
+    "notesParChoix": null,
+    "explication": "Un mol equivale, según su definición actual, a exactamente 6,022 140 76 × 10²³ entidades elementales: el número de Avogadro.\n\nFuente: https://fr.wikipedia.org/wiki/Mole_(unit%C3%A9)",
+    "astuce": "MOL viene de MOLécula: cuenta la materia por paquetes, mientras el gramo la pesa."
+  },
+  {
+    "id": "80a59838-2a11-44b1-a9b8-bf7159424929",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad de intensidad luminosa en el Sistema Internacional?",
+    "reponse": "La candela",
+    "choix": [
+      "La candela",
+      "El lumen",
+      "El lux",
+      "El vatio"
+    ],
+    "notesParChoix": {
+      "El lumen": "Es la unidad de flujo luminoso: una candela multiplicada por un estereorradián.",
+      "El lux": "Es la unidad de iluminancia: un lumen por metro cuadrado.",
+      "El vatio": "Es la unidad de potencia: indica lo que consume una bombilla, no la intensidad de su luz."
+    },
+    "explication": "Unidad básica del Sistema Internacional, la candela es el nombre que se dio en 1948 a la antigua «bujía nueva». El lumen (flujo luminoso) y el lux (iluminancia) derivan de ella.\n\nFuente: https://fr.wikipedia.org/wiki/Candela",
+    "astuce": "CANDELA significa «vela» en latín: una vela brilla más o menos una candela."
+  },
+  {
+    "id": "7afb2944-6473-409a-80d2-09168cc24493",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la unidad habitual de la concentración molar de una disolución?",
+    "reponse": "El mol por litro",
+    "choix": [
+      "El mol por litro",
+      "El gramo por metro cúbico",
+      "El kilogramo por litro",
+      "El litro por mol"
+    ],
+    "notesParChoix": {
+      "El gramo por metro cúbico": "Una masa por volumen: es una concentración másica, no molar.",
+      "El kilogramo por litro": "Otra vez una masa por volumen: concentración másica o densidad, no una cantidad de sustancia.",
+      "El litro por mol": "Lo contrario de la respuesta correcta: volumen por cantidad de sustancia, no una concentración."
+    },
+    "explication": "Escrita mol/L o M, esta unidad indica cuántos moles de una sustancia disuelta hay en un litro de disolución.\n\nFuente: https://fr.wikipedia.org/wiki/Concentration_molaire",
+    "astuce": "Concentración MOLar: MOLes por litro; primero el mol, luego el litro (mol/L)."
+  },
+  {
+    "id": "108e3676-d813-4f18-a8dd-c8a11527c87a",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la carga eléctrica de un protón?",
+    "reponse": "Positiva",
+    "choix": [
+      "Positiva",
+      "Negativa",
+      "Nula",
+      "Varía según el elemento"
+    ],
+    "notesParChoix": null,
+    "explication": "Un átomo neutro tiene tantos protones (carga positiva) como electrones (carga negativa), lo que equilibra su carga total en cero.\n\nFuente: https://fr.wikipedia.org/wiki/Proton",
+    "astuce": "P de protón, P de positivo."
+  },
+  {
+    "id": "e620e0ae-5aad-4ea3-b200-c706b7728cc4",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula molecular del etanol, el alcohol de las bebidas alcohólicas?",
+    "reponse": "C2H6O",
+    "choix": [
+      "C2H6O",
+      "CH4O",
+      "C3H8O",
+      "C2H4O2"
+    ],
+    "notesParChoix": {
+      "CH4O": "Es la fórmula del metanol, un alcohol más tóxico y de estructura más simple.",
+      "C3H8O": "Es la fórmula del propanol, un alcohol de tres carbonos.",
+      "C2H4O2": "Es la fórmula del ácido acético, no del etanol."
+    },
+    "explication": "El etanol tiene la fórmula molecular C2H6O (a menudo escrita C2H5OH) y se obtiene, entre otras vías, por fermentación de azúcares.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89thanol",
+    "astuce": "ETanol: «et-» cuenta dos carbonos y «-ol», un grupo OH; de ahí C2H6O."
+  },
+  {
+    "id": "f31f095b-aaba-49f0-8946-89f71fb02e82",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula molecular de la glucosa, azúcar simple esencial para el metabolismo energético de las células?",
+    "reponse": "C6H12O6",
+    "choix": [
+      "C6H12O6",
+      "C12H22O11",
+      "C6H10O5",
+      "C2H6O"
+    ],
+    "notesParChoix": {
+      "C12H22O11": "Doce átomos de carbono: el doble de lo que tiene la glucosa.",
+      "C6H10O5": "Una molécula de agua menos que la glucosa: es la unidad repetida de una cadena de polisacárido, no un azúcar libre.",
+      "C2H6O": "Solo dos átomos de carbono: nada que ver con un azúcar de seis carbonos."
+    },
+    "explication": "Desde las bacterias hasta los seres humanos, la mayoría de los seres vivos obtienen de ella su energía; en nuestro caso, aporta casi toda la que consume el cerebro.\n\nFuente: https://fr.wikipedia.org/wiki/Glucose",
+    "astuce": "Glucosa = 6 C + 6 H2O, de ahí el viejo nombre «hidrato de carbono»: C6H12O6."
+  },
+  {
+    "id": "ff32e6d3-3014-4af4-b3d6-71bb84d4c6cf",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula molecular de la sacarosa (azúcar de mesa), disacárido formado por una molécula de glucosa y una de fructosa?",
+    "reponse": "C12H22O11",
+    "choix": [
+      "C12H22O11",
+      "C6H12O6",
+      "C6H10O5",
+      "C12H24O12"
+    ],
+    "notesParChoix": {
+      "C6H12O6": "Es la de un azúcar simple, no la de un disacárido.",
+      "C6H10O5": "Es la fórmula de una unidad repetida de polisacáridos como el almidón.",
+      "C12H24O12": "Olvida la molécula de agua que se libera cuando se unen los dos azúcares."
+    },
+    "explication": "La sacarosa, formada por condensación de una glucosa y una fructosa con pérdida de una molécula de agua, tiene la fórmula molecular C12H22O11.\n\nFuente: https://fr.wikipedia.org/wiki/Saccharose",
+    "astuce": "Azúcar de mesa: en su fórmula solo hay unos y doses, C12H22O11."
+  },
+  {
+    "id": "1e966379-1622-47df-acc9-be5e55e1b30b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula química del agua?",
+    "reponse": "H2O",
+    "choix": [
+      "H2O",
+      "CO2",
+      "NaCl",
+      "O2"
+    ],
+    "notesParChoix": null,
+    "explication": "Cada molécula de agua une dos átomos de hidrógeno a uno de oxígeno mediante enlaces covalentes; su forma angular la hace polar, lo que convierte al agua en un potente disolvente.\n\nFuente: https://fr.wikipedia.org/wiki/Eau",
+    "astuce": "H2O: dos hidrógenos que dan la mano a un oxígeno, en forma de V."
+  },
+  {
+    "id": "1e2f384b-42f9-4542-b79f-e79ba74f7630",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula química del bicarbonato de sodio?",
+    "reponse": "NaHCO₃",
+    "choix": [
+      "NaHCO₃",
+      "Na₂CO₃",
+      "NaOH",
+      "NaCl"
+    ],
+    "notesParChoix": null,
+    "explication": "El hidrogenocarbonato de sodio, su nombre químico exacto, se usa tanto en repostería como en extintores o como antiácido.\n\nFuente: https://fr.wikipedia.org/wiki/Hydrog%C3%A9nocarbonate_de_sodium",
+    "astuce": "Hidrógeno-CARBONATO de sodio: un Na, un H y un CO₃; NaHCO₃ se lee en su nombre."
+  },
+  {
+    "id": "e5fbc8bf-0b6c-474f-8f4b-72841db788dd",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula del dióxido de azufre, gas incoloro de olor picante que se usa como conservante alimentario, sobre todo en el vino?",
+    "reponse": "SO2",
+    "choix": [
+      "SO2",
+      "SO3",
+      "H2SO4",
+      "S2O"
+    ],
+    "notesParChoix": {
+      "SO3": "Es el trióxido de azufre, producto de la oxidación del SO2 en la atmósfera, no el SO2.",
+      "H2SO4": "Es el ácido sulfúrico, producto final de la reacción del SO3 con el agua.",
+      "S2O": "El monóxido de diazufre existe, pero es un compuesto raro e inestable, con dos azufres por un oxígeno."
+    },
+    "explication": "Su molécula es angular; como aditivo alimentario, el dióxido de azufre lleva el código E220.\n\nFuente: https://fr.wikipedia.org/wiki/Dioxyde_de_soufre",
+    "astuce": "DIóxido: «di», del griego, significa dos; dos O por un S, o sea, SO2."
+  },
+  {
+    "id": "03f53d2c-96ab-48c0-af86-13ebba43ea17",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula del peróxido de hidrógeno, antiséptico y decolorante conocido como agua oxigenada?",
+    "reponse": "H2O2",
+    "choix": [
+      "H2O2",
+      "H2O",
+      "HO2",
+      "H3O2"
+    ],
+    "notesParChoix": {
+      "H2O": "Es la fórmula del agua, un compuesto distinto con un solo átomo de oxígeno.",
+      "HO2": "No es la fórmula estable de ningún compuesto corriente.",
+      "H3O2": "No es la fórmula estable de ningún compuesto corriente."
+    },
+    "explication": "El peróxido de hidrógeno tiene la fórmula H2O2; su enlace oxígeno-oxígeno inestable lo convierte en un potente oxidante.\n\nFuente: https://fr.wikipedia.org/wiki/Peroxyde_d%27hydrog%C3%A8ne",
+    "astuce": "Agua oxigenada = agua (H2O) con un oxígeno más: H2O2."
+  },
+  {
+    "id": "37eeb3ce-2812-4885-9911-648f21358c8c",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula del óxido nitroso, apodado «gas de la risa» por sus efectos euforizantes?",
+    "reponse": "N₂O",
+    "choix": [
+      "N₂O",
+      "NO₂",
+      "N₂O₅",
+      "NO"
+    ],
+    "notesParChoix": {
+      "NO₂": "Es el dióxido de nitrógeno, un contaminante atmosférico distinto del óxido nitroso.",
+      "N₂O₅": "Es el pentóxido de dinitrógeno, un compuesto distinto del óxido nitroso.",
+      "NO": "Es el monóxido de nitrógeno, un compuesto distinto del óxido nitroso."
+    },
+    "explication": "El óxido nitroso, N₂O, tiene dos átomos de nitrógeno por cada uno de oxígeno. Sus efectos euforizantes, que le valieron el apodo, lo hicieron primero una atracción de feria, antes de que dentistas y cirujanos lo convirtieran en anestésico.\n\nFuente: https://fr.wikipedia.org/wiki/Protoxyde_d%27azote",
+    "astuce": "Protóxido de nitrógeno: PROTO, el primero, el de menos oxígeno; un O para dos N, N₂O."
+  },
+  {
+    "id": "be58a7d1-cd82-4ad7-b6f7-81aae3e4a15d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la fórmula química de la sal de mesa, el cloruro de sodio?",
+    "reponse": "NaCl",
+    "choix": [
+      "NaCl",
+      "KCl",
+      "CaCl2",
+      "NaOH"
+    ],
+    "notesParChoix": null,
+    "explication": "La sal de mesa es un cristal iónico en el que cada ion sodio está rodeado de iones cloruro; su estructura cúbica regular se ve a simple vista en los granos gruesos.\n\nFuente: https://fr.wikipedia.org/wiki/Chlorure_de_sodium",
+    "astuce": "Sodio se escribe Na, de NAtrium, su nombre latino: la sal de mesa es NaCl."
+  },
+  {
+    "id": "29dc456c-1819-4e71-8700-f72495142fc0",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el valor exacto, en pascales, de una atmósfera normal (atm), definida en 1954 por la Conferencia General de Pesas y Medidas?",
+    "reponse": "101 325 Pa",
+    "choix": [
+      "101 325 Pa",
+      "100 000 Pa",
+      "1013,25 Pa",
+      "760 Pa"
+    ],
+    "notesParChoix": {
+      "100 000 Pa": "Este valor redondo de 100 kPa corresponde al bar, una unidad de presión cercana pero distinta de la atmósfera normal.",
+      "1013,25 Pa": "Cien veces menos: 1013,25 es el valor de la atmósfera en hectopascales (hPa), no en pascales.",
+      "760 Pa": "760 es el número de milímetros de mercurio (mmHg) equivalente a una atmósfera, no su valor en pascales."
+    },
+    "explication": "La atmósfera normal (atm) se define desde 1954 como exactamente 101 325 Pa, aproximadamente la presión atmosférica media al nivel del mar.\n\nFuente: https://fr.wikipedia.org/wiki/Atmosphère_(unité)",
+    "astuce": "Al nivel del mar ronda los 1013 hPa; hecto = cien, de ahí 101 325 Pa."
+  },
+  {
+    "id": "7abd4146-4a1b-47e4-bcf8-ea4637debcdc",
+    "statut": "traduite",
+    "enonce": "¿Cuál es, aproximadamente, el periodo de semidesintegración del uranio-238, el isótopo más abundante del uranio natural?",
+    "reponse": "Unos 4500 millones de años",
+    "choix": [
+      "Unos 4500 millones de años",
+      "Unos 5730 años",
+      "Unos 24 000 años",
+      "Unos 700 millones de años"
+    ],
+    "notesParChoix": {
+      "Unos 5730 años": "Es el periodo del carbono-14, mucho más corto.",
+      "Unos 24 000 años": "Se acerca al periodo del plutonio-239, no al del uranio-238.",
+      "Unos 700 millones de años": "Es más bien el periodo del uranio-235, el isótopo minoritario del uranio natural."
+    },
+    "explication": "El uranio-238 tiene un periodo de semidesintegración de unos 4468 millones de años, lo que explica su persistencia en la corteza terrestre, donde constituye más del 99 % del uranio natural.\n\nFuente: https://fr.wikipedia.org/wiki/Uranium",
+    "astuce": "Uranio-238: un periodo parecido a la edad de la Tierra, 4500 millones de años."
+  },
+  {
+    "id": "7c381cbe-e2a8-434e-9e82-8707ad92918c",
+    "statut": "traduite",
+    "enonce": "¿Qué fermentación, obra de bacterias, convierte el vino en vinagre?",
+    "reponse": "La fermentación acética",
+    "choix": [
+      "La fermentación acética",
+      "La fermentación alcohólica",
+      "La fermentación láctica",
+      "La fermentación maloláctica"
+    ],
+    "notesParChoix": {
+      "La fermentación alcohólica": "Obra de levaduras: convierte los azúcares en alcohol, el mosto en vino, no el vino en vinagre.",
+      "La fermentación láctica": "Produce ácido láctico, el de la leche agria o el chucrut.",
+      "La fermentación maloláctica": "Se da en el vino por bacterias lácticas, pero lo suaviza (ácido málico en láctico) sin convertirlo en vinagre."
+    },
+    "explication": "En contacto con el aire, las bacterias acéticas oxidan el etanol del vino en ácido acético, el compuesto que da al vinagre su sabor ácido; forman en la superficie un velo, la «madre del vinagre». Pasteur describió el mecanismo e identificó en 1864 la bacteria hoy llamada Acetobacter aceti.\n\nFuente: https://fr.wikipedia.org/wiki/Vinaigre ; https://lpsn.dsmz.de/species/acetobacter-aceti",
+    "astuce": "ACÉTICA viene del latín ACETUM, «vinagre»: la fermentación del vinagre lleva su nombre."
+  },
+  {
+    "id": "4ef8a63b-42a4-4509-a527-9947ed791478",
+    "statut": "traduite",
+    "enonce": "¿Qué forma alotrópica del carbono es termodinámicamente estable en condiciones normales de temperatura y presión?",
+    "reponse": "El grafito",
+    "choix": [
+      "El grafito",
+      "El diamante",
+      "El fulereno",
+      "El grafeno"
+    ],
+    "notesParChoix": {
+      "El diamante": "Es estable a alta presión y alta temperatura, pero solo metaestable en condiciones ambientales.",
+      "El fulereno": "Forma alotrópica descubierta en 1985, no estable termodinámicamente en condiciones ambientales.",
+      "El grafeno": "Es una lámina de grafito de un átomo de grosor, no la forma de referencia termodinámicamente estable."
+    },
+    "explication": "El grafito es la forma estable del carbono a temperatura y presión ambiente; el diamante, estable a alta presión y alta temperatura, solo es metaestable en nuestras condiciones habituales.\n\nFuente: https://fr.wikipedia.org/wiki/Carbone",
+    "astuce": "Un diamante no es eterno: a presión normal tiende, muy despacio, a volverse grafito."
+  },
+  {
+    "id": "8887ddcb-24cb-40ad-9776-fea106b22d53",
+    "statut": "traduite",
+    "enonce": "¿Qué institución concede cada año el Premio Nobel de Química?",
+    "reponse": "La Real Academia de las Ciencias de Suecia",
+    "choix": [
+      "La Real Academia de las Ciencias de Suecia",
+      "La Academia Sueca",
+      "El Instituto Karolinska",
+      "El Comité Noruego del Nobel"
+    ],
+    "notesParChoix": {
+      "La Academia Sueca": "Concede el Premio Nobel de Literatura.",
+      "El Instituto Karolinska": "Concede el Premio Nobel de Fisiología o Medicina.",
+      "El Comité Noruego del Nobel": "Concede el Premio Nobel de la Paz."
+    },
+    "explication": "Alfred Nobel confió en su testamento la química y la física a esta misma academia. Concedido desde 1901, el premio distinguió en 2019 el desarrollo de las baterías de iones de litio.\n\nFuente: https://fr.wikipedia.org/wiki/Prix_Nobel_de_chimie",
+    "astuce": "La química es una ciencia: su Nobel va a la Real Academia de las CIENCIAS de Suecia."
+  },
+  {
+    "id": "07949343-883e-4a1e-9d94-69cc8eeb935c",
+    "statut": "traduite",
+    "enonce": "¿Qué ley dice que, a volumen constante, la presión de un gas es proporcional a su temperatura absoluta?",
+    "reponse": "La ley de Gay-Lussac",
+    "choix": [
+      "La ley de Gay-Lussac",
+      "La ley de Boyle-Mariotte",
+      "La ley de Avogadro",
+      "La ley de Charles"
+    ],
+    "notesParChoix": null,
+    "explication": "A volumen constante, la presión de un gas es proporcional a su temperatura absoluta: es la ley de Gay-Lussac. La de Charles relaciona volumen y temperatura a presión constante. Gay-Lussac fue además aeronauta: en 1804 subió solo en globo hasta 7016 m, un récord de altitud para la época.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Gay-Lussac",
+    "astuce": "Aerosol al fuego: volumen fijo, el calor dispara la presión; ley de Gay-Lussac."
+  },
+  {
+    "id": "90b0f04d-b883-4aad-9ed3-9db03bcd9b9e",
+    "statut": "traduite",
+    "enonce": "¿Qué ley física relaciona la absorbancia de una disolución con su concentración y es la base de la espectrofotometría en química analítica?",
+    "reponse": "La ley de Beer-Lambert",
+    "choix": [
+      "La ley de Beer-Lambert",
+      "La ley de Henry",
+      "La ley de Raoult",
+      "La ley de Fick"
+    ],
+    "notesParChoix": {
+      "La ley de Henry": "Relaciona la solubilidad de un gas en un líquido con su presión parcial, no la absorbancia.",
+      "La ley de Raoult": "Describe la presión de vapor de una mezcla ideal de líquidos, no la absorbancia.",
+      "La ley de Fick": "Describe la difusión de la materia, no la absorbancia de la luz."
+    },
+    "explication": "La ley de Beer-Lambert establece una proporcionalidad entre la absorbancia de una disolución, la concentración de la especie que absorbe y la longitud del recorrido óptico: es el fundamento de la espectrofotometría.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Beer-Lambert",
+    "astuce": "BEER, «cerveza» en inglés: cuanto más concentrada o más grueso el vaso, menos luz pasa."
+  }
+]

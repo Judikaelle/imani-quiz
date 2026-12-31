@@ -8,7 +8,7 @@ import type { Autocollant as DonneesDAutocollant } from "@/lib/multi/reveal";
 import { CONFIDENCE_OPTIONS } from "@/lib/quiz/confidence";
 import { fr } from "@/lib/i18n/fr";
 import { ficheTraduite, titreDAutocollant } from "@/lib/album/traduire";
-import type { Langue } from "@/lib/i18n/langues";
+import { type Langue, separateurDecimal } from "@/lib/i18n/langues";
 import { REGLAGE_ACTIF } from "@/lib/reveal/reglage";
 import { Pelable } from "@/components/stickers/pelable";
 import { useConnu } from "@/components/stickers/planche";
@@ -111,7 +111,7 @@ export const emojiDe = (c: string | null | undefined) => CONFIDENCE_OPTIONS.find
 /** Sans défaut : un appel qui les oubliait restait en français (l'arène). */
 export const libelleDe = (c: string | null | undefined, certitudes: Record<string, string>, sans: string) =>
   CONFIDENCE_OPTIONS.find((o) => o.value === c) ? (certitudes[c as string] ?? sans) : sans;
-export const secondes = (ms: number, langue: Langue = "fr") => `${(ms / 1000).toFixed(1).replace(".", langue === "fr" ? "," : ".")} s`;
+export const secondes = (ms: number, langue: Langue = "fr") => `${(ms / 1000).toFixed(1).replace(".", separateurDecimal(langue))} s`;
 export const signe = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
 
 /**

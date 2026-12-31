@@ -1,0 +1,793 @@
+[
+  {
+    "id": "492ec139-00fd-43d8-9bf0-dd47a09c94f0",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama en sociología el conjunto de recursos que se pueden movilizar gracias a la red de relaciones y la pertenencia a grupos?",
+    "reponse": "El capital social",
+    "choix": [
+      "El capital social",
+      "El capital cultural",
+      "El capital simbólico",
+      "El capital económico"
+    ],
+    "notesParChoix": {
+      "El capital cultural": "En Bourdieu, lo que se sabe más que a quién se conoce: saberes, títulos, bienes culturales.",
+      "El capital simbólico": "El prestigio, el honor, el reconocimiento que da cualquier forma de capital cuando se acepta como legítima.",
+      "El capital económico": "Los recursos económicos de una persona: sus ingresos y su patrimonio."
+    },
+    "explication": "Este concepto, desarrollado en particular por Pierre Bourdieu y James Coleman, completa las nociones de capital económico y cultural.\n\nFuente: https://fr.wikipedia.org/wiki/Capital_social_(sociologie)",
+    "astuce": "Capital social: a quién conoces; cultural: lo que sabes; económico: lo que tienes."
+  },
+  {
+    "id": "4a9dce16-3923-4bd4-bc4b-c379b8aed760",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman en sociología las maneras de actuar, pensar y sentir, exteriores al individuo, que se le imponen con fuerza coercitiva y son el objeto mismo de la disciplina?",
+    "reponse": "El hecho social",
+    "choix": [
+      "El hecho social",
+      "El habitus",
+      "El capital social",
+      "La anomia"
+    ],
+    "notesParChoix": {
+      "El habitus": "Noción retomada por Mauss y popularizada por Pierre Bourdieu: disposiciones duraderas incorporadas, no maneras de hacer que sigan siendo exteriores.",
+      "El capital social": "Recursos que se pueden movilizar gracias a la red de relaciones (Bourdieu, Putnam): una ventaja individual, no una coacción colectiva.",
+      "La anomia": "Otro concepto de Durkheim («El suicidio», 1897): la falta de regulación de la sociedad sobre el individuo, casi lo contrario de una coacción que se impone."
+    },
+    "explication": "Émile Durkheim define este concepto en «Las reglas del método sociológico» (1895), cuya primera regla es «considerar los hechos sociales como cosas».\n\nFuente: https://fr.wikipedia.org/wiki/Fait_social",
+    "astuce": "Un HECHO social se impone como un HECHO consumado: lo quieras o no."
+  },
+  {
+    "id": "b23c7164-14a7-4633-83a1-1bafdab3c30b",
+    "statut": "traduite",
+    "enonce": "En «Exchange and Power in Social Life» (1964), ¿qué sociólogo estadounidense elabora una teoría del intercambio social que une las interacciones entre personas, movidas por recompensas intrínsecas o extrínsecas, con las estructuras sociales a gran escala?",
+    "reponse": "Peter Blau",
+    "choix": [
+      "Peter Blau",
+      "George Homans",
+      "Randall Collins",
+      "Erving Goffman"
+    ],
+    "notesParChoix": null,
+    "explication": "Blau distingue las recompensas intrínsecas (amor, estima) de las extrínsecas (dinero) en los intercambios sociales, y muestra cómo estos intercambios cara a cara, analizados antes por George Homans a escala micro, se suman hasta producir las estructuras sociales a escala macro.\n\nFuente: https://en.wikipedia.org/wiki/Peter_Blau",
+    "astuce": null
+  },
+  {
+    "id": "e5919cf7-c183-4ebc-bcaf-23922ddf71fe",
+    "statut": "traduite",
+    "enonce": "En «Interaction Ritual Chains» (2004), ¿qué sociólogo estadounidense propone una microsociología en la que buscamos las interacciones que nos dan más «energía emocional»?",
+    "reponse": "Randall Collins",
+    "choix": [
+      "Randall Collins",
+      "Erving Goffman",
+      "Peter Blau",
+      "Jeffrey Alexander"
+    ],
+    "notesParChoix": null,
+    "explication": "Collins desarrolla allí una «microsociología radical» según la cual los rituales de interacción exitosos cargan de energía emocional y capital cultural, y orientan las decisiones posteriores hacia las situaciones más gratificantes; el libro se inspira explícitamente en la teoría del ritual de Durkheim.\n\nFuente: https://en.wikipedia.org/wiki/Randall_Collins",
+    "astuce": "Goffman escribe «Interaction Ritual» en 1967; Collins le añade las CADENAS en 2004."
+  },
+  {
+    "id": "7cfeab1c-a6ee-4c90-ac77-980c239a8a7b",
+    "statut": "traduite",
+    "enonce": "En «El hombre plural» (1998), ¿qué sociólogo francés muestra que, en nuestras sociedades diferenciadas, el individuo es producto de socializaciones múltiples, a veces contradictorias?",
+    "reponse": "Bernard Lahire",
+    "choix": [
+      "Bernard Lahire",
+      "Pierre Bourdieu",
+      "François Dubet",
+      "Danilo Martuccelli"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu": "Es su habitus, entendido como un sistema unificado de disposiciones, lo que Lahire discute en «El hombre plural».",
+      "François Dubet": "Sociólogo francés de la escuela y la marginalidad juvenil, no es el autor de «El hombre plural».",
+      "Danilo Martuccelli": "Sociólogo del individuo («Gramáticas del individuo», 2002), profesor en París-Descartes, pero «El hombre plural» no es suyo."
+    },
+    "explication": "Bernard Lahire propone en «El hombre plural» (1998) no ver al individuo como simple representante de un grupo, sino como producto complejo y singular de múltiples experiencias socializadoras, y discute así el habitus de Bourdieu como sistema unificado de disposiciones.\n\nFuente: https://fr.wikipedia.org/wiki/L'Homme_pluriel",
+    "astuce": "Lahire estudia también los gustos «disonantes», que mezclan cultura culta y popular."
+  },
+  {
+    "id": "f4738815-7e89-4cdd-9925-73712eb53d23",
+    "statut": "traduite",
+    "enonce": "En «La sociedad de consumo» (1970), ¿qué sociólogo y filósofo francés analiza el consumo moderno como un sistema de signos más que como simple satisfacción de necesidades?",
+    "reponse": "Jean Baudrillard",
+    "choix": [
+      "Jean Baudrillard",
+      "Guy Debord",
+      "Henri Lefebvre",
+      "Gilles Lipovetsky"
+    ],
+    "notesParChoix": null,
+    "explication": "Baudrillard sostiene en este ensayo de 1970 que se consumen los objetos menos por su valor de uso que como signos de diferenciación social, en una lógica cercana a la semiología, con la abundancia como un mito que oculta las desigualdades reales.\n\nFuente: https://fr.wikipedia.org/wiki/La_Société_de_consommation_(ouvrage)",
+    "astuce": "Debord escribió «La sociedad del espectáculo» (1967); Baudrillard, la del consumo (1970)."
+  },
+  {
+    "id": "2444178a-60aa-435e-870c-e6537ed3de7c",
+    "statut": "traduite",
+    "enonce": "En «Men and Women of the Corporation» (1977), ¿qué socióloga estadounidense teoriza el «tokenismo» para describir lo que sufren las minorías numéricas (menos del 15 % de un grupo) en las organizaciones?",
+    "reponse": "Rosabeth Moss Kanter",
+    "choix": [
+      "Rosabeth Moss Kanter",
+      "Arlie Hochschild",
+      "Viviana Zelizer",
+      "Dorothy Smith"
+    ],
+    "notesParChoix": null,
+    "explication": "A partir de una investigación en una gran empresa industrial («Indsco»), Kanter muestra que los «tokens», integrantes de un grupo minoritario que no llega al 15 % de la plantilla, sufren una visibilidad excesiva y más presión por rendir; el libro, premio C. Wright Mills 1977, es un clásico de los estudios de género y de gestión.\n\nFuente: https://fr.wikipedia.org/wiki/Rosabeth_Moss_Kanter",
+    "astuce": "Rosabeth Moss KANTer, como CANTidad: el tokenismo es cuestión de proporción, menos del 15 %."
+  },
+  {
+    "id": "8f77cfdb-8beb-486f-8983-e588eb019c35",
+    "statut": "traduite",
+    "enonce": "En «The Lonely Crowd» (1950), ¿qué sociólogo estadounidense distingue tres caracteres sociales, «dirigido por la tradición», «autodirigido» y «dirigido por los otros», este último guiado por las expectativas ajenas?",
+    "reponse": "David Riesman",
+    "choix": [
+      "David Riesman",
+      "William H. Whyte",
+      "Daniel Bell",
+      "Charles Wright Mills"
+    ],
+    "notesParChoix": {
+      "William H. Whyte": "Periodista y urbanista estadounidense, autor de «The Organization Man» (1956), otro retrato del conformismo de posguerra.",
+      "Daniel Bell": "Sociólogo de Harvard, conocido por «El fin de las ideologías» (1960) y sus trabajos sobre la sociedad posindustrial.",
+      "Charles Wright Mills": "Autor de «White Collar» (1951), sobre las clases medias, y de «La élite del poder» (1956)."
+    },
+    "explication": "Escrito con Nathan Glazer y Reuel Denney, «The Lonely Crowd» (1950) distingue el carácter dirigido por la tradición de las sociedades antiguas, el autodirigido, guiado por un «giroscopio interior» interiorizado en la infancia, y el dirigido por los otros de la América de posguerra, orientado por un «radar social» que capta las expectativas ajenas.\n\nFuente: https://www.encyclopedia.com/history/united-states-and-canada/us-history/lonely-crowd",
+    "astuce": "Gracias a este libro, Riesman fue en 1954 el primer sociólogo en la portada de la revista Time."
+  },
+  {
+    "id": "c2096b17-d708-4d78-ab9a-39b76e157462",
+    "statut": "traduite",
+    "enonce": "En «The Organization Man» (1956), ¿qué urbanista y periodista estadounidense analiza el creciente conformismo de los mandos de las grandes empresas y de sus barrios residenciales?",
+    "reponse": "William H. Whyte",
+    "choix": [
+      "William H. Whyte",
+      "David Riesman",
+      "Daniel Bell",
+      "William Foote Whyte"
+    ],
+    "notesParChoix": null,
+    "explication": "No hay que confundirlo con el sociólogo William Foote Whyte («Street Corner Society»): William H. Whyte, urbanista y periodista, publica en 1956 este superventas basado en entrevistas con directivos de grandes empresas, que analiza los lazos entre prosperidad, cultura de empresa y conformismo social.\n\nFuente: https://en.wikipedia.org/wiki/The_Organization_Man",
+    "astuce": "William H. Whyte acuñó también la palabra «groupthink», en 1952: el conformismo, ya."
+  },
+  {
+    "id": "e94e6f5e-6117-4270-90e0-b6b9699d021e",
+    "statut": "traduite",
+    "enonce": "En «The Urban Villagers» (1962), ¿qué sociólogo estadounidense estudia el West End de Boston, barrio obrero italoamericano de densas redes sociales, arrasado en nombre de la renovación urbana pese a su vitalidad comunitaria?",
+    "reponse": "Herbert Gans",
+    "choix": [
+      "Herbert Gans",
+      "William Foote Whyte",
+      "Louis Wirth",
+      "Nels Anderson"
+    ],
+    "notesParChoix": null,
+    "explication": "Gans vivió en el barrio de octubre de 1957 a mayo de 1958, justo antes de que empezara su demolición, para observarlo desde dentro; concluyó que los urbanistas se habían equivocado al verlo como un tugurio.\n\nFuente: https://thewestendmuseum.org/history/era/new-boston/herbert-gans/",
+    "astuce": "Whyte tiene el North End de Boston, en «Street Corner Society»; el West End arrasado es Gans."
+  },
+  {
+    "id": "06915977-8fca-417d-a4f5-9afe60bc584c",
+    "statut": "traduite",
+    "enonce": "¿En qué obra, salida de cursos dados en la Sorbona en 1955-1956, compara Raymond Aron las dinámicas de los modelos capitalista y soviético?",
+    "reponse": "Dieciocho lecciones sobre la sociedad industrial",
+    "choix": [
+      "Dieciocho lecciones sobre la sociedad industrial",
+      "Las etapas del pensamiento sociológico",
+      "Paz y guerra entre las naciones",
+      "El opio de los intelectuales"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicada en 1962, «Dieciocho lecciones sobre la sociedad industrial» recoge los cursos que Aron dio en la Sorbona en 1955-1956; las primeras lecciones definen la sociología y comparan a Marx, Tocqueville y Montesquieu, antes de confrontar las trayectorias de las sociedades industriales capitalistas y soviéticas.\n\nFuente: https://fr.wikipedia.org/wiki/Dix-huit_Leçons_sur_la_société_industrielle",
+    "astuce": "Cursos de la Sorbona, de ahí un título escolar: LECCIONES, dieciocho, sobre la industria."
+  },
+  {
+    "id": "7d0e9d71-8e2a-4450-82a1-fb16fd49e90b",
+    "statut": "traduite",
+    "enonce": "En su artículo fundador de 1973, ¿qué sociólogo estadounidense especialista en redes muestra, a partir de cómo se consigue empleo, que los «vínculos débiles» suelen servir más que las relaciones cercanas para acceder a información nueva?",
+    "reponse": "Mark Granovetter",
+    "choix": [
+      "Mark Granovetter",
+      "Robert Putnam",
+      "James Coleman",
+      "Ronald Burt"
+    ],
+    "notesParChoix": {
+      "Robert Putnam": "Politólogo estadounidense, conocido por sus trabajos sobre el compromiso cívico y el capital social.",
+      "James Coleman": "Sociólogo estadounidense, de los primeros en usar la noción de capital social, y autor del informe Coleman sobre la escuela (1966).",
+      "Ronald Burt": "Sociólogo estadounidense de las redes, conocido por los «agujeros estructurales», no por los vínculos débiles."
+    },
+    "explication": "Publicado en 1973 en el American Journal of Sociology, «La fuerza de los vínculos débiles» muestra, con una encuesta a 282 hombres que habían cambiado de empleo, que los vínculos débiles (conocidos ocasionales) sirven más de puente hacia información y oportunidades nuevas que los fuertes (familia, amistades cercanas).\n\nFuente: https://news.stanford.edu/stories/2023/07/strength-weak-ties",
+    "astuce": "En 2022, un estudio con 20 millones de cuentas de LinkedIn dio la razón a Granovetter."
+  },
+  {
+    "id": "5b19ef98-78ad-4dae-adf5-8529bbac656b",
+    "statut": "traduite",
+    "enonce": "En «Causes of Delinquency» (1969), ¿qué criminólogo estadounidense explica la delincuencia por el debilitamiento del vínculo social: apego, compromiso, participación y creencia?",
+    "reponse": "Travis Hirschi",
+    "choix": [
+      "Travis Hirschi",
+      "Edwin Sutherland",
+      "Robert Agnew",
+      "David Matza"
+    ],
+    "notesParChoix": {
+      "Edwin Sutherland": "Criminólogo estadounidense (1883-1950), padre de la teoría de la asociación diferencial (la delincuencia se aprende en contacto con otros) y de la noción de «delito de cuello blanco».",
+      "Robert Agnew": "Criminólogo estadounidense nacido en 1953, autor en 1992 de la teoría general de la tensión: la delincuencia nace de las frustraciones y experiencias negativas.",
+      "David Matza": "Sociólogo estadounidense (1930-2018), conocido por las «técnicas de neutralización» descritas con Gresham Sykes: las justificaciones que acallan la culpa ante el delito."
+    },
+    "explication": "A diferencia de las teorías que buscan qué motiva a delinquir, Hirschi se pregunta qué frena: identifica cuatro elementos del vínculo social (apego a otras personas, compromiso con actividades convencionales, participación y adhesión a las normas) cuyo debilitamiento favorece pasar al acto.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9orie_du_contr%C3%B4le_social",
+    "astuce": "Sutherland la asociación, Agnew la tensión, Matza la neutralización; el vínculo social, Hirschi."
+  },
+  {
+    "id": "56545d56-2c5d-4e4c-bc5b-6d5f6ee90724",
+    "statut": "traduite",
+    "enonce": "En «El suicidio» (1897), ¿cómo se llama, en una simple nota, el suicidio que nace de un exceso de reglamentación, el de quienes tienen el futuro «implacablemente tapiado»?",
+    "reponse": "El suicidio fatalista",
+    "choix": [
+      "El suicidio fatalista",
+      "El suicidio egoísta",
+      "El suicidio altruista",
+      "El suicidio anómico"
+    ],
+    "notesParChoix": {
+      "El suicidio egoísta": "Nace de una falta de integración, cuando el individuo ya no está lo bastante unido a los demás.",
+      "El suicidio altruista": "Nace de un exceso de integración, no de reglamentación.",
+      "El suicidio anómico": "Lo contrario: nace de una falta de reglamentación, cuando los deseos ya no tienen límites."
+    },
+    "explication": "Durkheim lo opone al suicidio anómico, que nace al revés de una falta de reglamentación. Incluye en él el suicidio de los esposos demasiado jóvenes y de la mujer casada sin hijos, se pregunta si el de los esclavos no encaja, pero lo juzga demasiado poco importante para detenerse.\n\nFuente: https://fr.wikisource.org/wiki/Page:Durkheim_-_Le_Suicide,_Alcan,_1897.djvu/333",
+    "astuce": "FATALista, como la fatalidad: una regla inflexible contra la que no se puede nada."
+  },
+  {
+    "id": "861d7d88-cf06-42dc-9893-dc980b417904",
+    "statut": "traduite",
+    "enonce": "En «El suicidio» (1897), ¿qué tipo de suicidio atribuye Émile Durkheim a un exceso de integración del individuo en su grupo?",
+    "reponse": "El suicidio altruista",
+    "choix": [
+      "El suicidio altruista",
+      "El suicidio egoísta",
+      "El suicidio anómico",
+      "El suicidio fatalista"
+    ],
+    "notesParChoix": {
+      "El suicidio egoísta": "Lo contrario: nace de una falta de integración, cuando el individuo ya no está lo bastante unido a los demás.",
+      "El suicidio anómico": "Nace de una falta de regulación, cuando las normas se desdibujan, por ejemplo en una crisis económica.",
+      "El suicidio fatalista": "Se debe a un exceso de regulación, no de integración: una vida social demasiado reglada."
+    },
+    "explication": "El individuo ya no se pertenece y puede llegar a matarse por deber: Durkheim ve el ejemplo en el ejército.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Suicide",
+    "astuce": "ALTRuista, del «alter», el OTRO: demasiado atado al grupo; el EGOísta, no lo bastante."
+  },
+  {
+    "id": "1495ce76-dc75-42c3-88dd-7f6d90bfbf94",
+    "statut": "traduite",
+    "enonce": "En «Learning to Labour» (1977), basado en una etnografía en una ciudad industrial de las Midlands con doce adolescentes apodados los «lads», ¿qué sociólogo británico muestra que la cultura antiescolar de estos hijos de obreros los prepara paradójicamente para empleos manuales subordinados?",
+    "reponse": "Paul Willis",
+    "choix": [
+      "Paul Willis",
+      "Basil Bernstein",
+      "Pierre Bourdieu",
+      "Howard Becker"
+    ],
+    "notesParChoix": null,
+    "explication": "Willis sigue entre 1972 y 1975 a doce chicos de un centro de secundaria de «Hammertown», nombre que da a una ciudad industrial de las West Midlands, con entrevistas y observación participante: su resistencia a la autoridad escolar, vivida como una elección autónoma, los lleva en realidad a interiorizar su futura posición obrera subordinada.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Willis",
+    "astuce": "WILLis, como WILL, «voluntad» en inglés: sus lads creen ELEGIR la fábrica por voluntad propia."
+  },
+  {
+    "id": "8a54c5eb-0be0-43a4-ae53-36102df328aa",
+    "statut": "traduite",
+    "enonce": "En «Las formas elementales de la vida religiosa» (1912), ¿qué par de nociones usa Durkheim para definir la religión como un sistema de creencias y prácticas sobre cosas «separadas, prohibidas»?",
+    "reponse": "Lo sagrado y lo profano",
+    "choix": [
+      "Lo sagrado y lo profano",
+      "Lo puro y lo impuro",
+      "El mana y el tabú",
+      "El tótem y el animismo"
+    ],
+    "notesParChoix": {
+      "Lo puro y lo impuro": "Para Durkheim son dos variedades de lo sagrado mismo, no la oposición que define la religión.",
+      "El mana y el tabú": "Palabras oceánicas que la escuela de Durkheim acerca a lo sagrado; él llama «mana» a la fuerza nacida de la efervescencia colectiva.",
+      "El tótem y el animismo": "Durkheim estudia el totemismo australiano: el tótem es un objeto sagrado, no un término de la definición."
+    },
+    "explication": "Durkheim define la religión como un sistema relativo a cosas sagradas, separadas y prohibidas, frente a lo profano, el terreno de lo ordinario; los objetos sagrados (tótem, bandera, cruz) no tienen nada de sobrenatural en sí, es el trato ritual colectivo lo que los sacraliza, sobre todo en momentos de «efervescencia colectiva».\n\nFuente: https://fr.wikipedia.org/wiki/Les_Formes_élémentaires_de_la_vie_religieuse",
+    "astuce": "PROFANO viene del latín pro fanum, «ante el templo»: lo que queda fuera del recinto sagrado."
+  },
+  {
+    "id": "54e6cdcb-e082-4717-9952-90d3572f6e86",
+    "statut": "traduite",
+    "enonce": "En «The Truly Disadvantaged» (1987), ¿qué sociólogo explica la pobreza de los guetos negros estadounidenses por la desindustrialización y el éxodo de las clases medias, y no por una «cultura de la pobreza»?",
+    "reponse": "William Julius Wilson",
+    "choix": [
+      "William Julius Wilson",
+      "Elijah Anderson",
+      "Loïc Wacquant",
+      "Robert Sampson"
+    ],
+    "notesParChoix": {
+      "Elijah Anderson": "Sociólogo de Yale, etnógrafo de los barrios negros de Filadelfia, autor de «Code of the Street» (1999).",
+      "Loïc Wacquant": "Sociólogo francés que investigó en Chicago bajo la dirección de Wilson, autor de «Parias urbanos» (2006).",
+      "Robert Sampson": "Sociólogo de Harvard, autor de «Great American City» (2012) sobre los efectos de barrio en Chicago."
+    },
+    "explication": "Wilson muestra que el declive del empleo industrial, que se fue a las afueras fuera del alcance de quienes vivían en el centro, y el éxodo de las clases medias negras concentraron la pobreza: paro de larga duración e instituciones de barrio debilitadas, más que una supuesta «cultura de la pobreza». Vuelve sobre ello en 1996 en «When Work Disappears».\n\nFuente: https://fr.wikipedia.org/wiki/William_Julius_Wilson",
+    "astuce": "Anderson tiene su «código de la calle», Wacquant sus parias; la fábrica que se va es Wilson."
+  },
+  {
+    "id": "55033d68-21e8-484a-bfee-bb772ab048b8",
+    "statut": "traduite",
+    "enonce": "En «Wayward Puritans» (1966), ¿qué sociólogo estudia tres episodios de la colonia de la bahía de Massachusetts, como los juicios de Salem, para mostrar que la desviación sirve para trazar las fronteras morales de un grupo?",
+    "reponse": "Kai Erikson",
+    "choix": [
+      "Kai Erikson",
+      "Stanley Cohen",
+      "Howard Becker",
+      "Edwin Lemert"
+    ],
+    "notesParChoix": {
+      "Stanley Cohen": "Sociólogo nacido en Sudáfrica, profesor en la London School of Economics, autor de «Folk Devils and Moral Panics» (1972) sobre los pánicos morales.",
+      "Howard Becker": "Sociólogo estadounidense de la escuela de Chicago, autor de «Outsiders» (1963), texto clave de la teoría del etiquetado.",
+      "Edwin Lemert": "Sociólogo estadounidense que distinguió entre desviación primaria y secundaria."
+    },
+    "explication": "Apoyándose en la tesis de Durkheim de que la desviación sirve para definir las fronteras normativas del grupo, Erikson estudia la controversia antinomiana, las persecuciones de cuáqueros y los juicios de brujas de Salem para mostrar cómo estos episodios permitieron a la colonia puritana reafirmar sus valores fundadores.\n\nFuente: https://en.wikipedia.org/wiki/Kai_T._Erikson",
+    "astuce": "Kai es el hijo de Erik Erikson, el psicólogo de las ocho etapas: la desviación es cosa del hijo."
+  },
+  {
+    "id": "6a559923-76cc-49ec-a644-237ec3bafed9",
+    "statut": "traduite",
+    "enonce": "En sociología, ¿qué concepto designa las disposiciones duraderas, adquiridas desde la infancia según el medio social, que estructuran sin que se note los gustos y conductas de una persona?",
+    "reponse": "El habitus",
+    "choix": [
+      "El habitus",
+      "El campo",
+      "La distinción",
+      "La violencia simbólica"
+    ],
+    "notesParChoix": {
+      "El campo": "Otro concepto de Bourdieu: un ámbito de actividad que se ha vuelto autónomo (campo político, literario, científico…), no disposiciones individuales.",
+      "La distinción": "Título de su libro de 1979 sobre gustos y estilos de vida, donde el habitus tiene un gran papel; no es el nombre de esas disposiciones.",
+      "La violencia simbólica": "Concepto de Bourdieu y Passeron: una dominación no física que quienes la sufren aceptan como algo evidente."
+    },
+    "explication": "Popularizado por Pierre Bourdieu, este concepto permite explicar cómo las desigualdades sociales tienden a reproducirse sin que las personas sean plenamente conscientes de ello.\n\nFuente: https://fr.wikipedia.org/wiki/Habitus_(sociologie)",
+    "astuce": "HABITus, como HÁBITos: los que se adquieren de peque, sin pensarlo siquiera."
+  },
+  {
+    "id": "f291450d-2aaa-4dff-8a81-bab710af7fab",
+    "statut": "traduite",
+    "enonce": "Publicado en 1938, ¿qué artículo fundador de Louis Wirth plantea que el tamaño, la densidad y la diversidad social de la ciudad generan anonimato, relaciones superficiales e individualismo racional?",
+    "reponse": "Urbanism as a Way of Life",
+    "choix": [
+      "Urbanism as a Way of Life",
+      "The Hobo",
+      "The Urban Villagers",
+      "The Global City"
+    ],
+    "notesParChoix": null,
+    "explication": "Miembro de la escuela de Chicago, Louis Wirth publica en 1938 en el American Journal of Sociology «Urbanism as a Way of Life», texto fundador de la sociología urbana que relaciona tamaño, densidad y diversidad de la ciudad con formas de vida social específicas.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_Wirth",
+    "astuce": "Doble W: Louis WIRTH firma «Urbanism as a WAY of Life»."
+  },
+  {
+    "id": "a570d14b-eb61-4cc9-a3dc-7120e4311bf3",
+    "statut": "traduite",
+    "enonce": "¿Qué investigador firmó con William Dickson «Management and the Worker» (1939), la obra que relata los estudios de la fábrica Western Electric en Cicero (Illinois)?",
+    "reponse": "Fritz Roethlisberger",
+    "choix": [
+      "Fritz Roethlisberger",
+      "Elton Mayo",
+      "Kurt Lewin",
+      "Chester Barnard"
+    ],
+    "notesParChoix": {
+      "Elton Mayo": "Psicólogo australiano de la Harvard Business School, figura de los estudios Hawthorne, sobre los que escribió su propio libro en 1933, «The Human Problems of an Industrial Civilization».",
+      "Kurt Lewin": "Psicólogo estadounidense de origen alemán, a quien debemos el concepto de «dinámica de grupos».",
+      "Chester Barnard": "Directivo de empresa estadounidense, autor de «The Functions of the Executive» (1938)."
+    },
+    "explication": "Este tocho de 600 páginas, escrito con dos responsables de la fábrica Hawthorne, William Dickson y Harold Wright, es uno de los textos clásicos sobre aquellos experimentos; Elton Mayo había dado su propia lectura ya en 1933.\n\nFuente: https://www.library.hbs.edu/hc/hawthorne/08.html",
+    "astuce": "Roethlisberger y Dickson, R y D, como Research and Development: la investigación de Hawthorne."
+  },
+  {
+    "id": "ca924eae-4913-4998-90c5-356756903cee",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto sociológico, bautizado en 1948 por un sociólogo estadounidense, designa que una predicción, aunque sea falsa al principio, acaba cumpliéndose porque se creyó en ella y se actuó en consecuencia?",
+    "reponse": "La profecía autocumplida",
+    "choix": [
+      "La profecía autocumplida",
+      "La anomia",
+      "El hecho social total",
+      "La dominación simbólica"
+    ],
+    "notesParChoix": null,
+    "explication": "El ejemplo clásico es un rumor infundado de quiebra de un banco que, al empujar a la clientela asustada a retirar en masa su dinero, acaba provocando la quiebra real y confirma a posteriori el rumor inicial.\n\nFuente: https://fr.wikipedia.org/wiki/Proph%C3%A9tie_autor%C3%A9alisatrice",
+    "astuce": null
+  },
+  {
+    "id": "86bf0023-c61b-4e27-84fa-75639f34e0ee",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto, salido del marxismo italiano de entreguerras, designa la dominación de una clase social lograda no solo por la coacción sino por la adhesión cultural e ideológica de quienes la sufren?",
+    "reponse": "La hegemonía cultural",
+    "choix": [
+      "La hegemonía cultural",
+      "La violencia simbólica",
+      "La falsa conciencia",
+      "La alienación"
+    ],
+    "notesParChoix": null,
+    "explication": "Escritos en la cárcel entre 1929 y 1935, los Cuadernos de Gramsci teorizan la hegemonía cultural: la clase dominante difunde su visión del mundo a través de instituciones (escuela, medios, Iglesia) hasta hacer que parezca natural, y obtiene así el consentimiento en vez de la sola coerción.\n\nFuente: https://en.wikipedia.org/wiki/Cultural_hegemony",
+    "astuce": "Hegemón, en griego, el guía al que se sigue sin coacción. La violencia simbólica es de Bourdieu."
+  },
+  {
+    "id": "32adc7f4-730d-44f1-91eb-3880426ffea5",
+    "statut": "traduite",
+    "enonce": "¿Qué herramienta metodológica de Max Weber es una construcción abstracta que acentúa ciertos rasgos de un fenómeno social para compararla con la realidad, sin existir nunca en estado puro?",
+    "reponse": "El tipo ideal",
+    "choix": [
+      "El tipo ideal",
+      "El hecho social",
+      "El habitus",
+      "La solidaridad orgánica"
+    ],
+    "notesParChoix": {
+      "El hecho social": "Concepto de Émile Durkheim («Las reglas del método sociológico», 1895): toda manera de hacer que ejerce sobre el individuo una coacción exterior.",
+      "El habitus": "Noción que viene de Aristóteles, retomada por Mauss y Elias y popularizada por Pierre Bourdieu: las disposiciones duraderas adquiridas que orientan nuestras prácticas.",
+      "La solidaridad orgánica": "Concepto de Émile Durkheim («La división del trabajo social», 1893): el lazo de las sociedades modernas, basado en la interdependencia de individuos diferentes."
+    },
+    "explication": "Weber lo define así: se obtiene un tipo ideal «acentuando unilateralmente uno o varios puntos de vista» y ordenando multitud de fenómenos aislados en un «cuadro de pensamiento homogéneo». No es un ideal moral sino una herramienta de análisis, por ejemplo para definir la burocracia o el capitalismo, que nunca se encuentran tal cual.\n\nFuente: https://fr.wikipedia.org/wiki/Id%C3%A9al-type",
+    "astuce": "Tipo IDEAL: ideal, porque nunca se encuentra puro en la realidad."
+  },
+  {
+    "id": "8e9f19fc-371c-4771-8a40-9995b8df0e55",
+    "statut": "traduite",
+    "enonce": "¿Qué obra de 1923, sobre los vagabundos y trabajadores itinerantes de Chicago, se considera la primera monografía de campo de la escuela de Chicago?",
+    "reponse": "The Hobo, de Nels Anderson",
+    "choix": [
+      "The Hobo, de Nels Anderson",
+      "Street Corner Society, de William Foote Whyte",
+      "The Urban Villagers, de Herbert Gans",
+      "The Ghetto, de Louis Wirth"
+    ],
+    "notesParChoix": {
+      "Street Corner Society, de William Foote Whyte": "Etnografía publicada en 1943 sobre un barrio italiano de Boston, el North End, y no sobre Chicago.",
+      "The Urban Villagers, de Herbert Gans": "Libro de 1962 sobre los italoamericanos del West End de Boston.",
+      "The Ghetto, de Louis Wirth": "Monografía de la escuela de Chicago, pero de 1928, cinco años después de «The Hobo»."
+    },
+    "explication": "Alumno de Robert Park y Ernest Burgess, Nels Anderson publica en 1923 «The Hobo», basado en la observación participante y en su propia experiencia de vagabundo: describe «Hobohemia», el barrio de las personas sin techo de Chicago, con West Madison Street como «main stem».\n\nFuente: https://en.wikipedia.org/wiki/Nels_Anderson",
+    "astuce": "El HOBO estadounidense viaja escondido en trenes de carga: el vagabundo que estudia Anderson."
+  },
+  {
+    "id": "5cdbcc7c-11ff-4482-87f6-579eab63a884",
+    "statut": "traduite",
+    "enonce": "¿A qué pensador del mundo musulmán medieval, autor de la «Muqaddima», se considera a menudo precursor de la sociología y la demografía?",
+    "reponse": "Ibn Jaldún",
+    "choix": [
+      "Ibn Jaldún",
+      "Al-Farabi",
+      "Averroes",
+      "Avicena"
+    ],
+    "notesParChoix": {
+      "Al-Farabi": "Filósofo del siglo X, gran comentarista de Aristóteles; la Muqaddima no es suya.",
+      "Averroes": "Filósofo andalusí del siglo XII, nacido en Córdoba, famoso por sus comentarios a Aristóteles.",
+      "Avicena": "Filósofo y médico persa (980-1037), autor del «Canon de medicina»."
+    },
+    "explication": "Allí desarrolla, ya en el siglo XIV, el concepto de «asabiya», la cohesión de grupo que según él explica el auge y la caída de las dinastías, mucho antes de que existiera la palabra «sociología».\n\nFuente: https://fr.wikipedia.org/wiki/Ibn_Khaldoun",
+    "astuce": "Avicena cura, Averroes comenta a Aristóteles, Ibn Jaldún observa las sociedades."
+  },
+  {
+    "id": "3514646a-bd38-4a42-a02b-098a35430664",
+    "statut": "traduite",
+    "enonce": "¿Qué pensador político francés del siglo XIX, autor de «La democracia en América», analizó los riesgos y virtudes de las sociedades democráticas modernas?",
+    "reponse": "Alexis de Tocqueville",
+    "choix": [
+      "Alexis de Tocqueville",
+      "Auguste Comte",
+      "Émile Durkheim",
+      "Benjamin Constant"
+    ],
+    "notesParChoix": null,
+    "explication": "Enviado en 1831 a Estados Unidos para estudiar las cárceles, trajo de allí esta obra, en la que advierte sobre todo del riesgo de una «tiranía de la mayoría» propia de las democracias.\n\nFuente: https://fr.wikipedia.org/wiki/Alexis_de_Tocqueville",
+    "astuce": null
+  },
+  {
+    "id": "d750c13e-ca39-4d22-850f-9b1a6a294dba",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y sociólogo estadounidense, muerto en 1931, se considera el fundador del interaccionismo simbólico y distingue en el individuo el «I» (el yo espontáneo) del «me» (el yo social interiorizado)?",
+    "reponse": "George Herbert Mead",
+    "choix": [
+      "George Herbert Mead",
+      "Herbert Blumer",
+      "Erving Goffman",
+      "Charles Horton Cooley"
+    ],
+    "notesParChoix": {
+      "Herbert Blumer": "Sociólogo estadounidense muerto en 1987, no en 1931.",
+      "Erving Goffman": "Sociólogo canadiense-estadounidense nacido en 1922 y muerto en 1982: muy posterior a 1931.",
+      "Charles Horton Cooley": "Sociólogo estadounidense muerto en 1929; influyó en Mead, pero la distinción del «I» y el «me» no es suya."
+    },
+    "explication": "Mead no publicó en vida ningún libro de filosofía: «Espíritu, persona y sociedad» (1934), donde expone esta distinción, salió tras su muerte, compilado a partir de apuntes de estudiantes y manuscritos.\n\nFuente: https://plato.stanford.edu/entries/mead/",
+    "astuce": "El «ME» está en su apellido: MEad distingue el «I» del «ME»."
+  },
+  {
+    "id": "6e95d3eb-e732-4f18-b6c7-c27e0dbf8a71",
+    "statut": "traduite",
+    "enonce": "¿Qué politólogo y sociólogo teorizó en «Bowling Alone» (2000) la erosión del capital social en Estados Unidos, medida por el declive de la participación asociativa y cívica?",
+    "reponse": "Robert Putnam",
+    "choix": [
+      "Robert Putnam",
+      "Pierre Bourdieu",
+      "James Coleman",
+      "Francis Fukuyama"
+    ],
+    "notesParChoix": {
+      "Pierre Bourdieu": "También teorizó el capital social, pero ligado a la reproducción de las desigualdades de clase, no al declive cívico estadounidense.",
+      "James Coleman": "Sociólogo estadounidense que aportó al concepto de capital social antes que Putnam, pero no es autor de «Bowling Alone».",
+      "Francis Fukuyama": "Politólogo estadounidense que popularizó el concepto de confianza social («Trust», 1995), distinto de «Bowling Alone»."
+    },
+    "explication": "El título viene de una imagen: en Estados Unidos cada vez se jugaba más a los bolos, pero las ligas perdían miembros en masa: se juega a solas. Putnam había lanzado la idea en 1995 en un artículo del Journal of Democracy.\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Putnam",
+    "astuce": "Antes de las boleras estadounidenses, Putnam midió el civismo de las regiones italianas."
+  },
+  {
+    "id": "81e93ed2-7253-45e1-bc13-a8430c7670bb",
+    "statut": "traduite",
+    "enonce": "¿Qué psicólogo social puso de relieve el «favoritismo endogrupal» con el paradigma de los grupos mínimos?",
+    "reponse": "Henri Tajfel",
+    "choix": [
+      "Henri Tajfel",
+      "Gordon Allport",
+      "Kurt Lewin",
+      "Solomon Asch"
+    ],
+    "notesParChoix": {
+      "Gordon Allport": "Autor de «La naturaleza del prejuicio» (1954) y de la hipótesis del contacto, no del paradigma de los grupos mínimos.",
+      "Kurt Lewin": "Padre de la «dinámica de grupos» y la investigación-acción, muerto en 1947, antes de los grupos mínimos.",
+      "Solomon Asch": "Conocido por su experimento sobre el conformismo en grupo, a principios de los 50."
+    },
+    "explication": "Profesor en Bristol, Henri Tajfel repartía a estudiantes en dos grupos según un criterio arbitrario, como una supuesta preferencia por Klee o Kandinsky: sin nada en juego ni contacto, enseguida favorecían a su propio grupo al repartir recompensas.\n\nFuente: https://fr.wikipedia.org/wiki/Théorie_de_l'identité_sociale",
+    "astuce": "Allport el prejuicio, Asch el conformismo; la preferencia por el propio grupo es de Tajfel."
+  },
+  {
+    "id": "9faa946b-ca8a-4c86-a8bc-01ab4f3795ac",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo analizó en «La corrosión del carácter» («The Corrosion of Character», 1998) los efectos destructivos en la psique y la identidad de la flexibilidad que impone el capitalismo actual?",
+    "reponse": "Richard Sennett",
+    "choix": [
+      "Richard Sennett",
+      "Zygmunt Bauman",
+      "Ulrich Beck",
+      "Loïc Wacquant"
+    ],
+    "notesParChoix": {
+      "Zygmunt Bauman": "Teórico de la «modernidad líquida», una tesis cercana sobre la inestabilidad actual, pero en otra obra.",
+      "Ulrich Beck": "Teórico de la «sociedad del riesgo», centrado en los riesgos tecnológicos más que en el trabajo flexible.",
+      "Loïc Wacquant": "Sociólogo de la marginalidad urbana y del encarcelamiento masivo, un tema distinto del mundo laboral."
+    },
+    "explication": "Nacido en Chicago en 1943, profesor en la London School of Economics y en la Universidad de Nueva York, Richard Sennett basa su análisis en relatos de vida de personas condenadas a la movilidad y privadas de vínculos duraderos.\n\nFuente: https://fr.wikipedia.org/wiki/Richard_Sennett",
+    "astuce": "Bauman la vida líquida, Beck el riesgo; el carácter corroído por la flexibilidad, Sennett."
+  },
+  {
+    "id": "b96d3bbf-ea6c-4700-a21c-fb48a5c269ea",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo escribió con Thomas Luckmann «La construcción social de la realidad» (1966), obra fundadora del constructivismo social?",
+    "reponse": "Peter Berger",
+    "choix": [
+      "Peter Berger",
+      "Talcott Parsons",
+      "Robert K. Merton",
+      "Anthony Giddens"
+    ],
+    "notesParChoix": null,
+    "explication": "Ambos muestran cómo lo que se percibe como una realidad objetiva es en realidad producido y mantenido por procesos sociales.\n\nFuente: https://fr.wikipedia.org/wiki/Peter_Berger",
+    "astuce": "Giddens la estructuración, Parsons el sistema; la realidad construida, Berger y Luckmann."
+  },
+  {
+    "id": "de9f8281-3871-4ce8-baa6-1e4fea1bf22f",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo pasó diez meses como obrero en una fábrica de Chicago para «Manufacturing Consent» (1979), donde analiza el juego del «making out» por el que la plantilla consiente en intensificar su trabajo?",
+    "reponse": "Michael Burawoy",
+    "choix": [
+      "Michael Burawoy",
+      "Georges Friedmann",
+      "Renaud Sainsaulieu",
+      "Robert Castel"
+    ],
+    "notesParChoix": null,
+    "explication": "Michael Burawoy publica en 1979 «Manufacturing Consent» tras diez meses como operario de máquina en una fábrica de Chicago ya estudiada treinta años antes por Donald Roy; describe el juego del «making out», por el que la plantilla, al intentar superar sus cuotas, se adhiere ella misma a la lógica de la producción.\n\nFuente: https://press.uchicago.edu/ucp/books/book/chicago/M/bo23899991.html",
+    "astuce": "Obrero en Chicago y luego en la acería Lenin, en Hungría: Burawoy juzgaba la fábrica por dentro."
+  },
+  {
+    "id": "583f45b1-34ff-4a82-bf61-e2f9284905fc",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo teorizó en 1972, en «Folk Devils and Moral Panics», el «pánico moral», que describe cómo los medios amplifican y demonizan ciertas conductas consideradas desviadas?",
+    "reponse": "Stanley Cohen",
+    "choix": [
+      "Stanley Cohen",
+      "Howard Becker",
+      "Erving Goffman",
+      "David Matza"
+    ],
+    "notesParChoix": {
+      "Howard Becker": "Teórico del etiquetado social de la desviación (labeling theory), anterior y distinto del pánico moral.",
+      "Erving Goffman": "Teórico del estigma social, sin relación directa con el papel amplificador de los medios.",
+      "David Matza": "Teórico de las técnicas de neutralización y de la delincuencia como «deriva», no del pánico moral."
+    },
+    "explication": "Stanley Cohen (1942-2013), sociólogo nacido en Sudáfrica e instalado en el Reino Unido en 1963, teorizó en 1972 el pánico moral en «Folk Devils and Moral Panics», a partir de cómo reaccionó la prensa ante mods y rockers: la cobertura excesiva de una conducta desviada contribuye a definirla y difundirla socialmente.\n\nFuente: https://en.wikipedia.org/wiki/Stanley_Cohen_(sociologist)",
+    "astuce": "Becker el etiquetado, Goffman el estigma, Matza la neutralización; el pánico moral, Cohen."
+  },
+  {
+    "id": "2e3d011d-aec1-42e1-9233-60c7999ae918",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo teorizó en 1986, en «La sociedad del riesgo», que las sociedades industriales avanzadas se organizan ya en torno a la producción y reparto de riesgos, y no solo de riquezas?",
+    "reponse": "Ulrich Beck",
+    "choix": [
+      "Ulrich Beck",
+      "Zygmunt Bauman",
+      "Anthony Giddens",
+      "Jürgen Habermas"
+    ],
+    "notesParChoix": {
+      "Zygmunt Bauman": "Teórico de la «modernidad líquida», concepto cercano sobre la inestabilidad actual, pero distinto de la sociedad del riesgo.",
+      "Anthony Giddens": "Teórico de la estructuración, que también trabajó la modernidad reflexiva, pero la obra fundadora de 1986 es de Beck.",
+      "Jürgen Habermas": "Teórico del espacio público y la acción comunicativa, sin relación directa con la sociedad del riesgo."
+    },
+    "explication": "Ulrich Beck (1944-2015), sociólogo alemán, teorizó en 1986 en «La sociedad del riesgo» que las sociedades industriales avanzadas se organizan ya en torno a la gestión y reparto de los riesgos tecnológicos y ambientales, más que de las riquezas. Publicado meses después de Chernóbil, el libro ya menciona la catástrofe.\n\nFuente: https://fr.wikipedia.org/wiki/Ulrich_Beck",
+    "astuce": "Bauman la modernidad líquida, Giddens la tercera vía, Habermas la acción; el riesgo, Beck."
+  },
+  {
+    "id": "bdb77396-f637-4d4e-b7d4-b2c2aebe43db",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo teorizó la «modernidad líquida» para describir la inestabilidad de las instituciones y los vínculos sociales actuales?",
+    "reponse": "Zygmunt Bauman",
+    "choix": [
+      "Zygmunt Bauman",
+      "Anthony Giddens",
+      "Ulrich Beck",
+      "Alain Touraine"
+    ],
+    "notesParChoix": {
+      "Anthony Giddens": "Sociólogo británico, conocido por su teoría de la estructuración y su «tercera vía».",
+      "Ulrich Beck": "Sociólogo alemán, autor de «La sociedad del riesgo» (1986).",
+      "Alain Touraine": "Sociólogo francés, autor de «La sociedad postindustrial» (1969)."
+    },
+    "explication": "Nacido en Polonia y luego ciudadano británico, Zygmunt Bauman acuñó esta noción: según él, las referencias estables de las sociedades modernas se disuelven en favor de relaciones más fluidas e inciertas.\n\nFuente: https://fr.wikipedia.org/wiki/Zygmunt_Bauman",
+    "astuce": "Beck el riesgo, Giddens la reflexividad, Touraine los movimientos sociales; lo líquido, Bauman."
+  },
+  {
+    "id": "7fa4764a-b14a-4e8e-8fa3-72ad508398fc",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo teorizó la movilidad social en «Social Mobility» (1927), estudiando los desplazamientos de personas y grupos entre posiciones y estratos sociales?",
+    "reponse": "Pitirim Sorokin",
+    "choix": [
+      "Pitirim Sorokin",
+      "Talcott Parsons",
+      "Robert K. Merton",
+      "Erving Goffman"
+    ],
+    "notesParChoix": {
+      "Talcott Parsons": "Principal representante del estructural-funcionalismo estadounidense, doctor por Heidelberg y luego colega de Sorokin en el departamento de sociología de Harvard.",
+      "Robert K. Merton": "Alumno directo de Sorokin, que dirigió su tesis en Harvard; conocido por las funciones manifiestas y latentes, no por «Social Mobility».",
+      "Erving Goffman": "Sociólogo de la interacción cara a cara, sin relación con la teoría de la movilidad social."
+    },
+    "explication": "Pitirim Sorokin (1889-1968), sociólogo ruso nacionalizado estadounidense, teorizó la movilidad social en «Social Mobility» (1927), analizando los desplazamientos verticales y horizontales entre posiciones sociales, antes de fundar el departamento de sociología de Harvard.\n\nFuente: https://fr.wikipedia.org/wiki/Pitirim_Sorokin",
+    "astuce": "Secretario de Kérenski, condenado a muerte y expulsado de Rusia: Sorokin conoció la movilidad."
+  },
+  {
+    "id": "80f0215d-957d-4e40-9289-dde563ed9ca5",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo teorizó los conceptos de autoridad carismática, legal y tradicional para explicar la legitimidad del poder?",
+    "reponse": "Max Weber",
+    "choix": [
+      "Max Weber",
+      "Karl Marx",
+      "Émile Durkheim",
+      "Georg Simmel"
+    ],
+    "notesParChoix": {
+      "Karl Marx": "Teórico de la lucha de clases, para quien lo social deriva de lo económico; esta tipología de la legitimidad no es suya.",
+      "Émile Durkheim": "Sociólogo francés, el otro gran fundador de la disciplina: le debemos el «hecho social» y un estudio sobre el suicidio.",
+      "Georg Simmel": "Sociólogo alemán contemporáneo de Weber, autor de «Filosofía del dinero» (1900)."
+    },
+    "explication": "Weber es también conocido por «La ética protestante y el espíritu del capitalismo», donde explora el vínculo entre los valores religiosos protestantes y el desarrollo del capitalismo moderno en el norte de Europa.\n\nFuente: https://fr.wikipedia.org/wiki/Max_Weber",
+    "astuce": null
+  },
+  {
+    "id": "9b36d1cd-2809-467d-be67-cf2ca1c7d823",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo teorizó en «El problema de las generaciones» (1928) que cada generación es una unidad social moldeada por los hechos históricos vividos a una edad clave?",
+    "reponse": "Karl Mannheim",
+    "choix": [
+      "Karl Mannheim",
+      "Norbert Elias",
+      "Georg Simmel",
+      "Max Weber"
+    ],
+    "notesParChoix": {
+      "Norbert Elias": "Sociólogo alemán del «proceso de la civilización» sobre el autocontrol de las pulsiones, un tema distinto.",
+      "Georg Simmel": "Sociólogo y filósofo alemán de la vida urbana y de la figura del extraño.",
+      "Max Weber": "Sociólogo alemán de la autoridad carismática, legal y tradicional, sin relación directa con las generaciones."
+    },
+    "explication": "Mannheim sienta allí las bases de la sociología de las generaciones; su sociología del conocimiento, que prolonga a Max Scheler, se consolida al año siguiente con «Ideología y utopía» (1929).\n\nFuente: https://fr.wikipedia.org/wiki/Karl_Mannheim",
+    "astuce": null
+  },
+  {
+    "id": "eec50a2f-1bad-486e-bbd1-ae841cc223c4",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo afroamericano teorizó en 1903, en «The Souls of Black Folk», la «doble conciencia», la tensión de los afroamericanos entre su propia mirada sobre sí y la de la sociedad blanca?",
+    "reponse": "W. E. B. Du Bois",
+    "choix": [
+      "W. E. B. Du Bois",
+      "Robert Park",
+      "Erving Goffman",
+      "Howard Becker"
+    ],
+    "notesParChoix": {
+      "Robert Park": "Sociólogo estadounidense blanco, contemporáneo de Du Bois: la doble conciencia no es suya.",
+      "Erving Goffman": "Nacido en 1922, mucho después de que saliera el libro.",
+      "Howard Becker": "Nacido en 1928, mucho después de que saliera el libro."
+    },
+    "explication": "Primer afroamericano doctor por Harvard (1895), Du Bois ya había avanzado la idea en 1897 en el artículo «Strivings of the Negro People», antes de retomarla en el libro.\n\nFuente: https://plato.stanford.edu/entries/dubois/",
+    "astuce": "Goffman el estigma, Becker los outsiders, Park la ciudad: la doble conciencia es de Du Bois."
+  },
+  {
+    "id": "9ee6cb68-4e63-49d5-8117-9b34abfa4295",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo alemán desarrolló una teoría de los sistemas sociales basada en la autopoiesis, según la cual cada sistema (derecho, economía, política) se reproduce con su propia comunicación?",
+    "reponse": "Niklas Luhmann",
+    "choix": [
+      "Niklas Luhmann",
+      "Jürgen Habermas",
+      "Ulrich Beck",
+      "Ferdinand Tönnies"
+    ],
+    "notesParChoix": {
+      "Jürgen Habermas": "Sociólogo y filósofo de la acción comunicativa y del espacio público, rival teórico de Luhmann.",
+      "Ulrich Beck": "Sociólogo de la «sociedad del riesgo», un tema distinto de la teoría de sistemas.",
+      "Ferdinand Tönnies": "Sociólogo de la distinción comunidad/sociedad (Gemeinschaft/Gesellschaft), sin relación con la autopoiesis."
+    },
+    "explication": "Niklas Luhmann (1927-1998) toma la autopoiesis de los biólogos chilenos Maturana y Varela: como una célula produce sus propios componentes, cada sistema social (derecho, economía, política, ciencia) se reproduce encadenando sus propias comunicaciones según su código (legal o ilegal, pagar o no pagar). Los individuos quedan en su «entorno». Antiguo funcionario, enseñó en Bielefeld de 1968 a 1993; su gran obra, «La sociedad de la sociedad», sale en 1997.\n\nFuente: https://fr.wikipedia.org/wiki/Niklas_Luhmann",
+    "astuce": "Habermas apuesta por sujetos que discuten; Luhmann, por sistemas que prescinden de sujetos."
+  },
+  {
+    "id": "e12f710c-7805-4cc0-a9db-67d69bd1c674",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo alemán teorizó a finales del siglo XIX la distinción entre «comunidad» (Gemeinschaft) y «sociedad» (Gesellschaft)?",
+    "reponse": "Ferdinand Tönnies",
+    "choix": [
+      "Ferdinand Tönnies",
+      "Georg Simmel",
+      "Max Weber",
+      "Norbert Elias"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta distinción opone los lazos comunitarios tradicionales a las relaciones contractuales típicas de las sociedades modernas.\n\nFuente: https://fr.wikipedia.org/wiki/Ferdinand_T%C3%B6nnies",
+    "astuce": "Durkheim opone solidaridad mecánica y orgánica; Tönnies, comunidad y sociedad."
+  },
+  {
+    "id": "f21c06ab-d2bf-4d22-b2be-70e142ac9475",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo alemán, autor de «El proceso de la civilización», estudió cómo las sociedades europeas fueron interiorizando poco a poco el autocontrol de las pulsiones?",
+    "reponse": "Norbert Elias",
+    "choix": [
+      "Norbert Elias",
+      "Georg Simmel",
+      "Ferdinand Tönnies",
+      "Jürgen Habermas"
+    ],
+    "notesParChoix": null,
+    "explication": "Relaciona esta evolución de las costumbres con la centralización progresiva del poder en los Estados modernos.\n\nFuente: https://fr.wikipedia.org/wiki/Norbert_Elias",
+    "astuce": "Tenedor, pañuelo, escupidera: Elias lee la civilización en los manuales de buenos modales."
+  },
+  {
+    "id": "018716f8-1d45-40e0-8fa4-ec286f54f410",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo estadounidense fundó la etnometodología, que analiza los métodos corrientes con que damos sentido a las interacciones diarias, expuesta en «Studies in Ethnomethodology» (1967)?",
+    "reponse": "Harold Garfinkel",
+    "choix": [
+      "Harold Garfinkel",
+      "Erving Goffman",
+      "Howard Becker",
+      "Herbert Blumer"
+    ],
+    "notesParChoix": {
+      "Erving Goffman": "Teórico de la dramaturgia social (la puesta en escena de la vida cotidiana), cercana pero distinta de la etnometodología.",
+      "Howard Becker": "Teórico del etiquetado (labeling theory) y de la desviación, no de la etnometodología.",
+      "Herbert Blumer": "Teórico del interaccionismo simbólico, corriente anterior y distinta de la etnometodología de Garfinkel."
+    },
+    "explication": "Harold Garfinkel (1917-2011) fundó la etnometodología, expuesta en «Studies in Ethnomethodology» (1967), que estudia los métodos corrientes con que se construye e interpreta el sentido de la vida diaria. Para hacer visibles esas reglas tácitas, pidió a sus estudiantes actuar como invitados demasiado educados en casa de sus padres: la incomodidad familiar las revelaba.\n\nFuente: https://fr.wikipedia.org/wiki/Harold_Garfinkel",
+    "astuce": "Sus experimentos rompiendo reglas tácitas tomaron su nombre: se habla de «garfinkeling»."
+  }
+]

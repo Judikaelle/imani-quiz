@@ -1,0 +1,825 @@
+[
+  {
+    "id": "86f97e24-069d-4bb7-8ba2-6433b93356c9",
+    "statut": "traduite",
+    "enonce": "¿Qué ley de la química, enunciada a principios del siglo XIX, dice que si dos elementos forman varios compuestos, las masas de uno que se unen a una misma masa del otro guardan entre sí razones de números enteros pequeños?",
+    "reponse": "La ley de las proporciones múltiples",
+    "choix": [
+      "La ley de las proporciones múltiples",
+      "La ley de las proporciones definidas",
+      "La ley de conservación de la masa",
+      "La ley de Avogadro"
+    ],
+    "notesParChoix": {
+      "La ley de las proporciones definidas": "Enunciada por Proust a finales del siglo XVIII, trata de un solo compuesto, cuyos elementos guardan siempre la misma razón de masas.",
+      "La ley de conservación de la masa": "Formulada por Lavoisier en 1789: la masa total no cambia durante una reacción química.",
+      "La ley de Avogadro": "Enunciada en 1811: a igual temperatura y presión, volúmenes iguales de gas contienen el mismo número de moléculas."
+    },
+    "explication": "Enunciada por John Dalton en 1803, se explica si cada elemento entra en un compuesto por átomos enteros: la masa de oxígeno unida a una misma masa de nitrógeno se duplica de NO a NO2. Dalton sacó de ahí su hipótesis atómica.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_des_proportions_multiples",
+    "astuce": "Proust: un compuesto, proporciones DEFINIDAS; Dalton: varios compuestos, MÚLTIPLOS."
+  },
+  {
+    "id": "62b5b541-d64a-4f13-9e48-f982f7d11c3e",
+    "statut": "traduite",
+    "enonce": "¿Qué molécula sencilla, formada solo por carbono e hidrógeno, es el principal componente del gas natural?",
+    "reponse": "El metano",
+    "choix": [
+      "El metano",
+      "El etano",
+      "El butano",
+      "El propano"
+    ],
+    "notesParChoix": {
+      "El etano": "C2H6, dos carbonos: acompaña al metano en el gas natural bruto, pero en pequeña proporción.",
+      "El butano": "C4H10: presente en el gas bruto, se conoce sobre todo como gas licuado vendido en bombonas.",
+      "El propano": "C3H8: como el butano, un gas licuado del petróleo en bombona o depósito, no el principal componente del gas natural."
+    },
+    "explication": "El metano es además un potente gas de efecto invernadero, unas 28 veces más que el CO2 a lo largo de un siglo; lo emiten sobre todo la ganadería y los vertederos. Con un solo átomo de carbono (CH4), es el hidrocarburo más sencillo.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9thane",
+    "astuce": null
+  },
+  {
+    "id": "7a9a8f4c-9595-4d01-8bc3-c5a77817baf3",
+    "statut": "traduite",
+    "enonce": "¿Qué sustancia representa cerca del 60 % de la masa del cuerpo humano adulto?",
+    "reponse": "El agua",
+    "choix": [
+      "El agua",
+      "Las proteínas",
+      "Los lípidos",
+      "El calcio"
+    ],
+    "notesParChoix": {
+      "Las proteínas": "Construyen músculos y órganos, pero pesan mucho menos que el agua, que forma las tres cuartas partes de los músculos.",
+      "Los lípidos": "Su proporción varía sobre todo con la corpulencia: cuanta más grasa tiene un cuerpo, menor es su proporción de agua.",
+      "El calcio": "Alojado sobre todo en los huesos, pesa solo entre el 1 y el 1,5 % de la masa del cuerpo."
+    },
+    "explication": "Esta proporción varía con la edad y la corpulencia: es más alta en los bebés (alrededor del 75 %) y disminuye con la edad.\n\nFuente: https://fr.wikipedia.org/wiki/Eau",
+    "astuce": null
+  },
+  {
+    "id": "137d3778-27bd-4714-a518-f183ad62fd48",
+    "statut": "traduite",
+    "enonce": "¿Qué contaminantes atmosféricos, emitidos sobre todo por la combustión de combustibles fósiles, son los principales responsables de la lluvia ácida?",
+    "reponse": "El dióxido de azufre y los óxidos de nitrógeno",
+    "choix": [
+      "El dióxido de azufre y los óxidos de nitrógeno",
+      "El dióxido de carbono y el metano",
+      "El ozono y el óxido nitroso",
+      "El monóxido de carbono y el amoníaco"
+    ],
+    "notesParChoix": {
+      "El dióxido de carbono y el metano": "Son gases de efecto invernadero, no los principales responsables de la lluvia ácida.",
+      "El ozono y el óxido nitroso": "No son los principales responsables identificados de la lluvia ácida.",
+      "El monóxido de carbono y el amoníaco": "No son los principales responsables identificados de la lluvia ácida."
+    },
+    "explication": "El dióxido de azufre (SO2) y los óxidos de nitrógeno (NOx), al oxidarse en la atmósfera, forman ácido sulfúrico y ácido nítrico, respectivamente, que caen con las precipitaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Pluie_acide",
+    "astuce": "SOx y NOx, la pareja que rima: lluvia ácida. CO2 y metano, en cambio, calientan."
+  },
+  {
+    "id": "650f6129-ab44-4b2c-85ad-be42b8f3cc1a",
+    "statut": "traduite",
+    "enonce": "¿Quién dio su nombre a la unidad de radiactividad del Sistema Internacional?",
+    "reponse": "Henri Becquerel",
+    "choix": [
+      "Henri Becquerel",
+      "Marie Curie",
+      "Ernest Rutherford",
+      "Wilhelm Röntgen"
+    ],
+    "notesParChoix": {
+      "Marie Curie": "El curio (Ci), más antiguo, lleva el nombre de los Curie, pero nunca formó parte del SI.",
+      "Ernest Rutherford": "El rutherford (Rd), un millón de desintegraciones por segundo, es una unidad antigua, fuera del SI.",
+      "Wilhelm Röntgen": "El roentgen (R) medía la exposición a rayos X y gamma, no la actividad; es una unidad antigua."
+    },
+    "explication": "El becquerel (Bq) cuenta las desintegraciones por segundo. Rinde homenaje al descubridor de la radiactividad y sustituyó al curio, unidad más antigua que quedó fuera del SI.\n\nFuente: https://fr.wikipedia.org/wiki/Becquerel_(unit%C3%A9)",
+    "astuce": null
+  },
+  {
+    "id": "800a4836-5d3c-4cf7-9a12-e799f0d568ad",
+    "statut": "traduite",
+    "enonce": "¿Quién descubrió la fisión nuclear en diciembre de 1938 con su ayudante Fritz Strassmann, al observar que aparecía bario tras bombardear uranio con neutrones?",
+    "reponse": "Otto Hahn",
+    "choix": [
+      "Otto Hahn",
+      "Lise Meitner",
+      "Wilhelm Röntgen",
+      "Werner Heisenberg"
+    ],
+    "notesParChoix": {
+      "Lise Meitner": "Física austriaca refugiada en Suecia: dio con Otto Frisch la interpretación teórica de la fisión, pero no pudo firmar el artículo de Hahn y Strassmann, publicado en enero de 1939.",
+      "Wilhelm Röntgen": "Descubrió los rayos X en 1895, sin relación con la fisión.",
+      "Werner Heisenberg": "Es conocido por el principio de incertidumbre en mecánica cuántica."
+    },
+    "explication": "Otto Hahn recibió él solo el Nobel de Química de 1944 por este hallazgo; Lise Meitner, que con Otto Frisch había dado la primera interpretación teórica, quedó fuera de la publicación.\n\nFuente: https://fr.wikipedia.org/wiki/Otto_Hahn",
+    "astuce": null
+  },
+  {
+    "id": "de6b6ab0-f335-49ed-9cda-a809a012f0d9",
+    "statut": "traduite",
+    "enonce": "¿Quién consiguió aislar el flúor por primera vez, en 1886, lo que le valió el Nobel de Química en 1906?",
+    "reponse": "Henri Moissan",
+    "choix": [
+      "Henri Moissan",
+      "Marguerite Perey",
+      "Paul Sabatier",
+      "Victor Grignard"
+    ],
+    "notesParChoix": {
+      "Marguerite Perey": "Química francesa, pero nacida en 1909: mucho después del aislamiento del flúor.",
+      "Paul Sabatier": "También químico francés, pero el aislamiento del flúor no es suyo.",
+      "Victor Grignard": "También químico francés, pero su nombre no va unido al flúor."
+    },
+    "explication": "Lo logró por electrólisis de una mezcla de fluoruro de potasio y ácido fluorhídrico; el comité Nobel premió también el horno eléctrico que lleva su nombre.\n\nFuente: https://fr.wikipedia.org/wiki/Henri_Moissan",
+    "astuce": "La moissanita, un falso diamante, lleva su nombre: Moissan la halló en un meteorito de Arizona."
+  },
+  {
+    "id": "20a354f5-4ce5-4927-bcd0-5e2d2c33800c",
+    "statut": "traduite",
+    "enonce": "Wilhelm Ostwald recibió el Nobel de Química de 1909 por sus trabajos sobre el equilibrio químico, las velocidades de reacción y ¿qué otro fenómeno?",
+    "reponse": "La catálisis",
+    "choix": [
+      "La catálisis",
+      "La radiactividad",
+      "La electrólisis",
+      "La cristalografía"
+    ],
+    "notesParChoix": {
+      "La radiactividad": "Este campo se asocia más bien con los trabajos de los Curie o de Soddy.",
+      "La electrólisis": "Ostwald estudió los electrolitos (ley de dilución, 1888), pero no la electrólisis, asociada más bien a Davy y Faraday; su Nobel premia la catálisis.",
+      "La cristalografía": "No es el tema premiado en el caso de Ostwald."
+    },
+    "explication": "Ostwald recibió el Nobel de Química de 1909 por sus trabajos sobre la catálisis y los principios que rigen el equilibrio químico y las velocidades de reacción; su nombre sigue unido al proceso Ostwald, que produce ácido nítrico oxidando amoníaco sobre un catalizador de platino.\n\nFuente: https://fr.wikipedia.org/wiki/Wilhelm_Ostwald",
+    "astuce": null
+  },
+  {
+    "id": "7ad707ce-7845-40fe-bf99-17fef7fde3ee",
+    "statut": "traduite",
+    "enonce": "¿A qué temperatura se derrite el hielo a presión atmosférica normal?",
+    "reponse": "0 °C",
+    "choix": [
+      "0 °C",
+      "-10 °C",
+      "10 °C",
+      "100 °C"
+    ],
+    "notesParChoix": {
+      "-10 °C": "A presión normal, el agua pura sigue sólida a −10 °C: el hielo no se derrite.",
+      "10 °C": "A 10 °C el hielo ya se ha derretido: el agua está líquida.",
+      "100 °C": "Es la temperatura de ebullición del agua a presión normal, no la de fusión del hielo."
+    },
+    "explication": "Esta temperatura de referencia sirvió durante mucho tiempo para definir la propia escala Celsius, con 100 °C fijado en el punto de ebullición del agua.\n\nFuente: https://fr.wikipedia.org/wiki/Glace",
+    "astuce": null
+  },
+  {
+    "id": "8de4fa44-4ca3-4325-b916-e3d15a6f75b2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se apodó el fenómeno cultural nacido del estreno simultáneo, en julio de 2023, de las películas «Barbie» y «Oppenheimer»?",
+    "reponse": "El Barbenheimer",
+    "choix": [
+      "El Barbenheimer",
+      "La doble función",
+      "El duelo de taquillazos",
+      "La guerra de los estudios"
+    ],
+    "notesParChoix": {
+      "La doble función": "Término genérico para dos películas vistas seguidas, no específico de este acontecimiento.",
+      "El duelo de taquillazos": "Expresión descriptiva informal, no el apodo que usaron realmente el público y los medios.",
+      "La guerra de los estudios": "Expresión genérica para una rivalidad entre estudios, no el nombre de este acontecimiento concreto."
+    },
+    "explication": "Palabra formada con los dos títulos, el «Barbenheimer» nació en internet del contraste entre la comedia de Greta Gerwig y el drama biográfico de Christopher Nolan, estrenados el mismo día: el 21 de julio de 2023 en Estados Unidos, el 19 en Francia. Muchas personas las vieron seguidas, en sesión doble.\n\nFuente: https://fr.wikipedia.org/wiki/Barbenheimer",
+    "astuce": null
+  },
+  {
+    "id": "bf1896cc-840b-459f-a03c-b522856d6968",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el espacio de la acción que existe en el mundo de la película pero que la cámara no muestra en pantalla?",
+    "reponse": "El fuera de campo",
+    "choix": [
+      "El fuera de campo",
+      "El plano-contraplano",
+      "El plano general",
+      "El inserto"
+    ],
+    "notesParChoix": {
+      "El plano-contraplano": "Técnica de montaje que alterna dos planos, típicamente en un diálogo cara a cara.",
+      "El plano general": "Encuadre que muestra un espacio amplio o un personaje entero en su entorno.",
+      "El inserto": "Plano breve intercalado para mostrar un detalle (objeto, documento) dentro de una escena."
+    },
+    "explication": "El fuera de campo designa todo lo que pertenece al universo de la película sin verse en pantalla, y se usa a menudo para sugerir una amenaza o un suceso sin mostrarlo.\n\nFuente: https://fr.wikipedia.org/wiki/Hors-champ",
+    "astuce": "El tiburón de «Tiburón», a menudo averiado, quedó fuera de campo: y da más miedo."
+  },
+  {
+    "id": "11af4395-9ee3-4128-bc47-0bc30029ca42",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la secuencia, al principio o al final de una película, que presenta los nombres del reparto y del equipo técnico que la hicieron?",
+    "reponse": "Los créditos",
+    "choix": [
+      "Los créditos",
+      "La sinopsis",
+      "El intertítulo",
+      "El epílogo"
+    ],
+    "notesParChoix": null,
+    "explication": "Desde el auge del cine de superhéroes, quedarse hasta el final de los créditos a veces tiene premio: una escena extra. En inglés se llaman «credits».\n\nFuente: https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9rique_(%C5%93uvre)",
+    "astuce": null
+  },
+  {
+    "id": "435bee49-7019-421a-af9f-e70c2bde0866",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la técnica de animación fotograma a fotograma con marionetas u objetos físicos que se mueven entre toma y toma, empleada en «The Nightmare Before Christmas»?",
+    "reponse": "La animación en volumen",
+    "choix": [
+      "La animación en volumen",
+      "La rotoscopia",
+      "El morphing",
+      "La captura de movimiento"
+    ],
+    "notesParChoix": {
+      "La rotoscopia": "Consiste en calcar fotograma a fotograma los contornos de personajes filmados en imagen real para hacer un dibujo animado: se calca, no se mueven objetos.",
+      "El morphing": "Efecto especial que transforma poco a poco una imagen en otra, a menudo un rostro en otro: ninguna marioneta se mueve.",
+      "La captura de movimiento": "Registra los movimientos de un actor real para animar un doble virtual por ordenador: lo contrario de mover marionetas a mano."
+    },
+    "explication": "La animación en volumen, o stop motion, filma fotograma a fotograma objetos reales —figuras, marionetas, plastilina— movidos ligeramente entre tomas de uno o dos fotogramas: al proyectarse, parecen moverse solos. Henry Selick la empleó en «The Nightmare Before Christmas».\n\nFuente: https://fr.wikipedia.org/wiki/Animation_en_volume",
+    "astuce": "Animación en VOLUMEN: marionetas con relieve, no dibujos planos."
+  },
+  {
+    "id": "81a9dde5-190b-4cdc-90dc-b7439ed51f13",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la técnica de montaje que alterna los planos de dos personajes que están frente a frente, típicamente en un diálogo?",
+    "reponse": "El plano-contraplano",
+    "choix": [
+      "El plano-contraplano",
+      "El plano secuencia",
+      "El salto en el eje",
+      "El montaje paralelo"
+    ],
+    "notesParChoix": {
+      "El plano secuencia": "Una sola toma, sin cortes: lo contrario de una alternancia de planos montados.",
+      "El salto en el eje": "Dos planos tomados en el mismo eje, el segundo más cerrado: nos acercamos al mismo sujeto sin girarnos hacia el otro.",
+      "El montaje paralelo": "Acerca planos de lugares o épocas distintos, no dos personajes cara a cara en una misma escena."
+    },
+    "explication": "Esta técnica, muy codificada, suele respetar la regla de los 180 grados para no desorientar al público.\n\nFuente: https://fr.wikipedia.org/wiki/Champ-contrechamp",
+    "astuce": null
+  },
+  {
+    "id": "94b4c1a2-59b9-4fe0-90d0-9706437b414e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la técnica digital que registra los gestos de un actor cubierto de marcadores para animar un personaje sintético, usada para crear a Gollum en «El señor de los anillos»?",
+    "reponse": "La captura de movimiento (motion capture)",
+    "choix": [
+      "La captura de movimiento (motion capture)",
+      "La rotoscopia",
+      "La animatrónica",
+      "La incrustación"
+    ],
+    "notesParChoix": {
+      "La rotoscopia": "Técnica más antigua que consiste en redibujar fotograma a fotograma una película ya rodada.",
+      "La animatrónica": "Uso de marionetas o robots mecánicos animados para crear criaturas físicas.",
+      "La incrustación": "Superposición de una imagen sobre otro fondo, sobre todo con pantalla verde."
+    },
+    "explication": "Andy Serkis interpretó a Gollum en el plató, con el resto del reparto, antes de que su cuerpo lleno de marcadores sirviera de esqueleto al personaje digital. La técnica viene de la biomecánica y la medicina, donde se usaba para analizar la marcha mucho antes de llegar al cine. Desde Gollum, ha dado a César en «El planeta de los simios» —Serkis de nuevo— y a los na'vi de «Avatar», con una pequeña cámara fijada al casco para captar las caras.\n\nFuente: https://fr.wikipedia.org/wiki/Capture_de_mouvement",
+    "astuce": "La rotoscopia calca la imagen; la captura registra el GESTO, marcador a marcador."
+  },
+  {
+    "id": "d982b217-2399-4e66-9ef3-6406f0d303e4",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la transición que superpone poco a poco el final de un plano con el comienzo del siguiente, usada a menudo para sugerir el paso del tiempo?",
+    "reponse": "El fundido encadenado",
+    "choix": [
+      "El fundido encadenado",
+      "El corte directo",
+      "El salto en el eje",
+      "La pantalla dividida"
+    ],
+    "notesParChoix": {
+      "El corte directo": "Corte franco e instantáneo entre dos planos, sin transición progresiva.",
+      "El salto en el eje": "Enlace de dos planos del mismo sujeto con encuadres distintos, sin fundido.",
+      "La pantalla dividida": "División de la pantalla en varias zonas que muestran imágenes simultáneas."
+    },
+    "explication": "Una vieja convención le hace marcar una elipsis bastante corta, mientras que el fundido a negro señala un periodo más largo. También puede unir a dos personajes, con un rostro que sustituye a otro.\n\nFuente: https://fr.wikipedia.org/wiki/Fondu",
+    "astuce": null
+  },
+  {
+    "id": "67b4c5e3-1cd3-44d0-b1d5-2772dd8a1656",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la clasificación de las películas según lo que recaudan en los cines?",
+    "reponse": "El box office",
+    "choix": [
+      "El box office",
+      "El rating",
+      "El chart",
+      "El ranking"
+    ],
+    "notesParChoix": {
+      "El rating": "Palabra inglesa para «evaluación» o «calificación»: una nota, no un total de recaudación.",
+      "El chart": "Los «charts» son las listas musicales, basadas en las ventas de discos y las reproducciones en la radio.",
+      "El ranking": "«Clasificación» en inglés, en sentido general: la palabra no designa la recaudación de los cines."
+    },
+    "explication": "Puede contarse en recaudación o en entradas: en Francia se miran sobre todo las entradas; en Estados Unidos, los dólares, lo que favorece a las películas recientes por la inflación.\n\nFuente: https://fr.wikipedia.org/wiki/Box-office",
+    "astuce": "Box office, en inglés, es la TAQUILLA: la lista dice cuánto dinero pasó por la caja."
+  },
+  {
+    "id": "1663d0ba-a51f-485d-b250-74a96b5f6142",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el breve montaje promocional que se difunde antes del estreno de una película para dar un adelanto al público?",
+    "reponse": "El tráiler",
+    "choix": [
+      "El tráiler",
+      "El preestreno",
+      "El pitch",
+      "El making of"
+    ],
+    "notesParChoix": {
+      "El preestreno": "Proyección de la propia película antes de su estreno oficial en salas: no es un montaje.",
+      "El pitch": "Resumen de la historia en una frase o un párrafo corto, sin imágenes.",
+      "El making of": "Documental sobre el rodaje o la producción, no un adelanto de la historia."
+    },
+    "explication": "El tráiler reúne planos escogidos de la película que anuncia; un teaser, más corto, lo precede a veces en semanas o meses.\n\nFuente: https://fr.wikipedia.org/wiki/Bande-annonce",
+    "astuce": null
+  },
+  {
+    "id": "2a9abfad-224b-499b-aa90-93e82d4c75ef",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el formato de proyección de altísima resolución, con una pantalla gigante y una imagen especialmente envolvente?",
+    "reponse": "El IMAX",
+    "choix": [
+      "El IMAX",
+      "El 4DX",
+      "El Dolby Cinema",
+      "El Cinerama"
+    ],
+    "notesParChoix": null,
+    "explication": "El nombre es una palabra inventada: sus fundadores canadienses dieron la vuelta al inglés «maximum image» («imagen máxima») para obtener IMAX.\n\nFuente: https://en.wikipedia.org/wiki/IMAX",
+    "astuce": "Hay MAX en IMAX: la imagen MÁXima, en una pantalla gigante."
+  },
+  {
+    "id": "3471ec91-8019-4b92-8ab6-07393644ded6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el procedimiento que sustituye los diálogos originales de una película por una nueva versión grabada en otro idioma?",
+    "reponse": "El doblaje",
+    "choix": [
+      "El doblaje",
+      "El subtitulado",
+      "La postsincronización parcial",
+      "La adaptación"
+    ],
+    "notesParChoix": {
+      "El subtitulado": "Conserva las voces originales y traduce los diálogos por escrito, sobre la imagen.",
+      "La postsincronización parcial": "La postsincronización vuelve a grabar en estudio réplicas en el idioma del rodaje, normalmente por la misma persona: nada se traduce.",
+      "La adaptación": "Es la escritura de los diálogos traducidos, encargada a quien adapta: una etapa del doblaje, no el procedimiento en sí."
+    },
+    "explication": "Francia es uno de los países donde esta práctica sigue siendo más común para las películas extranjeras, a diferencia de otros países europeos que prefieren el subtitulado.\n\nFuente: https://fr.wikipedia.org/wiki/Doublage",
+    "astuce": "DOBLAJE: se dobla la voz original con otra en otro idioma."
+  },
+  {
+    "id": "9fa42288-a642-4f9c-8c9f-e802abc5e299",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el procedimiento de cine en color, desarrollado entre los años 1910 y 1930, que permitió pasar poco a poco del blanco y negro al color?",
+    "reponse": "El Technicolor",
+    "choix": [
+      "El Technicolor",
+      "El CinemaScope",
+      "El Panavision",
+      "El Kinemacolor"
+    ],
+    "notesParChoix": {
+      "El CinemaScope": "Procedimiento de imagen ancha por anamorfosis, presentado en 1953 con «The Robe»: afecta al formato, no al color.",
+      "El Panavision": "Empresa estadounidense de objetivos y cámaras, nacida en 1953, famosa por sus ópticas anamórficas.",
+      "El Kinemacolor": "Procedimiento británico en color de George Albert Smith y Charles Urban, de 1906; su empresa quebró en 1914."
+    },
+    "explication": "«El mago de Oz» (1939) sigue siendo su escaparate más famoso: Kansas está filmado en sepia y el país de Oz en Technicolor.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Magicien_d%27Oz_(film,_1939)",
+    "astuce": null
+  },
+  {
+    "id": "65a65758-2e7e-451c-91df-2fbf73f937b2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el procedimiento de pantalla ancha desarrollado por la 20th Century Fox en los años 1950 y estrenado con «The Robe» (1953)?",
+    "reponse": "El CinemaScope",
+    "choix": [
+      "El CinemaScope",
+      "El Technicolor",
+      "El IMAX",
+      "El Cinerama"
+    ],
+    "notesParChoix": {
+      "El Technicolor": "Procedimiento de color, no de formato de imagen ancha.",
+      "El IMAX": "Formato canadiense posterior, estrenado en la Exposición Universal de Osaka en 1970.",
+      "El Cinerama": "Rival del CinemaScope que usaba tres proyectores a la vez."
+    },
+    "explication": "El CinemaScope, lanzado por la 20th Century Fox, se estrenó con «The Robe» en 1953 para ofrecer una imagen mucho más ancha que antes, ante la competencia de la televisión.\n\nFuente: https://fr.wikipedia.org/wiki/CinemaScope",
+    "astuce": null
+  },
+  {
+    "id": "66ca97c1-6e60-4183-ae6f-44b403ee9baf",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una película dedicada a la vida, real o novelada, de un personaje histórico o famoso, como «Bohemian Rhapsody» sobre Freddie Mercury?",
+    "reponse": "El biopic",
+    "choix": [
+      "El biopic",
+      "El docudrama",
+      "El mockumentary",
+      "El fresco histórico"
+    ],
+    "notesParChoix": {
+      "El docudrama": "Recreación dramatizada de hechos reales, no necesariamente centrada en una sola persona.",
+      "El mockumentary": "Falso documental, a menudo paródico: una ficción que toma la forma del documental, no el relato de una vida.",
+      "El fresco histórico": "Relato de gran envergadura sobre un periodo histórico, sin centrarse en un individuo concreto."
+    },
+    "explication": "El biopic (contracción del inglés «biographical picture», película biográfica) repasa la vida de una persona real, con distintos grados de fidelidad histórica.\n\nFuente: https://fr.wikipedia.org/wiki/Film_biographique",
+    "astuce": "BIOpic: la BIOgrafía en película, como Bohemian Rhapsody para Freddie Mercury."
+  },
+  {
+    "id": "4009eab5-4653-42ec-bbec-f3673ea45f5c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una película de ficción que adopta las formas del documental, a menudo con fines cómicos, como «This Is Spinal Tap» (1984)?",
+    "reponse": "El mockumentary",
+    "choix": [
+      "El mockumentary",
+      "El found footage",
+      "El biopic",
+      "La docuficción"
+    ],
+    "notesParChoix": {
+      "El found footage": "Género de imágenes supuestamente «encontradas», filmadas por los propios personajes, muy común en el terror.",
+      "El biopic": "Película sobre la vida de un personaje real, lo opuesto a una ficción pura.",
+      "La docuficción": "Mezcla de elementos documentales reales y escenas de ficción, distinta de la parodia total del mockumentary."
+    },
+    "explication": "El mockumentary, o falso documental, imita la estética del documental (entrevistas, cámara al hombro) para contar una ficción, a menudo satírica, como el clásico «This Is Spinal Tap» (1984).\n\nFuente: https://fr.wikipedia.org/wiki/Documentaire_parodique",
+    "astuce": "Mock, en inglés, es burlarse: el mockumentary se burla del documental."
+  },
+  {
+    "id": "52a8a368-3909-4b11-ba75-35e47cbd5f17",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una película que amplía el universo de una obra existente a través de un personaje o una trama secundaria, como «Hobbs and Shaw» (2019) respecto a «Fast and Furious»?",
+    "reponse": "El spin-off",
+    "choix": [
+      "El spin-off",
+      "El reboot",
+      "La precuela",
+      "El remake"
+    ],
+    "notesParChoix": {
+      "El reboot": "Reinicio completo de una franquicia con una nueva continuidad, no un derivado del universo existente.",
+      "La precuela": "Relato situado cronológicamente antes de la obra original, en la misma continuidad.",
+      "El remake": "Nueva versión de una película ya existente que retoma en general la misma historia."
+    },
+    "explication": "Del inglés «spin-off», «derivado»: la obra toma un elemento de un éxito, a menudo un personaje secundario, para construirle su propio relato. «Hobbs and Shaw» sigue así a dos personajes de «Fast and Furious», Luke Hobbs y Deckard Shaw.\n\nFuente: https://fr.wikipedia.org/wiki/Série_dérivée",
+    "astuce": null
+  },
+  {
+    "id": "57b5aa17-3fbf-4c87-af6d-72efff720f2f",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un género estadounidense surgido en los años 1940-1950, con un ambiente urbano sombrío, una iluminación muy contrastada y tramas criminales pesimistas?",
+    "reponse": "El cine negro",
+    "choix": [
+      "El cine negro",
+      "El thriller",
+      "El neo-noir",
+      "El policiaco"
+    ],
+    "notesParChoix": {
+      "El thriller": "Género de suspense mucho más amplio, que no se limita a los años 1940-1950 ni a la estética oscura del cine negro.",
+      "El neo-noir": "Heredero del cine negro, surgido tras su etapa clásica, a partir de los años 1970.",
+      "El policiaco": "Término general para cualquier relato policial, novela o película, sin época ni estilo concretos."
+    },
+    "explication": "La expresión «film noir» la aplicó a estas películas en 1946 el crítico francés Nino Frank, que tras la Liberación descubría películas estadounidenses inéditas en Francia durante la Ocupación.\n\nFuente: https://fr.wikipedia.org/wiki/Film_noir",
+    "astuce": "NEO- es «nuevo»: el neo-noir llega después; el original es el cine NEGRO."
+  },
+  {
+    "id": "545358b2-40e2-4f76-b497-1b57faed8d95",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un género centrado en un viaje por carretera, a menudo iniciático, del que «Easy Rider» (1969) es un ejemplo fundador?",
+    "reponse": "La road movie",
+    "choix": [
+      "La road movie",
+      "La buddy movie",
+      "La teen movie",
+      "El survival"
+    ],
+    "notesParChoix": {
+      "La buddy movie": "Género centrado en la relación entre dos personajes cómplices, no necesariamente de viaje.",
+      "La teen movie": "Género centrado en personajes adolescentes, sin vínculo obligado con un viaje.",
+      "El survival": "Género centrado en la supervivencia frente a un peligro, no en un viaje por carretera."
+    },
+    "explication": "La road movie pone en escena un viaje, a menudo en coche, como motor del relato y pretexto para una búsqueda iniciática; «Easy Rider» (1969), con Peter Fonda y Dennis Hopper, es un hito fundador: dos moteros salen de Los Ángeles hacia el carnaval de Nueva Orleans.\n\nFuente: https://fr.wikipedia.org/wiki/Road_movie",
+    "astuce": null
+  },
+  {
+    "id": "0b78475c-f70e-4d17-bf6b-a6594c2cfa1c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un género basado en la complicidad, a menudo cómica, entre dos protagonistas opuestos en todo al principio, como en «Lethal Weapon»?",
+    "reponse": "La buddy movie",
+    "choix": [
+      "La buddy movie",
+      "La road movie",
+      "La película coral",
+      "El slasher"
+    ],
+    "notesParChoix": {
+      "La road movie": "Género centrado en un viaje por carretera, sin destacar necesariamente un dúo cómplice.",
+      "La película coral": "Género que sigue los destinos cruzados de muchos personajes, no un dúo central.",
+      "El slasher": "Subgénero del terror con un asesino en serie que acosa a sus víctimas."
+    },
+    "explication": "La buddy movie se apoya en la dinámica cómica o dramática entre dos personajes opuestos al principio, popularizada sobre todo por películas como «Lethal Weapon» (1987).\n\nFuente: https://fr.wikipedia.org/wiki/Buddy_movie",
+    "astuce": "Buddy es «colega» en inglés: la buddy movie obliga a dos opuestos a hacerse colegas."
+  },
+  {
+    "id": "0b8fc6c1-0e2b-4d19-b06e-bc74ed8e8754",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un género, a menudo de terror, presentado como imágenes «encontradas» filmadas en cámara subjetiva por los propios personajes, popularizado por «The Blair Witch Project» (1999)?",
+    "reponse": "El found footage",
+    "choix": [
+      "El found footage",
+      "El mockumentary",
+      "El found art",
+      "La docuficción"
+    ],
+    "notesParChoix": null,
+    "explication": "Este recurso permite rodar con muy poco presupuesto y refuerza la sensación de realismo e inmersión.\n\nFuente: https://fr.wikipedia.org/wiki/Found_footage",
+    "astuce": "Found footage: imágenes filmadas (footage) y encontradas (found)."
+  },
+  {
+    "id": "3b598408-0b89-4776-b85b-ae10152c006d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un recurso narrativo que interrumpe el relato presente para mostrar un hecho anterior?",
+    "reponse": "El flashback",
+    "choix": [
+      "El flashback",
+      "El flashforward",
+      "La elipsis",
+      "El montaje paralelo"
+    ],
+    "notesParChoix": {
+      "El flashforward": "Recurso inverso, que muestra un hecho futuro respecto al presente del relato.",
+      "La elipsis": "Salto en el tiempo que omite parte de la historia sin volver atrás: se respeta el orden cronológico.",
+      "El montaje paralelo": "Acerca, por su sentido, secuencias de distinto lugar o época, no un retroceso dentro de un relato; las acciones simultáneas son montaje alterno."
+    },
+    "explication": "El flashback (o analepsis) interrumpe la cronología del relato para volver a un hecho pasado, a menudo para iluminar la psicología de un personaje o una intriga.\n\nFuente: https://fr.wikipedia.org/wiki/Flashback",
+    "astuce": "Flash-BACK: «back», en inglés, es «atrás»; el flashforward salta hacia delante."
+  },
+  {
+    "id": "3238c80b-be93-42b2-97b0-1109bde476f6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la voz de un narrador o personaje que se oye en la banda sonora sin que se vea en pantalla de dónde viene?",
+    "reponse": "La voz en off",
+    "choix": [
+      "La voz en off",
+      "El doblaje",
+      "El audiocomentario",
+      "La voz in"
+    ],
+    "notesParChoix": {
+      "El doblaje": "Sustitución de las voces originales por otras, normalmente en otro idioma: no dice nada sobre quién está en imagen.",
+      "El audiocomentario": "Pista de sonido añadida como extra en una edición en vídeo, fuera de la película en sí.",
+      "La voz in": "Es lo contrario: la voz de un personaje al que se ve hablar en pantalla."
+    },
+    "explication": "La voz en off es una voz que se oye en la banda sonora sin que se vea su fuente (narrador o personaje), un recurso frecuente desde el cine negro hasta el cine actual.\n\nFuente: https://fr.wikipedia.org/wiki/Voix_off",
+    "astuce": "Off, del inglés off screen, «fuera de pantalla»: se oye la voz sin ver quién habla."
+  },
+  {
+    "id": "471b4cd1-95db-4b39-848c-d447bdbbc05a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama en el cine un movimiento en el que la cámara se desplaza físicamente (en un carrito, unos raíles o una grúa) en lugar de girar sobre sí misma?",
+    "reponse": "El travelling",
+    "choix": [
+      "El travelling",
+      "El zoom",
+      "La panorámica",
+      "El plano fijo"
+    ],
+    "notesParChoix": {
+      "El zoom": "Efecto de acercar o alejar mediante la distancia focal del objetivo, sin mover la cámara.",
+      "La panorámica": "Giro de la cámara sobre su eje, sin desplazamiento físico.",
+      "El plano fijo": "Plano rodado sin ningún movimiento de cámara."
+    },
+    "explication": "El travelling es un movimiento de cámara obtenido desplazando físicamente el aparato, a diferencia del zoom (que juega con la focal) o de la panorámica (simple rotación sobre el trípode).\n\nFuente: https://fr.wikipedia.org/wiki/Travelling",
+    "astuce": "Travelling viene del inglés to travel, «viajar»: la cámara viaja en su carrito."
+  },
+  {
+    "id": "6e0bed8c-594a-4b8d-be75-a185bdf3fcb6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama en el cine una escena entera filmada en una sola toma, sin ningún corte?",
+    "reponse": "El plano secuencia",
+    "choix": [
+      "El plano secuencia",
+      "El plano-contraplano",
+      "El travelling",
+      "El plano general"
+    ],
+    "notesParChoix": {
+      "El plano-contraplano": "Se filma la escena desde un ángulo y luego desde el opuesto, y el montaje alterna: justo lo contrario de una toma única.",
+      "El travelling": "Es un desplazamiento de la cámara durante la toma; un plano secuencia suele incluirlo, pero la palabra no dice nada sobre la falta de cortes.",
+      "El plano general": "Es un tipo de encuadre, que muestra parte del decorado y un grupo de personajes: no dice nada de la duración."
+    },
+    "explication": "La película «1917» de Sam Mendes (2019) une largas tomas con cortes disimulados para dar la ilusión de un plano secuencia continuo.\n\nFuente: https://fr.wikipedia.org/wiki/1917_(film)",
+    "astuce": null
+  },
+  {
+    "id": "73aec06a-d162-416e-a572-50d865153f61",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en el vocabulario que popularizó Alfred Hitchcock, el elemento u objeto cuya naturaleza importa poco pero sirve de pretexto para poner en marcha la trama?",
+    "reponse": "El MacGuffin",
+    "choix": [
+      "El MacGuffin",
+      "El deus ex machina",
+      "El giro de guion",
+      "La pista falsa"
+    ],
+    "notesParChoix": {
+      "El deus ex machina": "Recurso en el que una solución externa e improbable resuelve de golpe la trama.",
+      "El giro de guion": "Cambio inesperado en un relato, no un objeto desencadenante.",
+      "La pista falsa": "Indicio destinado a despistar al público, noción cercana pero distinta."
+    },
+    "explication": "La palabra vendría quizá del guionista Angus MacPhail, amigo de Hitchcock. El mejor MacGuffin, según el propio Hitchcock: los «secretos del gobierno» de «North by Northwest», que ni siquiera existen en forma de documentos.\n\nFuente: https://fr.wikipedia.org/wiki/MacGuffin",
+    "astuce": "Según Hitchcock, el MacGuffin caza leones en las Highlands: no los hay, y da igual."
+  },
+  {
+    "id": "201c5fae-6c2f-4b94-aae8-94e6db72ea00",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la gala anual que organiza la Academia de Artes y Ciencias Cinematográficas para premiar las mejores películas del año en Hollywood?",
+    "reponse": "Los Óscar",
+    "choix": [
+      "Los Óscar",
+      "Los Globos de Oro",
+      "Los BAFTA",
+      "Los César"
+    ],
+    "notesParChoix": null,
+    "explication": "Oficialmente, los Óscar se llaman Academy Awards, los premios de la Academia. La primera gala se celebró en 1929 y duró apenas unos quince minutos.\n\nFuente: https://fr.wikipedia.org/wiki/1re_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "ec25dbd7-2315-47eb-bcb5-c1a80d2f72d6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se apoda a los westerns producidos en Europa, sobre todo en Italia, en los años 1960-1970?",
+    "reponse": "El spaghetti western",
+    "choix": [
+      "El spaghetti western",
+      "El western crepuscular",
+      "El western revisionista",
+      "El neowestern"
+    ],
+    "notesParChoix": null,
+    "explication": "El término, al principio despectivo, alude a la nacionalidad italiana de la mayoría de los equipos de producción.\n\nFuente: https://fr.wikipedia.org/wiki/Western_spaghetti",
+    "astuce": null
+  },
+  {
+    "id": "bb209b12-5e34-4ae7-a736-cf4a13587e4f",
+    "statut": "traduite",
+    "enonce": "¿En qué escuela de magia estudia el joven héroe de la cicatriz en forma de rayo, tanto en las novelas como en sus adaptaciones al cine?",
+    "reponse": "Hogwarts",
+    "choix": [
+      "Hogwarts",
+      "Beauxbatons",
+      "Durmstrang",
+      "Ilvermorny"
+    ],
+    "notesParChoix": {
+      "Beauxbatons": "Academia de magia francesa, de la que una delegación acude a Hogwarts para el Torneo de los Tres Magos.",
+      "Durmstrang": "Escuela de magia del este de Europa, también invitada al Torneo de los Tres Magos.",
+      "Ilvermorny": "Escuela de magia estadounidense del mismo universo, en el monte Greylock, en Massachusetts."
+    },
+    "explication": "En las primeras películas, las escenas «reales» se rodaron en el castillo de Alnwick y en la catedral de Gloucester; algunos pasillos y aulas, en la catedral de Durham y en Christ Church, en Oxford.\n\nFuente: https://fr.wikipedia.org/wiki/Harry_Potter_(s%C3%A9rie_de_films)",
+    "astuce": "HOGwarts: en inglés, hog es «cerdo» y warts, «verrugas». Un nombre muy porcino."
+  },
+  {
+    "id": "b8812166-8692-4d85-b79e-099e04ab6ded",
+    "statut": "traduite",
+    "enonce": "¿En qué año se celebró la primera gala de los premios César del cine francés, presidida por Jean Gabin?",
+    "reponse": "1976",
+    "choix": [
+      "1976",
+      "1968",
+      "1981",
+      "1972"
+    ],
+    "notesParChoix": {
+      "1968": "Es 8 años anterior a la creación real de los César.",
+      "1981": "Es posterior: para entonces la gala ya existía desde hacía cinco años.",
+      "1972": "Es 4 años anterior a la creación real de los César."
+    },
+    "explication": "La primera «Noche de los César» se celebró el 3 de abril de 1976 en el Palacio de Congresos de París, meses antes de la muerte de Gabin; los César tomaron el relevo de las Estrellas de cristal, otorgadas de 1955 a 1975.\n\nFuente: https://fr.wikipedia.org/wiki/César_du_cinéma",
+    "astuce": "La 50.ª gala de los César fue en 2025: la primera, 49 años antes, en 1976."
+  },
+  {
+    "id": "139db853-652f-4311-be12-2c7f9ae86a38",
+    "statut": "traduite",
+    "enonce": "¿Qué actor interpretó a James Bond desde «Casino Royale» (2006) hasta «Sin tiempo para morir» (2021)?",
+    "reponse": "Daniel Craig",
+    "choix": [
+      "Daniel Craig",
+      "Pierce Brosnan",
+      "Timothy Dalton",
+      "Roger Moore"
+    ],
+    "notesParChoix": null,
+    "explication": "Craig interpretó a James Bond en cinco películas, de «Casino Royale» (2006) a «Sin tiempo para morir» (2021), dando al personaje una dimensión más oscura y vulnerable que sus predecesores.\n\nFuente: https://fr.wikipedia.org/wiki/Daniel_Craig",
+    "astuce": "Bond se vuelve rubio: es Daniel Craig, criticado al llegar por su pelo claro."
+  },
+  {
+    "id": "59b7d85f-ba2a-4c1d-8c20-531befc186a5",
+    "statut": "traduite",
+    "enonce": "¿Qué actor interpretó al Joker en la película «Joker» (2019), lo que le valió el Óscar al mejor actor?",
+    "reponse": "Joaquin Phoenix",
+    "choix": [
+      "Joaquin Phoenix",
+      "Heath Ledger",
+      "Jared Leto",
+      "Cesar Romero"
+    ],
+    "notesParChoix": {
+      "Heath Ledger": "Actor australiano, el Joker de «The Dark Knight» (2008): Óscar al mejor actor de reparto, a título póstumo, en 2009.",
+      "Jared Leto": "Joker de «Suicide Squad» (2016), un papel que decepcionó a la crítica y no le valió ningún Óscar.",
+      "Cesar Romero": "Joker de la serie de televisión «Batman» (1966-1968), mucho antes de las versiones premiadas."
+    },
+    "explication": "Joaquin Phoenix recibió en 2020 el Óscar al mejor actor por el papel de Arthur Fleck. Para encarnarlo, perdió unos 24 kilos en tres meses: el director Todd Phillips quería que pareciera un lobo hambriento.\n\nFuente: https://en.wikipedia.org/wiki/Joker_(2019_film)",
+    "astuce": "JOker, JOaquin: el papel y el actor de 2019 empiezan igual."
+  },
+  {
+    "id": "52d2bce7-80b9-4249-9f68-070255bb109e",
+    "statut": "traduite",
+    "enonce": "¿Qué actor interpretó al Joker en «The Dark Knight» (2008), papel que le valió un Óscar póstumo?",
+    "reponse": "Heath Ledger",
+    "choix": [
+      "Heath Ledger",
+      "Joaquin Phoenix",
+      "Jared Leto",
+      "Jack Nicholson"
+    ],
+    "notesParChoix": {
+      "Joaquin Phoenix": "Joker de la película «Joker» (2019), que le valió el Óscar al mejor actor en 2020, en vida.",
+      "Jared Leto": "Joker de «Suicide Squad» (2016); su Óscar al mejor actor de reparto lo había recibido en 2014 por «Dallas Buyers Club».",
+      "Jack Nicholson": "Joker del «Batman» de Tim Burton (1989), papel que Heath Ledger retoma en «The Dark Knight»."
+    },
+    "explication": "Muerto por una sobredosis accidental de medicamentos en enero de 2008, meses antes del estreno, el actor australiano recibió el Óscar al mejor actor de reparto en 2009: fue el segundo actor premiado a título póstumo, tras Peter Finch en 1977.\n\nFuente: https://fr.wikipedia.org/wiki/Heath_Ledger",
+    "astuce": null
+  },
+  {
+    "id": "f4287373-0529-4c9a-b671-c4838ed766ef",
+    "statut": "traduite",
+    "enonce": "¿Qué actor interpretó al capitán Jack Sparrow en la saga «Piratas del Caribe»?",
+    "reponse": "Johnny Depp",
+    "choix": [
+      "Johnny Depp",
+      "Orlando Bloom",
+      "Geoffrey Rush",
+      "Javier Bardem"
+    ],
+    "notesParChoix": null,
+    "explication": "Se inspiró en Keith Richards, guitarrista de los Rolling Stones, que después interpretó al padre de Jack Sparrow en dos películas de la saga.\n\nFuente: https://fr.wikipedia.org/wiki/Jack_Sparrow",
+    "astuce": "En la saga, Bloom es Will Turner y Rush es Barbossa: Sparrow es Johnny Depp."
+  },
+  {
+    "id": "ba106adb-3b40-473f-aeaa-579335fb4743",
+    "statut": "traduite",
+    "enonce": "¿Qué actor interpretó al protagonista en las tres películas de la trilogía original de «Matrix»?",
+    "reponse": "Keanu Reeves",
+    "choix": [
+      "Keanu Reeves",
+      "Laurence Fishburne",
+      "Hugo Weaving",
+      "Will Smith"
+    ],
+    "notesParChoix": null,
+    "explication": "Reeves siguió meses de entrenamiento intensivo en artes marciales con el coreógrafo Yuen Woo-ping, mientras se recuperaba de una operación de cervicales, para rodar él mismo la mayoría de sus combates.\n\nFuente: https://en.wikipedia.org/wiki/The_Matrix",
+    "astuce": "REEVES: en Matrix, su Neo descubre que todo su mundo estaba al REVés."
+  },
+  {
+    "id": "c4e53473-535a-45e9-95ba-6e7ec12adc8f",
+    "statut": "traduite",
+    "enonce": "¿Qué actor ganó en 2024 el Óscar al mejor actor de reparto por interpretar a Lewis Strauss?",
+    "reponse": "Robert Downey Jr.",
+    "choix": [
+      "Robert Downey Jr.",
+      "Ryan Gosling",
+      "Robert De Niro",
+      "Mark Ruffalo"
+    ],
+    "notesParChoix": {
+      "Ryan Gosling": "Nominado el mismo año por el papel de Ken en «Barbie».",
+      "Robert De Niro": "Nominado el mismo año por «Killers of the Flower Moon».",
+      "Mark Ruffalo": "Nominado el mismo año por «Pobres criaturas»."
+    },
+    "explication": "Lo consiguió treinta y un años después de su primera nominación, por su interpretación de Charlie Chaplin (1993), y quince años después de la de «Tropic Thunder».\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Downey_Jr.",
+    "astuce": "Con Nolan, Iron Man hace de enemigo de Oppenheimer: Robert Downey Jr. es Lewis Strauss."
+  },
+  {
+    "id": "7ac56fb4-f77d-4d17-a925-431a063eb74b",
+    "statut": "traduite",
+    "enonce": "¿Qué actor ganó en 2025 su segundo Óscar al mejor actor, por «The Brutalist», tras un primero en 2003 por «El pianista» que lo había convertido en el ganador más joven de esa categoría?",
+    "reponse": "Adrien Brody",
+    "choix": [
+      "Adrien Brody",
+      "Timothée Chalamet",
+      "Ralph Fiennes",
+      "Sebastian Stan"
+    ],
+    "notesParChoix": {
+      "Timothée Chalamet": "Actor estadounidense nominado en 2025 por «A Complete Unknown», sin ganar.",
+      "Ralph Fiennes": "Actor británico nominado en 2025 por «Cónclave», sin ganar.",
+      "Sebastian Stan": "Actor estadounidense nominado en 2025 por «The Apprentice», sin ganar."
+    },
+    "explication": "Veintidós años separan sus dos estatuillas: en «El pianista» encarnaba al músico judío polaco Władysław Szpilman; en «The Brutalist», a un arquitecto judío húngaro, personaje ficticio, que huye de la Europa de posguerra hacia Estados Unidos.\n\nFuente: https://fr.wikipedia.org/wiki/Adrien_Brody",
+    "astuce": "En 2003, Adrien Brody celebró su Óscar besando por sorpresa a Halle Berry en el escenario."
+  }
+]

@@ -1,0 +1,841 @@
+[
+  {
+    "id": "81fe5e2d-fb4b-40e0-9267-a75cdf2f8ebe",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz francesa presidió el jurado del Festival de Cannes 2025, que concedió la Palma de Oro a Jafar Panahi?",
+    "reponse": "Juliette Binoche",
+    "choix": [
+      "Juliette Binoche",
+      "Isabelle Huppert",
+      "Marion Cotillard",
+      "Léa Seydoux"
+    ],
+    "notesParChoix": {
+      "Isabelle Huppert": "Actriz francesa que había presidido el jurado de Cannes en 2009, no en 2025.",
+      "Marion Cotillard": "Actriz francesa consagrada en 2008 por su papel de Édith Piaf en «La vie en rose», pero no presidió el jurado en 2025.",
+      "Léa Seydoux": "Actriz francesa habitual en la competición de Cannes, pero no presidió el jurado 2025."
+    },
+    "explication": "Juliette Binoche sucedió a Greta Gerwig. Ella misma había ganado en Cannes el premio a la mejor actriz en 2010, por «Copia certificada», de Abbas Kiarostami, y presidido el jurado de la Berlinale en 2019.\n\nFuente: https://fr.wikipedia.org/wiki/Festival_de_Cannes_2025",
+    "astuce": null
+  },
+  {
+    "id": "b2dfa547-81d8-4672-8a56-3c0d5b96a426",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz francesa recibió el Óscar a la mejor actriz en 2008 por su papel de Édith Piaf en «La vie en rose»?",
+    "reponse": "Marion Cotillard",
+    "choix": [
+      "Marion Cotillard",
+      "Juliette Binoche",
+      "Isabelle Huppert",
+      "Audrey Tautou"
+    ],
+    "notesParChoix": null,
+    "explication": "Es la única actriz premiada con el Óscar por un papel en francés —ninguna otra se le había sumado hasta la gala de 2026— y la segunda elegida mejor actriz por un papel en un idioma distinto del inglés, después de Sophia Loren.\n\nFuente: https://fr.wikipedia.org/wiki/Marion_Cotillard",
+    "astuce": null
+  },
+  {
+    "id": "13e72ff2-ebda-4d93-93fc-c446fedc8b17",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz malasia se convirtió en 2023 en la primera actriz asiática en ganar el Óscar a la mejor actriz, por «Everything Everywhere All at Once»?",
+    "reponse": "Michelle Yeoh",
+    "choix": [
+      "Michelle Yeoh",
+      "Awkwafina",
+      "Gong Li",
+      "Zhang Ziyi"
+    ],
+    "notesParChoix": {
+      "Awkwafina": "Actriz estadounidense de origen asiático, nunca nominada al Óscar.",
+      "Gong Li": "Actriz sino-singapurense de renombre, pero nunca ganó un Óscar.",
+      "Zhang Ziyi": "Actriz china, nunca nominada al Óscar."
+    },
+    "explication": "Nacida en Ipoh, Malasia, y chica Bond desde 1997, Michelle Yeoh hizo historia en 2023 al ser la primera actriz asiática en ganar el Óscar a la mejor actriz, por su papel en «Everything Everywhere All at Once».\n\nFuente: https://fr.wikipedia.org/wiki/Michelle_Yeoh",
+    "astuce": null
+  },
+  {
+    "id": "aa6b76ff-5da8-4157-b46f-76c8e9a9c984",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz protagoniza «Wonder Woman» (2017) e interpreta a Gisele en la saga «Fast & Furious»?",
+    "reponse": "Gal Gadot",
+    "choix": [
+      "Gal Gadot",
+      "Scarlett Johansson",
+      "Charlize Theron",
+      "Brie Larson"
+    ],
+    "notesParChoix": {
+      "Scarlett Johansson": "Es Viuda Negra en el universo Marvel, no Wonder Woman.",
+      "Charlize Theron": "Interpreta a Cipher, la villana de «Fast & Furious 8», no a Gisele ni a Wonder Woman.",
+      "Brie Larson": "Capitana Marvel en Marvel; en la saga interpreta a Tess en «Fast X» (2023)."
+    },
+    "explication": "Antes de Hollywood, Gal Gadot hizo dos años de servicio militar obligatorio en el ejército israelí, donde fue instructora de preparación física y de combate para reclutas.\n\nFuente: https://fr.wikipedia.org/wiki/Gal_Gadot",
+    "astuce": null
+  },
+  {
+    "id": "278ce33f-661e-4b1a-bfb2-8b6c62d0a578",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz, protagonista de «Emilia Pérez», fue en 2025 la primera persona abiertamente transgénero nominada a un Óscar de interpretación?",
+    "reponse": "Karla Sofía Gascón",
+    "choix": [
+      "Karla Sofía Gascón",
+      "Zoë Saldaña",
+      "Selena Gomez",
+      "Adriana Paz"
+    ],
+    "notesParChoix": {
+      "Zoë Saldaña": "Compañera en «Emilia Pérez», donde interpreta a la abogada Rita: Óscar 2025 a la mejor actriz de reparto.",
+      "Selena Gomez": "Compañera en «Emilia Pérez», cantante y actriz estadounidense, sin nominación al Óscar por esta película.",
+      "Adriana Paz": "Actriz mexicana de «Emilia Pérez», sin nominación individual al Óscar."
+    },
+    "explication": "La española Karla Sofía Gascón, nominada al Óscar a la mejor actriz 2025 por «Emilia Pérez», fue la primera persona abiertamente transgénero nominada en una categoría de interpretación de los Óscar.\n\nFuente: https://fr.wikipedia.org/wiki/Karla_Sofía_Gascón",
+    "astuce": null
+  },
+  {
+    "id": "6f5d2c11-6e54-4167-a964-f3a9f47107b6",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz, de los pueblos pies negros y nez percé, fue en 2024 la primera indígena estadounidense nominada al Óscar a la mejor actriz, por «Killers of the Flower Moon»?",
+    "reponse": "Lily Gladstone",
+    "choix": [
+      "Lily Gladstone",
+      "Q'orianka Kilcher",
+      "Misty Upham",
+      "Tantoo Cardinal"
+    ],
+    "notesParChoix": {
+      "Q'orianka Kilcher": "Actriz indígena conocida por «El nuevo mundo» (2005), nunca nominada al Óscar.",
+      "Misty Upham": "Actriz indígena destacada en «Frozen River» (2008), nunca nominada al Óscar.",
+      "Tantoo Cardinal": "Veterana actriz indígena, sobre todo en «Bailando con lobos», nunca nominada al Óscar."
+    },
+    "explication": "En la película de Martin Scorsese interpreta a Mollie Kyle, una osage. Antes, la mexicana Yalitza Aparicio, de ascendencia mixteca, ya había sido nominada en esta categoría por «Roma»: Lily Gladstone es la primera de Estados Unidos.\n\nFuente: https://fr.wikipedia.org/wiki/Lily_Gladstone",
+    "astuce": "Duelo de STONE en los Óscar 2024: Emma Stone gana a Lily GladSTONE."
+  },
+  {
+    "id": "b8241a89-3203-495c-9cbb-2589fa1c16cc",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz francesa encarnó en 2001 a una joven camarera de Montmartre que hace felices en secreto a los demás?",
+    "reponse": "Audrey Tautou",
+    "choix": [
+      "Audrey Tautou",
+      "Marion Cotillard",
+      "Sophie Marceau",
+      "Julie Delpy"
+    ],
+    "notesParChoix": null,
+    "explication": "Esa camarera es Amélie Poulain, protagonista de «El fabuloso destino de Amélie Poulain»: el éxito internacional de la película dio a Audrey Tautou fama mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Audrey_Tautou",
+    "astuce": "Amélie ayuda a TOdos en secreto: es Audrey TauTOU."
+  },
+  {
+    "id": "40478b93-fd77-4fe1-b832-d6d847d51cc1",
+    "statut": "traduite",
+    "enonce": "¿Qué figura del cine neozelandés, al mando de dos películas de «Thor» para Marvel, ganó el Óscar al mejor guion adaptado en 2020 por «Jojo Rabbit»?",
+    "reponse": "Taika Waititi",
+    "choix": [
+      "Taika Waititi",
+      "Peter Jackson",
+      "Andrew Adamson",
+      "Jane Campion"
+    ],
+    "notesParChoix": {
+      "Peter Jackson": "Director neozelandés de «El señor de los anillos»: sí ganó el Óscar al mejor guion adaptado, con Fran Walsh y Philippa Boyens, pero en 2004, por «El retorno del rey».",
+      "Andrew Adamson": "Director neozelandés de «Shrek» y de «Las crónicas de Narnia», cuya adaptación coescribió; nunca ganó un Óscar de guion.",
+      "Jane Campion": "Directora neozelandesa, pero no dirigió «Jojo Rabbit»."
+    },
+    "explication": "Taika Waititi ganó el Óscar al mejor guion adaptado en 2020 por «Jojo Rabbit», comedia satírica sobre un niño de las Juventudes Hitlerianas, adaptada de la novela «Caging Skies»; él mismo interpreta a Hitler, el amigo imaginario del pequeño Jojo.\n\nFuente: https://fr.wikipedia.org/wiki/Taika_Waititi",
+    "astuce": "Jackson tiene el Anillo, Campion el piano, Adamson Shrek: el Thor maorí es Waititi."
+  },
+  {
+    "id": "0f4d4432-a029-42c3-8f59-4e34f6bf5528",
+    "statut": "traduite",
+    "enonce": "¿Qué franquicia de cine, iniciada en 1962 con «Dr. No», es una de las sagas más largas de la historia del cine?",
+    "reponse": "James Bond",
+    "choix": [
+      "James Bond",
+      "Star Trek",
+      "Godzilla",
+      "Misión imposible"
+    ],
+    "notesParChoix": {
+      "Star Trek": "Franquicia nacida en 1966 en televisión y llevada al cine en 1979, más reciente que Bond.",
+      "Godzilla": "Franquicia japonesa lanzada en 1954, no en 1962: es la que el Guinness considera la más larga en producción continua.",
+      "Misión imposible": "Franquicia cinematográfica lanzada en 1996, mucho más reciente que James Bond."
+    },
+    "explication": "La saga de James Bond arranca en 1962 con «Dr. No», donde Sean Connery encarna al agente 007; Eon Productions produjo veinticinco películas, hasta «Sin tiempo para morir» (2021), y Amazon MGM Studios asumió el control creativo en 2025. El Guinness, sin embargo, otorga el título de franquicia más larga en producción continua a Godzilla, lanzada en 1954.\n\nFuente: https://fr.wikipedia.org/wiki/James_Bond",
+    "astuce": null
+  },
+  {
+    "id": "e7ecbe36-52b6-406f-83c9-d426e2f765df",
+    "statut": "traduite",
+    "enonce": "¿Qué firma de joyería fabrica, desde finales de los años 1990, la Palma de Oro del Festival de Cannes?",
+    "reponse": "Chopard",
+    "choix": [
+      "Chopard",
+      "Cartier",
+      "Boucheron",
+      "Van Cleef & Arpels"
+    ],
+    "notesParChoix": {
+      "Cartier": "Joyero francés, pero la Palma no sale de sus talleres.",
+      "Boucheron": "Joyero parisino; no fabrica la Palma.",
+      "Van Cleef & Arpels": "Alta joyería francesa, ajena a la fabricación de la Palma."
+    },
+    "explication": "Rediseñada por Caroline Scheufele, la Palma sale de los talleres de la firma suiza: 118 gramos de oro amarillo de 18 quilates, con oro de comercio justo certificado Fairmined desde 2014.\n\nFuente: https://fr.wikipedia.org/wiki/Palme_d%27or",
+    "astuce": "CHOPard suena a CHOPin: la Palma es música en oro."
+  },
+  {
+    "id": "5be457a0-a5b7-498d-acd0-52e5ba579fe0",
+    "statut": "traduite",
+    "enonce": "¿Qué figura del cine tiene el récord de más Óscar ganados por una sola persona (22 en competición, 26 con los honoríficos)?",
+    "reponse": "Walt Disney",
+    "choix": [
+      "Walt Disney",
+      "Steven Spielberg",
+      "John Williams",
+      "Alfred Hitchcock"
+    ],
+    "notesParChoix": {
+      "Steven Spielberg": "Ganó 3 Óscar como director y productor, lejos del récord.",
+      "John Williams": "Compositor con cinco Óscar por su música, lejos del récord de Disney.",
+      "Alfred Hitchcock": "Nunca ganó el Óscar al mejor director, solo fue nominado."
+    },
+    "explication": "Walt Disney tiene, como productor, el récord de Óscar ganados por una sola persona: 22 en competición, casi todos por cortometrajes, y 4 honoríficos, es decir 26, con 59 nominaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Walt_Disney",
+    "astuce": "Por «Blancanieves», Disney recibió un Óscar y siete pequeños, uno por enano: rey de estatuillas."
+  },
+  {
+    "id": "6ab9acce-c744-4aa4-b053-af6e07f8356a",
+    "statut": "traduite",
+    "enonce": "¿Qué directora estadounidense firmó «Barbie» (2023), el mayor éxito de taquilla mundial dirigido por una mujer en solitario?",
+    "reponse": "Greta Gerwig",
+    "choix": [
+      "Greta Gerwig",
+      "Patty Jenkins",
+      "Ava DuVernay",
+      "Sofia Coppola"
+    ],
+    "notesParChoix": {
+      "Patty Jenkins": "Directora estadounidense de «Wonder Woman» (2017), otro récord femenino de taquilla, pero no de «Barbie».",
+      "Ava DuVernay": "Directora estadounidense de «Selma» y «Un pliegue en el tiempo», no de «Barbie».",
+      "Sofia Coppola": "Directora estadounidense de «Lost in Translation» y «María Antonieta», no de «Barbie»."
+    },
+    "explication": "«Barbie» recaudó cerca de 1,45 mil millones de dólares en todo el mundo: es la primera película de una directora en solitario en superar los mil millones.\n\nFuente: https://en.wikipedia.org/wiki/Barbie_(film)",
+    "astuce": null
+  },
+  {
+    "id": "1f320107-95d8-4f40-bcc7-4bd4cfce58ce",
+    "statut": "traduite",
+    "enonce": "¿Qué directora estadounidense fue en 2010 la primera mujer de la historia en ganar el Óscar al mejor director, por «The Hurt Locker»?",
+    "reponse": "Kathryn Bigelow",
+    "choix": [
+      "Kathryn Bigelow",
+      "Sofia Coppola",
+      "Chloé Zhao",
+      "Jane Campion"
+    ],
+    "notesParChoix": {
+      "Sofia Coppola": "Nominada por «Lost in Translation» en 2004, pero nunca ganó este premio.",
+      "Chloé Zhao": "Segunda mujer en ganar este premio, en 2021 por «Nomadland».",
+      "Jane Campion": "Tercera mujer en ganarlo, en 2022 por «The Power of the Dog»."
+    },
+    "explication": "Kathryn Bigelow ganó el Óscar al mejor director en 2010 por «The Hurt Locker» (Óscar 2010, a las películas de 2009), una primicia para una mujer en la historia de la gala. Superó allí a su exmarido James Cameron y su «Avatar».\n\nFuente: https://fr.wikipedia.org/wiki/Kathryn_Bigelow",
+    "astuce": "Kathryn BIGelow, un golpe BIG: primera mujer con un Óscar de dirección."
+  },
+  {
+    "id": "40a1b6dc-d0f0-4f8c-8b36-e6f91ac0dffc",
+    "statut": "traduite",
+    "enonce": "¿Qué directora fue en 2021 la segunda mujer de la historia en ganar el Óscar al mejor director, por «Nomadland»?",
+    "reponse": "Chloé Zhao",
+    "choix": [
+      "Chloé Zhao",
+      "Kathryn Bigelow",
+      "Jane Campion",
+      "Greta Gerwig"
+    ],
+    "notesParChoix": {
+      "Kathryn Bigelow": "Primera mujer en ganar el Óscar al mejor director, en 2010, no en 2021.",
+      "Jane Campion": "Tercera mujer en ganar el Óscar al mejor director, en 2022, no en 2021.",
+      "Greta Gerwig": "Directora estadounidense de «Barbie», nunca ganó el Óscar al mejor director."
+    },
+    "explication": "Nacida en Pekín, Chloé Zhao ganó el Óscar al mejor director 2021 por «Nomadland», siendo la segunda mujer premiada en esta categoría, después de Kathryn Bigelow en 2010.\n\nFuente: https://fr.wikipedia.org/wiki/Chloé_Zhao",
+    "astuce": null
+  },
+  {
+    "id": "c869609d-5350-42f1-9c1d-b0452c78836a",
+    "statut": "traduite",
+    "enonce": "¿Qué directora francesa fue en 2021, con «Titane», la primera mujer en ganar sola la Palma de Oro?",
+    "reponse": "Julia Ducournau",
+    "choix": [
+      "Julia Ducournau",
+      "Justine Triet",
+      "Jane Campion",
+      "Céline Sciamma"
+    ],
+    "notesParChoix": {
+      "Justine Triet": "Directora francesa premiada con la Palma en 2023, dos años después de Ducournau.",
+      "Jane Campion": "No es francesa.",
+      "Céline Sciamma": "Directora francesa destacada en Cannes, pero nunca ganó la Palma de Oro."
+    },
+    "explication": "Antes, solo una mujer había recibido la Palma de Oro, y compartida: pasaron casi treinta años hasta que una segunda directora la obtuvo.\n\nFuente: https://fr.wikipedia.org/wiki/Palme_d'or",
+    "astuce": "Campion compartida en 1993, Triet en 2023: sola entre ambas, Ducournau y su Titane."
+  },
+  {
+    "id": "250e9d04-d7ab-4f5e-a6dd-ca5a69bf08a8",
+    "statut": "traduite",
+    "enonce": "¿Qué directora neozelandesa fue en 1993, con «El piano», la primera mujer en ganar la Palma de Oro (compartida con Chen Kaige)?",
+    "reponse": "Jane Campion",
+    "choix": [
+      "Jane Campion",
+      "Sofia Coppola",
+      "Julia Ducournau",
+      "Kathryn Bigelow"
+    ],
+    "notesParChoix": {
+      "Sofia Coppola": "Directora estadounidense, premio a la mejor dirección en Cannes 2017, nunca ganó la Palma de Oro.",
+      "Julia Ducournau": "Primera mujer en ganar sola la Palma de Oro, en 2021, no en 1993.",
+      "Kathryn Bigelow": "Primera mujer en ganar el Óscar al mejor director (2010), no la Palma de Oro."
+    },
+    "explication": "Jane Campion ganó la Palma de Oro 1993 por «El piano», compartida con Chen Kaige por «Adiós a mi concubina»; fue la única directora premiada hasta Julia Ducournau en 2021, la primera en obtenerla sola.\n\nFuente: https://fr.wikipedia.org/wiki/Palme_d'or",
+    "astuce": "Jane CAMPion suena a CAMPeona: la primera mujer en lograr la Palma de Oro, en 1993."
+  },
+  {
+    "id": "ac98e577-f766-4e84-b29a-7e1a90d873d7",
+    "statut": "traduite",
+    "enonce": "¿Qué directora, apodada la «abuela de la Nouvelle Vague», realizó «Cleo de 5 a 7» (1962), que sigue en tiempo real a una cantante que espera un diagnóstico médico?",
+    "reponse": "Agnès Varda",
+    "choix": [
+      "Agnès Varda",
+      "Marguerite Duras",
+      "Chantal Akerman",
+      "Claire Denis"
+    ],
+    "notesParChoix": {
+      "Marguerite Duras": "Escritora y cineasta francesa, sobre todo de «India Song» (1975), no de «Cleo de 5 a 7».",
+      "Chantal Akerman": "Directora belga, sobre todo de «Jeanne Dielman» (1975), no de «Cleo de 5 a 7».",
+      "Claire Denis": "Directora francesa contemporánea, sobre todo de «Chocolat» (1988)."
+    },
+    "explication": "Su primer largometraje, «La Pointe courte», rodado en Sète en 1954 y estrenado en 1955, se considera precursor de la Nouvelle Vague: a él debe ese apodo.\n\nFuente: https://fr.wikipedia.org/wiki/Agn%C3%A8s_Varda",
+    "astuce": "Varda y Demy, pareja de cine: ella con «Cleo», él con «Los paraguas de Cherburgo»."
+  },
+  {
+    "id": "c69c3b9e-4386-4360-a6c5-370eae2c6a10",
+    "statut": "traduite",
+    "enonce": "¿Qué trilogía de Peter Jackson, estrenada en cines de 2001 a 2003, se rodó íntegramente en Nueva Zelanda?",
+    "reponse": "El señor de los anillos",
+    "choix": [
+      "El señor de los anillos",
+      "El hobbit",
+      "Las crónicas de Narnia",
+      "Eragon"
+    ],
+    "notesParChoix": {
+      "El hobbit": "Otra trilogía de Peter Jackson, estrenada de 2012 a 2014 y rodada casi toda en Nueva Zelanda, con algunas escenas en los estudios Pinewood, en Inglaterra.",
+      "Las crónicas de Narnia": "Tres películas estrenadas de 2005 a 2010, dirigidas por Andrew Adamson y luego Michael Apted.",
+      "Eragon": "Una sola película, de 2006, dirigida por Stefen Fangmeier."
+    },
+    "explication": "El rodaje de las tres películas fue simultáneo, durante casi quince meses.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Seigneur_des_anneaux_(s%C3%A9rie_de_films)",
+    "astuce": "Jackson rodó ambas en Nueva Zelanda: los anillos en 2001, el hobbit once años después."
+  },
+  {
+    "id": "c9347c21-7845-46dc-91bf-3e2066cb51ab",
+    "statut": "traduite",
+    "enonce": "¿Qué hermanos franceses se consideran los inventores del cinematógrafo, del que organizaron en París, en diciembre de 1895, la primera sesión pública de pago?",
+    "reponse": "Los hermanos Lumière",
+    "choix": [
+      "Los hermanos Lumière",
+      "Los hermanos Pathé",
+      "Los hermanos Méliès",
+      "Los hermanos Isola"
+    ],
+    "notesParChoix": {
+      "Los hermanos Pathé": "Charles y Émile Pathé fundaron Pathé Frères en 1896: Charles se dedicó al cine, Émile al fonógrafo.",
+      "Los hermanos Méliès": "Georges Méliès, director e ilusionista, y su hermano mayor Gaston, que abrió en Nueva York la filial estadounidense de su Star Film.",
+      "Los hermanos Isola": "Prestidigitadores y directores de salas parisinas, crearon su propio proyector, el Isolatógrafo, tras descubrir el cinematógrafo."
+    },
+    "explication": "La sesión tuvo lugar el 28 de diciembre de 1895 en el Salón Indio del Grand Café, en el bulevar de los Capucinos: treinta y tres personas pagaron un franco para ver diez películas, entre ellas «La salida de la fábrica Lumière en Lyon».\n\nFuente: https://fr.wikipedia.org/wiki/Auguste_et_Louis_Lumi%C3%A8re",
+    "astuce": "Proyectar es mandar luz a una pantalla: LUMIÈRE es «luz» en francés, el nombre perfecto."
+  },
+  {
+    "id": "13a82bf8-a9a8-4e1f-b2d5-12bee685c8c5",
+    "statut": "traduite",
+    "enonce": "¿Qué directores mexicanos ganaron el Óscar al mejor director dos años seguidos, por «Gravity» (2013) y luego «Birdman» (2014)?",
+    "reponse": "Alfonso Cuarón y luego Alejandro González Iñárritu",
+    "choix": [
+      "Alfonso Cuarón y luego Alejandro González Iñárritu",
+      "Alejandro González Iñárritu y luego Alfonso Cuarón",
+      "Guillermo del Toro y luego Alejandro González Iñárritu",
+      "Alfonso Cuarón y luego Guillermo del Toro"
+    ],
+    "notesParChoix": null,
+    "explication": "Alfonso Cuarón («Gravity») y luego Alejandro González Iñárritu («Birdman»), buenos amigos, recibieron el Óscar al mejor director dos años seguidos, en 2014 y 2015, un hito para el cine mexicano en Hollywood. Iñárritu lo ganó de nuevo al año siguiente por «The Revenant», y Guillermo del Toro en 2018 por «La forma del agua».\n\nFuente: https://fr.wikipedia.org/wiki/Oscar_du_meilleur_r%C3%A9alisateur",
+    "astuce": "C antes de I, como en el abecedario: primero Cuarón («Gravity»), luego Iñárritu («Birdman»)."
+  },
+  {
+    "id": "4e00150a-d7d7-47a1-87f1-c9cbd98495b7",
+    "statut": "traduite",
+    "enonce": "¿Quién ganó el Óscar a la mejor actriz en 2001 por su papel en «Erin Brockovich»?",
+    "reponse": "Julia Roberts",
+    "choix": [
+      "Julia Roberts",
+      "Halle Berry",
+      "Nicole Kidman",
+      "Reese Witherspoon"
+    ],
+    "notesParChoix": {
+      "Halle Berry": "Óscar a la mejor actriz al año siguiente, en 2002, por «Monster's Ball».",
+      "Nicole Kidman": "Óscar a la mejor actriz en 2003 por «Las horas»; en 2002 estaba nominada por «Moulin Rouge».",
+      "Reese Witherspoon": "Óscar a la mejor actriz en 2006 por «Walk the Line», donde encarna a June Carter."
+    },
+    "explication": "Julia Roberts ganó el Óscar a la mejor actriz por «Erin Brockovich» en 2001, uno de los papeles más emblemáticos de su carrera, inspirado en la historia real de una activista ambiental: madre soltera empleada en un bufete, Erin Brockovich hace doblegarse al gigante energético PG&E.\n\nFuente: https://fr.wikipedia.org/wiki/Julia_Roberts",
+    "astuce": null
+  },
+  {
+    "id": "2e5109b6-ced0-4d67-a200-72e151a7b688",
+    "statut": "traduite",
+    "enonce": "¿Quién ganó el Óscar a la mejor actriz en 2026 por su papel en «Hamnet», adaptación de la novela de Maggie O'Farrell?",
+    "reponse": "Jessie Buckley",
+    "choix": [
+      "Jessie Buckley",
+      "Cynthia Erivo",
+      "Emma Stone",
+      "Saoirse Ronan"
+    ],
+    "notesParChoix": {
+      "Cynthia Erivo": "Actriz británica nominada por «Wicked» en 2025, no ganadora en 2026 por «Hamnet».",
+      "Emma Stone": "Ya tiene dos Óscar, por «La La Land» y «Pobres criaturas», no por «Hamnet».",
+      "Saoirse Ronan": "Actriz irlandesa nominada varias veces al Óscar, pero no ganadora en 2026."
+    },
+    "explication": "La irlandesa Jessie Buckley ganó el Óscar a la mejor actriz 2026 por su papel de Agnes, la esposa de William Shakespeare, en «Hamnet»; es la primera irlandesa en recibir este premio.\n\nFuente: https://fr.wikipedia.org/wiki/98e_cérémonie_des_Oscars",
+    "astuce": "Segunda en un concurso de talentos de la BBC en 2008, acaba con un Óscar: Jessie Buckley."
+  },
+  {
+    "id": "510e9ce0-e2ce-4ad3-a67e-bf5205cfc9c9",
+    "statut": "traduite",
+    "enonce": "¿Quién dirigió la trilogía «Tres colores» («Azul», «Blanco», «Rojo», 1993-1994), inspirada en la bandera y el lema de Francia?",
+    "reponse": "Krzysztof Kieślowski",
+    "choix": [
+      "Krzysztof Kieślowski",
+      "Andrzej Wajda",
+      "Roman Polanski",
+      "Agnieszka Holland"
+    ],
+    "notesParChoix": {
+      "Andrzej Wajda": "Otro gran director polaco, sobre todo de «El hombre de mármol», no de la trilogía «Tres colores».",
+      "Roman Polanski": "Director franco-polaco de «Chinatown» y «El pianista» (Palma de Oro 2002), sin relación con la trilogía.",
+      "Agnieszka Holland": "Directora polaca de «Europa Europa» (1990) y «Green Border» (2023): colaboró en los guiones de «Azul» y «Blanco», sin dirigir ninguna."
+    },
+    "explication": "Krzysztof Kieślowski dirigió la trilogía «Tres colores» (1993-1994), en la que cada película encarna uno de los valores del lema republicano francés: «Azul» la libertad, «Blanco» la igualdad, «Rojo» la fraternidad. «Rojo» es su última película.\n\nFuente: https://fr.wikipedia.org/wiki/Trois_Couleurs_(trilogie)",
+    "astuce": null
+  },
+  {
+    "id": "bda71eb7-b42e-465c-ac2c-5a7920625c38",
+    "statut": "traduite",
+    "enonce": "¿Quién dirigió «El triunfo de la voluntad» (1935), película de propaganda sobre un congreso del partido nazi en Núremberg, cuyas técnicas influyeron en el cine pese a su tema?",
+    "reponse": "Leni Riefenstahl",
+    "choix": [
+      "Leni Riefenstahl",
+      "Marlene Dietrich",
+      "Lotte Reiniger",
+      "Ilse Steppat"
+    ],
+    "notesParChoix": {
+      "Marlene Dietrich": "Actriz alemana, sobre todo de «El ángel azul» (1930), no dirigió esta película.",
+      "Lotte Reiniger": "Directora alemana pionera de la animación de siluetas, no de esta película.",
+      "Ilse Steppat": "Actriz alemana, sobre todo en «007 al servicio secreto de Su Majestad» (1969)."
+    },
+    "explication": "Leni Riefenstahl dirigió «El triunfo de la voluntad» (1935), obra de propaganda nazi cuyo uso innovador del montaje y los movimientos de cámara se estudia pese a lo abyecto de su tema.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Triomphe_de_la_volonté",
+    "astuce": "Voluntad de acero: STAHL, «acero» en alemán, cierra el apellido RiefenSTAHL."
+  },
+  {
+    "id": "6752f9a8-7d96-494b-9a1d-1d2e64343265",
+    "statut": "traduite",
+    "enonce": "¿Quién dirigió «À bout de souffle» (1960)?",
+    "reponse": "Jean-Luc Godard",
+    "choix": [
+      "Jean-Luc Godard",
+      "François Truffaut",
+      "Claude Chabrol",
+      "Éric Rohmer"
+    ],
+    "notesParChoix": {
+      "François Truffaut": "Aportó la idea de partida, sacada de un suceso, pero quien escribió y dirigió la película fue Godard.",
+      "Claude Chabrol": "Figura como asesor técnico, y aseguraba que solo había rodado en ella un primer plano.",
+      "Éric Rohmer": "Otra figura de la Nouvelle Vague, cuyo primer largometraje es «El signo del León» (1959)."
+    },
+    "explication": "Esta película revolucionó los códigos del cine clásico con su montaje de jump cuts deliberadamente brusco y su rodaje en escenarios reales en las calles de París, lejos de los estudios tradicionales.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%80_bout_de_souffle",
+    "astuce": "Truffaut SOPLÓ la idea y Godard rodó «À bout de souffle», «sin aliento»."
+  },
+  {
+    "id": "206d1f2b-fa26-44ac-8c40-bea981329c7c",
+    "statut": "traduite",
+    "enonce": "Con 8 376 metros en la sima de Milwaukee, ¿qué fosa oceánica es la más profunda del océano Atlántico?",
+    "reponse": "Fosa de Puerto Rico",
+    "choix": [
+      "Fosa de Puerto Rico",
+      "Fosa de las Sandwich del Sur",
+      "Fosa de Java",
+      "Fosa de las Marianas"
+    ],
+    "notesParChoix": {
+      "Fosa de las Sandwich del Sur": "Fosa profunda del Atlántico Sur, pero algo menos (~8 265 m).",
+      "Fosa de Java": "Punto más profundo del océano Índico, sin relación con el Atlántico.",
+      "Fosa de las Marianas": "Punto más profundo de todos los océanos, pero en el Pacífico."
+    },
+    "explication": "Esta fosa marca el límite entre la placa norteamericana y la del Caribe, en una región expuesta a un riesgo sísmico y de tsunami importante. Su punto más bajo, la sima de Milwaukee, debe su nombre al crucero estadounidense que la sondeó en 1939.\n\nFuente: https://fr.wikipedia.org/wiki/Fosse_de_Porto_Rico",
+    "astuce": "Las Marianas hunden el Pacífico; el Atlántico tiene Puerto Rico, casi un Everest."
+  },
+  {
+    "id": "cb698f97-dd95-4487-a5c9-14e1d6711fff",
+    "statut": "traduite",
+    "enonce": "Con casi 10 800 metros en el abismo Horizon, ¿qué fosa oceánica del Pacífico es la segunda más profunda del mundo?",
+    "reponse": "Fosa de Tonga",
+    "choix": [
+      "Fosa de Tonga",
+      "Fosa de las Kuriles",
+      "Fosa de Filipinas",
+      "Fosa de Perú-Chile"
+    ],
+    "notesParChoix": {
+      "Fosa de las Kuriles": "Bastante menos profunda: unos 9 600 m según mediciones publicadas recientemente.",
+      "Fosa de Filipinas": "Unos 10 540 m de profundidad, por detrás de la de Tonga.",
+      "Fosa de Perú-Chile": "La fosa más profunda de Sudamérica, pero solo unos 8 065 m."
+    },
+    "explication": "En octubre de 2024, el explorador submarino francés Jérémie Morizet batió allí el récord francés de inmersión en profundidad, al bajar a 10 806 metros.\n\nFuente: https://actu.fr/societe/le-cotentinois-jeremie-morizet-entre-dans-lhistoire-de-la-plongee-sous-marine-avec-un-nouveau-record_61728952.html",
+    "astuce": "Challenger en las Marianas, Horizon en Tonga: dos abismos bautizados como un barco."
+  },
+  {
+    "id": "24ce2730-521f-4cf9-b408-01a5c5544e69",
+    "statut": "traduite",
+    "enonce": "Con 267 570 islas censadas, ¿qué país tiene el mayor número de islas del mundo?",
+    "reponse": "Suecia",
+    "choix": [
+      "Suecia",
+      "Noruega",
+      "Finlandia",
+      "Canadá"
+    ],
+    "notesParChoix": {
+      "Noruega": "Segundo en la clasificación mundial, con unas 239 000 islas.",
+      "Finlandia": "Tercero en la clasificación, con unas 198 000 islas según el recuento finlandés de 2022.",
+      "Canadá": "Se cita a menudo en 4.º lugar, con muchas menos."
+    },
+    "explication": "Este recuento de la oficina sueca de estadística, hecho para el año 2013, cuenta como isla toda tierra rodeada de agua en el mapa a 1/10 000, hasta islotes de 9 m²: una definición muy amplia que explica la enorme cifra. Incluso Estocolmo, la capital, se reparte en catorce islas.\n\nFuente: https://fr.wikipedia.org/wiki/Liste_d'îles_de_Suède",
+    "astuce": null
+  },
+  {
+    "id": "614045e6-2927-4aca-a111-a8f0c4eb5320",
+    "statut": "traduite",
+    "enonce": "Con 507 451 km², ¿qué isla canadiense es la mayor del país y la quinta más grande del mundo?",
+    "reponse": "Isla de Baffin",
+    "choix": [
+      "Isla de Baffin",
+      "Isla Victoria",
+      "Isla de Ellesmere",
+      "Terranova"
+    ],
+    "notesParChoix": {
+      "Isla Victoria": "Segunda isla más grande de Canadá, unos 217 000 km².",
+      "Isla de Ellesmere": "Gran isla ártica canadiense, unos 196 000 km².",
+      "Terranova": "Mucho más pequeña, unos 108 000 km²."
+    },
+    "explication": "Más extensa que España, la isla de Baffin apenas tiene unos 13 000 habitantes, en su mayoría inuit. Lleva el nombre del explorador William Baffin y ocupa el quinto puesto mundial, justo detrás de Madagascar.\n\nFuente: https://fr.wikipedia.org/wiki/Île_de_Baffin",
+    "astuce": null
+  },
+  {
+    "id": "ef967550-fd24-4a32-8ec4-c1df8f186547",
+    "statut": "traduite",
+    "enonce": "Con 8 502 km², ¿qué lago artificial de Ghana, formado por la presa de Akosombo, es el embalse artificial más grande del mundo por superficie?",
+    "reponse": "Lago Volta",
+    "choix": [
+      "Lago Volta",
+      "Lago Kariba",
+      "Lago Nasser",
+      "Lago Powell"
+    ],
+    "notesParChoix": {
+      "Lago Kariba": "El mayor embalse artificial del mundo por volumen, pero menor en superficie.",
+      "Lago Nasser": "Embalse de la presa alta de Asuán, en el Nilo, unos 5 250 km².",
+      "Lago Powell": "Embalse estadounidense en el Colorado, mucho más pequeño."
+    },
+    "explication": "El lago Volta cubre cerca del 3,6 % de la superficie de Ghana; su llenado, tras la construcción de la presa en 1965, desplazó a unas 78 000 personas.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Volta",
+    "astuce": "El lago Volta casi iguala a Córcega en superficie; el Kariba le gana en volumen."
+  },
+  {
+    "id": "d8e33ede-1503-49bb-9d58-527eb0889226",
+    "statut": "traduite",
+    "enonce": "Con unos 1 284 000 km², ¿cuál es el mayor país sin salida al mar de África?",
+    "reponse": "Chad",
+    "choix": [
+      "Chad",
+      "Níger",
+      "Malí",
+      "Etiopía"
+    ],
+    "notesParChoix": {
+      "Níger": "Segundo país sin mar más grande de África, unos 1 267 000 km².",
+      "Malí": "Tercero de la lista, unos 1 240 000 km².",
+      "Etiopía": "Sin salida al mar, pero bastante más pequeño, unos 1 104 000 km²."
+    },
+    "explication": "Chad supera por poco a Níger en esta clasificación de países africanos sin litoral, ambos muy extensos pero en gran parte desérticos.\n\nFuente: https://fr.wikipedia.org/wiki/Tchad",
+    "astuce": "De este a oeste, Chad, Níger, Malí: tres países sin mar, de mayor a menor."
+  },
+  {
+    "id": "d1747e2e-840c-4aa1-9dac-021605fa6f4c",
+    "statut": "traduite",
+    "enonce": "Con unos 10 000 km² a más de 3 600 metros de altitud, ¿qué desierto de sal es el más grande del mundo?",
+    "reponse": "Salar de Uyuni",
+    "choix": [
+      "Salar de Uyuni",
+      "Salar de Atacama",
+      "Salar de Coipasa",
+      "Bonneville Salt Flats"
+    ],
+    "notesParChoix": {
+      "Salar de Atacama": "El mayor salar de Chile, pero mucho más pequeño (unos 3 000 km²).",
+      "Salar de Coipasa": "Salar boliviano vecino de Uyuni, bastante más modesto (~2 200 km²).",
+      "Bonneville Salt Flats": "Famoso desierto de sal estadounidense (Utah), pero de apenas un centenar de km²."
+    },
+    "explication": "Situado en el Altiplano boliviano, el salar de Uyuni alberga además importantes reservas de litio, un reto económico crucial para el país.\n\nFuente: https://fr.wikipedia.org/wiki/Salar_de_Uyuni",
+    "astuce": "Grande como el Líbano y tan llano que sirve para calibrar satélites: el salar de Uyuni."
+  },
+  {
+    "id": "79df47bd-f6dc-433e-961a-6091f27d56db",
+    "statut": "traduite",
+    "enonce": "Con entre 2,6 y 3 millones de km², ¿qué inmensa llanura, una de las mayores extensiones planas continuas del mundo, va de los Urales al río Yeniséi?",
+    "reponse": "Llanura de Siberia Occidental",
+    "choix": [
+      "Llanura de Siberia Occidental",
+      "Grandes Llanuras de Norteamérica",
+      "Llanura del Ganges",
+      "Pampa argentina"
+    ],
+    "notesParChoix": {
+      "Grandes Llanuras de Norteamérica": "Vasta región de praderas de Estados Unidos y Canadá, al este de las Rocosas; su superficie varía según las definiciones.",
+      "Llanura del Ganges": "Amplia llanura aluvial del sur de Asia, pero mucho menor.",
+      "Pampa argentina": "Gran llanura de Sudamérica, de 750 000 km² a más de 1,2 millones según las definiciones."
+    },
+    "explication": "Más de la mitad de esta llanura está a menos de 100 metros de altitud; mal drenada, alberga inmensas turberas, como los pantanos de Vasiugán (51 600 km²), y los mayores yacimientos de petróleo y gas de Rusia.\n\nFuente: https://fr.wikipedia.org/wiki/Plaine_de_Sibérie_occidentale",
+    "astuce": null
+  },
+  {
+    "id": "914159cd-44bb-43e5-a1dc-09305c4c71bf",
+    "statut": "traduite",
+    "enonce": "Con unos 603 500 km², ¿cuál es el país más grande situado enteramente en Europa, excluida Rusia por ser transcontinental?",
+    "reponse": "Ucrania",
+    "choix": [
+      "Ucrania",
+      "Francia",
+      "España",
+      "Suecia"
+    ],
+    "notesParChoix": {
+      "Francia": "Con sus territorios de ultramar, Francia no es totalmente europea; su parte metropolitana, de unos 550 000 km², es menor que Ucrania.",
+      "España": "Unos 505 990 km², y tampoco del todo europea: las Canarias, frente a África, y Ceuta y Melilla, en el norte de África.",
+      "Suecia": "Unos 450 300 km², bastante más pequeña."
+    },
+    "explication": "Esta cifra incluye Crimea, cuyo estatus sigue disputado en el ámbito internacional desde que Rusia la anexionó en 2014.\n\nFuente: https://fr.wikipedia.org/wiki/Ukraine",
+    "astuce": null
+  },
+  {
+    "id": "6ce3f17d-0f92-4d78-a95f-58b81ed8ffee",
+    "statut": "traduite",
+    "enonce": "Con más de 1 100 km², ¿qué lago de caldera es el lago volcánico más grande del mundo?",
+    "reponse": "Lago Toba",
+    "choix": [
+      "Lago Toba",
+      "Lago Taupo",
+      "Lago Nyos",
+      "Lago del Cráter (Crater Lake)"
+    ],
+    "notesParChoix": {
+      "Lago Taupo": "Gran lago de caldera de Nueva Zelanda, pero mucho más pequeño (~616 km²).",
+      "Lago Nyos": "Pequeño lago de cráter de Camerún, conocido por una erupción límnica mortal en 1986, de solo 1,58 km².",
+      "Lago del Cráter (Crater Lake)": "Emblemático lago de caldera de Estados Unidos, pero mucho más pequeño (~53 km²)."
+    },
+    "explication": "Al norte de Sumatra, en Indonesia, este lago ocupa la caldera que dejó una erupción gigantesca hace unos 74 000 años, una de las más potentes que ha conocido la Tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Toba",
+    "astuce": null
+  },
+  {
+    "id": "c4e3e3f9-cd9b-4509-82d4-20bd3e4f53a4",
+    "statut": "traduite",
+    "enonce": "Con más de 1,7 millones de km², más del triple de la superficie de la Francia metropolitana, ¿cuál es el estado más extenso de Estados Unidos?",
+    "reponse": "Alaska",
+    "choix": [
+      "Alaska",
+      "Texas",
+      "California",
+      "Montana"
+    ],
+    "notesParChoix": {
+      "Texas": "Segundo estado estadounidense por superficie, unos 695 000 km².",
+      "California": "Tercer estado más grande, unos 424 000 km².",
+      "Montana": "Cuarto estado más grande, unos 380 000 km²."
+    },
+    "explication": "Más extensa que Texas, California y Montana juntos, Alaska solo tenía unos 733 000 habitantes en 2023.\n\nFuente: https://fr.wikipedia.org/wiki/Alaska",
+    "astuce": "Comprada a los rusos en 1867 por 7,2 millones de dólares: cuatro dólares el kilómetro cuadrado."
+  },
+  {
+    "id": "39b0b90e-0c5e-4a9a-a21c-f37ae2317b7e",
+    "statut": "traduite",
+    "enonce": "Con más de 150 millones de habitantes, ¿qué isla indonesia es la más poblada del mundo?",
+    "reponse": "Java",
+    "choix": [
+      "Java",
+      "Sumatra",
+      "Borneo",
+      "Sulawesi"
+    ],
+    "notesParChoix": {
+      "Sumatra": "Segunda isla más poblada de Indonesia, pero muy por detrás de Java.",
+      "Borneo": "La isla más grande de Asia por superficie, pero poco poblada.",
+      "Sulawesi": "Isla indonesia de unos 21 millones de habitantes (estimación de 2025), muy lejos de Java."
+    },
+    "explication": "Java concentra por sí sola más de la mitad de la población de Indonesia (56 % en el censo de 2020) en solo el 7 % del territorio.\n\nFuente: https://fr.wikipedia.org/wiki/Java_(%C3%AEle)",
+    "astuce": null
+  },
+  {
+    "id": "e91dfa34-a1df-44ad-bc92-c023067a8e56",
+    "statut": "traduite",
+    "enonce": "Con más de 2 millones de km², ¿cuál es el país más grande de Oriente Medio por superficie?",
+    "reponse": "Arabia Saudita",
+    "choix": [
+      "Arabia Saudita",
+      "Irán",
+      "Irak",
+      "Yemen"
+    ],
+    "notesParChoix": {
+      "Irán": "Segundo país de la región por superficie, unos 1 648 000 km².",
+      "Irak": "Bastante más pequeño, unos 435 000 km².",
+      "Yemen": "Entre 455 000 y 528 000 km² según las estimaciones, mucho menos extenso."
+    },
+    "explication": "Buena parte de sus fronteras con los Emiratos Árabes Unidos y Omán, en pleno desierto, no está claramente trazada, de ahí las distintas estimaciones de su superficie.\n\nFuente: https://fr.wikipedia.org/wiki/Arabie_saoudite",
+    "astuce": "Arabia Saudita es cuatro veces Francia, y no tiene ni un río permanente."
+  },
+  {
+    "id": "95c870c9-0259-46e6-84ff-532e805692fb",
+    "statut": "traduite",
+    "enonce": "Con casi 8 000 km², ¿qué casquete glaciar es el más extenso de Noruega?",
+    "reponse": "Austfonna",
+    "choix": [
+      "Austfonna",
+      "Vestfonna",
+      "Jostedalsbreen",
+      "Folgefonna"
+    ],
+    "notesParChoix": {
+      "Vestfonna": "Su vecino del oeste, en la misma isla de Nordaustlandet: unos 2 500 km², el tercer casquete de Svalbard.",
+      "Jostedalsbreen": "El mayor glaciar de la Noruega continental, e incluso de la Europa continental, pero de menos de 500 km².",
+      "Folgefonna": "Tres casquetes del suroeste de la Noruega continental; el mayor no pasa de 170 km²."
+    },
+    "explication": "Cubre el este de la isla Nordaustlandet, en Svalbard, donde están los glaciares más grandes del país. A veces se dice que es el mayor de Europa, pero el de la isla Sévernyi, en Nueva Zembla (Rusia), es más del doble de extenso, y el Vatnajökull islandés le disputa el segundo puesto.\n\nFuente: https://snl.no/Norges_st%C3%B8rste_breer",
+    "astuce": "AUSTfonna, al ESTE de la isla, es más del triple que Vestfonna, su vecino del OESTE."
+  },
+  {
+    "id": "6d7c69c8-6c09-4574-8655-8ad51c04507f",
+    "statut": "traduite",
+    "enonce": "Con un tablero a 625 metros sobre el río Beipan, ¿qué puente chino, inaugurado en 2025, es el más alto del mundo?",
+    "reponse": "Puente del cañón de Huajiang",
+    "choix": [
+      "Puente del cañón de Huajiang",
+      "Puente Duge",
+      "Puente del Siduhe",
+      "Puente de Puli"
+    ],
+    "notesParChoix": {
+      "Puente Duge": "Puente atirantado entre Yunnan y Guizhou, el más alto del mundo de 2016 a 2025 con 565 m bajo su tablero, hasta ser superado.",
+      "Puente del Siduhe": "Puente colgante de Hubei, abierto en 2009: tuvo el récord de 2009 a 2016, a 496 m sobre el valle.",
+      "Puente de Puli": "Puente colgante de Yunnan, abierto en 2015, a 485 m de altura: de los más altos del mundo, sin haber sido nunca el primero."
+    },
+    "explication": "Inaugurado el 28 de septiembre de 2025 en la provincia de Guizhou, arrebató el récord al puente Duge, que lo tenía desde 2016 con 565 m bajo su tablero.\n\nFuente: https://fr.wikipedia.org/wiki/Pont_du_canyon_de_Huajiang",
+    "astuce": "HUAjiang, «río florido»: bajo su tablero, el vacío de casi dos torres Eiffel."
+  },
+  {
+    "id": "eb74086f-1276-4056-9486-118d8068a70a",
+    "statut": "traduite",
+    "enonce": "Con una densidad de unos 18 700 habitantes por km² en apenas 2,08 km², ¿qué microestado es el país más densamente poblado del mundo?",
+    "reponse": "Mónaco",
+    "choix": [
+      "Mónaco",
+      "Singapur",
+      "Malta",
+      "Baréin"
+    ],
+    "notesParChoix": {
+      "Singapur": "Ciudad-Estado muy densa (~8 000 hab./km²), pero muy por detrás de Mónaco.",
+      "Malta": "País europeo densamente poblado (~1 800 hab./km²), sin comparación posible.",
+      "Baréin": "Archipiélago del Golfo densamente poblado (~2 000 hab./km²)."
+    },
+    "explication": "El principado de Mónaco tiene unos 38 900 habitantes en un territorio minúsculo, en parte ganado al mar con ampliaciones sucesivas como el barrio de Fontvieille.\n\nFuente: https://fr.wikipedia.org/wiki/Monaco",
+    "astuce": "Los 2 km² de Mónaco caben en Central Park, de 3,4: en ningún sitio se vive tan apretado."
+  },
+  {
+    "id": "679b0287-62d5-43ee-b1cc-9cf3697bf446",
+    "statut": "traduite",
+    "enonce": "Construida en las laderas del volcán Pichincha, a unos 2 850 metros de altitud, ¿qué capital sudamericana es una de las más altas del mundo?",
+    "reponse": "Quito",
+    "choix": [
+      "Quito",
+      "La Paz",
+      "Bogotá",
+      "Sucre"
+    ],
+    "notesParChoix": {
+      "La Paz": "Sede del gobierno boliviano, a más de 3 600 m, aún más alta que Quito.",
+      "Bogotá": "Capital de Colombia, a unos 2 640 m de altitud.",
+      "Sucre": "Capital constitucional de Bolivia, a unos 2 800 m de altitud, algo más baja que Quito."
+    },
+    "explication": "Si se toma Sucre, y no La Paz, como capital de Bolivia, Quito es la capital más alta del mundo. Su volcán sigue activo: en 1999, una erupción cubrió la ciudad de ceniza.\n\nFuente: https://en.wikipedia.org/wiki/Quito",
+    "astuce": null
+  },
+  {
+    "id": "d7873572-491e-4d35-aa35-102c4da423d6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la zona volcánica y sísmica en forma de herradura que bordea casi todo el contorno del océano Pacífico?",
+    "reponse": "El Cinturón de Fuego del Pacífico",
+    "choix": [
+      "El Cinturón de Fuego del Pacífico",
+      "La falla de San Andrés",
+      "La dorsal mesoatlántica",
+      "El triángulo de las Bermudas"
+    ],
+    "notesParChoix": null,
+    "explication": "Cerca del 90 % de los terremotos del mundo y las tres cuartas partes de los volcanes del planeta se concentran a lo largo de esta zona, de unos 40 000 km.\n\nFuente: https://fr.wikipedia.org/wiki/Ceinture_de_feu_du_Pacifique",
+    "astuce": null
+  },
+  {
+    "id": "450154f4-c638-4422-a641-0c7e086a0289",
+    "statut": "traduite",
+    "enonce": "Con 2 764 metros, ¿cuál es el puerto de montaña por carretera (en sentido estricto) más alto de todos los Alpes?",
+    "reponse": "Puerto del Iseran",
+    "choix": [
+      "Puerto del Iseran",
+      "Puerto del Galibier",
+      "Paso del Stelvio",
+      "Paso del Gran San Bernardo"
+    ],
+    "notesParChoix": {
+      "Puerto del Galibier": "Famoso puerto alpino francés, pero de 2 642 m.",
+      "Paso del Stelvio": "Famoso paso italiano, unos 2 758 m, algo más bajo.",
+      "Paso del Gran San Bernardo": "Paso histórico entre Suiza e Italia, de solo 2 469 m."
+    },
+    "explication": "Otras carreteras alpinas suben más, como el bucle de la cima de la Bonette (2 802 m) o la carretera del glaciar de Ötztal en Austria, pero su punto más alto no es un puerto.\n\nFuente: https://fr.wikipedia.org/wiki/Col_de_l'Iseran",
+    "astuce": "La carretera sale de Val-d'ISÈRE: ISERan. El Stelvio (2 757 m) pierde el título por siete metros."
+  },
+  {
+    "id": "c0b11cca-039f-4d0c-8260-3293eaf5275f",
+    "statut": "traduite",
+    "enonce": "Con 6 879 metros, ¿qué volcán es el volcán activo más alto del mundo?",
+    "reponse": "Ojos del Salado",
+    "choix": [
+      "Ojos del Salado",
+      "Cotopaxi",
+      "Etna",
+      "Kilimanjaro"
+    ],
+    "notesParChoix": {
+      "Cotopaxi": "Volcán activo ecuatoriano entre los más altos del mundo, pero solo 5 897 m.",
+      "Etna": "El volcán activo más alto de Europa, pero solo unos 3 400 m, una altura que varía con las erupciones.",
+      "Kilimanjaro": "Volcán considerado inactivo, y mucho más bajo: 5 892 m."
+    },
+    "explication": "En la frontera entre Chile y Argentina, es el punto más alto de Chile; su actividad se limita hoy sobre todo a fumarolas.\n\nFuente: https://fr.wikipedia.org/wiki/Ojos_del_Salado",
+    "astuce": "Un Porsche 911 subió a 6 734 m por sus laderas en 2023, récord para un coche: Ojos del Salado."
+  }
+]

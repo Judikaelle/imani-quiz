@@ -1,0 +1,785 @@
+[
+  {
+    "id": "bf6d6bc8-792b-481b-aba5-54d15abd3ffb",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador romano venció a su rival Majencio en la batalla del puente Milvio, a las puertas de Roma, en 312?",
+    "reponse": "Constantino I",
+    "choix": [
+      "Constantino I",
+      "Licinio",
+      "Galerio",
+      "Diocleciano"
+    ],
+    "notesParChoix": {
+      "Licinio": "Emperador de la parte oriental, cuñado y luego rival de Constantino, que lo vence en 324.",
+      "Galerio": "Tetrarca muerto en mayo de 311, más de un año antes de la batalla.",
+      "Diocleciano": "Retirado desde su abdicación en 305 en su palacio de la costa dálmata, la actual Split."
+    },
+    "explication": "Al hundirse el puente de barcas por el que se retiraba, Majencio se ahogó en el Tíber con cientos de sus hombres; acogido en triunfo en Roma, Constantino fue proclamado por el Senado único Augusto de Occidente.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_du_pont_Milvius",
+    "astuce": "Antes del puente Milvio, Constantino ve una cruz: «Con este signo vencerás»."
+  },
+  {
+    "id": "1e95ff20-567b-486a-be8c-6962dd94fffb",
+    "statut": "traduite",
+    "enonce": "¿Qué emperador etíope infligió en Adua, en 1896, una sonada derrota al ejército italiano, preservando la independencia de su país frente a la colonización europea?",
+    "reponse": "Menelik II",
+    "choix": [
+      "Menelik II",
+      "Haile Selassie",
+      "Teodoro II",
+      "Iyasu V"
+    ],
+    "notesParChoix": {
+      "Haile Selassie": "Emperador de Etiopía en el siglo XX, que tuvo que afrontar, en cambio, la invasión italiana de 1935-1936.",
+      "Teodoro II": "Emperador etíope de mediados del siglo XIX, muerto en 1868, antes de Adua.",
+      "Iyasu V": "Efímero emperador etíope depuesto en 1916, dos décadas después de Adua."
+    },
+    "explication": "El 1 de marzo de 1896, en Adua, las tropas del emperador Menelik II aplastaron al ejército colonial italiano del general Baratieri; la victoria, rara para un Estado africano frente a una potencia europea, preservó la independencia de Etiopía.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_d'Adoua",
+    "astuce": "Haile Selassie pierde ante Mussolini en 1936; Menelik II había vencido a Italia en 1896."
+  },
+  {
+    "id": "0d69686c-3c4a-4fe1-9df4-e232ef781d9e",
+    "statut": "traduite",
+    "enonce": "¿Qué imperio cayó en 476 después de Cristo?",
+    "reponse": "El Imperio romano de Occidente",
+    "choix": [
+      "El Imperio romano de Occidente",
+      "El Imperio romano de Oriente",
+      "El Imperio huno",
+      "El Imperio carolingio"
+    ],
+    "notesParChoix": null,
+    "explication": "La deposición del último emperador, Rómulo Augústulo, por el jefe germánico Odoacro marca convencionalmente el fin de la Antigüedad y el comienzo de la Edad Media en Europa occidental. El Imperio romano de Oriente, en cambio, aguantó casi mil años más, hasta 1453.\n\nFuente: https://fr.wikipedia.org/wiki/Chute_de_l%27Empire_romain_d%27Occident",
+    "astuce": "Roma nace con Rómulo y acaba con un Rómulo: Augústulo, depuesto en 476."
+  },
+  {
+    "id": "f7e14b87-59df-442f-8724-551c5dda69bd",
+    "statut": "traduite",
+    "enonce": "¿Qué imperio precolombino, centrado en su capital Tenochtitlan, fue conquistado por Hernán Cortés en 1521?",
+    "reponse": "El Imperio azteca",
+    "choix": [
+      "El Imperio azteca",
+      "El Imperio inca",
+      "El Imperio maya",
+      "El Imperio tolteca"
+    ],
+    "notesParChoix": null,
+    "explication": "La caída de Tenochtitlan (hoy Ciudad de México) se vio facilitada por las epidemias de viruela que trajeron los europeos y por alianzas con pueblos sometidos a los aztecas.\n\nFuente: https://fr.wikipedia.org/wiki/Empire_aztèque",
+    "astuce": "Los aztecas se llamaban también MEXICAS: su Tenochtitlan es hoy MÉXICo."
+  },
+  {
+    "id": "cf15d543-ecf9-414d-a641-5809db0660bd",
+    "statut": "traduite",
+    "enonce": "¿Qué imperio, fundado por Gengis Kan en el siglo XIII, llegó a ser el imperio terrestre contiguo más extenso de toda la historia?",
+    "reponse": "El Imperio mongol",
+    "choix": [
+      "El Imperio mongol",
+      "El Imperio persa",
+      "El Imperio otomano",
+      "El Imperio romano"
+    ],
+    "notesParChoix": null,
+    "explication": "En su apogeo se extendía desde Europa del Este hasta el mar de China, cubriendo unos 24 millones de km².\n\nFuente: https://fr.wikipedia.org/wiki/Empire_mongol",
+    "astuce": "Los grandes kanes son mongoles; los sultanes, otomanos; los shas, persas."
+  },
+  {
+    "id": "4f78bfe7-5094-49de-97dd-bdd8bb7f7d8f",
+    "statut": "traduite",
+    "enonce": "¿Qué explorador fue el primer europeo en llegar a la India por mar, rodeando África, en 1498?",
+    "reponse": "Vasco da Gama",
+    "choix": [
+      "Vasco da Gama",
+      "Cristóbal Colón",
+      "Fernando de Magallanes",
+      "Bartolomé Díaz"
+    ],
+    "notesParChoix": {
+      "Cristóbal Colón": "Navegante genovés al servicio de los Reyes Católicos: buscando las Indias por el oeste, llega a América en 1492.",
+      "Fernando de Magallanes": "Navegante portugués pasado al servicio de Castilla: busca las Indias por el oeste y muere en Filipinas en 1521, durante la expedición que da la primera vuelta al mundo.",
+      "Bartolomé Díaz": "Navegante portugués, primer europeo en doblar el cabo de Buena Esperanza, en 1488: su tripulación lo obliga a regresar sin haber llegado a la India."
+    },
+    "explication": "Este viaje del navegante portugués abrió una ruta comercial marítima directa a Asia, sorteando a los intermediarios árabes y venecianos que hasta entonces controlaban el comercio de especias por tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Vasco_de_Gama",
+    "astuce": null
+  },
+  {
+    "id": "62d4025b-fec3-47ee-95a7-5ac4f88dde29",
+    "statut": "traduite",
+    "enonce": "¿Qué ministro de Justicia defendió ante la Asamblea Nacional, en diciembre de 1981, la ley que acabó en 1982 con la mayoría de edad sexual más alta impuesta a las relaciones homosexuales en Francia?",
+    "reponse": "Robert Badinter",
+    "choix": [
+      "Robert Badinter",
+      "Maurice Faure",
+      "Alain Peyrefitte",
+      "Gaston Defferre"
+    ],
+    "notesParChoix": {
+      "Maurice Faure": "Ministro de Justicia solo del 22 de mayo al 22 de junio de 1981, Maurice Faure cede luego el puesto a Badinter.",
+      "Alain Peyrefitte": "Ministro de Justicia de 1977 a mayo de 1981, Alain Peyrefitte dejó el cargo antes de diciembre de 1981.",
+      "Gaston Defferre": "De 1981 a 1984, Gaston Defferre es ministro del Interior e impulsa las leyes de descentralización."
+    },
+    "explication": "Instaurada por el régimen de Vichy en 1942, a los 21 años, esta regla apuntaba a las relaciones con una persona menor del mismo sexo; desde 1974 las prohibía antes de los 18, frente a los 15 para las demás. La ley del 4 de agosto de 1982, cuya ponente fue Gisèle Halimi, la derogó. La homosexualidad como tal ya no se castigaba en Francia desde 1791.\n\nFuente: https://fr.wikipedia.org/wiki/Majorité_sexuelle_en_France ; https://www.publicsenat.fr/actualites/societe/depenalisation-de-lhomosexualite-lautre-combat-de-robert-badinter",
+    "astuce": "Pena de muerte abolida en 1981, esta discriminación en 1982: dos combates de Badinter."
+  },
+  {
+    "id": "8409e7dd-1f07-4c3a-a4fd-86471f1ff01f",
+    "statut": "traduite",
+    "enonce": "¿Qué gladiador de origen tracio lideró una revuelta de esclavos contra Roma de 73 a 71 a. C.?",
+    "reponse": "Espartaco",
+    "choix": [
+      "Espartaco",
+      "Vercingétorix",
+      "Yugurta",
+      "Viriato"
+    ],
+    "notesParChoix": {
+      "Vercingétorix": "Jefe galo que se enfrenta a César en 52 a. C., una generación después.",
+      "Yugurta": "Rey de Numidia en guerra contra Roma a finales del siglo II a. C.",
+      "Viriato": "Jefe lusitano que resiste a Roma en el siglo II a. C., en Iberia."
+    },
+    "explication": "Espartaco escapó de una escuela de gladiadores en Capua en 73 a. C. y levantó un ejército de esclavos que plantó cara a Roma durante dos años, antes de ser derrotado en 71 a. C.\n\nFuente: https://fr.wikipedia.org/wiki/Spartacus",
+    "astuce": "«¡Yo soy Espartaco!»: en la película de Kubrick, cada esclavo lo grita para cubrir a su jefe."
+  },
+  {
+    "id": "4e4285aa-435f-4f59-b090-fa0542e34fdf",
+    "statut": "traduite",
+    "enonce": "¿Qué general cartaginés infligió a los romanos, el 2 de agosto de 216 a. C., una de las peores derrotas de su historia en la batalla de Cannas, gracias a una maniobra envolvente?",
+    "reponse": "Aníbal Barca",
+    "choix": [
+      "Aníbal Barca",
+      "Amílcar Barca",
+      "Asdrúbal Barca",
+      "Escipión el Africano"
+    ],
+    "notesParChoix": {
+      "Amílcar Barca": "Padre de Aníbal, general cartaginés de la primera guerra púnica, muerto antes de Cannas.",
+      "Asdrúbal Barca": "Hermano de Aníbal, combatía entonces en Hispania contra los Escipiones; el Asdrúbal que mandaba la caballería en Cannas es otro oficial.",
+      "Escipión el Africano": "Romano, por tanto del bando vencido: joven tribuno militar, sobrevivió al desastre de Cannas."
+    },
+    "explication": "En Cannas, en Apulia, Aníbal cercó y destruyó un ejército romano mucho más numeroso; Roma perdió allí entre 45 000 y 70 000 hombres, entre ellos el cónsul Paulo Emilio. Este cerco todavía se estudia en las academias militares.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Cannes",
+    "astuce": "ANíbal triunfa en cANnas: las mismas dos letras, AN."
+  },
+  {
+    "id": "71959f4b-18e7-48a0-89b5-eb08b75b5702",
+    "statut": "traduite",
+    "enonce": "¿Qué general cartaginés cruzó los Alpes con elefantes de guerra en 218 a. C. para invadir Italia durante la segunda guerra púnica?",
+    "reponse": "Aníbal Barca",
+    "choix": [
+      "Aníbal Barca",
+      "Amílcar Barca",
+      "Escipión el Africano",
+      "Asdrúbal Barca"
+    ],
+    "notesParChoix": {
+      "Amílcar Barca": "Padre de Aníbal, muerto en combate en 228 a. C., antes incluso de la segunda guerra púnica.",
+      "Escipión el Africano": "General romano, vencedor de Aníbal en Zama en 202 a. C., que puso fin a la segunda guerra púnica.",
+      "Asdrúbal Barca": "Hermano de Aníbal: también cruzó los Alpes, pero en 207 a. C., para reunirse con él, y murió en el Metauro."
+    },
+    "explication": "A pesar de victorias espectaculares como la de Cannas en 216 a. C., Aníbal nunca logró tomar la propia Roma y acabó vencido por Escipión en Zama.\n\nFuente: https://fr.wikipedia.org/wiki/Hannibal_Barca",
+    "astuce": null
+  },
+  {
+    "id": "daa88793-47e5-4d60-a3b3-487f7adaeeac",
+    "statut": "traduite",
+    "enonce": "¿Qué general y estadista se convirtió en el primer emperador de los franceses en 1804?",
+    "reponse": "Napoleón Bonaparte",
+    "choix": [
+      "Napoleón Bonaparte",
+      "Luis XVI",
+      "Robespierre",
+      "Luis Felipe"
+    ],
+    "notesParChoix": null,
+    "explication": "Cónsul vitalicio desde 1802, fue proclamado «Emperador de los franceses» por un senadoconsulto del 18 de mayo de 1804, aplicado de inmediato, sin esperar al plebiscito que ratificó el Imperio hereditario.\n\nFuente: https://fr.wikipedia.org/wiki/Napol%C3%A9on_Ier",
+    "astuce": "Se corona a sí mismo: Napoleón, «Emperador de los franceses» y no de Francia."
+  },
+  {
+    "id": "c86962f7-c191-4325-9e7e-b24a12552f1e",
+    "statut": "traduite",
+    "enonce": "¿Qué general y estadista francés dirigió la Francia Libre desde Londres durante la Segunda Guerra Mundial?",
+    "reponse": "Charles de Gaulle",
+    "choix": [
+      "Charles de Gaulle",
+      "Philippe Pétain",
+      "Georges Clemenceau",
+      "Jean Moulin"
+    ],
+    "notesParChoix": null,
+    "explication": "Su llamamiento del 18 de junio de 1940 en la BBC, poco escuchado en su momento, se convirtió con el tiempo en uno de los discursos fundadores de la Resistencia francesa.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_de_Gaulle",
+    "astuce": null
+  },
+  {
+    "id": "4ea75a77-ea45-4e7d-8946-69a7f450cab0",
+    "statut": "traduite",
+    "enonce": "¿Qué general romano venció a los cartagineses en la batalla de Zama en 202 a. C., poniendo fin a la segunda guerra púnica?",
+    "reponse": "Escipión el Africano",
+    "choix": [
+      "Escipión el Africano",
+      "Fabio Máximo",
+      "Paulo Emilio",
+      "Mario"
+    ],
+    "notesParChoix": {
+      "Fabio Máximo": "Dictador romano apodado el Contemporizador por su guerra de desgaste, antes en el conflicto; muerto en 203 a. C., antes de Zama.",
+      "Paulo Emilio": "Cónsul romano muerto en 216 a. C. en el desastre de Cannas, catorce años antes de Zama.",
+      "Mario": "General romano de una época muy posterior (finales del siglo II a. C.)."
+    },
+    "explication": "En 202 a. C., Publio Cornelio Escipión, llamado el Africano, venció a Aníbal en Zama, en el norte de África, obligando a Cartago a capitular.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Zama",
+    "astuce": "Escipión «el Africano» debe su apodo a su victoria en África: Zama."
+  },
+  {
+    "id": "9dfaf76d-3fdc-4d5e-90c1-0891bf78a398",
+    "statut": "traduite",
+    "enonce": "¿Qué historiador ateniense, él mismo estratego durante la guerra que enfrentó a Atenas con Esparta a partir de 431 a. C., dejó un relato inacabado de ella?",
+    "reponse": "Tucídides",
+    "choix": [
+      "Tucídides",
+      "Heródoto",
+      "Jenofonte",
+      "Polibio"
+    ],
+    "notesParChoix": {
+      "Heródoto": "El «padre de la Historia», nacido en Halicarnaso, narró las guerras médicas, contra los persas.",
+      "Jenofonte": "Ateniense también, escribió la continuación del relato en sus «Helénicas», sin haber sido estratego en la guerra.",
+      "Polibio": "Historiador griego del siglo II a. C., narró la expansión de Roma."
+    },
+    "explication": "Elegido estratego en 424 a. C., Tucídides no pudo impedir que el espartano Brásidas tomara Anfípolis. Su «Historia de la guerra del Peloponeso» se detiene en 411, en mitad de una frase; Jenofonte escribió la continuación en sus «Helénicas».\n\nFuente: https://fr.wikipedia.org/wiki/Thucydide",
+    "astuce": "Heródoto narra las guerras médicas, Polibio el auge de Roma: el Peloponeso es de Tucídides."
+  },
+  {
+    "id": "296d3378-8bf2-4443-8feb-733b2df82404",
+    "statut": "traduite",
+    "enonce": "¿Qué estadista presidió el Congreso de Berlín de 1878, reunido para redibujar las fronteras de los Balcanes tras la guerra ruso-turca?",
+    "reponse": "Otto von Bismarck",
+    "choix": [
+      "Otto von Bismarck",
+      "Klemens von Metternich",
+      "Guillermo II",
+      "Camillo Cavour"
+    ],
+    "notesParChoix": {
+      "Klemens von Metternich": "Ministro austriaco de Asuntos Exteriores, presidió el Congreso de Viena (1814-1815); muerto en 1859, no podía presidir el de Berlín.",
+      "Guillermo II": "Emperador alemán a partir de 1888, es decir, diez años después del Congreso de Berlín.",
+      "Camillo Cavour": "Estadista piamontés, artífice de la unidad italiana, muerto en 1861."
+    },
+    "explication": "Del 13 de junio al 13 de julio de 1878, el canciller alemán Otto von Bismarck presidió en Berlín un congreso que revisó el tratado de San Stefano y repartió de nuevo los Balcanes, limitando las ganancias rusas de la guerra ruso-turca. Alemania se presentó como mediadora entre Rusia y Gran Bretaña.\n\nFuente: https://fr.wikipedia.org/wiki/Congrès_de_Berlin",
+    "astuce": "Viena 1815 en casa de Metternich, Berlín 1878 en la de Bismarck: cada congreso tiene anfitrión."
+  },
+  {
+    "id": "21b9d70e-6295-417d-8feb-7908b4e4d344",
+    "statut": "traduite",
+    "enonce": "¿Qué estadista ateniense del siglo V a. C. dio nombre a la edad de oro de la democracia ateniense?",
+    "reponse": "Pericles",
+    "choix": [
+      "Pericles",
+      "Sócrates",
+      "Solón",
+      "Temístocles"
+    ],
+    "notesParChoix": null,
+    "explication": "Se habla del «siglo de Pericles»: reelegido estratego año tras año, bajo su influencia Atenas financió la construcción del Partenón y desarrolló una democracia directa en la que los ciudadanos votaban ellos mismos las leyes, un sistema que excluía sin embargo a mujeres, esclavos y extranjeros. Temístocles es el vencedor de Salamina.\n\nFuente: https://fr.wikipedia.org/wiki/P%C3%A9ricl%C3%A8s",
+    "astuce": "Pericles, «rodeado de gloria»: peri, alrededor, y kléos, gloria; un siglo con su nombre."
+  },
+  {
+    "id": "c6543aec-b452-4a96-8f43-07e2ba2405c6",
+    "statut": "traduite",
+    "enonce": "¿Qué estadista sudafricano, encarcelado 27 años bajo el apartheid, se convirtió en 1994 en su primer presidente negro elegido democráticamente?",
+    "reponse": "Nelson Mandela",
+    "choix": [
+      "Nelson Mandela",
+      "Desmond Tutu",
+      "Thabo Mbeki",
+      "Frederik de Klerk"
+    ],
+    "notesParChoix": null,
+    "explication": "Premio Nobel de la Paz en 1993 junto al presidente saliente Frederik de Klerk, Mandela abogó por la reconciliación nacional en lugar de la venganza tras décadas de segregación racial institucionalizada.\n\nFuente: https://fr.wikipedia.org/wiki/Nelson_Mandela",
+    "astuce": null
+  },
+  {
+    "id": "ec825bd6-a294-456d-9587-79734de4a6f0",
+    "statut": "traduite",
+    "enonce": "¿Qué ingeniero escocés desarrolló en el siglo XVIII una versión muy mejorada de la máquina de vapor, acelerando la Revolución Industrial?",
+    "reponse": "James Watt",
+    "choix": [
+      "James Watt",
+      "George Stephenson",
+      "Thomas Newcomen",
+      "Richard Arkwright"
+    ],
+    "notesParChoix": null,
+    "explication": "Su idea de un condensador separado, surgida en 1765 y patentada en 1769, evita enfriar el cilindro en cada ciclo: la máquina desperdicia mucho menos vapor y se convierte en un motor fiable y económico.\n\nFuente: https://fr.wikipedia.org/wiki/James_Watt",
+    "astuce": "Newcomen tenía la máquina, Watt la hizo ahorrar, y la potencia se mide en vatios, o WATTs."
+  },
+  {
+    "id": "7a159b6e-7c08-4c51-a7ad-7e769b6f8f22",
+    "statut": "traduite",
+    "enonce": "¿Qué legislador ateniense, elegido arconte en 594 a. C., abolió la esclavitud por deudas y reformó las instituciones de Atenas?",
+    "reponse": "Solón",
+    "choix": [
+      "Solón",
+      "Dracón",
+      "Clístenes",
+      "Pericles"
+    ],
+    "notesParChoix": {
+      "Dracón": "Legislador ateniense anterior (siglo VII a. C.), conocido por un código penal de severidad extrema.",
+      "Clístenes": "Reformador ateniense de finales del siglo VI a. C., considerado el padre de la democracia ateniense.",
+      "Pericles": "Estadista ateniense del siglo V a. C., más de un siglo después de Solón."
+    },
+    "explication": "Elegido arconte en 594-593 a. C., Solón puso fin a la esclavitud por deudas (seisachtheia) y sentó las bases de las reformas que llevarían a la democracia ateniense.\n\nFuente: https://fr.wikipedia.org/wiki/Solon",
+    "astuce": "SOLón lo SOLucionó: con él se acabó en Atenas la servidumbre por deudas."
+  },
+  {
+    "id": "e5ad30b0-49a0-43ee-8945-08c7d6340d94",
+    "statut": "traduite",
+    "enonce": "¿Qué líder de la revuelta campesina inglesa de 1381 fue atacado por el alcalde de Londres durante un encuentro con el joven rey Ricardo II en Smithfield?",
+    "reponse": "Wat Tyler",
+    "choix": [
+      "Wat Tyler",
+      "Guillaume Carle",
+      "Jack Cade",
+      "Robert Kett"
+    ],
+    "notesParChoix": {
+      "Guillaume Carle": "Líder de la Jacquerie francesa de 1358, sin relación con la revuelta inglesa.",
+      "Jack Cade": "Jefe de una revuelta popular inglesa posterior, en 1450, bajo Enrique VI.",
+      "Robert Kett": "Líder de una revuelta campesina inglesa de 1549, en el reinado de Eduardo VI."
+    },
+    "explication": "En junio de 1381, en un encuentro en Smithfield con Ricardo II, Wat Tyler fue herido por el alcalde de Londres, William Walworth, y luego por un escudero real; llevado a un hospital, lo sacaron de allí y lo decapitaron por orden del alcalde; su muerte quebró el impulso de la revuelta.\n\nFuente: https://fr.wikipedia.org/wiki/Wat_Tyler ; https://en.wikipedia.org/wiki/Wat_Tyler ; https://www.londonmuseum.org.uk/collections/london-stories/how-peasants-revolt-rocked-medieval-london/",
+    "astuce": "Jack Cade se subleva en 1450, Robert Kett en 1549; 1381 es Wat Tyler."
+  },
+  {
+    "id": "76c7ac2f-a90a-4c26-8e81-aa6731cfde48",
+    "statut": "traduite",
+    "enonce": "¿Qué movimiento social francés, surgido en la universidad de Nanterre, combinó huelgas obreras masivas y protestas estudiantiles?",
+    "reponse": "Mayo del 68",
+    "choix": [
+      "Mayo del 68",
+      "El Frente Popular",
+      "La Comuna de París",
+      "Los Treinta Gloriosos"
+    ],
+    "notesParChoix": null,
+    "explication": "Este movimiento, una de las mayores huelgas generales de la historia francesa, transformó profundamente las costumbres y las relaciones sociales del país.\n\nFuente: https://fr.wikipedia.org/wiki/Mai_68",
+    "astuce": "«Seamos realistas, pidamos lo imposible»: lema de estudiantes y obreros en el 68."
+  },
+  {
+    "id": "391b8a10-0bf4-43ca-b3bf-6e59c3453b18",
+    "statut": "traduite",
+    "enonce": "¿Qué muro defensivo antiguo, construido por los romanos en el norte de la actual Inglaterra, marcaba la frontera frente a las tribus caledonias?",
+    "reponse": "El muro de Adriano",
+    "choix": [
+      "El muro de Adriano",
+      "El muro de Antonino",
+      "El limes germánico",
+      "La muralla china"
+    ],
+    "notesParChoix": {
+      "El muro de Antonino": "Construido a comienzos de la década de 140 por Antonino Pío, sucesor de Adriano, más al norte, en la actual Escocia, entre el Forth y el Clyde; abandonado después de 160.",
+      "El limes germánico": "Frontera fortificada del Imperio frente a las tribus germánicas, desde la desembocadura del Rin hasta el Danubio: en el continente, no en Britania.",
+      "La muralla china": "Fortificaciones chinas construidas y reconstruidas del siglo III a. C. al XVII contra los pueblos del norte: nada romano."
+    },
+    "explication": "Comenzado hacia 122, bajo el emperador Adriano, y de unos 118 km de largo, materializaba el límite septentrional del Imperio romano en Britania; hoy es patrimonio mundial de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/Mur_d%27Hadrien",
+    "astuce": null
+  },
+  {
+    "id": "ca8b40f1-6488-472f-b3a3-9afaa7a71f81",
+    "statut": "traduite",
+    "enonce": "¿Qué médico alemán fundó en Berlín, en 1919, el Instituto de Sexología, saqueado por los nazis en mayo de 1933 antes de que su biblioteca fuera quemada en la plaza pública?",
+    "reponse": "Magnus Hirschfeld",
+    "choix": [
+      "Magnus Hirschfeld",
+      "Richard von Krafft-Ebing",
+      "Wilhelm Reich",
+      "Sigmund Freud"
+    ],
+    "notesParChoix": {
+      "Richard von Krafft-Ebing": "Richard von Krafft-Ebing, autor de «Psychopathia sexualis» en 1886, murió en 1902, mucho antes de 1919.",
+      "Wilhelm Reich": "Wilhelm Reich, psicoanalista austriaco, es conocido por «La función del orgasmo» y su teoría del orgón, no por este instituto.",
+      "Sigmund Freud": "Sigmund Freud, fundador del psicoanálisis, ejerció toda su carrera en Viena antes de exiliarse en Londres en 1938."
+    },
+    "explication": "Ya en 1897, Magnus Hirschfeld había cofundado el Comité Científico Humanitario, que pedía derogar el párrafo 175, el artículo que castigaba la homosexualidad masculina en Alemania. En el extranjero en mayo de 1933, Magnus Hirschfeld vio la destrucción del Instituto en un noticiario, en un cine de París, y murió exiliado en Niza en 1935.\n\nFuente: https://fr.wikipedia.org/wiki/Institut_de_sexologie ; https://daily.jstor.org/90-years-on-the-destruction-of-the-institute-of-sexual-science",
+    "astuce": "HIRSCHFELD, «campo del ciervo» en alemán: un ciervo que no volvió a Berlín después de 1933."
+  },
+  {
+    "id": "4e44bb79-2d98-4909-8ae1-5be2ad56017b",
+    "statut": "traduite",
+    "enonce": "¿Qué navegante llegó a América en nombre de la Corona de España, al frente de la Santa María, la Pinta y la Niña?",
+    "reponse": "Cristóbal Colón",
+    "choix": [
+      "Cristóbal Colón",
+      "Vasco da Gama",
+      "Fernando de Magallanes",
+      "Américo Vespucio"
+    ],
+    "notesParChoix": {
+      "Vasco da Gama": "Navegante portugués, al servicio del rey de Portugal y no de España; nunca llegó a América.",
+      "Fernando de Magallanes": "Navegante portugués pasado al servicio de España: bordea Sudamérica a partir de 1519, rumbo a las Molucas, y muere en Filipinas en 1521.",
+      "Américo Vespucio": "Navegante florentino cuyo nombre sirvió en 1507 para bautizar «América» al Nuevo Mundo; sus viajes son posteriores a los de Colón."
+    },
+    "explication": "Colón creía haber llegado a las Indias por el oeste, de ahí el nombre de «indios» dado a la población local; nunca se daría cuenta de que había descubierto un continente desconocido para Europa.\n\nFuente: https://fr.wikipedia.org/wiki/Christophe_Colomb",
+    "astuce": null
+  },
+  {
+    "id": "6d28e13e-06fc-4117-b914-19e1830d6fd6",
+    "statut": "traduite",
+    "enonce": "¿Qué navegante es la figura central de «Los Lusiadas», la epopeya que Luís de Camões publica en 1572?",
+    "reponse": "Vasco da Gama",
+    "choix": [
+      "Vasco da Gama",
+      "Cristóbal Colón",
+      "Fernando de Magallanes",
+      "Bartolomé Díaz"
+    ],
+    "notesParChoix": {
+      "Cristóbal Colón": "Navegante genovés al servicio de los Reyes Católicos: llega a América en 1492, mientras que el poema canta los descubrimientos portugueses.",
+      "Fernando de Magallanes": "Navegante portugués pasado al servicio de Castilla, muerto en Filipinas en 1521 durante la expedición de la primera vuelta al mundo.",
+      "Bartolomé Díaz": "Primer europeo en doblar el cabo de Buena Esperanza, en 1488, no llegó a la India, cuya ruta es el tema del poema."
+    },
+    "explication": "Compuesto en su mayor parte en el Asia portuguesa, el poema canta el viaje de 1497-1498 con el que Vasco da Gama abrió la ruta marítima a las Indias rodeando África; su título designa a los propios portugueses, descendientes de los lusitanos.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Lusiades",
+    "astuce": "Díaz se queda en el Cabo, Gama sigue hasta las Indias: la epopeya canta a quien llega."
+  },
+  {
+    "id": "e728fae9-8a5b-4fe2-8f46-0033aee84e4f",
+    "statut": "traduite",
+    "enonce": "¿Qué navegante y cartógrafo florentino dio indirectamente su nombre al continente americano?",
+    "reponse": "Américo Vespucio",
+    "choix": [
+      "Américo Vespucio",
+      "Cristóbal Colón",
+      "Juan Caboto",
+      "Fernando de Magallanes"
+    ],
+    "notesParChoix": null,
+    "explication": "A diferencia de Colón, Vespucio comprendió que se trataba de un continente distinto de Asia; un cartógrafo alemán propuso entonces llamar esas tierras «America» en su honor.\n\nFuente: https://fr.wikipedia.org/wiki/Amerigo_Vespucci",
+    "astuce": "AMÉRIco dio AMÉRIca: su nombre latinizado, en femenino como Europa, Asia o África."
+  },
+  {
+    "id": "d7b45c78-05a8-42d8-b90f-257ca1873a04",
+    "statut": "traduite",
+    "enonce": "¿Qué navegante portugués dirigió la primera expedición que dio la vuelta al mundo por mar, completada en 1522?",
+    "reponse": "Fernando de Magallanes",
+    "choix": [
+      "Fernando de Magallanes",
+      "Vasco da Gama",
+      "Cristóbal Colón",
+      "Jacques Cartier"
+    ],
+    "notesParChoix": null,
+    "explication": "Portugués, Magallanes navegaba entonces para la Corona de España. Murió en Filipinas en 1521, antes de acabar el viaje: de las cinco naves que partieron, solo la Victoria completó la vuelta al mundo, y regresó en 1522 con dieciocho hombres a bordo de los 237 que salieron.\n\nFuente: https://fr.wikipedia.org/wiki/Fernand_de_Magellan",
+    "astuce": "La primera vuelta al mundo pasó por un estrecho con el nombre de su jefe: el de MAGALLANES."
+  },
+  {
+    "id": "3dd4c568-6748-4912-8c8e-541274395037",
+    "statut": "traduite",
+    "enonce": "¿Qué obra de 155 km, levantada por la RDA, rodeaba por completo la parte occidental de una ciudad partida en dos?",
+    "reponse": "El muro de Berlín",
+    "choix": [
+      "El muro de Berlín",
+      "El telón de acero",
+      "La línea Maginot",
+      "El muro de Adriano"
+    ],
+    "notesParChoix": {
+      "El telón de acero": "Imagen que Churchill hizo célebre en 1946 para la división de Europa entre Este y Oeste: una frontera a escala continental, no una obra alrededor de una ciudad.",
+      "La línea Maginot": "Línea de fortificaciones construida por Francia de 1928 a 1940, sobre todo frente a Alemania.",
+      "El muro de Adriano": "Fortificación romana construida a partir de 122 a través del norte de la actual Inglaterra."
+    },
+    "explication": "Erigido desde la noche del 12 al 13 de agosto de 1961 —«muro de protección antifascista» para la RDA, «muro de la vergüenza» para el Oeste—, separó Berlín Occidental de Berlín Oriental durante más de veintiocho años. Su caída el 9 de noviembre de 1989, tras el anuncio prematuro de una nueva normativa de viajes, se convirtió en el símbolo del fin de la Guerra Fría en Europa.\n\nFuente: https://fr.wikipedia.org/wiki/Mur_de_Berlin",
+    "astuce": "Berlín Occidental, isla dentro de la RDA: el Muro lo rodeaba en 155 km, de 1961 a 1989."
+  },
+  {
+    "id": "5e498943-c207-4507-a5c5-7a94a6084d0e",
+    "statut": "traduite",
+    "enonce": "¿Qué obra, levantada en 1961 por la República Democrática Alemana, partió en dos una ciudad durante 28 años?",
+    "reponse": "El muro de Berlín",
+    "choix": [
+      "El muro de Berlín",
+      "El telón de acero",
+      "La línea Maginot",
+      "El muro del Atlántico"
+    ],
+    "notesParChoix": {
+      "El telón de acero": "Imagen popularizada por Churchill en 1946 para la división de toda Europa entre Este y Oeste; el muro de Berlín se convirtió en su símbolo.",
+      "La línea Maginot": "Fortificaciones construidas por Francia en los años treinta a lo largo de su frontera con Alemania.",
+      "El muro del Atlántico": "Fortificaciones costeras levantadas por la Alemania nazi de 1942 a 1944, desde Noruega hasta la frontera española."
+    },
+    "explication": "Presentado oficialmente por la RDA como un «muro de protección antifascista», en realidad buscaba impedir el éxodo masivo de su población hacia el Oeste, más próspero. Levantado en agosto de 1961, cayó el 9 de noviembre de 1989.\n\nFuente: https://fr.wikipedia.org/wiki/Mur_de_Berlin",
+    "astuce": null
+  },
+  {
+    "id": "a7d0086f-8b67-48d0-947d-8fc018c55247",
+    "statut": "traduite",
+    "enonce": "¿Qué papa declaró nula, ya en agosto de 1215, la Carta Magna que los barones rebeldes acababan de imponer al rey de Inglaterra?",
+    "reponse": "Inocencio III",
+    "choix": [
+      "Inocencio III",
+      "Gregorio VII",
+      "Bonifacio VIII",
+      "Urbano II"
+    ],
+    "notesParChoix": {
+      "Gregorio VII": "Papa de 1073 a 1085, artífice de la reforma gregoriana, más de un siglo antes de la Carta Magna.",
+      "Bonifacio VIII": "Papa de 1294 a 1303, autor de la bula «Unam Sanctam» (1302): casi un siglo demasiado tarde.",
+      "Urbano II": "Papa de 1088 a 1099, que lanzó la primera cruzada con el llamamiento de Clermont en 1095."
+    },
+    "explication": "El rey de Inglaterra tenía entonces su reino como feudo de la Santa Sede: su soberano feudal, Inocencio III, condenó con una bula del 24 de agosto de 1215 ese acuerdo «arrancado al rey con violencia y amenazas» y lo liberó de su juramento. La carta sobrevivió, sin embargo: se promulgó de nuevo ya en noviembre de 1216, en nombre del joven Enrique III.\n\nFuente: https://fr.wikipedia.org/wiki/Magna_Carta",
+    "astuce": "INOCENCIO III no vio INOCENCIA en la Carta Magna: la declaró nula."
+  },
+  {
+    "id": "fbcb304e-8302-4cfb-a3d3-924caab71b92",
+    "statut": "traduite",
+    "enonce": "¿Qué papa dejó Roma para asistir a la coronación imperial celebrada el 2 de diciembre de 1804 en Notre-Dame de París?",
+    "reponse": "Pío VII",
+    "choix": [
+      "Pío VII",
+      "Pío VI",
+      "León XII",
+      "Gregorio XVI"
+    ],
+    "notesParChoix": {
+      "Pío VI": "Su predecesor, muerto prisionero en Valence en 1799.",
+      "León XII": "Su sucesor, elegido solo en 1823.",
+      "Gregorio XVI": "Papa de 1831 a 1846, muy posterior a la coronación."
+    },
+    "explication": "Aceptó ir, contra el parecer de su curia, para intentar que se derogaran los artículos orgánicos, promulgados por Francia sin su acuerdo en 1802; regresó a Roma en mayo de 1805 sin haberlo conseguido.\n\nFuente: https://fr.wikipedia.org/wiki/Pie_VII",
+    "astuce": "Pío VI muere cautivo en Valence en 1799: es su sucesor, Pío VII, quien va a la coronación."
+  },
+  {
+    "id": "dfb9e3cd-bf54-4975-89f0-1465be5ad6ea",
+    "statut": "traduite",
+    "enonce": "¿Qué país fue el primero del mundo en abrir el matrimonio civil a las parejas del mismo sexo, en 2001?",
+    "reponse": "Los Países Bajos",
+    "choix": [
+      "Los Países Bajos",
+      "Bélgica",
+      "Dinamarca",
+      "Canadá"
+    ],
+    "notesParChoix": {
+      "Bélgica": "Bélgica le sigue dos años después: su ley entra en vigor el 1 de junio de 2003.",
+      "Dinamarca": "Dinamarca crea en 1989 la primera unión registrada, pero no abre el matrimonio hasta 2012.",
+      "Canadá": "Canadá abre el matrimonio en todo el país en julio de 2005, tras varias provincias desde 2003."
+    },
+    "explication": "La ley entró en vigor el 1 de abril de 2001, y Job Cohen, entonces alcalde de Ámsterdam, casó a cuatro parejas justo después de medianoche. Bélgica siguió en 2003 y Canadá en 2005. Dinamarca había sido la primera, ya en 1989, en crear una unión registrada para estas parejas.\n\nFuente: https://fr.wikipedia.org/wiki/Mariage_entre_personnes_de_même_sexe_aux_Pays-Bas ; https://www.wsls.com/news/world/2026/04/01/amsterdam-celebrates-25-years-since-the-worlds-first-same-sex-weddings/",
+    "astuce": "En vigor el 1 de abril de 2001: aquella primera boda no fue ninguna broma de abril."
+  },
+  {
+    "id": "0d14d6c2-4676-41bf-8f67-3753989cb02c",
+    "statut": "traduite",
+    "enonce": "¿Qué país autónomo fue el primero del mundo en conceder el derecho al voto a todas las mujeres en elecciones nacionales, en 1893?",
+    "reponse": "Nueva Zelanda",
+    "choix": [
+      "Nueva Zelanda",
+      "Finlandia",
+      "Noruega",
+      "Australia"
+    ],
+    "notesParChoix": null,
+    "explication": "Habría que esperar varias décadas para que la mayoría de las grandes democracias occidentales siguieran este ejemplo; Francia no concedió este derecho hasta 1944.\n\nFuente: https://fr.wikipedia.org/wiki/Droit_de_vote_des_femmes_en_Nouvelle-Z%C3%A9lande",
+    "astuce": null
+  },
+  {
+    "id": "cdb57fe6-26f3-4b4e-863a-4abfaad027e3",
+    "statut": "traduite",
+    "enonce": "¿Qué faraón egipcio firmó con los hititas, hacia 1259 a. C., uno de los tratados de paz más antiguos que se conocen?",
+    "reponse": "Ramsés II",
+    "choix": [
+      "Ramsés II",
+      "Tutankamón",
+      "Akenatón",
+      "Tutmosis III"
+    ],
+    "notesParChoix": null,
+    "explication": "Firmado con el rey hitita Hattusili III unos quince años después de la batalla de Qadesh, este tratado nos ha llegado en versión egipcia e hitita; una copia se expone en la sede de las Naciones Unidas en Nueva York.\n\nFuente: https://fr.wikipedia.org/wiki/Traité_de_paix_égypto-hittite",
+    "astuce": "Tutankamón muere hacia los 19 años, Ramsés II reina 66: tiempo para la guerra y para la paz."
+  },
+  {
+    "id": "78a7b1c1-cee0-46cd-9f90-e7ee30c1a4c8",
+    "statut": "traduite",
+    "enonce": "¿Qué faraón egipcio, cuya tumba casi intacta descubrió Howard Carter en 1922, se hizo célebre pese a un reinado breve?",
+    "reponse": "Tutankamón",
+    "choix": [
+      "Tutankamón",
+      "Ramsés II",
+      "Akenatón",
+      "Keops"
+    ],
+    "notesParChoix": {
+      "Ramsés II": "Su reinado de sesenta y seis años, de duración excepcional, es todo lo contrario de un reinado breve.",
+      "Akenatón": "El faraón del culto a Atón, cuya reforma abandonó Tutankamón para restablecer el de Amón.",
+      "Keops": "Rey de la IV dinastía, más de mil años antes, a quien se atribuye la gran pirámide de Guiza."
+    },
+    "explication": "Muerto hacia los 18-19 años, este faraón poco valorado en su época debe su fama moderna a su tumba: visitada dos veces por saqueadores poco después del entierro y luego olvidada, entregó en 1922 un tesoro casi intacto.\n\nFuente: https://fr.wikipedia.org/wiki/Toutankhamon",
+    "astuce": "En la tumba de Tutankamón estaba casi TODO: reinó poco, pero quedó casi intacta."
+  },
+  {
+    "id": "cf88cd3a-4a9f-4d22-a6fe-b66e169a1a05",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo chino, nacido según la tradición en 551 a. C., fundó un pensamiento ético y político centrado en los ritos que marcaría largamente a China y Asia Oriental?",
+    "reponse": "Confucio",
+    "choix": [
+      "Confucio",
+      "Lao Tse",
+      "Mencio",
+      "Sun Tzu"
+    ],
+    "notesParChoix": {
+      "Lao Tse": "Supuesto contemporáneo de Confucio, mayor según la tradición, pero origen de una corriente de pensamiento distinta.",
+      "Mencio": "Filósofo confuciano nacido cerca de un siglo después de la muerte de Confucio.",
+      "Sun Tzu": "General de más o menos la misma época: su pensamiento trata de estrategia militar, no de moral."
+    },
+    "explication": "Muerto en 479 a. C., conocemos a Confucio sobre todo por las Analectas, recopilación de sus palabras reunida por discípulos de segunda generación.\n\nFuente: https://fr.wikipedia.org/wiki/Confucius",
+    "astuce": "Los ritos y el orden: Confucio. El no actuar: Lao Tse. La guerra: Sun Tzu."
+  },
+  {
+    "id": "21e0cc12-6e3a-4065-ad68-19fdf3e67fd1",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo francés de la Ilustración teorizó la separación de poderes (ejecutivo, legislativo, judicial) en Del espíritu de las leyes (1748)?",
+    "reponse": "Montesquieu",
+    "choix": [
+      "Montesquieu",
+      "Voltaire",
+      "Rousseau",
+      "Diderot"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta teoría, resumida en su fórmula «el poder frena al poder», influyó profundamente en la Constitución de Estados Unidos y en las de muchas democracias modernas. Rousseau, por su parte, firmaría «El contrato social» en 1762.\n\nFuente: https://fr.wikipedia.org/wiki/Montesquieu",
+    "astuce": null
+  },
+  {
+    "id": "ecfb353a-1ead-449f-a089-765fb4b5cb07",
+    "statut": "traduite",
+    "enonce": "¿Qué programa de reformas lanza Franklin D. Roosevelt a partir de 1933 para sacar a Estados Unidos de la crisis económica?",
+    "reponse": "El New Deal",
+    "choix": [
+      "El New Deal",
+      "El Square Deal",
+      "El Fair Deal",
+      "La Great Society"
+    ],
+    "notesParChoix": {
+      "El Square Deal": "Programa de Theodore Roosevelt, no de Franklin.",
+      "El Fair Deal": "Programa de Harry Truman, presentado en 1949.",
+      "La Great Society": "Programa de Lyndon B. Johnson, en los años sesenta."
+    },
+    "explication": "Prometido ya en la campaña de 1932 como «un nuevo trato para el pueblo estadounidense», se abrió en 1933 con los «Cien Días», una ráfaga de leyes sobre la banca, la agricultura y la industria.\n\nFuente: https://fr.wikipedia.org/wiki/New_Deal",
+    "astuce": "Square Deal para Theodore Roosevelt, New Deal para Franklin, Fair Deal para Truman."
+  },
+  {
+    "id": "a30dd37b-ab8f-453d-a6a8-943cac59b59a",
+    "statut": "traduite",
+    "enonce": "¿Qué presidente de Estados Unidos compra Luisiana a Francia en 1803?",
+    "reponse": "Thomas Jefferson",
+    "choix": [
+      "Thomas Jefferson",
+      "James Monroe",
+      "James Madison",
+      "John Adams"
+    ],
+    "notesParChoix": {
+      "James Monroe": "Enviado a París por Jefferson, firma el tratado con Robert Livingston en 1803; no es presidente hasta 1817.",
+      "James Madison": "Secretario de Estado de Jefferson en 1803; no le sucede en la presidencia hasta 1809.",
+      "John Adams": "Presidente de 1797 a 1801: es su sucesor, Jefferson, quien compra Luisiana."
+    },
+    "explication": "Jefferson solo quería comprar al principio Nueva Orleans; Bonaparte, que renunciaba a su imperio americano, ofreció toda Luisiana a sus enviados Monroe y Livingston por 15 millones de dólares, y el país duplicó su superficie.\n\nFuente: https://fr.wikipedia.org/wiki/Vente_de_la_Louisiane",
+    "astuce": "JEFFERSON está esculpido en el monte Rushmore, en tierras de la Luisiana que él mismo compró."
+  },
+  {
+    "id": "ca37fa5b-5cba-4f61-ba7b-08a48b180dce",
+    "statut": "traduite",
+    "enonce": "¿Qué rey anglosajón venció a los vikingos daneses y unificó gran parte de Inglaterra en el siglo IX, tras esconderse en los pantanos de Somerset después de una derrota?",
+    "reponse": "Alfredo el Grande",
+    "choix": [
+      "Alfredo el Grande",
+      "Guillermo el Conquistador",
+      "Eduardo el Confesor",
+      "Harold II"
+    ],
+    "notesParChoix": null,
+    "explication": "Sorprendido por los daneses en Chippenham en enero de 878, Alfredo se replegó a Athelney, en los pantanos de Somerset, y ese mismo año venció al jefe vikingo Guthrum en Edington; después impulsó la educación y la traducción de textos latinos al inglés antiguo.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_le_Grand",
+    "astuce": "Alfredo se esconde en los pantanos y luego vuelve a lo GRANDE."
+  },
+  {
+    "id": "df7da6d6-8df9-4c18-892c-c139a56f962c",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Inglaterra rompió con la Iglesia católica en 1534 para fundar la Iglesia anglicana, al no lograr que el papa anulara su matrimonio?",
+    "reponse": "Enrique VIII",
+    "choix": [
+      "Enrique VIII",
+      "Eduardo VI",
+      "Jacobo I",
+      "Carlos I"
+    ],
+    "notesParChoix": null,
+    "explication": "Este rey, conocido por haber tenido seis esposas sucesivas, puso así al monarca inglés a la cabeza de la Iglesia nacional en lugar del papa.\n\nFuente: https://fr.wikipedia.org/wiki/Henri_VIII",
+    "astuce": "Nombrado «Defensor de la fe» por el papa en 1521, Enrique VIII rompe con Roma trece años después."
+  },
+  {
+    "id": "03215096-c93e-4f4d-8e9b-bd58180d0f3f",
+    "statut": "traduite",
+    "enonce": "¿A qué rey de Inglaterra obligaron sus barones a firmar la Carta Magna en 1215?",
+    "reponse": "Juan sin Tierra",
+    "choix": [
+      "Juan sin Tierra",
+      "Ricardo Corazón de León",
+      "Enrique II",
+      "Eduardo I"
+    ],
+    "notesParChoix": null,
+    "explication": "Este texto, que limitaba el poder real con un acuerdo escrito, se considera un antecedente de las constituciones modernas y del habeas corpus.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_sans_Terre",
+    "astuce": "Juan SIN Tierra, y pronto SIN plenos poderes: sus barones le imponen la Carta Magna."
+  },
+  {
+    "id": "39933c30-4499-462d-9686-c0b254343925",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Francia convirtió el pequeño pabellón de caza de su padre en Versalles en un inmenso palacio donde instaló la corte en 1682?",
+    "reponse": "Luis XIV",
+    "choix": [
+      "Luis XIV",
+      "Luis XVI",
+      "Francisco I",
+      "Enrique IV"
+    ],
+    "notesParChoix": {
+      "Luis XVI": "El último de los tres reyes que residieron en Versalles: la corte y el gobierno se marchan de allí el 6 de octubre de 1789.",
+      "Francisco I": "Rey constructor del Renacimiento, en Chambord y Fontainebleau, más de un siglo antes de Versalles.",
+      "Enrique IV": "Abuelo de Luis XIV, asesinado en 1610: fue su hijo Luis XIII quien mandó construir el pabellón de caza de Versalles, en 1623."
+    },
+    "explication": "Luis XIII había mandado construir en Versalles un pabellón de caza en 1623, sustituido entre 1631 y 1633 por un pequeño palacio de ladrillo y piedra. Luis XIV lo conservó y lo envolvió, a partir de los años 1660, con un palacio ampliado por Le Vau y luego Hardouin-Mansart, donde la corte y el gobierno se instalaron el 6 de mayo de 1682.\n\nFuente: https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_Versailles",
+    "astuce": null
+  },
+  {
+    "id": "1358ba0b-ea1b-4de2-abb8-2b2a8938ce66",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Francia ganó la batalla de Bouvines en 1214, una gran victoria frente a una coalición encabezada por el emperador del Sacro Imperio?",
+    "reponse": "Felipe Augusto",
+    "choix": [
+      "Felipe Augusto",
+      "Luis IX",
+      "Felipe el Hermoso",
+      "Luis VII"
+    ],
+    "notesParChoix": {
+      "Luis IX": "Su nieto, nacido en 1214, el mismo año de Bouvines: no reina hasta 1226.",
+      "Felipe el Hermoso": "Rey de Francia de finales del siglo XIII y principios del XIV.",
+      "Luis VII": "Padre de Felipe Augusto, rey antes que él, en el siglo XII."
+    },
+    "explication": "El 27 de julio de 1214, Felipe Augusto venció en Bouvines a una coalición del emperador Otón IV, el conde de Flandes y el rey de Inglaterra, afianzando de forma duradera el poder real de los Capetos.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Bouvines",
+    "astuce": "Contra un emperador hacía falta un «Augusto»: en Bouvines, Felipe Augusto vence a Otón IV."
+  },
+  {
+    "id": "2183eab5-11a4-460e-bbf9-c9ff61ef2b37",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Francia fue guillotinado en enero de 1793 durante la Revolución francesa?",
+    "reponse": "Luis XVI",
+    "choix": [
+      "Luis XVI",
+      "Luis XV",
+      "Luis XVIII",
+      "Carlos X"
+    ],
+    "notesParChoix": null,
+    "explication": "Derrocado el 10 de agosto de 1792 y juzgado luego por la Convención con el nombre de «Luis Capeto», fue guillotinado el 21 de enero de 1793 en la plaza de la Revolución (actual plaza de la Concordia), cuatro meses después de abolirse la monarquía. Sus hermanos menores, Luis XVIII y Carlos X, reinarían después de Napoleón; Luis XV era su abuelo.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_XVI",
+    "astuce": null
+  }
+]

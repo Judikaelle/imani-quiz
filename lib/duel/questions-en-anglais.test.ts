@@ -141,11 +141,10 @@ describe("une erreur faite en anglais", () => {
 });
 
 describe("les questions de démonstration", () => {
-  it("existent en anglais, la bonne réponse au même rang qu'en français", () => {
+  it("existent dans chaque langue, la bonne réponse au même rang qu'en français", () => {
     // Les propositions ne sont pas mélangées dans ce pool : un rang qui
     // glisse en traduisant ferait juger juste la mauvaise.
-    for (const fr of DEMO_QUESTIONS) {
-      const en = questionDeDemo(fr, "en");
+    for (const [fr, en] of DEMO_QUESTIONS.flatMap((q) => [[q, questionDeDemo(q, "en")], [q, questionDeDemo(q, "es")]])) {
       assert.notEqual(en.question, fr.question, `${fr.id} n'est pas traduite`);
       assert.equal(en.choices!.length, fr.choices!.length, fr.id);
       assert.equal(en.choices!.indexOf(en.answer), fr.choices!.indexOf(fr.answer), fr.id);

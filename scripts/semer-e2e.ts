@@ -11,9 +11,9 @@ import { getDb } from "@/lib/db/client";
 import { document, documentType, entityType, questionTraduction, quizQuestion } from "@/lib/db/schema";
 
 const THEMES = [
-  { slug: "cg-histoire", nom: "Histoire", en: "History" },
-  { slug: "cg-geographie", nom: "Géographie", en: "Geography" },
-  { slug: "cg-sciences", nom: "Sciences", en: "Science" },
+  { slug: "cg-histoire", nom: "Histoire", en: "History", es: "Historia" },
+  { slug: "cg-geographie", nom: "Géographie", en: "Geography", es: "Geografía" },
+  { slug: "cg-sciences", nom: "Sciences", en: "Science", es: "Ciencias" },
 ];
 
 async function main() {
@@ -79,7 +79,7 @@ async function main() {
         // qu'on ne soupçonne la graine.
         .onConflictDoUpdate({ target: quizQuestion.id, set: fiche })
         .run();
-      // Et sa traduction : une partie ouverte en anglais ne tire que les
+      // Et ses traductions : une partie ouverte en anglais ne tire que les
       // questions traduites, et le parcours anglais n'aurait rien à jouer.
       const traduction = {
         questionId: fiche.id,
@@ -101,11 +101,21 @@ async function main() {
           "A control explanation, long enough to wrap onto two lines in the card, carrying a quantity: 90% of cases fall here.\n\nSource: https://en.wikipedia.org/wiki/1896_Summer_Olympics",
         lot: "e2e",
       };
-      await db
-        .insert(questionTraduction)
-        .values(traduction)
-        .onConflictDoUpdate({ target: [questionTraduction.questionId, questionTraduction.langue], set: traduction })
-        .run();
+      const espagnole = {
+        ...traduction,
+        langue: "es",
+        question: `${theme.es} — pregunta ${i + 1}`,
+        choices: ["A", "B", "C", "D"],
+        answer: "A",
+        explanation: "Una explicación de control: el 90 % de los casos entran aquí.\n\nFuente: https://es.wikipedia.org/wiki/Anexo",
+      };
+      for (const t of [traduction, espagnole]) {
+        await db
+          .insert(questionTraduction)
+          .values(t)
+          .onConflictDoUpdate({ target: [questionTraduction.questionId, questionTraduction.langue], set: t })
+          .run();
+      }
     }
   }
   console.log(`Semé : ${THEMES.length} thèmes de ${8} questions.`);

@@ -1,0 +1,829 @@
+[
+  {
+    "id": "19fd601c-e90b-479b-977c-35b89738291a",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Tirana?",
+    "reponse": "Albania",
+    "choix": [
+      "Albania",
+      "Kosovo",
+      "Macedonia del Norte",
+      "Montenegro"
+    ],
+    "notesParChoix": {
+      "Kosovo": "Su capital es Pristina.",
+      "Macedonia del Norte": "Su capital es Skopie.",
+      "Montenegro": "Su capital es Podgorica."
+    },
+    "explication": "No es capital hasta 1920: fue el congreso de Lushnjë, reunido tras la Primera Guerra Mundial, el que la eligió.\n\nFuente: https://en.wikipedia.org/wiki/Tirana ; https://fr.wikipedia.org/wiki/Tirana",
+    "astuce": "Tirana, capital del país de las águilas: Shqipëria, Albania, y su águila de dos cabezas."
+  },
+  {
+    "id": "f234e731-9e20-4635-aec3-3050a395cfb8",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Tokio?",
+    "reponse": "Japón",
+    "choix": [
+      "Japón",
+      "Corea del Sur",
+      "Taiwán",
+      "Tailandia"
+    ],
+    "notesParChoix": {
+      "Corea del Sur": "Su capital es Seúl.",
+      "Taiwán": "Su capital es Taipéi.",
+      "Tailandia": "Su capital es Bangkok."
+    },
+    "explication": "Se llamaba Edo, antigua aldea de pescadores que en 1603 pasó a ser la sede del shogunato Tokugawa; tomó el nombre de Tokio en 1868.\n\nFuente: https://en.wikipedia.org/wiki/Tokyo ; https://fr.wikipedia.org/wiki/Tokyo",
+    "astuce": "Tokio significa «capital del Este»: tō, el este, y kyō, la capital. Japón."
+  },
+  {
+    "id": "6aa7e0f6-6798-4084-a9d8-470b6b7c4f4d",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Trípoli?",
+    "reponse": "Libia",
+    "choix": [
+      "Libia",
+      "Argelia",
+      "Túnez",
+      "Egipto"
+    ],
+    "notesParChoix": {
+      "Argelia": "Su capital es Argel.",
+      "Túnez": "Su capital es Túnez.",
+      "Egipto": "Su capital es El Cairo."
+    },
+    "explication": "Los fenicios la fundaron en el siglo VII a. C. con el nombre de Oea, una de las tres ciudades, junto con Sabratha y Leptis Magna, que dieron nombre a la Tripolitania.\n\nFuente: https://en.wikipedia.org/wiki/Tripoli,_Libya ; https://fr.wikipedia.org/wiki/Tripoli_(Libye)",
+    "astuce": "Trípoli, «tres ciudades» en griego: Libia. La otra Trípoli está en el Líbano."
+  },
+  {
+    "id": "e8ac0a98-895a-4908-969b-5aa0d333f1ef",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital la ciudad vecina de las ruinas de Cartago?",
+    "reponse": "Túnez",
+    "choix": [
+      "Túnez",
+      "Argelia",
+      "Libia",
+      "Marruecos"
+    ],
+    "notesParChoix": {
+      "Argelia": "Su capital es Argel.",
+      "Libia": "Su capital es Trípoli.",
+      "Marruecos": "Su capital es Rabat."
+    },
+    "explication": "Capital desde 1159, cuando la eligieron los almohades, siguió siéndolo con los hafsíes en el siglo XIII.\n\nFuente: https://en.wikipedia.org/wiki/Tunis ; https://fr.wikipedia.org/wiki/Tunis",
+    "astuce": "Ciudad y país comparten nombre: Túnez, con Cartago en sus afueras."
+  },
+  {
+    "id": "14b5c152-5e41-4f9f-a8ee-b3e7c7cb31d6",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Teherán?",
+    "reponse": "Irán",
+    "choix": [
+      "Irán",
+      "Afganistán",
+      "Irak",
+      "Turkmenistán"
+    ],
+    "notesParChoix": {
+      "Afganistán": "Su capital es Kabul.",
+      "Irak": "Su capital es Bagdad.",
+      "Turkmenistán": "Su capital es Asjabad."
+    },
+    "explication": "No es capital hasta 1786: Agha Mohammad Khan, primer soberano de la dinastía Qayar, la eligió ese año.\n\nFuente: https://en.wikipedia.org/wiki/Tehran ; https://fr.wikipedia.org/wiki/Téhéran",
+    "astuce": "Teherán se recuesta en el Elburz, cuyas cumbres nevadas cierran el horizonte norte. Irán."
+  },
+  {
+    "id": "e1391136-8c26-41e7-8a2c-2f8dec63b9f1",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Vaduz?",
+    "reponse": "Liechtenstein",
+    "choix": [
+      "Liechtenstein",
+      "Andorra",
+      "Mónaco",
+      "San Marino"
+    ],
+    "notesParChoix": null,
+    "explication": "Vaduz, unos 6000 habitantes, se extiende al pie del castillo donde reside la familia principesca, a orillas del Rin, que separa el país de Suiza. Ni siquiera es el municipio más grande de Liechtenstein: Schaan lo supera.",
+    "astuce": "Vaduz: Liechtenstein, entre Suiza y Austria, uno de los dos únicos países doblemente sin litoral."
+  },
+  {
+    "id": "e15bc738-7857-4b6f-8276-670f1162fe13",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Varsovia?",
+    "reponse": "Polonia",
+    "choix": [
+      "Polonia",
+      "Lituania",
+      "Chequia",
+      "Ucrania"
+    ],
+    "notesParChoix": null,
+    "explication": "Varsovia quedó destruida en más de un ochenta por ciento durante la Segunda Guerra Mundial, sobre todo tras el levantamiento de 1944. Su casco antiguo se reconstruyó tal cual en las décadas siguientes, apoyándose en especial en las vistas que pintó Bernardo Bellotto en el siglo XVIII, y la UNESCO lo inscribió precisamente por esa reconstrucción. Además, Polonia no siempre tuvo esta capital: fue Cracovia hasta finales del siglo XVI.",
+    "astuce": "Marie Curie, nacida en Varsovia, llamó POLONIO a un elemento en honor a su país natal."
+  },
+  {
+    "id": "5e0ca7dd-2dee-450b-9cd1-9cd9df8bcf38",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital la Ciudad del Vaticano?",
+    "reponse": "Vaticano",
+    "choix": [
+      "Vaticano",
+      "Italia",
+      "Mónaco",
+      "San Marino"
+    ],
+    "notesParChoix": {
+      "Italia": "Su capital es Roma, que rodea al Vaticano.",
+      "Mónaco": "Otra ciudad-Estado, en la Costa Azul.",
+      "San Marino": "Su capital es la ciudad de San Marino."
+    },
+    "explication": "Enclavado en Roma, es además el país menos poblado del mundo: menos de mil habitantes.\n\nFuente: https://en.wikipedia.org/wiki/Vatican_City ; https://fr.wikipedia.org/wiki/Vatican",
+    "astuce": "El Vaticano es una ciudad-Estado: la ciudad es el país, como Mónaco o Singapur."
+  },
+  {
+    "id": "9c6e8ca2-ccfa-4f02-aefc-4575de545f68",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Viena?",
+    "reponse": "Austria",
+    "choix": [
+      "Austria",
+      "Hungría",
+      "Eslovaquia",
+      "Suiza"
+    ],
+    "notesParChoix": null,
+    "explication": "Viena tiene unos dos millones de habitantes, casi una cuarta parte de la población austriaca. Residencia de los Habsburgo durante seis siglos, la ciudad es hoy una de las cuatro sedes de las Naciones Unidas y alberga también el Organismo Internacional de Energía Atómica y la OPEP.",
+    "astuce": "Sissi, emperatriz de AUSTRIA, tenía sus aposentos en el Hofburg de Viena."
+  },
+  {
+    "id": "12442112-0a16-4469-af2c-126a6af8b148",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Vientián?",
+    "reponse": "Laos",
+    "choix": [
+      "Laos",
+      "Birmania",
+      "Camboya",
+      "Tailandia"
+    ],
+    "notesParChoix": {
+      "Birmania": "Su capital es Naipyidó.",
+      "Camboya": "Su capital es Nom Pen.",
+      "Tailandia": "Su capital es Bangkok; el país está frente a Vientián, al otro lado del Mekong."
+    },
+    "explication": "El rey Setthathirath la convirtió en la capital del reino de Lan Xang en el siglo XVI.\n\nFuente: https://en.wikipedia.org/wiki/Vientiane ; https://fr.wikipedia.org/wiki/Vientiane",
+    "astuce": "Vientián, sobre el Mekong: capital de Laos, único país del sudeste asiático sin salida al mar."
+  },
+  {
+    "id": "8d23cd34-11a7-4977-827f-dcea4f916274",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Vilna?",
+    "reponse": "Lituania",
+    "choix": [
+      "Lituania",
+      "Bielorrusia",
+      "Estonia",
+      "Letonia"
+    ],
+    "notesParChoix": {
+      "Bielorrusia": "Su capital es Minsk.",
+      "Estonia": "Su capital es Tallin.",
+      "Letonia": "Su capital es Riga."
+    },
+    "explication": "Aparece por primera vez por escrito en 1323, en una carta del gran duque Gediminas, que según la leyenda la fundó tras soñar con un lobo de hierro.\n\nFuente: https://en.wikipedia.org/wiki/Vilnius ; https://fr.wikipedia.org/wiki/Vilnius",
+    "astuce": "Vilna: Lituania, cuyo gran ducado fue el Estado más extenso de Europa en el siglo XV."
+  },
+  {
+    "id": "7ecd6713-4e67-41ac-9c89-b5d79bb91b80",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Washington?",
+    "reponse": "Estados Unidos",
+    "choix": [
+      "Estados Unidos",
+      "Australia",
+      "Canadá",
+      "Reino Unido"
+    ],
+    "notesParChoix": null,
+    "explication": "El distrito se recortó en 1790 en tierras cedidas por Maryland y Virginia, que recuperó la suya a mediados del siglo XIX. Su población no pudo votar en las presidenciales hasta después de 1961 y sigue sin ningún escaño con voto en el Congreso, de ahí el lema impreso en sus matrículas: «impuestos sin representación».",
+    "astuce": "Washington, por George, primer presidente de ESTADOS UNIDOS."
+  },
+  {
+    "id": "71d4aa83-1e2a-4bee-a774-3fdefc9c4e00",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Wellington?",
+    "reponse": "Nueva Zelanda",
+    "choix": [
+      "Nueva Zelanda",
+      "Australia",
+      "Fiyi",
+      "Papúa Nueva Guinea"
+    ],
+    "notesParChoix": {
+      "Australia": "Su capital es Canberra.",
+      "Fiyi": "Su capital es Suva.",
+      "Papúa Nueva Guinea": "Su capital es Puerto Moresby."
+    },
+    "explication": "Lleva el nombre del duque de Wellington, vencedor de Waterloo, y sustituyó a Auckland como capital en 1865.\n\nFuente: https://en.wikipedia.org/wiki/Wellington ; https://fr.wikipedia.org/wiki/Wellington",
+    "astuce": "Wellington, no Auckland: la capital más austral del mundo, elegida en el centro del país."
+  },
+  {
+    "id": "5a14d32e-60fd-4458-bb35-71c794437698",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Windhoek?",
+    "reponse": "Namibia",
+    "choix": [
+      "Namibia",
+      "Angola",
+      "Botsuana",
+      "Zambia"
+    ],
+    "notesParChoix": {
+      "Angola": "Su capital es Luanda.",
+      "Botsuana": "Su capital es Gaborone.",
+      "Zambia": "Su capital es Lusaka."
+    },
+    "explication": "El jefe Jonker Afrikaner se estableció allí en la década de 1840; en 1890, Curt von François la convirtió en la sede de la colonia alemana y construyó un fuerte.\n\nFuente: https://en.wikipedia.org/wiki/Windhoek ; https://fr.wikipedia.org/wiki/Windhoek",
+    "astuce": "Windhoek, «el rincón ventoso» en afrikáans: Namibia y su desierto costero."
+  },
+  {
+    "id": "a9c91412-72b7-4c08-aeac-6084ebbed6ba",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Yamusukro?",
+    "reponse": "Costa de Marfil",
+    "choix": [
+      "Costa de Marfil",
+      "Burkina Faso",
+      "Guinea",
+      "Malí"
+    ],
+    "notesParChoix": null,
+    "explication": "Yamusukro es el pueblo natal de Félix Houphouët-Boigny, primer presidente del país, que la hizo capital oficial en 1983. Llegaron anchas avenidas y palacios, pero la mayoría de ministerios y embajadas se quedaron en Abiyán, el gran puerto de la laguna Ebrié, que sigue siendo la capital económica y con mucho la ciudad más grande del país.",
+    "astuce": "Un San Pedro de Roma en plena COSTA DE MARFIL: la basílica de Yamusukro se inspira en él."
+  },
+  {
+    "id": "8ee312d5-6c1d-490c-b9d2-c187741b3f69",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Yaundé?",
+    "reponse": "Camerún",
+    "choix": [
+      "Camerún",
+      "República Centroafricana",
+      "República del Congo",
+      "Chad"
+    ],
+    "notesParChoix": null,
+    "explication": "Yaundé nació de un puesto militar alemán, Jaunde, fundado en 1889 en tiempos del Kamerun colonial, sobre una meseta de colinas a más de 700 metros de altitud. Capital de Camerún bajo administración francesa, siguió siéndolo tras la independencia, en 1960. Duala, el gran puerto del estuario del Wouri, sigue siendo la capital económica. De hecho, fue ese río el que dio nombre al país: impresionados por la abundancia de gambas, los portugueses lo habían llamado Rio dos Camarões, el «río de las gambas».",
+    "astuce": null
+  },
+  {
+    "id": "581df79a-ce2a-43ec-94a3-0136fcaa97ae",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Zagreb?",
+    "reponse": "Croacia",
+    "choix": [
+      "Croacia",
+      "Bosnia y Herzegovina",
+      "Serbia",
+      "Eslovenia"
+    ],
+    "notesParChoix": {
+      "Bosnia y Herzegovina": "Su capital es Sarajevo.",
+      "Serbia": "Su capital es Belgrado.",
+      "Eslovenia": "Su capital es Liubliana."
+    },
+    "explication": "El rey Ladislao fundó allí un obispado en 1094, en la colina de Kaptol; esta y su vecina Gradec no formaron una sola ciudad hasta 1850.\n\nFuente: https://en.wikipedia.org/wiki/Zagreb ; https://fr.wikipedia.org/wiki/Zagreb",
+    "astuce": "Zagreb, a orillas del Sava: Croacia, cuya bandera lleva el escaqueado rojo y blanco."
+  },
+  {
+    "id": "c2bbf1ff-7d40-4001-99c7-8deb1e23bab7",
+    "statut": "traduite",
+    "enonce": "¿Contra el poder de qué soberano estalló en Palermo, en 1282, la revuelta popular de las Vísperas sicilianas?",
+    "reponse": "Carlos de Anjou",
+    "choix": [
+      "Carlos de Anjou",
+      "Pedro III de Aragón",
+      "Roberto Guiscardo",
+      "Federico II Hohenstaufen"
+    ],
+    "notesParChoix": {
+      "Pedro III de Aragón": "Soberano llamado al trono de Sicilia tras la revuelta, aprovechando la caída de los angevinos.",
+      "Roberto Guiscardo": "Jefe normando que conquistó el sur de Italia en el siglo XI, mucho antes de las Vísperas.",
+      "Federico II Hohenstaufen": "Emperador y rey de Sicilia muerto en 1250, antes del dominio angevino."
+    },
+    "explication": "El 30 de marzo de 1282, en Palermo, un motín contra el ocupante angevino degeneró en un levantamiento general; Sicilia pasó entonces a la corona de Pedro III de Aragón.\n\nFuente: https://fr.wikipedia.org/wiki/Vêpres_siciliennes",
+    "astuce": "En las Vísperas, dicen, se descubría a los franceses de Carlos de Anjou haciéndoles decir «ciciri»."
+  },
+  {
+    "id": "3cd27518-b6e8-4ca7-93ce-ccfaf5636542",
+    "statut": "traduite",
+    "enonce": "En enero de 1077, ¿qué soberano del Sacro Imperio se humilló tres días, vestido de penitente, ante el papa Gregorio VII en el castillo de Canossa para que le levantara la excomunión?",
+    "reponse": "Enrique IV",
+    "choix": [
+      "Enrique IV",
+      "Federico Barbarroja",
+      "Otón I",
+      "Carlos V"
+    ],
+    "notesParChoix": {
+      "Federico Barbarroja": "Emperador germánico del siglo XII, enfrentado a la Liga Lombarda en Legnano en 1176.",
+      "Otón I": "Primer emperador del Sacro Imperio, coronado en 962, más de un siglo antes de Canossa.",
+      "Carlos V": "Emperador del siglo XVI, contemporáneo de Lutero, muy posterior a esta disputa."
+    },
+    "explication": "Excomulgado por Gregorio VII en la querella de las Investiduras, Enrique IV, entonces rey de romanos (no sería coronado emperador hasta 1084), cruzó los Alpes en pleno invierno y esperó tres días ante el castillo de Canossa antes de obtener el perdón del papa.\n\nFuente: https://fr.wikipedia.org/wiki/Querelle_des_Investitures",
+    "astuce": "Dos Enrique IV cedieron ante la Iglesia: el rey francés al abjurar, el emperador en Canossa."
+  },
+  {
+    "id": "a07b1ff6-2330-4583-80ff-4a12fdcf35dd",
+    "statut": "traduite",
+    "enonce": "¿En qué lugar, a orillas del Támesis, tuvo el rey de Inglaterra que aceptar las exigencias de sus barones rebeldes el 15 de junio de 1215?",
+    "reponse": "Runnymede",
+    "choix": [
+      "Runnymede",
+      "Windsor",
+      "Westminster",
+      "Oxford"
+    ],
+    "notesParChoix": {
+      "Windsor": "Ciudad vecina, conocida por su castillo real: la carta sitúa el prado «entre Windsor y Staines», pero el acuerdo no se cerró allí.",
+      "Westminster": "Sede del poder real a las puertas de Londres, ciudad que los barones rebeldes habían tomado el 17 de mayo de 1215.",
+      "Oxford": "Ciudad del Támesis donde los barones impusieron en 1258 otra reforma del poder real, las Provisiones de Oxford."
+    },
+    "explication": "En ese prado a orillas del Támesis fue donde Juan sin Tierra concedió la Carta Magna. No la firmó: la carta se selló con el Gran Sello del reino.\n\nFuente: https://fr.wikipedia.org/wiki/Magna_Carta",
+    "astuce": "Runny-MEDE: en inglés medio, «mede» es prado, y en pleno prado cedió el rey ante sus barones."
+  },
+  {
+    "id": "3baea461-636f-4479-bf6f-fe6b96da6bce",
+    "statut": "traduite",
+    "enonce": "¿En qué año llega Cristóbal Colón por primera vez a América, financiado por los Reyes Católicos de España?",
+    "reponse": "1492",
+    "choix": [
+      "1492",
+      "1498",
+      "1500",
+      "1485"
+    ],
+    "notesParChoix": {
+      "1498": "Año del tercer viaje de Colón: entonces toca por primera vez el continente americano, en la costa de la actual Venezuela.",
+      "1500": "Año en que Colón, detenido en La Española por un enviado de los Reyes Católicos, es devuelto a España.",
+      "1485": "Año en que Colón, cuyo proyecto había rechazado el rey de Portugal, se instala en Castilla para convencer a los Reyes Católicos."
+    },
+    "explication": "Convencido de haber llegado a las Indias por el oeste, Colón nunca supo que acababa de descubrir, para Europa, un continente hasta entonces desconocido.\n\nFuente: https://fr.wikipedia.org/wiki/Christophe_Colomb",
+    "astuce": "1492, un año doble para los Reyes Católicos: cae Granada y Colón llega a América."
+  },
+  {
+    "id": "a1500a60-307e-4a22-93d0-7c29db6de1d3",
+    "statut": "traduite",
+    "enonce": "¿En qué año cayó Constantinopla en manos de los otomanos de Mehmed II, lo que marca convencionalmente el fin de la Edad Media?",
+    "reponse": "1453",
+    "choix": [
+      "1453",
+      "1492",
+      "1204",
+      "1517"
+    ],
+    "notesParChoix": {
+      "1492": "Casi cuarenta años demasiado tarde.",
+      "1204": "Dos siglos y medio demasiado pronto.",
+      "1517": "Más de sesenta años demasiado tarde."
+    },
+    "explication": "El 29 de mayo de 1453, tras un asedio de casi dos meses, las tropas de Mehmed II tomaron Constantinopla, poniendo fin al Imperio bizantino.\n\nFuente: https://fr.wikipedia.org/wiki/Chute_de_Constantinople",
+    "astuce": "1453 cierra dos historias: Bizancio cae en mayo y la guerra de los Cien Años acaba en julio."
+  },
+  {
+    "id": "cbab0c62-208d-4e43-9e82-2d875398b917",
+    "statut": "traduite",
+    "enonce": "¿En qué año tomó Ciro el Grande Babilonia, poniendo fin al Imperio neobabilónico?",
+    "reponse": "539 a. C.",
+    "choix": [
+      "539 a. C.",
+      "550 a. C.",
+      "525 a. C.",
+      "530 a. C."
+    ],
+    "notesParChoix": {
+      "550 a. C.": "Año en que Ciro somete Media, antes incluso de conquistar Lidia y Babilonia.",
+      "525 a. C.": "Año de la conquista de Egipto por su hijo y sucesor Cambises II.",
+      "530 a. C.": "Año de la muerte de Ciro, nueve años después de tomar Babilonia."
+    },
+    "explication": "En 539 a. C., el ejército persa de Ciro el Grande se apoderó de Babilonia sin gran combate, integrando Mesopotamia en el Imperio aqueménida.\n\nFuente: https://fr.wikipedia.org/wiki/Cyrus_le_Grand",
+    "astuce": "550 los medos, 539 Babilonia, 530 su muerte: Ciro avanza de diez en diez."
+  },
+  {
+    "id": "442ce409-89b2-44b3-a4b2-0d4978162fd8",
+    "statut": "traduite",
+    "enonce": "¿En qué año dirigió Giuseppe Garibaldi la expedición de los Mil, que conquistó Sicilia y el sur de Italia en nombre de la unidad italiana?",
+    "reponse": "1860",
+    "choix": [
+      "1860",
+      "1848",
+      "1861",
+      "1870"
+    ],
+    "notesParChoix": {
+      "1848": "Año de la Primavera de los pueblos: las revoluciones que estallan entonces en Italia son aplastadas, y la unidad tendrá que esperar.",
+      "1861": "Año de la proclamación oficial del Reino de Italia unificado, el siguiente a la expedición.",
+      "1870": "Año de la toma de Roma, que completa la unificación italiana."
+    },
+    "explication": "En 1860, Garibaldi desembarcó en Sicilia con un millar de voluntarios (los «camisas rojas») y conquistó el Reino de las Dos Sicilias, una etapa decisiva del Risorgimento.\n\nFuente: https://fr.wikipedia.org/wiki/Expédition_des_Mille",
+    "astuce": "Garibaldi, nacido en Niza, ve su ciudad pasar a Francia en 1860: el mismo año de los Mil."
+  },
+  {
+    "id": "59d7c45f-7fd4-4cae-a074-5ca9912105d1",
+    "statut": "traduite",
+    "enonce": "¿En qué año firmó Enrique IV el edicto de Nantes, que concedía a los protestantes franceses una libertad de culto limitada?",
+    "reponse": "1598",
+    "choix": [
+      "1598",
+      "1572",
+      "1610",
+      "1685"
+    ],
+    "notesParChoix": {
+      "1572": "Año de la matanza de San Bartolomé, más de un cuarto de siglo antes del edicto.",
+      "1610": "Año del asesinato de Enrique IV, doce años después de firmar el edicto.",
+      "1685": "Año en que Luis XIV revoca el edicto de Nantes con el edicto de Fontainebleau."
+    },
+    "explication": "En abril de 1598, Enrique IV promulgó el edicto de Nantes, que puso fin a treinta y seis años de guerras de religión al conceder a los protestantes un estatuto legal y algunas plazas fuertes.\n\nFuente: https://fr.wikipedia.org/wiki/Édit_de_Nantes",
+    "astuce": "1572 San Bartolomé, 1598 el edicto, 1610 Ravaillac, 1685 la revocación."
+  },
+  {
+    "id": "e559f49d-3a1d-45f8-a081-f779d1cc0db3",
+    "statut": "traduite",
+    "enonce": "¿En qué año publica Juan Calvino, exiliado en Basilea, la primera edición de su Institución de la religión cristiana?",
+    "reponse": "1536",
+    "choix": [
+      "1536",
+      "1517",
+      "1541",
+      "1555"
+    ],
+    "notesParChoix": {
+      "1517": "Diecinueve años antes: Calvino, nacido en 1509, era entonces solo un niño.",
+      "1541": "Año en que Calvino se instala definitivamente en Ginebra para organizar la Iglesia reformada.",
+      "1555": "Año en que su autoridad en Ginebra deja de ser discutida, casi veinte años después de la primera Institución."
+    },
+    "explication": "Publicada en latín en marzo de 1536, Calvino reelaboró la Institución toda su vida: la tradujo él mismo al francés ya en 1541.\n\nFuente: https://fr.wikipedia.org/wiki/Jean_Calvin",
+    "astuce": "1536: sale la Institución, Ginebra vota la Reforma y Farel retiene allí a Calvino, que iba de paso."
+  },
+  {
+    "id": "1250ecdd-1016-435a-b7c1-1ccf3743a194",
+    "statut": "traduite",
+    "enonce": "¿En qué año obligó Juana de Arco a los ingleses a levantar el asedio de Orleans, giro decisivo de la guerra de los Cien Años?",
+    "reponse": "1429",
+    "choix": [
+      "1429",
+      "1415",
+      "1431",
+      "1453"
+    ],
+    "notesParChoix": {
+      "1415": "Catorce años demasiado pronto.",
+      "1431": "Dos años demasiado tarde.",
+      "1453": "Más de veinte años demasiado tarde."
+    },
+    "explication": "En mayo de 1429, Juana de Arco lideró la liberación de Orleans, asediada por los ingleses, un éxito que relanzó la causa del delfín Carlos, coronado en Reims el 17 de julio siguiente.\n\nFuente: https://fr.wikipedia.org/wiki/Jeanne_d'Arc",
+    "astuce": "1429, mil cuatrocientos veintiNUEVE: Orleans libre, el delfín empieza de NUEVo."
+  },
+  {
+    "id": "b7300afb-8c34-4161-8e9a-6574ffd79917",
+    "statut": "traduite",
+    "enonce": "¿En qué año revocó Luis XIV el edicto de Nantes con el edicto de Fontainebleau, lo que provocó el exilio de muchos protestantes franceses?",
+    "reponse": "1685",
+    "choix": [
+      "1685",
+      "1598",
+      "1715",
+      "1661"
+    ],
+    "notesParChoix": {
+      "1598": "Año de la firma del edicto de Nantes por Enrique IV, 87 años antes.",
+      "1715": "Año de la muerte de Luis XIV, treinta años después de la revocación.",
+      "1661": "Año en que Luis XIV empieza a gobernar personalmente, tras la muerte de Mazarino."
+    },
+    "explication": "En octubre de 1685, Luis XIV firmó el edicto de Fontainebleau, que revocó el edicto de Nantes y empujó al exilio a unos 150 000 a 200 000 hugonotes.\n\nFuente: https://fr.wikipedia.org/wiki/Révocation_de_l'édit_de_Nantes",
+    "astuce": "1685, el año negro: el Código Negro en marzo, la revocación del edicto de Nantes en octubre."
+  },
+  {
+    "id": "1a8ba7dc-c329-45a0-a103-b8263067fa05",
+    "statut": "traduite",
+    "enonce": "¿En qué año salió Marco Polo de Venecia para su célebre viaje a China, con su padre y su tío?",
+    "reponse": "1271",
+    "choix": [
+      "1271",
+      "1291",
+      "1250",
+      "1298"
+    ],
+    "notesParChoix": {
+      "1291": "Hacia 1291 o 1292 según las fuentes: salida de China para el viaje de regreso, escoltando a una princesa prometida a un kan de Persia.",
+      "1250": "Más de veinte años antes de la salida real de Marco Polo.",
+      "1298": "Año en que Marco Polo, preso en Génova, dicta el relato de sus viajes."
+    },
+    "explication": "En 1271, Marco Polo, de unos 17 años, partió de Venecia con su padre y su tío en un viaje que los llevaría hasta la corte de Kublai Kan.\n\nFuente: https://fr.wikipedia.org/wiki/Marco_Polo",
+    "astuce": "1271: Marco Polo parte con 17 años, y 71 es 17 al revés."
+  },
+  {
+    "id": "d02687fd-fe65-4106-a13d-eabd06e9a736",
+    "statut": "traduite",
+    "enonce": "¿En qué año compareció Martín Lutero ante la dieta de Worms, convocada por Carlos V, y se negó a retractarse de sus escritos?",
+    "reponse": "1521",
+    "choix": [
+      "1521",
+      "1517",
+      "1530",
+      "1545"
+    ],
+    "notesParChoix": {
+      "1517": "Demasiado pronto: Carlos V no es elegido emperador hasta 1519.",
+      "1530": "Año de la confesión de Augsburgo, texto fundador del luteranismo institucional.",
+      "1545": "Demasiado tarde: Lutero muere en 1546, un cuarto de siglo después de Worms."
+    },
+    "explication": "En abril de 1521, conminado por Carlos V a retractarse ante la dieta de Worms, Lutero se negó y fue desterrado del Imperio.\n\nFuente: https://fr.wikipedia.org/wiki/Martin_Luther",
+    "astuce": "En Worms, en mil quinientos veintiUNo, Lutero no se retracta de ni UNo solo de sus escritos."
+  },
+  {
+    "id": "a9db7d2a-ca46-4737-8585-114cda1ffa2b",
+    "statut": "traduite",
+    "enonce": "¿En qué año hizo públicas Martín Lutero sus 95 tesis contra la venta de indulgencias, hecho fundador de la Reforma protestante?",
+    "reponse": "1517",
+    "choix": [
+      "1517",
+      "1521",
+      "1536",
+      "1555"
+    ],
+    "notesParChoix": {
+      "1521": "Año de la dieta de Worms, donde Carlos V destierra a Lutero del Imperio.",
+      "1536": "Año de la primera edición de la Institución de la religión cristiana de Calvino.",
+      "1555": "Año de la paz de Augsburgo, que organiza la coexistencia entre católicos y luteranos en el Imperio."
+    },
+    "explication": "El 31 de octubre de 1517, Martín Lutero hizo públicas sus 95 tesis en las que criticaba la práctica de las indulgencias, un texto que desencadenó la Reforma protestante.\n\nFuente: https://fr.wikipedia.org/wiki/Martin_Luther",
+    "astuce": "Dos años después de Marignano (1515), Lutero lanza la Reforma: 1517."
+  },
+  {
+    "id": "9e667e33-3135-4d24-a667-e6dfda44e3fd",
+    "statut": "traduite",
+    "enonce": "¿En qué año derrocó Napoleón Bonaparte al Directorio con el golpe de Estado del 18 de Brumario?",
+    "reponse": "1799",
+    "choix": [
+      "1799",
+      "1804",
+      "1795",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1804": "Año en que Napoleón es proclamado emperador de los franceses, cinco años después del golpe.",
+      "1795": "Año en que se instaura el Directorio, cuatro años antes de su caída.",
+      "1789": "Año del inicio de la Revolución francesa, diez años antes del 18 de Brumario."
+    },
+    "explication": "El 9 de noviembre de 1799 (18 de brumario del año VIII), Bonaparte derrocó al Directorio e instauró el Consulado, marcando el fin de la Revolución francesa iniciada diez años antes.\n\nFuente: https://fr.wikipedia.org/wiki/Coup_d'État_du_18_Brumaire",
+    "astuce": "1799 el Consulado, 1804 la coronación: Bonaparte toma el poder cinco años antes que la corona."
+  },
+  {
+    "id": "61fe38be-db71-456b-b6ba-78ff64f785d4",
+    "statut": "traduite",
+    "enonce": "¿En qué año fue coronado emperador Otón I por el papa, fundando lo que sería el Sacro Imperio Romano Germánico?",
+    "reponse": "962",
+    "choix": [
+      "962",
+      "800",
+      "936",
+      "1077"
+    ],
+    "notesParChoix": {
+      "800": "Año de la coronación imperial de Carlomagno, más de siglo y medio antes.",
+      "936": "Año de la coronación de Otón I como rey de Germania, antes de su coronación imperial.",
+      "1077": "Año de la humillación de Canossa, más de un siglo después de Otón I."
+    },
+    "explication": "El 2 de febrero de 962, en Roma, el papa Juan XII coronó a Otón I emperador de los romanos, un título que perduraría con el nombre de Sacro Imperio Romano Germánico.\n\nFuente: https://fr.wikipedia.org/wiki/Otton_Ier_(empereur_du_Saint-Empire)",
+    "astuce": "Otón es coronado emperador el 2/2/962: tres doses en la fecha."
+  },
+  {
+    "id": "b00b59fb-f3e5-461b-874d-caaa030a652b",
+    "statut": "traduite",
+    "enonce": "¿En qué año aplastó Pedro el Grande al ejército del rey Carlos XII de Suecia en la batalla de Poltava?",
+    "reponse": "1709",
+    "choix": [
+      "1709",
+      "1721",
+      "1700",
+      "1682"
+    ],
+    "notesParChoix": {
+      "1721": "Año del tratado de Nystad, que pone fin formalmente a la Gran Guerra del Norte.",
+      "1700": "Año del comienzo de la Gran Guerra del Norte, nueve años antes de Poltava.",
+      "1682": "Año en que Pedro el Grande se convierte en zar, todavía niño."
+    },
+    "explication": "El 8 de julio de 1709 (calendario gregoriano), Pedro el Grande logró en Poltava, en la actual Ucrania, una victoria decisiva que quebró el poder militar sueco en Europa del Este.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Poltava",
+    "astuce": "Poltava llega tras el Gran Invierno: en 1709, los suecos llegan debilitados por el frío."
+  },
+  {
+    "id": "5e711f8a-7a6a-4265-96c9-c0386c0a1224",
+    "statut": "traduite",
+    "enonce": "¿En qué año fue guillotinado Robespierre, tras el 9 de Termidor que puso fin al Terror?",
+    "reponse": "1794",
+    "choix": [
+      "1794",
+      "1793",
+      "1799",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1793": "Año de la ejecución de Luis XVI y del inicio del Terror, un año antes de la caída de Robespierre.",
+      "1799": "Año del golpe de Estado del 18 de Brumario, que lleva al poder a Napoleón Bonaparte.",
+      "1789": "Año de la toma de la Bastilla, en los comienzos de la Revolución francesa."
+    },
+    "explication": "El 28 de julio de 1794 (10 de termidor del año II), Robespierre fue guillotinado junto con varios de sus partidarios, al día siguiente de su caída en el golpe del 9 de termidor.\n\nFuente: https://fr.wikipedia.org/wiki/Maximilien_de_Robespierre",
+    "astuce": "El rey cae en el 93, el Incorruptible en el 94: Robespierre es guillotinado en 1794."
+  },
+  {
+    "id": "274f9c6a-bffd-4447-8c96-b05c81e9a3ed",
+    "statut": "traduite",
+    "enonce": "¿En qué año comenzó la Primera Guerra Mundial?",
+    "reponse": "1914",
+    "choix": [
+      "1914",
+      "1917",
+      "1918",
+      "1912"
+    ],
+    "notesParChoix": null,
+    "explication": "Desencadenada por el asesinato del archiduque Francisco Fernando en Sarajevo, la guerra movilizó a más de 60 millones de soldados y causó unos diez millones de muertes militares y nueve millones de muertes civiles antes del armisticio de 1918.\n\nFuente: https://fr.wikipedia.org/wiki/Premi%C3%A8re_Guerre_mondiale",
+    "astuce": "Se le llama «la guerra del 14»: la Gran Guerra empieza en 1914."
+  },
+  {
+    "id": "a9804bba-65ec-45a1-9d7c-e3b295cd0585",
+    "statut": "traduite",
+    "enonce": "¿En qué año tuvo lugar la batalla de Maratón, en la que los atenienses rechazaron la primera invasión persa?",
+    "reponse": "490 a. C.",
+    "choix": [
+      "490 a. C.",
+      "480 a. C.",
+      "479 a. C.",
+      "431 a. C."
+    ],
+    "notesParChoix": {
+      "480 a. C.": "Es el año de la batalla de Salamina, diez años después, durante la segunda invasión persa.",
+      "479 a. C.": "Es el año de la batalla de Platea, que pone fin a las guerras médicas.",
+      "431 a. C.": "Es el comienzo de la guerra del Peloponeso, casi 60 años después."
+    },
+    "explication": "En la batalla de Maratón, en 490 a. C., los hoplitas atenienses (y sus aliados de Platea) rechazaron la primera expedición persa de Darío I.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Marathon",
+    "astuce": "490, Maratón contra Darío; diez años después, 480, su hijo Jerjes en las Termópilas y Salamina."
+  },
+  {
+    "id": "35a0af93-7f1d-4f7d-8304-17e19d4b6541",
+    "statut": "traduite",
+    "enonce": "¿En qué año se produjo la gran crecida del Sena en París?",
+    "reponse": "1910",
+    "choix": [
+      "1910",
+      "1899",
+      "1906",
+      "1912"
+    ],
+    "notesParChoix": {
+      "1899": "Once años antes: no se registra ninguna gran crecida del Sena en París ese año.",
+      "1906": "Cuatro años antes: no se registra ninguna gran crecida del Sena en París ese año.",
+      "1912": "Dos años después: tras 1910, la siguiente gran crecida en París es la de enero de 1924 (7,32 m en Austerlitz)."
+    },
+    "explication": "El 28 de enero de 1910, el Sena alcanzó 8,62 metros en la escala hidrométrica del puente de Austerlitz, algo nunca visto desde 1658, e inundó barrios enteros de París durante varias semanas. Una crecida de esta magnitud sigue siendo un escenario de gran riesgo que las autoridades estudian hoy.\n\nFuente: https://fr.wikipedia.org/wiki/Crue_de_la_Seine_de_1910",
+    "astuce": "Mil novecientos DIEZ: en unos DIEZ días, el Sena invade París."
+  },
+  {
+    "id": "6326ee19-a990-420f-b8ab-df55b3f79033",
+    "statut": "traduite",
+    "enonce": "¿En qué año se produjo la toma de la Bastilla?",
+    "reponse": "1789",
+    "choix": [
+      "1789",
+      "1799",
+      "1804",
+      "1792"
+    ],
+    "notesParChoix": {
+      "1799": "Año del golpe del 18 de Brumario (9 de noviembre de 1799), con el que Bonaparte acaba con el Directorio, diez años después de la toma de la Bastilla.",
+      "1804": "Año de la coronación de Napoleón I, el 2 de diciembre de 1804 en Notre-Dame de París.",
+      "1792": "Año de la toma de las Tullerías (10 de agosto) y de la abolición de la monarquía (21 de septiembre de 1792)."
+    },
+    "explication": "Esta fortaleza-prisión solo tenía siete presos aquel día, pero su toma se convirtió en símbolo del levantamiento popular contra la arbitrariedad real. El 14 de julio no es fiesta nacional hasta 1880; la fecha recuerda también la fiesta de la Federación, celebrada el 14 de julio de 1790 en el primer aniversario de la toma.\n\nFuente: https://fr.wikipedia.org/wiki/Prise_de_la_Bastille",
+    "astuce": null
+  },
+  {
+    "id": "10641f98-4b4a-45d2-adcc-60ff14737ed7",
+    "statut": "traduite",
+    "enonce": "¿En qué año se produjo la matanza de San Bartolomé, en la que varios miles de protestantes fueron asesinados en París y en provincias?",
+    "reponse": "1572",
+    "choix": [
+      "1572",
+      "1598",
+      "1562",
+      "1610"
+    ],
+    "notesParChoix": {
+      "1598": "Año del edicto de Nantes, que pone fin a las guerras de religión veintiséis años después.",
+      "1562": "Año de la matanza de Wassy, que desencadena la primera guerra de religión, diez años antes.",
+      "1610": "Año del asesinato de Enrique IV, casi cuarenta años después de la matanza."
+    },
+    "explication": "En la noche del 23 al 24 de agosto de 1572, seis días después de la boda de Enrique de Navarra y Margarita de Valois, estalló en París una matanza de protestantes que luego se extendió a otras ciudades del reino. Aquellas nupcias pasaron a la historia como las «bodas rojas».\n\nFuente: https://fr.wikipedia.org/wiki/Massacre_de_la_Saint-Barthélemy",
+    "astuce": null
+  },
+  {
+    "id": "8f77f3ea-f50a-40dc-93aa-e1249dc07c00",
+    "statut": "traduite",
+    "enonce": "¿En qué año se sitúa el Gran Cisma de Oriente, que separa la Iglesia católica romana y la Iglesia ortodoxa?",
+    "reponse": "1054",
+    "choix": [
+      "1054",
+      "1204",
+      "800",
+      "1517"
+    ],
+    "notesParChoix": {
+      "1204": "Año del saqueo de Constantinopla por la cuarta cruzada: la ruptura se vuelve entonces irremediable, pero el cisma se sigue fechando en 1054.",
+      "800": "Año de la coronación imperial de Carlomagno, más de dos siglos antes del cisma.",
+      "1517": "Año de las 95 tesis de Lutero, que abre una ruptura distinta, dentro de la Iglesia de Occidente."
+    },
+    "explication": "El 16 de julio de 1054, el cardenal Humberto excomulgó al patriarca de Constantinopla Miguel Cerulario, acto fundador del cisma entre Roma y Constantinopla, aunque la ruptura no se volvió irremediable hasta el saqueo de 1204.\n\nFuente: https://fr.wikipedia.org/wiki/Séparation_des_Églises_d'Orient_et_d'Occident",
+    "astuce": null
+  },
+  {
+    "id": "6c78f275-8713-4e6a-bffc-a52b49c30d88",
+    "statut": "traduite",
+    "enonce": "¿En qué año se proclamó el Imperio alemán en la Galería de los Espejos del palacio de Versalles?",
+    "reponse": "1871",
+    "choix": [
+      "1871",
+      "1870",
+      "1866",
+      "1848"
+    ],
+    "notesParChoix": {
+      "1870": "Año del comienzo de la guerra franco-prusiana y de la batalla de Sedán, unos meses antes.",
+      "1866": "Año de la guerra austro-prusiana, una etapa anterior de la unificación alemana.",
+      "1848": "Año de la Primavera de los pueblos, que incluye un primer intento fallido de unidad alemana."
+    },
+    "explication": "El 18 de enero de 1871, en plena guerra franco-prusiana, se proclamó el Imperio alemán en Versalles, unificando los Estados alemanes bajo la autoridad del rey Guillermo I de Prusia.\n\nFuente: https://fr.wikipedia.org/wiki/Empire_allemand",
+    "astuce": "Guerra de 1870, Imperio de 1871: el Imperio alemán nace de esa guerra, al año siguiente."
+  },
+  {
+    "id": "074c58fa-275d-4aaf-b9f9-cb55fa867536",
+    "statut": "traduite",
+    "enonce": "¿En qué año el ejército inglés de Enrique V aplastó a un ejército francés muy superior en número en la batalla de Azincourt?",
+    "reponse": "1415",
+    "choix": [
+      "1415",
+      "1356",
+      "1429",
+      "1346"
+    ],
+    "notesParChoix": {
+      "1356": "Año de la batalla de Poitiers, otra derrota francesa de la guerra de los Cien Años.",
+      "1429": "Año en que Juana de Arco levanta el asedio de Orleans, lo que cambia el curso de la guerra.",
+      "1346": "Año de la batalla de Crécy, gran derrota francesa de los comienzos de la guerra de los Cien Años."
+    },
+    "explication": "El 25 de octubre de 1415, pese a una clara inferioridad numérica, el ejército de Enrique V de Inglaterra infligió una derrota desastrosa a la caballería francesa en Azincourt.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_d'Azincourt",
+    "astuce": "Azincourt es Marignano (1515) menos un siglo: 1415."
+  },
+  {
+    "id": "9c3a7b28-9d48-444e-bac4-9efeac94bea7",
+    "statut": "traduite",
+    "enonce": "¿En qué año murió el explorador británico James Cook en un enfrentamiento con nativos de Hawái?",
+    "reponse": "1779",
+    "choix": [
+      "1779",
+      "1768",
+      "1770",
+      "1789"
+    ],
+    "notesParChoix": {
+      "1768": "Año en que parte en su primer gran viaje de exploración por el Pacífico.",
+      "1770": "Año en que Cook cartografía la costa este de Australia, durante su primer viaje.",
+      "1789": "Año de la Revolución francesa, diez años después de la muerte de Cook."
+    },
+    "explication": "El 14 de febrero de 1779, James Cook murió en la bahía de Kealakekua, en Hawái, durante un altercado ocurrido en su tercer viaje de exploración del Pacífico.\n\nFuente: https://fr.wikipedia.org/wiki/James_Cook",
+    "astuce": "Cook muere un 14, diez años antes del 14 de julio de 1789: el 14 de febrero de 1779."
+  },
+  {
+    "id": "bf586963-9c81-44b0-ae3c-018caf930836",
+    "statut": "traduite",
+    "enonce": "¿En qué año la batalla de Ayacucho, ganada por el general Antonio José de Sucre, selló la independencia de Sudamérica frente a España?",
+    "reponse": "1824",
+    "choix": [
+      "1824",
+      "1810",
+      "1898",
+      "1830"
+    ],
+    "notesParChoix": {
+      "1810": "Año en que se forman muchas juntas en la América española, al inicio de las guerras de independencia, catorce años antes de Ayacucho.",
+      "1898": "Año de la guerra hispano-estadounidense, en la que España pierde Cuba, Puerto Rico y Filipinas.",
+      "1830": "Año de la muerte de Simón Bolívar, seis años después de Ayacucho."
+    },
+    "explication": "El 9 de diciembre de 1824, en Perú, las tropas independentistas al mando de Sucre derrotaron al ejército realista en Ayacucho y lograron la capitulación del virrey: terminaba el dominio español en el continente, aunque la fortaleza del Callao no se rindió hasta enero de 1826.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_d'Ayacucho",
+    "astuce": "1824: Sudamérica se libera el año en que Beethoven estrena su Novena y su «Oda a la alegría»."
+  }
+]

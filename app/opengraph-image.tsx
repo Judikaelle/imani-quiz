@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-/** L'aperçu d'un lien partagé — Discord, WhatsApp, X, iMessage —, le même dans les deux langues. */
+/** L'aperçu d'un lien partagé — Discord, WhatsApp, X, iMessage —, le même dans toutes les langues. */
 export const alt = "Imani Quiz";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

@@ -130,6 +130,12 @@ describe("detacherSource", () => {
     assert.equal(detacherSource("Voir https://").source, null);
   });
 
+  it("détache aussi la source d'une explication en espagnol", () => {
+    const { texte, source } = detacherSource("Saturno tiene 274 lunas.\n\nFuente: https://es.wikipedia.org/wiki/Saturno");
+    assert.equal(texte, "Saturno tiene 274 lunas.");
+    assert.equal(source?.url, "https://es.wikipedia.org/wiki/Saturno");
+  });
+
   it("supporte un texte absent", () => {
     assert.deepEqual(detacherSource(null), { texte: "", source: null });
   });

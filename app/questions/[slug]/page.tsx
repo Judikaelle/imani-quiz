@@ -4,7 +4,7 @@ import { ReponseDevoilee } from "@/components/questions/reponse-devoilee";
 import { ExplicationSaillante } from "@/components/quiz/explication-saillante";
 import { DuelStage } from "@/components/quiz/duel-stage";
 import { langueDeLaRequete, traductions } from "@/lib/i18n/serveur";
-import type { Langue } from "@/lib/i18n/langues";
+import { LANGUES, type Langue } from "@/lib/i18n/langues";
 import { detacherLesSources } from "@/lib/quiz/explication";
 import { adresseEn, ADRESSE_DU_SITE } from "@/lib/seo/public";
 import { CHEMIN_DES_QUESTIONS, idDuSlug, slugDe } from "@/lib/seo/questions";
@@ -32,9 +32,8 @@ async function lire(slug: string): Promise<{ q: QuestionPublique; langue: Langue
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [{ q, langue }, t] = await Promise.all([lire(slug), traductions()]);
-  const autre: Langue = langue === "fr" ? "en" : "fr";
-  const ailleurs = await questionPublique(q.id, autre);
-  const versions = { [langue]: adresseEn(q.chemin, langue), ...(ailleurs ? { [autre]: adresseEn(ailleurs.chemin, autre) } : {}) };
+  const partout = await Promise.all(LANGUES.map((l) => (l === langue ? q : questionPublique(q.id, l))));
+  const versions: Partial<Record<Langue, string>> = Object.fromEntries(LANGUES.flatMap((l, i) => (partout[i] ? [[l, adresseEn(partout[i].chemin, l)]] : [])));
   return {
     title: q.question,
     description: t.questionsPubliques.descriptionDeLaPage(q.question),

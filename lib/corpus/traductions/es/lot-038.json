@@ -1,0 +1,821 @@
+[
+  {
+    "id": "02afa7fb-21b7-4220-9171-ad08d5280dc4",
+    "statut": "traduite",
+    "enonce": "¿A qué rey de Francia, que reinó 72 años, se le apodó el «Rey Sol»?",
+    "reponse": "Luis XIV",
+    "choix": [
+      "Luis XIV",
+      "Luis XV",
+      "Luis XIII",
+      "Francisco I"
+    ],
+    "notesParChoix": null,
+    "explication": "Su reinado, el más largo de la historia de Francia (1643-1715), comenzó cuando solo tenía 4 años; está marcado por el apogeo de la monarquía absoluta y la construcción del palacio de Versalles.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_XIV",
+    "astuce": null
+  },
+  {
+    "id": "c61f3e45-caf1-453b-bb39-6e53afa81fd4",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Francia, llamado «el Bienamado», reinó durante la mayor parte del siglo XVIII antes de la Revolución?",
+    "reponse": "Luis XV",
+    "choix": [
+      "Luis XV",
+      "Luis XIV",
+      "Luis XVI",
+      "Luis XIII"
+    ],
+    "notesParChoix": null,
+    "explication": "Rey a los cinco años, a la muerte de Luis XIV en 1715, reinó hasta 1774. «Bienamado» al principio de su reinado, acabó siendo muy impopular en París, donde su muerte dio lugar a alegres festejos.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_XV",
+    "astuce": "Luis XV sube al trono en 17-QUINCE: su número está en la fecha."
+  },
+  {
+    "id": "4d60ea70-599b-45cd-b066-71ec2d4f1aaf",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Hungría murió en 1526 en la batalla de Mohács, derrota que entregó gran parte de su reino a los otomanos?",
+    "reponse": "Luis II Jagellón",
+    "choix": [
+      "Luis II Jagellón",
+      "Matías Corvino",
+      "Esteban Báthory",
+      "Segismundo de Luxemburgo"
+    ],
+    "notesParChoix": {
+      "Matías Corvino": "Rey de Hungría del Renacimiento, muerto en 1490, varias décadas antes de Mohács.",
+      "Esteban Báthory": "Príncipe de Transilvania que fue rey de Polonia a finales del siglo XVI.",
+      "Segismundo de Luxemburgo": "Rey de Hungría vencido por los otomanos en Nicópolis en 1396, mucho antes de Mohács."
+    },
+    "explication": "El 29 de agosto de 1526, en Mohács, el ejército húngaro fue aplastado por los otomanos y el rey Luis II Jagellón murió al huir del campo de batalla; la derrota provocó el reparto duradero del reino de Hungría.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Mohács_(1526)",
+    "astuce": "Último Jagellón de Hungría, Luis II, de 20 años, se ahoga en un arroyo al huir de Mohács."
+  },
+  {
+    "id": "efb09e14-257c-4dd8-8d75-936683958f4a",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Macedonia, discípulo de Aristóteles, conquistó un imperio que se extendía hasta la India en el siglo IV a. C.?",
+    "reponse": "Alejandro Magno",
+    "choix": [
+      "Alejandro Magno",
+      "Filipo II",
+      "Darío III",
+      "Ptolomeo I"
+    ],
+    "notesParChoix": null,
+    "explication": "Muerto con solo 32 años, no perdió ni una sola batalla en una década de campañas militares.\n\nFuente: https://fr.wikipedia.org/wiki/Alexandre_le_Grand",
+    "astuce": "ALEJANDRÍA de Egipto lleva el nombre de ALEJANDRo, que la funda en 331 a. C."
+  },
+  {
+    "id": "16da8867-cb79-400f-84dd-455eb80d4b1c",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de los francos fue coronado «emperador de los romanos» por el papa en el año 800?",
+    "reponse": "Carlomagno",
+    "choix": [
+      "Carlomagno",
+      "Clodoveo",
+      "Carlos Martel",
+      "Pipino el Breve"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta coronación por el papa León III el día de Navidad del año 800 resucitó simbólicamente el Imperio romano de Occidente, desaparecido tres siglos antes, bajo una autoridad cristiana franca.\n\nFuente: https://fr.wikipedia.org/wiki/Charlemagne",
+    "astuce": "Del Breve al Magno: Pipino el Breve fue rey; su hijo Carlos el Magno, emperador."
+  },
+  {
+    "id": "41813e4e-25ab-42f8-83b1-a7b56ef7238b",
+    "statut": "traduite",
+    "enonce": "¿Qué rey persa lanzó la primera invasión de Grecia, rechazada por los atenienses en Maratón?",
+    "reponse": "Darío I",
+    "choix": [
+      "Darío I",
+      "Jerjes I",
+      "Ciro el Grande",
+      "Artajerjes I"
+    ],
+    "notesParChoix": {
+      "Jerjes I": "Su hijo, que dirige la segunda invasión persa diez años después, vencida en Salamina.",
+      "Ciro el Grande": "Fundador del Imperio persa, muerto hacia 530 a. C., unos cuarenta años antes de Maratón.",
+      "Artajerjes I": "Hijo de Jerjes I, no sube al trono hasta 465 a. C., veinticinco años después de Maratón."
+    },
+    "explication": "Darío I envió una expedición de castigo contra Atenas y Eretria, aplastada en Maratón en 490 a. C.; murió preparando su revancha.\n\nFuente: https://fr.wikipedia.org/wiki/Darius_Ier",
+    "astuce": "D antes de J, como en el abecedario: Maratón para Darío, luego Salamina para su hijo Jerjes."
+  },
+  {
+    "id": "a4431dce-3e1c-4d59-964e-6a6e936a20bf",
+    "statut": "traduite",
+    "enonce": "¿Qué rey persa hizo cruzar el Helesponto a su ejército por un puente de barcas para invadir Grecia, antes de ser vencido en Salamina?",
+    "reponse": "Jerjes I",
+    "choix": [
+      "Jerjes I",
+      "Darío I",
+      "Ciro el Grande",
+      "Cambises II"
+    ],
+    "notesParChoix": {
+      "Darío I": "Su padre, vencido en Maratón en 490 a. C. durante la primera invasión persa.",
+      "Ciro el Grande": "Fundador del Imperio persa aqueménida, muerto en 530 a. C., mucho antes de las guerras médicas.",
+      "Cambises II": "Hijo de Ciro y conquistador de Egipto, reina antes de Darío I, no durante las guerras médicas."
+    },
+    "explication": "Hijo de Darío I, Jerjes I dirigió la segunda invasión persa de Grecia a partir de 480 a. C.; su flota fue destruida en Salamina ese mismo año.\n\nFuente: https://fr.wikipedia.org/wiki/Xerxès_Ier",
+    "astuce": "Una tormenta rompió su primer puente: Jerjes hizo azotar el Helesponto con trescientos latigazos."
+  },
+  {
+    "id": "618da779-854f-436c-9e12-8d4237401929",
+    "statut": "traduite",
+    "enonce": "¿Qué soberano completó la unificación de China en 221 a. C. y se proclamó «primer emperador»?",
+    "reponse": "Qin Shi Huang",
+    "choix": [
+      "Qin Shi Huang",
+      "Liu Bang",
+      "Wu Di",
+      "Kublai Kan"
+    ],
+    "notesParChoix": {
+      "Liu Bang": "Fundador de la dinastía Han, que sucede a la dinastía Qin unos años después.",
+      "Wu Di": "Emperador Han del siglo II a. C., varias generaciones después de Qin Shi Huang.",
+      "Kublai Kan": "Emperador mongol que funda la dinastía Yuan en China, en el siglo XIII d. C."
+    },
+    "explication": "En 221 a. C., Ying Zheng, rey de Qin, completó la conquista de los últimos Reinos combatientes y tomó el título de Shi Huangdi, «primer augusto soberano»: la historia lo recuerda como Qin Shi Huang, «Primer Emperador de Qin». Mandó levantar, entre otras cosas, el ejército de terracota.\n\nFuente: https://fr.wikipedia.org/wiki/Qin_Shi_Huang",
+    "astuce": "El nombre de CHINa vendría de QIN: lógico para el rey de Qin que la unifica, Qin Shi Huang."
+  },
+  {
+    "id": "7baad187-c229-47d0-bf82-67cde62fccf1",
+    "statut": "traduite",
+    "enonce": "¿Qué soberano franco mandó construir la capilla palatina de Aquisgrán, donde fue enterrado?",
+    "reponse": "Carlomagno",
+    "choix": [
+      "Carlomagno",
+      "Pipino el Breve",
+      "Ludovico Pío",
+      "Clodoveo"
+    ],
+    "notesParChoix": {
+      "Pipino el Breve": "Padre de Carlomagno: tenía un palacio en Aquisgrán, pero la capilla palatina es obra de su hijo.",
+      "Ludovico Pío": "Hijo de Carlomagno, coronado por él en Aquisgrán en 813: heredó la capilla, no la construyó.",
+      "Clodoveo": "Rey merovingio muerto en 511, casi tres siglos antes de la capilla."
+    },
+    "explication": "Comenzada hacia 792 y consagrada en 804, formaba parte del palacio donde Carlomagno, impulsor del renacimiento carolingio, residió la mayor parte del tiempo a partir de 790. Allí se coronaron reyes durante seis siglos; hoy está integrada en la catedral.\n\nFuente: https://fr.wikipedia.org/wiki/Chapelle_palatine_d%27Aix-la-Chapelle",
+    "astuce": null
+  },
+  {
+    "id": "b609d4be-8b9a-414c-80ab-83efb6389610",
+    "statut": "traduite",
+    "enonce": "¿Qué soberano inca, proclamado emperador hacia 1438, inició la gran expansión que convirtió el reino del Cuzco en un inmenso imperio?",
+    "reponse": "Pachacútec",
+    "choix": [
+      "Pachacútec",
+      "Atahualpa",
+      "Huayna Cápac",
+      "Manco Cápac"
+    ],
+    "notesParChoix": {
+      "Atahualpa": "Último emperador del Imperio inca independiente, capturado y ejecutado por los españoles de Pizarro en 1533.",
+      "Huayna Cápac": "Nieto de Pachacútec, reina desde finales del siglo XV hasta su muerte, entre 1525 y 1528.",
+      "Manco Cápac": "Antepasado mítico de los incas, fundador de su dinastía en el Cuzco según las leyendas."
+    },
+    "explication": "Según la tradición, acababa de rechazar a los chancas que atacaban el Cuzco; se le atribuyen también el templo del Sol del Cuzco y la fortaleza de Sacsayhuamán.\n\nFuente: https://fr.wikipedia.org/wiki/Pachacutec",
+    "astuce": "Pachacútec, «el transformador»: transformó el reino del Cuzco en imperio."
+  },
+  {
+    "id": "b11cb451-fae7-4dda-9331-180323a6a4c1",
+    "statut": "traduite",
+    "enonce": "¿Qué soberano gobernaba Tenochtitlan cuando el conquistador Hernán Cortés fue recibido allí, en noviembre de 1519?",
+    "reponse": "Moctezuma II",
+    "choix": [
+      "Moctezuma II",
+      "Cuauhtémoc",
+      "Cuitláhuac",
+      "Atahualpa"
+    ],
+    "notesParChoix": {
+      "Cuauhtémoc": "Último soberano de Tenochtitlan: reina durante el asedio de 1521, y Cortés lo hace ejecutar en 1525.",
+      "Cuitláhuac": "Hermano de Moctezuma, que le sucede en 1520 y muere de viruela unos meses después.",
+      "Atahualpa": "Soberano inca, capturado por Francisco Pizarro en noviembre de 1532: el otro gran imperio abatido por los conquistadores."
+    },
+    "explication": "Moctezuma II recibió a Cortés el 8 de noviembre de 1519 en la calzada que llevaba a la ciudad y alojó a los españoles en su palacio, antes de convertirse allí en su prisionero; murió el 29 de junio de 1520 en circunstancias mal conocidas, en vísperas de la Noche Triste.\n\nFuente: https://fr.wikipedia.org/wiki/Moctezuma_II",
+    "astuce": "La diarrea del viajero en México se apoda «venganza de MOCTEZUMA»: el que recibió a Cortés."
+  },
+  {
+    "id": "c5bb4e3b-300d-4a9a-8f09-38e083063524",
+    "statut": "traduite",
+    "enonce": "¿Qué sultán recuperó Jerusalén de los cruzados en 1187, lo que provocó el lanzamiento de la tercera cruzada?",
+    "reponse": "Saladino",
+    "choix": [
+      "Saladino",
+      "Baibars",
+      "Nur al-Din",
+      "Mehmed II"
+    ],
+    "notesParChoix": {
+      "Baibars": "Sultán mameluco del siglo XIII, algo posterior a Saladino.",
+      "Nur al-Din": "Soberano de Siria y mentor de Saladino, muerto en 1174, antes de recuperar Jerusalén.",
+      "Mehmed II": "Sultán otomano que toma Constantinopla en 1453, varios siglos después."
+    },
+    "explication": "En 1187, tras su victoria en Hattin, Saladino sitió y luego recuperó Jerusalén, poniendo fin a 88 años de dominio cruzado sobre la ciudad.\n\nFuente: https://fr.wikipedia.org/wiki/Saladin",
+    "astuce": "Nur al-Din muere en 1174 sin Jerusalén; Saladino, su antiguo lugarteniente, la toma en 1187."
+  },
+  {
+    "id": "d5a9a9cb-58fb-4fde-bf6d-7f9403f4a26d",
+    "statut": "traduite",
+    "enonce": "¿Qué sultán otomano no logró tomar Viena en el asedio de 1529, lo que marcó el límite occidental de la expansión otomana en Europa central?",
+    "reponse": "Solimán el Magnífico",
+    "choix": [
+      "Solimán el Magnífico",
+      "Bayaceto I",
+      "Mehmed II",
+      "Selim I"
+    ],
+    "notesParChoix": {
+      "Bayaceto I": "Sultán de finales del siglo XIV, muerto en 1403, más de un siglo antes del asedio.",
+      "Mehmed II": "Sultán del siglo XV, muerto en 1481, casi medio siglo antes del asedio.",
+      "Selim I": "Padre de Solimán, muerto en 1520, nueve años antes del asedio."
+    },
+    "explication": "Del 27 de septiembre al 14 de octubre de 1529, el ejército de Solimán el Magnífico sitió Viena sin lograr tomarla antes del invierno; el fracaso fijó de forma duradera la frontera entre los mundos otomano y habsburgo.\n\nFuente: https://fr.wikipedia.org/wiki/Siège_de_Vienne_(1529)",
+    "astuce": "Mehmed II toma Constantinopla en 1453; Solimán el Magnífico se estrella contra Viena en 1529."
+  },
+  {
+    "id": "ae8bdc00-e2f0-4a0c-91e9-e5746b8722ff",
+    "statut": "traduite",
+    "enonce": "¿Qué sultán otomano aplastó, en 1396 cerca de Nicópolis, una gran cruzada europea encabezada por el rey de Hungría Segismundo de Luxemburgo?",
+    "reponse": "Bayaceto I",
+    "choix": [
+      "Bayaceto I",
+      "Mehmed II",
+      "Solimán el Magnífico",
+      "Osmán I"
+    ],
+    "notesParChoix": {
+      "Mehmed II": "Sultán otomano que tomó Constantinopla en 1453, casi sesenta años después de Nicópolis.",
+      "Solimán el Magnífico": "Sultán del siglo XVI, vencedor en Mohács en 1526 y sitiador de Viena en 1529.",
+      "Osmán I": "Fundador legendario de la dinastía otomana hacia 1299, mucho antes de Nicópolis."
+    },
+    "explication": "El 25 de septiembre de 1396 (el 28 según otras fuentes), Bayaceto I, apodado «el Rayo», aplastó a un ejército de cruzados cuya vanguardia era la caballería francesa de Juan de Nevers, futuro Juan sin Miedo. Esta derrota puso fin a las grandes cruzadas de Europa occidental.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Nicopolis",
+    "astuce": "El Rayo de Nicópolis se apaga en Ankara: en 1402, Tamerlán captura a Bayaceto."
+  },
+  {
+    "id": "64b83f4b-38ec-4637-9536-3d4866f43063",
+    "statut": "traduite",
+    "enonce": "¿Qué senador romano, amigo cercano de Julio César, es célebre por haber participado en su asesinato en 44 a. C.?",
+    "reponse": "Marco Junio Bruto",
+    "choix": [
+      "Marco Junio Bruto",
+      "Marco Antonio",
+      "Cicerón",
+      "Pompeyo"
+    ],
+    "notesParChoix": {
+      "Marco Antonio": "Fiel a César, los conjurados lo perdonaron a petición de Bruto, a quien venció luego en Filipos.",
+      "Cicerón": "Los conjurados le ocultaron su plan por temor a que su prudencia los frenara.",
+      "Pompeyo": "Rival de César, había muerto en Egipto ya en 48 a. C., cuatro años antes de los idus de marzo."
+    },
+    "explication": "Según Suetonio, que lo da como un rumor, César le habría dicho en griego «¿Tú también, hijo mío?»; pasada al latín como «Tu quoque, mi fili», la frase se ha vuelto el emblema de la traición en Occidente.\n\nFuente: https://fr.wikipedia.org/wiki/Marcus_Junius_Brutus",
+    "astuce": "«Et tu, Brute?»: en Shakespeare, César muere increpando a Bruto."
+  },
+  {
+    "id": "02f206c2-7028-46b0-b3e6-3231d2e25c77",
+    "statut": "traduite",
+    "enonce": "¿Qué texto secreto, acordado en 1916 entre Francia y el Reino Unido, definió, en plena Primera Guerra Mundial, un reparto de influencia sobre los territorios árabes del Imperio otomano?",
+    "reponse": "El acuerdo Sykes-Picot",
+    "choix": [
+      "El acuerdo Sykes-Picot",
+      "La declaración Balfour",
+      "El tratado de Sèvres",
+      "El tratado de Lausana"
+    ],
+    "notesParChoix": {
+      "La declaración Balfour": "Texto británico de 1917 favorable a un hogar nacional judío en Palestina, distinto de este acuerdo.",
+      "El tratado de Sèvres": "Tratado de 1920 que desmembra oficialmente el vencido Imperio otomano.",
+      "El tratado de Lausana": "Tratado de 1923 que fija las fronteras de la Turquía moderna, en sustitución del de Sèvres."
+    },
+    "explication": "Negociado en secreto y firmado en mayo de 1916, el acuerdo Sykes-Picot, por el británico Mark Sykes y el francés François Georges-Picot, preveía repartir las provincias árabes del Imperio otomano en zonas de influencia francesa y británica.\n\nFuente: https://fr.wikipedia.org/wiki/Accords_Sykes-Picot",
+    "astuce": null
+  },
+  {
+    "id": "bfe48596-0834-492b-92f6-ae79e1a54095",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado de 1420, firmado por el rey de Francia Carlos VI bajo la influencia del duque de Borgoña, convertía al rey de Inglaterra Enrique V en heredero de la corona francesa en perjuicio del delfín?",
+    "reponse": "El tratado de Troyes",
+    "choix": [
+      "El tratado de Troyes",
+      "El tratado de Brétigny",
+      "El tratado de Picquigny",
+      "El tratado de Arrás"
+    ],
+    "notesParChoix": {
+      "El tratado de Brétigny": "Acuerdo de 1360 que suspende la guerra de los Cien Años: es Eduardo III quien renuncia allí a reclamar la corona de Francia.",
+      "El tratado de Picquigny": "Acuerdo de 1475 entre Luis XI y Eduardo IV, que pone fin a una campaña inglesa.",
+      "El tratado de Arrás": "Acuerdo de 1435 que reconcilia a Carlos VII con el duque de Borgoña."
+    },
+    "explication": "Firmado el 21 de mayo de 1420 en Troyes bajo la influencia del duque de Borgoña Felipe el Bueno, el tratado desheredó al delfín Carlos en favor de Enrique V de Inglaterra, que debía unir ambas coronas.\n\nFuente: https://fr.wikipedia.org/wiki/Traité_de_Troyes",
+    "astuce": "Como el caballo de TROYa, el tratado de TROYes mete al enemigo inglés en casa."
+  },
+  {
+    "id": "244e4dee-f235-4ee5-a12b-b10b4799f7f7",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado de 1648 puso fin a la guerra de los Treinta Años en Europa?",
+    "reponse": "La paz de Westfalia",
+    "choix": [
+      "La paz de Westfalia",
+      "El tratado de Utrecht",
+      "El tratado de Tilsit",
+      "La paz de Augsburgo"
+    ],
+    "notesParChoix": null,
+    "explication": "Firmados en Münster y Osnabrück, los tratados de Westfalia pusieron fin a uno de los conflictos más mortíferos de la historia europea, iniciado treinta años antes, en 1618. A menudo se los considera el acta de nacimiento del sistema moderno de Estados soberanos, una lectura que algunos historiadores juzgan hoy exagerada. La paz de Augsburgo, en cambio, es de 1555.\n\nFuente: https://fr.wikipedia.org/wiki/Paix_de_Westphalie",
+    "astuce": "Utrecht cierra la sucesión española, Westfalia la guerra de los Treinta Años."
+  },
+  {
+    "id": "348e8056-3d33-4871-a62b-52122e6960d4",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado de 1783 puso fin oficialmente a la guerra de independencia estadounidense, al reconocer Gran Bretaña la independencia de Estados Unidos?",
+    "reponse": "El tratado de París",
+    "choix": [
+      "El tratado de París",
+      "El tratado de Versalles",
+      "El tratado de Gante",
+      "La Declaración de Independencia"
+    ],
+    "notesParChoix": {
+      "El tratado de Versalles": "Firmado el mismo día, el 3 de septiembre de 1783, pero entre Gran Bretaña por un lado y Francia y España por otro: no contiene el reconocimiento de Estados Unidos. Nada que ver con el de 1919.",
+      "El tratado de Gante": "Firmado en 1814, pone fin a la guerra anglo-estadounidense de 1812.",
+      "La Declaración de Independencia": "Adoptada el 4 de julio de 1776, proclama una independencia que Gran Bretaña no reconoce hasta 1783; no es un tratado."
+    },
+    "explication": "Firmado el 3 de septiembre de 1783 entre Estados Unidos y Gran Bretaña, fija además las fronteras del nuevo Estado hasta el Misisipi. El mismo día, en Versalles, Gran Bretaña firmaba la paz con Francia y España: nada que ver con el tratado de Versalles de 1919.\n\nFuente: https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Paris_(1783)",
+    "astuce": "Estrella de los salones, Franklin firma en París, en 1783, la paz que reconoce a Estados Unidos."
+  },
+  {
+    "id": "b75e2e21-82e6-4785-bf58-6e58b7411e00",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado de 1842, que puso fin a la primera guerra del Opio, cedió entre otras cosas la isla de Hong Kong a Gran Bretaña?",
+    "reponse": "El tratado de Nankín",
+    "choix": [
+      "El tratado de Nankín",
+      "El tratado de Tianjin",
+      "El tratado de Shimonoseki",
+      "El tratado de Portsmouth"
+    ],
+    "notesParChoix": {
+      "El tratado de Tianjin": "Tratado de 1858, tras la segunda guerra del Opio, posterior.",
+      "El tratado de Shimonoseki": "Tratado de 1895 que pone fin a la guerra sino-japonesa, sin relación con el opio.",
+      "El tratado de Portsmouth": "Tratado de 1905 que pone fin a la guerra ruso-japonesa."
+    },
+    "explication": "Firmado el 29 de agosto de 1842, el tratado de Nankín puso fin a la primera guerra del Opio, cedió la isla de Hong Kong al Reino Unido y abrió cinco puertos chinos al comercio británico.\n\nFuente: https://fr.wikipedia.org/wiki/Première_guerre_de_l'opium",
+    "astuce": "Nankín 1842 cede Hong Kong a los ingleses; Shimonoseki 1895 cede Taiwán a los japoneses."
+  },
+  {
+    "id": "c4305363-326a-4719-800e-56bf8da8d12a",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado de 1919 puso fin oficialmente al estado de guerra entre Alemania y los Aliados tras la Primera Guerra Mundial?",
+    "reponse": "El tratado de Versalles",
+    "choix": [
+      "El tratado de Versalles",
+      "El tratado de Sèvres",
+      "El tratado de Saint-Germain",
+      "El armisticio de Compiègne"
+    ],
+    "notesParChoix": {
+      "El tratado de Sèvres": "Firmado en 1920 con el Imperio otomano, no concierne a Alemania.",
+      "El tratado de Saint-Germain": "Firmado también en 1919, pero con otro vencido que no es Alemania.",
+      "El armisticio de Compiègne": "Firmado el 11 de noviembre de 1918, calla las armas sin poner fin al estado de guerra."
+    },
+    "explication": "Firmado el 28 de junio de 1919 en la Galería de los Espejos —donde se había proclamado el Imperio alemán en 1871—, este tratado impuso a Alemania cuantiosas reparaciones, condiciones a menudo citadas entre las causas de la Segunda Guerra Mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Traité_de_Versailles_(1919)",
+    "astuce": "Un vencido, un suburbio: Versalles Alemania, Saint-Germain Austria, Sèvres los otomanos."
+  },
+  {
+    "id": "39afa564-05cb-4618-880c-34a3eff81b8f",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado de 911, acordado entre el rey Carlos el Simple y el jefe vikingo Rollón, funda el ducado de Normandía?",
+    "reponse": "El tratado de Saint-Clair-sur-Epte",
+    "choix": [
+      "El tratado de Saint-Clair-sur-Epte",
+      "El tratado de Verdún",
+      "El tratado de Meerssen",
+      "El tratado de Ribemont"
+    ],
+    "notesParChoix": {
+      "El tratado de Verdún": "Tratado de 843 que reparte el Imperio carolingio entre los nietos de Carlomagno.",
+      "El tratado de Meerssen": "Tratado de 870 que vuelve a repartir la Lotaringia entre Francia occidental y oriental.",
+      "El tratado de Ribemont": "Tratado de 880: los reyes de Francia occidental ceden a Luis el Joven su parte de Lotaringia a cambio de neutralidad. No se da ninguna tierra a los vikingos."
+    },
+    "explication": "En 911, Carlos el Simple cedió a Rollón un territorio en torno a Ruan a cambio de su conversión y fidelidad, sentando las bases del ducado de Normandía. El Epte sigue separando Normandía de la Isla de Francia.\n\nFuente: https://fr.wikipedia.org/wiki/Rollon",
+    "astuce": "Rollón recibe las tierras «entre el EPTE y el mar», en el tratado de Saint-Clair-sur-EPTE."
+  },
+  {
+    "id": "fdadf248-25cb-4cbe-93d6-2ffc05ed2167",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado, firmado en 1659, pone fin a la guerra entre Francia y España y prevé el matrimonio de Luis XIV con la infanta María Teresa?",
+    "reponse": "El tratado de los Pirineos",
+    "choix": [
+      "El tratado de los Pirineos",
+      "El tratado de Nimega",
+      "El tratado de Utrecht",
+      "El tratado de Aquisgrán"
+    ],
+    "notesParChoix": {
+      "El tratado de Nimega": "Firmado también bajo Luis XIV, pero casi veinte años después.",
+      "El tratado de Utrecht": "Muy posterior, y cierra otra guerra.",
+      "El tratado de Aquisgrán": "Nueve años posterior: cierra otra guerra entre Francia y España."
+    },
+    "explication": "Negociado por Mazarino, se firmó el 7 de noviembre en la isla de los Faisanes, en mitad del Bidasoa; Francia ganó entre otros el Rosellón y el Artois.\n\nFuente: https://fr.wikipedia.org/wiki/Trait%C3%A9_des_Pyr%C3%A9n%C3%A9es",
+    "astuce": "Firmado al pie de los Pirineos, en la isla de los Faisanes, que hoy cambia de país cada seis meses."
+  },
+  {
+    "id": "be59470e-9a5a-4118-b807-ea81897767cf",
+    "statut": "traduite",
+    "enonce": "¿Qué tratado, firmado en 1919, estableció la paz entre los Aliados y Austria al salir de la Primera Guerra Mundial?",
+    "reponse": "El tratado de Saint-Germain-en-Laye",
+    "choix": [
+      "El tratado de Saint-Germain-en-Laye",
+      "El tratado de Versalles",
+      "El tratado de Trianón",
+      "El tratado de Neuilly"
+    ],
+    "notesParChoix": {
+      "El tratado de Versalles": "Firmado el 28 de junio de 1919 con Alemania, no con Austria.",
+      "El tratado de Trianón": "Firmado el 4 de junio de 1920 con Hungría, la otra mitad de la antigua Austria-Hungría.",
+      "El tratado de Neuilly": "Firmado el 27 de noviembre de 1919 con Bulgaria."
+    },
+    "explication": "Firmado el 10 de septiembre de 1919 en el castillo de Saint-Germain-en-Laye, consagra el desmembramiento de la parte austriaca del imperio de los Habsburgo y prohíbe la unión de Austria con Alemania.\n\nFuente: https://fr.wikipedia.org/wiki/Trait%C3%A9_de_Saint-Germain-en-Laye_(1919)",
+    "astuce": "Saint-GERMain prohíbe a Austria unirse a los GERManos de Alemania."
+  },
+  {
+    "id": "107a6d10-36d4-41da-a6d9-6aa8a9aeb76b",
+    "statut": "traduite",
+    "enonce": "¿Qué acontecimiento de 1917 condujo directamente a la abdicación del zar Nicolás II de Rusia?",
+    "reponse": "La Revolución de Febrero",
+    "choix": [
+      "La Revolución de Febrero",
+      "La Revolución de Octubre",
+      "El Domingo Sangriento",
+      "El motín del acorazado Potemkin"
+    ],
+    "notesParChoix": null,
+    "explication": "Distinta de la Revolución de Octubre, que llevaría a los bolcheviques al poder ese mismo año, esta primera revolución de 1917 puso fin a tres siglos de la dinastía Románov.\n\nFuente: https://fr.wikipedia.org/wiki/Révolution_de_février",
+    "astuce": "Febrero va antes que octubre: primero cae el zar, luego los bolcheviques toman el poder."
+  },
+  {
+    "id": "402ee271-04a3-42eb-a16d-173fd4577512",
+    "statut": "traduite",
+    "enonce": "¿Qué acontecimiento del 9 y 10 de noviembre de 1938, en la Alemania nazi, marcó una escalada brutal de la persecución contra los judíos, con la destrucción de sinagogas y comercios?",
+    "reponse": "La Noche de los Cristales Rotos",
+    "choix": [
+      "La Noche de los Cristales Rotos",
+      "La Noche de los Cuchillos Largos",
+      "El Anschluss",
+      "La conferencia de Wannsee"
+    ],
+    "notesParChoix": {
+      "La Noche de los Cuchillos Largos": "Purga lanzada por Hitler del 29 de junio al 2 de julio de 1934 contra las SA de Ernst Röhm y opositores conservadores, no contra los judíos.",
+      "El Anschluss": "Anexión de Austria por la Alemania nazi, en marzo de 1938, ocho meses antes.",
+      "La conferencia de Wannsee": "Reunión de altos cargos nazis, el 20 de enero de 1942 en Berlín, para organizar la «solución final»: más de tres años después."
+    },
+    "explication": "Este pogromo organizado, llamado así por los escaparates rotos que cubrían las calles, marcó un giro hacia una persecución abiertamente violenta, preludio de las políticas de exterminio que seguirían durante la Segunda Guerra Mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Nuit_de_Cristal",
+    "astuce": null
+  },
+  {
+    "id": "df067910-0710-4471-8d68-60b0dad7ecb2",
+    "statut": "traduite",
+    "enonce": "¿Qué acontecimiento del 24 de octubre de 1929, llamado el «jueves negro», abrió la peor crisis económica del siglo XX?",
+    "reponse": "El crac bursátil de Wall Street",
+    "choix": [
+      "El crac bursátil de Wall Street",
+      "La quiebra de Lehman Brothers",
+      "El crac de 1987",
+      "El pánico bancario de 1907"
+    ],
+    "notesParChoix": null,
+    "explication": "El derrumbe repentino de las cotizaciones en la Bolsa de Nueva York precipitó una crisis económica mundial que duró toda la década de 1930.\n\nFuente: https://fr.wikipedia.org/wiki/Krach_de_1929",
+    "astuce": null
+  },
+  {
+    "id": "6e8a152b-ec65-4013-9196-6809a15b078b",
+    "statut": "traduite",
+    "enonce": "¿Qué acontecimiento del 28 de junio de 1914 desató el engranaje que llevó a la Primera Guerra Mundial?",
+    "reponse": "El asesinato del archiduque Francisco Fernando en Sarajevo",
+    "choix": [
+      "El asesinato del archiduque Francisco Fernando en Sarajevo",
+      "La invasión de Polonia",
+      "La batalla del Marne",
+      "El hundimiento del Lusitania"
+    ],
+    "notesParChoix": {
+      "La invasión de Polonia": "Lanzada por Alemania el 1 de septiembre de 1939, precipita a Europa en la Segunda Guerra Mundial.",
+      "La batalla del Marne": "Librada del 5 al 12 de septiembre de 1914, cuando la guerra ya estaba declarada.",
+      "El hundimiento del Lusitania": "Transatlántico británico torpedeado por un submarino alemán el 7 de mayo de 1915, en plena guerra."
+    },
+    "explication": "Este asesinato, cometido por un nacionalista serbio, activó en cadena un sistema de alianzas militares por toda Europa y convirtió una crisis regional balcánica en un conflicto mundial en pocas semanas.\n\nFuente: https://fr.wikipedia.org/wiki/Assassinat_de_Fran%C3%A7ois-Ferdinand_d%27Autriche",
+    "astuce": "Dos 28 de junio enmarcan la Gran Guerra: Sarajevo en 1914, Versalles en 1919."
+  },
+  {
+    "id": "c978adc6-e04d-4920-871c-f2c22185a5e9",
+    "statut": "traduite",
+    "enonce": "¿Qué acontecimiento del 6 de junio de 1944 marcó el comienzo de la liberación de la Francia continental, ocupada por la Alemania nazi?",
+    "reponse": "El desembarco de Normandía",
+    "choix": [
+      "El desembarco de Normandía",
+      "La liberación de París",
+      "La operación Antorcha",
+      "La batalla de las Ardenas"
+    ],
+    "notesParChoix": null,
+    "explication": "Más de 150 000 soldados aliados desembarcaron ese día en cinco playas normandas, en la mayor operación anfibia de la historia militar; la liberación completa de Francia no llegaría hasta varios meses después.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9barquement_de_Normandie",
+    "astuce": "El Día D cae el 6 del 6: la D quiere decir simplemente «día», como en D-Day."
+  },
+  {
+    "id": "067b0f7c-e063-473b-a17d-ea0c451edc7f",
+    "statut": "traduite",
+    "enonce": "¿Qué acontecimiento recuerda cada 17 de mayo el Día Internacional contra la Homofobia y la Transfobia?",
+    "reponse": "Sacar la homosexualidad de las enfermedades mentales",
+    "choix": [
+      "Sacar la homosexualidad de las enfermedades mentales",
+      "El inicio de los disturbios de Stonewall, en Nueva York",
+      "La primera boda del mismo sexo, en los Países Bajos",
+      "El nacimiento del activista Harvey Milk, de San Francisco"
+    ],
+    "notesParChoix": {
+      "El inicio de los disturbios de Stonewall, en Nueva York": "Los disturbios de Stonewall empezaron en la noche del 28 de junio de 1969, en el Stonewall Inn de Greenwich Village.",
+      "La primera boda del mismo sexo, en los Países Bajos": "Los Países Bajos, primer país en abrir el matrimonio a parejas del mismo sexo, lo hicieron el 1 de abril de 2001.",
+      "El nacimiento del activista Harvey Milk, de San Francisco": "Harvey Milk, elegido en 1977 para la junta de supervisores de San Francisco, nació el 22 de mayo de 1930."
+    },
+    "explication": "El 17 de mayo de 1990, la OMS dejó de clasificar la homosexualidad entre las enfermedades mentales, con la décima revisión de su Clasificación Internacional de Enfermedades, adoptada ese mes. El día, surgido por iniciativa del activista francés Louis-Georges Tin, se celebró por primera vez en el mundo el 17 de mayo de 2005, quince años exactos después.\n\nFuente: https://fr.wikipedia.org/wiki/Journée_mondiale_contre_l'homophobie,_la_transphobie_et_la_biphobie ; https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/journee-internationale-de-lutte-contre-les-lgbtphobies",
+    "astuce": "El 17 de mayo celebra un borrón: el de la OMS sobre la homosexualidad, en 1990."
+  },
+  {
+    "id": "5bdc06f9-2286-45c7-9cef-f76ca4fd8ca1",
+    "statut": "traduite",
+    "enonce": "¿Qué asociación cubrió con un condón rosa gigante el obelisco de la Concordia, en París, el 1 de diciembre de 1993?",
+    "reponse": "Act Up-Paris",
+    "choix": [
+      "Act Up-Paris",
+      "Aides",
+      "Sidaction",
+      "Médicos del Mundo"
+    ],
+    "notesParChoix": {
+      "Aides": "Fundada en 1984 por Daniel Defert tras la muerte de Michel Foucault, la asociación Aides no llevó a cabo esta acción.",
+      "Sidaction": "Aún no existía: Juntos contra el sida nace en febrero de 1994, y su primera gala televisada es el 7 de abril de 1994.",
+      "Médicos del Mundo": "ONG humanitaria nacida en 1980 en torno a Bernard Kouchner, que atiende sobre el terreno y no realizó esta acción."
+    },
+    "explication": "Creada el 9 de junio de 1989 a imagen de Act Up Nueva York, nacida dos años antes, Act Up-Paris multiplicó los golpes de efecto contra la indiferencia ante la epidemia; el del obelisco marcó el sexto Día Mundial de la lucha contra el sida. Robin Campillo, activista a comienzos de los años 1990, se inspiró en ello para «120 pulsaciones por minuto», Gran Premio en Cannes en 2017.\n\nFuente: https://fr.wikipedia.org/wiki/Act_Up-Paris ; https://mediaclip.ina.fr/en/cab93077669-aids-a-giant-condom-on-place-de-la-concorde.html",
+    "astuce": "ACT UP, siglas en inglés de «AIDS Coalition to Unleash Power»: actuar, y con fuerza."
+  },
+  {
+    "id": "bddab259-b9f4-403b-ab46-4d1a640954f9",
+    "statut": "traduite",
+    "enonce": "¿Qué bacteria causó la gran epidemia que devastó Europa de 1347 a 1352?",
+    "reponse": "Yersinia pestis",
+    "choix": [
+      "Yersinia pestis",
+      "Vibrio cholerae",
+      "Mycobacterium tuberculosis",
+      "Treponema pallidum"
+    ],
+    "notesParChoix": {
+      "Vibrio cholerae": "Agente del cólera, cuyas pandemias, surgidas en Asia, no llegan a Europa hasta el siglo XIX.",
+      "Mycobacterium tuberculosis": "Agente de la tuberculosis, que se transmite por vía aérea, de persona a persona.",
+      "Treponema pallidum": "Agente de la sífilis, cuya primera gran epidemia europea estalla en Nápoles en 1494."
+    },
+    "explication": "Transmitida sobre todo por picaduras de pulgas, la bacteria lleva el nombre de Alexandre Yersin, que la aisló en 1894; su ADN, hallado en víctimas de la epidemia, confirmó su papel.\n\nFuente: https://fr.wikipedia.org/wiki/Peste_noire",
+    "astuce": "Yersinia PESTis lleva la PESTe en el nombre."
+  },
+  {
+    "id": "7d42dcb3-0588-480f-90e1-8a9a3b00066b",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla una pequeña fuerza griega, al mando del rey espartano Leónidas, resistió varios días al inmenso ejército persa?",
+    "reponse": "La batalla de las Termópilas",
+    "choix": [
+      "La batalla de las Termópilas",
+      "La batalla de Maratón",
+      "La batalla de Salamina",
+      "La batalla de Platea"
+    ],
+    "notesParChoix": {
+      "La batalla de Maratón": "Victoria ateniense en la primera invasión persa; retenidos por una fiesta religiosa, los espartanos no combatieron en ella.",
+      "La batalla de Salamina": "Victoria naval griega de septiembre de 480 a. C., buscada por el ateniense Temístocles, tras la caída de las Termópilas.",
+      "La batalla de Platea": "Victoria terrestre decisiva de los griegos, al año siguiente (479 a. C.), que pone fin a la invasión persa."
+    },
+    "explication": "Aunque finalmente fueron vencidos, los defensores de ese estrecho desfiladero dieron tiempo a las ciudades griegas para organizarse para la continuación del conflicto.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_des_Thermopyles",
+    "astuce": "TERMÓpilas, las «puertas calientes»: la puerta de Grecia que Leónidas defendió ante los persas."
+  },
+  {
+    "id": "7eb502a3-35c1-4594-b054-8317926bfc61",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla de 1066 venció Guillermo el Conquistador al rey anglosajón Harold II, abriendo la vía a la conquista normanda de Inglaterra?",
+    "reponse": "La batalla de Hastings",
+    "choix": [
+      "La batalla de Hastings",
+      "La batalla de Hastenbeck",
+      "La batalla de Bosworth",
+      "La batalla de Azincourt"
+    ],
+    "notesParChoix": {
+      "La batalla de Hastenbeck": "Victoria francesa sobre los hannoverianos y sus aliados el 26 de julio de 1757, en la guerra de los Siete Años: un nombre parecido, siete siglos después.",
+      "La batalla de Bosworth": "El 22 de agosto de 1485, Enrique Tudor vence allí a Ricardo III, muerto en combate, en la guerra de las Dos Rosas.",
+      "La batalla de Azincourt": "El 25 de octubre de 1415, Enrique V de Inglaterra derrota allí al ejército francés, en la guerra de los Cien Años."
+    },
+    "explication": "Harold II murió allí: de una flecha en el ojo según la tradición, pero bajo la inscripción «Aquí matan al rey Harold», el tapiz de Bayeux muestra un hombre herido en el ojo y otro golpeado con la espada, sin decir cuál es el rey. Guillermo fue coronado en Westminster el día de Navidad de 1066.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_d%27Hastings",
+    "astuce": null
+  },
+  {
+    "id": "eae7d1d5-fead-45a8-92d6-d8571bf69383",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla de 1346 los arqueros ingleses y galeses de Eduardo III de Inglaterra diezmaron a la caballería francesa de Felipe VI, marcando el declive de la caballería pesada medieval?",
+    "reponse": "La batalla de Crécy",
+    "choix": [
+      "La batalla de Crécy",
+      "La batalla de Poitiers",
+      "La batalla de Azincourt",
+      "La batalla de Formigny"
+    ],
+    "notesParChoix": {
+      "La batalla de Poitiers": "Otra derrota francesa de la guerra de los Cien Años, pero diez años después.",
+      "La batalla de Azincourt": "Otra derrota francesa de la guerra de los Cien Años, pero mucho después.",
+      "La batalla de Formigny": "Victoria francesa de 1450 que precipitó el fin de la presencia inglesa en Normandía."
+    },
+    "explication": "El 26 de agosto de 1346, los ballesteros genoveses de Felipe VI, con las cuerdas empapadas por una tormenta, no pudieron responder a los arqueros ingleses y galeses; una quincena de cargas francesas se estrellaron después bajo sus flechas.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Crécy",
+    "astuce": "Las tres derrotas ante el arco inglés, en orden: Crécy 1346, Poitiers 1356, Azincourt 1415."
+  },
+  {
+    "id": "5de03640-e6c3-4bba-a156-6b9bcb9aa8fd",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla de 1485 decidió el desenlace de la guerra de las Dos Rosas y llevó a Enrique Tudor al trono?",
+    "reponse": "La batalla de Bosworth",
+    "choix": [
+      "La batalla de Bosworth",
+      "La batalla de Tewkesbury",
+      "La batalla de Azincourt",
+      "La batalla de Hastings"
+    ],
+    "notesParChoix": {
+      "La batalla de Tewkesbury": "Batalla anterior (1471) de la misma guerra de las Dos Rosas, sin el desenlace final.",
+      "La batalla de Azincourt": "Batalla de 1415 de la guerra de los Cien Años, entre Francia e Inglaterra.",
+      "La batalla de Hastings": "Batalla de 1066 que instala a Guillermo el Conquistador en Inglaterra, muy anterior."
+    },
+    "explication": "El 22 de agosto de 1485, Enrique Tudor venció al ejército de Ricardo III, muerto en combate en Bosworth: fue el fin de la dinastía Plantagenet y el advenimiento de los Tudor. Una última revuelta yorkista sería aplastada en Stoke en 1487.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Bosworth ; https://en.wikipedia.org/wiki/Battle_of_Stoke_Field",
+    "astuce": "BOSworth suena a «BOSS», el jefe final: la batalla que decide la guerra de las Dos Rosas."
+  },
+  {
+    "id": "663160d9-9f62-4e85-ae7c-d51a3aadbe59",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla de 1526, en la que Babur venció al sultán de Delhi Ibrahim Lodi, marca la fundación del Imperio mogol en la India?",
+    "reponse": "La batalla de Panipat",
+    "choix": [
+      "La batalla de Panipat",
+      "La batalla de Plassey",
+      "La batalla de Talikota",
+      "El asedio de Delhi"
+    ],
+    "notesParChoix": {
+      "La batalla de Plassey": "Victoria británica de 1757 que instala a la Compañía de las Indias en Bengala, muy posterior.",
+      "La batalla de Talikota": "Derrota del imperio hindú de Vijayanagara ante sultanatos del Decán, en 1565.",
+      "El asedio de Delhi": "Episodio de la rebelión de los cipayos en 1857, sin relación con la fundación mogol."
+    },
+    "explication": "El 21 de abril de 1526, en Panipat, al norte de Delhi, la artillería y las armas de fuego de Babur, descendiente de Tamerlán, desbarataron el ejército mucho más numeroso del sultán Ibrahim Lodi, que murió en el campo de batalla. El Imperio mogol que nació allí perduraría, al menos de nombre, hasta la rebelión de los cipayos de 1857.\n\nFuente: https://fr.wikipedia.org/wiki/Première_bataille_de_Panipat",
+    "astuce": "En PANIpat, PÁNIco para Ibrahim Lodi: sus elefantes enloquecen bajo los cañones de Babur."
+  },
+  {
+    "id": "b213698e-4017-48c0-a260-f6b6ea156f9c",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla de 1690, librada en Irlanda, el protestante Guillermo III de Orange venció al destronado rey católico Jacobo II, que había ido a recuperar su trono?",
+    "reponse": "La batalla del Boyne",
+    "choix": [
+      "La batalla del Boyne",
+      "La batalla de Culloden",
+      "El asedio de Derry",
+      "La batalla de Killiecrankie"
+    ],
+    "notesParChoix": {
+      "La batalla de Culloden": "Derrota final de los jacobitas en Escocia en 1746, más de cincuenta años después del Boyne.",
+      "El asedio de Derry": "Asedio de 1689 llevado por fuerzas jacobitas, levantado antes de la batalla del Boyne.",
+      "La batalla de Killiecrankie": "Victoria jacobita en Escocia en 1689, el año anterior al Boyne."
+    },
+    "explication": "El 1 de julio de 1690 (11 de julio en el calendario gregoriano), junto al río Boyne en Irlanda, Guillermo III venció a las tropas de Jacobo II, que tuvo que huir a Francia; la victoria selló la supremacía protestante en Irlanda durante generaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_la_Boyne",
+    "astuce": "Cada 12 de julio, los orangistas de Irlanda del Norte desfilan para celebrar el Boyne."
+  },
+  {
+    "id": "f28e9c74-4942-4761-a5e4-f53f5a2cb952",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla de 1746, en Escocia, acabó en menos de una hora con las esperanzas de los jacobitas de Carlos Eduardo Estuardo de restaurar a los Estuardo en el trono británico?",
+    "reponse": "La batalla de Culloden",
+    "choix": [
+      "La batalla de Culloden",
+      "La batalla del Boyne",
+      "El asedio de Derry",
+      "La batalla de Preston"
+    ],
+    "notesParChoix": {
+      "La batalla del Boyne": "Muy anterior al levantamiento de 1745-1746, y librada fuera de Escocia.",
+      "El asedio de Derry": "Asedio jacobita de 1689 en Irlanda, en un conflicto dinástico anterior.",
+      "La batalla de Preston": "Derrota jacobita de 1715, en un levantamiento anterior al de 1745-1746."
+    },
+    "explication": "El 16 de abril de 1746, en Culloden, las tropas hannoverianas del duque de Cumberland aplastaron en menos de una hora al ejército jacobita de Carlos Eduardo Estuardo, poniendo fin definitivo a los intentos de restauración de los Estuardo.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Culloden",
+    "astuce": "CULloden, CULminación y final de la aventura jacobita."
+  },
+  {
+    "id": "345411a4-5107-43b7-bbd1-12860b3675ab",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla de 1757, ganada por Robert Clive para la Compañía Británica de las Indias Orientales contra el nabab de Bengala, abrió la vía al dominio británico sobre la India?",
+    "reponse": "La batalla de Plassey",
+    "choix": [
+      "La batalla de Plassey",
+      "La batalla de Panipat",
+      "El asedio de Delhi",
+      "La batalla de Talikota"
+    ],
+    "notesParChoix": {
+      "La batalla de Panipat": "Tres batallas llevan este nombre (1526, 1556, 1761), y ninguna enfrenta a los británicos: la primera, victoria de Babur, funda el Imperio mogol más de dos siglos antes de Plassey.",
+      "El asedio de Delhi": "Episodio central de la rebelión de los cipayos en 1857, un siglo después de Plassey.",
+      "La batalla de Talikota": "Derrota del imperio hindú de Vijayanagara ante sultanatos musulmanes, en 1565."
+    },
+    "explication": "El 23 de junio de 1757, en Plassey, un pequeño ejército británico al mando de Robert Clive venció a las fuerzas mucho más numerosas del nabab de Bengala Siraj ud-Daulah, gracias sobre todo a la traición de un general rival, Mir Jafar, a quien Clive había prometido el trono de Bengala; la victoria abrió Bengala al dominio de la Compañía de las Indias Orientales.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Plassey",
+    "astuce": "PLASsey, todo estaba PLAneado de antemano: un general del nabab había traicionado."
+  },
+  {
+    "id": "ccac99c6-2dc3-4cf2-899a-0e5df5db1475",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla de 1815 marca la derrota final de Napoleón I?",
+    "reponse": "Waterloo",
+    "choix": [
+      "Waterloo",
+      "Austerlitz",
+      "Trafalgar",
+      "Jena"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta batalla del 18 de junio de 1815, en la actual Bélgica, enfrentó a Napoleón con el ejército aliado de Wellington, al que se unieron los prusianos de Blücher; vencido, abdicó cuatro días después y acabó sus días desterrado en Santa Elena.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Waterloo",
+    "astuce": "El «Waterloo» de ABBA canta una rendición amorosa, a imagen de la derrota de Napoleón."
+  },
+  {
+    "id": "d20606a7-c96c-4573-b13b-e96379470810",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla de 338 a. C. venció Filipo II de Macedonia a la coalición de Atenas y Tebas, asegurando la hegemonía macedonia sobre Grecia?",
+    "reponse": "La batalla de Queronea",
+    "choix": [
+      "La batalla de Queronea",
+      "La batalla de Mantinea",
+      "La batalla de Leuctra",
+      "La batalla de Issos"
+    ],
+    "notesParChoix": {
+      "La batalla de Mantinea": "Batalla de 362 a. C. entre ciudades griegas, sin intervención macedonia.",
+      "La batalla de Leuctra": "Batalla de 371 a. C. entre ciudades griegas, antes del auge macedonio.",
+      "La batalla de Issos": "Batalla de 333 a. C., librada en Asia Menor contra los persas, y no en Grecia."
+    },
+    "explication": "El joven Alejandro mandaba allí la caballería de los Compañeros; la victoria marca el fin de la independencia de las ciudades griegas.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Ch%C3%A9ron%C3%A9e_(338_av._J.-C.)",
+    "astuce": "En Leuctra, Tebas triunfa en 371; en Queronea, su Batallón Sagrado muere frente a Filipo."
+  },
+  {
+    "id": "c3ff2ffd-102f-447a-a6ce-aeeca502f8f0",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla de 732 se presenta tradicionalmente como la que detuvo el avance de las fuerzas omeyas en Europa occidental?",
+    "reponse": "La batalla de Poitiers",
+    "choix": [
+      "La batalla de Poitiers",
+      "La batalla de Covadonga",
+      "La batalla de Roncesvalles",
+      "El asedio de Viena"
+    ],
+    "notesParChoix": {
+      "La batalla de Covadonga": "Victoria de los asturianos de Pelayo sobre una columna omeya, diez años antes (722), de la que se hace arrancar la Reconquista.",
+      "La batalla de Roncesvalles": "En 778, la retaguardia de Carlomagno cae allí en una emboscada de los vascones, no de los omeyas.",
+      "El asedio de Viena": "Los asedios de Viena (1529 y 1683) detienen a los otomanos, siglos más tarde."
+    },
+    "explication": "Llamada también batalla de Tours, nombre que aún usan los anglófonos, en ella Carlos Martel —«martillo» en francés antiguo— derrotó a las tropas de Abd al-Rahman; los historiadores actuales debaten su importancia real en el curso de la historia europea.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Poitiers_(732)",
+    "astuce": "Roncesvalles es Carlomagno en 778; Poitiers es Martel, su abuelo, en 732."
+  },
+  {
+    "id": "c66d0e46-23a4-4adc-b712-a00631f6c6cd",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla de julio de 1863, la más sangrienta de la guerra civil estadounidense, inspiró a Abraham Lincoln un discurso que se hizo célebre?",
+    "reponse": "La batalla de Gettysburg",
+    "choix": [
+      "La batalla de Gettysburg",
+      "La batalla de Antietam",
+      "La batalla de Chancellorsville",
+      "La batalla de Fredericksburg"
+    ],
+    "notesParChoix": {
+      "La batalla de Antietam": "El 17 de septiembre de 1862: el día más sangriento de la historia de Estados Unidos, pero una batalla de un solo día, con bajas muy inferiores a las de Gettysburg.",
+      "La batalla de Chancellorsville": "Mayo de 1863: la mayor victoria de Lee, dos meses antes de su derrota en Gettysburg.",
+      "La batalla de Fredericksburg": "Diciembre de 1862: una victoria confederada."
+    },
+    "explication": "Del 1 al 3 de julio de 1863, en Pensilvania, el ejército de Robert E. Lee fue rechazado allí por el de la Unión: a menudo se ve en ello el giro del conflicto. El 19 de noviembre siguiente, Lincoln pronunció su discurso al inaugurar el cementerio nacional de Gettysburg.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Gettysburg",
+    "astuce": "«Four score and seven years ago»: 87 años después de 1776, Lincoln habla en Gettysburg."
+  },
+  {
+    "id": "55939592-3f68-47fd-a69c-00fbbc87bc1f",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla del año 9 d. C. vio a tres legiones romanas al mando de Varo aniquiladas por los germanos de Arminio, poniendo fin a la expansión romana más allá del Rin?",
+    "reponse": "La batalla de Teutoburgo",
+    "choix": [
+      "La batalla de Teutoburgo",
+      "La batalla de Farsalia",
+      "La batalla de Accio",
+      "La batalla de Zama"
+    ],
+    "notesParChoix": {
+      "La batalla de Farsalia": "Enfrentó a César con Pompeyo en 48 a. C., no a romanos con germanos.",
+      "La batalla de Accio": "Batalla naval de 31 a. C. entre Octavio y Marco Antonio, por el poder en Roma.",
+      "La batalla de Zama": "Batalla de 202 a. C. que puso fin a la segunda guerra púnica contra Aníbal."
+    },
+    "explication": "En septiembre del año 9 d. C., las tres legiones de Publio Quintilio Varo fueron aniquiladas tras varios días de combates en el bosque de Teutoburgo por las tribus germanas guiadas por Arminio, jefe querusco. Tras las represalias de Germánico (14-16), Roma renunció a conquistar la Germania más allá del Rin. «¡Varo, devuélveme mis legiones!», habría gritado Augusto; las legiones XVII, XVIII y XIX nunca se reconstituyeron.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Teutobourg",
+    "astuce": "En TEUTOburgo se oye «teutón», y son germanos quienes aplastan allí a Varo."
+  }
+]

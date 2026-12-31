@@ -1,0 +1,797 @@
+[
+  {
+    "id": "6ccd0e64-25cf-4e5a-911e-0c60e153df09",
+    "statut": "traduite",
+    "enonce": "¿Qué ninfa de las fuentes, consejera del rey Numa Pompilio en encuentros nocturnos en un bosque sagrado, le habría inspirado las leyes religiosas de la antigua Roma?",
+    "reponse": "Egeria",
+    "choix": [
+      "Egeria",
+      "Camila",
+      "Carmenta",
+      "Pomona"
+    ],
+    "notesParChoix": {
+      "Camila": "Guerrera legendaria aliada de Turno contra Eneas en la Eneida, sin relación con Numa.",
+      "Carmenta": "Diosa romana de la profecía y los partos, madre de Evandro, ajena a este episodio.",
+      "Pomona": "Diosa romana de la fruta y los huertos, cortejada por Vertumno, sin relación con Numa."
+    },
+    "explication": "Según Ovidio, inconsolable tras la muerte de Numa, se retiró al bosque de Aricia, donde Diana la convirtió en fuente. Para Lactancio, aquellas entrevistas eran un invento del rey, que así daba a sus reformas la autoridad de la religión.\n\nFuente: https://fr.wikipedia.org/wiki/Égérie",
+    "astuce": "Una EGERIA inspira: la palabra viene de la ninfa que aconsejaba a Numa."
+  },
+  {
+    "id": "f7587398-6912-48a3-b033-8b44ad4f7bbd",
+    "statut": "traduite",
+    "enonce": "¿Qué ninfa griega fue transformada en laurel para escapar de los avances del dios Apolo?",
+    "reponse": "Dafne",
+    "choix": [
+      "Dafne",
+      "Eco",
+      "Calisto",
+      "Ío"
+    ],
+    "notesParChoix": null,
+    "explication": "El laurel se convirtió en el árbol de Apolo: en los Juegos Píticos de Delfos, celebrados en su honor, los vencedores recibían una corona de laurel.\n\nFuente: https://fr.wikipedia.org/wiki/Daphn%C3%A9_(nymphe)",
+    "astuce": "En griego, dáphnē significa «laurel»: DAFNE lleva el nombre del árbol en que se convirtió."
+  },
+  {
+    "id": "01b46c01-3b79-4934-824c-0fe5b7026355",
+    "statut": "traduite",
+    "enonce": "¿Qué ninfa griega, condenada a repetir solo las últimas palabras de los demás, se consumió de amor no correspondido por Narciso?",
+    "reponse": "Eco",
+    "choix": [
+      "Eco",
+      "Dafne",
+      "Calipso",
+      "Siringa"
+    ],
+    "notesParChoix": null,
+    "explication": "Hera la había castigado por distraerla con su charla mientras Zeus seducía a otras ninfas; su amor por Narciso, que la rechazó con desprecio, la fue consumiendo hasta quedar solo en una voz.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89cho_(mythologie)",
+    "astuce": "ECO y el eco son la misma palabra: la ninfa solo devuelve el final de las frases."
+  },
+  {
+    "id": "4d58fa74-f87b-4e67-a7ba-a5b2278988b8",
+    "statut": "traduite",
+    "enonce": "¿Qué princesa del Mahabharata, esposa de los cinco hermanos Pandava, vio su ropa volverse milagrosamente infinita cuando Dushasana intentó desnudarla ante la asamblea?",
+    "reponse": "Draupadi",
+    "choix": [
+      "Draupadi",
+      "Kunti",
+      "Sita",
+      "Gandhari"
+    ],
+    "notesParChoix": {
+      "Kunti": "Madre de Karna y de los tres mayores de los Pandava, crio también a los gemelos de Madri: suegra de Draupadi, no esposa de los cinco.",
+      "Sita": "Esposa de Rama en el Ramayana, una epopeya distinta del Mahabharata.",
+      "Gandhari": "Esposa del rey ciego Dhritarashtra y madre de los cien Kaurava, el bando contrario."
+    },
+    "explication": "Hija del rey Drupada y esposa común de los cinco Pandava, Draupadi fue arrastrada ante la asamblea después de que su esposo Yudhishthira la perdiera a los dados. Cuando Dushasana quiso desvestirla, una tela reemplazaba sin cesar a otra. La tradición popular atribuye el milagro a Krishna, a quien ella implora; la vulgata lo atribuye al dios Dharma, que permanece invisible, y la edición crítica no lo explica.\n\nFuente: https://fr.wikipedia.org/wiki/Draupadi",
+    "astuce": "DRAupadi, como un DRApeado sin fin: Dushasana tira y tira de la tela."
+  },
+  {
+    "id": "2ee59349-3fcd-4712-bf66-f72931909636",
+    "statut": "traduite",
+    "enonce": "¿Qué princesa fenicia fue raptada por Zeus convertido en toro blanco, que la llevó a Creta, donde fue madre de Minos?",
+    "reponse": "Europa",
+    "choix": [
+      "Europa",
+      "Ío",
+      "Calisto",
+      "Sémele"
+    ],
+    "notesParChoix": {
+      "Ío": "Convertida en ternera por Zeus, un mito distinto.",
+      "Calisto": "Convertida en osa, compañera de Artemisa.",
+      "Sémele": "Madre de Dioniso, mortal fulminada."
+    },
+    "explication": "Seducida por Zeus transformado en toro blanco, Europa fue llevada de Fenicia a Creta, donde dio a luz a Minos, Radamantis y Sarpedón; según la tradición, dio nombre al continente europeo.\n\nFuente: https://fr.wikipedia.org/wiki/Europe_(fille_d%27Ag%C3%A9nor)",
+    "astuce": "En la moneda griega de 2 euros, la princesa cabalga el toro: se llama Europa."
+  },
+  {
+    "id": "98590f29-54f2-41f9-a4ee-1b07dac7a502",
+    "statut": "traduite",
+    "enonce": "¿Qué profetisa legendaria de Troya, condenada a decir siempre la verdad sin ser creída jamás, había predicho la caída de su propia ciudad?",
+    "reponse": "Casandra",
+    "choix": [
+      "Casandra",
+      "Pitia",
+      "Sibila",
+      "Helena"
+    ],
+    "notesParChoix": {
+      "Pitia": "Oráculo del templo de Apolo en Delfos: un cargo, no una troyana.",
+      "Sibila": "Nombre de profetisas de Apolo, como la Sibila de Cumas; la maldición de no ser creída es la de Casandra.",
+      "Helena": "Raptada por Paris, es la causa de la guerra de Troya, no su profetisa."
+    },
+    "explication": "Apolo le había dado el don de la profecía para seducirla y, rechazado, la maldijo para que nadie creyera jamás sus predicciones, por exactas que fueran.\n\nFuente: https://fr.wikipedia.org/wiki/Cassandre",
+    "astuce": "«Hacer de Casandra» es augurar lo peor con el riesgo de que nadie lo crea."
+  },
+  {
+    "id": "bf051232-b6da-4272-ac5b-03dd66d442e6",
+    "statut": "traduite",
+    "enonce": "¿Qué reina de Esparta, seducida por Zeus transformado en cisne, dio a luz a Helena y a los Dioscuros, nacidos de un huevo según el mito?",
+    "reponse": "Leda",
+    "choix": [
+      "Leda",
+      "Alcmena",
+      "Dánae",
+      "Sémele"
+    ],
+    "notesParChoix": {
+      "Alcmena": "Seducida por Zeus con la apariencia de su marido, madre de Heracles.",
+      "Dánae": "Seducida por Zeus en forma de lluvia de oro, madre de Perseo.",
+      "Sémele": "Seducida por Zeus, madre de Dioniso."
+    },
+    "explication": "Zeus se unió a Leda, esposa del rey de Esparta Tindáreo, en forma de cisne. Las versiones varían: en una, Helena y Pólux, hijos inmortales de Zeus, salen de un huevo, y Clitemnestra y Cástor, hijos mortales de Tindáreo, de otro.\n\nFuente: https://fr.wikipedia.org/wiki/L%C3%A9da_(mythologie)",
+    "astuce": "«Leda y el cisne»: título de un cuadro tanto en Leonardo da Vinci como en Miguel Ángel."
+  },
+  {
+    "id": "f1a13c36-3a93-42a2-803e-2f7cb10d58ff",
+    "statut": "traduite",
+    "enonce": "¿Qué vaca primordial de la mitología nórdica, nacida del deshielo de los hielos originales, alimentó con su leche al gigante Ymir?",
+    "reponse": "Audhumla",
+    "choix": [
+      "Audhumla",
+      "Heidrun",
+      "Sif",
+      "Gullinbursti"
+    ],
+    "notesParChoix": null,
+    "explication": "Al lamer los bloques de hielo salado para alimentarse, habría hecho aparecer además al primer dios, Búri, antepasado de Odín.\n\nFuente: https://fr.wikipedia.org/wiki/Audhumla",
+    "astuce": "Audhumla, en nórdico antiguo «la vaca sin cuernos rica (en leche)»: para alimentar a un gigante."
+  },
+  {
+    "id": "43f9fe70-c5d4-4fa0-afb7-091be306086d",
+    "statut": "traduite",
+    "enonce": "¿Qué criaturas de la mitología griega, mujeres ave de canto hechizante, atraían a los marinos hacia naufragios mortales?",
+    "reponse": "Las sirenas",
+    "choix": [
+      "Las sirenas",
+      "Las arpías",
+      "Las gorgonas",
+      "Las amazonas"
+    ],
+    "notesParChoix": {
+      "Las arpías": "También mitad mujeres y mitad aves, pero sin canto hechizante: estas «raptoras» veloces como el viento caían sobre sus presas, como sobre la comida del rey Fineo.",
+      "Las gorgonas": "Tres hermanas, entre ellas Medusa, de mirada petrificante: ninguna atraía a los marinos con su canto.",
+      "Las amazonas": "Pueblo mítico de mujeres guerreras, totalmente humanas: ni alas ni canto."
+    },
+    "explication": "Ulises, avisado por la maga Circe, se hizo atar al mástil de su nave y tapó con cera los oídos de su tripulación, para poder oír su canto sin sucumbir.\n\nFuente: https://fr.wikipedia.org/wiki/Sir%C3%A8ne_(mythologie_grecque)",
+    "astuce": "Como la sirena de los bomberos: las SIRENAS son ante todo un canto, el que perdía a los marinos."
+  },
+  {
+    "id": "dbcb764e-9aad-4189-a0d6-454dcb89f29a",
+    "statut": "traduite",
+    "enonce": "¿Qué criaturas de cien brazos y cincuenta cabezas, en la mitología griega, ayudaron a Zeus a vencer a los titanes?",
+    "reponse": "Los hecatónquiros",
+    "choix": [
+      "Los hecatónquiros",
+      "Los cíclopes",
+      "Los gigantes",
+      "Los curetes"
+    ],
+    "notesParChoix": null,
+    "explication": "Liberados del Tártaro por Zeus para combatir a su lado en la Titanomaquia, estos tres hermanos monstruosos sirvieron luego de guardianes de los titanes vencidos, ya encadenados en las profundidades.\n\nFuente: https://fr.wikipedia.org/wiki/H%C3%A9catonchires",
+    "astuce": "HECATONquiros, como HECTOlitro: hekatón es «cien», y su nombre dice «cien manos»."
+  },
+  {
+    "id": "9efa7b4e-bb47-4012-9f74-596c2d9f362f",
+    "statut": "traduite",
+    "enonce": "¿Qué hermanas se vengan de Tereo, que había violado y mutilado a una de ellas, sirviéndole a comer a su propio hijo Itis, antes de ser convertidas en aves?",
+    "reponse": "Procne y Filomela",
+    "choix": [
+      "Procne y Filomela",
+      "Antígona e Ismene",
+      "Ariadna y Fedra",
+      "Ino y Autónoe"
+    ],
+    "notesParChoix": {
+      "Antígona e Ismene": "Hijas de Edipo y Yocasta: Ismene no se atreve a seguir a Antígona, que entierra a Polinices pese a la prohibición de Creonte.",
+      "Ariadna y Fedra": "Hijas del rey de Creta Minos: Teseo abandona a Ariadna y luego se casa con Fedra.",
+      "Ino y Autónoe": "Hermanas de Sémele, tías de Dioniso, mezcladas en otros episodios trágicos tebanos."
+    },
+    "explication": "Muda, Filomela reveló el crimen tejiendo su historia en una tela que envió a su hermana. Tras el festín, Tereo persigue a las dos hijas del rey de Atenas Pandión: Procne se vuelve ruiseñor y Filomela golondrina (o al revés según los autores), y el propio Tereo se convierte en abubilla.\n\nFuente: https://fr.wikipedia.org/wiki/Philomèle_et_Procné",
+    "astuce": "En poesía, FILOMELA es el ruiseñor y PROGNE, la golondrina: dos aves con sus nombres."
+  },
+  {
+    "id": "b7980c7d-cfb0-4530-9bcf-1301e515d11e",
+    "statut": "traduite",
+    "enonce": "¿Qué gemelos, hijos del dios Marte y la vestal Rea Silvia, fueron amamantados por una loba antes de que uno fundara Roma tras matar a su hermano?",
+    "reponse": "Rómulo y Remo",
+    "choix": [
+      "Rómulo y Remo",
+      "Cástor y Pólux",
+      "Anfión y Zeto",
+      "Peleo y Telamón"
+    ],
+    "notesParChoix": {
+      "Cástor y Pólux": "Gemelos hijos de Zeus o Tindáreo y Leda, los Dioscuros.",
+      "Anfión y Zeto": "Gemelos fundadores legendarios de las murallas de Tebas.",
+      "Peleo y Telamón": "Hermanos, pero no gemelos, padres de Aquiles y Áyax."
+    },
+    "explication": "Abandonados por orden de su tío abuelo Amulio, Rómulo y Remo fueron amamantados por una loba y criados por un pastor; ya adultos fundaron Roma, pero Rómulo mató a Remo en una disputa y fue el primer rey de la ciudad.\n\nFuente: https://fr.wikipedia.org/wiki/Romulus_et_Rémus",
+    "astuce": "Según la leyenda, ROMa lleva el nombre de ROMulo, su fundador."
+  },
+  {
+    "id": "4e11d33f-c290-4d90-9fea-d66928bfbf01",
+    "statut": "traduite",
+    "enonce": "¿Quién es el rey de los dioses en la mitología griega?",
+    "reponse": "Zeus",
+    "choix": [
+      "Zeus",
+      "Poseidón",
+      "Hades",
+      "Apolo"
+    ],
+    "notesParChoix": {
+      "Poseidón": "Hermano de Zeus, recibe el mar en el reparto del mundo tras vencer a los titanes.",
+      "Hades": "Hermano de Zeus, reina en el inframundo, el reino de los muertos.",
+      "Apolo": "Hijo de Zeus y Leto, dios de las artes y la luz, no rey del Olimpo."
+    },
+    "explication": "Zeus reina en el monte Olimpo sobre los demás dioses tras derrocar a su padre Crono, que a su vez había destronado a su propio padre, Urano: un ciclo de sucesión violenta típico de los mitos fundacionales griegos.\n\nFuente: https://fr.wikipedia.org/wiki/Zeus",
+    "astuce": "ZEUS y DEUS, «dios» en latín: una letra de diferencia y la misma raíz para el rey de los dioses."
+  },
+  {
+    "id": "b9d6c226-d887-49ea-9ced-33bb013805bf",
+    "statut": "traduite",
+    "enonce": "¿Quién, en la mitología griega, robó el fuego a los dioses para dárselo a la humanidad?",
+    "reponse": "Prometeo",
+    "choix": [
+      "Prometeo",
+      "Hefesto",
+      "Ícaro",
+      "Atlas"
+    ],
+    "notesParChoix": null,
+    "explication": "Zeus castigó a Prometeo por este robo: encadenado a una roca del Cáucaso, un águila le devora cada día el hígado, que vuelve a crecer por la noche, hasta que Heracles lo libera.\n\nFuente: https://fr.wikipedia.org/wiki/Prom%C3%A9th%C3%A9e",
+    "astuce": "Como si PROMEteo hubiera PROMEtido el fuego y cumplido su palabra robándolo."
+  },
+  {
+    "id": "db6c12ff-24dd-4c9e-b7c1-49536bd1a78b",
+    "statut": "traduite",
+    "enonce": "Según la mitología griega, ¿qué mujer, modelada por Hefesto por orden de Zeus, abrió por curiosidad una tinaja que liberó todos los males sobre la humanidad?",
+    "reponse": "Pandora",
+    "choix": [
+      "Pandora",
+      "Perséfone",
+      "Psique",
+      "Sémele"
+    ],
+    "notesParChoix": {
+      "Perséfone": "Diosa nacida de dioses, no una mujer modelada por Hefesto; no hay tinaja en su mito.",
+      "Psique": "Princesa mortal no modelada por ningún dios; la caja que abre en Apuleyo solo libera un sueño que la afecta a ella.",
+      "Sémele": "Princesa mortal, no una mujer modelada por Hefesto; no hay tinaja en su historia."
+    },
+    "explication": "En Hesíodo es una gran tinaja (pithos); la «caja» se atribuye a Erasmo, que en el siglo XVI escribió en latín pyxis, «caja». Solo la Esperanza (Elpis) quedó en el fondo.\n\nFuente: https://fr.wikipedia.org/wiki/Bo%C3%AEte_de_Pandore",
+    "astuce": "PANdora, en griego «todos (PAN) los dones», soltó TODOS los males de su tinaja."
+  },
+  {
+    "id": "3f963bf3-d009-42cd-915f-796b2b83132a",
+    "statut": "traduite",
+    "enonce": "Según el Popol Vuh maya, ¿qué gemelos heroicos vencieron a los señores de Xibalbá, el inframundo, en un juego de pelota ritual antes de convertirse en el Sol y la Luna?",
+    "reponse": "Hunahpú e Ixbalanqué",
+    "choix": [
+      "Hunahpú e Ixbalanqué",
+      "Hun Hunahpú y Vucub Hunahpú",
+      "Hun Batz y Hun Chuen",
+      "Ixmucané e Ixquic"
+    ],
+    "notesParChoix": {
+      "Hun Hunahpú y Vucub Hunahpú": "Padre y tío de los héroes gemelos, vencidos y sacrificados por Xibalbá en una generación anterior.",
+      "Hun Batz y Hun Chuen": "Medio hermanos mayores y envidiosos de los gemelos, hijos de Hun Hunahpú: Hunahpú e Ixbalanqué los convierten en monos antes de bajar a Xibalbá.",
+      "Ixmucané e Ixquic": "Abuela y madre de los héroes gemelos, no protagonistas del descenso a Xibalbá."
+    },
+    "explication": "Hijos de Hun Hunahpú, los gemelos Hunahpú e Ixbalanqué bajaron a Xibalbá a vengar a su padre y sortearon las trampas de los señores de la muerte, sobre todo en un juego de pelota ritual, antes de vencerlos y elevarse al cielo como el Sol y la Luna.\n\nFuente: https://fr.wikipedia.org/wiki/Xibalba",
+    "astuce": "IXBALanqué resuena en XIBALbá, el inframundo que venció junto a su gemelo Hunahpú."
+  },
+  {
+    "id": "c6e37e66-2929-4d81-bb51-3ff87fdb2a5c",
+    "statut": "traduite",
+    "enonce": "Según el poeta latino Lucano, ¿qué dios galo del trueno y el rayo formaba, con Esus y Toutatis, una importante tríada divina de los celtas?",
+    "reponse": "Taranis",
+    "choix": [
+      "Taranis",
+      "Belenos",
+      "Sucellos",
+      "Cernunnos"
+    ],
+    "notesParChoix": {
+      "Belenos": "Dios galo de la luz y la curación, asimilado a Apolo, fuera de esta tríada.",
+      "Sucellos": "Dios del mazo, asociado a la agricultura.",
+      "Cernunnos": "Dios cornudo de la naturaleza, ausente de la tríada citada por Lucano."
+    },
+    "explication": "En la Farsalia, su epopeya sobre la guerra entre César y Pompeyo, Lucano menciona a estos tres dioses, a quienes los galos aplacaban con sacrificios sangrientos.\n\nFuente: https://fr.wikipedia.org/wiki/Taranis_(mythologie)",
+    "astuce": "TARANis todavía retumba en galés: «taran» quiere decir trueno."
+  },
+  {
+    "id": "9865de33-f385-4b1b-9066-ec2122b24abe",
+    "statut": "traduite",
+    "enonce": "Según el autor griego Plutarco, ¿en cuántos trozos despedazó Seth el cuerpo de su hermano Osiris antes de esparcirlos por Egipto, obligando a Isis a reunirlos uno a uno?",
+    "reponse": "Catorce",
+    "choix": [
+      "Catorce",
+      "Doce",
+      "Dieciséis",
+      "Cuarenta y dos"
+    ],
+    "notesParChoix": {
+      "Doce": "Número asociado a otras estructuras egipcias, como las doce horas de la noche.",
+      "Dieciséis": "Número de trozos en otra versión egipcia, ligada a los dieciséis codos de la crecida ideal del Nilo, no en Plutarco.",
+      "Cuarenta y dos": "Número de jueces del pesaje del corazón y la cifra más alta de las tradiciones egipcias, no en Plutarco."
+    },
+    "explication": "En Plutarco, Isis recupera todos los trozos salvo el falo, devorado por peces; fuera de su relato, las tradiciones egipcias cuentan entre catorce y cuarenta y dos.\n\nFuente: https://fr.wikipedia.org/wiki/Osiris",
+    "astuce": "CATORCE trozos, uno por día de luna menguante, de la llena a la nueva: lo dice Plutarco."
+  },
+  {
+    "id": "d5fc8475-a232-44b4-a56e-1b8d9d7f8183",
+    "statut": "traduite",
+    "enonce": "Según un mito egipcio clásico, ¿cuántos años duró el pleito entre Horus y Seth ante el tribunal de los dioses antes de que este fallara a favor de Horus por el trono de Egipto?",
+    "reponse": "Ochenta años",
+    "choix": [
+      "Ochenta años",
+      "Diez años",
+      "Cien años",
+      "Siete años"
+    ],
+    "notesParChoix": {
+      "Diez años": "Demasiado corto: el relato habla de ocho veces más.",
+      "Cien años": "Demasiado largo: el relato cuenta veinte años menos.",
+      "Siete años": "Demasiado corto: el juicio se alarga durante décadas."
+    },
+    "explication": "El relato, conocido como Las aventuras de Horus y Seth, se conserva en un papiro de la colección Chester Beatty, en Dublín. Ni siquiera el dictamen de la diosa Neith, favorable a Horus, basta: hace falta que Osiris amenace desde el más allá con hambrear a Egipto para que el tribunal decida.\n\nFuente: https://fr.wikipedia.org/wiki/Horus",
+    "astuce": "Horus, niño OCTOGENARIO: el relato lo muestra pequeño, pero pleiteando desde hace ochenta años."
+  },
+  {
+    "id": "afbc4582-7ee7-445f-b59e-7153e41e3174",
+    "statut": "traduite",
+    "enonce": "En la notación de los grados de una escala (I, ii, iii, IV, V, vi, vii°), ¿qué significa usar una minúscula en lugar de una mayúscula?",
+    "reponse": "El acorde de ese grado es menor",
+    "choix": [
+      "El acorde de ese grado es menor",
+      "El acorde de ese grado es mayor",
+      "El acorde de ese grado es disminuido",
+      "El acorde de ese grado no existe en la escala"
+    ],
+    "notesParChoix": {
+      "El acorde de ese grado es mayor": "Es la mayúscula (I, IV, V) la que marca el acorde mayor.",
+      "El acorde de ese grado es disminuido": "El disminuido también se escribe en minúscula, pero lo señala el circulito (vii°).",
+      "El acorde de ese grado no existe en la escala": "Cada uno de los siete grados lleva un acorde; la caja de la letra solo indica su cualidad."
+    },
+    "explication": "En una escala mayor, los grados I, IV y V son siempre mayores, los grados ii, iii y vi siempre menores, y el grado vii siempre disminuido, lo que marca el circulito (vii°).\n\nFuente: https://en.wikipedia.org/wiki/Roman_numeral_analysis",
+    "astuce": "MINúscula para MENor, MAYúscula para MAYor."
+  },
+  {
+    "id": "e7c66189-f995-4b74-a542-f500de9da5ae",
+    "statut": "traduite",
+    "enonce": "En la jerga de los músicos de jazz franceses, ¿cómo se llama la sucesión de acordes I-VI-II-V?",
+    "reponse": "El anatole",
+    "choix": [
+      "El anatole",
+      "La rueda de blues",
+      "La cadencia plagal",
+      "La cadencia rota"
+    ],
+    "notesParChoix": null,
+    "explication": "En do mayor, encadena do, la menor, re menor y sol 7; aparece en muchos estándares de jazz y también en los éxitos yeyé de principios de los años sesenta.\n\nFuente: https://fr.wikipedia.org/wiki/Cellule-anatole",
+    "astuce": "ANATole, como ANATomía: según Panassié, «anatole» era el esqueleto, aquí el de la canción."
+  },
+  {
+    "id": "f30a32d3-70d5-48d7-941c-5d6500668624",
+    "statut": "traduite",
+    "enonce": "En el primer libro de Samuel, ¿a qué adversario derriba el joven pastor David con una piedra lanzada con su honda?",
+    "reponse": "El gigante Goliat",
+    "choix": [
+      "El gigante Goliat",
+      "El rey Saúl",
+      "Sansón",
+      "El faraón de Egipto"
+    ],
+    "notesParChoix": null,
+    "explication": "Campeón filisteo originario de Gat, Goliat desafiaba al ejército de Israel en el valle del Terebinto; alcanzado en la frente, se desploma, y David lo remata cortándole la cabeza con su propia espada.\n\nFuente: https://fr.wikipedia.org/wiki/Goliath_(Bible)",
+    "astuce": "«David contra Goliat»: la expresión sigue designando la lucha del pequeño contra el gigante."
+  },
+  {
+    "id": "1303ac10-beb3-43be-ab43-9df07f579374",
+    "statut": "traduite",
+    "enonce": "En un compás de 4/4, ¿cuántos tiempos representa una negra?",
+    "reponse": "1 tiempo",
+    "choix": [
+      "1 tiempo",
+      "2 tiempos",
+      "4 tiempos",
+      "1/2 tiempo"
+    ],
+    "notesParChoix": null,
+    "explication": "Una redonda vale 4 tiempos, una blanca 2 tiempos, una negra 1 tiempo y una corchea medio tiempo.\n\nFuente: https://fr.wikipedia.org/wiki/Noire_(musique)",
+    "astuce": "En inglés, la negra es una «quarter note», un cuarto de redonda: en 4/4, cada una vale 1 tiempo."
+  },
+  {
+    "id": "0f6ce595-2ad2-4392-9824-54c139828937",
+    "statut": "traduite",
+    "enonce": "En una parte de batería, ¿cómo se llama el patrón rítmico de base que sirve de esqueleto a la canción?",
+    "reponse": "El groove",
+    "choix": [
+      "El groove",
+      "El fill",
+      "El break",
+      "El redoble"
+    ],
+    "notesParChoix": null,
+    "explication": "El groove es el patrón de base que la batería repite para sostener la canción; el fill es un breve relleno que lo interrumpe al final de una frase, y el break, un corte del flujo rítmico. Cada género musical tiene sus grooves característicos: un groove pesado de hard rock no encajaría en un tema de jazz, por ejemplo.\n\nFuente: https://fr.wikipedia.org/wiki/Groove",
+    "astuce": "Groove, en inglés, es el surco: el patrón de base en el que la batería se asienta y gira."
+  },
+  {
+    "id": "7f1a40ee-44d6-4541-a8f7-93ab0717496c",
+    "statut": "traduite",
+    "enonce": "En la compresión de audio, ¿qué regula el parámetro «ratio»?",
+    "reponse": "La cantidad de reducción de la señal sobre el umbral",
+    "choix": [
+      "La cantidad de reducción de la señal sobre el umbral",
+      "El nivel a partir del cual se activa el compresor",
+      "El tiempo que tarda el compresor en volver a cero",
+      "La anchura de la banda de frecuencias tratada"
+    ],
+    "notesParChoix": {
+      "El nivel a partir del cual se activa el compresor": "Eso es el umbral (threshold): el ratio dice luego cuánto se reduce lo que lo supera.",
+      "El tiempo que tarda el compresor en volver a cero": "Eso es el tiempo de liberación (release), que devuelve el compresor a su estado neutro cuando la señal baja del umbral.",
+      "La anchura de la banda de frecuencias tratada": "Eso tiene que ver con el compresor multibanda, que actúa de forma distinta en varias bandas; el ratio dosifica la reducción."
+    },
+    "explication": "Un ratio de 2:1 reduce a la mitad lo que supera el umbral, uno de 4:1 lo reduce a la cuarta parte; a partir de 10:1 aproximadamente, la mayoría de los técnicos de sonido hablan de limitador.\n\nFuente: https://fr.wikipedia.org/wiki/Compresseur_(audio)",
+    "astuce": "Un RATIO es una proporción: dosifica CUÁNTO reduce el compresor; el umbral dice desde dónde."
+  },
+  {
+    "id": "a7992c8e-be35-412b-a742-923b59ae9df6",
+    "statut": "traduite",
+    "enonce": "En armonía, ¿qué cambia una «modulación» a lo largo de una pieza musical?",
+    "reponse": "La tonalidad",
+    "choix": [
+      "La tonalidad",
+      "El tempo",
+      "La instrumentación",
+      "El volumen general"
+    ],
+    "notesParChoix": {
+      "El tempo": "Es la velocidad de ejecución: la modulación desplaza el centro tonal, no el pulso.",
+      "La instrumentación": "Es la elección de los instrumentos: se puede modular sin cambiar ni un atril.",
+      "El volumen general": "Cuestión de matices (piano, forte). En electrónica, la modulación de amplitud hace variar el volumen, pero no es el sentido armónico."
+    },
+    "explication": "Es el paso duradero a una nueva tonalidad sin interrumpir el discurso musical: un solo acorde ajeno es apenas un préstamo. Rara en el siglo XVI, la modulación se vuelve corriente en el XVIII con el temperamento igual.\n\nFuente: https://fr.wikipedia.org/wiki/Modulation_(musique)",
+    "astuce": "Modular es «cambiar de tono» al pie de la letra: pasar a otra TONALIDAD."
+  },
+  {
+    "id": "06655f77-c624-4a80-a740-b6c0703c2138",
+    "statut": "traduite",
+    "enonce": "En música, ¿cómo se llama el movimiento en que una voz se desplaza mientras otra permanece inmóvil?",
+    "reponse": "El movimiento oblicuo",
+    "choix": [
+      "El movimiento oblicuo",
+      "El movimiento paralelo",
+      "El movimiento contrario",
+      "El movimiento directo"
+    ],
+    "notesParChoix": null,
+    "explication": "El movimiento oblicuo es uno de los cuatro tipos de desplazamiento del contrapunto, junto con el paralelo, el directo y el contrario.\n\nFuente: https://fr.wikipedia.org/wiki/Conduite_des_voix",
+    "astuce": "En el pentagrama, una voz traza una horizontal y la otra va en diagonal: es el OBLICUO."
+  },
+  {
+    "id": "f94a0944-3c15-4e4d-bd14-a1aca830eef0",
+    "statut": "traduite",
+    "enonce": "En música, ¿cómo se llama el primer grado de una escala, aquel sobre el que se construye?",
+    "reponse": "La tónica",
+    "choix": [
+      "La tónica",
+      "La dominante",
+      "La mediante",
+      "La subdominante"
+    ],
+    "notesParChoix": {
+      "La dominante": "El grado más importante después del primero, pero no el primero.",
+      "La mediante": "Su propio nombre la sitúa en el medio, no al comienzo de la escala.",
+      "La subdominante": "Su nombre la sitúa respecto a la dominante: no abre la escala."
+    },
+    "explication": "Los demás grados se definen respecto a ella, y la mayoría de las piezas escritas del siglo XVI al XIX terminan en ella.\n\nFuente: https://fr.wikipedia.org/wiki/Tonique_(musique)",
+    "astuce": "La TÓNICA da el TONO: en do mayor, la tónica es do."
+  },
+  {
+    "id": "e8a78de4-53c8-42bf-92df-d90c4808d671",
+    "statut": "traduite",
+    "enonce": "En solfeo, ¿qué tiempo de un compás de 4/4 es el más fuerte?",
+    "reponse": "El primer tiempo",
+    "choix": [
+      "El primer tiempo",
+      "El segundo tiempo",
+      "El tercer tiempo",
+      "El cuarto tiempo"
+    ],
+    "notesParChoix": {
+      "El segundo tiempo": "Tiempo débil en solfeo, aunque en el rock suene ahí la caja, igual que en el cuarto.",
+      "El tercer tiempo": "Apoyo secundario, «semifuerte»: menos fuerte que el primero.",
+      "El cuarto tiempo": "Tiempo débil, que prepara la vuelta del primero."
+    },
+    "explication": "El tiempo fuerte abre cada compás, justo después de la barra; en 4/4, el tercer tiempo sirve de apoyo secundario, «semifuerte».\n\nFuente: https://fr.wikipedia.org/wiki/Mesure_(musique)",
+    "astuce": "En inglés, DOWNbeat: la batuta del director BAJA en el primer tiempo, el fuerte."
+  },
+  {
+    "id": "f93609aa-3caf-4766-8d37-b04320c04a5e",
+    "statut": "traduite",
+    "enonce": "¿En qué ciudad fue Giovanni Bellini una figura central de la escuela de pintura renacentista?",
+    "reponse": "Venecia",
+    "choix": [
+      "Venecia",
+      "Florencia",
+      "Roma",
+      "Milán"
+    ],
+    "notesParChoix": null,
+    "explication": "Hijo del pintor Jacopo Bellini, nacido en Venecia y fallecido allí en 1516, se considera el precursor de la escuela veneciana.\n\nFuente: https://fr.wikipedia.org/wiki/Giovanni_Bellini",
+    "astuce": "El cóctel BELLINI, bautizado por el pintor, nació en el Harry's Bar de VENECIA."
+  },
+  {
+    "id": "23bae06c-80c9-41ef-bd92-2579b285c9e7",
+    "statut": "traduite",
+    "enonce": "¿Dónde se expone hoy el David de Miguel Ángel?",
+    "reponse": "En la Galería de la Academia de Florencia",
+    "choix": [
+      "En la Galería de la Academia de Florencia",
+      "En los Museos Vaticanos",
+      "En el Louvre",
+      "En los Uffizi de Florencia"
+    ],
+    "notesParChoix": null,
+    "explication": "El David, terminado en 1504, se conserva desde 1873 en la Galería de la Academia (Galleria dell'Accademia) de Florencia; el que se alza ante el Palazzo Vecchio, en la plaza de la Señoría, es una copia. Su tamaño real, colosal (5,17 m), suele sorprender a quienes solo lo conocen en foto.\n\nFuente: https://fr.wikipedia.org/wiki/David_(Michel-Ange)",
+    "astuce": "Una «academia» es un desnudo de estudio: el David, desnudo de mármol, está en la ACADEMIA."
+  },
+  {
+    "id": "43eb139a-9d3a-41dd-b3a2-8108b1f43e5f",
+    "statut": "traduite",
+    "enonce": "Para armonizar una melodía, ¿qué notas suelen ser la mejor opción para dar sensación de estabilidad?",
+    "reponse": "Las notas del acorde",
+    "choix": [
+      "Las notas del acorde",
+      "Las notas de paso",
+      "Las apoyaturas",
+      "Las bordaduras"
+    ],
+    "notesParChoix": {
+      "Las notas de paso": "Notas ajenas al acorde que unen por grado conjunto dos notas del acorde: una disonancia de paso, no un apoyo estable.",
+      "Las apoyaturas": "Notas ajenas que ocupan un instante el lugar de una nota del acorde, a menudo en tiempo fuerte: una tensión que luego resuelve.",
+      "Las bordaduras": "Notas ajenas que dejan una nota del acorde por su vecina y vuelven enseguida: un adorno, no un punto de reposo."
+    },
+    "explication": "Estas notas, tomadas directamente del acorde que suena en ese momento, se oyen naturalmente «justas» con el acompañamiento. Las notas ajenas (de paso, bordaduras, apoyaturas) crean, al contrario, una tensión pasajera que resuelve en una nota del acorde.\n\nFuente: https://fr.wikipedia.org/wiki/Note_%C3%A9trang%C3%A8re",
+    "astuce": "Las notas del ACORDE van ACORDES con el acompañamiento: en ellas reposa la melodía."
+  },
+  {
+    "id": "ce6d90b2-dc66-46c6-b08a-2ab6b67617ae",
+    "statut": "traduite",
+    "enonce": "¿Qué evitan los ecualizadores «de fase lineal» (linear phase), a diferencia de los clásicos «de fase mínima» (minimum phase)?",
+    "reponse": "El desfase entre las frecuencias",
+    "choix": [
+      "El desfase entre las frecuencias",
+      "La latencia del procesamiento",
+      "El cambio de volumen de las frecuencias",
+      "El ajuste del ancho de banda"
+    ],
+    "notesParChoix": {
+      "La latencia del procesamiento": "Es al revés: un ecualizador de fase lineal retrasa toda la señal, y tanto más cuanto más fina es su resolución.",
+      "El cambio de volumen de las frecuencias": "Es la tarea de todo ecualizador: el de fase lineal cambia el volumen de las frecuencias, pero deja intacta su fase.",
+      "El ajuste del ancho de banda": "Un ecualizador de fase lineal conserva ese ajuste (el factor Q), como uno clásico."
+    },
+    "explication": "Un ecualizador clásico, analógico o digital, desplaza la fase de forma distinta según la frecuencia; uno de fase lineal las retrasa todas por igual y solo cambia su volumen, a costa de una latencia.\n\nFuente: https://en.wikipedia.org/wiki/Linear_phase",
+    "astuce": "Fase LINEAL, como una LÍNEA recta: las frecuencias avanzan alineadas, sin DESFASE."
+  },
+  {
+    "id": "b92b72fb-e40c-461b-b028-2e011ffa902c",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto estadounidense, de los más influyentes del siglo XX, diseñó la casa «Fallingwater», construida directamente sobre una cascada?",
+    "reponse": "Frank Lloyd Wright",
+    "choix": [
+      "Frank Lloyd Wright",
+      "Mies van der Rohe",
+      "Louis Sullivan",
+      "Philip Johnson"
+    ],
+    "notesParChoix": null,
+    "explication": "Desarrolló el concepto de «arquitectura orgánica», que busca integrar los edificios armoniosamente en su entorno natural.\n\nFuente: https://fr.wikipedia.org/wiki/Frank_Lloyd_Wright",
+    "astuce": "Sus terrazas planean sobre la cascada: un vuelo firmado WRIGHT, como los hermanos aviadores."
+  },
+  {
+    "id": "71bfa5b7-4f91-450c-9453-167a3e5e385f",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto germano-estadounidense, figura mayor del movimiento moderno, es recordado por la fórmula «Less is more» («menos es más»)?",
+    "reponse": "Ludwig Mies van der Rohe",
+    "choix": [
+      "Ludwig Mies van der Rohe",
+      "Le Corbusier",
+      "Walter Gropius",
+      "Frank Lloyd Wright"
+    ],
+    "notesParChoix": {
+      "Le Corbusier": "Arquitecto suizo nacionalizado francés en 1930, inventor de la «unidad de habitación»: ni alemán ni estadounidense.",
+      "Walter Gropius": "Fundador de la Bauhaus, nacionalizado estadounidense en 1944: también germano-estadounidense, pero «Less is more» es de Mies.",
+      "Frank Lloyd Wright": "Arquitecto estadounidense, figura del estilo pradera y de las casas usonianas."
+    },
+    "explication": "Entre otras cosas, dirigió la escuela de la Bauhaus en Alemania antes de emigrar a Estados Unidos en los años treinta.\n\nFuente: https://fr.wikipedia.org/wiki/Ludwig_Mies_van_der_Rohe",
+    "astuce": "MIES, con la M de «Menos es más»."
+  },
+  {
+    "id": "03289d99-caad-4f81-ba67-ed27f30d6e4f",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto italiano diseñó, con el británico Richard Rogers, el Centro Pompidou de París, inaugurado en 1977?",
+    "reponse": "Renzo Piano",
+    "choix": [
+      "Renzo Piano",
+      "Richard Meier",
+      "Aldo Rossi",
+      "Massimiliano Fuksas"
+    ],
+    "notesParChoix": {
+      "Richard Meier": "Arquitecto estadounidense contemporáneo, de estilo moderno blanco, no autor de este edificio parisino.",
+      "Aldo Rossi": "Arquitecto italiano, teórico de la ciudad y figura de la Tendenza, no del Centro Pompidou.",
+      "Massimiliano Fuksas": "Arquitecto italiano posterior, no autor de este proyecto de los años setenta."
+    },
+    "explication": "Renzo Piano (nacido en 1937) ganó a los 33 años, con Richard Rogers y otro genovés, Gianfranco Franchini, el concurso del Centro Pompidou, terminado en 1977.\n\nFuente: https://fr.wikipedia.org/wiki/Renzo_Piano",
+    "astuce": "El Beaubourg enseña sus tubos como un piano abierto sus cuerdas: Renzo PIANO, con Rogers."
+  },
+  {
+    "id": "59fb1c65-8b49-47ca-a0da-81215feb4601",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto, figura del deconstructivismo, diseñó el Museo Guggenheim de Bilbao, inaugurado en 1997?",
+    "reponse": "Frank Gehry",
+    "choix": [
+      "Frank Gehry",
+      "Zaha Hadid",
+      "Daniel Libeskind",
+      "Rem Koolhaas"
+    ],
+    "notesParChoix": {
+      "Zaha Hadid": "Arquitecta iraquí-británica también deconstructivista, pero no autora de este museo.",
+      "Daniel Libeskind": "Arquitecto estadounidense nacido en Polonia, también deconstructivista, conocido por el Museo Judío de Berlín.",
+      "Rem Koolhaas": "Arquitecto neerlandés, expuesto también entre los deconstructivistas en el MoMA en 1988; es autor de la Casa da Música de Oporto, no de este museo."
+    },
+    "explication": "Frank Gehry (1929-2025), figura del deconstructivismo, concibió el Museo Guggenheim de Bilbao, un casco de escamas de titanio terminado en 1997 que dio origen al «efecto Bilbao». También es autor de la Fundación Louis Vuitton, en París.\n\nFuente: https://fr.wikipedia.org/wiki/Frank_Gehry",
+    "astuce": "El Guggenheim de Bilbao, con G de GEHRY."
+  },
+  {
+    "id": "3e7c426c-e501-4f6e-bf29-4284aa872a22",
+    "statut": "traduite",
+    "enonce": "¿Qué arquitecto, pionero del movimiento moderno, definió la casa como una «máquina de habitar»?",
+    "reponse": "Le Corbusier",
+    "choix": [
+      "Le Corbusier",
+      "Frank Lloyd Wright",
+      "Walter Gropius",
+      "Ludwig Mies van der Rohe"
+    ],
+    "notesParChoix": {
+      "Frank Lloyd Wright": "Arquitecto estadounidense (1867-1959), maestro del estilo pradera y de las casas usonianas, pensadas en armonía con su entorno.",
+      "Walter Gropius": "Arquitecto alemán, fundador de la Bauhaus en 1919: también pionero moderno, pero la «máquina de habitar» no es su fórmula.",
+      "Ludwig Mies van der Rohe": "Arquitecto alemán nacionalizado estadounidense, último director de la Bauhaus (1930-1933), maestro del vidrio y el acero."
+    },
+    "explication": "Nacido en Suiza y nacionalizado francés en 1930, concibió su Ciudad Radiante de Marsella, terminada en 1952, como una unidad de habitación autosuficiente con tiendas, escuela y azotea: un modelo influyente, aunque discutido, del urbanismo del siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Corbusier",
+    "astuce": "Hay un BUS en Le CorBUSier: para él la casa es una máquina, «una máquina de habitar»."
+  },
+  {
+    "id": "1cbf7082-8782-44cc-bfd6-f969c52d53ed",
+    "statut": "traduite",
+    "enonce": "¿Qué artista británico de street art, de identidad oficialmente sin confirmar, es autor de «Girl with Balloon», obra autodestruida en parte en una subasta de 2018?",
+    "reponse": "Banksy",
+    "choix": [
+      "Banksy",
+      "Keith Haring",
+      "Shepard Fairey",
+      "JR"
+    ],
+    "notesParChoix": {
+      "Keith Haring": "Artista estadounidense de street art, figuras estilizadas, identidad conocida y pública.",
+      "Shepard Fairey": "Artista estadounidense de street art, célebre por el cartel «Hope» de Obama, de identidad pública.",
+      "JR": "Fotógrafo y artista urbano francés de retratos monumentales; conserva cierto anonimato tras sus iniciales, pero no es británico."
+    },
+    "explication": "Banksy, artista británico anónimo, pintó «Girl with Balloon» en 2002 en un muro de Londres; en 2018, una versión enmarcada de la obra se autodestruyó en parte con una trituradora oculta en el marco, justo tras venderse en una subasta de Sotheby's.\n\nFuente: https://fr.wikipedia.org/wiki/Banksy",
+    "astuce": "BANKsy lleva BANK, «banco» en inglés: su lienzo se trituró en cuanto se adjudicó en la subasta."
+  },
+  {
+    "id": "5bedb0a2-fba9-43eb-8243-999dc54e84ef",
+    "statut": "traduite",
+    "enonce": "¿Qué artista del land art es autor de «Spiral Jetty» (1970), inmensa espiral de rocas construida en el Gran Lago Salado de Utah?",
+    "reponse": "Robert Smithson",
+    "choix": [
+      "Robert Smithson",
+      "Michael Heizer",
+      "Walter De Maria",
+      "Richard Long"
+    ],
+    "notesParChoix": {
+      "Michael Heizer": "Otro artista estadounidense del land art, autor de Double Negative, no de Spiral Jetty.",
+      "Walter De Maria": "Artista estadounidense del land art, autor de The Lightning Field, no de esta espiral.",
+      "Richard Long": "Artista británico del land art, de intervenciones más ligeras y efímeras."
+    },
+    "explication": "Robert Smithson (1938-1973), uno de los fundadores del land art, realizó Spiral Jetty en abril de 1970 en el Gran Lago Salado de Utah, obra que aparece y desaparece según el nivel del agua.\n\nFuente: https://fr.wikipedia.org/wiki/Robert_Smithson",
+    "astuce": "SMITH es «herrero» en inglés: SMITHson forjó su espiral de rocas en el Gran Lago Salado."
+  },
+  {
+    "id": "9c3c52c8-a523-4351-a35b-9535576675d2",
+    "statut": "traduite",
+    "enonce": "¿Qué artista francés registró en 1960 la fórmula de un azul ultramar intenso, conocido por las siglas IKB?",
+    "reponse": "Yves Klein",
+    "choix": [
+      "Yves Klein",
+      "Pierre Soulages",
+      "Jean Dubuffet",
+      "Arman"
+    ],
+    "notesParChoix": {
+      "Pierre Soulages": "Pintor francés contemporáneo, especialista del negro (el «outrenoir»), no del azul.",
+      "Jean Dubuffet": "Pintor francés, fundador del Art brut, sin relación con este azul.",
+      "Arman": "Artista francés del Nuevo Realismo, cercano a Klein, pero ajeno a este azul."
+    },
+    "explication": "Yves Klein (1928-1962) desarrolló este azul en 1956 con Édouard Adam, comerciante de colores de París. El 19 de mayo de 1960 registró el procedimiento en el INPI mediante un sobre Soleau: una prueba de fecha, no una patente.\n\nFuente: https://fr.wikipedia.org/wiki/Yves_Klein",
+    "astuce": "IKB, por International Klein Blue: la K es de Klein."
+  },
+  {
+    "id": "908a13a9-93f1-4e8e-80dc-100fce039fa7",
+    "statut": "traduite",
+    "enonce": "¿Qué cantante estadounidense, apodado «The King», revolucionó la música popular de los años cincuenta?",
+    "reponse": "Elvis Presley",
+    "choix": [
+      "Elvis Presley",
+      "Chuck Berry",
+      "Little Richard",
+      "Buddy Holly"
+    ],
+    "notesParChoix": {
+      "Chuck Berry": "Otro gran pionero de los cincuenta, a quien el Rock & Roll Hall of Fame presenta como el «padre del rock and roll».",
+      "Little Richard": "Otro pionero deslumbrante de los cincuenta, incluido en el Rock & Roll Hall of Fame el mismo año que Elvis, en 1986.",
+      "Buddy Holly": "Otro pionero de los cincuenta, incluido también en 1986 en el Rock & Roll Hall of Fame."
+    },
+    "explication": "Sus movimientos de cadera en el escenario causaron una auténtica polémica en un Estados Unidos aún muy conservador.\n\nFuente: https://fr.wikipedia.org/wiki/Elvis_Presley ; https://www.rockhall.com/inductees/chuck-berry",
+    "astuce": "ELVIS rima con PELVIS: sus caderas le valieron al King el apodo de «Elvis la Pelvis»."
+  },
+  {
+    "id": "dbadb430-6912-4746-af13-8909c115109c",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor puso música a la «Oda a la alegría» en el último movimiento de su Novena Sinfonía, melodía convertida en himno oficial de la Unión Europea?",
+    "reponse": "Ludwig van Beethoven",
+    "choix": [
+      "Ludwig van Beethoven",
+      "Friedrich Schiller",
+      "Johannes Brahms",
+      "Franz Schubert"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta melodía cierra la Novena Sinfonía de Beethoven, estrenada en 1824, sobre un poema de Friedrich Schiller. El Consejo de Europa la adoptó como himno en 1972, y los dirigentes de las Comunidades Europeas, luego Unión Europea, en 1985: un himno sin letra, solo música.\n\nFuente: https://fr.wikipedia.org/wiki/Ode_%C3%A0_la_joie",
+    "astuce": "BEETHOVEN se escribe con 9 letras, como el número de la sinfonía de la Oda a la alegría."
+  },
+  {
+    "id": "15c308c4-424a-4c55-9baa-d834c0d553fa",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor alemán del siglo XIX, visto a menudo como heredero directo de Beethoven, es autor de una célebre «Canción de cuna»?",
+    "reponse": "Johannes Brahms",
+    "choix": [
+      "Johannes Brahms",
+      "Franz Liszt",
+      "Richard Wagner",
+      "Robert Schumann"
+    ],
+    "notesParChoix": null,
+    "explication": "Tardó más de veinte años en terminar su primera sinfonía, intimidado por el legado de Beethoven.\n\nFuente: https://fr.wikipedia.org/wiki/Johannes_Brahms",
+    "astuce": "Las «tres B» de la música: Bach, Beethoven y su heredero, Brahms."
+  },
+  {
+    "id": "103cd3d3-0734-4481-bd0c-1b8d4f8dffc7",
+    "statut": "traduite",
+    "enonce": "¿Qué compositor austriaco, llamado el «padre de la sinfonía» y del cuarteto de cuerda, sirvió más de treinta años a la familia principesca Esterházy?",
+    "reponse": "Joseph Haydn",
+    "choix": [
+      "Joseph Haydn",
+      "Wolfgang Amadeus Mozart",
+      "Christoph Willibald Gluck",
+      "Antonio Salieri"
+    ],
+    "notesParChoix": {
+      "Wolfgang Amadeus Mozart": "Compositor austriaco contemporáneo, amigo de Haydn, pero no al servicio de los Esterházy.",
+      "Christoph Willibald Gluck": "Compositor alemán reformador de la ópera, sin este apodo.",
+      "Antonio Salieri": "Compositor italiano en la corte de Viena, no de la familia Esterházy."
+    },
+    "explication": "Joseph Haydn (1732-1809) sirvió a la familia Esterházy desde 1761 y fue maestro de capilla en 1766; su aislamiento musical lo «obligó a ser original», según sus palabras.\n\nFuente: https://fr.wikipedia.org/wiki/Joseph_Haydn",
+    "astuce": "Lo llamaban «papá Haydn»: el padre de la sinfonía es él."
+  }
+]

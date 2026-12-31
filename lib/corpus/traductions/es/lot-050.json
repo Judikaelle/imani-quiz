@@ -1,0 +1,817 @@
+[
+  {
+    "id": "63344672-5eae-4272-ac1b-5f98a8912a9a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una sucesión de números en la que cada término se obtiene multiplicando el anterior por un número constante?",
+    "reponse": "Una progresión geométrica",
+    "choix": [
+      "Una progresión geométrica",
+      "Una progresión aritmética",
+      "Una progresión armónica",
+      "La sucesión de Fibonacci"
+    ],
+    "notesParChoix": {
+      "Una progresión aritmética": "En ella se suma siempre la misma cantidad al término anterior (2, 4, 6, 8…): se suma, no se multiplica.",
+      "Una progresión armónica": "Sucesión cuyos inversos forman una progresión aritmética, como 1, 1/2, 1/3, 1/4…",
+      "La sucesión de Fibonacci": "En ella cada término es la suma de los dos anteriores (1, 1, 2, 3, 5, 8…): no se multiplica por una constante."
+    },
+    "explication": "En cambio, una progresión aritmética avanza sumando siempre un mismo valor constante a cada término anterior.\n\nFuente: https://fr.wikipedia.org/wiki/Suite_g%C3%A9om%C3%A9trique",
+    "astuce": "A de Aritmética, A de Añadir; la progresión que multiplica es la otra: la geométrica."
+  },
+  {
+    "id": "04a24f8c-3eb0-4063-95d9-c923170a6ee6",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una ecuación del tipo ax² + bx + c = 0?",
+    "reponse": "Una ecuación de segundo grado",
+    "choix": [
+      "Una ecuación de segundo grado",
+      "Una ecuación lineal",
+      "Una ecuación exponencial",
+      "Una ecuación diferencial"
+    ],
+    "notesParChoix": null,
+    "explication": "Para resolverla se calcula el discriminante (b² - 4ac), un método que se enseña en la secundaria y que ya conocían, en otra forma, los matemáticos babilonios hace unos 4000 años.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89quation_du_second_degr%C3%A9",
+    "astuce": "x²: el pequeño 2 del exponente da nombre al SEGUNDO grado."
+  },
+  {
+    "id": "19f908b8-c75a-4cb1-b89d-a7aadbba9e75",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman, en geometría, dos figuras que tienen exactamente la misma forma, pero no necesariamente el mismo tamaño ni la misma orientación?",
+    "reponse": "Figuras semejantes",
+    "choix": [
+      "Figuras semejantes",
+      "Figuras congruentes",
+      "Figuras simétricas",
+      "Figuras homotéticas"
+    ],
+    "notesParChoix": null,
+    "explication": "En cambio, dos figuras congruentes (también llamadas isométricas) tienen no solo la misma forma sino exactamente el mismo tamaño; las figuras homotéticas son solo un caso particular de figuras semejantes.\n\nFuente: https://fr.wikipedia.org/wiki/Similitude_(g%C3%A9om%C3%A9trie)",
+    "astuce": "ISOMÉTRICA = misma MEDIDA, tamaño incluido. Sin el tamaño, solo son semejantes."
+  },
+  {
+    "id": "1f02611a-e935-44a5-9277-77807769112c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en geometría, el segmento que une el centro de una circunferencia con cualquiera de sus puntos?",
+    "reponse": "El radio",
+    "choix": [
+      "El radio",
+      "El diámetro",
+      "La cuerda",
+      "La tangente"
+    ],
+    "notesParChoix": null,
+    "explication": "El diámetro, que atraviesa todo el círculo pasando por el centro, mide exactamente el doble del radio.\n\nFuente: https://fr.wikipedia.org/wiki/Rayon_(g%C3%A9om%C3%A9trie)",
+    "astuce": "Como los RAYOS del sol, el RADIO sale del centro y llega hasta el borde."
+  },
+  {
+    "id": "0f5366ea-7226-48e7-b798-f7d165f8e43d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en geometría, una recta que toca una circunferencia en un solo punto sin atravesarla?",
+    "reponse": "Una tangente",
+    "choix": [
+      "Una tangente",
+      "Una secante",
+      "Un radio",
+      "Un diámetro"
+    ],
+    "notesParChoix": null,
+    "explication": "Una secante, en cambio, corta la circunferencia en dos puntos distintos; la tangente es perpendicular al radio en el punto exacto de contacto.\n\nFuente: https://fr.wikipedia.org/wiki/Tangente_(g%C3%A9om%C3%A9trie)",
+    "astuce": "Tangente, del latín tangere, «tocar»: solo toca la circunferencia, en un único punto."
+  },
+  {
+    "id": "9b021aeb-51ec-448f-9cc4-d8fd3f040a49",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en lógica y matemáticas, un enunciado que se ha demostrado verdadero a partir de axiomas?",
+    "reponse": "Un teorema",
+    "choix": [
+      "Un teorema",
+      "Una hipótesis",
+      "Un postulado",
+      "Una conjetura"
+    ],
+    "notesParChoix": {
+      "Una hipótesis": "Condición que se plantea al inicio de un razonamiento y se admite sin demostrarla.",
+      "Un postulado": "Proposición que se pide admitir sin demostración (del latín postulatum, «petición»), cercana al axioma.",
+      "Una conjetura": "Enunciado del que aún no se sabe si es verdadero, por falta de demostración."
+    },
+    "explication": "En cambio, una conjetura es una afirmación que se supone verdadera sin tener todavía una prueba rigurosa; una vez demostrada, se convierte en teorema.\n\nFuente: https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me",
+    "astuce": null
+  },
+  {
+    "id": "48daf142-0784-4114-bcf4-375946c0584b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman, en probabilidad, dos sucesos en los que la ocurrencia de uno no influye en nada en la probabilidad del otro?",
+    "reponse": "Sucesos independientes",
+    "choix": [
+      "Sucesos independientes",
+      "Sucesos incompatibles",
+      "Sucesos complementarios",
+      "Sucesos equiprobables"
+    ],
+    "notesParChoix": {
+      "Sucesos incompatibles": "No pueden ocurrir a la vez (cara y cruz en una misma tirada): uno excluye al otro, así que en realidad son dependientes si ambos son posibles.",
+      "Sucesos complementarios": "Uno es el contrario del otro («par» e «impar» en un dado): ocurre exactamente uno de los dos y sus probabilidades suman 1.",
+      "Sucesos equiprobables": "Tienen la misma probabilidad (cara y cruz con una moneda equilibrada), lo que no dice nada sobre la influencia de uno en otro."
+    },
+    "explication": "El resultado de tirar un dado y el de lanzar una moneda, por separado, son un ejemplo clásico de sucesos independientes entre sí.\n\nFuente: https://fr.wikipedia.org/wiki/Ind%C3%A9pendance_(probabilit%C3%A9s)",
+    "astuce": "El dado no sabe qué salió en la moneda: sucesos independientes."
+  },
+  {
+    "id": "ee0786c1-6247-4fd6-b23d-493828eef6f5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en estadística, el valor que más se repite en un conjunto de datos?",
+    "reponse": "La moda",
+    "choix": [
+      "La moda",
+      "La media",
+      "La mediana",
+      "La desviación típica"
+    ],
+    "notesParChoix": null,
+    "explication": "La media, la mediana y la moda pueden dar resultados muy distintos para los mismos datos; por eso el indicador que se elija puede orientar mucho la interpretación de una estadística.\n\nFuente: https://fr.wikipedia.org/wiki/Mode_(statistiques)",
+    "astuce": "La MODA es el valor que está de MODA: el que más veces te encuentras."
+  },
+  {
+    "id": "d694eb15-0981-471b-acaf-1a5aaa2fb5c3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en estadística, la diferencia entre el valor más alto y el más bajo de un conjunto de datos?",
+    "reponse": "El rango",
+    "choix": [
+      "El rango",
+      "La varianza",
+      "La mediana",
+      "El cuartil"
+    ],
+    "notesParChoix": null,
+    "explication": "Es una de las medidas de dispersión más sencillas de calcular, aunque muy sensible a los valores extremos aislados.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89tendue_(statistiques)",
+    "astuce": "¿Qué RANGO abarcan los datos? Del mínimo al máximo."
+  },
+  {
+    "id": "0f95b213-d56a-4ffc-82a8-87f23d43f454",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en estadística, la media de los cuadrados de las desviaciones respecto a la media, una medida de la dispersión de los datos?",
+    "reponse": "La varianza",
+    "choix": [
+      "La varianza",
+      "La mediana",
+      "La desviación típica",
+      "La moda"
+    ],
+    "notesParChoix": null,
+    "explication": "Su raíz cuadrada da la desviación típica (o estándar), una medida de dispersión más fácil de interpretar porque se expresa en la misma unidad que los datos originales.\n\nFuente: https://fr.wikipedia.org/wiki/Variance_(math%C3%A9matiques)",
+    "astuce": "La VARIANZA está hecha de CUADRADOS: con desviaciones dobles, se multiplica por cuatro."
+  },
+  {
+    "id": "e173bdf7-6049-4ca9-aaf3-fac3f82631ed",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama, en estadística, el valor central de un conjunto de datos ordenados, que separa la mitad inferior de la superior?",
+    "reponse": "La mediana",
+    "choix": [
+      "La mediana",
+      "La media",
+      "La moda",
+      "La desviación típica"
+    ],
+    "notesParChoix": null,
+    "explication": "A diferencia de la media, no se ve afectada por valores extremos aislados, por lo que suele ser más representativa para datos como los salarios.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9diane_(statistiques)",
+    "astuce": "Como la mediana de un triángulo, va al MEDIO: tantos valores por debajo como por encima."
+  },
+  {
+    "id": "7b3e65ea-650a-40be-b0e1-b6318bc0cf77",
+    "statut": "traduite",
+    "enonce": "En la paradoja de Monty Hall (tres puertas, un auto, dos cabras y un presentador que, sabiendo dónde está el auto, abre una puerta sin premio tras la primera elección), ¿qué probabilidad hay de ganar el auto si cambias de puerta?",
+    "reponse": "2/3, frente a 1/3 si mantienes tu elección inicial",
+    "choix": [
+      "2/3, frente a 1/3 si mantienes tu elección inicial",
+      "1/2, la misma probabilidad en ambos casos",
+      "1/3, frente a 2/3 si mantienes tu elección inicial",
+      "3/4, frente a 1/4 si mantienes tu elección inicial"
+    ],
+    "notesParChoix": {
+      "1/2, la misma probabilidad en ambos casos": "Es el error intuitivo más común; las dos puertas que quedan no tienen la misma probabilidad.",
+      "1/3, frente a 2/3 si mantienes tu elección inicial": "Invierte exactamente el resultado correcto: es al cambiar, no al mantener, cuando la probabilidad es de 2/3.",
+      "3/4, frente a 1/4 si mantienes tu elección inicial": "No corresponde a ningún cálculo correcto de este problema de tres puertas."
+    },
+    "explication": "Este resultado contraintuitivo se explica porque la elección inicial solo tenía 1/3 de probabilidad de ser la puerta buena; al abrir una puerta sin premio, el presentador concentra los 2/3 restantes en la única puerta que ni elegiste ni se abrió.\n\nFuente: https://fr.wikipedia.org/wiki/Problème_de_Monty_Hall",
+    "astuce": "Con 100 puertas y 98 abiertas cambiarías sin dudar; con 3, cambiar también gana 2 de cada 3 veces."
+  },
+  {
+    "id": "ffe46a7a-40aa-4b0d-affa-09a2dd60d9a6",
+    "statut": "traduite",
+    "enonce": "En un plano, ¿cómo se llaman dos rectas que nunca se encuentran, aunque se prolonguen hasta el infinito?",
+    "reponse": "Rectas paralelas",
+    "choix": [
+      "Rectas paralelas",
+      "Rectas perpendiculares",
+      "Rectas secantes",
+      "Rectas coincidentes"
+    ],
+    "notesParChoix": {
+      "Rectas perpendiculares": "Se cortan, y además en ángulo recto.",
+      "Rectas secantes": "Tienen un punto en común, y solo uno.",
+      "Rectas coincidentes": "Tienen todos sus puntos en común. En sentido amplio se cuentan entre las paralelas: las que nunca se encuentran son «estrictamente paralelas»."
+    },
+    "explication": "Este concepto, conocido desde la escuela primaria, ocupó a los matemáticos durante más de dos mil años: el postulado de las paralelas, que durante mucho tiempo se creyó demostrable, no se aclaró hasta el siglo XIX, con geometrías coherentes que prescinden de él.\n\nFuente: https://fr.wikipedia.org/wiki/Axiome_des_parall%C3%A8les",
+    "astuce": "En paraLeLas, las dos L se alzan una junto a otra sin tocarse jamás."
+  },
+  {
+    "id": "e39e290e-bfca-4846-bb88-7f275965fa11",
+    "statut": "traduite",
+    "enonce": "Demostrado ya en 1624 por Claude-Gaspard Bachet de Méziriac, ¿qué resultado de aritmética dice que, para dos enteros a y b con máximo común divisor d, existen enteros x e y tales que ax + by = d?",
+    "reponse": "La identidad de Bézout",
+    "choix": [
+      "La identidad de Bézout",
+      "El lema de Euclides",
+      "El pequeño teorema de Fermat",
+      "El teorema de Wilson"
+    ],
+    "notesParChoix": {
+      "El lema de Euclides": "También es un resultado de aritmética, pero no habla de la ecuación ax + by = d.",
+      "El pequeño teorema de Fermat": "No dice nada de la ecuación ax + by = d ni del máximo común divisor de dos enteros.",
+      "El teorema de Wilson": "Tampoco dice nada de la ecuación ax + by = d."
+    },
+    "explication": "También se llama teorema de Bachet-Bézout: Étienne Bézout lo generalizó en el siglo XVIII, en particular a los polinomios. El resultado garantiza que hay soluciones, pero no que sean únicas.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Bachet-Bézout",
+    "astuce": null
+  },
+  {
+    "id": "50ce4fb5-3228-40df-acd0-262d9fd8fba9",
+    "statut": "traduite",
+    "enonce": "Demostrado en 2004 con métodos inspirados en la teoría ergódica, ¿qué teorema afirma que los números primos contienen progresiones aritméticas tan largas como se quiera?",
+    "reponse": "El teorema de Green-Tao",
+    "choix": [
+      "El teorema de Green-Tao",
+      "El teorema de Dirichlet sobre progresiones",
+      "El teorema de Szemerédi",
+      "El postulado de Bertrand"
+    ],
+    "notesParChoix": {
+      "El teorema de Dirichlet sobre progresiones": "Garantiza infinitos primos en toda progresión cuyo primer término y diferencia son primos entre sí, no progresiones formadas solo por primos.",
+      "El teorema de Szemerédi": "Demostrado en 1975, garantiza esas progresiones en todo conjunto de enteros de densidad positiva; los primos no la tienen, de ahí la hazaña de Green y Tao.",
+      "El postulado de Bertrand": "Este resultado garantiza que hay un número primo entre un entero n>1 y su doble 2n."
+    },
+    "explication": "Lleva el nombre de sus autores, Ben Green y Terence Tao. Por ejemplo, (5, 11, 17, 23, 29) es una progresión aritmética de cinco primos; el teorema garantiza que las hay de cualquier longitud.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Green-Tao",
+    "astuce": "Szemerédi vale para conjuntos densos; los primos, demasiado escasos, necesitaron a Green y Tao."
+  },
+  {
+    "id": "167214bb-94af-40e7-8f60-a2de645c3555",
+    "statut": "traduite",
+    "enonce": "Demostrado a finales de la década de 1830, ¿qué teorema afirma que si a y n son enteros primos entre sí, la sucesión a, a+n, a+2n, ... contiene infinitos números primos?",
+    "reponse": "El teorema de Dirichlet",
+    "choix": [
+      "El teorema de Dirichlet",
+      "El teorema de Green-Tao",
+      "El postulado de Bertrand",
+      "El teorema de los números primos"
+    ],
+    "notesParChoix": {
+      "El teorema de Green-Tao": "Este teorema (2004) garantiza progresiones tan largas como se quiera formadas solo por primos: un enunciado muy distinto.",
+      "El postulado de Bertrand": "Este resultado garantiza que hay un número primo entre un entero n>1 y su doble 2n.",
+      "El teorema de los números primos": "Este teorema describe la densidad asintótica de los primos, sin referirse a progresiones aritméticas."
+    },
+    "explication": "Dirichlet lo demostró combinando la aritmética modular de Gauss con el análisis, mediante las series L que hoy llevan su nombre; también se le llama teorema de la progresión aritmética.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_la_progression_arithmétique",
+    "astuce": "DiRIchlet: cada sucesión a, a+n, a+2n… es RIca en primos, con infinitos de ellos."
+  },
+  {
+    "id": "5b2e8b46-d539-468e-8d2e-ade1f25d2bcb",
+    "statut": "traduite",
+    "enonce": "Demostrada por Preda Mihăilescu en 2002, ¿qué conjetura de 1844 afirma que 8 y 9 son las únicas potencias perfectas consecutivas?",
+    "reponse": "La conjetura de Catalan",
+    "choix": [
+      "La conjetura de Catalan",
+      "La conjetura de Mordell",
+      "La conjetura de Beal",
+      "El último teorema de Fermat"
+    ],
+    "notesParChoix": {
+      "La conjetura de Mordell": "Demostrada por Faltings en 1983, afirma que una curva de género al menos 2 solo tiene un número finito de puntos racionales.",
+      "La conjetura de Beal": "Esta conjetura, aún sin demostrar, trata de las soluciones de x^m + y^n = z^k con exponentes ≥ 3.",
+      "El último teorema de Fermat": "Demostrado por Wiles en 1994, trata de que x^n+y^n=z^n no tiene solución para n mayor que 2."
+    },
+    "explication": "Dicho de otro modo, la única solución en enteros mayores que 1 de la ecuación x^a − y^b = 1 es 3² − 2³ = 1. Enunciada por Eugène Catalan en 1844, la demostró Preda Mihăilescu en 2002; su prueba se publicó en 2004.\n\nFuente: https://fr.wikipedia.org/wiki/Conjecture_de_Catalan",
+    "astuce": "2³ y 3²: 8 y 9; Catalan, el de los números de Catalan, nacido en Brujas y no en Barcelona."
+  },
+  {
+    "id": "cede8c1d-bd64-430f-a197-9429c6c89d1f",
+    "statut": "traduite",
+    "enonce": "En 1900, tras el segundo Congreso Internacional de Matemáticos de París, ¿cuántos problemas sin resolver tenía la lista completa que publicó David Hilbert para orientar la investigación del nuevo siglo?",
+    "reponse": "23",
+    "choix": [
+      "23",
+      "10",
+      "42",
+      "7"
+    ],
+    "notesParChoix": {
+      "10": "Es el número de problemas que Hilbert expuso de viva voz en el congreso; la lista completa se publicó después.",
+      "42": "Es un número muy superior al de la lista real de Hilbert.",
+      "7": "Es el número de problemas del milenio del Instituto Clay, planteados en 2000, un siglo después."
+    },
+    "explication": "Esta lista, publicada tras el congreso, marcó buena parte de la investigación matemática del siglo XX; no hay que confundirla con los siete problemas del milenio del Instituto Clay, planteados un siglo más tarde.\n\nFuente: https://fr.wikipedia.org/wiki/Problèmes_de_Hilbert",
+    "astuce": "En el congreso Hilbert solo expone 10; la lista impresa después cuenta 23."
+  },
+  {
+    "id": "563ac0d1-fb37-4615-8c03-25440ed4928d",
+    "statut": "traduite",
+    "enonce": "¿En qué año presentó Alan Turing, en el artículo «On Computable Numbers», el modelo teórico abstracto hoy llamado «máquina de Turing», que definió con rigor la noción de algoritmo?",
+    "reponse": "1936",
+    "choix": [
+      "1936",
+      "1950",
+      "1928",
+      "1943"
+    ],
+    "notesParChoix": {
+      "1950": "Es el año en que Turing publica su artículo sobre el famoso «test de Turing» en inteligencia artificial, un tema distinto.",
+      "1928": "Ese año Hilbert y Ackermann plantean el Entscheidungsproblem en su forma moderna; Turing responderá ocho años después.",
+      "1943": "En plena guerra, Turing trabaja en el descifrado británico, al que se incorporó en Bletchley Park en 1939; su máquina teórica es siete años anterior."
+    },
+    "explication": "El artículo, publicado en los Proceedings of the London Mathematical Society, respondía «no» al Entscheidungsproblem, el problema de decisión planteado por Hilbert: la misma respuesta que dio Alonzo Church por su cuenta ese mismo año.\n\nFuente: https://fr.wikipedia.org/wiki/Machine_de_Turing",
+    "astuce": "Hilbert pregunta en 1928 y Turing responde en 1936; su test, en cambio, es de 1950."
+  },
+  {
+    "id": "51dfb092-37cb-4dfb-8270-3e9e29a0e165",
+    "statut": "traduite",
+    "enonce": "¿En qué año dio Bernhard Riemann su lección de habilitación sobre los fundamentos de la geometría, texto que unos sesenta años después aportaría el marco matemático de la relatividad general de Einstein?",
+    "reponse": "1854",
+    "choix": [
+      "1854",
+      "1826",
+      "1900",
+      "1866"
+    ],
+    "notesParChoix": {
+      "1826": "Es el año de nacimiento de Bernhard Riemann, no el de su habilitación.",
+      "1900": "Es el año en que Hilbert presenta en París su lista de problemas (23 en la versión publicada), entre ellos la hipótesis de Riemann.",
+      "1866": "Es el año de la muerte de Riemann, bastante después de su habilitación."
+    },
+    "explication": "Pronunciada el 10 de junio de 1854 en Gotinga, sobre un tema elegido por Gauss, la lección «Sobre las hipótesis en que se funda la geometría» crea la geometría riemanniana, que describe espacios curvos más generales que la geometría euclídea; Einstein hallaría en ella el marco de la relatividad general.\n\nFuente: https://fr.wikipedia.org/wiki/Bernhard_Riemann",
+    "astuce": "Nacido en 1826 y muerto en 1866, Riemann da su lección en medio, a los 27 años: en 1854."
+  },
+  {
+    "id": "b3373efd-cd0a-4dbf-b0f4-946127b67692",
+    "statut": "traduite",
+    "enonce": "¿En qué año formuló explícitamente Ernst Zermelo el axioma de elección, que garantiza que se puede elegir a la vez un elemento en cada conjunto de una colección, incluso infinita, sin regla explícita?",
+    "reponse": "1904",
+    "choix": [
+      "1904",
+      "1874",
+      "1931",
+      "1963"
+    ],
+    "notesParChoix": {
+      "1874": "Es más o menos cuando arranca la teoría de conjuntos de Cantor, mucho antes de que se formulara explícitamente el axioma.",
+      "1931": "Es el año de los teoremas de incompletitud de Gödel, un resultado distinto.",
+      "1963": "Es el año en que Paul Cohen, con el forzamiento, demuestra que el axioma de elección no se deduce de los demás axiomas de ZF: un resultado sobre el axioma, no su formulación."
+    },
+    "explication": "Zermelo lo usa para demostrar su teorema del buen orden; el axioma, polémico en su época, es hoy la «C» de la teoría ZFC, pero sigue siendo opcional: es independiente de los demás axiomas de ZF.\n\nFuente: https://fr.wikipedia.org/wiki/Axiome_du_choix",
+    "astuce": "1874 Cantor, 1931 Gödel, 1963 Cohen: cada señuelo tiene su gran nombre; Zermelo es 1904."
+  },
+  {
+    "id": "a7161432-646d-440c-b790-3243c1c2349c",
+    "statut": "traduite",
+    "enonce": "¿En qué año empezó Grigori Perelman a publicar su demostración de la conjetura de Poincaré, el primero de los siete problemas del milenio en resolverse, antes de rechazar la medalla Fields (2006) y el premio Clay de un millón de dólares (2010)?",
+    "reponse": "2002",
+    "choix": [
+      "2002",
+      "1994",
+      "2010",
+      "1982"
+    ],
+    "notesParChoix": {
+      "1994": "Es el año en que Andrew Wiles completa la demostración del último teorema de Fermat, un resultado distinto.",
+      "2010": "Es el año en que Perelman rechazó el premio Clay, no el de su demostración inicial.",
+      "1982": "Es el año en que Richard Hamilton introdujo el flujo de Ricci, la herramienta que Perelman usaría veinte años después."
+    },
+    "explication": "Perelman publicó su demostración en arXiv a partir de noviembre de 2002, apoyándose en el flujo de Ricci. La conjetura dice que toda variedad de dimensión 3 compacta, sin borde y simplemente conexa es topológicamente equivalente a una esfera de dimensión 3.\n\nFuente: https://fr.wikipedia.org/wiki/Grigori_Perelman",
+    "astuce": "Conjetura de la esfera, año espejo: 2002 se lee en los dos sentidos."
+  },
+  {
+    "id": "c992ccfb-915d-4d84-a1f3-6b268b7e30ad",
+    "statut": "traduite",
+    "enonce": "¿En qué año demostró Joseph Liouville que existen los números trascendentes, construyendo explícitamente los primeros ejemplos conocidos?",
+    "reponse": "1844",
+    "choix": [
+      "1844",
+      "1873",
+      "1882",
+      "1900"
+    ],
+    "notesParChoix": {
+      "1873": "Demasiado tarde: Liouville había probado que existen estos números casi treinta años antes.",
+      "1882": "Demasiado tarde, por casi cuarenta años.",
+      "1900": "Un año sin relación especial con este resultado de Liouville."
+    },
+    "explication": "Antes de Liouville nunca se había probado siquiera que existieran números trascendentes (que no son solución de ninguna ecuación polinómica con coeficientes racionales). Su ejemplo más célebre, la constante de Liouville (0,110001000…), se detalla en una memoria de 1851.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_de_Liouville ; https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/",
+    "astuce": "1873 Hermite con e, 1882 Lindemann con π; el primerísimo trascendente, Liouville, en 1844."
+  },
+  {
+    "id": "f0021c3d-8ef5-4bf9-8cab-5de2f057e7ce",
+    "statut": "traduite",
+    "enonce": "¿En qué año publicó Leonardo Fibonacci el Liber Abaci, una obra decisiva para que Europa occidental adoptara el sistema de numeración decimal indoarábigo?",
+    "reponse": "1202",
+    "choix": [
+      "1202",
+      "1150",
+      "1300",
+      "1096"
+    ],
+    "notesParChoix": {
+      "1150": "Unos veinte años antes de que naciera Fibonacci, hacia 1170: la obra aún no existía.",
+      "1300": "Fibonacci ya había muerto en esa fecha (muere hacia 1240-1250).",
+      "1096": "Fecha muy anterior al nacimiento de Fibonacci, hacia 1170."
+    },
+    "explication": "Fibonacci reúne en él los conocimientos matemáticos adquiridos en sus viajes, sobre todo en Bugía (actual Argelia), para convencer a comerciantes y eruditos europeos de las ventajas del sistema decimal frente a los números romanos.\n\nFuente: https://fr.wikipedia.org/wiki/Liber_abaci",
+    "astuce": "1096, la primera cruzada; en 1202, cuando sale la cuarta, aparece el Liber Abaci."
+  },
+  {
+    "id": "0441cf8b-3597-4ee2-b054-a3f2ed3b6234",
+    "statut": "traduite",
+    "enonce": "¿En qué año grabó el irlandés William Rowan Hamilton en el puente de Broom, en Dublín, la fórmula fundamental de los cuaterniones (i² = j² = k² = ijk = −1), que acababa de descubrir paseando junto al Royal Canal?",
+    "reponse": "1843",
+    "choix": [
+      "1843",
+      "1854",
+      "1830",
+      "1866"
+    ],
+    "notesParChoix": {
+      "1854": "Es el año en que Boole publica «Las leyes del pensamiento», no el de los cuaterniones.",
+      "1830": "Trece años antes de tiempo: los cuaterniones son de 1843, tras años buscando en vano cómo multiplicar «tripletes».",
+      "1866": "Hamilton murió en 1865."
+    },
+    "explication": "El 16 de octubre de 1843, junto al Royal Canal, Hamilton tiene la iluminación repentina de esta fórmula y la graba en el puente de Brougham (hoy Broom). Cada 16 de octubre, matemáticos repiten su paseo hasta el puente.\n\nFuente: https://fr.wikipedia.org/wiki/William_Rowan_Hamilton",
+    "astuce": "18-4-3: en 1843, Hamilton comprende que hacen falta 4 números y no 3: los cuaterniones."
+  },
+  {
+    "id": "3eec9a20-5f13-4d54-a464-08ad6181d970",
+    "statut": "traduite",
+    "enonce": "¿En qué año demostraron Kenneth Appel y Wolfgang Haken el teorema de los cuatro colores, según el cual todo mapa plano se puede colorear con solo cuatro colores sin que dos regiones vecinas compartan color?",
+    "reponse": "1976",
+    "choix": [
+      "1976",
+      "1852",
+      "1904",
+      "1998"
+    ],
+    "notesParChoix": {
+      "1852": "Es el año en que Francis Guthrie planteó el problema, no el de su demostración.",
+      "1904": "En esa fecha no había ninguna demostración válida; ya se habían publicado y refutado varias pruebas erróneas.",
+      "1998": "Ese año no pasó nada destacado: la prueba simplificada de Robertson, Sanders, Seymour y Thomas es de 1996-1997, y la verificación formal de Gonthier, de 2005."
+    },
+    "explication": "Fue el primer gran teorema demostrado con ayuda de una computadora: los dos estadounidenses tuvieron que hacer que la máquina comprobara más de 1 400 configuraciones críticas, con unas 1 200 horas de cálculo. El problema lo había planteado ya en 1852 Francis Guthrie.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_des_quatre_couleurs",
+    "astuce": "1976, bicentenario de EE. UU.: las matemáticas de Illinois sellan «Four colors suffice»."
+  },
+  {
+    "id": "5abe7c5d-0fb2-4ce4-a8f0-e560c9504a83",
+    "statut": "traduite",
+    "enonce": "En trigonometría, ¿cómo se llama la razón entre la longitud del lado opuesto a un ángulo y la de la hipotenusa en un triángulo rectángulo?",
+    "reponse": "El seno",
+    "choix": [
+      "El seno",
+      "El coseno",
+      "La tangente",
+      "La cotangente"
+    ],
+    "notesParChoix": {
+      "El coseno": "Es la razón entre el lado adyacente y la hipotenusa, no el lado opuesto.",
+      "La tangente": "Es la razón entre el lado opuesto y el adyacente: la hipotenusa no interviene.",
+      "La cotangente": "Es la inversa de la tangente: lado adyacente ÷ lado opuesto."
+    },
+    "explication": "El coseno, en cambio, es la razón entre el lado adyacente al ángulo y la hipotenusa; ambas funciones son complementarias en trigonometría.\n\nFuente: https://fr.wikipedia.org/wiki/Sinus_(math%C3%A9matiques)",
+    "astuce": "Piensa en «SOH-CAH-TOA»: SOH es Seno = Opuesto ÷ Hipotenusa."
+  },
+  {
+    "id": "e4210786-9b68-4be9-b4a3-8856c6830ef6",
+    "statut": "traduite",
+    "enonce": "¿Aproximadamente cuántos coautores distintos tuvo a lo largo de su carrera Paul Erdős, uno de los investigadores más prolíficos de la historia, con unos 1 500 artículos, y origen del lúdico «número de Erdős»?",
+    "reponse": "Unos 500",
+    "choix": [
+      "Unos 500",
+      "Unos 50",
+      "Unos 5 000",
+      "Unos 20"
+    ],
+    "notesParChoix": {
+      "Unos 50": "Subestima mucho el alcance de las colaboraciones de Erdős, famoso por su vida nómada dedicada a la investigación en equipo.",
+      "Unos 5 000": "Sobrestima muchísimo la cifra, incluso para un matemático tan colaborativo como Erdős.",
+      "Unos 20": "Muy por debajo de la realidad; Erdős es célebre precisamente por su insólita red de coautores."
+    },
+    "explication": "Se cuentan 511 coautores de Erdős: todos tienen un «número de Erdős» igual a 1. Su vida nómada, de universidad en universidad, explica esta red fuera de lo común.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Erdős",
+    "astuce": "Erdős: unos 1 500 artículos para unos 500 coautores, o sea, un coautor cada tres artículos."
+  },
+  {
+    "id": "b30b3464-00f6-466d-911b-e626de573369",
+    "statut": "traduite",
+    "enonce": "Formulada en 1611 por un astrónomo alemán, ¿qué conjetura dice que el apilamiento compacto de esferas iguales logra la densidad máxima, cercana al 74 % (π/(3√2)), y que Thomas Hales anunció haber demostrado en 1998 con un programa informático?",
+    "reponse": "La conjetura de Kepler",
+    "choix": [
+      "La conjetura de Kepler",
+      "La conjetura de Kelvin",
+      "El teorema de los cuatro colores",
+      "La conjetura de Catalan"
+    ],
+    "notesParChoix": {
+      "La conjetura de Kelvin": "Esta conjetura trata de dividir el espacio en celdas de igual volumen y área mínima.",
+      "El teorema de los cuatro colores": "Este teorema, también demostrado por computadora, dice que bastan cuatro colores para colorear cualquier mapa plano.",
+      "La conjetura de Catalan": "Esta conjetura de aritmética, demostrada por Mihailescu en 2002, trata de las potencias perfectas consecutivas."
+    },
+    "explication": "Su demostración, larga y asistida por computadora, no quedó verificada formalmente por el proyecto Flyspeck hasta años más tarde.\n\nFuente: https://fr.wikipedia.org/wiki/Conjecture_de_Kepler",
+    "astuce": "Las naranjas del frutero, en pirámide: Kepler ya las creía óptimas en 1611."
+  },
+  {
+    "id": "dfe6e5e3-dfd0-499e-94af-c48bcfad67cd",
+    "statut": "traduite",
+    "enonce": "Las conjeturas de Weil, formuladas a finales de los años 1940 sobre el recuento de puntos de variedades algebraicas en cuerpos finitos, incluían un análogo de la hipótesis de Riemann. ¿En qué año las demostró del todo Pierre Deligne, lo que le valió la medalla Fields?",
+    "reponse": "1974",
+    "choix": [
+      "1974",
+      "1950",
+      "2000",
+      "1990"
+    ],
+    "notesParChoix": {
+      "1950": "En esa fecha las conjeturas acababan de formularse y aún no se habían demostrado.",
+      "2000": "Muy posterior a la demostración completa de Deligne.",
+      "1990": "Dieciséis años después de la demostración completa de Deligne, publicada en 1974."
+    },
+    "explication": "La parte de «racionalidad» ya la había establecido Bernard Dwork en 1959-1960, pero fue Deligne quien demostró en 1974 el análogo de la hipótesis de Riemann sobre cuerpos finitos y completó la prueba de las conjeturas. Recibió la medalla Fields en 1978.\n\nFuente: https://fr.wikipedia.org/wiki/Conjectures_de_Weil",
+    "astuce": "Grothendieck deja el IHÉS en 1970; allí su alumno Deligne remata las conjeturas cuatro años después."
+  },
+  {
+    "id": "edcaa6e2-9c2e-4368-95f1-8de2073ebf50",
+    "statut": "traduite",
+    "enonce": "Publicado en 1922, ¿qué teorema dice que toda aplicación contractiva de un espacio completo no vacío en sí mismo tiene un único punto fijo?",
+    "reponse": "El teorema del punto fijo de Banach",
+    "choix": [
+      "El teorema del punto fijo de Banach",
+      "El teorema del punto fijo de Brouwer",
+      "El teorema de Cauchy-Lipschitz",
+      "El teorema de Baire"
+    ],
+    "notesParChoix": {
+      "El teorema del punto fijo de Brouwer": "Otro teorema del punto fijo, pero no el de las aplicaciones contractivas.",
+      "El teorema de Cauchy-Lipschitz": "Suele demostrarse gracias a este punto fijo, pero no es él quien lo enuncia.",
+      "El teorema de Baire": "Este teorema trata de la densidad de intersecciones numerables de abiertos densos en un espacio métrico completo."
+    },
+    "explication": "Stefan Banach lo enunció en su tesis en Leópolis para espacios vectoriales normados completos; la forma general, para todo espacio métrico completo, se debe después a Renato Caccioppoli. Toda sucesión recurrente asociada converge a ese punto fijo.\n\nFuente: https://fr.wikipedia.org/wiki/Application_contractante",
+    "astuce": "Brouwer da un punto fijo sin decir cuál; con contracción en un completo, Banach da uno solo."
+  },
+  {
+    "id": "c244a784-e287-4a21-a59a-54d03e4bc3ee",
+    "statut": "traduite",
+    "enonce": "¿Qué dice el teorema de Cayley en teoría de grupos?",
+    "reponse": "Todo grupo es isomorfo a un subgrupo de permutaciones",
+    "choix": [
+      "Todo grupo es isomorfo a un subgrupo de permutaciones",
+      "El orden de todo subgrupo divide el orden del grupo",
+      "Si un primo p divide el orden, hay un elemento de orden p",
+      "Ninguna fórmula con radicales resuelve el grado 5"
+    ],
+    "notesParChoix": {
+      "El orden de todo subgrupo divide el orden del grupo": "Es el enunciado del teorema de Lagrange, un resultado distinto.",
+      "Si un primo p divide el orden, hay un elemento de orden p": "Es el teorema de Cauchy, un resultado distinto.",
+      "Ninguna fórmula con radicales resuelve el grado 5": "Es el teorema de Abel-Ruffini: algunas ecuaciones de grado 5 se resuelven por radicales, pero ninguna fórmula sirve para todas."
+    },
+    "explication": "Este teorema de Arthur Cayley muestra que un grupo finito de orden n siempre se puede representar como un subgrupo del grupo simétrico Sn, lo que hace de los grupos de permutaciones un marco universal.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Cayley",
+    "astuce": "Lagrange divide, Cauchy halla un elemento de orden p; Cayley, en cambio, PERMUTA todo el grupo."
+  },
+  {
+    "id": "3d51e1bc-e8d1-4cff-aac6-9caeb4659abe",
+    "statut": "traduite",
+    "enonce": "¿Qué cuentan los números de Bell (1, 1, 2, 5, 15, 52...) en combinatoria?",
+    "reponse": "Las particiones de un conjunto de n elementos",
+    "choix": [
+      "Las particiones de un conjunto de n elementos",
+      "Las permutaciones de un conjunto de n elementos",
+      "Los subconjuntos de un conjunto de n elementos",
+      "Las formas de ordenar n elementos en círculo"
+    ],
+    "notesParChoix": {
+      "Las permutaciones de un conjunto de n elementos": "Vale n! (factorial), una noción distinta de las particiones en subconjuntos.",
+      "Los subconjuntos de un conjunto de n elementos": "Vale 2^n, el conjunto de las partes, una noción distinta.",
+      "Las formas de ordenar n elementos en círculo": "Vale (n−1)!, la permutación circular, una noción distinta."
+    },
+    "explication": "Una partición divide el conjunto en partes no vacías y disjuntas dos a dos. Un conjunto de tres elementos tiene exactamente 5: es B3, el cuarto término de la sucesión, que empieza en B0 = 1 para el conjunto vacío. Estos números llevan el nombre del matemático Eric Temple Bell.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_de_Bell",
+    "astuce": "Una estrofa de cuatro versos admite 15 esquemas de rima (AABB, ABAB…): B4 = 15 PARTICIONES."
+  },
+  {
+    "id": "3547d868-9ec0-4cd8-9f49-b9b7009e2b5a",
+    "statut": "traduite",
+    "enonce": "¿Qué cuentan los números de Catalan (1, 1, 2, 5, 14, 42...) en combinatoria, por ejemplo en un polígono convexo de n+2 lados?",
+    "reponse": "Las formas de triangularlo con diagonales sin cruces",
+    "choix": [
+      "Las formas de triangularlo con diagonales sin cruces",
+      "Las formas de colorear el polígono con cuatro colores",
+      "El número total de diagonales del polígono",
+      "Los triángulos equiláteros que caben inscritos en él"
+    ],
+    "notesParChoix": {
+      "Las formas de colorear el polígono con cuatro colores": "Corresponde al teorema de los cuatro colores, un tema distinto.",
+      "El número total de diagonales del polígono": "Se calcula directamente con una fórmula, sin relación con los números de Catalan.",
+      "Los triángulos equiláteros que caben inscritos en él": "No es una noción combinatoria habitual que cuenten estos números."
+    },
+    "explication": "Estos mismos números cuentan también, entre otras cosas, las formas de poner paréntesis en una expresión no asociativa o los árboles binarios de n nodos: muchos objetos combinatorios distintos están en biyección con ellos.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_de_Catalan",
+    "astuce": "El PENTÁgono se parte en triángulos de CINCO formas: es el 5 de la sucesión de Catalan."
+  },
+  {
+    "id": "62289ec8-6b1c-4740-8f11-3441f06b3785",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la sucesión de números en la que cada término es la suma de los dos anteriores (0, 1, 1, 2, 3, 5, 8...)?",
+    "reponse": "La sucesión de Fibonacci",
+    "choix": [
+      "La sucesión de Fibonacci",
+      "La progresión aritmética",
+      "La progresión geométrica",
+      "La sucesión de Siracusa"
+    ],
+    "notesParChoix": {
+      "La progresión aritmética": "En ella se suma siempre el mismo número (2, 5, 8, 11…), no los dos términos anteriores.",
+      "La progresión geométrica": "En ella se multiplica siempre por el mismo número (1, 2, 4, 8…).",
+      "La sucesión de Siracusa": "Si el término es par se divide entre 2; si no, se triplica y se suma 1: no hay suma de los dos anteriores."
+    },
+    "explication": "Esta sucesión, popularizada por el matemático italiano Fibonacci en el siglo XIII, aparece sorprendentemente a menudo en la naturaleza: en la disposición de las pipas de girasol o de las escamas de las piñas, por ejemplo.\n\nFuente: https://fr.wikipedia.org/wiki/Suite_de_Fibonacci",
+    "astuce": "Fibonacci es «filius Bonacci», HIJO de Bonaccio: en su sucesión, cada término es hijo de dos."
+  },
+  {
+    "id": "6b0325ef-c04d-4402-9910-a326ac4758e9",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el número primo más pequeño?",
+    "reponse": "2",
+    "choix": [
+      "2",
+      "1",
+      "0",
+      "3"
+    ],
+    "notesParChoix": {
+      "1": "1 solo tiene un divisor, él mismo: por eso no es primo.",
+      "0": "0 es divisible por todos los enteros positivos: no es primo.",
+      "3": "3 sí es primo, pero 2 va antes: 3 es solo el primo impar más pequeño."
+    },
+    "explication": "1 no es primo: solo tiene un divisor, y un número primo tiene exactamente dos. Algunos matemáticos, sin embargo, lo contaron entre los primos desde finales del siglo XVII hasta principios del XX. 2 es además el único número primo par.\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_premier",
+    "astuce": null
+  },
+  {
+    "id": "4ec17ca6-b8f8-4f2e-9599-97f0d8098f35",
+    "statut": "traduite",
+    "enonce": "¿Cuánto es 7 multiplicado por 8?",
+    "reponse": "56",
+    "choix": [
+      "56",
+      "54",
+      "63",
+      "48"
+    ],
+    "notesParChoix": {
+      "54": "Es 6 × 9 (o 9 × 6).",
+      "63": "Es 7 × 9, la casilla vecina en la tabla del 7.",
+      "48": "Es 6 × 8, la casilla vecina en la tabla del 8."
+    },
+    "explication": "7 × 8 = 56: es la casilla donde se cruzan la fila 7 y la columna 8 de la tabla pitagórica. Las trampas son sus vecinas: 48 = 6 × 8, 63 = 7 × 9 y 54 = 6 × 9.\n\nFuente: https://fr.wikipedia.org/wiki/Table_de_multiplication",
+    "astuce": "5, 6, 7, 8: escribe 56 = 7 × 8 y las cuatro cifras van seguidas, en orden."
+  },
+  {
+    "id": "44371760-ea31-4ced-93b2-a084dab8d216",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la raíz cuadrada de 144?",
+    "reponse": "12",
+    "choix": [
+      "12",
+      "14",
+      "10",
+      "16"
+    ],
+    "notesParChoix": {
+      "14": "Trampa visual: 144 empieza por 14, pero 14 × 14 = 196.",
+      "10": "10 × 10 = 100: demasiado pequeño.",
+      "16": "16 × 16 = 256: 16 es la raíz cuadrada de 256, no de 144."
+    },
+    "explication": "12 al cuadrado (12×12) da 144; los cuadrados perfectos del 1 al 15 son referencias clásicas de la aritmética básica.\n\nFuente: https://fr.wikipedia.org/wiki/Racine_carr%C3%A9e",
+    "astuce": "Una «gruesa» son doce docenas: 12 × 12 = 144. La raíz cuadrada de 144 es, pues, 12."
+  },
+  {
+    "id": "09d7bd42-ba9b-4911-bea3-06c52dea5581",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el único número primo par?",
+    "reponse": "2",
+    "choix": [
+      "2",
+      "1",
+      "0",
+      "4"
+    ],
+    "notesParChoix": null,
+    "explication": "Por definición, cualquier otro número par es divisible entre 2, lo que lo excluye automáticamente de los primos (que solo tienen dos divisores: 1 y ellos mismos).\n\nFuente: https://fr.wikipedia.org/wiki/Nombre_premier",
+    "astuce": "PAR como un PAR de zapatos, que son 2: el único número a la vez par y primo."
+  },
+  {
+    "id": "2aaf1205-9f5d-461b-9fb7-53a0bc4b525f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el único sólido platónico cuyas caras son pentágonos regulares?",
+    "reponse": "El dodecaedro",
+    "choix": [
+      "El dodecaedro",
+      "El tetraedro",
+      "El octaedro",
+      "El icosaedro"
+    ],
+    "notesParChoix": null,
+    "explication": "Tiene 12 caras pentagonales (dodeka significa «doce» en griego), 20 vértices y 30 aristas. El tetraedro, el octaedro y el icosaedro solo tienen caras triangulares. En el Timeo, Platón asocia los otros cuatro sólidos a los elementos y dice que el dios usó el dodecaedro para el universo entero.\n\nFuente: https://fr.wikipedia.org/wiki/Solide_de_Platon",
+    "astuce": "Cuenta los pentágonos de un balón de fútbol: doce, tantos como caras del dodecaedro."
+  },
+  {
+    "id": "6bc9cede-7d92-4a52-bdd5-6655a923eb51",
+    "statut": "traduite",
+    "enonce": "¿Qué concurso de televisión francés tenía una prueba de cálculo mental, «Le compte est bon», en la que había que llegar a un número objetivo a partir de seis números sacados al azar?",
+    "reponse": "Cifras y letras",
+    "choix": [
+      "Cifras y letras",
+      "Questions pour un champion",
+      "Slam",
+      "Money Drop"
+    ],
+    "notesParChoix": {
+      "Questions pour un champion": "Concurso de cultura general de France 3, estrenado en 1988: preguntas, no cálculo.",
+      "Slam": "Concurso de France 3 en el que se rellena una parrilla de crucigrama.",
+      "Money Drop": "Concurso de preguntas de TF1 (2011-2017), presentado por Laurence Boccolini."
+    },
+    "explication": "El concurso, «Des chiffres et des lettres», nace el 19 de septiembre de 1965 con el título «Le Mot le plus long», solo con letras; el 4 de enero de 1972 toma su nombre definitivo y añade la prueba de cálculo. France Télévisions lo suprimió en 2024, tras más de medio siglo en antena.\n\nFuente: https://fr.wikipedia.org/wiki/Des_chiffres_et_des_lettres",
+    "astuce": null
+  },
+  {
+    "id": "6f32bc52-bd8d-4363-828e-c00f7530c294",
+    "statut": "traduite",
+    "enonce": "¿Qué lógico y matemático austriaco demostró, con sus teoremas de incompletitud de 1931, que ningún sistema formal coherente y suficientemente potente puede demostrar su propia coherencia?",
+    "reponse": "Kurt Gödel",
+    "choix": [
+      "Kurt Gödel",
+      "Ludwig Wittgenstein",
+      "Rudolf Carnap",
+      "Alfred Tarski"
+    ],
+    "notesParChoix": {
+      "Ludwig Wittgenstein": "Filósofo austriaco del «Tractatus logico-philosophicus» (1921), sobre los límites del lenguaje, no sobre la incompletitud.",
+      "Rudolf Carnap": "Filósofo alemán, figura del positivismo lógico y del Círculo de Viena, a cuyas reuniones asistía Gödel.",
+      "Alfred Tarski": "Lógico polaco, fundador de la teoría de modelos y uno de los pocos que entendió enseguida el resultado de Gödel."
+    },
+    "explication": "Gödel los publica a los 25 años, cuando todavía trabaja en la Universidad de Viena: acaban con la esperanza del programa de Hilbert, que pretendía hallar axiomas capaces de demostrar todas las verdades aritméticas.\n\nFuente: https://fr.wikipedia.org/wiki/Kurt_G%C3%B6del",
+    "astuce": null
+  },
+  {
+    "id": "6478a4ce-dc70-4ce2-ab37-c4a7360d0dd9",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático demostró en 1770 que todo número natural se puede escribir como suma de cuatro cuadrados de enteros?",
+    "reponse": "Joseph-Louis Lagrange",
+    "choix": [
+      "Joseph-Louis Lagrange",
+      "Leonhard Euler",
+      "Pierre de Fermat",
+      "Claude-Gaspard Bachet de Méziriac"
+    ],
+    "notesParChoix": {
+      "Leonhard Euler": "Publica en 1751 una demostración que él mismo reconoce incompleta, y no demuestra el teorema hasta 1772, dos años después que Lagrange.",
+      "Pierre de Fermat": "Afirmó tener una prueba, pero nunca la publicó.",
+      "Claude-Gaspard Bachet de Méziriac": "Formuló la conjetura en 1621, en las notas de su traducción latina de Diofanto, sin demostrarla."
+    },
+    "explication": "Es el teorema de los cuatro cuadrados de Lagrange: por ejemplo, 7 = 2² + 1² + 1² + 1². Bachet ya lo había conjeturado en 1621; Euler propuso otra demostración en 1772.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_des_quatre_carrés_de_Lagrange",
+    "astuce": "LaGRANge: todo entero, por GRANde que sea, cabe en cuatro cuadrados."
+  },
+  {
+    "id": "b16a0829-e99c-4ae4-a707-85135bc56818",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático demostró en 1873 que el número e (base de los logaritmos naturales) es trascendente, es decir, que no es solución de ninguna ecuación polinómica con coeficientes racionales?",
+    "reponse": "Charles Hermite",
+    "choix": [
+      "Charles Hermite",
+      "Ferdinand von Lindemann",
+      "Joseph Liouville",
+      "Georg Cantor"
+    ],
+    "notesParChoix": {
+      "Ferdinand von Lindemann": "Demostró la trascendencia de π en 1882, apoyándose en los métodos de Hermite.",
+      "Joseph Liouville": "Probó ya en 1844 que existen números trascendentes, pero no que e lo sea.",
+      "Georg Cantor": "Demostró que los números trascendentes son «más numerosos» que los algebraicos, sin ocuparse de e en particular."
+    },
+    "explication": "Esta demostración abrió el camino, nueve años después, a la de Lindemann sobre la trascendencia de π, con métodos parecidos.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_Hermite",
+    "astuce": "e es menor que π, y H va antes que L: Hermite con e (1873), Lindemann con π (1882)."
+  },
+  {
+    "id": "3ac79a05-7ec2-4349-b0e6-cd652563384d",
+    "statut": "traduite",
+    "enonce": "¿Qué matemático fue el primero en publicar el método de los mínimos cuadrados, en 1805?",
+    "reponse": "Adrien-Marie Legendre",
+    "choix": [
+      "Adrien-Marie Legendre",
+      "Carl Friedrich Gauss",
+      "Pierre-Simon de Laplace",
+      "Joseph Fourier"
+    ],
+    "notesParChoix": {
+      "Carl Friedrich Gauss": "No publicó su versión hasta 1809, cuatro años después que Legendre, aunque reivindicó haberlo ideado antes.",
+      "Pierre-Simon de Laplace": "Contemporáneo de Legendre y Gauss, pero sin papel central en esta disputa de prioridad.",
+      "Joseph Fourier": "Matemático contemporáneo, conocido por el análisis de Fourier, sin relación con este método."
+    },
+    "explication": "Adrien-Marie Legendre publicó el método de los mínimos cuadrados en 1805. Gauss afirmaba haberlo concebido ya en 1795 y usado en 1801 para predecir la trayectoria del asteroide Ceres, pero no publicó la teoría hasta 1809, cuatro años después: de ahí una célebre disputa de prioridad.\n\nFuente: https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés",
+    "astuce": "Quien publica primero se vuelve LEGENDario: LEGENDre, 1805."
+  }
+]

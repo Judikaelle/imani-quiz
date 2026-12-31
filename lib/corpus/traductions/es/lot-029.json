@@ -1,0 +1,781 @@
+[
+  {
+    "id": "1491907d-630e-496f-9552-71d26b7a286c",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense es autor de «El padrino» (1972), citada a menudo entre las mejores películas de la historia del cine?",
+    "reponse": "Francis Ford Coppola",
+    "choix": [
+      "Francis Ford Coppola",
+      "Martin Scorsese",
+      "Sidney Lumet",
+      "William Friedkin"
+    ],
+    "notesParChoix": null,
+    "explication": "Coppola tuvo que pelear con el estudio Paramount para imponer a Marlon Brando y al joven Al Pacino, ambos considerados un riesgo por la producción; la apuesta dio dos de las interpretaciones más celebradas del cine estadounidense.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Parrain_(film)",
+    "astuce": "La coppola es la gorra plana siciliana: ideal para los padrinos. Francis Ford Coppola."
+  },
+  {
+    "id": "0edbe6a4-bb9b-4014-95e5-820eb7cb51a9",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense, pionero del montaje narrativo moderno (primer plano, montaje alterno), dirigió en 1915 «El nacimiento de una nación», hoy criticada por su racismo pero influyente técnicamente?",
+    "reponse": "D. W. Griffith",
+    "choix": [
+      "D. W. Griffith",
+      "Cecil B. DeMille",
+      "Mack Sennett",
+      "Thomas Edison"
+    ],
+    "notesParChoix": {
+      "Cecil B. DeMille": "Director estadounidense de superproducciones como «Los diez mandamientos», empezó a dirigir en 1914, seis años después de Griffith; no es el autor de esta película.",
+      "Mack Sennett": "Productor canadiense-estadounidense de la comedia muda (Keystone Studios), no es el autor de esta película.",
+      "Thomas Edison": "Inventor y productor estadounidense, pionero del cine pero no director de esta película."
+    },
+    "explication": "D. W. Griffith codificó en «El nacimiento de una nación» (1915) técnicas de montaje narrativo (primer plano, montaje alterno, plano general) que siguen siendo fundamentales, pese al contenido abiertamente racista de la película, que glorifica al Ku Klux Klan.\n\nFuente: https://fr.wikipedia.org/wiki/Naissance_d'une_nation",
+    "astuce": "Las dos F de GriFFith, como dos planos que se alternan: el montaje alterno es lo suyo."
+  },
+  {
+    "id": "de959ce0-dfd2-400b-ab09-6a092413d3c9",
+    "statut": "traduite",
+    "enonce": "¿Qué director estadounidense, asociado a menudo al cine de gángsters, es autor de «Goodfellas», «Casino» y «El lobo de Wall Street»?",
+    "reponse": "Martin Scorsese",
+    "choix": [
+      "Martin Scorsese",
+      "Francis Ford Coppola",
+      "Brian De Palma",
+      "Michael Mann"
+    ],
+    "notesParChoix": null,
+    "explication": "Tras muchas nominaciones sin premio, Scorsese ganó por fin el Óscar al mejor director en 2007 por «The Departed», un reconocimiento que buena parte de la crítica consideró tardío.\n\nFuente: https://fr.wikipedia.org/wiki/Martin_Scorsese",
+    "astuce": "Scorsese tiene dos fetiches: De Niro en Casino y Goodfellas, DiCaprio en El lobo."
+  },
+  {
+    "id": "bcca7d64-e400-486f-8711-babaf2e1f43d",
+    "statut": "traduite",
+    "enonce": "¿Qué director británico es autor de «Inception», «Interstellar» y la trilogía «The Dark Knight»?",
+    "reponse": "Christopher Nolan",
+    "choix": [
+      "Christopher Nolan",
+      "Ridley Scott",
+      "Guy Ritchie",
+      "Danny Boyle"
+    ],
+    "notesParChoix": null,
+    "explication": "Nolan es famoso por preferir los efectos prácticos a las imágenes de síntesis y por relatos que juegan con la estructura temporal, como en «Memento», contada al revés.\n\nFuente: https://fr.wikipedia.org/wiki/Christopher_Nolan",
+    "astuce": null
+  },
+  {
+    "id": "01609fd2-f260-4919-836f-62e4daaf1727",
+    "statut": "traduite",
+    "enonce": "¿Qué director canadiense adaptó la novela de ciencia ficción «Dune», de Frank Herbert, en dos películas estrenadas en 2021 y 2024?",
+    "reponse": "Denis Villeneuve",
+    "choix": [
+      "Denis Villeneuve",
+      "Ridley Scott",
+      "Christopher Nolan",
+      "Alfonso Cuarón"
+    ],
+    "notesParChoix": {
+      "Ridley Scott": "Dirigió el «Blade Runner» original, pero no las películas «Dune» de 2021-2024.",
+      "Christopher Nolan": "Autor de «Interstellar» e «Inception», pero no de «Dune».",
+      "Alfonso Cuarón": "Director mexicano de «Gravity» y «Roma», no de «Dune»."
+    },
+    "explication": "Denis Villeneuve dirigió «Dune» (2021) y «Dune: Parte Dos» (2024); una tercera parte, basada en «El mesías de Dune», se rodó en 2025. Ya había explorado la ciencia ficción con «La llegada» y «Blade Runner 2049».\n\nFuente: https://fr.wikipedia.org/wiki/Denis_Villeneuve",
+    "astuce": "Villeneuve, como los pilotos Gilles y Jacques: un apellido muy quebequés para el Dune de 2021."
+  },
+  {
+    "id": "fd03f685-655d-4de2-bd39-dacdbd4f1a30",
+    "statut": "traduite",
+    "enonce": "¿Qué director coreano ganó la Palma de Oro en Cannes y el Óscar a la mejor película en 2019-2020 por «Parásitos»?",
+    "reponse": "Bong Joon-ho",
+    "choix": [
+      "Bong Joon-ho",
+      "Park Chan-wook",
+      "Kim Ki-duk",
+      "Lee Chang-dong"
+    ],
+    "notesParChoix": null,
+    "explication": "«Parásitos» fue la primera película de habla no inglesa en ganar el Óscar a la mejor película en toda la historia de la gala, un giro simbólico para el reconocimiento mundial del cine ajeno a Hollywood.\n\nFuente: https://fr.wikipedia.org/wiki/Bong_Joon-ho",
+    "astuce": "«Oldboy» es de Park Chan-wook; «Snowpiercer» y «Parásitos», de Bong Joon-ho."
+  },
+  {
+    "id": "ecc3bcee-0c4a-4f7d-995a-5289d1b0a5d0",
+    "statut": "traduite",
+    "enonce": "¿Qué director danés es autor de «Melancolía» y «Bailar en la oscuridad», Palma de Oro en 2000?",
+    "reponse": "Lars von Trier",
+    "choix": [
+      "Lars von Trier",
+      "Thomas Vinterberg",
+      "Susanne Bier",
+      "Nicolas Winding Refn"
+    ],
+    "notesParChoix": null,
+    "explication": "Nacido Lars Trier, añadió la partícula «von» a su apellido mientras estudiaba cine, a ejemplo de Erich von Stroheim.\n\nFuente: https://fr.wikipedia.org/wiki/Lars_von_Trier",
+    "astuce": "«Festen» y «Another Round» son de Vinterberg; «Melancolía», de von Trier."
+  },
+  {
+    "id": "f5c20153-5767-49b2-8bb8-63e9bc8ccfa6",
+    "statut": "traduite",
+    "enonce": "¿Qué director es autor de «Star Wars» (1977), la franquicia que revolucionó la industria del merchandising en el cine?",
+    "reponse": "George Lucas",
+    "choix": [
+      "George Lucas",
+      "Steven Spielberg",
+      "Ridley Scott",
+      "John Carpenter"
+    ],
+    "notesParChoix": null,
+    "explication": "En lugar de pedir a la Fox un sueldo más alto, Lucas obtuvo los derechos sobre los productos derivados de la película, una apuesta extraordinariamente lucrativa que ha generado miles de millones de dólares durante décadas.\n\nFuente: https://fr.wikipedia.org/wiki/George_Lucas",
+    "astuce": "Star Wars fue muy LUCrativo para George LUCas."
+  },
+  {
+    "id": "1331febb-bc31-4262-b06c-fd303183a323",
+    "statut": "traduite",
+    "enonce": "¿Qué director y etnólogo francés, uno de los fundadores de la antropología visual, se asocia al «cinéma-vérité» con películas como «Crónica de un verano» (1961)?",
+    "reponse": "Jean Rouch",
+    "choix": [
+      "Jean Rouch",
+      "Chris Marker",
+      "Nicolas Philibert",
+      "Raymond Depardon"
+    ],
+    "notesParChoix": {
+      "Chris Marker": "Cineasta del ensayo fílmico («La Jetée», 1962); su «Le Joli Mai» (1963) se inspira en el cinéma-vérité, pero no era etnólogo ni codirigió «Crónica de un verano».",
+      "Nicolas Philibert": "Director francés de documentales más recientes, como «Ser y tener» (2002).",
+      "Raymond Depardon": "Fotógrafo y documentalista francés, activo sobre todo desde los años 1970."
+    },
+    "explication": "Jean Rouch, director y etnólogo, codirigió con Edgar Morin «Crónica de un verano» (1961), obra fundadora del cinéma-vérité, que filma lo real en interacción con la propia cámara: en ella se pregunta a la gente de París «¿Es usted feliz?».\n\nFuente: https://fr.wikipedia.org/wiki/Jean_Rouch",
+    "astuce": "Etnólogo de Níger, Jean Rouch filmó allí toda la vida y murió en sus carreteras en 2004."
+  },
+  {
+    "id": "763bd5d4-12cf-4f37-bd95-07f93c4b3845",
+    "statut": "traduite",
+    "enonce": "¿Qué director y escritor italiano, figura polémica del cine comprometido, es autor de «El evangelio según san Mateo» (1964) y fue asesinado en 1975?",
+    "reponse": "Pier Paolo Pasolini",
+    "choix": [
+      "Pier Paolo Pasolini",
+      "Bernardo Bertolucci",
+      "Marco Bellocchio",
+      "Ermanno Olmi"
+    ],
+    "notesParChoix": {
+      "Bernardo Bertolucci": "Director italiano de «El último tango en París» y «El último emperador», ayudante de Pasolini en «Accattone»; murió en 2018.",
+      "Marco Bellocchio": "Director italiano nacido en 1939, revelado por «Las manos en los bolsillos» (1965), autor de «Buongiorno, notte» (2003).",
+      "Ermanno Olmi": "Director italiano de «El árbol de los zuecos», Palma de Oro 1978; murió en 2018."
+    },
+    "explication": "Su última película, «Salò o los 120 días de Sodoma», se estrenó el año de su muerte: fue asesinado la noche del 1 al 2 de noviembre de 1975 en la playa de Ostia, cerca de Roma, en circunstancias aún discutidas.\n\nFuente: https://fr.wikipedia.org/wiki/Pier_Paolo_Pasolini",
+    "astuce": "PASolini puso la PASión según san Mateo de Bach en su Evangelio."
+  },
+  {
+    "id": "a294d61a-ec0b-4436-b11c-5f47daaac042",
+    "statut": "traduite",
+    "enonce": "¿Qué director franco-polaco, que hizo carrera en Hollywood antes de instalarse en Francia, es autor de «Chinatown» y «El pianista»?",
+    "reponse": "Roman Polanski",
+    "choix": [
+      "Roman Polanski",
+      "Krzysztof Kieślowski",
+      "Andrzej Wajda",
+      "Jerzy Skolimowski"
+    ],
+    "notesParChoix": null,
+    "explication": "«El pianista», inspirada en las memorias del músico judío polaco Władysław Szpilman durante la ocupación nazi de Varsovia, valió a Polanski la Palma de Oro en 2002 y el Óscar al mejor director en 2003.\n\nFuente: https://fr.wikipedia.org/wiki/Roman_Polanski",
+    "astuce": "El Pianista de Polanski, Palma de Oro: un triunfo en tres P."
+  },
+  {
+    "id": "e721c01e-8824-4ef7-9112-f8538aa3f717",
+    "statut": "traduite",
+    "enonce": "¿Qué director francés firmó «La regla del juego» (1939), considerada hoy una de las mejores películas de la historia del cine?",
+    "reponse": "Jean Renoir",
+    "choix": [
+      "Jean Renoir",
+      "Marcel Carné",
+      "Julien Duvivier",
+      "René Clair"
+    ],
+    "notesParChoix": {
+      "Marcel Carné": "Gran cineasta francés de la época, pero «La regla del juego» no es suya.",
+      "Julien Duvivier": "Otro maestro del cine francés de los años 1930, ajeno a esta película.",
+      "René Clair": "Cineasta francés de la misma generación, sin relación con «La regla del juego»."
+    },
+    "explication": "Retrato de costumbres de la aristocracia, la gran burguesía y su servidumbre, la película fue mayoritariamente mal recibida en 1939; solo fue encumbrada tras proyectarse su versión restaurada en la Mostra de Venecia, en 1959.\n\nFuente: https://fr.wikipedia.org/wiki/La_Règle_du_jeu",
+    "astuce": "Hijo del pintor Auguste, Jean Renoir hace de Octave: «todo el mundo tiene sus razones»."
+  },
+  {
+    "id": "e5699f9b-630d-411c-8074-b7411d9ecf50",
+    "statut": "traduite",
+    "enonce": "¿Qué director francés de la Nouvelle Vague, conocido por su ciclo de «Seis cuentos morales», dirigió «Mi noche con Maud» (1969)?",
+    "reponse": "Éric Rohmer",
+    "choix": [
+      "Éric Rohmer",
+      "François Truffaut",
+      "Jean-Luc Godard",
+      "Claude Chabrol"
+    ],
+    "notesParChoix": {
+      "François Truffaut": "También de la Nouvelle Vague, pero los «Cuentos morales» no son suyos.",
+      "Jean-Luc Godard": "Otra figura de la Nouvelle Vague, ajena al ciclo de los «Cuentos morales».",
+      "Claude Chabrol": "También de la Nouvelle Vague, pero no dirigió «Mi noche con Maud»."
+    },
+    "explication": "Rodada en blanco y negro en Clermont-Ferrand, la película sigue a un ingeniero católico, interpretado por Jean-Louis Trintignant, que pasa una noche de nieve en casa de Maud, interpretada por Françoise Fabian, hablando de la apuesta de Pascal sin cederle nada. Le valió a Rohmer dos nominaciones al Óscar: película en lengua extranjera y guion original. Éric Rohmer es un seudónimo: se llamaba Maurice Schérer y dirigió Cahiers du cinéma de 1957 a 1963.\n\nFuente: https://fr.wikipedia.org/wiki/Ma_nuit_chez_Maud",
+    "astuce": "Truffaut sigue a Antoine Doinel; Rohmer hila ciclos: Cuentos morales, Comedias y proverbios."
+  },
+  {
+    "id": "2e098191-1671-4905-b003-1838f2556cb3",
+    "statut": "traduite",
+    "enonce": "¿Qué director francés es autor de «Amélie» (2001) y codirector de «La ciudad de los niños perdidos»?",
+    "reponse": "Jean-Pierre Jeunet",
+    "choix": [
+      "Jean-Pierre Jeunet",
+      "Luc Besson",
+      "Jacques Audiard",
+      "Cédric Klapisch"
+    ],
+    "notesParChoix": null,
+    "explication": "«El fabuloso destino de Amélie Poulain» tuvo un éxito internacional raro para una película francesa y popularizó de forma duradera la imagen turística del barrio parisino de Montmartre. «La ciudad de los niños perdidos» (1995) la firma junto a Marc Caro.\n\nFuente: https://fr.wikipedia.org/wiki/Jean-Pierre_Jeunet",
+    "astuce": "En JEUNEt está «jeune», joven en francés, como los niños perdidos de su Ciudad."
+  },
+  {
+    "id": "1c50300a-32d3-4a97-8107-f8554220e47e",
+    "statut": "traduite",
+    "enonce": "¿Qué director francés, figura clave de la Nouvelle Vague, dirigió «Los 400 golpes» en 1959?",
+    "reponse": "François Truffaut",
+    "choix": [
+      "François Truffaut",
+      "Jean-Luc Godard",
+      "Éric Rohmer",
+      "Claude Chabrol"
+    ],
+    "notesParChoix": null,
+    "explication": "La película, en gran parte autobiográfica —su protagonista, Antoine Doinel, es el doble del joven Truffaut—, le valió el premio al mejor director en Cannes ese mismo año.\n\nFuente: https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Truffaut",
+    "astuce": "Spielberg lo fichó de actor en Close Encounters: ese francés es Truffaut."
+  },
+  {
+    "id": "4d454a1b-57aa-47cd-b34d-264ae83bd4f3",
+    "statut": "traduite",
+    "enonce": "¿Qué director francés, pionero de los efectos especiales y del cine fantástico, hizo construir en Montreuil, en 1897, el primer estudio de cine de Francia?",
+    "reponse": "Georges Méliès",
+    "choix": [
+      "Georges Méliès",
+      "Louis Lumière",
+      "Ferdinand Zecca",
+      "Émile Cohl"
+    ],
+    "notesParChoix": {
+      "Louis Lumière": "Inventor del Cinematógrafo con su hermano Auguste (1895); sus películas captan sobre todo escenas reales.",
+      "Ferdinand Zecca": "Cineasta habitual de Pathé desde 1900, conocido por «Historia de un crimen» (1901); el estudio de Montreuil de 1897 es de Méliès.",
+      "Émile Cohl": "Pionero del dibujo animado con «Fantasmagorie» (1908), once años después del estudio de Montreuil."
+    },
+    "explication": "Antiguo mago profesional y director del teatro Robert-Houdin, desarrolló numerosos trucajes que aún se usan, como el fundido encadenado o la sobreimpresión; también es autor de «Viaje a la Luna» (1902).\n\nFuente: https://fr.wikipedia.org/wiki/Georges_M%C3%A9li%C3%A8s",
+    "astuce": "Méliès, el Mago de Montreuil: tres M para el primer estudio de cine de Francia."
+  },
+  {
+    "id": "7f39caa0-d26d-49fd-a71e-d3dc9bad11cb",
+    "statut": "traduite",
+    "enonce": "¿Qué director griego, conocido por sus planos secuencia contemplativos, ganó la Palma de Oro 1998 por «La eternidad y un día»?",
+    "reponse": "Theo Angelopoulos",
+    "choix": [
+      "Theo Angelopoulos",
+      "Costa-Gavras",
+      "Yórgos Lánthimos",
+      "Nikos Nikolaidis"
+    ],
+    "notesParChoix": {
+      "Costa-Gavras": "Cineasta franco-griego de «Z» (1969), también premiado en Cannes con la Palma, pero en 1982 por «Missing».",
+      "Yórgos Lánthimos": "Director griego de «The Lobster» (premio del jurado en Cannes 2015) y «La favorita».",
+      "Nikos Nikolaidis": "Director griego más marginal, nunca ganó la Palma de Oro."
+    },
+    "explication": "La película sigue los últimos días de Alexandros, un escritor que se sabe condenado, interpretado por Bruno Ganz. Angelopoulos la ideó tras la muerte de dos personas cercanas, entre ellas el actor Gian Maria Volonté, fallecido durante el rodaje de «La mirada de Ulises».\n\nFuente: https://www.festival-cannes.com/2020/palme-d-or-les-annees-1990/",
+    "astuce": "Hacía falta un ÁNGEL para filmar la Eternidad: ANGELopoulos."
+  },
+  {
+    "id": "84454bfa-33f9-47ec-9373-c060cac6ddd7",
+    "statut": "traduite",
+    "enonce": "¿Qué director italiano realizó «La aventura» (1960), primera parte de una trilogía sobre la incomunicación y la alienación en la burguesía moderna?",
+    "reponse": "Michelangelo Antonioni",
+    "choix": [
+      "Michelangelo Antonioni",
+      "Federico Fellini",
+      "Luchino Visconti",
+      "Pier Paolo Pasolini"
+    ],
+    "notesParChoix": {
+      "Federico Fellini": "Director de «La dolce vita», Palma de Oro en Cannes en 1960, el año en que «La aventura» recibió allí un premio del jurado.",
+      "Luchino Visconti": "Director de «El gatopardo», no autor de «La aventura».",
+      "Pier Paolo Pasolini": "Director y poeta italiano, más provocador, no autor de «La aventura»."
+    },
+    "explication": "Michelangelo Antonioni dirigió «La aventura» (1960), que abre su trilogía sobre la incomunicación junto con «La noche» y «El eclipse», marcada por un ritmo contemplativo que rompe con la narración clásica.\n\nFuente: https://fr.wikipedia.org/wiki/L'avventura",
+    "astuce": "Cannes 1960: Palma para Fellini y premio del jurado, entre abucheos, para Antonioni."
+  },
+  {
+    "id": "08e3c491-793d-4edb-9db7-e5496e4f4ca1",
+    "statut": "traduite",
+    "enonce": "¿Qué director italiano es autor de la trilogía del dólar con Clint Eastwood, que incluye «El bueno, el feo y el malo»?",
+    "reponse": "Sergio Leone",
+    "choix": [
+      "Sergio Leone",
+      "Federico Fellini",
+      "Michelangelo Antonioni",
+      "Bernardo Bertolucci"
+    ],
+    "notesParChoix": null,
+    "explication": "Leone reinventó el western, género hasta entonces dominado por Hollywood, rodándolo en gran parte en España y con poco presupuesto, un estilo apodado «spaghetti western» por su origen italiano.\n\nFuente: https://fr.wikipedia.org/wiki/Sergio_Leone",
+    "astuce": "LEONE es «león» en italiano: Sergio Leone, el león del spaghetti western."
+  },
+  {
+    "id": "5d127578-b7ef-4eb8-93f0-d221db12fe33",
+    "statut": "traduite",
+    "enonce": "¿Qué director italiano, autor de «La dolce vita» y «8½», es una de las figuras mayores del cine de autor italiano del siglo XX?",
+    "reponse": "Federico Fellini",
+    "choix": [
+      "Federico Fellini",
+      "Michelangelo Antonioni",
+      "Vittorio De Sica",
+      "Luchino Visconti"
+    ],
+    "notesParChoix": {
+      "Michelangelo Antonioni": "Otro maestro del cine italiano moderno, autor de «La aventura» (1960) y «Blow-Up» (1966).",
+      "Vittorio De Sica": "Figura del neorrealismo, director de «Ladrón de bicicletas» (1948).",
+      "Luchino Visconti": "Director de «El gatopardo» (1963) y «Muerte en Venecia» (1971)."
+    },
+    "explication": "El término «paparazzi» viene del nombre de un personaje fotógrafo de «La dolce vita» (1960).\n\nFuente: https://fr.wikipedia.org/wiki/Federico_Fellini",
+    "astuce": null
+  },
+  {
+    "id": "fca0a3ee-dc59-49a3-9b9a-de4bf1c51b27",
+    "statut": "traduite",
+    "enonce": "¿Qué director italiano, figura clave del neorrealismo, realizó «Ladrón de bicicletas» (1948), rodada con intérpretes no profesionales en las calles de Roma?",
+    "reponse": "Vittorio De Sica",
+    "choix": [
+      "Vittorio De Sica",
+      "Roberto Rossellini",
+      "Luchino Visconti",
+      "Federico Fellini"
+    ],
+    "notesParChoix": {
+      "Roberto Rossellini": "Otro pionero del neorrealismo, pero esta película no es suya.",
+      "Luchino Visconti": "También surgido del neorrealismo, pero no dirigió esta película.",
+      "Federico Fellini": "También cineasta italiano, pero no empezó a dirigir hasta 1950."
+    },
+    "explication": "En 1952, una encuesta de la revista británica Sight and Sound a cineastas y críticos la eligió la mejor película de todos los tiempos.\n\nFuente: https://fr.wikipedia.org/wiki/Le_Voleur_de_bicyclette",
+    "astuce": "Rossellini tiene «Roma, ciudad abierta»; la bici robada en Roma es de De Sica."
+  },
+  {
+    "id": "985cfd80-3db6-47bc-ada3-09090a8c656c",
+    "statut": "traduite",
+    "enonce": "¿Qué director japonés ganó en 2024 el Óscar a la mejor película de animación con «El chico y la garza»?",
+    "reponse": "Hayao Miyazaki",
+    "choix": [
+      "Hayao Miyazaki",
+      "Isao Takahata",
+      "Mamoru Hosoda",
+      "Makoto Shinkai"
+    ],
+    "notesParChoix": {
+      "Isao Takahata": "Cofundador de Ghibli, muerto en 2018; «El cuento de la princesa Kaguya» solo fue nominada a los Óscar.",
+      "Mamoru Hosoda": "Nominado al Óscar a la mejor película de animación 2019 por «Mirai, mi hermana pequeña», sin ganarlo.",
+      "Makoto Shinkai": "Director de «Your Name.» (2016) y de «Suzume» (2022)."
+    },
+    "explication": "Es su segundo Óscar a la mejor película de animación, veintiún años después de «El viaje de Chihiro», cuya estatuilla se negó a recoger en 2003 en protesta contra la guerra de Irak.\n\nFuente: https://fr.wikipedia.org/wiki/Hayao_Miyazaki",
+    "astuce": "Takahata murió en 2018; Miyazaki salió de su retiro para hacer La garza."
+  },
+  {
+    "id": "3b1e4869-7344-4399-8b72-0bcd06ca31a7",
+    "statut": "traduite",
+    "enonce": "¿Qué director japonés es autor de «Los siete samuráis» y «Rashōmon», figura clave del cine clásico mundial?",
+    "reponse": "Akira Kurosawa",
+    "choix": [
+      "Akira Kurosawa",
+      "Yasujirō Ozu",
+      "Kenji Mizoguchi",
+      "Nagisa Ōshima"
+    ],
+    "notesParChoix": {
+      "Yasujirō Ozu": "Maestro del drama familiar («Cuentos de Tokio», 1953), otro gran nombre del cine japonés clásico, pero ni «Rashōmon» ni «Los siete samuráis».",
+      "Kenji Mizoguchi": "Otro maestro del cine japonés clásico, autor de «Cuentos de la luna pálida» (1953), León de Plata en Venecia.",
+      "Nagisa Ōshima": "Cineasta de una generación más joven (nacido en 1932), conocido por «El imperio de los sentidos» (1976) y «Furyo»."
+    },
+    "explication": "«Los siete samuráis» inspiró directamente el western estadounidense «Los siete magníficos», un ejemplo más de la enorme influencia de Kurosawa en el cine occidental, sobre todo en George Lucas, que cita «La fortaleza escondida» como principal inspiración de Star Wars.\n\nFuente: https://fr.wikipedia.org/wiki/Akira_Kurosawa",
+    "astuce": null
+  },
+  {
+    "id": "baf913c4-7ae8-43bf-8e8c-661bcc67ec47",
+    "statut": "traduite",
+    "enonce": "¿Qué director soviético adaptó en 1972 la novela de ciencia ficción «Solaris», de Stanisław Lem?",
+    "reponse": "Andréi Tarkovski",
+    "choix": [
+      "Andréi Tarkovski",
+      "Serguéi Eisenstein",
+      "Andréi Konchalovski",
+      "Elem Klímov"
+    ],
+    "notesParChoix": {
+      "Serguéi Eisenstein": "Director soviético de «El acorazado Potemkin», muerto en 1948, mucho antes de «Solaris».",
+      "Andréi Konchalovski": "Otro director soviético, colaborador de Tarkovski, pero no el autor de «Solaris».",
+      "Elem Klímov": "Director soviético de «Come and See» (1985), no de «Solaris»."
+    },
+    "explication": "«Solaris» ganó el Gran Premio Especial del Jurado en Cannes 1972. Tarkovski quería dar a la ciencia ficción una hondura emocional que echaba en falta en las películas estadounidenses del género, demasiado centradas, a su juicio, en el progreso técnico.\n\nFuente: https://fr.wikipedia.org/wiki/Solaris_(film,_1972)",
+    "astuce": "Tarkovski, dos ciencias ficción lentas salidas de libros: Solaris (Lem) y Stalker (Strugatski)."
+  },
+  {
+    "id": "d236f9c4-372c-45e2-a23d-5b98c9ac3b4b",
+    "statut": "traduite",
+    "enonce": "¿Qué director soviético firmó «El hombre de la cámara» (1929), documental experimental sin actores ni intertítulos, famoso por sus innovaciones de montaje?",
+    "reponse": "Dziga Vértov",
+    "choix": [
+      "Dziga Vértov",
+      "Serguéi Eisenstein",
+      "Vsévolod Pudovkin",
+      "Aleksandr Dovzhenko"
+    ],
+    "notesParChoix": {
+      "Serguéi Eisenstein": "También gran teórico soviético del montaje, pero esta película no es suya.",
+      "Vsévolod Pudovkin": "También cineasta y teórico del montaje soviético, pero esta película no es suya.",
+      "Aleksandr Dovzhenko": "Cineasta soviético ucraniano de la época, pero esta película no es suya."
+    },
+    "explication": "Manifiesto del «cine-ojo», la película fue filmada por Mijaíl Kaufman, hermano de Vértov, y montada por Yelizaveta Svílova, su mujer.\n\nFuente: https://fr.wikipedia.org/wiki/L'Homme_à_la_caméra",
+    "astuce": "DZIGA, dziga, dziga: para Vértov, el ruido de una manivela de cámara girando."
+  },
+  {
+    "id": "dca06352-a001-4b26-8dfa-a08646b4ec06",
+    "statut": "traduite",
+    "enonce": "¿Qué director sueco, considerado uno de los más grandes cineastas del siglo XX, es autor de «El séptimo sello» y «Persona»?",
+    "reponse": "Ingmar Bergman",
+    "choix": [
+      "Ingmar Bergman",
+      "Roy Andersson",
+      "Lasse Hallström",
+      "Jan Troell"
+    ],
+    "notesParChoix": null,
+    "explication": "Su estilo contemplativo, obsesionado con la muerte, la fe y el silencio de Dios, marcó profundamente el cine de autor mundial; la imagen del caballero jugando al ajedrez con la Muerte, en «El séptimo sello», es ya un icono cultural.\n\nFuente: https://fr.wikipedia.org/wiki/Ingmar_Bergman",
+    "astuce": "Ingmar filma, Ingrid actúa: dos Bergman sin parentesco, juntos en «Sonata de otoño»."
+  },
+  {
+    "id": "046acda3-83d4-4b15-b965-8faa5ae0c481",
+    "statut": "traduite",
+    "enonce": "¿Qué director taiwanés realizó «Brokeback Mountain» y «La vida de Pi»?",
+    "reponse": "Ang Lee",
+    "choix": [
+      "Ang Lee",
+      "John Woo",
+      "Wong Kar-wai",
+      "Zhang Yimou"
+    ],
+    "notesParChoix": null,
+    "explication": "Ang Lee ha ganado dos veces el Óscar al mejor director, por «Brokeback Mountain» en 2006 y «La vida de Pi» en 2013, dos películas de universos visuales y temas radicalmente distintos.\n\nFuente: https://fr.wikipedia.org/wiki/Ang_Lee",
+    "astuce": null
+  },
+  {
+    "id": "3d643ef7-2606-4b7f-8603-cf3e3bbd2759",
+    "statut": "traduite",
+    "enonce": "¿Qué director, conocido por sus colores vivos y sus temas de deseo e identidad, es autor de «Hable con ella» y «Dolor y gloria»?",
+    "reponse": "Pedro Almodóvar",
+    "choix": [
+      "Pedro Almodóvar",
+      "Alejandro Amenábar",
+      "Guillermo del Toro",
+      "Carlos Saura"
+    ],
+    "notesParChoix": {
+      "Alejandro Amenábar": "Director hispanochileno de «Tesis», «Los otros» y «Mar adentro», Óscar a la mejor película extranjera.",
+      "Guillermo del Toro": "Cineasta mexicano del cine fantástico («El laberinto del fauno», «La forma del agua»); Almodóvar produjo, además, su «El espinazo del diablo».",
+      "Carlos Saura": "Gran nombre del cine español (1932-2023), autor de «Cría cuervos» y «Carmen», pero de ninguna de estas dos películas."
+    },
+    "explication": "Figura clave de la Movida madrileña tras el franquismo, Almodóvar ha construido una obra que mezcla melodrama exuberante y sátira social, centrada a menudo en personajes femeninos complejos. En «Dolor y gloria» (2019), Antonio Banderas interpreta a un cineasta al final de su carrera, doble del propio Almodóvar, y ganó el premio al mejor actor en Cannes.\n\nFuente: https://fr.wikipedia.org/wiki/Pedro_Almod%C3%B3var",
+    "astuce": null
+  },
+  {
+    "id": "ecc0b2a9-c89a-4b2b-b102-78307b4ca22d",
+    "statut": "traduite",
+    "enonce": "¿Qué director, conocido por su estilo singular e inquietante, realizó «La favorita», «The Lobster» y «Pobres criaturas»?",
+    "reponse": "Yórgos Lánthimos",
+    "choix": [
+      "Yórgos Lánthimos",
+      "Michael Haneke",
+      "Ruben Östlund",
+      "Denis Villeneuve"
+    ],
+    "notesParChoix": {
+      "Michael Haneke": "Director austriaco de estilo igual de radical, pero no autor de estas películas.",
+      "Ruben Östlund": "Director sueco: ninguna de estas tres películas es suya.",
+      "Denis Villeneuve": "Director canadiense, ajeno a estas tres películas."
+    },
+    "explication": "El griego Yórgos Lánthimos llamó la atención con «Canino» (2009), premio Un Certain Regard en Cannes, antes de rodar en inglés.\n\nFuente: https://fr.wikipedia.org/wiki/Yórgos_Lánthimos",
+    "astuce": null
+  },
+  {
+    "id": "c2d3c36a-1f35-4456-8a5f-19a3d227fe69",
+    "statut": "traduite",
+    "enonce": "¿Qué director, conocido por su estilo visual muy simétrico, realizó «El gran hotel Budapest» y «Fantástico Sr. Fox»?",
+    "reponse": "Wes Anderson",
+    "choix": [
+      "Wes Anderson",
+      "Tim Burton",
+      "Spike Jonze",
+      "Michel Gondry"
+    ],
+    "notesParChoix": null,
+    "explication": "Su gusto por la simetría y los colores pastel es tan reconocible que una cuenta de Instagram, «Accidentally Wes Anderson», reúne desde 2017 fotos que evocan la estética de sus películas.\n\nFuente: https://fr.wikipedia.org/wiki/Wes_Anderson",
+    "astuce": "Burton el gótico, Gondry lo artesanal, Wes Anderson la casa de muñecas en tonos pastel."
+  },
+  {
+    "id": "ba277f9b-f47d-4610-821d-0dbf1b9aefd9",
+    "statut": "traduite",
+    "enonce": "¿Qué director, conocido por su universo gótico y fantástico, realizó «Edward Scissorhands» y «Sweeney Todd»?",
+    "reponse": "Tim Burton",
+    "choix": [
+      "Tim Burton",
+      "Guillermo del Toro",
+      "Terry Gilliam",
+      "David Lynch"
+    ],
+    "notesParChoix": null,
+    "explication": "Colaboró durante años con el compositor Danny Elfman en la música de sus películas.\n\nFuente: https://fr.wikipedia.org/wiki/Tim_Burton",
+    "astuce": "Edward, Sweeney, Willy Wonka: tres papeles de Johnny Depp, tres películas de Tim Burton."
+  },
+  {
+    "id": "49a95777-ec78-4689-a53a-2e05a2f2915c",
+    "statut": "traduite",
+    "enonce": "¿Qué director, pionero de los efectos especiales digitales, es autor de «Terminator 2» y «Abyss»?",
+    "reponse": "James Cameron",
+    "choix": [
+      "James Cameron",
+      "George Lucas",
+      "Robert Zemeckis",
+      "Ridley Scott"
+    ],
+    "notesParChoix": {
+      "George Lucas": "Creador de «Star Wars» y fundador de Industrial Light & Magic, el estudio que hizo los efectos digitales de «Abyss» y «Terminator 2», sin dirigirlas.",
+      "Robert Zemeckis": "Director de «Regreso al futuro» y «Forrest Gump», otro innovador de los efectos visuales («Polar Express» con captura de movimiento), pero ajeno a «Terminator 2».",
+      "Ridley Scott": "Director británico de «Alien, el octavo pasajero» (1979), cuya secuela, «Aliens» (1986), dirigió Cameron."
+    },
+    "explication": "Canadiense de nacimiento, neozelandés desde 2025, Cameron inventó con su hermano cámaras para filmar bajo el agua y apostó por las imágenes de síntesis ya en «Abyss» (1989). Para «Avatar» mandó desarrollar nuevas tecnologías de captura de movimiento y cámaras 3D, una inversión técnica tan grande que la producción duró más de cuatro años.\n\nFuente: https://fr.wikipedia.org/wiki/James_Cameron",
+    "astuce": "James CAMeron inventa sus propias CÁMaras, para filmar bajo el agua y luego en 3D."
+  },
+  {
+    "id": "b61ea595-7b00-45e8-84b2-e98245ba7fcf",
+    "statut": "traduite",
+    "enonce": "¿Qué director, apodado el «Maestro del suspense», realizó «Vértigo», «La ventana indiscreta» y «Los pájaros»?",
+    "reponse": "Alfred Hitchcock",
+    "choix": [
+      "Alfred Hitchcock",
+      "Stanley Kubrick",
+      "Roman Polanski",
+      "David Fincher"
+    ],
+    "notesParChoix": null,
+    "explication": "Hace una breve aparición en casi todas sus películas, una costumbre que se volvió su firma.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_Hitchcock",
+    "astuce": "En HitchCOCK se esconde un gallo (cock, en inglés): ideal para firmar «Los pájaros»."
+  },
+  {
+    "id": "d24ce941-7583-4d02-9668-1434ed3eabe7",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio de animación estadounidense, pionero de la animación íntegramente en imágenes de síntesis, creó «Toy Story», el primer largometraje del género, en 1995?",
+    "reponse": "Pixar",
+    "choix": [
+      "Pixar",
+      "DreamWorks",
+      "Illumination",
+      "Blue Sky Studios"
+    ],
+    "notesParChoix": null,
+    "explication": "El estudio fue comprado después por Disney en 2006.\n\nFuente: https://fr.wikipedia.org/wiki/Pixar",
+    "astuce": "PIXar suena a PÍXel, el punto básico de la imagen digital."
+  },
+  {
+    "id": "24ffb84e-789e-4e43-a93c-c96833b9bf4f",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio de animación japonés, cofundado por Hayao Miyazaki, creó «Mi vecino Totoro» y «El viaje de Chihiro»?",
+    "reponse": "Studio Ghibli",
+    "choix": [
+      "Studio Ghibli",
+      "Toei Animation",
+      "Madhouse",
+      "Production I.G"
+    ],
+    "notesParChoix": null,
+    "explication": "«El viaje de Chihiro» fue, en 2003, la primera película de animación de habla no inglesa en ganar el Óscar a la mejor película de animación, una hazaña repetida veintiún años después por otra del estudio, «El chico y la garza», en 2024.\n\nFuente: https://fr.wikipedia.org/wiki/Studio_Ghibli",
+    "astuce": "GHIBLI, el viento cálido del Sáhara: un aire nuevo para la animación japonesa."
+  },
+  {
+    "id": "98a8bff4-5b9b-43fa-8d9a-e7577eeb02d5",
+    "statut": "traduite",
+    "enonce": "¿Qué estudio de producción y distribución estadounidense independiente, fundado en 2012, está detrás de «Everything Everywhere All at Once» y «Moonlight»?",
+    "reponse": "A24",
+    "choix": [
+      "A24",
+      "Focus Features",
+      "Neon",
+      "Lionsgate"
+    ],
+    "notesParChoix": {
+      "Focus Features": "Filial de Universal creada en 2002 («El pianista»), ni independiente ni responsable de estas dos películas.",
+      "Neon": "Distribuyó «Parásitos» en Norteamérica, no estas dos películas.",
+      "Lionsgate": "Gran estudio estadounidense, responsable entre otras de «Saw» o «Los juegos del hambre»."
+    },
+    "explication": "Fundado en 2012, A24 se ha impuesto como un actor clave del cine independiente estadounidense, produciendo «Moonlight» (Óscar a la mejor película 2017) y «Everything Everywhere All at Once» (Óscar a la mejor película 2023).\n\nFuente: https://fr.wikipedia.org/wiki/A24",
+    "astuce": null
+  },
+  {
+    "id": "2e3de6a9-c51e-4410-a99b-9ac33bb6fc68",
+    "statut": "traduite",
+    "enonce": "¿Qué tercera entrega de la saga «Avatar», de James Cameron, se estrenó en diciembre de 2025 y presenta una nueva tribu na'vi belicosa?",
+    "reponse": "Avatar: Fuego y ceniza",
+    "choix": [
+      "Avatar: Fuego y ceniza",
+      "Avatar: El sentido del agua",
+      "Avatar: Frontiers of Pandora",
+      "Avatar: El último maestro del aire"
+    ],
+    "notesParChoix": {
+      "Avatar: El sentido del agua": "Segunda entrega de la saga, estrenada en 2022, no en 2025.",
+      "Avatar: Frontiers of Pandora": "Videojuego de Ubisoft de 2023, situado entre las dos primeras películas: no es una película de la saga.",
+      "Avatar: El último maestro del aire": "Serie de animación de Nickelodeon (2005-2008), adaptada por Netflix en 2024: otro «Avatar», sin relación con James Cameron."
+    },
+    "explication": "«Avatar: Fuego y ceniza», tercera película de la saga de James Cameron, se estrenó en Francia el 17 de diciembre de 2025; se centra en la llegada de una tribu na'vi agresiva, el Pueblo de la Ceniza.\n\nFuente: https://fr.wikipedia.org/wiki/Avatar_:_De_feu_et_de_cendres",
+    "astuce": "Tras el agua, el fuego: el tercer Avatar es «Fuego y ceniza»."
+  },
+  {
+    "id": "b70a0fbc-ac10-4d7a-8585-ea7b620794b9",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz dio la sorpresa al ganar el Óscar a la mejor actriz en 2025 por su papel de stripper en la película de Sean Baker?",
+    "reponse": "Mikey Madison",
+    "choix": [
+      "Mikey Madison",
+      "Demi Moore",
+      "Cynthia Erivo",
+      "Fernanda Torres"
+    ],
+    "notesParChoix": {
+      "Demi Moore": "Actriz estadounidense, favorita durante meses por «La sustancia», finalmente superada por Madison.",
+      "Cynthia Erivo": "Actriz británica nominada en 2025 por «Wicked», sin ganar.",
+      "Fernanda Torres": "Actriz brasileña nominada en 2025 por «Aún estoy aquí», sin ganar."
+    },
+    "explication": "Por su papel de Ani, Mikey Madison, de 25 años, superó a Demi Moore («La sustancia»), favorita tras ganar los Globos de Oro y los SAG Awards; Madison la había vencido en los BAFTA.\n\nFuente: https://fr.wikipedia.org/wiki/97e_cérémonie_des_Oscars",
+    "astuce": null
+  },
+  {
+    "id": "b56ad5d2-6a5f-4f28-b0c6-afd1d45b2f06",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz ganó en 2024 su segundo Óscar a la mejor actriz, por el papel de Bella Baxter en «Pobres criaturas»?",
+    "reponse": "Emma Stone",
+    "choix": [
+      "Emma Stone",
+      "Lily Gladstone",
+      "Margot Robbie",
+      "Carey Mulligan"
+    ],
+    "notesParChoix": {
+      "Lily Gladstone": "Nominada el mismo año por «Killers of the Flower Moon», no ganó el Óscar.",
+      "Margot Robbie": "Ausente de las nominadas a mejor actriz en 2024 pese a «Barbie», por la que fue nominada como productora a mejor película.",
+      "Carey Mulligan": "También nominada en 2024 por «Maestro», sin ganar."
+    },
+    "explication": "Interpreta a una joven devuelta a la vida por un sabio excéntrico; siete años antes, en 2017, había recibido su primer Óscar por un musical.\n\nFuente: https://fr.wikipedia.org/wiki/96e_cérémonie_des_Oscars",
+    "astuce": "Bella Baxter, criatura a lo Frankenstein: una STONE, una piedra a la que dan vida."
+  },
+  {
+    "id": "912ac7da-b92f-459d-9746-3bdeccad23a2",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz ganó el Óscar a la mejor actriz en 2019 por su papel de la reina Ana en «La favorita» (The Favourite)?",
+    "reponse": "Olivia Colman",
+    "choix": [
+      "Olivia Colman",
+      "Emma Stone",
+      "Rachel Weisz",
+      "Glenn Close"
+    ],
+    "notesParChoix": {
+      "Emma Stone": "También nominada por «La favorita», pero como actriz de reparto.",
+      "Rachel Weisz": "También nominada por «La favorita», pero como actriz de reparto.",
+      "Glenn Close": "Favorita ese año por «The Wife», finalmente superada por Colman."
+    },
+    "explication": "Olivia Colman dio la sorpresa en 2019 al ganar el Óscar a la mejor actriz frente a la favorita, Glenn Close, por su interpretación de la reina Ana en «La favorita», de Yórgos Lánthimos.\n\nFuente: https://fr.wikipedia.org/wiki/91e_cérémonie_des_Oscars",
+    "astuce": "Olivia COLMAN, dos veces reina: Ana en «La favorita», Isabel II en «The Crown»."
+  },
+  {
+    "id": "58b033e9-6d04-4b8c-8c9d-4c3036f466cd",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz estadounidense encarnó a la agente del FBI Clarice Starling frente al doctor Lecter en «El silencio de los corderos»?",
+    "reponse": "Jodie Foster",
+    "choix": [
+      "Jodie Foster",
+      "Julia Roberts",
+      "Meryl Streep",
+      "Sigourney Weaver"
+    ],
+    "notesParChoix": {
+      "Julia Roberts": "Revelada por «Pretty Woman» (1990), ganó el Óscar a la mejor actriz en 2001 por «Erin Brockovich».",
+      "Meryl Streep": "Tres Óscar («Kramer contra Kramer», «La decisión de Sophie», «La dama de hierro»); en 1989 competía contra Jodie Foster, premiada por «Acusados».",
+      "Sigourney Weaver": "La Ellen Ripley de la saga «Alien»; en 1989 también competía contra Jodie Foster, por «Gorilas en la niebla»."
+    },
+    "explication": "Este papel le valió su segundo Óscar a la mejor actriz.\n\nFuente: https://fr.wikipedia.org/wiki/Jodie_Foster",
+    "astuce": null
+  },
+  {
+    "id": "0925e8a7-ebba-44f4-a73c-d3b6f10e3dcb",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz estadounidense es la intérprete más nominada de la historia de los Óscar?",
+    "reponse": "Meryl Streep",
+    "choix": [
+      "Meryl Streep",
+      "Katharine Hepburn",
+      "Cate Blanchett",
+      "Judi Dench"
+    ],
+    "notesParChoix": null,
+    "explication": "Suma 21 nominaciones como intérprete, para solo tres estatuillas ganadas; el récord de victorias es de Katharine Hepburn, con cuatro Óscar de interpretación.\n\nFuente: https://fr.wikipedia.org/wiki/Meryl_Streep",
+    "astuce": null
+  },
+  {
+    "id": "5f220756-fbbc-49d5-af22-17d915b92269",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz británica encarnó a Elizabeth Swann en la saga «Piratas del Caribe»?",
+    "reponse": "Keira Knightley",
+    "choix": [
+      "Keira Knightley",
+      "Kate Winslet",
+      "Emily Blunt",
+      "Rachel Weisz"
+    ],
+    "notesParChoix": {
+      "Kate Winslet": "Actriz británica, la Rose de Titanic (1997): un naufragio, no piratas.",
+      "Emily Blunt": "Actriz británico-estadounidense, revelada por «The Devil Wears Prada» (2006); no está en Piratas del Caribe.",
+      "Rachel Weisz": "Actriz británica, la egiptóloga de «La momia» (1999): aventura, pero no entre piratas."
+    },
+    "explication": "Keira Knightley ya había tenido un pequeño papel en «La amenaza fantasma» (Star Wars): Sabé, el señuelo de la reina Amidala, que consiguió por su parecido con Natalie Portman. La saga de piratas le dio después la fama mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Keira_Knightley",
+    "astuce": "KNIGHTley, como knight, caballero: su Elizabeth Swann maneja la espada entre piratas."
+  },
+  {
+    "id": "ef72e603-c816-4c82-abfb-0d5a375d9b91",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz británica encarnó a Hermione Granger en la saga «Harry Potter»?",
+    "reponse": "Emma Watson",
+    "choix": [
+      "Emma Watson",
+      "Emma Thompson",
+      "Kate Beckinsale",
+      "Helena Bonham Carter"
+    ],
+    "notesParChoix": null,
+    "explication": "Hizo su primera audición a los 9 años y consiguió el papel a los 10, tras ocho pruebas; lo interpretó durante diez años, de la primera película (2001) a la última (2011).\n\nFuente: https://fr.wikipedia.org/wiki/Emma_Watson",
+    "astuce": "Para la mejor amiga de Harry, una actriz con el apellido del mejor amigo de Sherlock: WATSON."
+  },
+  {
+    "id": "85ac1734-4363-4cc7-83f1-08b6fdfe59a5",
+    "statut": "traduite",
+    "enonce": "¿Qué actriz tiene el récord de más Óscar a la mejor actriz, con cuatro estatuillas?",
+    "reponse": "Katharine Hepburn",
+    "choix": [
+      "Katharine Hepburn",
+      "Meryl Streep",
+      "Bette Davis",
+      "Ingrid Bergman"
+    ],
+    "notesParChoix": {
+      "Meryl Streep": "Récord de nominaciones (21, en total), pero solo tres Óscar, dos de ellos a mejor actriz.",
+      "Bette Davis": "Ganó dos Óscar a la mejor actriz.",
+      "Ingrid Bergman": "Ganó tres Óscar en total, uno de ellos como actriz de reparto."
+    },
+    "explication": "Katharine Hepburn lo recibió en 1934, 1968, 1969 y 1982, sin ir nunca a recoger ninguna de sus estatuillas.\n\nFuente: https://fr.wikipedia.org/wiki/Katharine_Hepburn",
+    "astuce": "KATE, cuatro letras como sus cuatro Óscar a la mejor actriz: Katharine Hepburn."
+  }
+]

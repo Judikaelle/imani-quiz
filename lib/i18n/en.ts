@@ -44,7 +44,7 @@ export const en: Traduction = {
   },
   langue: {
     titre: "Language",
-    aide: "The interface language. Questions are still in French for now.",
+    aide: "The language of the interface and the questions.",
   },
   meta: {
     titre: "Imani Quiz",
@@ -64,7 +64,6 @@ export const en: Traduction = {
     intro:
       "Same question, same moment, for the whole table. Pick your answer and say how sure you are: a confident right answer scores big, a confident wrong one costs you. Streaks and speed do the rest.",
     jouer: "Play",
-    autreLangue: "Version française",
     essai: {
       titre: "Try it, right here",
       question: "How many hearts does an octopus have?",
@@ -93,7 +92,7 @@ export const en: Traduction = {
       "Five confidence levels, streaks and speed bonuses.",
       "Playable with a mouse, a keyboard or a gamepad.",
       "Text up to 200%, low-vision fonts, reduced motion.",
-      "In English and French.",
+      "In English, French and Spanish.",
     ],
     plus: "Learn more",
     faqTitre: "Frequently asked questions",
@@ -103,7 +102,7 @@ export const en: Traduction = {
       { q: "Can I play alone?", r: "Yes, with Practice: solo, at your own pace, even with no time limit, to go over the questions you missed." },
       { q: "Do I need an account?", r: "No. A nickname is enough to play as a guest, alone or with others, on the same questions as everyone. A guest session lasts a month after your last visit." },
       { q: "Do I need to install anything?", r: "No. Imani Quiz runs in the browser, on a computer or a phone, with a mouse, a keyboard or a gamepad." },
-      { q: "Which languages?", r: "English and French: the interface and the questions alike." },
+      { q: "Which languages?", r: "English, French and Spanish: the interface and the questions alike." },
       { q: "Where do the questions come from?", r: "They are written and checked one by one, and each one is explained after the answer, with a tip to remember it." },
     ],
   },
@@ -122,7 +121,6 @@ export const en: Traduction = {
     jouerTexte: "A nickname is all you need to play, no account, right in the browser.",
     jouer: "Play",
     toutes: "All questions",
-    autreLangue: "Version française",
     descriptionDeLaPage: (question: string) => `${question} The answer explained, with a tip to remember it and its sources.`,
   },
   retours: {

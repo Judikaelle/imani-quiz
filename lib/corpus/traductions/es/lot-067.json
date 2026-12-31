@@ -1,0 +1,815 @@
+[
+  {
+    "id": "3303dada-15d7-4625-8b19-40011f7f120a",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta tiene desde 2018 el récord del mundo de decatlón, con 9 126 puntos logrados en Talence?",
+    "reponse": "Kevin Mayer",
+    "choix": [
+      "Kevin Mayer",
+      "Roman Šebrle",
+      "Ashton Eaton",
+      "Romain Barras"
+    ],
+    "notesParChoix": {
+      "Roman Šebrle": "Antiguo plusmarquista de decatlón (2001), superado entre otros por Eaton y después por Mayer.",
+      "Ashton Eaton": "Dos veces campeón olímpico de decatlón, antiguo plusmarquista anterior a Kevin Mayer.",
+      "Romain Barras": "Decatleta francés, campeón de Europa, pero nunca plusmarquista mundial."
+    },
+    "explication": "Mayer batió el récord mundial de Ashton Eaton (9 045 puntos) en el Décastar 2018 de Talence, y fue el primer francés en tener el récord mundial de decatlón.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9cathlon",
+    "astuce": null
+  },
+  {
+    "id": "884f426d-5d97-4c84-937b-4ca8108b31ea",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta tiene el récord de medallas olímpicas, siete en total, en la prueba que durante mucho tiempo combinó esgrima, natación, equitación, tiro y carrera?",
+    "reponse": "Pavel Lednev",
+    "choix": [
+      "Pavel Lednev",
+      "András Balczó",
+      "Boris Onischenko",
+      "Daniele Masala"
+    ],
+    "notesParChoix": {
+      "András Balczó": "Húngaro, tres veces campeón olímpico de pentatlón moderno, con un total de medallas inferior.",
+      "Boris Onischenko": "Pentatleta soviético tristemente célebre por un caso de trampa en los Juegos de 1976.",
+      "Daniele Masala": "Italiano, campeón olímpico en 1984, individual y por equipos, y luego plata por equipos en 1988."
+    },
+    "explication": "De 1968 a 1980, el soviético Pavel Lednev ganó una medalla individual en cada edición (tres bronces y una plata) y tres por equipos, dos de ellas de oro, sin ganar nunca el título individual.\n\nFuente: https://fr.wikipedia.org/wiki/Liste_des_médaillés_olympiques_en_pentathlon_moderne",
+    "astuce": "Su compañero Onischenko hizo trampa con la espada en 1976; Lednev, en cambio, suma siete medallas."
+  },
+  {
+    "id": "7def26c8-2e2a-4fe1-98b2-391eaf768693",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta tiene el récord del mundo de los 100 metros, establecido en 2009 en Berlín con 9,58 segundos?",
+    "reponse": "Usain Bolt",
+    "choix": [
+      "Usain Bolt",
+      "Tyson Gay",
+      "Yohan Blake",
+      "Justin Gatlin"
+    ],
+    "notesParChoix": {
+      "Tyson Gay": "Estadounidense, 9 s 69 en Shanghái en 2009: segunda mejor marca de la historia, empatada con Yohan Blake.",
+      "Yohan Blake": "También jamaicano, 9 s 69 en Lausana en 2012, y campeón del mundo de 100 m en 2011 tras la salida falsa de Bolt.",
+      "Justin Gatlin": "Estadounidense, campeón olímpico de 100 m en 2004 y campeón del mundo en 2017, por delante de Bolt."
+    },
+    "explication": "Apodado «Relámpago», Bolt ganó ocho oros olímpicos en su carrera y dominó la velocidad mundial en 100 y 200 metros durante casi una década sin rival.\n\nFuente: https://fr.wikipedia.org/wiki/Usain_Bolt",
+    "astuce": "En inglés, to BOLT es «salir disparado»: Usain Bolt hace honor a su apellido."
+  },
+  {
+    "id": "384bbb9e-bc91-4706-98f0-91ff846507b9",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta tiene el récord del mundo de lanzamiento de peso masculino, con 23,56 m logrados en mayo de 2023 en Los Ángeles?",
+    "reponse": "Ryan Crouser",
+    "choix": [
+      "Ryan Crouser",
+      "Randy Barnes",
+      "Tomas Walsh",
+      "Joe Kovacs"
+    ],
+    "notesParChoix": {
+      "Randy Barnes": "Antiguo plusmarquista mundial (23,12 m en 1990), superado desde entonces por Crouser.",
+      "Tomas Walsh": "Campeón del mundo neozelandés de lanzamiento de peso, sin tener este récord.",
+      "Joe Kovacs": "Rival directo de Crouser en el circuito internacional, sin este récord."
+    },
+    "explication": "El estadounidense Ryan Crouser, que en 2021 había borrado el récord de Randy Barnes, vigente durante 31 años, lo llevó a 23,56 m el 27 de mayo de 2023 en una reunión en Los Ángeles, la ciudad donde Barnes había establecido el suyo en 1990.\n\nFuente: https://fr.wikipedia.org/wiki/Record_du_monde_du_lancer_du_poids",
+    "astuce": "Tres oros olímpicos seguidos, en 2016, 2021 y 2024: en lanzamiento de peso, es Crouser."
+  },
+  {
+    "id": "b434de22-a01a-4904-9555-a3dbc39f20c2",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta fue, en la final de los Juegos de Tokio en 2021, el primer hombre en correr los 400 metros vallas en menos de 46 segundos, con 45 s 94?",
+    "reponse": "Karsten Warholm",
+    "choix": [
+      "Karsten Warholm",
+      "Kevin Young",
+      "Edwin Moses",
+      "Rai Benjamin"
+    ],
+    "notesParChoix": {
+      "Kevin Young": "Primer hombre por debajo de 47 segundos (46 s 78 en los Juegos de Barcelona, 1992), récord caído en 2021.",
+      "Edwin Moses": "Invicto de 1977 a 1987 (122 victorias seguidas), pero nunca bajó de 47 segundos: 47 s 02 como mejor marca.",
+      "Rai Benjamin": "Segundo en esa final de Tokio con 46 s 17, también por debajo del antiguo récord del mundo."
+    },
+    "explication": "Warholm pulverizó ese día su propio récord mundial (46 s 70); Rai Benjamin, segundo en 46 s 17, también lo superó. El récord aguantó hasta el 27 de agosto de 2026, cuando el brasileño Alison dos Santos corrió en 45 s 80 en Zúrich.\n\nFuente: https://fr.wikipedia.org/wiki/400_m%C3%A8tres_haies",
+    "astuce": "Tras sus 45 s 94, Warholm se rasgó la camiseta y gritó a las cámaras con el torso desnudo."
+  },
+  {
+    "id": "007d1b42-ea67-41fc-b199-7175e89eb495",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta keniano tiene desde 2012 el récord del mundo de 800 metros, con un tiempo de 1 min 40 s 91 logrado en los Juegos Olímpicos de Londres?",
+    "reponse": "David Rudisha",
+    "choix": [
+      "David Rudisha",
+      "Wilson Kipketer",
+      "Sebastian Coe",
+      "Emmanuel Wanyonyi"
+    ],
+    "notesParChoix": {
+      "Wilson Kipketer": "Antiguo plusmarquista de 800 m (1997), superado por Rudisha en 2012.",
+      "Sebastian Coe": "Plusmarquista de 800 m en los años 1980, muy superado desde entonces.",
+      "Emmanuel Wanyonyi": "Joven promesa keniana de los 800 m, no ha batido el récord del mundo."
+    },
+    "explication": "Rudisha lideró la carrera de principio a fin, una proeza rarísima en esta distancia, para firmar el único 800 m por debajo de 1 min 41.\n\nFuente: https://fr.wikipedia.org/wiki/Records_du_monde_d%27athl%C3%A9tisme",
+    "astuce": "Rudisha: el único que ha bajado de 1 min 41, liderando del primer al último metro."
+  },
+  {
+    "id": "a4dac37c-8f01-4886-9ec4-26621e0774ce",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta soviético tiene desde 1986 el récord del mundo de lanzamiento de martillo masculino, con 86,74 m logrados en Stuttgart?",
+    "reponse": "Yuri Sedyj",
+    "choix": [
+      "Yuri Sedyj",
+      "Iván Tsijan",
+      "Serguéi Litvínov",
+      "Krisztián Pars"
+    ],
+    "notesParChoix": {
+      "Iván Tsijan": "El bielorruso lanzó 86,73 m en 2005, a un centímetro del récord, sin llegar a batirlo.",
+      "Serguéi Litvínov": "El gran rival soviético de Sedyj sí tuvo el récord (84,14 m en 1983), pero Sedyj se lo arrebató en 1984.",
+      "Krisztián Pars": "Húngaro, campeón olímpico de martillo en 2012, sin este récord."
+    },
+    "explication": "Yuri Sedyj lanza 86,74 m el 30 de agosto de 1986 en Stuttgart, en la final del Campeonato de Europa: es el sexto récord mundial de su carrera. Seguía vigente en 2026, cuarenta años después.\n\nFuente: https://fr.wikipedia.org/wiki/Record_du_monde_du_lancer_du_marteau",
+    "astuce": "Sedyj se casó con Natalia Lisóvskaya, plusmarquista de peso: una pareja de lanzadores de récord."
+  },
+  {
+    "id": "20e93a9f-3bb9-4575-8f1f-841645f7f91d",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta sudafricano tiene el récord del mundo de los 400 metros masculinos, establecido en 43,03 segundos en los Juegos Olímpicos de Río en 2016?",
+    "reponse": "Wayde van Niekerk",
+    "choix": [
+      "Wayde van Niekerk",
+      "Michael Johnson",
+      "Jeremy Wariner",
+      "Butch Reynolds"
+    ],
+    "notesParChoix": {
+      "Michael Johnson": "Antiguo plusmarquista (43,18 s, 1999), superado por van Niekerk en 2016.",
+      "Jeremy Wariner": "Campeón olímpico de 400 m en 2004, pero nunca tuvo el récord del mundo.",
+      "Butch Reynolds": "Plusmarquista mundial de 1988 a 1999 (43,29 s), destronado por Michael Johnson."
+    },
+    "explication": "Van Niekerk mejoró la marca de 43,18 s que tenía Michael Johnson desde 1999, saliendo desde la calle 8, una posición considerada desfavorable.\n\nFuente: https://fr.wikipedia.org/wiki/Record_du_monde_du_400_m%C3%A8tres",
+    "astuce": null
+  },
+  {
+    "id": "384cfddb-0ecf-4239-b327-70924fe762ff",
+    "statut": "traduite",
+    "enonce": "¿Qué atleta checoslovaco ganó en los Juegos de Helsinki de 1952 los 5 000 m, los 10 000 m y el maratón, un triplete único en la historia olímpica?",
+    "reponse": "Emil Zátopek",
+    "choix": [
+      "Emil Zátopek",
+      "Stanislav Jungwirth",
+      "Jan Železný",
+      "Roman Šebrle"
+    ],
+    "notesParChoix": {
+      "Stanislav Jungwirth": "Corredor checoslovaco de 1 500 m, amigo de Zátopek, que logró ir a Helsinki porque este amenazó con no viajar sin él; no llegó a la final.",
+      "Jan Železný": "Lanzador de jabalina checo, también tres veces campeón olímpico, pero en tres Juegos distintos (1992, 1996, 2000).",
+      "Roman Šebrle": "Decatleta checo, campeón olímpico en 2004 en Atenas, medio siglo después de Helsinki."
+    },
+    "explication": "Apodado la «locomotora checa», Zátopek gana primero los 10 000 m, luego los 5 000 m y por último el maratón, una carrera que no había corrido nunca en su vida. Nadie ha repetido ese triplete desde entonces.\n\nFuente: https://fr.wikipedia.org/wiki/Emil_Z%C3%A1topek",
+    "astuce": null
+  },
+  {
+    "id": "3b6a8fe3-2893-4693-b7c6-96696b966457",
+    "statut": "traduite",
+    "enonce": "¿Qué baloncestista estadounidense tiene el récord de títulos de la NBA ganados como jugador, con 11 anillos?",
+    "reponse": "Bill Russell",
+    "choix": [
+      "Bill Russell",
+      "Michael Jordan",
+      "Kareem Abdul-Jabbar",
+      "Magic Johnson"
+    ],
+    "notesParChoix": {
+      "Michael Jordan": "Seis veces campeón de la NBA con los Chicago Bulls, lejos de los 11 títulos de Russell.",
+      "Kareem Abdul-Jabbar": "Seis veces campeón de la NBA (Milwaukee y luego los Lakers), máximo anotador histórico hasta que LeBron James lo superó en 2023.",
+      "Magic Johnson": "Cinco veces campeón de la NBA con los Lakers en los años 1980."
+    },
+    "explication": "Bill Russell ganó 11 títulos de la NBA con los Celtics entre 1957 y 1969, ocho de ellos seguidos, de 1959 a 1966. Solo su compañero Sam Jones (10 títulos) se acercó; fuera de aquellos Celtics, nadie ha pasado de siete (Robert Horry).\n\nFuente: https://fr.wikipedia.org/wiki/Bill_Russell",
+    "astuce": "Bill Russell tiene más anillos que dedos: 11 títulos de la NBA."
+  },
+  {
+    "id": "5b8d88f0-86d6-490f-8913-feb55e926bd1",
+    "statut": "traduite",
+    "enonce": "¿Qué biatleta tiene el récord de grandes globos de cristal (clasificación general de la Copa del Mundo), con siete títulos ganados entre 2012 y 2018?",
+    "reponse": "Martin Fourcade",
+    "choix": [
+      "Martin Fourcade",
+      "Ole Einar Bjørndalen",
+      "Johannes Thingnes Bø",
+      "Quentin Fillon Maillet"
+    ],
+    "notesParChoix": {
+      "Ole Einar Bjørndalen": "Noruego, seis grandes globos de cristal (1998, 2003, 2005, 2006, 2008 y 2009): es el récord que Fourcade borró en 2018.",
+      "Johannes Thingnes Bø": "Noruego, cinco grandes globos (2019, 2020, 2021, 2023 y 2024) antes de retirarse en la primavera de 2025.",
+      "Quentin Fillon Maillet": "Biatleta francés, un solo gran globo de cristal, ganado en 2022."
+    },
+    "explication": "Martin Fourcade ganó siete grandes globos de cristal consecutivos entre 2012 y 2018, un récord absoluto en la Copa del Mundo de biatlón.\n\nFuente: https://fr.wikipedia.org/wiki/Martin_Fourcade",
+    "astuce": null
+  },
+  {
+    "id": "f26ba505-153a-42ae-84c5-850cec2ca36a",
+    "statut": "traduite",
+    "enonce": "¿Qué boxeador estadounidense se convirtió en 1986 en el campeón mundial de los pesos pesados más joven de la historia?",
+    "reponse": "Mike Tyson",
+    "choix": [
+      "Mike Tyson",
+      "Muhammad Ali",
+      "George Foreman",
+      "Evander Holyfield"
+    ],
+    "notesParChoix": null,
+    "explication": "Tenía solo 20 años cuando venció a Trevor Berbick.\n\nFuente: https://fr.wikipedia.org/wiki/Mike_Tyson",
+    "astuce": "Lo dice su apodo: «KID Dynamite», el niño de los pesos pesados, es Mike Tyson."
+  },
+  {
+    "id": "845785c0-ef3d-4a41-9650-b11346289704",
+    "statut": "traduite",
+    "enonce": "¿Qué boxeador estadounidense, tres veces campeón mundial de los pesos pesados, se hizo famoso tanto por oponerse a la guerra de Vietnam como por sus hazañas en el ring?",
+    "reponse": "Muhammad Ali",
+    "choix": [
+      "Muhammad Ali",
+      "Mike Tyson",
+      "George Foreman",
+      "Joe Frazier"
+    ],
+    "notesParChoix": {
+      "Mike Tyson": "El campeón mundial de pesos pesados más joven, con 20 años en 1986: otra generación.",
+      "George Foreman": "Campeón derrotado por Ali en Kinsasa en 1974, por nocaut en el 8.º asalto.",
+      "Joe Frazier": "El primero en vencer a Ali como profesional, en 1971 en el Madison Square Garden."
+    },
+    "explication": "Tras negarse a alistarse para la guerra de Vietnam por sus convicciones religiosas y políticas, Ali fue despojado de su título y se le prohibió boxear durante más de tres años, antes de un regreso triunfal a los cuadriláteros.\n\nFuente: https://fr.wikipedia.org/wiki/Mohamed_Ali",
+    "astuce": "«Flota como una mariposa, pica como una abeja»: es el lema de Ali."
+  },
+  {
+    "id": "77fc9609-6c67-4795-88b2-38297657834b",
+    "statut": "traduite",
+    "enonce": "¿Qué caballo fue, en 2018, el último en ganar la Triple Corona estadounidense de la hípica (Kentucky Derby, Preakness Stakes y Belmont Stakes)?",
+    "reponse": "Justify",
+    "choix": [
+      "Justify",
+      "American Pharoah",
+      "Secretariat",
+      "Affirmed"
+    ],
+    "notesParChoix": {
+      "American Pharoah": "Anterior ganador de la Triple Corona, en 2015.",
+      "Secretariat": "Legendario ganador de 1973, célebre por su margen récord en el Belmont Stakes.",
+      "Affirmed": "El último caballo antes de American Pharoah en lograrlo, en 1978."
+    },
+    "explication": "Justify fue en 2018 el decimotercer caballo de la historia en ganar la Triple Corona estadounidense, y hasta hoy es el último.\n\nFuente: https://fr.wikipedia.org/wiki/Triple_couronne_(plat)",
+    "astuce": "Tras 37 años sin ninguno, dos en cuatro años: American Pharoah en 2015 y Justify en 2018."
+  },
+  {
+    "id": "32ba96a2-debf-4ff6-9eaf-40c28116e593",
+    "statut": "traduite",
+    "enonce": "¿Quién tiene el récord de defensas consecutivas de un título en la UFC, con 11 defensas entre 2013 y 2017?",
+    "reponse": "Demetrious Johnson",
+    "choix": [
+      "Demetrious Johnson",
+      "Anderson Silva",
+      "Jon Jones",
+      "Georges St-Pierre"
+    ],
+    "notesParChoix": {
+      "Anderson Silva": "Anterior poseedor del récord con 10 defensas seguidas, superado por Johnson en 2017.",
+      "Jon Jones": "Dominador histórico del peso semipesado, pero sin este récord de defensas consecutivas.",
+      "Georges St-Pierre": "Leyenda quebequesa de la UFC, nueve defensas consecutivas en su carrera."
+    },
+    "explication": "Apodado «Mighty Mouse», Demetrious Johnson defendió su título de peso mosca once veces seguidas entre 2013 y 2017, un récord aún vigente en la UFC.\n\nFuente: https://fr.wikipedia.org/wiki/Demetrious_Johnson",
+    "astuce": "Anderson Silva se había quedado en 10 defensas; Demetrious Johnson llega a 11."
+  },
+  {
+    "id": "794861c3-3b62-4a64-a87e-a2645e954ff8",
+    "statut": "traduite",
+    "enonce": "¿Qué ciclista estableció en octubre de 2024 el récord del mundo de persecución individual en pista (4000 m), con 3 min 59 s 153?",
+    "reponse": "Jonathan Milan",
+    "choix": [
+      "Jonathan Milan",
+      "Filippo Ganna",
+      "Chris Boardman",
+      "Bradley Wiggins"
+    ],
+    "notesParChoix": {
+      "Filippo Ganna": "Plusmarquista mundial desde 2022 (3 min 59 s 636), superado el mismo día de octubre de 2024 por Josh Charlton y luego por Milan.",
+      "Chris Boardman": "Campeón olímpico de persecución en 1992 y plusmarquista mundial de 1996 a 2011, con 4 min 11 s 114.",
+      "Bradley Wiggins": "Doble campeón olímpico de persecución (2004, 2008) y récord de la hora en 2015, pero nunca plusmarquista mundial de persecución."
+    },
+    "explication": "Jonathan Milan lo estableció el 18 de octubre de 2024 en la final del Campeonato del Mundo de Ballerup, en Dinamarca, pocas horas después de que Josh Charlton batiera en la clasificación (3 min 59 s 304) el récord de Filippo Ganna (3 min 59 s 636, 2022).\n\nFuente: https://fr.wikipedia.org/wiki/Liste_des_records_du_monde_de_cyclisme_sur_piste",
+    "astuce": "Ganna baja primero de 4 minutos en 2022; dos años después, otro italiano: Milan."
+  },
+  {
+    "id": "d7a5347f-7229-45ad-8cb1-88f15ee47d89",
+    "statut": "traduite",
+    "enonce": "¿A qué ciclista estadounidense, ganador de siete Tours de Francia entre 1999 y 2005, se le retiraron esos siete títulos por dopaje en 2012?",
+    "reponse": "Lance Armstrong",
+    "choix": [
+      "Lance Armstrong",
+      "Greg LeMond",
+      "Floyd Landis",
+      "Tyler Hamilton"
+    ],
+    "notesParChoix": null,
+    "explication": "La Unión Ciclista Internacional validó las conclusiones de la agencia antidopaje estadounidense y anuló todos sus resultados desde agosto de 1998, sin adjudicar sus Tours a otros ciclistas.\n\nFuente: https://fr.wikipedia.org/wiki/Lance_Armstrong",
+    "astuce": "ARMSTRONG, «brazos fuertes» en inglés: unos brazos fuertes… y dopados."
+  },
+  {
+    "id": "df6f26e8-e25a-442e-b58f-db111093f3e5",
+    "statut": "traduite",
+    "enonce": "¿Qué ciclista belga, apodado «el Caníbal», ganó cinco Tours de Francia en los años 1960-1970?",
+    "reponse": "Eddy Merckx",
+    "choix": [
+      "Eddy Merckx",
+      "Jacques Anquetil",
+      "Bernard Hinault",
+      "Miguel Induráin"
+    ],
+    "notesParChoix": null,
+    "explication": "Muchos observadores lo consideran el mejor ciclista de todos los tiempos.\n\nFuente: https://fr.wikipedia.org/wiki/Eddy_Merckx",
+    "astuce": null
+  },
+  {
+    "id": "07c2ab2c-d16b-46ec-974e-ea3489e29fa1",
+    "statut": "traduite",
+    "enonce": "¿Qué ciclista británico tiene el récord de victorias de etapa en el Tour de Francia, con 35 triunfos?",
+    "reponse": "Mark Cavendish",
+    "choix": [
+      "Mark Cavendish",
+      "Eddy Merckx",
+      "Bernard Hinault",
+      "Chris Froome"
+    ],
+    "notesParChoix": {
+      "Eddy Merckx": "Anterior poseedor del récord con 34 victorias de etapa, superado por Cavendish en 2024.",
+      "Bernard Hinault": "Cinco veces ganador del Tour y tercero en victorias de etapa (28), por detrás de Cavendish y Merckx.",
+      "Chris Froome": "Cuatro veces ganador del Tour, pero con pocas victorias de etapa en comparación."
+    },
+    "explication": "Cavendish superó el récord de Eddy Merckx (34 victorias de etapa) en el Tour de Francia 2024.\n\nFuente: https://fr.wikipedia.org/wiki/Liste_des_vainqueurs_du_Tour_de_France",
+    "astuce": "Cavendish, el «misil de la isla de Man»: un velocista gana etapas, no Tours."
+  },
+  {
+    "id": "74b0e7dd-87d7-40e0-a5ef-1e833ca7e0a8",
+    "statut": "traduite",
+    "enonce": "¿Qué ciclista tiene desde 2022 el récord de la hora, con 56,792 km recorridos en sesenta minutos?",
+    "reponse": "Filippo Ganna",
+    "choix": [
+      "Filippo Ganna",
+      "Chris Boardman",
+      "Bradley Wiggins",
+      "Victor Campenaerts"
+    ],
+    "notesParChoix": {
+      "Chris Boardman": "Sus 56,375 km de 1996, en posición «superman», fueron excluidos del récord oficial por la UCI; Ganna los superó en 2022.",
+      "Bradley Wiggins": "Tuvo el récord de la hora en 2015, superado después por varios ciclistas.",
+      "Victor Campenaerts": "Tuvo el récord desde 2019 (55,089 km) hasta agosto de 2022, cuando Dan Bigham lo batió."
+    },
+    "explication": "Ganna batió el récord el 8 de octubre de 2022 en Grenchen, Suiza, arrebatándoselo a Dan Bigham, su ingeniero de carrera, que lo había llevado a 55,548 km siete semanas antes.\n\nFuente: https://fr.wikipedia.org/wiki/Record_de_l%27heure",
+    "astuce": "Su apodo, «Top Ganna», guiño a Top Gun: Filippo Ganna vuela como un caza."
+  },
+  {
+    "id": "6e4bb293-704a-4850-8102-b529658affa0",
+    "statut": "traduite",
+    "enonce": "¿Qué ciclista tiene el récord de días al frente de la clasificación general del Tour de Francia, con 96 días de maillot amarillo?",
+    "reponse": "Eddy Merckx",
+    "choix": [
+      "Eddy Merckx",
+      "Bernard Hinault",
+      "Lance Armstrong",
+      "Chris Froome"
+    ],
+    "notesParChoix": {
+      "Bernard Hinault": "Segundo de la clasificación, con un total muy inferior al de Merckx.",
+      "Lance Armstrong": "Ganador desposeído de siete Tours de Francia, lejos del total de días de amarillo de Merckx.",
+      "Chris Froome": "Cuatro veces ganador del Tour, pero con muchos menos días de amarillo."
+    },
+    "explication": "Eddy Merckx llevó el maillot amarillo 96 días en sus participaciones en el Tour entre 1969 y 1975, más de tres meses; contando las medias etapas, se lo puso 111 veces.\n\nFuente: https://fr.wikipedia.org/wiki/Eddy_Merckx",
+    "astuce": "El «Caníbal» lo devoraba todo, hasta los días de amarillo: Eddy Merckx."
+  },
+  {
+    "id": "e29b2355-b2bf-4eca-af3d-fc80bdd039ee",
+    "statut": "traduite",
+    "enonce": "¿Qué ciclista francés, apodado «el Tejón», ganó cinco veces el Tour de Francia?",
+    "reponse": "Bernard Hinault",
+    "choix": [
+      "Bernard Hinault",
+      "Jacques Anquetil",
+      "Laurent Fignon",
+      "Raymond Poulidor"
+    ],
+    "notesParChoix": {
+      "Jacques Anquetil": "También ganó cinco Tours: es el apodo lo que los distingue.",
+      "Laurent Fignon": "Dos Tours de Francia, no cinco.",
+      "Raymond Poulidor": "Nunca ganó el Tour de Francia."
+    },
+    "explication": "El bretón ganó el Tour en 1978, 1979, 1981, 1982 y 1985. Su victoria de 1985 sigue siendo la última de un ciclista francés.\n\nFuente: https://fr.wikipedia.org/wiki/Bernard_Hinault",
+    "astuce": "Bernard Hinault, bretón tenaz como un tejón: cuando mordía, no soltaba la presa."
+  },
+  {
+    "id": "c6ad658f-cc1b-42b5-a972-e5eb1525af3c",
+    "statut": "traduite",
+    "enonce": "¿Qué entrenador dirigió al Manchester United durante 26 años, de 1986 a 2013, y ganó 13 títulos de liga inglesa?",
+    "reponse": "Sir Alex Ferguson",
+    "choix": [
+      "Sir Alex Ferguson",
+      "Arsène Wenger",
+      "José Mourinho",
+      "Pep Guardiola"
+    ],
+    "notesParChoix": {
+      "José Mourinho": "También entrenó al Manchester United, pero solo de 2016 a 2018."
+    },
+    "explication": "Sigue siendo el entrenador con más títulos en la historia de la liga inglesa.\n\nFuente: https://fr.wikipedia.org/wiki/Alex_Ferguson",
+    "astuce": "Mano FÉRrea en el Manchester United: FERguson, famoso por su estricta disciplina."
+  },
+  {
+    "id": "7de4364b-ae86-40e5-b3a8-7c2978c59de7",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el prestigioso torneo de tenis sobre hierba que se disputa en Londres desde 1877?",
+    "reponse": "Wimbledon",
+    "choix": [
+      "Wimbledon",
+      "Roland Garros",
+      "El US Open",
+      "El Abierto de Australia"
+    ],
+    "notesParChoix": {
+      "Roland Garros": "Se juega sobre tierra batida, en París.",
+      "El US Open": "Se juega en pista dura, en Nueva York; se disputó sobre hierba hasta 1974.",
+      "El Abierto de Australia": "Se juega en pista dura, en Melbourne; abandonó la hierba en 1988."
+    },
+    "explication": "El torneo de tenis más antiguo del mundo, Wimbledon es el único de los cuatro Grand Slam que aún se disputa sobre hierba. Además impone una vestimenta casi totalmente blanca, una norma que data de 1963, aunque allí se juega de blanco desde las primeras ediciones.\n\nFuente: https://fr.wikipedia.org/wiki/Tournoi_de_Wimbledon",
+    "astuce": null
+  },
+  {
+    "id": "ab90c962-df49-4ba7-9cc8-28f75444d8c9",
+    "statut": "traduite",
+    "enonce": "¿Qué esquiador de fondo noruego ganó ocho títulos olímpicos en esquí de fondo entre 1992 y 1998?",
+    "reponse": "Bjørn Dæhlie",
+    "choix": [
+      "Bjørn Dæhlie",
+      "Ole Einar Bjørndalen",
+      "Marit Bjørgen",
+      "Thomas Alsgaard"
+    ],
+    "notesParChoix": {
+      "Ole Einar Bjørndalen": "Igualó ese total de ocho oros olímpicos, pero en biatlón, no en esquí de fondo.",
+      "Marit Bjørgen": "Fondista con quince medallas olímpicas, ocho también de oro, pero ganadas entre 2010 y 2018.",
+      "Thomas Alsgaard": "Fondista noruego, cinco veces campeón olímpico entre 1994 y 2002."
+    },
+    "explication": "Bjørn Dæhlie ganó sus ocho medallas de oro en Albertville (1992), Lillehammer (1994) y Nagano (1998). Ese total, igualado por Marit Bjørgen en 2018, fue superado por Johannes Høsflot Klæbo, once veces campeón tras los Juegos de Milán-Cortina 2026.\n\nFuente: https://fr.wikipedia.org/wiki/Bjørn_Dæhlie",
+    "astuce": "El keniano Philip Boit, último en Nagano y esperado en meta por Dæhlie, llamó a su hijo Dæhlie."
+  },
+  {
+    "id": "764b8c9c-3d79-45dc-88a5-822ce003f742",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista tuvo, de 2014 a 2026, el récord de goles en fases finales de la Copa del Mundo masculina, con 16 tantos?",
+    "reponse": "Miroslav Klose",
+    "choix": [
+      "Miroslav Klose",
+      "Ronaldo (Brasil)",
+      "Gerd Müller",
+      "Just Fontaine"
+    ],
+    "notesParChoix": {
+      "Ronaldo (Brasil)": "Tuvo el récord de 2006 a 2014 con 15 goles, superado por Klose en la semifinal del Mundial 2014.",
+      "Gerd Müller": "Tuvo el récord de 1974 a 2006 con 14 goles.",
+      "Just Fontaine": "13 goles, todos marcados en 1958: el récord en una sola edición, aún vigente."
+    },
+    "explication": "Miroslav Klose marcó sus 16 goles en fases finales entre 2002 y 2014. Su récord cayó en el Mundial 2026: lo superó Lionel Messi (21 goles) y después Kylian Mbappé, nuevo poseedor con 22 goles.\n\nFuente: https://fr.wikipedia.org/wiki/Miroslav_Klose",
+    "astuce": null
+  },
+  {
+    "id": "beb31e5b-b855-4d77-a060-2805685ce9c9",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista argentino sigue siendo famoso por el gol de la «mano de Dios» en el Mundial de 1986?",
+    "reponse": "Diego Maradona",
+    "choix": [
+      "Diego Maradona",
+      "Lionel Messi",
+      "Mario Kempes",
+      "Gabriel Batistuta"
+    ],
+    "notesParChoix": null,
+    "explication": "En ese mismo partido de cuartos contra Inglaterra, Maradona marcó pocos minutos después un segundo gol, elegido «gol del siglo» en 2002 en una encuesta de la web de la FIFA.\n\nFuente: https://fr.wikipedia.org/wiki/Diego_Maradona",
+    "astuce": "En MARADONA casi cabe MADONA: un nombre perfecto para la mano de Dios."
+  },
+  {
+    "id": "2e282f13-2158-4439-aaf9-65fef1fba961",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista brasileño, el único jugador en ganar tres Copas del Mundo (1958, 1962 y 1970), está considerado uno de los mejores de la historia del fútbol?",
+    "reponse": "Pelé",
+    "choix": [
+      "Pelé",
+      "Ronaldo",
+      "Ronaldinho",
+      "Garrincha"
+    ],
+    "notesParChoix": null,
+    "explication": "Pelé marcó su primer gol en un Mundial con solo 17 años, en 1958. Las tres primeras estrellas de la camiseta brasileña se ganaron con él.\n\nFuente: https://fr.wikipedia.org/wiki/Pel%C3%A9",
+    "astuce": null
+  },
+  {
+    "id": "2b9d301f-f806-4eb9-8df3-b9269d5c6929",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista tiene el récord de Balones de Oro ganados?",
+    "reponse": "Lionel Messi",
+    "choix": [
+      "Lionel Messi",
+      "Cristiano Ronaldo",
+      "Diego Maradona",
+      "Alfredo Di Stéfano"
+    ],
+    "notesParChoix": null,
+    "explication": "Ganó ocho entre 2009 y 2023 (2009, 2010, 2011, 2012, 2015, 2019, 2021 y 2023), el último tras ganar la Copa del Mundo 2022 con Argentina.\n\nFuente: https://fr.wikipedia.org/wiki/Lionel_Messi",
+    "astuce": null
+  },
+  {
+    "id": "0783095e-b96f-4d4e-8122-f8df68dd58fb",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista tiene en 2026 el récord masculino de partidos internacionales con su selección, sumando todos los países, con más de 230?",
+    "reponse": "Cristiano Ronaldo",
+    "choix": [
+      "Cristiano Ronaldo",
+      "Lionel Messi",
+      "Bader Al-Mutawa",
+      "Iker Casillas"
+    ],
+    "notesParChoix": {
+      "Lionel Messi": "Estrella argentina con muchos partidos internacionales, pero menos que Ronaldo.",
+      "Bader Al-Mutawa": "Internacional kuwaití, tuvo el récord de partidos hasta que Ronaldo lo superó en 2023.",
+      "Iker Casillas": "Emblemático portero español, 167 partidos internacionales en su carrera."
+    },
+    "explication": "Cristiano Ronaldo se convirtió en 2023 en el futbolista con más partidos internacionales de la historia; suma 234 con Portugal en octubre de 2026, récord masculino entre todos los países (en categoría femenina, la estadounidense Kristine Lilly suma 354).\n\nFuente: https://fr.wikipedia.org/wiki/Cristiano_Ronaldo",
+    "astuce": null
+  },
+  {
+    "id": "21498ccd-f715-4818-944f-95458817cffe",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista francés, campeón del mundo en 1998, fue después entrenador del Real Madrid, con el que ganó tres Ligas de Campeones consecutivas?",
+    "reponse": "Zinédine Zidane",
+    "choix": [
+      "Zinédine Zidane",
+      "Didier Deschamps",
+      "Laurent Blanc",
+      "Marcel Desailly"
+    ],
+    "notesParChoix": null,
+    "explication": "Como jugador marcó dos goles de cabeza en la final del Mundial 1998 (el capitán de Francia era entonces Didier Deschamps) y después fue elegido mejor jugador del Mundial 2006 pese a su expulsión en la final por un famoso cabezazo.\n\nFuente: https://fr.wikipedia.org/wiki/Zin%C3%A9dine_Zidane",
+    "astuce": null
+  },
+  {
+    "id": "d195e3f1-09ba-4b65-bb70-95d93ee037d7",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista francés, ganador de tres Balones de Oro en los años 1980, presidió después la UEFA?",
+    "reponse": "Michel Platini",
+    "choix": [
+      "Michel Platini",
+      "Zinédine Zidane",
+      "Jean-Pierre Papin",
+      "Raymond Kopa"
+    ],
+    "notesParChoix": null,
+    "explication": "Suspendido a finales de 2015 por la FIFA por un pago recibido de Sepp Blatter, anunció su dimisión de la UEFA en mayo de 2016; la justicia suiza lo absolvió en 2022 y de nuevo en apelación en 2025.\n\nFuente: https://fr.wikipedia.org/wiki/Michel_Platini",
+    "astuce": "Tres veces el ORo y PLATINo en el apellido: PLATINi."
+  },
+  {
+    "id": "ca92794a-cca3-4c41-ac1a-b48166cc1286",
+    "statut": "traduite",
+    "enonce": "¿Qué golfista estadounidense, ganador de 15 grandes torneos, dominó su deporte en los años 2000?",
+    "reponse": "Tiger Woods",
+    "choix": [
+      "Tiger Woods",
+      "Jack Nicklaus",
+      "Phil Mickelson",
+      "Arnold Palmer"
+    ],
+    "notesParChoix": null,
+    "explication": "Doce de sus quince majors llegaron entre 2000 y 2009; el primero es de 1997 y el último de 2019, en el Masters de Augusta.\n\nFuente: https://fr.wikipedia.org/wiki/Tiger_Woods",
+    "astuce": "El tigre del logo de la marca de Tiger Woods tiene 15 rayas, una por cada major ganado."
+  },
+  {
+    "id": "9790a93f-bfa5-4e04-bff4-687a21003146",
+    "statut": "traduite",
+    "enonce": "¿Qué golfista conserva el récord de grandes torneos ganados en una carrera, con 18 títulos?",
+    "reponse": "Jack Nicklaus",
+    "choix": [
+      "Jack Nicklaus",
+      "Tiger Woods",
+      "Arnold Palmer",
+      "Gary Player"
+    ],
+    "notesParChoix": {
+      "Tiger Woods": "Suma 15, tres menos que Nicklaus, el último en el Masters 2019.",
+      "Arnold Palmer": "Gran figura del golf estadounidense, con 7 majors en su carrera.",
+      "Gary Player": "Golfista sudafricano, 9 majors, lejos del récord de Nicklaus."
+    },
+    "explication": "Nicklaus construyó este récord entre 1962 y 1986, con seis victorias solo en el Masters de Augusta.\n\nFuente: https://fr.wikipedia.org/wiki/Jack_Nicklaus",
+    "astuce": "NICKlaus, casi como Santa Claus: llega cargado con 18 regalos, sus majors."
+  },
+  {
+    "id": "ac6e356a-a87f-4f54-a825-45a4d456b977",
+    "statut": "traduite",
+    "enonce": "¿Qué gran vuelta ciclista italiana, disputada cada año en mayo, forma con el Tour de Francia y la Vuelta las tres «grandes vueltas»?",
+    "reponse": "El Giro de Italia",
+    "choix": [
+      "El Giro de Italia",
+      "Milán-San Remo",
+      "Tirreno-Adriático",
+      "El Giro de Lombardía"
+    ],
+    "notesParChoix": {
+      "Milán-San Remo": "Clásica italiana de un día, en marzo: la carrera profesional de un día más larga (298 km).",
+      "Tirreno-Adriático": "Carrera italiana por etapas, pero de una semana aproximadamente, en marzo o abril entre el mar Tirreno y el Adriático.",
+      "El Giro de Lombardía": "Clásica italiana de un día, en octubre: la «Clásica de las hojas muertas»."
+    },
+    "explication": "Su primera edición se remonta a 1909.\n\nFuente: https://fr.wikipedia.org/wiki/Tour_d%27Italie",
+    "astuce": "GIRO significa «vuelta» en italiano: el Giro de Italia es la Vuelta a Italia."
+  },
+  {
+    "id": "3f7cd695-68f9-4f7f-b08f-fcf2a440977a",
+    "statut": "traduite",
+    "enonce": "¿Quién batió dos veces el récord del mundo de escalada de velocidad el mismo día, en Bali en mayo de 2025, hasta dejarlo en 4 s 64?",
+    "reponse": "Sam Watson",
+    "choix": [
+      "Sam Watson",
+      "Zhao Yicheng",
+      "Veddriq Leonardo",
+      "Reza Alipour"
+    ],
+    "notesParChoix": {
+      "Zhao Yicheng": "Chino nacido en 2009: arrebató el récord a Watson en abril de 2026 (4 s 58 en Sanya) y lo bajó a 4 s 54 en mayo en Wujiang, un año después de Bali.",
+      "Veddriq Leonardo": "Indonesio, campeón olímpico en París 2024, dos veces plusmarquista (5 s 20 en 2021, 4 s 90 en 2023), antes de que Watson lo batiera en abril de 2024.",
+      "Reza Alipour": "Iraní, plusmarquista mundial en 2017 con 5 s 48, una marca superada muchas veces desde entonces."
+    },
+    "explication": "El 3 de mayo de 2025, en la Copa del Mundo de Bali, el estadounidense Sam Watson rebaja su propio récord mundial a 4 s 67 en semifinales y luego a 4 s 64 en la final. El chino Zhao Yicheng se lo quitó en abril de 2026 (4 s 58), antes de bajar a 4 s 54 en mayo, en Wujiang.\n\nFuente: https://fr.wikipedia.org/wiki/Escalade_de_vitesse",
+    "astuce": null
+  },
+  {
+    "id": "b91e4899-c1a7-43c8-9ca8-5ca33c64dc4a",
+    "statut": "traduite",
+    "enonce": "¿Qué halterófilo elevó el récord del mundo de arrancada en superpesados (+109 kg) a 225 kg, en diciembre de 2021?",
+    "reponse": "Lasha Talajadze",
+    "choix": [
+      "Lasha Talajadze",
+      "Hossein Rezazadeh",
+      "Behdad Salimikordasiabi",
+      "Yuri Zajarévich"
+    ],
+    "notesParChoix": {
+      "Hossein Rezazadeh": "Antiguo plusmarquista iraní de superpesados, superado después por Talajadze.",
+      "Behdad Salimikordasiabi": "Halterófilo iraní de alto nivel, pero sin este récord concreto.",
+      "Yuri Zajarévich": "Plusmarquista soviético de los años 1980, muy superado desde entonces."
+    },
+    "explication": "El georgiano Lasha Talajadze lo levantó en el Campeonato del Mundo de Taskent. La categoría de +109 kg desapareció en 2025, con la reforma de las categorías de peso: este récord ya pertenece a la historia.\n\nFuente: https://en.wikipedia.org/wiki/List_of_world_records_in_Olympic_weightlifting",
+    "astuce": "El sufijo -DZE, «hijo de», delata un apellido georgiano, como ShevardnaDZE: TalajaDZE."
+  },
+  {
+    "id": "6f2b3a3c-a6af-4622-8dd2-11ffaa017741",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador de béisbol tiene el récord de jonrones (home runs) en una carrera en las Grandes Ligas, con 762?",
+    "reponse": "Barry Bonds",
+    "choix": [
+      "Barry Bonds",
+      "Hank Aaron",
+      "Babe Ruth",
+      "Alex Rodriguez"
+    ],
+    "notesParChoix": {
+      "Hank Aaron": "Antiguo plusmarquista (755 jonrones), superado por Bonds en 2007.",
+      "Babe Ruth": "Leyenda histórica del béisbol, plusmarquista hasta 1974 con 714 jonrones.",
+      "Alex Rodriguez": "Entre los mejores jonroneros de la historia, pero lejos del total de Bonds."
+    },
+    "explication": "Bonds superó el récord de Hank Aaron (755) en 2007, una marca polémica por las sospechas de dopaje.\n\nFuente: https://fr.wikipedia.org/wiki/Barry_Bonds",
+    "astuce": "El rey del jonrón casi se apellida como el agente 007: Barry BONDs, plusmarquista desde 2007."
+  },
+  {
+    "id": "787b2700-68ca-4518-8f2b-41ce5e032400",
+    "statut": "traduite",
+    "enonce": "¿Qué baloncestista estadounidense tiene desde 2023 el récord de puntos anotados en una carrera en la NBA?",
+    "reponse": "LeBron James",
+    "choix": [
+      "LeBron James",
+      "Kareem Abdul-Jabbar",
+      "Kobe Bryant",
+      "Karl Malone"
+    ],
+    "notesParChoix": {
+      "Kareem Abdul-Jabbar": "Tuvo el récord de 1984 a 2023, con 38 387 puntos.",
+      "Kobe Bryant": "Cuarto anotador de la historia (33 643 puntos), superado por LeBron James en 2020.",
+      "Karl Malone": "Tercer anotador de la historia (36 928 puntos), superado por LeBron James en 2022."
+    },
+    "explication": "Superó el récord que Kareem Abdul-Jabbar tenía desde 1984.\n\nFuente: https://fr.wikipedia.org/wiki/LeBron_James",
+    "astuce": "Apodado «King James», LeBron es el REY de los puntos de la NBA."
+  },
+  {
+    "id": "ea0726ad-3acd-45aa-bd49-155a65150b74",
+    "statut": "traduite",
+    "enonce": "¿Qué baloncestista estadounidense, apodado «His Airness», ganó seis títulos de la NBA con los Chicago Bulls en los años 1990?",
+    "reponse": "Michael Jordan",
+    "choix": [
+      "Michael Jordan",
+      "Kobe Bryant",
+      "LeBron James",
+      "Magic Johnson"
+    ],
+    "notesParChoix": null,
+    "explication": "Considerado por una amplia mayoría como el mejor jugador de la historia del baloncesto, Jordan ganó sus seis títulos de la NBA en seis finales, sin perder nunca en esa instancia decisiva.\n\nFuente: https://fr.wikipedia.org/wiki/Michael_Jordan",
+    "astuce": "His AIRness es AIR Jordan, el nombre de sus famosas zapatillas."
+  },
+  {
+    "id": "0d0610c9-4b90-4efd-854d-69c7d4085425",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador de críquet antillano tiene el récord de la mayor puntuación individual en un partido de Test, con 400 carreras sin ser eliminado, en 2004?",
+    "reponse": "Brian Lara",
+    "choix": [
+      "Brian Lara",
+      "Sachin Tendulkar",
+      "Don Bradman",
+      "Matthew Hayden"
+    ],
+    "notesParChoix": {
+      "Sachin Tendulkar": "Máximo anotador de carreras de la historia en Test a lo largo de una carrera, pero sin este récord.",
+      "Don Bradman": "Considerado el mejor bateador de la historia; tuvo este récord con 334 carreras en 1930, superado ya en 1933.",
+      "Matthew Hayden": "Había tenido el récord con 380 carreras en 2003, antes de que Lara lo superara."
+    },
+    "explication": "Lara logró esta marca contra Inglaterra, en Antigua, diez años después de haber batido allí por primera vez el récord con 375 carreras.\n\nFuente: https://fr.wikipedia.org/wiki/Brian_Lara",
+    "astuce": "A Lara le encantan los récords: 400 en Test y 501 en primera clase, con Warwickshire en 1994."
+  },
+  {
+    "id": "547679d4-a1e6-47a1-b221-bb7cf0877b40",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador de críquet tiene el récord de wickets en partidos de Test, con 800 en su carrera?",
+    "reponse": "Muttiah Muralitharan",
+    "choix": [
+      "Muttiah Muralitharan",
+      "Shane Warne",
+      "Anil Kumble",
+      "James Anderson"
+    ],
+    "notesParChoix": {
+      "Shane Warne": "Segundo de la clasificación histórica con 708 wickets en Test.",
+      "Anil Kumble": "Lanzador indio de leg spin, tercero de la historia en wickets al retirarse en 2008, con 619, lejos de los 800 de Muralitharan.",
+      "James Anderson": "Lanzador rápido inglés, retirado en 2024 con 704 wickets en Test: récord para un lanzador rápido, tras Muralitharan (800) y Warne (708)."
+    },
+    "explication": "El esrilanqués Muttiah Muralitharan cerró su carrera en Test con 800 wickets, el primero de la historia en llegar a esa cifra: el 800.º cayó con la última pelota que lanzó en Test, en 2010.\n\nFuente: https://fr.wikipedia.org/wiki/Muttiah_Muralitharan ; https://www.espncricinfo.com/page2/content/story/468403.html",
+    "astuce": "Warne se queda en 708, Anderson en 704: solo Muralitharan, el de Sri Lanka, llega a 800."
+  },
+  {
+    "id": "30ab4a41-abe1-47a3-b180-64871820a46f",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador de críquet es el único de la historia que ha firmado 100 centurias (al menos 100 carreras en una sola entrada) en partidos internacionales?",
+    "reponse": "Sachin Tendulkar",
+    "choix": [
+      "Sachin Tendulkar",
+      "Ricky Ponting",
+      "Virat Kohli",
+      "Brian Lara"
+    ],
+    "notesParChoix": {
+      "Ricky Ponting": "Tercero de la clasificación con 71 centurias internacionales, superado por Virat Kohli en diciembre de 2022.",
+      "Virat Kohli": "Segundo de la historia tras Tendulkar: ha superado las 80 centurias internacionales, sin llegar a las cien.",
+      "Brian Lara": "Plusmarquista de puntuación individual en Test, pero no de este récord de centurias."
+    },
+    "explication": "El indio Sachin Tendulkar fue el 16 de marzo de 2012, contra Bangladés, el primero y único en alcanzar 100 centurias en críquet internacional: 51 en Test y 49 en One Day Internationals.\n\nFuente: https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+    "astuce": "Debutó en Test a los dieciséis y se fue tras su 200.º: veinticuatro años de carrera, Tendulkar."
+  },
+  {
+    "id": "dad3cfce-db09-41f0-a927-79ca8a1154f5",
+    "statut": "traduite",
+    "enonce": "¿Qué jugador de dardos inglés tiene el récord de títulos de campeón del mundo, con 16 en su carrera?",
+    "reponse": "Phil Taylor",
+    "choix": [
+      "Phil Taylor",
+      "Michael van Gerwen",
+      "Eric Bristow",
+      "Luke Littler"
+    ],
+    "notesParChoix": {
+      "Michael van Gerwen": "Neerlandés, y solo tres veces campeón del mundo (2014, 2017, 2019).",
+      "Eric Bristow": "Leyenda de los dardos de los años 1980, cinco títulos mundiales en su carrera.",
+      "Luke Littler": "Joven prodigio inglés, campeón del mundo pero aún lejos del total de Taylor."
+    },
+    "explication": "Dos de sus títulos son de la BDO (1990, 1992); los otros catorce, de la PDC, federación nacida de la escisión de 1993, ocho de ellos seguidos, de 1995 a 2002.\n\nFuente: https://en.wikipedia.org/wiki/Phil_Taylor_(darts_player)",
+    "astuce": "Eric Bristow financió sus inicios; el alumno, Phil Taylor, «The Power», acabó con 16 títulos."
+  },
+  {
+    "id": "e25a7f07-8a17-478b-85be-fdd185bf1585",
+    "statut": "traduite",
+    "enonce": "¿Qué futbolista portugués ganó cinco Balones de Oro entre 2008 y 2017?",
+    "reponse": "Cristiano Ronaldo",
+    "choix": [
+      "Cristiano Ronaldo",
+      "Luís Figo",
+      "Eusébio",
+      "Pepe"
+    ],
+    "notesParChoix": {
+      "Luís Figo": "Un solo Balón de Oro, no cinco.",
+      "Eusébio": "Un solo Balón de Oro, no cinco.",
+      "Pepe": "Defensa, nunca ganó el Balón de Oro."
+    },
+    "explication": "Ganó el primero en 2008 con el Manchester United y después cuatro con la camiseta del Real Madrid: en 2013, 2014, 2016 y 2017.\n\nFuente: https://fr.wikipedia.org/wiki/Cristiano_Ronaldo",
+    "astuce": null
+  }
+]

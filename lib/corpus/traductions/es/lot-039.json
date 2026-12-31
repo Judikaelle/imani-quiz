@@ -1,0 +1,797 @@
+[
+  {
+    "id": "f0fce52e-aa4c-494b-ba51-ad08da064aa9",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla naval de 1571 la Liga Santa cristiana venció a la flota del Imperio otomano en el Mediterráneo?",
+    "reponse": "La batalla de Lepanto",
+    "choix": [
+      "La batalla de Lepanto",
+      "La batalla de Trafalgar",
+      "La batalla de Salamina",
+      "El asedio de Viena"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta victoria, una de las últimas grandes batallas navales a remo de la historia, frenó simbólicamente la expansión naval otomana en el Mediterráneo occidental.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Lépante_(1571)",
+    "astuce": "Cervantes perdió allí el uso de la mano izquierda: lo llamaron el manco de Lepanto."
+  },
+  {
+    "id": "6a67335d-0d9a-4e51-b57a-04242877f62b",
+    "statut": "traduite",
+    "enonce": "¿En qué batalla naval de 31 a. C. venció Octavio a la flota de Marco Antonio y de la reina de Egipto, abriendo la vía al Imperio romano?",
+    "reponse": "La batalla de Accio",
+    "choix": [
+      "La batalla de Accio",
+      "La batalla de Farsalia",
+      "La batalla de Filipos",
+      "La batalla de Nauloco"
+    ],
+    "notesParChoix": {
+      "La batalla de Farsalia": "Enfrenta a César con Pompeyo en 48 a. C., casi 20 años antes de Accio.",
+      "La batalla de Filipos": "En 42 a. C., en ella Octavio y Marco Antonio vencen a los asesinos de César.",
+      "La batalla de Nauloco": "Otra victoria naval de la flota de Octavio al mando de Agripa, pero en 36 a. C. y contra Sexto Pompeyo."
+    },
+    "explication": "El 2 de septiembre de 31 a. C., la flota de Octavio, mandada por Agripa, triunfó frente a Accio; Marco Antonio y Cleopatra se suicidaron al año siguiente en Alejandría.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_d'Actium",
+    "astuce": "ACCio, como la última ACCión de la República romana: tras ella llega el Imperio."
+  },
+  {
+    "id": "deab7705-70f4-4899-bd4e-c5dbe00222e1",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla, librada el 2 de diciembre de 1805 en Moravia, ha pasado a la historia como la «batalla de los Tres Emperadores»?",
+    "reponse": "La batalla de Austerlitz",
+    "choix": [
+      "La batalla de Austerlitz",
+      "La batalla de Trafalgar",
+      "La batalla de Leipzig",
+      "La batalla de Wagram"
+    ],
+    "notesParChoix": {
+      "La batalla de Trafalgar": "Una batalla naval, librada en octubre de 1805 frente a España.",
+      "La batalla de Leipzig": "Librada en octubre de 1813, en Sajonia.",
+      "La batalla de Wagram": "Librada en julio de 1809, cerca de Viena."
+    },
+    "explication": "El emperador de Austria y el zar de Rusia vieron allí a sus ejércitos desbaratados por una Grande Armée menos numerosa; la Tercera Coalición se disolvió y Austria firmó la paz de Presburgo.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_d%27Austerlitz",
+    "astuce": "1805: Trafalgar perdido en el mar en octubre, Austerlitz ganado en tierra en diciembre."
+  },
+  {
+    "id": "d48cd636-814f-4a52-a183-0d4e1fa34dc0",
+    "statut": "traduite",
+    "enonce": "¿Qué batalla, ganada por los franceses, se considera la última de la guerra de los Cien Años?",
+    "reponse": "La batalla de Castillon",
+    "choix": [
+      "La batalla de Castillon",
+      "La batalla de Formigny",
+      "La batalla de Crécy",
+      "La batalla de Azincourt"
+    ],
+    "notesParChoix": {
+      "La batalla de Formigny": "También victoria francesa, pero en Normandía, tres años antes.",
+      "La batalla de Crécy": "Derrota francesa, al comienzo de la guerra.",
+      "La batalla de Azincourt": "Derrota francesa, mucho antes en la guerra."
+    },
+    "explication": "Los cañones de Jean Bureau diezmaron allí al ejército anglo-gascón de John Talbot, muerto en combate: es la primera batalla en la que la artillería de campaña tiene el papel principal.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Castillon",
+    "astuce": "La ciudad se llama hoy Castillon-la-BATAILLE («la batalla»), en recuerdo de esta victoria."
+  },
+  {
+    "id": "bfa5354e-9af6-45f5-b400-b2edc6825000",
+    "statut": "traduite",
+    "enonce": "¿Qué ciudad griega, liderada por el general Epaminondas, quebró la hegemonía militar de Esparta en la batalla de Leuctra, en 371 a. C.?",
+    "reponse": "Tebas",
+    "choix": [
+      "Tebas",
+      "Atenas",
+      "Corinto",
+      "Argos"
+    ],
+    "notesParChoix": {
+      "Atenas": "Rival histórica de Esparta en la guerra del Peloponeso, pero ausente de la batalla de Leuctra.",
+      "Corinto": "Ciudad unas veces aliada y otras enemiga de Esparta: la combate en la guerra de Corinto (395-386 a. C.), pero son los tebanos quienes la vencen en Leuctra.",
+      "Argos": "Ciudad del Peloponeso, enemiga tradicional de Esparta pero no protagonista de esta batalla."
+    },
+    "explication": "El 6 de julio de 371 a. C., en Leuctra, el ejército tebano de Epaminondas empleó el orden oblicuo, una revolución táctica, para aplastar al ejército espartano y poner fin a décadas de supremacía militar de Esparta en Grecia.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Leuctres",
+    "astuce": "En Leuctra, el Batallón Sagrado de Tebas, 150 parejas de amantes, rompe las filas espartanas."
+  },
+  {
+    "id": "cf1af805-9431-4d60-b93f-0a2551638e4c",
+    "statut": "traduite",
+    "enonce": "¿Qué civilización construyó las pirámides de Guiza?",
+    "reponse": "Los egipcios",
+    "choix": [
+      "Los egipcios",
+      "Los mayas",
+      "Los babilonios",
+      "Los fenicios"
+    ],
+    "notesParChoix": null,
+    "explication": "La pirámide de Keops, la más grande de las tres, es la única de las Siete Maravillas del mundo antiguo que sigue en pie.\n\nFuente: https://fr.wikipedia.org/wiki/Pyramides_de_Gizeh",
+    "astuce": null
+  },
+  {
+    "id": "c454896b-d46d-43f4-8685-253db17e55c6",
+    "statut": "traduite",
+    "enonce": "¿Qué civilización antigua de Mesopotamia inventó uno de los primerísimos sistemas de escritura conocidos, la escritura cuneiforme?",
+    "reponse": "Los sumerios",
+    "choix": [
+      "Los sumerios",
+      "Los babilonios",
+      "Los asirios",
+      "Los persas"
+    ],
+    "notesParChoix": null,
+    "explication": "Desarrollada hacia 3400 a. C., esta escritura en forma de cuñas grabadas en tablillas de arcilla servía al principio para fines contables y administrativos, antes de extenderse a la literatura con textos como la Epopeya de Gilgamesh.\n\nFuente: https://fr.wikipedia.org/wiki/Sum%C3%A9riens",
+    "astuce": "SUMerios suena a SUMa: su escritura servía al principio para llevar las cuentas."
+  },
+  {
+    "id": "c277caae-86f5-4018-bf65-1489d7f8005b",
+    "statut": "traduite",
+    "enonce": "¿Qué civilización antigua se asocia al Código de Hammurabi, uno de los códigos de leyes más antiguos conocidos (hacia 1750 a. C.)?",
+    "reponse": "Los babilonios",
+    "choix": [
+      "Los babilonios",
+      "Los sumerios",
+      "Los asirios",
+      "Los hititas"
+    ],
+    "notesParChoix": null,
+    "explication": "Grabado en una estela de basalto que hoy se conserva en el Louvre, este código establece el principio de la ley del talión («ojo por ojo, diente por diente»).\n\nFuente: https://fr.wikipedia.org/wiki/Code_de_Hammurabi",
+    "astuce": "Ur-Nammu, rey sumerio, tiene el código más antiguo; Hammurabi, rey de Babilonia, el más famoso."
+  },
+  {
+    "id": "c705e9d3-c402-4795-a222-b7027f39c3d5",
+    "statut": "traduite",
+    "enonce": "¿Qué civilización precolombina construyó Machu Picchu, en Perú?",
+    "reponse": "Los incas",
+    "choix": [
+      "Los incas",
+      "Los aztecas",
+      "Los mayas",
+      "Los olmecas"
+    ],
+    "notesParChoix": null,
+    "explication": "Construida en el siglo XV a 2438 metros de altitud, la ciudad fue abandonándose poco a poco tras la caída del Imperio inca. La población local la conocía, y unos visitantes del Cuzco habían dejado allí sus nombres en 1902: el estadounidense Hiram Bingham, que la exploró en 1911, sobre todo la dio a conocer al mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Machu_Picchu",
+    "astuce": "Machu Picchu, «montaña vieja» en quechua: la lengua de los incas, no la de los aztecas."
+  },
+  {
+    "id": "3774ef05-9784-4406-b519-e22cc94a976f",
+    "statut": "traduite",
+    "enonce": "¿Qué coalición infligió una derrota decisiva al emperador Federico Barbarroja en la batalla de Legnano, en 1176?",
+    "reponse": "La Liga Lombarda",
+    "choix": [
+      "La Liga Lombarda",
+      "La Liga Hanseática",
+      "La Liga Santa",
+      "La Confederación Helvética"
+    ],
+    "notesParChoix": {
+      "La Liga Hanseática": "Red de ciudades mercantiles del norte de Europa, sin relación con Legnano.",
+      "La Liga Santa": "Nombre de varias coaliciones católicas, desde finales del siglo XV al XVIII, como la que venció a los otomanos en Lepanto en 1571.",
+      "La Confederación Helvética": "Alianza de los cantones suizos, nacida a finales del siglo XIII."
+    },
+    "explication": "El 29 de mayo de 1176, en Legnano, la infantería de las comunas lombardas coaligadas venció al ejército imperial de Federico Barbarroja; el emperador acabaría reconociéndoles el derecho a gobernarse, en la paz de Constanza, en 1183.\n\nFuente: https://fr.wikipedia.org/wiki/Bataille_de_Legnano",
+    "astuce": "Legnano está en LOMBARDÍA: la liga que allí vence al emperador es la LOMBARDA."
+  },
+  {
+    "id": "d9fe93ee-0677-4201-9451-d8286bdeaca4",
+    "statut": "traduite",
+    "enonce": "¿Qué conferencia de febrero de 1945, que reunió a Roosevelt, Churchill y Stalin, debía decidir la suerte de la Europa de posguerra?",
+    "reponse": "La conferencia de Yalta",
+    "choix": [
+      "La conferencia de Yalta",
+      "La conferencia de Potsdam",
+      "La conferencia de Teherán",
+      "La conferencia de Múnich"
+    ],
+    "notesParChoix": null,
+    "explication": "Reunidos en el palacio de Livadia, en Crimea, los «Tres Grandes» decidieron allí la ocupación de la Alemania vencida, con una zona para Francia, y prometieron elecciones libres a la Europa liberada. El «reparto del mundo» atribuido a Yalta es una leyenda: las esferas de influencia se habían esbozado en Moscú ya en octubre de 1944.\n\nFuente: https://fr.wikipedia.org/wiki/Conf%C3%A9rence_de_Yalta",
+    "astuce": "Roosevelt muere en abril de 1945: vio Yalta en febrero, nunca Potsdam en julio."
+  },
+  {
+    "id": "89efb94e-f71a-485b-aad7-b74f10ef3dc1",
+    "statut": "traduite",
+    "enonce": "¿Qué dinastía reinó en Francia de 1589 a 1792 y luego de 1814 a 1830, y tuvo a Enrique IV como primer rey?",
+    "reponse": "Los Borbones",
+    "choix": [
+      "Los Borbones",
+      "Los Valois",
+      "Los Capetos directos",
+      "Los Orleans"
+    ],
+    "notesParChoix": {
+      "Los Valois": "Dinastía que precede a los Borbones, de 1328 a 1589; Enrique III es su último rey.",
+      "Los Capetos directos": "Linaje que reina de 987 a 1328; los Borbones descienden de él por Roberto de Clermont, hijo de san Luis.",
+      "Los Orleans": "Rama menor de los Borbones, en el trono de 1830 a 1848 con Luis Felipe I."
+    },
+    "explication": "Esta dinastía reinó en Francia la mayor parte del Antiguo Régimen y dio figuras como Luis XIV, antes de ser derrocada por la Revolución y restaurada brevemente tras la caída de Napoleón.\n\nFuente: https://fr.wikipedia.org/wiki/Maison_de_Bourbon",
+    "astuce": "El whisky BOURBON debe su nombre, por un rodeo americano, a la dinastía de Enrique IV."
+  },
+  {
+    "id": "e15045a4-4d18-443e-bf53-02f37b0ec853",
+    "statut": "traduite",
+    "enonce": "¿Qué dinastía china mandó construir la Ciudad Prohibida de Pekín, terminada en 1420?",
+    "reponse": "La dinastía Ming",
+    "choix": [
+      "La dinastía Ming",
+      "La dinastía Han",
+      "La dinastía Tang",
+      "La dinastía Qing"
+    ],
+    "notesParChoix": {
+      "La dinastía Han": "Extinguida en 220, casi doce siglos antes de las obras del palacio.",
+      "La dinastía Tang": "Extinguida en 907, cinco siglos antes de las obras del palacio.",
+      "La dinastía Qing": "Se instala en él en 1644, más de dos siglos después de terminado: lo ocupó, no lo construyó."
+    },
+    "explication": "El emperador Yongle, tercer soberano Ming, la hizo construir de 1406 a 1420; catorce emperadores Ming reinaron después desde allí hasta 1644, antes de que los Qing se instalaran a su vez.\n\nFuente: https://fr.wikipedia.org/wiki/Cit%C3%A9_interdite",
+    "astuce": "Los Ming dejan Nankín, la capital del sur, por Pekín, la del norte, y levantan allí su palacio."
+  },
+  {
+    "id": "39acafb0-bbad-4a82-b5fb-dfd66e153611",
+    "statut": "traduite",
+    "enonce": "¿Qué dinastía china construyó la mayor parte de la Gran Muralla China visible hoy?",
+    "reponse": "La dinastía Ming",
+    "choix": [
+      "La dinastía Ming",
+      "La dinastía Qin",
+      "La dinastía Han",
+      "La dinastía Tang"
+    ],
+    "notesParChoix": {
+      "La dinastía Qin": "Su fundador, Qin Shi Huang, une en el siglo III a. C. muros más antiguos; de aquella muralla casi no queda nada.",
+      "La dinastía Han": "Bajo el emperador Wudi (siglo II a. C.), prolonga la muralla casi mil kilómetros, hasta el desierto de Gobi.",
+      "La dinastía Tang": "Dinastía de 618 a 907, que no emprendió grandes obras en la muralla."
+    },
+    "explication": "Aunque las primeras murallas se remontan al siglo VII a. C. y Qin Shi Huang las unió en el siglo III a. C., la estructura de ladrillo y piedra visible hoy data en su mayoría de la dinastía Ming (1368-1644), que la reforzó considerablemente.\n\nFuente: https://fr.wikipedia.org/wiki/Grande_Muraille_de_Chine",
+    "astuce": "Jarrón Ming y Muralla de ladrillo: la dinastía Ming sabía cocer la arcilla."
+  },
+  {
+    "id": "92192353-8b0e-4d86-a7b0-22627af12249",
+    "statut": "traduite",
+    "enonce": "¿Qué expedición militar de 1812 acabó en desastre para la Grande Armée de Napoleón y marcó el comienzo de su declive?",
+    "reponse": "La campaña de Rusia",
+    "choix": [
+      "La campaña de Rusia",
+      "La campaña de Egipto",
+      "La campaña de España",
+      "La campaña de Italia"
+    ],
+    "notesParChoix": {
+      "La campaña de Egipto": "Dirigida por Bonaparte y luego por sus sucesores de 1798 a 1801, bajo la República, mucho antes de 1812.",
+      "La campaña de España": "La guerra de España dura de 1808 a 1814: un largo conflicto de ocupación, no la expedición de 1812.",
+      "La campaña de Italia": "La primera campaña de Italia, en 1796-1797, dio gloria al joven general Bonaparte, mucho antes del Imperio."
+    },
+    "explication": "De unos 600 000 hombres movilizados, solo una fracción regresó: la Grande Armée fue diezmada por los combates, las enfermedades y el hambre ya durante el avance, y después por el frío de la retirada de Moscú.\n\nFuente: https://fr.wikipedia.org/wiki/Campagne_de_Russie_(1812)",
+    "astuce": "1812, como la Obertura 1812 del ruso Chaikovski, que conmemora la retirada de Napoleón de RUSIA."
+  },
+  {
+    "id": "6245eb23-cd95-4642-ac27-e0f1d9b47e68",
+    "statut": "traduite",
+    "enonce": "¿Qué expedición científica y militar, dirigida por Napoleón Bonaparte en 1798, permitió redescubrir la piedra de Rosetta?",
+    "reponse": "La campaña de Egipto",
+    "choix": [
+      "La campaña de Egipto",
+      "La campaña de Italia",
+      "La campaña de Rusia",
+      "La campaña de España"
+    ],
+    "notesParChoix": {
+      "La campaña de Italia": "La de 1796-1797, que hace célebre a Bonaparte dos años antes de Egipto: la piedra de Rosetta no tiene nada de italiana.",
+      "La campaña de Rusia": "La de 1812, bajo el Imperio, que acaba con la retirada de la Grande Armée: catorce años después de la expedición a Egipto.",
+      "La campaña de España": "Napoleón la dirige en persona a finales de 1808, en la guerra de independencia española: diez años después de Egipto."
+    },
+    "explication": "Hallada en julio de 1799 en los muros de un fuerte de Rosetta (Rashid), en el delta del Nilo, donde se había reutilizado, esta piedra lleva un mismo texto en jeroglíficos, en demótico y en griego antiguo. Permitió a Jean-François Champollion descifrar los jeroglíficos egipcios en 1822, abriendo la vía a la egiptología moderna.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_de_Rosette",
+    "astuce": null
+  },
+  {
+    "id": "f7bee4cf-5002-4f32-aa95-1a60613a5f72",
+    "statut": "traduite",
+    "enonce": "¿Qué familia de banqueros italianos dominó la vida política, económica y cultural de Florencia en el Renacimiento?",
+    "reponse": "Los Médici",
+    "choix": [
+      "Los Médici",
+      "Los Borgia",
+      "Los Sforza",
+      "Los Visconti"
+    ],
+    "notesParChoix": null,
+    "explication": "Mecenas de Miguel Ángel, Botticelli o Leonardo da Vinci, también dieron tres papas a la Iglesia, entre ellos León X y Clemente VII.\n\nFuente: https://fr.wikipedia.org/wiki/Maison_de_M%C3%A9dicis",
+    "astuce": "MÉDICi suena a «médicos», y su escudo florentino lleva bolas rojas."
+  },
+  {
+    "id": "6779c1c1-4a32-4874-b412-0136339c5c67",
+    "statut": "traduite",
+    "enonce": "¿Qué familia italiana dio a Francia dos reinas, Catalina y María, que gobernaron ambas el reino como regentes?",
+    "reponse": "Los Médici",
+    "choix": [
+      "Los Médici",
+      "Los Borgia",
+      "Los Sforza",
+      "Los Este"
+    ],
+    "notesParChoix": {
+      "Los Borgia": "Familia de origen valenciano que dio dos papas al Renacimiento, pero ninguna reina de Francia.",
+      "Los Sforza": "Duques de Milán de 1450 a 1535: dieron una reina de Polonia, no una reina de Francia.",
+      "Los Este": "Señores de Ferrara de 1208 a 1598, sin reina de Francia."
+    },
+    "explication": "También dio tres papas a la Iglesia. Su nombre, Medici, vendría de un antepasado médico, según Cosme el Viejo.\n\nFuente: https://fr.wikipedia.org/wiki/Maison_de_M%C3%A9dicis",
+    "astuce": null
+  },
+  {
+    "id": "f2d8c665-45e8-4193-b7d7-a7413022c0b0",
+    "statut": "traduite",
+    "enonce": "¿Qué guerra enfrentó a Atenas y Esparta, con sus respectivos aliados, de 431 a 404 a. C.?",
+    "reponse": "La guerra del Peloponeso",
+    "choix": [
+      "La guerra del Peloponeso",
+      "Las guerras médicas",
+      "La guerra de Corinto",
+      "La guerra lamíaca"
+    ],
+    "notesParChoix": null,
+    "explication": "Este conflicto de unos veintisiete años acabó con la derrota de Atenas y el fin de su edad de oro, marcando de forma duradera el equilibrio entre las ciudades griegas.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_du_Péloponnèse",
+    "astuce": "Esparta está en el PELOPONESO: los griegos hablaban de «guerra de los peloponesios»."
+  },
+  {
+    "id": "36e9874f-2f2d-4f70-ba42-bed2ca5ad2a4",
+    "statut": "traduite",
+    "enonce": "¿Qué guerra enfrentó a Francia e Inglaterra, con interrupciones, de 1337 a 1453?",
+    "reponse": "La guerra de los Cien Años",
+    "choix": [
+      "La guerra de los Cien Años",
+      "Las guerras de Religión",
+      "La guerra de Sucesión española",
+      "La guerra de los Treinta Años"
+    ],
+    "notesParChoix": {
+      "Las guerras de Religión": "Ocho guerras civiles entre católicos y protestantes franceses, de 1562 a 1598, más de un siglo después del fin de la guerra de los Cien Años.",
+      "La guerra de Sucesión española": "Guerra europea por el trono de España, de 1701 a 1714: la última gran guerra de Luis XIV.",
+      "La guerra de los Treinta Años": "Conflicto europeo de 1618 a 1648, surgido de la revuelta de Bohemia: esta sí duró treinta años."
+    },
+    "explication": "Este conflicto, marcado por la intervención de Juana de Arco, que contribuyó al resurgir militar francés, acabó con la victoria de Francia y la expulsión casi total de los ingleses del territorio francés.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_de_Cent_Ans",
+    "astuce": "La guerra de los Cien Años duró 116 años, más que su nombre; la de los Treinta sí cumplió."
+  },
+  {
+    "id": "88e380ad-bee6-44fb-9200-ef034218e736",
+    "statut": "traduite",
+    "enonce": "¿Qué guerra civil estadounidense (1861-1865) enfrentó a los estados del Norte con los del Sur, sobre todo por la cuestión de la esclavitud?",
+    "reponse": "La guerra de Secesión",
+    "choix": [
+      "La guerra de Secesión",
+      "La guerra de independencia estadounidense",
+      "La guerra hispano-estadounidense",
+      "La guerra de 1812"
+    ],
+    "notesParChoix": {
+      "La guerra de independencia estadounidense": "Guerra de 1775 a 1783 entre las Trece Colonias y Gran Bretaña.",
+      "La guerra hispano-estadounidense": "Conflicto de 1898 entre Estados Unidos y España.",
+      "La guerra de 1812": "Guerra de 1812 a 1815 entre Estados Unidos y el Reino Unido."
+    },
+    "explication": "Este conflicto, el más mortífero de la historia de Estados Unidos, terminó con la victoria del Norte y la abolición de la esclavitud en todo el territorio.\n\nFuente: https://fr.wikipedia.org/wiki/Guerre_de_S%C3%A9cession",
+    "astuce": "SECESIÓN, del latín secessio, «retirada»: la guerra de la retirada del Sur de la Unión."
+  },
+  {
+    "id": "7a25b818-5021-4983-b3dc-301d6c8cde3c",
+    "statut": "traduite",
+    "enonce": "¿Qué activista estadounidense creó en 1999 la bandera del orgullo trans, de franjas celestes, rosas y blanca?",
+    "reponse": "Monica Helms",
+    "choix": [
+      "Monica Helms",
+      "Christine Jorgensen",
+      "Sylvia Rivera",
+      "Janet Mock"
+    ],
+    "notesParChoix": {
+      "Christine Jorgensen": "Christine Jorgensen, famosa en 1952 por su operación en Dinamarca, murió en 1989, diez años antes de esta bandera.",
+      "Sylvia Rivera": "Sylvia Rivera es conocida por haber fundado en 1970, con Marsha P. Johnson, el grupo de apoyo STAR en Nueva York.",
+      "Janet Mock": "Janet Mock, nacida en 1983, es conocida por sus memorias Redefining Realness (2014) y por la serie Pose."
+    },
+    "explication": "Las franjas van celeste, rosa, blanco, rosa, celeste: la bandera se ve igual del revés, para decir que no hay una forma equivocada de hacer el propio camino. El blanco, en el centro, representa sobre todo a las personas de género neutro. Monica Helms donó el original al Museo Nacional de Historia Estadounidense, de la Smithsonian, el 19 de agosto de 2014.\n\nFuente: https://fr.wikipedia.org/wiki/Monica_Helms ; https://roughdraftatlanta.com/2014/08/19/atlanta-transgender-activist-donates-flag-smithsonian/",
+    "astuce": "HELMS: «helm» es el timón de un barco en inglés; sirvió en dos submarinos."
+  },
+  {
+    "id": "619274d7-85dd-4191-a59e-a3e21dfbfa43",
+    "statut": "traduite",
+    "enonce": "¿Qué activista neoyorquina, que participó en los disturbios de Stonewall, fundó en 1970 con Sylvia Rivera la asociación STAR, que ayudaba a jóvenes trans sin hogar?",
+    "reponse": "Marsha P. Johnson",
+    "choix": [
+      "Marsha P. Johnson",
+      "Stormé DeLarverie",
+      "Miss Major Griffin-Gracy",
+      "Christine Jorgensen"
+    ],
+    "notesParChoix": {
+      "Stormé DeLarverie": "El altercado de Stormé DeLarverie con la policía es, para muchos testigos, la chispa de Stonewall, pero STAR no surge de ahí.",
+      "Miss Major Griffin-Gracy": "Miss Major Griffin-Gracy, otra veterana de Stonewall, dirigió después en California una asociación de justicia para personas trans, el TGIJP.",
+      "Christine Jorgensen": "Christine Jorgensen fue portada de la prensa estadounidense en 1952 con su transición, operada en Dinamarca, mucho antes de Stonewall."
+    },
+    "explication": "STAR abrió, de noviembre de 1970 a julio de 1971, una «STAR House» en un edificio ruinoso del East Village para alojar a esta juventud. Desde el 24 de agosto de 2020, día en que habría cumplido 75 años, un parque estatal de Brooklyn lleva el nombre de Marsha P. Johnson: el primero del estado de Nueva York en honrar a una persona LGBT.\n\nFuente: https://fr.wikipedia.org/wiki/Marsha_P._Johnson ; https://www.nyclgbtsites.org/site/marsha-p-johnson-state-park/",
+    "astuce": "¿La «P.» de Marsha P. JOHNSON? «Pay it no mind»: no le hagas caso."
+  },
+  {
+    "id": "cdd7207a-5c8b-4f9e-a74c-c6e55e2e2a84",
+    "statut": "traduite",
+    "enonce": "¿Qué organización internacional se fundó en 1945, tras la Segunda Guerra Mundial, para mantener la paz mundial?",
+    "reponse": "La ONU",
+    "choix": [
+      "La ONU",
+      "La Sociedad de Naciones",
+      "La OTAN",
+      "La Unión Europea"
+    ],
+    "notesParChoix": null,
+    "explication": "Sucede a la Sociedad de Naciones, creada tras la Primera Guerra Mundial pero incapaz de impedir la Segunda; la ONU cuenta hoy con 193 Estados miembros y tiene su sede en Nueva York.\n\nFuente: https://fr.wikipedia.org/wiki/Organisation_des_Nations_unies",
+    "astuce": "Antes de ser la ONU, las «Naciones Unidas» eran los Aliados de 1942, unidos contra el Eje."
+  },
+  {
+    "id": "6520ffbb-1d89-47c8-b1f3-4346a42de453",
+    "statut": "traduite",
+    "enonce": "¿Qué pandemia de gripe especialmente mortífera azotó el mundo al final de la Primera Guerra Mundial, en 1918-1919?",
+    "reponse": "La gripe española",
+    "choix": [
+      "La gripe española",
+      "La gripe asiática",
+      "La gripe rusa",
+      "La gripe de Hong Kong"
+    ],
+    "notesParChoix": {
+      "La gripe asiática": "Pandemia de 1956-1958, causada por el virus H2N2; el nombre designó también la de 1889-1890.",
+      "La gripe rusa": "Pandemia de 1889-1890, cerca de un millón de muertos; el nombre designa también una epidemia de 1977.",
+      "La gripe de Hong Kong": "Pandemia de 1968-1970, causada por el virus H3N2."
+    },
+    "explication": "A pesar de su nombre, probablemente no nació en España: este país, neutral durante la guerra, era simplemente de los pocos que no censuraban las noticias sanitarias sobre la epidemia.\n\nFuente: https://fr.wikipedia.org/wiki/Grippe_espagnole",
+    "astuce": null
+  },
+  {
+    "id": "f1c4c280-d386-467b-9269-92fc8e18ff35",
+    "statut": "traduite",
+    "enonce": "¿Qué reina británica reinó más de 63 años en el siglo XIX y dio su nombre a toda una época?",
+    "reponse": "Victoria",
+    "choix": [
+      "Victoria",
+      "Isabel I",
+      "Ana",
+      "María I"
+    ],
+    "notesParChoix": null,
+    "explication": "Su reinado (1837-1901) coincidió con el apogeo industrial y colonial del Imperio británico; ya en 1896 superaba al de su abuelo Jorge III, hasta entonces el más largo de la historia británica.\n\nFuente: https://fr.wikipedia.org/wiki/Victoria_(reine_du_Royaume-Uni)",
+    "astuce": "VICTORIA, reina a los 18 años y viuda de Alberto a los 42: le guardó luto cuarenta años."
+  },
+  {
+    "id": "5988fa9d-ce7e-4500-99d9-2bf888b67ca6",
+    "statut": "traduite",
+    "enonce": "¿Qué reina de Egipto, la última antes de la anexión romana, se alió sucesivamente con Julio César y con Marco Antonio?",
+    "reponse": "Cleopatra VII",
+    "choix": [
+      "Cleopatra VII",
+      "Nefertiti",
+      "Hatshepsut",
+      "Arsínoe II"
+    ],
+    "notesParChoix": {
+      "Nefertiti": "Gran esposa real de Akenatón, en el siglo XIV a. C., más de mil años antes de César.",
+      "Hatshepsut": "Reina convertida en faraón de la XVIII dinastía, hacia 1479 a. C., catorce siglos antes de César.",
+      "Arsínoe II": "También reina ptolemaica, pero del siglo III a. C., hermana y esposa de Ptolomeo II."
+    },
+    "explication": "Última soberana de la dinastía de los Ptolomeos, murió en 30 a. C.: su muerte marca el fin de la independencia del antiguo Egipto, anexionado desde entonces como provincia romana.\n\nFuente: https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_VII",
+    "astuce": null
+  },
+  {
+    "id": "7e24ade3-db93-40df-b479-d3b421386c27",
+    "statut": "traduite",
+    "enonce": "¿Qué reina de Francia fue guillotinada en octubre de 1793, durante la Revolución francesa?",
+    "reponse": "María Antonieta",
+    "choix": [
+      "María Antonieta",
+      "María Leszczynska",
+      "María de Médici",
+      "Ana de Austria"
+    ],
+    "notesParChoix": {
+      "María Leszczynska": "Esposa de Luis XV, reina de Francia desde 1725 hasta su muerte, en Versalles, en 1768.",
+      "María de Médici": "Esposa de Enrique IV y regente de Luis XIII, muerta en Colonia en 1642.",
+      "Ana de Austria": "Esposa de Luis XIII y madre de Luis XIV, muerta en 1666, mucho antes de la Revolución."
+    },
+    "explication": "Nueve meses después de Luis XVI, ejecutado el 21 de enero de 1793, fue condenada por alta traición por el Tribunal revolucionario y guillotinada el 16 de octubre en la plaza de la Revolución, la actual plaza de la Concordia.\n\nFuente: https://fr.wikipedia.org/wiki/Marie-Antoinette_d%27Autriche",
+    "astuce": null
+  },
+  {
+    "id": "cd52ab68-bf89-45fe-a8db-deaa76fea7c6",
+    "statut": "traduite",
+    "enonce": "¿Qué revuelta de personas esclavizadas, liderada sobre todo por Toussaint Louverture, condujo en 1804 a la independencia de la colonia francesa de Santo Domingo?",
+    "reponse": "La Revolución haitiana",
+    "choix": [
+      "La Revolución haitiana",
+      "La revuelta de Espartaco",
+      "La rebelión de Nat Turner",
+      "La guerra de los Farrapos"
+    ],
+    "notesParChoix": null,
+    "explication": "El 1 de enero de 1804, Dessalines proclamó la independencia y devolvió a Santo Domingo su nombre amerindio de Haití: primera república negra independiente, nacida de la primera revuelta de personas esclavizadas que triunfó en la época moderna.\n\nFuente: https://fr.wikipedia.org/wiki/Révolution_haïtienne",
+    "astuce": null
+  },
+  {
+    "id": "4df5ac8d-d5de-40e9-abb4-527d801d794c",
+    "statut": "traduite",
+    "enonce": "¿Qué revolución llevó al poder en Rusia a los bolcheviques liderados por Lenin?",
+    "reponse": "La Revolución de Octubre",
+    "choix": [
+      "La Revolución de Octubre",
+      "La Revolución de 1905",
+      "La Revolución de Febrero",
+      "La rebelión de Kronstadt"
+    ],
+    "notesParChoix": {
+      "La Revolución de 1905": "Primera revolución rusa, abierta por el «Domingo Sangriento»: el zar promete una constitución, pero el régimen sobrevive.",
+      "La Revolución de Febrero": "También en 1917, pero derroca a Nicolás II en favor de un gobierno provisional, al que los bolcheviques expulsan en octubre.",
+      "La rebelión de Kronstadt": "Levantamiento de los marineros de Kronstadt en marzo de 1921, no por los bolcheviques sino contra ellos: el Ejército Rojo lo aplasta."
+    },
+    "explication": "Es la segunda revolución rusa de 1917: la de Febrero había derrocado al zar. El nombre viene del calendario juliano usado entonces en Rusia, con trece días de retraso: según el calendario gregoriano de Occidente, el hecho tuvo lugar en noviembre.\n\nFuente: https://fr.wikipedia.org/wiki/R%C3%A9volution_d%27Octobre",
+    "astuce": null
+  },
+  {
+    "id": "d0e6f411-436e-4415-9678-51d998311929",
+    "statut": "traduite",
+    "enonce": "¿Qué revolución derrocó en 1917 a la dinastía de los Románov?",
+    "reponse": "La Revolución rusa",
+    "choix": [
+      "La Revolución rusa",
+      "La Revolución francesa",
+      "La Revolución china",
+      "La Revolución cubana"
+    ],
+    "notesParChoix": null,
+    "explication": "Cautiva de los bolcheviques en Ekaterimburgo, la familia imperial fue ejecutada allí en julio de 1918; sus restos fueron inhumados en San Petersburgo en 1998, ochenta años exactos después de su muerte.\n\nFuente: https://fr.wikipedia.org/wiki/R%C3%A9volution_russe",
+    "astuce": "1789 la francesa, 1917 la rusa, 1959 la cubana; la china, 1911 o 1949."
+  },
+  {
+    "id": "662289b4-a256-494a-9ae1-7a54a87fd99d",
+    "statut": "traduite",
+    "enonce": "¿Qué epidemia del siglo XIV mató, según las estimaciones, entre un tercio y la mitad de la población europea?",
+    "reponse": "La peste negra",
+    "choix": [
+      "La peste negra",
+      "La gripe española",
+      "El cólera",
+      "La viruela"
+    ],
+    "notesParChoix": {
+      "La gripe española": "Pandemia de gripe de 1918-1919, en el siglo XX.",
+      "El cólera": "Sus grandes pandemias, surgidas en la India, no llegan a Europa hasta el siglo XIX.",
+      "La viruela": "Enfermedad vírica que mató a decenas de miles de europeos al año hasta el siglo XVIII, erradicada en 1980."
+    },
+    "explication": "Propagada desde Asia Central por las rutas comerciales a partir de 1347, esta pandemia de peste bubónica trastornó profundamente la sociedad, la economía y la demografía europeas.\n\nFuente: https://fr.wikipedia.org/wiki/Peste_noire",
+    "astuce": null
+  },
+  {
+    "id": "2bb97f68-bde7-4531-b453-2e460445edf3",
+    "statut": "traduite",
+    "enonce": "¿Qué expediciones militares medievales, lanzadas por la Europa cristiana a partir de 1096, buscaban recuperar Jerusalén de manos musulmanas?",
+    "reponse": "Las cruzadas",
+    "choix": [
+      "Las cruzadas",
+      "La Reconquista",
+      "La guerra de los Cien Años",
+      "Las guerras púnicas"
+    ],
+    "notesParChoix": null,
+    "explication": "Hubo en total ocho grandes cruzadas repartidas a lo largo de casi dos siglos, con resultados muy desiguales: la primera fue la única que tomó Jerusalén por las armas; la sexta la recuperó mediante un tratado, en 1229, antes de su pérdida definitiva en 1244.\n\nFuente: https://fr.wikipedia.org/wiki/Croisades",
+    "astuce": "CRUZada viene de CRUZ: la cruz cosida al hombro, y rumbo a Jerusalén."
+  },
+  {
+    "id": "f7317cc5-74e5-4a55-99c9-13a0ef8e074b",
+    "statut": "traduite",
+    "enonce": "¿Qué manifestaciones de 1989 en Pekín, en una plaza emblemática, fueron violentamente reprimidas por el ejército chino?",
+    "reponse": "Las protestas de la plaza de Tiananmén",
+    "choix": [
+      "Las protestas de la plaza de Tiananmén",
+      "La Revolución Cultural",
+      "El Gran Salto Adelante",
+      "La rebelión de los bóxers"
+    ],
+    "notesParChoix": null,
+    "explication": "La imagen de una persona sola bloqueando una columna de tanques al día siguiente de la represión se convirtió en símbolo mundial de resistencia pacífica.\n\nFuente: https://fr.wikipedia.org/wiki/Manifestations_de_la_place_Tian%27anmen",
+    "astuce": "TIANANMÉN, «puerta de la Paz Celestial»: la puerta roja se abre a la plaza de Pekín."
+  },
+  {
+    "id": "ef5d5918-0680-42a9-abc1-b12351190e17",
+    "statut": "traduite",
+    "enonce": "¿Qué acuerdos de 1993, firmados en Washington, marcaron un paso importante en las negociaciones de paz entre Israel y la OLP?",
+    "reponse": "Los Acuerdos de Oslo",
+    "choix": [
+      "Los Acuerdos de Oslo",
+      "Los Acuerdos de Camp David",
+      "Los Acuerdos de Taif",
+      "Los Acuerdos de Wye Plantation"
+    ],
+    "notesParChoix": null,
+    "explication": "Negociados en secreto en la capital noruega antes de su firma oficial, preveían la creación de una Autoridad Palestina autónoma.\n\nFuente: https://fr.wikipedia.org/wiki/Accords_d%27Oslo",
+    "astuce": "Camp David para Egipto (1978), Taif para el Líbano (1989), Oslo para la OLP (1993)."
+  },
+  {
+    "id": "09661e3e-4472-4955-af32-027f125077a0",
+    "statut": "traduite",
+    "enonce": "¿Qué ministros de Exteriores alemán y soviético firmaron en Moscú, el 23 de agosto de 1939, el pacto de no agresión con un protocolo secreto que preveía repartirse Polonia?",
+    "reponse": "Joachim von Ribbentrop y Viacheslav Mólotov",
+    "choix": [
+      "Joachim von Ribbentrop y Viacheslav Mólotov",
+      "Adolf Hitler y Iósif Stalin",
+      "Hermann Göring y León Trotski",
+      "Konstantin von Neurath y Maksim Litvínov"
+    ],
+    "notesParChoix": {
+      "Adolf Hitler y Iósif Stalin": "Dirigentes de ambos países, pero fueron sus ministros quienes firmaron el texto.",
+      "Hermann Göring y León Trotski": "Göring era un jerarca nazi, Trotski un opositor en el exilio, ambos ajenos a esta firma.",
+      "Konstantin von Neurath y Maksim Litvínov": "Antiguos ministros de Exteriores alemán y soviético, ya sustituidos en 1939."
+    },
+    "explication": "El 23 de agosto de 1939, el ministro alemán Joachim von Ribbentrop y su homólogo soviético Viacheslav Mólotov firmaron en Moscú un pacto de no agresión con un protocolo secreto que organizaba el reparto de Polonia y de las zonas de influencia en Europa del Este.\n\nFuente: https://fr.wikipedia.org/wiki/Pacte_germano-soviétique",
+    "astuce": "El pacto germano-soviético lleva el nombre de sus firmantes: es el pacto Ribbentrop-Mólotov."
+  },
+  {
+    "id": "7f2fd6a6-b084-4efe-b47e-b0a5810cec9c",
+    "statut": "traduite",
+    "enonce": "¿Quién fue en 1977 el primer cargo electo abiertamente gay de California, en la junta de supervisores de San Francisco, antes de ser asesinado al año siguiente?",
+    "reponse": "Harvey Milk",
+    "choix": [
+      "Harvey Milk",
+      "Cleve Jones",
+      "Bayard Rustin",
+      "Larry Kramer"
+    ],
+    "notesParChoix": {
+      "Cleve Jones": "Cleve Jones, estrecho colaborador de Harvey Milk, nunca ocupó un escaño en la junta, pero lanzó en 1985 la idea del tapiz en memoria de las víctimas del sida.",
+      "Bayard Rustin": "Bayard Rustin, activista por los derechos civiles, es conocido por haber organizado la marcha sobre Washington de 1963, no por un mandato electivo.",
+      "Larry Kramer": "Larry Kramer, escritor neoyorquino, cofundó Act Up en 1987 para la lucha contra el sida, sin haber sido nunca elegido."
+    },
+    "explication": "El 27 de noviembre de 1978, en el ayuntamiento, Dan White, un antiguo supervisor, mató al alcalde George Moscone y luego a Harvey Milk. Elegido en noviembre de 1977 para representar el barrio del Castro, Harvey Milk solo ocupó su cargo once meses.\n\nFuente: https://fr.wikipedia.org/wiki/Harvey_Milk ; https://www.history.com/this-day-in-history/january-9/harvey-milk-first-openly-gay-person-elected-in-california",
+    "astuce": "La película de Gus Van Sant lleva su nombre, «Harvey MILK», y dio un Óscar a Sean Penn."
+  },
+  {
+    "id": "23e14ed4-e5a3-4f6e-a372-2c2ba4bdf7ba",
+    "statut": "traduite",
+    "enonce": "¿Bajo el impulso de qué político se firmó el 27 de abril de 1848 el decreto de abolición de la esclavitud en las colonias francesas?",
+    "reponse": "Victor Schœlcher",
+    "choix": [
+      "Victor Schœlcher",
+      "Victor Hugo",
+      "Jules Ferry",
+      "Léon Gambetta"
+    ],
+    "notesParChoix": {
+      "Victor Hugo": "Escritor y político contemporáneo, comprometido contra la pena de muerte pero no impulsor de este decreto.",
+      "Jules Ferry": "Estadista de la Tercera República, conocido por las leyes escolares, una generación después.",
+      "Léon Gambetta": "Figura republicana de finales del siglo XIX, posterior a la abolición de 1848."
+    },
+    "explication": "Subsecretario de Estado de Marina y Colonias del gobierno provisional, Victor Schœlcher hizo aprobar el decreto del 27 de abril de 1848 que abolió definitivamente la esclavitud en las colonias francesas.\n\nFuente: https://fr.wikipedia.org/wiki/Victor_Schœlcher",
+    "astuce": "No Victor Hugo, el otro Victor: Schœlcher, que logra abolir la esclavitud en 1848."
+  },
+  {
+    "id": "ec9c5c22-b636-475d-965e-994fba805141",
+    "statut": "traduite",
+    "enonce": "¿Bajo qué emperador alcanzó el Imperio romano su mayor extensión territorial, hacia 117 d. C.?",
+    "reponse": "Trajano",
+    "choix": [
+      "Trajano",
+      "Adriano",
+      "Marco Aurelio",
+      "Septimio Severo"
+    ],
+    "notesParChoix": {
+      "Adriano": "Sucesor de Trajano; abandona en cambio algunas conquistas orientales demasiado costosas de defender.",
+      "Marco Aurelio": "Emperador filósofo del siglo II, posterior a Adriano, con un imperio ya reducido.",
+      "Septimio Severo": "Emperador de entre los siglos II y III, muy posterior al apogeo territorial."
+    },
+    "explication": "Gracias a sus conquistas en Dacia y después en Mesopotamia y Armenia, Trajano llevó el Imperio romano a su máxima extensión poco antes de morir en 117.\n\nFuente: https://fr.wikipedia.org/wiki/Trajan",
+    "astuce": "TRAJano se TRAJo las mayores conquistas de Roma."
+  },
+  {
+    "id": "4ec88c45-02bf-4c0a-8ebe-5b1c2b9c57d5",
+    "statut": "traduite",
+    "enonce": "¿Bajo qué emperador un gigantesco incendio arrasó Roma en 64 d. C.?",
+    "reponse": "Nerón",
+    "choix": [
+      "Nerón",
+      "Calígula",
+      "Claudio",
+      "Vespasiano"
+    ],
+    "notesParChoix": {
+      "Calígula": "Emperador asesinado en 41 d. C., más de veinte años antes del incendio.",
+      "Claudio": "Predecesor de Nerón, muerto en 54 d. C.",
+      "Vespasiano": "Emperador que reina tras la muerte de Nerón, a partir de 69 d. C."
+    },
+    "explication": "En julio de 64 d. C., un incendio destruyó gran parte de Roma; la leyenda acusa a Nerón de ser el responsable o de haberlo contemplado tocando la lira y cantando la caída de Troya ante las llamas.\n\nFuente: https://fr.wikipedia.org/wiki/Grand_incendie_de_Rome",
+    "astuce": null
+  },
+  {
+    "id": "aedfc637-b9e5-44f6-a7aa-97b8bbb8ee38",
+    "statut": "traduite",
+    "enonce": "¿Bajo qué dinastía se construyeron las grandes pirámides de la meseta de Guiza, entre ellas la de Keops?",
+    "reponse": "La IV dinastía",
+    "choix": [
+      "La IV dinastía",
+      "La I dinastía",
+      "La XVIII dinastía",
+      "La XXV dinastía"
+    ],
+    "notesParChoix": {
+      "La I dinastía": "Hacia 3100 a. C., precede en más de cuatro siglos a las pirámides de Guiza.",
+      "La XVIII dinastía": "La del Imperio Nuevo (h. 1550-1292 a. C.): muchos de sus faraones descansan en el Valle de los Reyes, no bajo pirámides.",
+      "La XXV dinastía": "Faraones nubios (743-656 a. C.) que retomaron la pirámide para sus tumbas, pero en Nubia, en El-Kurru y Nuri."
+    },
+    "explication": "Esta dinastía, hacia 2600-2500 a. C., corresponde al apogeo de la construcción de las grandes pirámides de caras lisas.\n\nFuente: https://fr.wikipedia.org/wiki/IVe_dynastie_%C3%A9gyptienne",
+    "astuce": "Cuatro caras lisas, cuarta dinastía: las pirámides de Guiza llevan su número."
+  },
+  {
+    "id": "ce8eb299-175a-474b-ade2-c1f67d9d2b20",
+    "statut": "traduite",
+    "enonce": "¿Hacia qué año fundó Chandragupta Maurya el Imperio maurya, el primer gran imperio que unificó buena parte del subcontinente indio?",
+    "reponse": "Hacia 321 a. C.",
+    "choix": [
+      "Hacia 321 a. C.",
+      "Hacia 180 a. C.",
+      "Hacia 480 a. C.",
+      "Hacia 100 d. C."
+    ],
+    "notesParChoix": {
+      "Hacia 180 a. C.": "Época de la caída del Imperio maurya, unos 140 años después.",
+      "Hacia 480 a. C.": "Época de Buda y de las guerras médicas en Grecia, antes incluso de Alejandro Magno.",
+      "Hacia 100 d. C.": "Muy posterior a la dinastía maurya, desaparecida hacía tiempo."
+    },
+    "explication": "Hacia 321 a. C., Chandragupta Maurya derrocó a la dinastía Nanda y fundó el Imperio maurya, que duraría hasta cerca de 185 a. C.\n\nFuente: https://fr.wikipedia.org/wiki/Empire_maurya",
+    "astuce": "3, 2, 1… ¡ya!: hacia 321 a. C., el Imperio maurya toma la salida."
+  },
+  {
+    "id": "3805e729-22c0-43f6-b26d-7dfbf8538b2c",
+    "statut": "traduite",
+    "enonce": "¿Hacia qué año desarrolló Johannes Gutenberg la imprenta de tipos móviles en Europa?",
+    "reponse": "Hacia 1450",
+    "choix": [
+      "Hacia 1450",
+      "Hacia 1350",
+      "Hacia 1500",
+      "Hacia 1600"
+    ],
+    "notesParChoix": {
+      "Hacia 1350": "Un siglo demasiado pronto; es todavía la época de la peste negra en Europa.",
+      "Hacia 1500": "Unos cincuenta años después de los comienzos reales de la imprenta de Gutenberg.",
+      "Hacia 1600": "Demasiado tarde: para entonces, la imprenta llevaba más de un siglo extendida por toda Europa."
+    },
+    "explication": "A comienzos de la década de 1450, Gutenberg perfeccionó en Maguncia la técnica de los tipos móviles metálicos, que culminó en la impresión de la célebre Biblia de cuarenta y dos líneas hacia 1454-1455.\n\nFuente: https://fr.wikipedia.org/wiki/Johannes_Gutenberg",
+    "astuce": "Gutenberg va antes que Colón: su Biblia sale hacia 1455, casi cuarenta años antes de 1492."
+  },
+  {
+    "id": "a224639f-1ffb-4ca4-9606-dc3b0df3801a",
+    "statut": "traduite",
+    "enonce": "¿A qué casa pertenece Luis Felipe I, el último rey que reinó en Francia?",
+    "reponse": "Los Orleans",
+    "choix": [
+      "Los Orleans",
+      "Los Valois",
+      "Los Capetos directos",
+      "Los Bonaparte"
+    ],
+    "notesParChoix": {
+      "Los Valois": "Rama capeta que reina de 1328 a 1589, antes de los Borbones.",
+      "Los Capetos directos": "Reyes que se suceden de padre a hijo, desde Hugo Capeto (987) hasta Carlos IV el Hermoso (1328).",
+      "Los Bonaparte": "Casa imperial: Napoleón I y luego Napoleón III gobernaron Francia como emperadores, no como reyes."
+    },
+    "explication": "Esta rama menor de los Borbones desciende de Felipe, duque de Orleans y hermano de Luis XIV. Luis Felipe reinó con el título de «rey de los franceses», y no de «rey de Francia».\n\nFuente: https://fr.wikipedia.org/wiki/Quatri%C3%A8me_maison_d%27Orl%C3%A9ans",
+    "astuce": "Su padre, el duque de Orleans llamado Felipe Igualdad, votó la muerte de su primo Luis XVI."
+  },
+  {
+    "id": "2be48283-95ef-43dd-9d4f-7546e157a676",
+    "statut": "traduite",
+    "enonce": "¿En qué año nació ARPANET, la red de personal investigador financiada por el Pentágono, antecesora de Internet?",
+    "reponse": "1969",
+    "choix": [
+      "1969",
+      "1972",
+      "1991",
+      "1983"
+    ],
+    "notesParChoix": {
+      "1972": "Año de la primera gran demostración pública de ARPANET, en Washington: la red ya funcionaba desde hacía tres años.",
+      "1991": "Año en que Tim Berners-Lee, en el CERN, difunde el software de la World Wide Web: es la Web la que se abre al mundo, no ARPANET, cerrada ya en 1990.",
+      "1983": "El 1 de enero de 1983, ARPANET adopta el protocolo TCP/IP, que sigue siendo la base de Internet: una etapa, no el nacimiento."
+    },
+    "explication": "Financiada por ARPA, la agencia de investigación del Pentágono, ARPANET conectó al principio universidades y centros de investigación: el primer mensaje salió de la UCLA hacia el Instituto de Investigación de Stanford el 29 de octubre de 1969. La idea de una red militar pensada para resistir un ataque nuclear es un mito. ARPANET adoptó TCP/IP en 1983 y cerró en 1990.\n\nFuente: https://fr.wikipedia.org/wiki/ARPANET",
+    "astuce": "1969, el año de la Luna: tres meses después del Apolo 11, ARPANET envía su primer mensaje."
+  }
+]

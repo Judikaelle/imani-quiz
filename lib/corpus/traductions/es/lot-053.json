@@ -1,0 +1,817 @@
+[
+  {
+    "id": "0b7bd4cd-4b89-43ca-9912-121c1604ac74",
+    "statut": "traduite",
+    "enonce": "¿Qué regla dice que el número de raíces positivas de un polinomio de coeficientes reales, contadas con multiplicidad, es igual al número de cambios de signo entre coeficientes consecutivos no nulos, o a ese número menos un múltiplo de 2?",
+    "reponse": "La regla de los signos de Descartes",
+    "choix": [
+      "La regla de los signos de Descartes",
+      "El teorema de Sturm",
+      "Las fórmulas de Viète",
+      "El teorema fundamental del álgebra"
+    ],
+    "notesParChoix": {
+      "El teorema de Sturm": "Este teorema da el número exacto de raíces reales distintas en un intervalo mediante una sucesión de polinomios.",
+      "Las fórmulas de Viète": "Estas fórmulas relacionan los coeficientes con las funciones simétricas de las raíces, sin contar su signo.",
+      "El teorema fundamental del álgebra": "Este teorema solo garantiza que hay al menos una raíz compleja, sin decir nada de su signo."
+    },
+    "explication": "Por ejemplo, el polinomio x³ + x² − x − 1 tiene un solo cambio de signo y, por tanto, exactamente una raíz positiva.\n\nFuente: https://fr.wikipedia.org/wiki/Règle_des_signes_de_Descartes",
+    "astuce": "Descartes solo lee los signos de los coeficientes; Sturm, en cambio, monta toda una sucesión."
+  },
+  {
+    "id": "868e2d27-b2e5-4864-8cc3-5066d6bd689c",
+    "statut": "traduite",
+    "enonce": "¿Qué ecuación relaciona en una sola expresión cinco constantes matemáticas fundamentales: 0, 1, e, i y π?",
+    "reponse": "La identidad de Euler",
+    "choix": [
+      "La identidad de Euler",
+      "El teorema de Euler",
+      "La fórmula de Stirling",
+      "La ecuación de Laplace"
+    ],
+    "notesParChoix": {
+      "El teorema de Euler": "En aritmética, afirma que a^φ(n) ≡ 1 (mod n) cuando a es primo con n: ni e, ni i, ni π.",
+      "La fórmula de Stirling": "Da una equivalencia de n! cuando n tiende a infinito; aparecen e y π, pero ni i ni 0.",
+      "La ecuación de Laplace": "Ecuación en derivadas parciales que aparece en electrostática, mecánica de fluidos o propagación del calor."
+    },
+    "explication": "A menudo llamada «la ecuación más bella de las matemáticas», se escribe e^(iπ) + 1 = 0: es la fórmula de Euler, e^(ix) = cos x + i sen x, tomada en x = π. Euler publicó la fórmula en 1748; el matemático inglés Roger Cotes, muerto en 1716, ya había dado una forma equivalente escrita con un logaritmo.\n\nFuente: https://fr.wikipedia.org/wiki/Identit%C3%A9_d%27Euler",
+    "astuce": null
+  },
+  {
+    "id": "c76c847b-e6a4-4eab-a94f-fb919cc561bd",
+    "statut": "traduite",
+    "enonce": "¿Qué fórmulas relacionan los coeficientes de un polinomio con las funciones simétricas elementales de sus raíces, como que la suma de las raíces de ax² + bx + c es −b/a?",
+    "reponse": "Las fórmulas de Viète",
+    "choix": [
+      "Las fórmulas de Viète",
+      "El teorema de Sturm",
+      "La regla de los signos de Descartes",
+      "El teorema de Rolle"
+    ],
+    "notesParChoix": {
+      "El teorema de Sturm": "Este teorema cuenta las raíces reales distintas de un polinomio en un intervalo, sin dar su valor.",
+      "La regla de los signos de Descartes": "No da ni la suma ni el producto de las raíces.",
+      "El teorema de Rolle": "Teorema de análisis, sin relación con los coeficientes de un polinomio."
+    },
+    "explication": "En un polinomio de grado 3 dan también la suma de los productos de las raíces dos a dos y su producto total.\n\nFuente: https://fr.wikipedia.org/wiki/Relations_entre_coefficients_et_racines",
+    "astuce": "VIète: se VE de un vistazo la suma y el producto de las raíces en los coeficientes."
+  },
+  {
+    "id": "a2a55487-8086-4ac3-98d9-d04c13d7fff5",
+    "statut": "traduite",
+    "enonce": "¿Qué teoremas de teoría de grupos, demostrados en 1872 por un matemático noruego, garantizan que existen subgrupos cuyo orden es una potencia de un primo p que divide el orden del grupo?",
+    "reponse": "Los teoremas de Sylow",
+    "choix": [
+      "Los teoremas de Sylow",
+      "El teorema de Lagrange",
+      "El teorema de Cayley",
+      "El teorema de Abel"
+    ],
+    "notesParChoix": {
+      "El teorema de Lagrange": "Solo dice que el orden de un subgrupo divide el del grupo, sin garantizar que haya subgrupos de cada orden divisor.",
+      "El teorema de Cayley": "Dice que todo grupo finito es isomorfo a un subgrupo de un grupo de permutaciones.",
+      "El teorema de Abel": "También llamado teorema de Abel-Ruffini, trata de que las ecuaciones de grado 5 o más no se resuelven por radicales; Abel, también noruego, había muerto en 1829."
+    },
+    "explication": "Estos tres teoremas (existencia, conjugación y recuento de los p-subgrupos) dan un recíproco parcial del teorema de Lagrange.\n\nFuente: https://fr.wikipedia.org/wiki/Théorèmes_de_Sylow",
+    "astuce": "Sylow, profesor de instituto, editó con Sophus Lie las obras de su compatriota Abel."
+  },
+  {
+    "id": "89a497a3-ee63-4e7c-8c51-91be88d35f78",
+    "statut": "traduite",
+    "enonce": "¿Quién desarrolló el cálculo infinitesimal de forma independiente de Isaac Newton?",
+    "reponse": "Gottfried Leibniz",
+    "choix": [
+      "Gottfried Leibniz",
+      "Blaise Pascal",
+      "René Descartes",
+      "Carl Friedrich Gauss"
+    ],
+    "notesParChoix": {
+      "Blaise Pascal": "Inventor de la pascalina, la primera calculadora que se comercializó; murió en 1662, antes de los trabajos de Leibniz sobre el cálculo.",
+      "René Descartes": "Padre de la geometría analítica, la de los ejes y coordenadas; murió en 1650.",
+      "Carl Friedrich Gauss": "Nació en 1777, cincuenta años después de morir Newton: demasiado tarde para ser su rival."
+    },
+    "explication": "Newton sienta las bases del cálculo diferencial e integral en los años 1660, pero no publica; Leibniz llega por su cuenta hacia 1675 y publica primero, en 1684. Estalla una violenta disputa de prioridad entre Inglaterra y el continente.\n\nFuente: https://fr.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz ; https://en.wikipedia.org/wiki/Pascal%27s_calculator",
+    "astuce": "La notación que aún usamos, dx y el signo integral, es de Leibniz, no de Newton."
+  },
+  {
+    "id": "f27fe6f0-cc8e-4380-83d7-142412723cc0",
+    "statut": "traduite",
+    "enonce": "¿Quién conserva aún el récord de ganador más joven de una medalla de oro en las Olimpiadas Internacionales de Matemáticas, en 1988 con 13 años, antes de recibir la medalla Fields en 2006?",
+    "reponse": "Terence Tao",
+    "choix": [
+      "Terence Tao",
+      "Grigori Perelman",
+      "Andrew Wiles",
+      "Maryam Mirzakhani"
+    ],
+    "notesParChoix": {
+      "Grigori Perelman": "También fue oro olímpico, pero en 1982, a los 16 años.",
+      "Andrew Wiles": "Nunca recibió la medalla Fields: ya había pasado de los cuarenta.",
+      "Maryam Mirzakhani": "También fue oro olímpica, pero en 1994 y 1995, a los 17 y 18 años."
+    },
+    "explication": "El australiano Terence Tao participó en las Olimpiadas desde los 10 años: bronce en 1986, plata en 1987 y oro en 1988, una hazaña nunca igualada.\n\nFuente: https://fr.wikipedia.org/wiki/Terence_Tao",
+    "astuce": "Tao recibe la medalla Fields en 2006, el mismo año en que Perelman la rechaza."
+  },
+  {
+    "id": "98e57f93-8702-478b-b545-c72708f45557",
+    "statut": "traduite",
+    "enonce": "¿En qué dificultad matemática se basa la seguridad del cifrado RSA, publicado en 1978 por Ronald Rivest, Adi Shamir y Leonard Adleman?",
+    "reponse": "Factorizar el producto de dos números primos enormes",
+    "choix": [
+      "Factorizar el producto de dos números primos enormes",
+      "Resolver el problema del viajante de comercio",
+      "Hallar la raíz cuadrada de un número muy grande",
+      "Demostrar la conjetura de Goldbach"
+    ],
+    "notesParChoix": {
+      "Resolver el problema del viajante de comercio": "Es un problema clásico de optimización combinatoria, sin relación con RSA.",
+      "Hallar la raíz cuadrada de un número muy grande": "Al contrario: se calcula de forma eficiente, a diferencia de la factorización.",
+      "Demostrar la conjetura de Goldbach": "Es una cuestión abierta de teoría de números sin relación con la criptografía RSA."
+    },
+    "explication": "Quien usa RSA publica el producto n de dos grandes primos secretos; quien lograra recuperar esos dos factores a partir de n rompería el cifrado, un cálculo que se considera inviable en un tiempo razonable con números lo bastante grandes.\n\nFuente: https://fr.wikipedia.org/wiki/Chiffrement_RSA",
+    "astuce": "61 × 53 = 3 233 se calcula rápido; sacar 61 y 53 de 3 233, mucho menos: a eso apuesta RSA."
+  },
+  {
+    "id": "96069e51-50fd-4b66-afe0-c72db672a526",
+    "statut": "traduite",
+    "enonce": "Un matemático que visita a Srinivasa Ramanujan, enfermo, le comenta que el número de su taxi, 1729, le parece muy soso. ¿Qué le responde Ramanujan?",
+    "reponse": "Es el menor entero que es suma de dos cubos de dos formas",
+    "choix": [
+      "Es el menor entero que es suma de dos cubos de dos formas",
+      "Es el menor primo seguido de diez números compuestos",
+      "Es el único número igual a la suma de sus cifras al cubo",
+      "Es el menor de los números de Carmichael, los pseudoprimos"
+    ],
+    "notesParChoix": {
+      "Es el menor primo seguido de diez números compuestos": "1729 ni siquiera es primo (1729 = 7×13×19).",
+      "Es el único número igual a la suma de sus cifras al cubo": "Esta propiedad define los números narcisistas, un tema ajeno a la anécdota.",
+      "Es el menor de los números de Carmichael, los pseudoprimos": "1729 sí es un número de Carmichael, pero el tercero: el menor es 561."
+    },
+    "explication": "Ese matemático es G. H. Hardy, que cuenta la escena: 1729 = 12³ + 1³ = 10³ + 9³. Bernard Frénicle de Bessy ya había notado la propiedad en 1657, pero fue la anécdota la que dio a 1729 el apodo de «número de Hardy-Ramanujan».\n\nFuente: https://fr.wikipedia.org/wiki/1_729_(nombre)",
+    "astuce": "Imagina dos dados colgando del retrovisor del taxi 1729: dos CUBOS que se suman de dos formas."
+  },
+  {
+    "id": "0ed57359-e114-49c3-b4e9-a1c7be337b36",
+    "statut": "traduite",
+    "enonce": "Enunciada en 1922 y demostrada en 1983 por el alemán Gerd Faltings, que por ello ganó la medalla Fields, ¿qué conjetura dice que una curva algebraica de género mayor o igual que 2 solo tiene un número finito de puntos racionales?",
+    "reponse": "La conjetura de Mordell",
+    "choix": [
+      "La conjetura de Mordell",
+      "La conjetura de Catalan",
+      "La conjetura de Weil",
+      "La hipótesis de Riemann"
+    ],
+    "notesParChoix": {
+      "La conjetura de Catalan": "Esta conjetura de aritmética, demostrada en 2002, trata de las potencias perfectas consecutivas.",
+      "La conjetura de Weil": "Estas conjeturas, demostradas por Deligne en 1974, tratan del recuento de puntos de variedades en cuerpos finitos.",
+      "La hipótesis de Riemann": "No trata de los puntos racionales de las curvas algebraicas."
+    },
+    "explication": "Su demostración por Faltings, publicada en Inventiones Mathematicae, le valió la medalla Fields en 1986.\n\nFuente: https://fr.wikipedia.org/wiki/Théorème_de_Faltings",
+    "astuce": null
+  },
+  {
+    "id": "15ec9138-51a5-4f1e-b654-0c990428a072",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los gigantes de la mitología nórdica, enemigos ancestrales de los dioses Ases?",
+    "reponse": "Los jötnar",
+    "choix": [
+      "Los jötnar",
+      "Los Vanes",
+      "Los elfos oscuros",
+      "Los enanos"
+    ],
+    "notesParChoix": null,
+    "explication": "Pese a su enemistad con los Ases, varios dioses nórdicos, incluido Odín (su madre, Bestla, es una giganta), tienen jötnar entre sus antepasados. Su reino, Jötunheim, dio nombre al macizo noruego de Jotunheimen.\n\nFuente: https://fr.wikipedia.org/wiki/J%C3%B6tunn",
+    "astuce": "Los Vanes son dioses y los enanos, herreros: los enemigos de los Ases son los jötnar."
+  },
+  {
+    "id": "326cd9a7-5c20-4fa1-91bf-3d9cde20139e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el conjunto de fórmulas funerarias del antiguo Egipto destinadas a guiar y proteger a los muertos en su viaje al más allá?",
+    "reponse": "El Libro de los Muertos",
+    "choix": [
+      "El Libro de los Muertos",
+      "El Papiro de Turín",
+      "La Piedra de Rosetta",
+      "El Libro de los Reyes"
+    ],
+    "notesParChoix": {
+      "El Papiro de Turín": "Nombre habitual del Canon Real de Turín, una lista de reyes de Egipto y sus años de reinado. El museo de Turín también guarda Libros de los Muertos, pero son solo ejemplares.",
+      "La Piedra de Rosetta": "Estela con un mismo decreto de Ptolomeo V en jeroglíficos, demótico y griego: fue clave para descifrar los jeroglíficos.",
+      "El Libro de los Reyes": "Dos libros de la Biblia, o la epopeya persa de Ferdousí: nada egipcio ni funerario."
+    },
+    "explication": "Estos textos, copiados en rollos de papiro colocados junto a la momia, contenían fórmulas mágicas para ayudar a la persona difunta a superar las pruebas del más allá. Los egipcios lo llamaban «Libro para salir al día».\n\nFuente: https://fr.wikipedia.org/wiki/Livre_des_morts_des_Anciens_Égyptiens",
+    "astuce": null
+  },
+  {
+    "id": "569dac1e-ffa9-45fc-85d4-64df40b40bb2",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el ave mítica que arde y renace de sus propias cenizas?",
+    "reponse": "El fénix",
+    "choix": [
+      "El fénix",
+      "El grifo",
+      "La arpía",
+      "El roc"
+    ],
+    "notesParChoix": {
+      "El grifo": "Criatura híbrida con cuerpo de león y cabeza y alas de águila: no es un ave que renazca.",
+      "La arpía": "Monstruo alado de la mitología griega, divinidad de la devastación y la venganza divina.",
+      "El roc": "Ave gigante de los cuentos persas y de Las mil y una noches, capaz de levantar un elefante en la historia de Simbad."
+    },
+    "explication": "El fénix viene de la Antigüedad grecorromana: el historiador griego Heródoto da este nombre al benu, ave sagrada de Heliópolis ligada al dios solar Ra. La hoguera de la que renace solo aparece más tarde, en poetas latinos. En griego, phoînix designa también el rojo: un ave color de fuego.\n\nFuente: https://fr.wikipedia.org/wiki/Ph%C3%A9nix_(mythologie)",
+    "astuce": null
+  },
+  {
+    "id": "5b7150c2-864f-4a1d-ac46-065519873029",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el caballo alado nacido de la sangre de una gorgona decapitada?",
+    "reponse": "Pegaso",
+    "choix": [
+      "Pegaso",
+      "Bucéfalo",
+      "Arión",
+      "Janto"
+    ],
+    "notesParChoix": {
+      "Bucéfalo": "Caballo muy real de la Antigüedad: ni alado ni nacido de una gorgona.",
+      "Arión": "Caballo divino de velocidad fabulosa, hijo de Poseidón y Deméter según la mayoría de los relatos; salva al rey Adrasto en la guerra de los Siete contra Tebas.",
+      "Janto": "Caballo inmortal de Aquiles, hijo de la arpía Podarge y del viento Céfiro; dotado de habla, predice a su amo su próxima muerte."
+    },
+    "explication": "Nacido de la sangre de Medusa, este caballo mítico hizo brotar de una coz la fuente Hipocrene; según Hesíodo, su nombre vendría de pēgē, «la fuente». También habría ayudado al héroe Belerofonte a vencer a la Quimera, antes de que Zeus lo convirtiera en constelación.\n\nFuente: https://fr.wikipedia.org/wiki/P%C3%A9gase",
+    "astuce": null
+  },
+  {
+    "id": "a53cc65f-8e92-4aa3-b706-c819124fa08e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman las dos gorgonas inmortales, hermanas de la única de las tres que era mortal?",
+    "reponse": "Esteno y Euríale",
+    "choix": [
+      "Esteno y Euríale",
+      "Áglaye y Talía",
+      "Cloto y Láquesis",
+      "Alecto y Tisífone"
+    ],
+    "notesParChoix": {
+      "Áglaye y Talía": "Dos de las tres Cárites (Gracias), sin relación con las gorgonas.",
+      "Cloto y Láquesis": "Dos de las tres Moiras, diosas del destino.",
+      "Alecto y Tisífone": "Dos de las tres Erinias, diosas vengadoras."
+    },
+    "explication": "A diferencia de su hermana Medusa, Esteno y Euríale eran inmortales; las tres gorgonas, hijas de Forcis y Ceto, tenían serpientes por cabellos y una mirada petrificante.\n\nFuente: https://fr.wikipedia.org/wiki/Gorgones",
+    "astuce": "Esteno, de sthenos, la fuerza que falta en la astenia; Euríale, de eurys, ancho."
+  },
+  {
+    "id": "7f1d81e6-5452-41ae-9025-c3f9268ccf05",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los dos cuervos de Odín, cuyos nombres significan «Pensamiento» y «Memoria», que sobrevuelan el mundo cada día para traerle noticias?",
+    "reponse": "Huginn y Muninn",
+    "choix": [
+      "Huginn y Muninn",
+      "Geri y Freki",
+      "Sköll y Hati",
+      "Vidofnir y Fjalar"
+    ],
+    "notesParChoix": {
+      "Geri y Freki": "Son los dos lobos que acompañan a Odín, no aves.",
+      "Sköll y Hati": "Lobos que persiguen al Sol y a la Luna por el cielo.",
+      "Vidofnir y Fjalar": "Dos gallos de la mitología nórdica: Vidofnir brilla en lo alto del árbol Mímameiðr y Fjalar canta para despertar a los gigantes antes del Ragnarök."
+    },
+    "explication": "Según la Edda de Snorri, Odín los envía al alba a sobrevolar el mundo; al volver, posados en sus hombros, le susurran al oído lo que han visto y oído, de ahí su apodo de Hrafnaguð, «dios de los cuervos».\n\nFuente: https://fr.wikipedia.org/wiki/Hugin_et_Munin",
+    "astuce": "MUNINN, M de Memoria; Geri y Freki, en cambio, son los dos lobos de Odín."
+  },
+  {
+    "id": "ff6b7f89-28d3-421a-934c-d98066d28f25",
+    "statut": "traduite",
+    "enonce": "En la mitología egipcia, ¿qué dios con cabeza de chacal preside el pesaje del corazón de los muertos?",
+    "reponse": "Anubis",
+    "choix": [
+      "Anubis",
+      "Thot",
+      "Osiris",
+      "Seth"
+    ],
+    "notesParChoix": null,
+    "explication": "Dios del embalsamamiento y señor de las necrópolis, Anubis debe su forma de cánido a los chacales que merodeaban de noche entre las tumbas; su color negro evoca las resinas de la momificación y el limo fértil que dejaba la crecida del Nilo, símbolo de regeneración.\n\nFuente: https://fr.wikipedia.org/wiki/Anubis",
+    "astuce": "El chacal Anubis sostiene la balanza; Thot, con cabeza de ibis, anota el resultado."
+  },
+  {
+    "id": "908bba9c-b8d2-4c44-9906-ea4aa493a653",
+    "statut": "traduite",
+    "enonce": "En el juicio de Paris, ¿qué diosa se llevó la manzana de oro al prometer al pastor troyano el amor de la mujer más bella del mundo?",
+    "reponse": "Afrodita",
+    "choix": [
+      "Afrodita",
+      "Hera",
+      "Atenea",
+      "Eris"
+    ],
+    "notesParChoix": {
+      "Hera": "Ofrecía la soberanía sobre todos los hombres.",
+      "Atenea": "Ofrecía la victoria en la guerra.",
+      "Eris": "Diosa de la discordia, que originó la manzana pero no competía en el juicio."
+    },
+    "explication": "Frente a Hera, que ofrecía la soberanía, y Atenea, que prometía la victoria en la guerra, Paris eligió a Afrodita, que le prometió el amor de Helena, lo que desató su rapto y la guerra de Troya.\n\nFuente: https://fr.wikipedia.org/wiki/Jugement_de_Pâris",
+    "astuce": "Afrodita, «nacida de la espuma» (aphros en griego): la Venus de Botticelli sale de las olas."
+  },
+  {
+    "id": "5dd84d06-34e8-415c-b856-a395c979fb59",
+    "statut": "traduite",
+    "enonce": "¿Por qué río del Inframundo juraban los dioses griegos sus juramentos más solemnes, so pena de quedarse sin aliento durante un año?",
+    "reponse": "El Estigia",
+    "choix": [
+      "El Estigia",
+      "El Lete",
+      "El Aqueronte",
+      "El Cocito"
+    ],
+    "notesParChoix": {
+      "El Lete": "El río del olvido, cuyas aguas beben los muertos para borrar su vida pasada; los dioses no juraban por él.",
+      "El Aqueronte": "El río que cruza la barca de Caronte según la mayoría de los autores griegos, no el de los juramentos divinos.",
+      "El Cocito": "El río de las lamentaciones, afluente del Aqueronte."
+    },
+    "explication": "Por unirse a Zeus contra los titanes, el nombre de la oceánide Estigia se volvió sagrado: los dioses juraban por su agua, que Iris recogía en una copa de oro, y quien perjuraba perdía el aliento durante un año. El juramento ataba al propio Zeus: tras hacérselo a Sémele, tuvo que mostrarse ante ella en toda su gloria, y ella murió. La barca de Caronte, por su parte, cruza el Aqueronte según la mayoría de los griegos, y la Estigia según los latinos.\n\nFuente: https://fr.wikipedia.org/wiki/Styx",
+    "astuce": null
+  },
+  {
+    "id": "e46ede09-3c25-415e-93a4-d6bb5b241332",
+    "statut": "traduite",
+    "enonce": "¿Qué árbol gigantesco, en la mitología nórdica, une los nueve mundos y sostiene el universo entero?",
+    "reponse": "Yggdrasil",
+    "choix": [
+      "Yggdrasil",
+      "El árbol Bodhi",
+      "El roble de Dodona",
+      "El tejo sagrado celta"
+    ],
+    "notesParChoix": null,
+    "explication": "Este árbol cósmico, un fresno según la mayoría de los textos (algunos ven más bien un tejo), hunde sus tres raíces hacia tres fuentes; una ardilla lo recorre sin cesar, sembrando discordia entre el dragón que roe sus raíces y el águila posada en sus ramas.\n\nFuente: https://fr.wikipedia.org/wiki/Yggdrasil",
+    "astuce": null
+  },
+  {
+    "id": "fbd3ce39-0f99-4a29-a2eb-52ffbd363dce",
+    "statut": "traduite",
+    "enonce": "¿Qué avatar de Vishnu, auriga y consejero del guerrero Arjuna en la batalla de Kurukshetra, imparte la enseñanza fundacional del Bhagavad-gita?",
+    "reponse": "Krishna",
+    "choix": [
+      "Krishna",
+      "Rama",
+      "Vamana",
+      "Parashurama"
+    ],
+    "notesParChoix": {
+      "Rama": "También es avatar de Vishnu, pero no es quien conduce el carro de Arjuna.",
+      "Vamana": "Avatar enano de Vishnu, en el mito del rey Bali.",
+      "Parashurama": "Avatar guerrero de Vishnu, un brahmán que exterminó a los chatrias."
+    },
+    "explication": "El Bhagavad-gita, el «Canto del Señor», consta de unos setecientos versos, en el sexto libro del Mahabharata. Al ir a entrar en combate, Arjuna ve en el bando contrario a sus primos, maestros y amigos y baja el arco: se niega a matar a los suyos. Krishna, que conduce su carro, le responde que hay que cumplir el propio deber (dharma) sin apegarse al fruto de los actos, y luego se revela en su forma universal. De ese pasaje es el verso que Robert Oppenheimer diría haber recordado ante la primera prueba atómica, en 1945: «Me he convertido en la Muerte, el destructor de mundos».\n\nFuente: https://fr.wikipedia.org/wiki/Krishna",
+    "astuce": "Rama es el héroe del Ramayana; en el Mahabharata, el divino auriga es Krishna."
+  },
+  {
+    "id": "5e802c62-8aa8-4a7e-a17b-bd0a075a583b",
+    "statut": "traduite",
+    "enonce": "¿Qué cazador griego, por sorprender a una diosa desnuda en el baño, fue convertido en ciervo y devorado por sus propios perros?",
+    "reponse": "Acteón",
+    "choix": [
+      "Acteón",
+      "Orión",
+      "Hipólito",
+      "Adonis"
+    ],
+    "notesParChoix": {
+      "Orión": "Cazador al que Artemisa mató en otras circunstancias.",
+      "Hipólito": "Hijo de Teseo, devoto de Artemisa, muerto en su carro.",
+      "Adonis": "Amante de Afrodita, muerto por un jabalí."
+    },
+    "explication": "Por sorprender a Artemisa bañándose desnuda, Acteón fue convertido en ciervo por la diosa ofendida y despedazado por sus propios perros de caza, que no lo reconocieron.\n\nFuente: https://fr.wikipedia.org/wiki/Actéon",
+    "astuce": null
+  },
+  {
+    "id": "029cb000-f3f3-4bfd-872f-2f39edc1787e",
+    "statut": "traduite",
+    "enonce": "¿Qué caballo de ocho patas, montura de Odín, nació de la unión entre Loki, convertido en yegua, y el semental Svadilfari durante la construcción de las murallas de Asgard?",
+    "reponse": "Sleipnir",
+    "choix": [
+      "Sleipnir",
+      "Gulltoppr",
+      "Hrímfaxi",
+      "Skinfaxi"
+    ],
+    "notesParChoix": {
+      "Gulltoppr": "Caballo de Heimdall según algunas fuentes éddicas.",
+      "Hrímfaxi": "Caballo que tira del carro de la Noche.",
+      "Skinfaxi": "Caballo que tira del carro del Día."
+    },
+    "explication": "Para impedir que un gigante constructor terminara a tiempo las murallas de Asgard, Loki se transformó en yegua y distrajo a su semental Svadilfari; de su unión nació Sleipnir, el mejor de los caballos, que Odín hizo suyo. Su nombre significa «el resbaladizo» en nórdico antiguo.\n\nFuente: https://fr.wikipedia.org/wiki/Sleipnir",
+    "astuce": null
+  },
+  {
+    "id": "0b37215f-5098-4861-bbab-51cb0c38c11f",
+    "statut": "traduite",
+    "enonce": "¿Qué adivino griego, capaz de entender el lenguaje de las aves, quedó ciego tras dar la razón a Zeus en una discusión con Hera sobre el placer amoroso?",
+    "reponse": "Tiresias",
+    "choix": [
+      "Tiresias",
+      "Calcante",
+      "Anfiarao",
+      "Melampo"
+    ],
+    "notesParChoix": {
+      "Calcante": "Adivino griego de la guerra de Troya al servicio de los aqueos, ajeno a esta discusión.",
+      "Anfiarao": "Adivino argivo de la expedición de los Siete contra Tebas, un mito distinto del de Tiresias.",
+      "Melampo": "Adivino que también entendía a los animales gracias a unas serpientes, pero ajeno a la discusión entre Zeus y Hera."
+    },
+    "explication": "Tiresias, que había sido sucesivamente hombre y mujer, fue consultado por Zeus y Hera para dirimir cuál de los dos sexos gozaba más en el amor. Su respuesta, favorable a Zeus, le valió que Hera lo cegara; en compensación, Zeus le dio el don de la profecía y una vida de siete generaciones. Su comprensión de las aves procede de otra versión, en la que Atenea, sorprendida en el baño, lo ciega y luego le limpia los oídos.\n\nFuente: https://fr.wikipedia.org/wiki/Tirésias",
+    "astuce": "Calcante adivina para el ejército en Troya; Tiresias, el ciego, para Tebas y Edipo."
+  },
+  {
+    "id": "90fe7e9c-a0fe-4159-bb5a-0d3342c40f60",
+    "statut": "traduite",
+    "enonce": "¿Qué dios del mar y el viento, padre de Freyr y Freyja, se casó con la giganta Skadi en una unión desdichada porque no podían vivir en el mismo lugar?",
+    "reponse": "Njord",
+    "choix": [
+      "Njord",
+      "Ægir",
+      "Vidar",
+      "Bragi"
+    ],
+    "notesParChoix": {
+      "Ægir": "Gigante (o dios) que personifica el mar, célebre por los banquetes que ofrece a los dioses.",
+      "Vidar": "Hijo de Odín destinado a vengar su muerte en el Ragnarök.",
+      "Bragi": "Dios de la poesía, esposo de Idunn."
+    },
+    "explication": "Njord, un Vane, gobernaba el mar, el viento y la pesca; su matrimonio con Skadi fracasó porque ella no podía dormir en Nóatún, junto al mar, por los gritos de las gaviotas, y él no soportaba el aullido de los lobos en las montañas de Thrymheim.\n\nFuente: https://en.wikipedia.org/wiki/Nj%C3%B6r%C3%B0r",
+    "astuce": "Skadi eligió marido mirando los pies, creyendo tomar a Baldr: los más bellos eran los de Njord."
+  },
+  {
+    "id": "70675868-b973-48ad-a0e1-9021fa9fa811",
+    "statut": "traduite",
+    "enonce": "¿Qué dios de los Tuatha Dé Danann, «maestro de todas las artes», mató a su abuelo, un temible jefe fomoriano, de una pedrada de honda en el ojo en la segunda batalla de Mag Tured?",
+    "reponse": "Lug",
+    "choix": [
+      "Lug",
+      "Nuada",
+      "Ogma",
+      "Dagda"
+    ],
+    "notesParChoix": {
+      "Nuada": "Rey de los Tuatha Dé Danann de la mano de plata, que precede a Lug en el trono.",
+      "Ogma": "Dios asociado a la elocuencia y a la escritura ogámica.",
+      "Dagda": "Dios druida del caldero inagotable de la abundancia."
+    },
+    "explication": "Rechazado a la puerta de la fiesta del rey Nuada, Lug se presentó sucesivamente como carpintero, herrero, arpista, poeta e historiador, y fue admitido porque nadie más reunía todas esas artes: de ahí su apodo de Samildánach. Su abuelo materno era el fomoriano Balor.\n\nFuente: https://fr.wikipedia.org/wiki/Lug_(dieu)",
+    "astuce": "LUGdunum, la antigua Lyon, sería la «fortaleza de Lug»: el dios de las mil artes."
+  },
+  {
+    "id": "ccaa5dbb-9c09-44e8-9832-11212d3f601e",
+    "statut": "traduite",
+    "enonce": "¿Qué dios griego de los mares, hermano de Zeus, va armado con un tridente?",
+    "reponse": "Poseidón",
+    "choix": [
+      "Poseidón",
+      "Hades",
+      "Apolo",
+      "Ares"
+    ],
+    "notesParChoix": null,
+    "explication": "Poseidón gobernaba los mares, provocaba tempestades y terremotos, y los griegos lo invocaban para protegerse de los peligros de la navegación; los romanos lo identificaron con su Neptuno.\n\nFuente: https://fr.wikipedia.org/wiki/Pos%C3%A9idon",
+    "astuce": "Tres hermanos, tres mundos: el cielo para Zeus, el mar para Poseidón, los muertos para Hades."
+  },
+  {
+    "id": "88e7b2e0-36ff-4409-9a2e-4388c7fbf915",
+    "statut": "traduite",
+    "enonce": "¿Qué dios sanador irlandés, tras fabricar un brazo de plata para el rey de los Tuatha Dé Danann, mató por celos a su propio hijo Miach, que había logrado devolver al rey su verdadero brazo?",
+    "reponse": "Dian Cécht",
+    "choix": [
+      "Dian Cécht",
+      "Goibniu",
+      "Credne",
+      "Luchta"
+    ],
+    "notesParChoix": {
+      "Goibniu": "Herrero divino que fabrica las armas invencibles de los Tuatha Dé Danann.",
+      "Credne": "Broncista divino que ayudó a Dian Cécht a hacer el brazo de plata, pero no era sanador.",
+      "Luchta": "Carpintero divino de los Tuatha Dé Danann."
+    },
+    "explication": "Dian Cécht, dios de la medicina, había puesto al rey Nuada, con ayuda del broncista Credne, un brazo de plata que se movía como uno de verdad. Pero su hijo Miach volvió a injertar el brazo cortado, «coyuntura a coyuntura, nervio a nervio», y lo curó en tres veces tres días. En su tumba brotaron 365 hierbas medicinales, tantas como sus coyunturas y nervios.\n\nFuente: https://celt.ucc.ie/published/T300011.html",
+    "astuce": "Goibniu forja, Luchta talla, Credne funde el bronce: el médico celoso es Dian Cécht."
+  },
+  {
+    "id": "174e506d-c7a3-4abc-b334-a6494f68a350",
+    "statut": "traduite",
+    "enonce": "¿Qué dios hindú de la destrucción y la transformación ejecuta la danza cósmica del Tandava, símbolo del ciclo de creación y destrucción del universo?",
+    "reponse": "Shiva",
+    "choix": [
+      "Shiva",
+      "Brahma",
+      "Indra",
+      "Agni"
+    ],
+    "notesParChoix": null,
+    "explication": "Representado a menudo con un tercer ojo y un collar de serpiente, también se le venera en forma de linga, un símbolo sin figura humana muy común en los templos indios.\n\nFuente: https://fr.wikipedia.org/wiki/Shiva",
+    "astuce": null
+  },
+  {
+    "id": "f664100c-55e2-4307-ac06-6054302d4036",
+    "statut": "traduite",
+    "enonce": "¿Qué dios hindú con cabeza de elefante es venerado como el que remueve los obstáculos y preside los nuevos comienzos?",
+    "reponse": "Ganesha",
+    "choix": [
+      "Ganesha",
+      "Hanuman",
+      "Indra",
+      "Vishnu"
+    ],
+    "notesParChoix": null,
+    "explication": "Según el mito más difundido, su padre, al no reconocer al muchacho apostado en la puerta de su madre, le cortó la cabeza en un arrebato de ira y después la sustituyó por la del primer animal que encontró, un elefante.\n\nFuente: https://fr.wikipedia.org/wiki/Ganesh",
+    "astuce": "Hanuman tiene cabeza de mono, GANESHA de elefante, y su montura es una rata."
+  },
+  {
+    "id": "31dcce0e-e2d2-484d-8159-604e497248cc",
+    "statut": "traduite",
+    "enonce": "¿Qué dios japonés de la tormenta y el mar, hermano pendenciero de Amaterasu, fue desterrado del cielo por sembrar el caos en sus dominios?",
+    "reponse": "Susanoo",
+    "choix": [
+      "Susanoo",
+      "Tsukuyomi",
+      "Ryujin",
+      "Fujin"
+    ],
+    "notesParChoix": {
+      "Tsukuyomi": "El otro hermano de Amaterasu, dios de la Luna. También la enfadó, al matar a la diosa de los alimentos, pero fue ella quien se alejó de él: de ahí que el día y la noche estén separados.",
+      "Ryujin": "Dios dragón del mar, que domina las mareas con joyas mágicas; no es a él a quien desterró el cielo.",
+      "Fujin": "Dios del viento, representado con un saco de viento al hombro; no es a él a quien desterró el cielo."
+    },
+    "explication": "Según el mito, Susanoo nació de la nariz de Izanagi, cuyos ojos habían engendrado a Amaterasu, el Sol, y a Tsukuyomi, la Luna. Tras su destierro habría abatido a Yamata no Orochi, un dragón de ocho cabezas, y hallado en una de sus colas la espada Kusanagi, uno de los tres tesoros sagrados de la familia imperial.\n\nFuente: https://fr.wikipedia.org/wiki/Susanoo",
+    "astuce": "Susanoo arrojó un caballo desollado en casa de Amaterasu: ella, ofendida, se encerró en una cueva."
+  },
+  {
+    "id": "204f205a-00b5-4a00-a3f7-6c5f747e2124",
+    "statut": "traduite",
+    "enonce": "¿Qué dios nórdico de la luz y la belleza, hijo de Odín, muere por una rama de muérdago a instigación de Loki?",
+    "reponse": "Baldr",
+    "choix": [
+      "Baldr",
+      "Heimdall",
+      "Tyr",
+      "Vidar"
+    ],
+    "notesParChoix": null,
+    "explication": "Su madre Frigg había hecho prometer a todas las cosas del mundo que nunca le harían daño, salvo al muérdago, que le pareció demasiado insignificante: una grieta que Loki aprovechó, haciendo que el ciego Höd le lanzara una rama.\n\nFuente: https://fr.wikipedia.org/wiki/Baldr",
+    "astuce": null
+  },
+  {
+    "id": "2730609c-b5e2-45e4-8a4c-8f57a3b26c79",
+    "statut": "traduite",
+    "enonce": "¿Qué dios nórdico, asociado a la fertilidad y las cosechas, envió a su criado Skírnir a cortejar en su nombre a la giganta Gerd, de la que se había enamorado?",
+    "reponse": "Freyr",
+    "choix": [
+      "Freyr",
+      "Njord",
+      "Heimdall",
+      "Ull"
+    ],
+    "notesParChoix": {
+      "Njord": "Padre de Freyr, dios del mar y del viento.",
+      "Heimdall": "Guardián del puente Bifröst.",
+      "Ull": "Dios del esquí y de la caza invernal."
+    },
+    "explication": "Enamorado de la giganta Gerd, a la que vio desde el trono de Odín, Freyr envió a su criado Skírnir a convencerla a cambio de su espada mágica, que echará en falta fatalmente en el Ragnarök. Su nombre significa «el Señor».\n\nFuente: https://fr.wikipedia.org/wiki/Freyr",
+    "astuce": "Freyr, hermano de Freyja e hijo de Njord: entre los Vanes, la fertilidad es cosa de familia."
+  },
+  {
+    "id": "fb3bce8d-49a0-4884-8cd5-bcc9a8a27a97",
+    "statut": "traduite",
+    "enonce": "¿Qué dios nórdico, astuto y capaz de cambiar de forma, suele describirse como un sembrador de problemas entre los dioses?",
+    "reponse": "Loki",
+    "choix": [
+      "Loki",
+      "Odín",
+      "Tyr",
+      "Heimdall"
+    ],
+    "notesParChoix": null,
+    "explication": "Aunque es hijo del gigante Farbauti, lo acogen entre los Ases. Castigado por los dioses, está atado bajo una serpiente cuyo veneno le gotea en la cara; cuando su esposa Sigyn vacía el cuenco que lo protege, se retuerce de dolor y la tierra tiembla.\n\nFuente: https://fr.wikipedia.org/wiki/Loki",
+    "astuce": "LOKI, convertido en yegua, da a luz a Sleipnir, el caballo de ocho patas de Odín."
+  },
+  {
+    "id": "6086f1f4-4358-4ce5-862e-b6b0dd80a49f",
+    "statut": "traduite",
+    "enonce": "¿Qué dios primordial japonés, tras intentar traer a su difunta esposa del mundo de los muertos (Yomi), huyó horrorizado al verla en descomposición y selló la entrada con una roca?",
+    "reponse": "Izanagi",
+    "choix": [
+      "Izanagi",
+      "Susanoo",
+      "Ninigi",
+      "Okuninushi"
+    ],
+    "notesParChoix": {
+      "Susanoo": "Dios de la tormenta, hijo de Izanagi nacido de su purificación tras ese viaje al inframundo.",
+      "Ninigi": "Nieto de Amaterasu enviado a gobernar la tierra, una generación divina posterior.",
+      "Okuninushi": "Dios constructor de Japón y de los lazos del matrimonio, sin relación con el episodio de Yomi."
+    },
+    "explication": "Izanagi fue a buscar a su esposa Izanami, muerta de parto, y la halló en el mundo subterráneo de Yomi, pero rompió su promesa de no mirarla: al ver su cuerpo en putrefacción, huyó y selló la entrada del mundo de los muertos con una roca. Izanagi e Izanami eran la pareja creadora de Japón.\n\nFuente: https://fr.wikipedia.org/wiki/Izanagi",
+    "astuce": "Al lavarse de Yomi, Izanagi hizo nacer a Amaterasu de su ojo izquierdo y a Susanoo de su nariz."
+  },
+  {
+    "id": "1493f3d3-ac49-40b1-a8a4-9b61c231c045",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio del caos y la violencia mató y despedazó a su hermano Osiris por celos?",
+    "reponse": "Seth",
+    "choix": [
+      "Seth",
+      "Apofis",
+      "Sobek",
+      "Jnum"
+    ],
+    "notesParChoix": null,
+    "explication": "Tras despedazar a Osiris en catorce trozos (según Plutarco) y esparcirlos por todo el país, Seth se enfrentó más tarde a su sobrino Horus en una larga lucha por el trono de Egipto, que ganó Horus. Apofis, en cambio, es la serpiente del caos a la que Seth arponea para defender la barca de Ra.\n\nFuente: https://fr.wikipedia.org/wiki/Seth",
+    "astuce": null
+  },
+  {
+    "id": "5317b9ad-97c1-4bc1-8996-69be880da47c",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio del mundo subterráneo juzga las almas de los muertos y reina en el más allá?",
+    "reponse": "Osiris",
+    "choix": [
+      "Osiris",
+      "Anubis",
+      "Seth",
+      "Thot"
+    ],
+    "notesParChoix": {
+      "Anubis": "Dios con cabeza de cánido de las necrópolis y del embalsamamiento: guía a la persona difunta y vigila la balanza del pesaje del corazón, pero quien juzga y reina es Osiris.",
+      "Seth": "Dios del desorden y la tormenta, señor de los desiertos: es el asesino de Osiris, no el rey de los muertos.",
+      "Thot": "Dios de la escritura con cabeza de ibis, escriba de los dioses: en el tribunal de Osiris anota el resultado del pesaje."
+    },
+    "explication": "Asesinado y despedazado por su celoso hermano Seth, Osiris fue resucitado por su esposa Isis; este mito de muerte y resurrección se convirtió en el modelo del paso al más allá para todos los egipcios. Su nombre se escribe con el jeroglífico del trono.\n\nFuente: https://fr.wikipedia.org/wiki/Osiris",
+    "astuce": "Anubis pesa el corazón, Thot anota el veredicto y Osiris preside, sentado en su trono."
+  },
+  {
+    "id": "c2f81825-b137-48ec-9261-eb18f440e2ac",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio con cabeza de ibis está asociado a la escritura, la sabiduría y la luna?",
+    "reponse": "Thot",
+    "choix": [
+      "Thot",
+      "Anubis",
+      "Horus",
+      "Jnum"
+    ],
+    "notesParChoix": null,
+    "explication": "Considerado el escriba de los dioses, según la tradición del antiguo Egipto habría inventado la escritura jeroglífica.\n\nFuente: https://fr.wikipedia.org/wiki/Thot",
+    "astuce": "Anubis el chacal, Horus el halcón, Jnum el carnero: para Thot, el largo pico del ibis."
+  },
+  {
+    "id": "e3254b1f-3b0f-4dce-955a-7a2f83779060",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio con cabeza de carnero modela a los humanos y su ka en un torno de alfarero y abre la caverna de donde brota la crecida del Nilo en Elefantina?",
+    "reponse": "Jnum",
+    "choix": [
+      "Jnum",
+      "Sobek",
+      "Ra",
+      "Ptah"
+    ],
+    "notesParChoix": {
+      "Sobek": "No tiene cabeza de carnero ni modela a los humanos.",
+      "Ra": "No modela a los humanos en un torno de alfarero.",
+      "Ptah": "No tiene cabeza de carnero y nada lo vincula con Elefantina."
+    },
+    "explication": "Modelaba a sus criaturas con el limo del Nilo. Se le veneraba sobre todo en Elefantina y en Esna, donde formaba tríada con las diosas Satis y Anukis.\n\nFuente: https://fr.wikipedia.org/wiki/Khnoum",
+    "astuce": "El nombre completo de Keops era Jnum-Jufu: «Jnum me protege»."
+  },
+  {
+    "id": "4bb0a6e0-53e6-4260-b229-2f49fdab271b",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio con cabeza de cocodrilo, asociado a la fuerza militar y la fertilidad del Nilo, se veneraba sobre todo en Cocodrilópolis, en la región de El Fayum?",
+    "reponse": "Sobek",
+    "choix": [
+      "Sobek",
+      "Seth",
+      "Jnum",
+      "Ra"
+    ],
+    "notesParChoix": {
+      "Seth": "Dios del desorden, la tormenta y la violencia, representado con la cabeza de un animal híbrido de hocico afilado, no de cocodrilo.",
+      "Jnum": "Dios carnero creador, con culto centrado en Elefantina.",
+      "Ra": "Dios solar con cabeza de halcón; Sobek se asoció con él como Sobek-Ra, pero Ra no es un dios cocodrilo."
+    },
+    "explication": "Temido y venerado por la potencia del cocodrilo, Sobek encarnaba la fuerza militar y la fertilidad ligada al Nilo; su principal centro de culto, Cocodrilópolis, en El Fayum, albergaba cocodrilos sagrados.\n\nFuente: https://fr.wikipedia.org/wiki/Sobek",
+    "astuce": null
+  },
+  {
+    "id": "fa57ad84-6f24-4773-b8f6-f0d760b99df6",
+    "statut": "traduite",
+    "enonce": "¿Qué gigante de fuego, guardián de Muspelheim y armado con una espada llameante, se enfrentará a Freyr e incendiará el mundo entero en el Ragnarök?",
+    "reponse": "Surtr",
+    "choix": [
+      "Surtr",
+      "Fenrir",
+      "Thrym",
+      "Hrym"
+    ],
+    "notesParChoix": {
+      "Fenrir": "Es un lobo, no un gigante de fuego, y no es quien se enfrenta a Freyr.",
+      "Thrym": "Rey de Jötunheim, muerto mucho antes del Ragnarök: no es quien se enfrenta a Freyr.",
+      "Hrym": "Gigante que, según algunas fuentes, guía por mar las fuerzas del caos."
+    },
+    "explication": "Su nombre deriva del nórdico antiguo svartr, «negro». Freyr sucumbe ante él por no tener ya su espada mágica; después, Surtr incendia toda la tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Surt",
+    "astuce": "La isla volcánica nacida en 1963 frente a Islandia se llama Surtsey: la isla de Surtr."
+  },
+  {
+    "id": "80a99f49-a93b-42ca-89aa-76ff811a1f94",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe de la mitología mesopotámica, rey legendario de la ciudad de Uruk, parte en busca de la inmortalidad tras la muerte de su amigo más querido?",
+    "reponse": "Gilgamesh",
+    "choix": [
+      "Gilgamesh",
+      "Sargón",
+      "Enmerkar",
+      "Ziusudra"
+    ],
+    "notesParChoix": {
+      "Sargón": "Sargón de Acad, fundador del imperio acadio, es un rey histórico y no un rey legendario de Uruk.",
+      "Enmerkar": "Otro rey legendario de Uruk, héroe de las leyendas de Aratta, pero no de una búsqueda de la inmortalidad.",
+      "Ziusudra": "Rey de Shuruppak y héroe sumerio del Diluvio, recibe la inmortalidad de los dioses sin tener que buscarla."
+    },
+    "explication": "La epopeya que lleva su nombre, cuya primera versión conocida se escribió en acadio en tablillas de arcilla hacia el siglo XVIII a. C., está entre las obras literarias más antiguas de la humanidad.\n\nFuente: https://fr.wikipedia.org/wiki/Épopée_de_Gilgamesh",
+    "astuce": null
+  },
+  {
+    "id": "acc2676e-6375-4754-be91-a4d0f2e4a3dd",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe griego decapitó a la única gorgona mortal mirándola solo en el reflejo de su escudo pulido?",
+    "reponse": "Perseo",
+    "choix": [
+      "Perseo",
+      "Teseo",
+      "Belerofonte",
+      "Jasón"
+    ],
+    "notesParChoix": {
+      "Teseo": "Vencedor del Minotauro en el laberinto de Creta.",
+      "Belerofonte": "Vencedor de la Quimera, montado en Pegaso, el caballo alado nacido de la sangre de la gorgona que decapitó Perseo.",
+      "Jasón": "Jefe de los argonautas, que fue a conquistar el vellocino de oro."
+    },
+    "explication": "Se lleva la cabeza en un zurrón: conserva su poder petrificante, y Perseo lo usa después para convertir en piedra a Fineo, rival por Andrómeda, y luego al rey Polidectes.\n\nFuente: https://fr.wikipedia.org/wiki/Pers%C3%A9e",
+    "astuce": "Pegaso nace del cuello cortado de Medusa: Perseo da el tajo; Belerofonte solo lo monta."
+  },
+  {
+    "id": "4de62f95-d7e2-4ab1-9efb-f42b5174e704",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe griego voló con alas de plumas y cera fabricadas por su padre y cayó por acercarse demasiado al Sol?",
+    "reponse": "Ícaro",
+    "choix": [
+      "Ícaro",
+      "Perseo",
+      "Belerofonte",
+      "Faetón"
+    ],
+    "notesParChoix": {
+      "Perseo": "Vuela gracias a las sandalias aladas de Hermes y no cae: decapita a Medusa y libera a Andrómeda.",
+      "Belerofonte": "Vuela sobre Pegaso y cae al querer llegar al Olimpo: Zeus envía un tábano a picar al caballo alado. No hay alas de cera.",
+      "Faetón": "Hijo de Helios, toma prestado el carro del Sol, pierde el control y muere fulminado por Zeus: un carro, no alas."
+    },
+    "explication": "Su padre Dédalo, arquitecto del laberinto de Creta, le había advertido que no volara ni muy bajo (la humedad le pesaría en las alas) ni muy alto; Ícaro, ebrio de vuelo, ignoró el aviso y se hundió en el mar que desde entonces lleva su nombre: el mar de Icaria.\n\nFuente: https://fr.wikipedia.org/wiki/Icare",
+    "astuce": null
+  },
+  {
+    "id": "f98933b3-c2f2-48bd-a266-6d1442490d61",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe griego, vencedor del jabalí de Calidón, tenía la vida ligada a un tizón que su madre Altea acabó arrojando al fuego para castigarlo por matar a sus tíos?",
+    "reponse": "Meleagro",
+    "choix": [
+      "Meleagro",
+      "Peleo",
+      "Admeto",
+      "Céfalo"
+    ],
+    "notesParChoix": {
+      "Peleo": "Participó en la cacería de Calidón, pero no fue él quien mató al jabalí, y ningún tizón sostenía su vida.",
+      "Admeto": "También estuvo en la cacería de Calidón, sin abatir a la bestia ni depender de un tizón.",
+      "Céfalo": "No figura en la lista de cazadores de Calidón de Apolodoro y es ajeno a la historia del tizón."
+    },
+    "explication": "Al nacer él, las Moiras predijeron que Meleagro viviría mientras no se consumiera un tizón; cuando mató a sus tíos en una disputa tras la caza del jabalí de Calidón, su madre Altea arrojó el tizón al fuego y causó su muerte.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9l%C3%A9agre_(mythologie)",
+    "astuce": "Sus hermanas lo lloraron tanto que Artemisa las hizo gallinas de Guinea: las meleágrides."
+  },
+  {
+    "id": "a08aa369-5622-4eeb-9d9c-c51897b059e2",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe fenicio, que partió en busca de su hermana raptada por Zeus, fundó Tebas tras matar un dragón y sembrar sus dientes, de los que nacieron guerreros armados?",
+    "reponse": "Cadmo",
+    "choix": [
+      "Cadmo",
+      "Cílix",
+      "Dánao",
+      "Erictonio"
+    ],
+    "notesParChoix": {
+      "Cílix": "Hermano de Cadmo, que también salió a buscar a su hermana; se estableció en Asia Menor, que tomó su nombre: Cilicia.",
+      "Dánao": "Funda el linaje de Argos y es padre de las Danaides.",
+      "Erictonio": "Rey legendario de Atenas nacido de la tierra."
+    },
+    "explication": "Cadmo, hijo del rey fenicio Agénor, fundó Tebas tras vencer a un dragón consagrado a Ares; de los dientes sembrados surgieron los espartos, guerreros de los que sobrevivieron cinco para construir la ciudad con él.\n\nFuente: https://fr.wikipedia.org/wiki/Cadmos",
+    "astuce": "Según Heródoto, Cadmo y sus fenicios llevaron a los griegos su alfabeto."
+  }
+]

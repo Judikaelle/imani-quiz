@@ -1,0 +1,821 @@
+[
+  {
+    "id": "fca0741e-2752-4bd3-a91f-280a505d2917",
+    "statut": "traduite",
+    "enonce": "Con unos 4 420 metros, ¿cuál es la cumbre más alta de los Estados Unidos contiguos, sin contar Alaska ni Hawái?",
+    "reponse": "Monte Whitney",
+    "choix": [
+      "Monte Whitney",
+      "Pikes Peak",
+      "Monte Rainier",
+      "Longs Peak"
+    ],
+    "notesParChoix": {
+      "Pikes Peak": "Cumbre emblemática de Colorado, de solo unos 4 300 m.",
+      "Monte Rainier": "Punto más alto del estado de Washington, un volcán de unos 4 390 m.",
+      "Longs Peak": "Cumbre de Colorado en las Rocosas, de unos 4 345 m."
+    },
+    "explication": "Punto más alto de Sierra Nevada, en California, lleva desde 1864 el nombre del geólogo californiano Josiah Whitney.\n\nFuente: https://fr.wikipedia.org/wiki/Mont_Whitney",
+    "astuce": "El Rainier pierde el título por 29 metros: 4 392 m frente a los 4 421 m del Whitney."
+  },
+  {
+    "id": "e836c09c-5450-48ce-9c53-c4317336d94f",
+    "statut": "traduite",
+    "enonce": "Desde 1999, ¿qué ciudad nueva alberga el centro administrativo federal de Malasia, aunque Kuala Lumpur siga siendo la capital oficial?",
+    "reponse": "Putrajaya",
+    "choix": [
+      "Putrajaya",
+      "Johor Bahru",
+      "George Town",
+      "Ipoh"
+    ],
+    "notesParChoix": {
+      "Johor Bahru": "Gran ciudad malasia en la frontera con Singapur, sin estatus administrativo federal.",
+      "George Town": "Capital del estado de Penang, ciudad histórica, no la capital federal.",
+      "Ipoh": "Capital del estado de Perak, sin papel en la administración federal."
+    },
+    "explication": "Impulsada en 1995 por el primer ministro Mahathir Mohamad para descongestionar Kuala Lumpur, Putrajaya alberga hoy la mayoría de los ministerios y de la administración federal de Malasia.\n\nFuente: https://fr.wikipedia.org/wiki/Putrajaya",
+    "astuce": "PUTRAjaya honra a Tunku Abdul Rahman Putra, primer jefe de gobierno; jaya es «éxito»."
+  },
+  {
+    "id": "77495dcf-5632-423f-839a-96e341d4a608",
+    "statut": "traduite",
+    "enonce": "Las mediciones batimétricas han revelado que este río africano podría ser el más profundo del mundo, con cañones sumergidos de más de 220 metros. ¿Qué río es?",
+    "reponse": "El río Congo",
+    "choix": [
+      "El río Congo",
+      "El río Níger",
+      "El río Zambeze",
+      "El río Orange"
+    ],
+    "notesParChoix": {
+      "El río Níger": "3.º río de África por longitud, en un gran bucle por el Sahel.",
+      "El río Zambeze": "Alimenta las cataratas Victoria, en África austral.",
+      "El río Orange": "Principal río de Sudáfrica, mucho menos profundo que el Congo."
+    },
+    "explication": "El Congo cruza dos veces el ecuador: su cuenca se extiende por ambos hemisferios, cuyas estaciones de lluvias se alternan, lo que mantiene su caudal regular todo el año.\n\nFuente: https://fr.wikipedia.org/wiki/Fleuve_Congo",
+    "astuce": null
+  },
+  {
+    "id": "776bc8bb-7fe8-40df-bf9c-3d82e47ba569",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Dodoma?",
+    "reponse": "Tanzania",
+    "choix": [
+      "Tanzania",
+      "Kenia",
+      "Mozambique",
+      "Uganda"
+    ],
+    "notesParChoix": null,
+    "explication": "Dodoma, en el centro del país, fue elegida en 1973 para sustituir a Dar es-Salam, el gran puerto del océano Índico, considerado demasiado excéntrico. El traslado se arrastró durante décadas: la Asamblea Nacional solo tiene allí su sede desde 1996, y el gobierno no se instaló de verdad hasta finales de los años 2010. Dar es-Salam sigue siendo la ciudad más grande y el corazón económico. El país nació en 1964 de la unión de TANganica y ZANzíbar, de ahí su nombre.",
+    "astuce": null
+  },
+  {
+    "id": "c7cbc57d-2a0c-4084-b574-b54651f40384",
+    "statut": "traduite",
+    "enonce": "¿En qué año se decide trasladar la capital a Abuya, una ciudad nueva por construir en el centro del país?",
+    "reponse": "1976",
+    "choix": [
+      "1976",
+      "1991",
+      "1966",
+      "1986"
+    ],
+    "notesParChoix": {
+      "1991": "Es el año en que el traslado se hace efectivo, el 12 de diciembre: quince años después de la decisión.",
+      "1966": "Diez años demasiado pronto.",
+      "1986": "Diez años demasiado tarde."
+    },
+    "explication": "El gobierno quería un lugar central, neutral entre las grandes etnias del país, pues la antigua capital se consideraba dominada en exceso por una de ellas; la decisión se anunció el 4 de febrero de 1976.\n\nFuente: https://fr.wikipedia.org/wiki/Abuja",
+    "astuce": "Murtala Mohammed elige Abuya y cae asesinado pocos días después: febrero de 1976."
+  },
+  {
+    "id": "2a9d09f5-bc41-4f8b-9902-9a81ea7f9bbd",
+    "statut": "traduite",
+    "enonce": "Fundado según la tradición en el año 301 d. C., ¿qué microestado totalmente rodeado por Italia se considera la república más antigua del mundo que aún existe?",
+    "reponse": "San Marino",
+    "choix": [
+      "San Marino",
+      "El Vaticano",
+      "Andorra",
+      "Liechtenstein"
+    ],
+    "notesParChoix": {
+      "El Vaticano": "El Estado más pequeño del mundo por superficie, fundado apenas en 1929.",
+      "Andorra": "Coprincipado de los Pirineos, no una república.",
+      "Liechtenstein": "Principado de Europa central, no una república."
+    },
+    "explication": "Encaramada en el monte Titano, la República de San Marino reivindica una continuidad institucional ininterrumpida desde su legendaria fundación por un cantero cristiano, Marino, que huía de las persecuciones romanas.\n\nFuente: https://fr.wikipedia.org/wiki/Saint-Marin",
+    "astuce": null
+  },
+  {
+    "id": "a562cf93-7a33-4b3a-97d8-438a46a41ef2",
+    "statut": "traduite",
+    "enonce": "Inaugurado en 2016 y con 57,1 km, ¿cuál es el túnel ferroviario más largo del mundo?",
+    "reponse": "El túnel de base de San Gotardo",
+    "choix": [
+      "El túnel de base de San Gotardo",
+      "El túnel del canal de la Mancha",
+      "El túnel de Seikan",
+      "El túnel de Lötschberg"
+    ],
+    "notesParChoix": {
+      "El túnel del canal de la Mancha": "Une Francia con el Reino Unido (~50 km), más corto.",
+      "El túnel de Seikan": "Túnel ferroviario japonés (~54 km), algo más corto.",
+      "El túnel de Lötschberg": "Otro túnel alpino suizo, más corto que el de San Gotardo."
+    },
+    "explication": "Excavado bajo el macizo de San Gotardo, en Suiza, este «túnel de base» permite a los trenes cruzar los Alpes a baja altitud, lo que, junto al túnel del Ceneri, abierto en 2020, reduce el viaje Zúrich-Milán a 3 h 17; es además el túnel más profundo del mundo, bajo más de 2 000 m de roca.\n\nFuente: https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard ; https://www.swissinfo.ch/eng/transalpine-ceneri-tunnel-welcomes-first-passenger-service/46221520 ; https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel",
+    "astuce": "57 km bajo los Alpes: quitó el récord al Seikan japonés (54) y deja la Mancha en 50."
+  },
+  {
+    "id": "5dc6d2b4-7869-457e-9ef6-16b5234f7fe5",
+    "statut": "traduite",
+    "enonce": "¿Cuál de estos mares de Europa es el más profundo, con más de 5 000 metros en su punto más bajo?",
+    "reponse": "Mar Mediterráneo",
+    "choix": [
+      "Mar Mediterráneo",
+      "Mar Negro",
+      "Mar Báltico",
+      "Mar del Norte"
+    ],
+    "notesParChoix": {
+      "Mar Negro": "Profundidad máxima de unos 2 200 m: menos de la mitad.",
+      "Mar Báltico": "Mar poco profundo, que apenas supera los 450 m en su punto más hondo.",
+      "Mar del Norte": "Profundidad generalmente modesta, unos 700 m como máximo."
+    },
+    "explication": "Su punto más bajo, la fosa Calipso, está en la fosa Helénica, al suroeste del Peloponeso, en el límite entre las placas africana y euroasiática: más de 5 100 m de fondo, medidos en inmersión en 2020.\n\nFuente: https://fr.wikipedia.org/wiki/Mer_Méditerranée",
+    "astuce": null
+  },
+  {
+    "id": "528837d9-5efd-41fc-8557-96af767e228e",
+    "statut": "traduite",
+    "enonce": "Con unos 1 700 metros de ancho, ¿qué cataratas suelen calificarse como la mayor cortina de agua continua del mundo?",
+    "reponse": "Cataratas Victoria",
+    "choix": [
+      "Cataratas Victoria",
+      "Cataratas del Iguazú",
+      "Cataratas del Niágara",
+      "Salto Ángel"
+    ],
+    "notesParChoix": {
+      "Cataratas del Iguazú": "Vasto sistema de saltos entre Brasil y Argentina, pero fragmentado en unas 275 cascadas distintas.",
+      "Cataratas del Niágara": "Famosas cataratas de Norteamérica, más estrechas (cerca de 1,1 km sumando sus dos frentes) y la mitad de altas (52 m).",
+      "Salto Ángel": "La cascada más alta del mundo, en Venezuela, pero de caudal y anchura mucho menores."
+    },
+    "explication": "En el Zambeze, en la frontera entre Zambia y Zimbabue, las cataratas Victoria no son ni las más altas ni las más anchas del mundo por separado: combinan anchura y altura (hasta 108 m) para formar la mayor cortina de agua continua conocida. Los pueblos ribereños las llaman Mosi-oa-Tunya, «el humo que truena».\n\nFuente: https://fr.wikipedia.org/wiki/Chutes_Victoria",
+    "astuce": null
+  },
+  {
+    "id": "86daacbf-07fe-4d57-b80f-483cd006983b",
+    "statut": "traduite",
+    "enonce": "¿Cuál de los países escandinavos tiene el territorio más extenso en Europa?",
+    "reponse": "Suecia",
+    "choix": [
+      "Suecia",
+      "Noruega",
+      "Finlandia",
+      "Dinamarca"
+    ],
+    "notesParChoix": {
+      "Noruega": "Unos 385 000 km² con Svalbard y Jan Mayen, 324 000 sin ellos: pese a su longitud, va detrás de Suecia.",
+      "Finlandia": "Unos 338 000 km²; además, solo es escandinava en sentido amplio, el de los países nórdicos.",
+      "Dinamarca": "El menor Estado de Escandinavia, con unos 43 000 km²; Groenlandia, que pertenece al reino, está en América del Norte."
+    },
+    "explication": "Suecia abarca unos 450 000 km², lo que la convierte en el quinto país de Europa por superficie, detrás de Rusia, Ucrania, Francia y España.\n\nFuente: https://fr.wikipedia.org/wiki/Su%C3%A8de",
+    "astuce": "Noruega se estira a lo largo, Suecia se extiende a lo ancho: y gana lo ancho."
+  },
+  {
+    "id": "91d4c58d-ee4b-4336-b94b-a9f9a72cc488",
+    "statut": "traduite",
+    "enonce": "Con 24,5 km, ¿qué túnel de carretera noruego es el más largo del mundo?",
+    "reponse": "Túnel de Lærdal",
+    "choix": [
+      "Túnel de Lærdal",
+      "Túnel de San Gotardo",
+      "Túnel del Mont Blanc",
+      "Túnel del canal de la Mancha"
+    ],
+    "notesParChoix": {
+      "Túnel de San Gotardo": "Túnel de carretera alpino suizo, unos 17 km.",
+      "Túnel del Mont Blanc": "Túnel de carretera franco-italiano, unos 11,6 km.",
+      "Túnel del canal de la Mancha": "Túnel ferroviario (no de carretera), de 50,5 km."
+    },
+    "explication": "Para evitar la monotonía de un trayecto tan largo, el túnel está salpicado de tres grandes cavernas iluminadas en azul y amarillo, que dan a quienes conducen un respiro visual.\n\nFuente: https://fr.wikipedia.org/wiki/Tunnel_de_Lærdal",
+    "astuce": null
+  },
+  {
+    "id": "45e5b544-57cd-4da7-b9ea-5deaa38477ca",
+    "statut": "traduite",
+    "enonce": "¿Dónde está el Challenger Deep, el punto más profundo de los océanos, a más de 10 000 metros bajo la superficie?",
+    "reponse": "En la fosa de las Marianas, océano Pacífico",
+    "choix": [
+      "En la fosa de las Marianas, océano Pacífico",
+      "En la fosa de Puerto Rico, océano Atlántico",
+      "En la fosa de Kuriles-Kamchatka, océano Pacífico",
+      "En la fosa de Java, océano Índico"
+    ],
+    "notesParChoix": {
+      "En la fosa de Puerto Rico, océano Atlántico": "El punto más profundo del Atlántico (unos 8 400 m).",
+      "En la fosa de Kuriles-Kamchatka, océano Pacífico": "Fosa profunda del Pacífico norte, pero no la más profunda.",
+      "En la fosa de Java, océano Índico": "El punto más profundo del océano Índico (unos 7 200 m)."
+    },
+    "explication": "El Challenger Deep, en la fosa de las Marianas, es el punto más profundo conocido de los océanos, a unos 10 900 metros bajo la superficie, más que la altura del Everest. Sumergibles tripulados lo han explorado varias veces desde 1960.\n\nFuente: https://fr.wikipedia.org/wiki/Fosse_des_Mariannes",
+    "astuce": "Las MARIANAS, fosa del Pacífico: casi 11 000 m, el Everest desaparecería en ella."
+  },
+  {
+    "id": "22956159-f2af-4770-89e0-7fb5c8e50dc0",
+    "statut": "traduite",
+    "enonce": "Entre los países de más de 10 millones de habitantes, ¿cuál es el más densamente poblado del mundo?",
+    "reponse": "Bangladés",
+    "choix": [
+      "Bangladés",
+      "Singapur",
+      "India",
+      "Vietnam"
+    ],
+    "notesParChoix": null,
+    "explication": "Con más de 170 millones de habitantes en un territorio apenas mayor que Grecia, Bangladés tiene unos 1 300 habitantes por km²: ningún país de más de 10 millones de habitantes es tan denso. Singapur lo es mucho más, pero solo tiene unos 6 millones. Bangladés es además uno de los países más expuestos del mundo a la subida del mar por el cambio climático.\n\nFuente: https://fr.wikipedia.org/wiki/Bangladesh",
+    "astuce": null
+  },
+  {
+    "id": "773804a4-7b07-43ef-bb7d-89e755873f56",
+    "statut": "traduite",
+    "enonce": "¿Qué archipiélago volcánico, a un centenar de kilómetros de la costa africana, es un destino turístico muy popular?",
+    "reponse": "Las islas Canarias",
+    "choix": [
+      "Las islas Canarias",
+      "Las islas Baleares",
+      "Madeira",
+      "Las Azores"
+    ],
+    "notesParChoix": {
+      "Las islas Baleares": "Archipiélago español del Mediterráneo (Mallorca, Menorca, Ibiza), lejos de la costa africana.",
+      "Madeira": "Archipiélago volcánico portugués, a unos 640 km del cabo Juby, en Marruecos.",
+      "Las Azores": "Archipiélago volcánico portugués en pleno Atlántico Norte, a unos 1 450 km de Lisboa."
+    },
+    "explication": "Español, este archipiélago alberga el punto más alto de todo el país: el Teide, en la isla de Tenerife, a más de 3 700 metros de altitud.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%8Eles_Canaries",
+    "astuce": null
+  },
+  {
+    "id": "b919139f-62fc-4449-8131-345c6de2a0b5",
+    "statut": "traduite",
+    "enonce": "¿Qué canal artificial, terminado en 1869, une el mar Mediterráneo con el mar Rojo atravesando Egipto?",
+    "reponse": "El canal de Suez",
+    "choix": [
+      "El canal de Suez",
+      "El canal de Panamá",
+      "El canal de Corinto",
+      "El canal de Kiel"
+    ],
+    "notesParChoix": null,
+    "explication": "Este canal evita a los barcos rodear toda África por el cabo de Buena Esperanza, acortando mucho el viaje entre Europa y Asia; su bloqueo accidental por un portacontenedores en 2021 perturbó el comercio mundial durante varios días.\n\nFuente: https://fr.wikipedia.org/wiki/Canal_de_Suez",
+    "astuce": "Suez, llano y sin esclusas; Panamá, en cambio, sube los barcos con esclusas."
+  },
+  {
+    "id": "cda42b46-4034-4da2-88c0-6a5bf83cc4fb",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto frío, que se extiende sobre todo por el sur de Argentina entre los Andes y el Atlántico, se considera el más grande del continente americano?",
+    "reponse": "El desierto de la Patagonia",
+    "choix": [
+      "El desierto de la Patagonia",
+      "El desierto de Atacama",
+      "El desierto de Sonora",
+      "El desierto de Chihuahua"
+    ],
+    "notesParChoix": {
+      "El desierto de Atacama": "Más al norte, en la costa del Pacífico, y mucho menos extenso.",
+      "El desierto de Sonora": "Desierto cálido de Norteamérica, entre México y Estados Unidos.",
+      "El desierto de Chihuahua": "Vasto desierto cálido del norte de México, que alcanza el suroeste de Estados Unidos."
+    },
+    "explication": "Frente a la imagen habitual de un desierto caluroso, la Patagonia tiene vientos secos y violentos y heladas nocturnas que pueden darse todo el año. También se la llama estepa patagónica.\n\nFuente: https://fr.wikipedia.org/wiki/Steppe_patagonienne",
+    "astuce": "Atacama es el más seco, la Patagonia el más vasto: el récord de tamaño es del frío."
+  },
+  {
+    "id": "9f0eeb3f-b59c-4483-a177-461ae60cb7a1",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto semiárido, que cubre gran parte de Botsuana y se extiende hacia Namibia y Sudáfrica unos 900 000 km², alberga pese a su aridez sabana arbustiva y abundante fauna?",
+    "reponse": "El Kalahari",
+    "choix": [
+      "El Kalahari",
+      "El Namib",
+      "El Karoo",
+      "El Ogadén"
+    ],
+    "notesParChoix": {
+      "El Namib": "Desierto costero de Namibia, al oeste del Kalahari, considerado el desierto más antiguo del mundo.",
+      "El Karoo": "Región semiárida de Sudáfrica, más al sur que el Kalahari.",
+      "El Ogadén": "Región del sureste de Etiopía, fronteriza con Somalia, sin relación con el Kalahari."
+    },
+    "explication": "A diferencia de un desierto típico, el Kalahari recibe lluvias estacionales suficientes para mantener hierbas y arbustos, lo que permite vivir allí a una fauna variada (leones, jirafas, órix).\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9sert_du_Kalahari",
+    "astuce": null
+  },
+  {
+    "id": "74257865-3181-48a5-a542-0fdeff60f5bd",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto, el más pequeño de los cuatro grandes de Norteamérica, alberga la ciudad de Las Vegas?",
+    "reponse": "El desierto de Mojave",
+    "choix": [
+      "El desierto de Mojave",
+      "El desierto de Sonora",
+      "El desierto de Chihuahua",
+      "La Gran Cuenca"
+    ],
+    "notesParChoix": {
+      "El desierto de Sonora": "Desierto cálido de Arizona, California y el noroeste de México, famoso por sus cactus saguaro.",
+      "El desierto de Chihuahua": "Desierto cálido del norte de México y el suroeste de Estados Unidos, extendido sobre todo en México.",
+      "La Gran Cuenca": "Desierto frío de Nevada y Utah, al norte del Mojave."
+    },
+    "explication": "En el Valle de la Muerte se registró en 1913 una de las temperaturas más altas jamás medidas en la Tierra, 56,7 °C. Su nombre viene de un pueblo indígena, los mojave.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9sert_des_Mojaves",
+    "astuce": null
+  },
+  {
+    "id": "fd8861a2-e07a-4908-a430-b859ef59af8a",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto, compartido entre India y Pakistán, se considera el más densamente poblado del mundo, con unos 83 habitantes por km²?",
+    "reponse": "El desierto de Thar",
+    "choix": [
+      "El desierto de Thar",
+      "El desierto del Néguev",
+      "El desierto del Sinaí",
+      "El desierto de Siria"
+    ],
+    "notesParChoix": {
+      "El desierto del Néguev": "Desierto del sur de Israel, mucho menos poblado.",
+      "El desierto del Sinaí": "Península desértica egipcia entre África y Asia.",
+      "El desierto de Siria": "Vasto desierto pedregoso de Oriente Medio, poco poblado."
+    },
+    "explication": "Situado sobre todo en el estado indio de Rajastán (y llamado desierto de Cholistán del lado pakistaní), el Thar está atravesado por el canal Indira Gandhi: empezado en 1958 y terminado en 2010, este canal de 650 km, el más largo de India, ha ampliado allí las zonas cultivadas.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9sert_de_Thar ; https://en.wikipedia.org/wiki/Indira_Gandhi_Canal ; https://auburn.edu/cosam/departments/geosciences/geosciences-faculty/chaney/ibtwater/indira_gandhi.htm",
+    "astuce": null
+  },
+  {
+    "id": "9a7117b0-54cb-48cd-957f-b14380ebd114",
+    "statut": "traduite",
+    "enonce": "¿Qué desierto, en Chile, se considera uno de los lugares más áridos del mundo, con estaciones que nunca han registrado lluvia?",
+    "reponse": "El desierto de Atacama",
+    "choix": [
+      "El desierto de Atacama",
+      "El desierto de Gobi",
+      "El desierto del Kalahari",
+      "El desierto de Sonora"
+    ],
+    "notesParChoix": {
+      "El desierto de Gobi": "Desierto de Asia, entre el norte de China y el sur de Mongolia.",
+      "El desierto del Kalahari": "Región seca de África austral, sobre todo en Botsuana, hasta Namibia y Sudáfrica.",
+      "El desierto de Sonora": "Desierto de Norteamérica, entre el suroeste de Estados Unidos y el norte de México, famoso por sus cactus saguaro."
+    },
+    "explication": "Su extrema sequedad y su cielo despejado lo convierten además en uno de los mejores lugares del mundo para la observación astronómica, con varios grandes observatorios internacionales.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9sert_d%27Atacama",
+    "astuce": null
+  },
+  {
+    "id": "b15776cf-0b11-4839-86f9-fc3c64995f32",
+    "statut": "traduite",
+    "enonce": "¿Qué estrecho, de poco más de 80 km en su punto más angosto, separa Asia de América del Norte entre Rusia y Alaska?",
+    "reponse": "El estrecho de Bering",
+    "choix": [
+      "El estrecho de Bering",
+      "El estrecho de Magallanes",
+      "El estrecho de Malaca",
+      "El estrecho de Ormuz"
+    ],
+    "notesParChoix": null,
+    "explication": "Debe su nombre al navegante danés Vitus Bering, al servicio de Rusia, que lo cruzó en 1728. En las glaciaciones, el mar más bajo dejaba al descubierto un puente de tierra, Beringia, por el que los primeros seres humanos habrían llegado a América.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9troit_de_B%C3%A9ring",
+    "astuce": null
+  },
+  {
+    "id": "a8ecd94f-d7f7-4162-838c-6b06a1d79bc0",
+    "statut": "traduite",
+    "enonce": "¿Qué estrecho, que separa Europa de Asia, une el mar de Mármara con el mar Negro?",
+    "reponse": "El estrecho del Bósforo",
+    "choix": [
+      "El estrecho del Bósforo",
+      "El estrecho de los Dardanelos",
+      "El estrecho de Gibraltar",
+      "El estrecho de Ormuz"
+    ],
+    "notesParChoix": {
+      "El estrecho de los Dardanelos": "También separa Europa de Asia, pero une el mar de Mármara con el mar Egeo.",
+      "El estrecho de Gibraltar": "Une el Mediterráneo con el océano Atlántico, entre España y Marruecos.",
+      "El estrecho de Ormuz": "Une el golfo Pérsico con el golfo de Omán, entre Irán y la península arábiga."
+    },
+    "explication": "Este estrecho estratégico, uno de los más angostos del mundo para la navegación internacional, separa las orillas europea y asiática de Estambul.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9troit_du_Bosphore",
+    "astuce": "Bósforo del lado del mar Negro y Estambul, Dardanelos del lado del Egeo: Mármara en medio."
+  },
+  {
+    "id": "570012c7-2c7b-4ac6-a3e9-8596643354e0",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la segunda montaña más alta de África, con 5 199 metros?",
+    "reponse": "El monte Kenia",
+    "choix": [
+      "El monte Kenia",
+      "El monte Meru",
+      "Los montes Rwenzori",
+      "El Ras Dashen"
+    ],
+    "notesParChoix": {
+      "El monte Meru": "Volcán tanzano (4 562 m), vecino del Kilimanjaro.",
+      "Los montes Rwenzori": "Cordillera entre Uganda y la RD del Congo; su punto más alto, el pico Margarita (5 109 m), es la tercera cumbre de África.",
+      "El Ras Dashen": "La cumbre más alta de Etiopía (unos 4 550 m)."
+    },
+    "explication": "El monte Kenia es un volcán extinto que dio nombre al país; en África solo lo supera el Kilimanjaro. Su cercanía al ecuador, con glaciares en la cumbre, lo hace una curiosidad geográfica notable.\n\nFuente: https://fr.wikipedia.org/wiki/Mont_Kenya",
+    "astuce": "El Kilimanjaro para Tanzania, la plata para el vecino: el monte Kenia."
+  },
+  {
+    "id": "231f45ac-d515-4915-8b34-f1b4343924f0",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país más poblado de África?",
+    "reponse": "Nigeria",
+    "choix": [
+      "Nigeria",
+      "Etiopía",
+      "Egipto",
+      "República Democrática del Congo"
+    ],
+    "notesParChoix": null,
+    "explication": "Con más de 235 millones de habitantes en 2025, Nigeria es además el sexto país más poblado del mundo. Más de una de cada siete personas africanas vive allí, y supera con creces a Etiopía, el segundo país más poblado del continente. Las proyecciones de la ONU de 2024 lo sitúan cuarto en 2100, tras India, China y Pakistán.\n\nFuente: https://fr.wikipedia.org/wiki/Nigeria",
+    "astuce": null
+  },
+  {
+    "id": "b2a708fe-6bbc-4192-9ccf-5c4673e9a349",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país más extenso de Centroamérica?",
+    "reponse": "Nicaragua",
+    "choix": [
+      "Nicaragua",
+      "Guatemala",
+      "Honduras",
+      "Panamá"
+    ],
+    "notesParChoix": null,
+    "explication": "Con unos 130 000 km², supera a Honduras (unos 112 000 km²). Alberga además el lago Nicaragua, el mayor lago de agua dulce de Centroamérica, donde vive el tiburón toro, capaz de tolerar el agua dulce.\n\nFuente: https://fr.wikipedia.org/wiki/Nicaragua",
+    "astuce": "Nicaragua es casi un cuarto de Francia: bastante para ser el gigante de Centroamérica."
+  },
+  {
+    "id": "ba9b05ae-fd17-49a0-81a8-e65e75f34749",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el lago más grande situado por completo en Canadá, en los Territorios del Noroeste, con unos 31 000 km²?",
+    "reponse": "El Gran Lago del Oso",
+    "choix": [
+      "El Gran Lago del Oso",
+      "El Gran Lago del Esclavo",
+      "El lago Winnipeg",
+      "El lago Superior"
+    ],
+    "notesParChoix": {
+      "El Gran Lago del Esclavo": "Segundo mayor lago enteramente canadiense (unos 28 500 km²), también en los Territorios del Noroeste.",
+      "El lago Winnipeg": "Gran lago de Manitoba, más pequeño (~24 500 km²).",
+      "El lago Superior": "El mayor lago de agua dulce del mundo por superficie, pero compartido con Estados Unidos."
+    },
+    "explication": "En Canadá, solo los lagos Superior y Hurón, compartidos con Estados Unidos, son mayores. A caballo sobre el círculo polar ártico, el Gran Lago del Oso alcanza 446 metros de profundidad y desagua en el río Mackenzie por el río Gran Oso.\n\nFuente: https://en.wikipedia.org/wiki/Great_Bear_Lake",
+    "astuce": "El del Oso, el más extenso; el del Esclavo, el más profundo (614 m): cada uno su récord."
+  },
+  {
+    "id": "8009a2c4-8879-47ee-b5a3-1f189e4760c7",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país más grande de África por superficie?",
+    "reponse": "Argelia",
+    "choix": [
+      "Argelia",
+      "República Democrática del Congo",
+      "Sudán",
+      "Libia"
+    ],
+    "notesParChoix": {
+      "República Democrática del Congo": "Segundo país de África por superficie (2 345 410 km²), justo detrás de Argelia (2 381 741 km²).",
+      "Sudán": "El país más grande de África hasta la independencia de Sudán del Sur en 2011; ya solo es tercero.",
+      "Libia": "Cuarto país de África por superficie (1 759 540 km²)."
+    },
+    "explication": "Desde la división de Sudán en 2011, Argelia, en su gran mayoría desértica, es el país más extenso del continente africano.\n\nFuente: https://fr.wikipedia.org/wiki/Alg%C3%A9rie",
+    "astuce": null
+  },
+  {
+    "id": "10bf9240-6200-4869-aa2e-c11bb28e5dd2",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el mayor Estado archipiélago del mundo, formado por más de 17 000 islas?",
+    "reponse": "Indonesia",
+    "choix": [
+      "Indonesia",
+      "Filipinas",
+      "Japón",
+      "Polinesia Francesa"
+    ],
+    "notesParChoix": null,
+    "explication": "Solo una parte de esas islas está habitada de forma permanente; Indonesia es además el país de mayoría musulmana más poblado del mundo, con más de 270 millones de habitantes.\n\nFuente: https://fr.wikipedia.org/wiki/Indon%C3%A9sie",
+    "astuce": "Indo-NESIA: «nêsos» es isla en griego, las islas de la India. Filipinas solo tiene 7 600."
+  },
+  {
+    "id": "a45a4a82-5a2f-4d7e-b0bc-1a2a0717754b",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la montaña más alta de África, un volcán situado en Tanzania?",
+    "reponse": "El Kilimanjaro",
+    "choix": [
+      "El Kilimanjaro",
+      "El monte Kenia",
+      "Los montes Rwenzori",
+      "El monte Meru"
+    ],
+    "notesParChoix": {
+      "El monte Kenia": "Segunda cumbre de África (5 199 m), en Kenia y no en Tanzania.",
+      "Los montes Rwenzori": "Cordillera de rocas metamórficas entre Uganda y la RD del Congo, con un máximo de 5 109 m: no es un volcán.",
+      "El monte Meru": "También un volcán de Tanzania, vecino del Kilimanjaro, pero menos alto (4 565 m)."
+    },
+    "explication": "Con 5 892 metros según una medición de 2008 (a menudo se lee 5 895 m), es además una de las «Siete Cumbres» (la más alta de cada continente) y la montaña aislada más alta del mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Kilimandjaro",
+    "astuce": "Glaciares a tres grados del ecuador, mil metros más alto que el Mont Blanc."
+  },
+  {
+    "id": "0790f8e6-8b1a-4a95-817d-ff1c149fe3da",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la montaña más alta de Europa, con unos 5 642 metros, en el Cáucaso ruso?",
+    "reponse": "El monte Elbrús",
+    "choix": [
+      "El monte Elbrús",
+      "El Mont Blanc",
+      "El Dykh-Tau",
+      "El Kazbek"
+    ],
+    "notesParChoix": {
+      "El Mont Blanc": "La cumbre más alta de los Alpes (4 806 m), muy por detrás del Elbrús.",
+      "El Dykh-Tau": "2.ª cumbre del Cáucaso (5 205 m), mucho menos conocida que el Elbrús.",
+      "El Kazbek": "Volcán inactivo del Cáucaso (unos 5 050 m), en Georgia, muy cerca de la frontera rusa."
+    },
+    "explication": "Volcán inactivo del Cáucaso, en Rusia, el Elbrús supera al Mont Blanc en más de 800 metros, aunque su posición en los confines de Europa y Asia hace a veces que se discuta su condición de cumbre más alta de Europa.\n\nFuente: https://fr.wikipedia.org/wiki/Mont_Elbrouz",
+    "astuce": null
+  },
+  {
+    "id": "3608bead-eb2d-4b28-9c19-4b8f8a622b87",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la montaña más alta de la Antártida, con 4 892 metros?",
+    "reponse": "El monte Vinson",
+    "choix": [
+      "El monte Vinson",
+      "El monte Erebus",
+      "El monte Sidley",
+      "El monte Kirkpatrick"
+    ],
+    "notesParChoix": {
+      "El monte Erebus": "El volcán activo más austral del mundo (3 794 m), en la isla de Ross.",
+      "El monte Sidley": "El volcán más alto de la Antártida (4 181 o 4 285 m según las mediciones), en la Tierra de Marie Byrd.",
+      "El monte Kirkpatrick": "El punto más alto de los montes Transantárticos (4 528 m), 364 m por debajo del monte Vinson."
+    },
+    "explication": "En los montes Ellsworth, el monte Vinson, punto más alto del macizo Vinson, no se escaló por primera vez hasta 1966; techo de la Antártida, es una de las «siete cumbres», las más altas de cada continente, que coleccionan quienes practican alpinismo. Su altitud se revisó a 4 892 metros en una medición con GPS en 2004.\n\nFuente: https://fr.wikipedia.org/wiki/Massif_Vinson",
+    "astuce": "Como el portaaviones USS Carl Vinson: ambos llevan el nombre de un mismo político de Georgia."
+  },
+  {
+    "id": "7a6b870f-4927-4e05-b27d-306732ef45de",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el río más largo enteramente francés que desemboca en el océano Atlántico?",
+    "reponse": "El Loira",
+    "choix": [
+      "El Loira",
+      "El Sena",
+      "El Ródano",
+      "El Garona"
+    ],
+    "notesParChoix": {
+      "El Sena": "También enteramente francés, pero más corto (unos 775 km), y desemboca en el canal de la Mancha.",
+      "El Ródano": "Nace en Suiza, en el glaciar del Ródano, y desemboca en el Mediterráneo.",
+      "El Garona": "Nace en España, en el valle de Arán: no es enteramente francés."
+    },
+    "explication": "Con más de 1 000 km, está bordeado de numerosos castillos del Renacimiento, y su valle, entre Sully-sur-Loire y Chalonnes-sur-Loire, es Patrimonio Mundial de la UNESCO desde 2000.\n\nFuente: https://fr.wikipedia.org/wiki/Loire_(fleuve)",
+    "astuce": null
+  },
+  {
+    "id": "c6df6487-c205-4909-b348-3ce077ba844e",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el sistema fluvial más largo de Norteamérica, de unos 6 000 km?",
+    "reponse": "El Misisipi-Misuri",
+    "choix": [
+      "El Misisipi-Misuri",
+      "El San Lorenzo",
+      "El Colorado",
+      "El Mackenzie"
+    ],
+    "notesParChoix": {
+      "El San Lorenzo": "Une los Grandes Lagos con el Atlántico, pero es mucho más corto (~3 060 km).",
+      "El Colorado": "Escultor del Gran Cañón, pero de solo unos 2 330 km.",
+      "El Mackenzie": "El río más largo de Canadá (1 738 km); con el río de la Paz y el Finlay forma un sistema de unos 4 241 km, que desemboca en el Ártico."
+    },
+    "explication": "Al sumar al Misuri, su principal afluente, el curso del Misisipi aguas abajo de su confluencia, el sistema alcanza de 5 970 a 6 275 km según las mediciones: el más largo de Norteamérica y el cuarto del mundo.\n\nFuente: https://fr.wikipedia.org/wiki/Liste_des_plus_longs_cours_d%27eau",
+    "astuce": "Dos MIS seguidos: el MISuri y luego el MISisipi hasta el golfo de México."
+  },
+  {
+    "id": "cf731746-88bc-4bed-83e9-331ac3c40277",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el Estado independiente más pequeño de Sudamérica por superficie?",
+    "reponse": "Surinam",
+    "choix": [
+      "Surinam",
+      "Uruguay",
+      "Guyana",
+      "Ecuador"
+    ],
+    "notesParChoix": {
+      "Uruguay": "Algo más extenso: unos 176 000 km², frente a unos 164 000 de Surinam.",
+      "Guyana": "Su vecino del oeste, anglófono, y bastante más grande.",
+      "Ecuador": "Todavía más grande: más de 250 000 km²."
+    },
+    "explication": "Antigua colonia neerlandesa, con el neerlandés como idioma oficial, es independiente desde el 25 de noviembre de 1975. La Guayana Francesa, su vecina del este, es aún más pequeña, pero es un territorio francés, no un Estado.\n\nFuente: https://fr.wikipedia.org/wiki/Suriname",
+    "astuce": "Guyana habla inglés, Surinam neerlandés: de los dos vecinos, el neerlandés es el menor."
+  },
+  {
+    "id": "7b17c15a-3f74-4dbb-a8d7-11ccc0dd313d",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el Estado soberano más pequeño del mundo, enclavado en la ciudad de Roma?",
+    "reponse": "El Vaticano",
+    "choix": [
+      "El Vaticano",
+      "Mónaco",
+      "San Marino",
+      "Liechtenstein"
+    ],
+    "notesParChoix": {
+      "Mónaco": "Segundo Estado más pequeño del mundo (2,08 km²), a orillas del Mediterráneo y rodeado de municipios franceses, lejos de Roma.",
+      "San Marino": "Microestado enclavado en Italia, entre Emilia-Romaña y Las Marcas, no en Roma; quinto Estado más pequeño del mundo.",
+      "Liechtenstein": "Principado alpino de 160 km², entre Suiza y Austria."
+    },
+    "explication": "Con 0,44 km², el Vaticano ocupa más o menos la quinta parte de Mónaco, el segundo Estado más pequeño del mundo; es además el menos poblado. Su territorio, en parte amurallado, incluye la plaza de San Pedro.\n\nFuente: https://fr.wikipedia.org/wiki/Vatican",
+    "astuce": null
+  },
+  {
+    "id": "c5919ee7-1272-43ee-aa31-c63bbdbddb77",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el océano más grande del planeta?",
+    "reponse": "El océano Pacífico",
+    "choix": [
+      "El océano Pacífico",
+      "El océano Atlántico",
+      "El océano Índico",
+      "El océano Ártico"
+    ],
+    "notesParChoix": null,
+    "explication": "El Pacífico cubre cerca de un tercio de la superficie total de la Tierra, más que todas las tierras emergidas juntas.\n\nFuente: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Pacifique",
+    "astuce": "Magallanes lo llamó pacífico: tras su estrecho, el mar le pareció sorprendentemente en calma."
+  },
+  {
+    "id": "405edf9f-fc2c-40ea-9fea-17ff7ca9e1fa",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el país sin salida al mar más extenso de Sudamérica?",
+    "reponse": "Bolivia",
+    "choix": [
+      "Bolivia",
+      "Paraguay",
+      "Ecuador",
+      "Uruguay"
+    ],
+    "notesParChoix": {
+      "Paraguay": "El otro país sin mar de Sudamérica, pero casi tres veces más pequeño: 406 752 km², frente a 1 098 581 km² de Bolivia.",
+      "Ecuador": "Bañado al oeste por el océano Pacífico, donde están además sus islas Galápagos.",
+      "Uruguay": "Ampliamente abierto al océano Atlántico; su capital, Montevideo, es un puerto del Río de la Plata."
+    },
+    "explication": "El país perdió su único acceso al océano Pacífico a manos de Chile en la guerra del Pacífico (1879-1884), una herida todavía viva en la memoria nacional: de hecho, conserva una armada, en el lago Titicaca.\n\nFuente: https://fr.wikipedia.org/wiki/Bolivie",
+    "astuce": null
+  },
+  {
+    "id": "e369e23f-1352-4a7e-a8d4-1416d943b42f",
+    "statut": "traduite",
+    "enonce": "¿Qué río del Sudeste Asiático, de más de 4 000 km, atraviesa o bordea sucesivamente China, Birmania, Laos, Tailandia, Camboya y Vietnam?",
+    "reponse": "El Mekong",
+    "choix": [
+      "El Mekong",
+      "El Saluén",
+      "El Irawadi",
+      "El río Rojo"
+    ],
+    "notesParChoix": {
+      "El Saluén": "También baja de la meseta tibetana, pero solo toca China, Birmania y Tailandia.",
+      "El Irawadi": "Principal río de Birmania, solo atraviesa un país.",
+      "El río Rojo": "Atraviesa China y Vietnam, mucho más corto que el Mekong."
+    },
+    "explication": "Nacido en la meseta tibetana, el Mekong atraviesa China, Laos, Camboya y Vietnam, y solo bordea Birmania y Tailandia, a las que sirve de frontera. Su delta, al sur de Vietnam, es el «granero de arroz» del país. Su longitud varía según las mediciones, de 4 350 a 4 909 km.\n\nFuente: https://fr.wikipedia.org/wiki/M%C3%A9kong",
+    "astuce": null
+  },
+  {
+    "id": "6dcb4aa8-fd03-4060-b210-10cfb51da37b",
+    "statut": "traduite",
+    "enonce": "¿Qué río atraviesa Egipto de sur a norte?",
+    "reponse": "El Nilo",
+    "choix": [
+      "El Nilo",
+      "El Níger",
+      "El Congo",
+      "El Zambeze"
+    ],
+    "notesParChoix": {
+      "El Níger": "Río de África occidental: nace en Guinea y desemboca en el golfo de Guinea, en Nigeria.",
+      "El Congo": "Río de África central, el segundo del mundo por caudal tras el Amazonas; desemboca en el Atlántico.",
+      "El Zambeze": "Río de África austral, que desemboca en el océano Índico, en Mozambique."
+    },
+    "explication": "Con más de 6 650 km, el Nilo es uno de los dos ríos más largos del mundo, junto con el Amazonas; su crecida anual hizo posible la agricultura y, por tanto, la civilización del Antiguo Egipto.\n\nFuente: https://fr.wikipedia.org/wiki/Nil",
+    "astuce": null
+  },
+  {
+    "id": "79f7f41d-d22c-4a0b-b247-7b107e484929",
+    "statut": "traduite",
+    "enonce": "¿Qué río, el segundo más largo de Europa, atraviesa o bordea diez países, entre ellos Alemania, Austria, Eslovaquia y Hungría?",
+    "reponse": "El Danubio",
+    "choix": [
+      "El Danubio",
+      "El Rin",
+      "El Elba",
+      "El Óder"
+    ],
+    "notesParChoix": {
+      "El Rin": "Unos 1 230 km hasta el mar del Norte; no pasa ni por Eslovaquia ni por Hungría.",
+      "El Elba": "Unos 1 090 km, de Chequia al mar del Norte, pasando por Hamburgo.",
+      "El Óder": "Unos 850 km, de Chequia al Báltico; marca la frontera entre Alemania y Polonia."
+    },
+    "explication": "Con unos 2 850 km, de la Selva Negra al mar Negro, baña cuatro capitales: Viena, Bratislava, Budapest y Belgrado. Su delta, compartido entre Rumanía y Ucrania, es Patrimonio Mundial de la UNESCO.\n\nFuente: https://fr.wikipedia.org/wiki/Danube",
+    "astuce": null
+  },
+  {
+    "id": "b6556b18-4950-452f-b41e-de44e4834f1d",
+    "statut": "traduite",
+    "enonce": "¿Qué gran lago de África perdió más del 90 % de su superficie de agua libre entre los años 1960 y 1980, por las grandes sequías?",
+    "reponse": "El lago Chad",
+    "choix": [
+      "El lago Chad",
+      "El lago Turkana",
+      "El lago Assal",
+      "El lago Nasser"
+    ],
+    "notesParChoix": {
+      "El lago Turkana": "Gran lago desértico de Kenia, no afectado por esta desecación.",
+      "El lago Assal": "Lago salado de Yibuti, el punto más bajo de África.",
+      "El lago Nasser": "Inmenso embalse artificial creado por la presa de Asuán, en Egipto."
+    },
+    "explication": "El lago Chad tenía unos 25 000 km² de agua libre en los años 1960; las sequías de los años 1970 y 1980 lo redujeron a menos de 2 000 km². El regreso de las lluvias desde los años 1990 le devolvió parte de su superficie, estable desde principios de los años 2000: ya no encoge, pero sigue siendo frágil para los millones de personas que dependen de él.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Tchad",
+    "astuce": "Casi como Bretaña en 1960, doce veces menos veinte años después: el lago que dio nombre a Chad."
+  },
+  {
+    "id": "7c10ebc9-abc2-495e-9a90-eceee983d54d",
+    "statut": "traduite",
+    "enonce": "¿Qué lago, el más profundo del mundo con más de 1 600 metros, contiene él solo cerca del 20 % del agua dulce no congelada de la Tierra?",
+    "reponse": "El lago Baikal",
+    "choix": [
+      "El lago Baikal",
+      "El lago Tanganica",
+      "El mar Caspio",
+      "El lago Malaui"
+    ],
+    "notesParChoix": {
+      "El lago Tanganica": "2.º lago más profundo del mundo (1 470 m), en África oriental.",
+      "El mar Caspio": "La mayor masa de agua interior del mundo, pero mucho menos profunda.",
+      "El lago Malaui": "Lago del rift de África oriental, profundo pero muy por detrás del Baikal."
+    },
+    "explication": "En Siberia, el lago Baikal es además uno de los lagos más antiguos del mundo, con unos 25 millones de años. Su agua, excepcionalmente pura, alberga cientos de especies endémicas, como la foca del Baikal.\n\nFuente: https://fr.wikipedia.org/wiki/Lac_Ba%C3%AFkal",
+    "astuce": "El Baikal tiene más agua que los cinco Grandes Lagos de Norteamérica juntos."
+  },
+  {
+    "id": "e00ada5c-a23b-41c6-9244-7be63400ca2c",
+    "statut": "traduite",
+    "enonce": "¿Qué océano baña a la vez la costa este de las Américas y la costa oeste de Europa y África?",
+    "reponse": "El océano Atlántico",
+    "choix": [
+      "El océano Atlántico",
+      "El océano Pacífico",
+      "El océano Índico",
+      "El océano Ártico"
+    ],
+    "notesParChoix": null,
+    "explication": "Nacido de la separación de placas tectónicas hace unos 180 millones de años, sigue ensanchándose unos centímetros al año.\n\nFuente: https://fr.wikipedia.org/wiki/Oc%C3%A9an_Atlantique",
+    "astuce": "Atlántico = el mar de ATLAS: el titán, y la cordillera marroquí junto a su orilla africana."
+  },
+  {
+    "id": "51244d70-58bc-4883-9d9d-dfaf5943c6cc",
+    "statut": "traduite",
+    "enonce": "¿Qué país tiene como capital la ciudad más grande de África, cuya área metropolitana supera los 20 millones de habitantes?",
+    "reponse": "Egipto",
+    "choix": [
+      "Egipto",
+      "Sudán",
+      "Libia",
+      "Etiopía"
+    ],
+    "notesParChoix": {
+      "Sudán": "Su capital, Jartum, en la confluencia del Nilo Blanco y el Nilo Azul, forma un área de unos siete millones de habitantes.",
+      "Libia": "Su capital, Trípoli, apenas supera el millón de habitantes; el país entero no llega a ocho millones.",
+      "Etiopía": "Su capital, Adís Abeba, sede de la Unión Africana, no superaría los 10 millones de habitantes hasta 2050, según la ONU."
+    },
+    "explication": "El Cairo es la ciudad más grande de África y del mundo árabe, con un área metropolitana de más de 20 millones de habitantes, muy cerca de las pirámides de Guiza. Su nombre árabe, Al-Qahira, significa «la Victoriosa».\n\nFuente: https://fr.wikipedia.org/wiki/Grand_Caire",
+    "astuce": null
+  },
+  {
+    "id": "4db0fd3b-699a-4158-900a-4afd0d026cd8",
+    "statut": "traduite",
+    "enonce": "¿Qué país africano está totalmente rodeado por el territorio de Sudáfrica?",
+    "reponse": "Lesoto",
+    "choix": [
+      "Lesoto",
+      "Esuatini",
+      "Botsuana",
+      "Malaui"
+    ],
+    "notesParChoix": {
+      "Esuatini": "Otro reino de África austral sin salida al mar, casi cercado por Sudáfrica, pero que también toca Mozambique.",
+      "Botsuana": "República sin mar, vecina de Sudáfrica y también de Namibia, Zambia y Zimbabue.",
+      "Malaui": "República sin mar, entre Mozambique, Zambia y Tanzania: no toca Sudáfrica."
+    },
+    "explication": "Apodado el «reino en el cielo», Lesoto es el único país del mundo situado por completo por encima de los 1 000 metros de altitud: su punto más bajo ronda los 1 400 metros.\n\nFuente: https://fr.wikipedia.org/wiki/Lesotho",
+    "astuce": "Esuatini toca también Mozambique; Lesoto solo tiene un vecino: Sudáfrica."
+  }
+]

@@ -153,3 +153,28 @@ test("aucune tournure genrée dans les traductions", () => {
   }
   assert.deepEqual(fautifs, []);
 });
+
+/**
+ * L'espagnol accorde l'adjectif à qui on parle : « ¿Estás listo? », « Bienvenido »,
+ * « los jugadores ». On tourne autrement, sans « x », « @ » ni « -e ».
+ */
+const TOURNURES_ES = [
+  /(?<![\p{L}])(?:él|ella|ellos|ellas)(?![\p{L}])/iu,
+  /(?<![\p{L}])(?:bienvenid|preparad|conectad|desconectad|eliminad|invitad|sentad|segur)[oa]s?(?![\p{L}])/iu,
+  /(?<![\p{L}])(?:estás|estáis|estar) list[oa]s?/iu,
+  /(?<![\p{L}])(?:el|los|un|del|al) jugador(?:es)?(?![\p{L}])/iu,
+  /(?<![\p{L}])(?:ganador|perdedor|anfitrión|amig[oa])(?:es|s)?(?![\p{L}])/iu,
+  /\p{L}(?:@s?|\/as?)(?![\p{L}])/u,
+  /(?<![\p{L}])tu nombre(?![\p{L}])/iu,
+];
+
+test("aucune tournure genrée dans la traduction espagnole", () => {
+  const sources = ["lib/i18n/es.ts", ...fichiers(join(RACINE, "lib/i18n/es")).map((f) => f.replace(RACINE + "/", ""))];
+  assert.ok(sources.length > 1, "les branches de lib/i18n/es/ ne sont pas lues");
+  const fautifs = sources.flatMap((f) =>
+    sansCommentaires(readFileSync(join(RACINE, f), "utf8"))
+      .split("\n")
+      .flatMap((ligne, i) => (TOURNURES_ES.some((t) => t.test(ligne)) ? [`${f}:${i + 1} ${ligne.trim()}`] : [])),
+  );
+  assert.deepEqual(fautifs, []);
+});

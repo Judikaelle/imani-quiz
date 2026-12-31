@@ -1,0 +1,821 @@
+[
+  {
+    "id": "c08cfcce-ad8c-4323-bd63-ce229d91e4d4",
+    "statut": "traduite",
+    "enonce": "Anfibios y reptiles: ¿cuál de estas descripciones de su piel es la correcta?",
+    "reponse": "Húmeda en el anfibio, seca y escamosa en el reptil",
+    "choix": [
+      "Húmeda en el anfibio, seca y escamosa en el reptil",
+      "Seca y escamosa en el anfibio, húmeda en el reptil",
+      "Húmeda tanto en uno como en otro",
+      "Seca y escamosa tanto en uno como en otro"
+    ],
+    "notesParChoix": {
+      "Seca y escamosa en el anfibio, húmeda en el reptil": "Es al revés: la piel seca cubierta de escamas es la de los reptiles.",
+      "Húmeda tanto en uno como en otro": "Los reptiles tienen la piel seca: sus escamas de queratina y sus lípidos limitan la pérdida de agua.",
+      "Seca y escamosa tanto en uno como en otro": "La piel de los anfibios se mantiene húmeda gracias a sus glándulas mucosas y les sirve también para respirar."
+    },
+    "explication": "La piel permeable de los anfibios, húmeda por glándulas mucosas, participa en el intercambio de gases (respiración cutánea) pero los expone a la deshidratación; las escamas queratinizadas de los reptiles limitan en cambio la pérdida de agua, una adaptación clave a la vida terrestre.\n\nFuente: https://fr.wikipedia.org/wiki/Reptiles",
+    "astuce": "ANFIbio: dos vidas, una en el agua, y su piel sigue húmeda; el reptil se arrastra en seco."
+  },
+  {
+    "id": "e9ead7c2-182b-47ca-b54a-8adc434a0113",
+    "statut": "traduite",
+    "enonce": "Antes de convertirse en herramienta biotecnológica, el sistema CRISPR es una defensa inmunitaria natural, ¿de qué organismos?",
+    "reponse": "Bacterias y arqueas, contra bacteriófagos y plásmidos",
+    "choix": [
+      "Bacterias y arqueas, contra bacteriófagos y plásmidos",
+      "Células humanas, contra las infecciones víricas",
+      "Los hongos, contra las bacterias patógenas",
+      "Las plantas, contra los insectos plaga"
+    ],
+    "notesParChoix": {
+      "Células humanas, contra las infecciones víricas": "Las células humanas no tienen sistema CRISPR natural; en el laboratorio se toma prestado de las bacterias.",
+      "Los hongos, contra las bacterias patógenas": "El sistema CRISPR no es un mecanismo natural de los hongos, sino de bacterias y arqueas.",
+      "Las plantas, contra los insectos plaga": "Las plantas no tienen sistema inmunitario CRISPR, propio de bacterias y arqueas."
+    },
+    "explication": "El sistema CRISPR-Cas es en origen una inmunidad adaptativa que tienen muchas bacterias y la mayoría de las arqueas: guardan en su ADN fragmentos de los bacteriófagos y plásmidos ya encontrados, para reconocerlos y cortarlos la siguiente vez.\n\nFuente: https://fr.wikipedia.org/wiki/CRISPR",
+    "astuce": "Fue en los fermentos del yogur donde se probó, en 2007, que CRISPR protege de los virus."
+  },
+  {
+    "id": "7732a752-8970-410a-8ffd-6ef7ea22694b",
+    "statut": "traduite",
+    "enonce": "¿Cuántos aminoácidos se consideran esenciales para el ser humano, es decir, que el organismo no puede sintetizar y debe obtener con la alimentación?",
+    "reponse": "9",
+    "choix": [
+      "9",
+      "20",
+      "3",
+      "15"
+    ],
+    "notesParChoix": {
+      "20": "Es el número total de aminoácidos proteinógenos; el organismo humano sintetiza parte de ellos.",
+      "3": "Muy por debajo de la realidad: son nueve aminoácidos, no tres, los esenciales en el ser humano.",
+      "15": "Exagera: solo nueve de los veinte aminoácidos proteinógenos son esenciales."
+    },
+    "explication": "De los 20 aminoácidos proteinógenos con los que se fabrican las proteínas, 9 se llaman esenciales en el ser humano (como la lisina, la valina o el triptófano) porque el organismo no puede sintetizarlos; sobre la histidina, el noveno, aún se discute cuánto necesitan las personas adultas.\n\nFuente: https://fr.wikipedia.org/wiki/Acide_aminé_essentiel",
+    "astuce": "Nueve esenciales, como los nueve de un equipo de béisbol: el cuerpo no los fabrica."
+  },
+  {
+    "id": "c49cda54-aa4c-41d1-bbc4-1bcec9c2cecd",
+    "statut": "traduite",
+    "enonce": "¿Cuántos huesos tiene, en general, el esqueleto de una persona adulta?",
+    "reponse": "206",
+    "choix": [
+      "206",
+      "300",
+      "150",
+      "250"
+    ],
+    "notesParChoix": null,
+    "explication": "Al nacer, el esqueleto tiene unos 270 huesos; algunos se fusionan al crecer hasta formar los 206 huesos constantes de la edad adulta.\n\nFuente: https://fr.wikipedia.org/wiki/Squelette_humain",
+    "astuce": null
+  },
+  {
+    "id": "71e95c24-abf8-43b4-8a37-3ffd6d967eb7",
+    "statut": "traduite",
+    "enonce": "¿Cuántas cavidades tiene el corazón de los cocodrilianos?",
+    "reponse": "4, como las aves y los mamíferos",
+    "choix": [
+      "4, como las aves y los mamíferos",
+      "3, como los demás reptiles",
+      "2, como los peces",
+      "5, un caso único entre los vertebrados"
+    ],
+    "notesParChoix": {
+      "3, como los demás reptiles": "Es la configuración de la mayoría de los demás reptiles (lagartos, serpientes, tortugas), no de los cocodrilianos.",
+      "2, como los peces": "Demasiado simple: es la configuración del corazón de los peces, con un solo circuito.",
+      "5, un caso único entre los vertebrados": "No se conoce ningún vertebrado con un corazón de cinco cavidades distintas."
+    },
+    "explication": "Los cocodrilianos tienen un corazón de cuatro cavidades (dos aurículas y dos ventrículos completamente separados), una rareza entre los reptiles que los acerca a las aves y los mamíferos.\n\nFuente: https://fr.wikipedia.org/wiki/Crocodilia",
+    "astuce": "Primo de las aves más que de los lagartos, el cocodrilo conservó su corazón: cuatro cavidades."
+  },
+  {
+    "id": "871d9123-3587-491e-bc2f-d4aacffebb9e",
+    "statut": "traduite",
+    "enonce": "¿Cuántos corazones tiene un pulpo?",
+    "reponse": "3",
+    "choix": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "notesParChoix": {
+      "1": "Es el número de corazones de las personas; los pulpos tienen dos más, para las branquias.",
+      "2": "Falta el corazón sistémico principal además de los dos corazones branquiales.",
+      "4": "Uno de más: el pulpo solo tiene dos branquias, así que dos corazones branquiales más el sistémico."
+    },
+    "explication": "Un corazón sistémico principal impulsa la sangre por el cuerpo y dos corazones branquiales la bombean hacia cada una de las dos branquias.\n\nFuente: https://fr.wikipedia.org/wiki/Pieuvre",
+    "astuce": null
+  },
+  {
+    "id": "52c69b0a-2ff1-409a-91af-011597b1ea2d",
+    "statut": "traduite",
+    "enonce": "¿Cuántos dominios de la vida distingue la clasificación de Carl Woese (1990)?",
+    "reponse": "3 (Bacterias, Arqueas, Eucariotas)",
+    "choix": [
+      "3 (Bacterias, Arqueas, Eucariotas)",
+      "2 (Procariotas y Eucariotas)",
+      "5 (Moneras, Protistas, Plantas, Hongos, Animales)",
+      "4 (Bacterias, Arqueas, Protistas, Eucariotas)"
+    ],
+    "notesParChoix": {
+      "2 (Procariotas y Eucariotas)": "Funde por error bacterias y arqueas en un solo grupo; son dos dominios procariotas genéticamente distintos.",
+      "5 (Moneras, Protistas, Plantas, Hongos, Animales)": "Los cinco reinos de Whittaker (1969): una clasificación anterior, en reinos y no en dominios.",
+      "4 (Bacterias, Arqueas, Protistas, Eucariotas)": "Los protistas son un subgrupo de eucariotas, no un dominio aparte."
+    },
+    "explication": "Propuesta por Carl Woese en 1990, la clasificación en tres dominios separa las Bacterias y las Arqueas (dos grupos de procariotas) de los Eucariotas; la base taxonómica del NCBI les da hoy el rango de dominio. Desde el hallazgo de las arqueas de Asgard (2015), sin embargo, hay quienes defienden en filogenia un árbol de dos dominios, en el que los eucariotas salen de las arqueas.\n\nFuente: https://fr.wikipedia.org/wiki/Domaine_(biologie)",
+    "astuce": "Woese descubrió las Arqueas (1977) y les dio un dominio propio: 2 + 1 = 3."
+  },
+  {
+    "id": "6038f309-b639-44cb-990a-a24811f13533",
+    "statut": "traduite",
+    "enonce": "¿Cuántos litros de sangre contiene de media el cuerpo de una persona adulta?",
+    "reponse": "5 litros",
+    "choix": [
+      "5 litros",
+      "2 litros",
+      "10 litros",
+      "1 litro"
+    ],
+    "notesParChoix": {
+      "2 litros": "Muy poco: es menos que la sangre de un niño, que ya tiene unos 3 litros.",
+      "10 litros": "El doble de la realidad: la sangre solo supone del 7 al 8 % de la masa corporal.",
+      "1 litro": "Un recién nacido tiene apenas unos 250 mililitros; una persona adulta, unos 5 litros."
+    },
+    "explication": "Ese volumen representa en torno al 7-8 % de la masa corporal: una pérdida brusca de más del 40 % de la sangre provoca un choque hemorrágico que pone la vida en peligro.\n\nFuente: https://fr.wikipedia.org/wiki/Sang",
+    "astuce": "Cinco litros de sangre: más o menos cinco botellas de agua de un litro."
+  },
+  {
+    "id": "c923a972-f801-4fdf-b634-10ee4442a270",
+    "statut": "traduite",
+    "enonce": "¿Cuántos nucleótidos forman un codón del ARN mensajero?",
+    "reponse": "3",
+    "choix": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "notesParChoix": {
+      "2": "Solo daría 16 combinaciones (4²), insuficientes para codificar los 20 aminoácidos y los codones de parada.",
+      "4": "Un triplete de 3 nucleótidos ya codifica 64 combinaciones; no es la definición del codón.",
+      "1": "Un solo nucleótido solo daría 4 combinaciones, muy pocas para todos los aminoácidos."
+    },
+    "explication": "Un codón es un triplete de nucleótidos consecutivos del ARNm que especifica un aminoácido o una señal de parada de la traducción.\n\nFuente: https://fr.wikipedia.org/wiki/Codon",
+    "astuce": "De dos en dos, 4 letras dan solo 16 palabras, pocas para 20 aminoácidos: de tres en tres, 64."
+  },
+  {
+    "id": "49b412c4-1d3f-4c89-ba1e-721c45d72dde",
+    "statut": "traduite",
+    "enonce": "¿Cuántos pares de costillas tiene el esqueleto humano?",
+    "reponse": "12 pares (24 costillas)",
+    "choix": [
+      "12 pares (24 costillas)",
+      "10 pares (20 costillas)",
+      "14 pares (28 costillas)",
+      "13 pares (26 costillas)"
+    ],
+    "notesParChoix": {
+      "10 pares (20 costillas)": "Se queda corto: faltan dos pares de costillas flotantes o falsas.",
+      "14 pares (28 costillas)": "Se pasa en dos pares respecto al esqueleto humano normal.",
+      "13 pares (26 costillas)": "El esqueleto típico tiene 12; una costilla extra, cervical o lumbar, solo aparece en algunas personas."
+    },
+    "explication": "El esqueleto humano tiene 12 pares de costillas (24 en total): 7 pares de costillas verdaderas, 3 de falsas y 2 de flotantes.\n\nFuente: https://fr.wikipedia.org/wiki/Côte_(os)",
+    "astuce": "12 pares de costillas, como 12 meses: 24 costillas en total."
+  },
+  {
+    "id": "cbe83731-709d-4150-ab22-931a8d79dfc6",
+    "statut": "traduite",
+    "enonce": "¿Cuántos pares de nervios craneales tiene el ser humano?",
+    "reponse": "12",
+    "choix": [
+      "12",
+      "10",
+      "31",
+      "8"
+    ],
+    "notesParChoix": {
+      "10": "Es el número de pares que nacen del tronco encefálico (III a XII); los olfatorios y ópticos nacen más arriba, del cerebro anterior.",
+      "31": "Es el número de pares de nervios espinales (raquídeos), no de nervios craneales.",
+      "8": "Es el número de pares de nervios espinales cervicales (C1 a C8), no de craneales."
+    },
+    "explication": "Los 12 pares de nervios craneales salen directamente del encéfalo (a diferencia de los espinales, que salen de la médula).\n\nFuente: https://fr.wikipedia.org/wiki/Nerf_crânien",
+    "astuce": "Del cráneo salen 12 pares; de la médula, 31: el 31 es la trampa de los nervios espinales."
+  },
+  {
+    "id": "12dde886-4378-4415-bb4c-9add2c167cdc",
+    "statut": "traduite",
+    "enonce": "¿Cuántas vértebras tiene, aproximadamente, una serpiente?",
+    "reponse": "Entre 160 y 400, según la especie",
+    "choix": [
+      "Entre 160 y 400, según la especie",
+      "Entre 30 y 35, como el ser humano",
+      "Entre 10 y 20",
+      "Entre 1000 y 1500"
+    ],
+    "notesParChoix": {
+      "Entre 30 y 35, como el ser humano": "Es la cuenta humana, de 32 a 34 vértebras según el cóccix: una serpiente tiene cientos.",
+      "Entre 10 y 20": "Demasiado pocas: no permitirían la flexibilidad propia del cuerpo de una serpiente.",
+      "Entre 1000 y 1500": "Demasiadas: el récord publicado en una serpiente actual es de 546 vértebras, en el género Rhinoleptus."
+    },
+    "explication": "La columna de las serpientes suele tener de 160 a 400 vértebras, de ahí su extrema flexibilidad; solo las del tronco llevan un par de costillas, no las de la cola.\n\nFuente: https://fr.wikipedia.org/wiki/Serpentes",
+    "astuce": "Nuestras 33 vértebras, por cinco a doce: una serpiente es una columna con cabeza."
+  },
+  {
+    "id": "1727271f-5e13-472b-8eaf-888a8385925c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el transporte del polen de una flor a otra por insectos, viento u otros medios, que permite reproducirse a las plantas con flores?",
+    "reponse": "La polinización",
+    "choix": [
+      "La polinización",
+      "La germinación",
+      "La dispersión",
+      "La fotosíntesis"
+    ],
+    "notesParChoix": null,
+    "explication": "Las abejas se encargan de buena parte. Más del 70 % de los cultivos alimentarios dependen, al menos en parte, de los polinizadores; esos cultivos suponen el 35 % del volumen de la producción agrícola mundial, de ahí la preocupación por el declive de las abejas.\n\nFuente: https://fr.wikipedia.org/wiki/Pollinisation",
+    "astuce": null
+  },
+  {
+    "id": "0d88bab2-89c5-49c6-96c3-82827b733ac1",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los cortos segmentos de ADN que se sintetizan de forma discontinua en la cadena retrasada durante la replicación?",
+    "reponse": "Fragmentos de Okazaki",
+    "choix": [
+      "Fragmentos de Okazaki",
+      "Fragmentos de Sanger",
+      "Fragmentos de Meselson",
+      "Fragmentos de Chargaff"
+    ],
+    "notesParChoix": {
+      "Fragmentos de Sanger": "Frederick Sanger se asocia a la secuenciación del ADN, no a la replicación discontinua de la cadena retrasada.",
+      "Fragmentos de Meselson": "Meselson se asocia a la demostración de la replicación semiconservativa, no a estos fragmentos.",
+      "Fragmentos de Chargaff": "Chargaff se asocia a las reglas sobre las bases del ADN (tantas A como T, tantas G como C), no a un mecanismo de replicación discontinua."
+    },
+    "explication": "Como la ADN polimerasa solo puede sintetizar una cadena nueva en sentido 5' a 3', la cadena retrasada se copia en pequeños fragmentos discontinuos (fragmentos de Okazaki) que luego une la ADN ligasa. Llevan el nombre del matrimonio japonés Reiji y Tsuneko Okazaki.\n\nFuente: https://fr.wikipedia.org/wiki/Fragment_d%27Okazaki",
+    "astuce": null
+  },
+  {
+    "id": "9b6ae2c1-5a9b-43ce-8876-a62ffa450438",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama en biología el conjunto de medios por los que un animal se vuelve indistinguible de su entorno, por su color, sus dibujos o su forma?",
+    "reponse": "El camuflaje",
+    "choix": [
+      "El camuflaje",
+      "El mimetismo batesiano",
+      "El aposematismo",
+      "El lek"
+    ],
+    "notesParChoix": {
+      "El mimetismo batesiano": "Una especie inofensiva adopta el aspecto de una nociva, como ciertas moscas que parecen avispas: imita a otra especie, no a su entorno.",
+      "El aposematismo": "Señal de advertencia, a menudo colores vivos, que anuncia a los depredadores una presa tóxica: lo contrario de pasar inadvertido.",
+      "El lek": "Zona de exhibición donde los machos de algunas especies, como el urogallo de las artemisas, se reúnen para seducir."
+    },
+    "explication": "Puede imitar un objeto del paisaje, como el insecto palo que parece una ramita, o solo un tono, como el pelaje moteado del leopardo que se funde con la maleza.\n\nFuente: https://fr.wikipedia.org/wiki/Mim%C3%A9tisme#Camouflage",
+    "astuce": "Sema, «señal»: el aposematismo ANUNCIA el peligro; el camuflaje BORRA al animal."
+  },
+  {
+    "id": "6f724925-8e2f-4056-acc1-ce6b5bb0ba02",
+    "statut": "traduite",
+    "enonce": "¿En qué compartimento de la célula ocurre la glucólisis, primera etapa de la degradación de la glucosa?",
+    "reponse": "En el citoplasma",
+    "choix": [
+      "En el citoplasma",
+      "En la mitocondria",
+      "En el núcleo",
+      "En el retículo endoplasmático"
+    ],
+    "notesParChoix": {
+      "En la mitocondria": "Ahí ocurren el ciclo de Krebs y la cadena respiratoria, etapas posteriores a la glucólisis.",
+      "En el núcleo": "El núcleo alberga el ADN, no las reacciones que degradan la glucosa.",
+      "En el retículo endoplasmático": "Este orgánulo participa en la síntesis de proteínas y lípidos, no en la glucólisis."
+    },
+    "explication": "La glucólisis, que no requiere oxígeno, ocurre por completo en el citosol, la fase líquida del citoplasma, a diferencia del ciclo de Krebs, que tiene lugar en la mitocondria.\n\nFuente: https://fr.wikipedia.org/wiki/Glycolyse",
+    "astuce": "Una bacteria, sin mitocondria ni núcleo, hace su glucólisis: no hace falta ningún orgánulo."
+  },
+  {
+    "id": "82010b74-d3ca-4d16-8d20-f62a2c15dd6f",
+    "statut": "traduite",
+    "enonce": "¿En qué parte del cloroplasto ocurre el ciclo de Calvin, a diferencia de las reacciones fotoquímicas, que suceden en los tilacoides?",
+    "reponse": "En el estroma",
+    "choix": [
+      "En el estroma",
+      "En el lumen",
+      "En el espacio intermembrana",
+      "En la membrana externa"
+    ],
+    "notesParChoix": {
+      "En el lumen": "Espacio interior de los tilacoides: pertenece a las reacciones fotoquímicas, no al ciclo de Calvin.",
+      "En el espacio intermembrana": "Espacio entre las dos membranas de la envoltura del cloroplasto, fuera del estroma.",
+      "En la membrana externa": "Membrana exterior de la envoltura: rodea el cloroplasto; el ciclo ocurre en el líquido interior, el estroma."
+    },
+    "explication": "El ciclo de Calvin, que no depende de la luz, ocurre en el estroma del cloroplasto y usa el ATP y el NADPH producidos justo antes por las reacciones fotoquímicas de los tilacoides.\n\nFuente: https://fr.wikipedia.org/wiki/Cycle_de_Calvin",
+    "astuce": "LUMEN, como la luz: el interior de los tilacoides. Calvin, sin luz, va alrededor: el estroma."
+  },
+  {
+    "id": "24d5d19b-d59b-46a8-8f97-518476d323eb",
+    "statut": "traduite",
+    "enonce": "¿De qué grupo de mamíferos terrestres descienden las ballenas y demás cetáceos, según la filogenia moderna?",
+    "reponse": "Los artiodáctilos, como el hipopótamo",
+    "choix": [
+      "Los artiodáctilos, como el hipopótamo",
+      "Los primates, como el chimpancé",
+      "Los carnívoros, como el oso",
+      "Los roedores, como el castor"
+    ],
+    "notesParChoix": {
+      "Los primates, como el chimpancé": "Los primates no pertenecen al linaje de los cetáceos, que descienden de ungulados.",
+      "Los carnívoros, como el oso": "Los osos son carnívoros, un grupo distinto del de los artiodáctilos del que descienden los cetáceos.",
+      "Los roedores, como el castor": "Los roedores forman un grupo totalmente distinto, sin parentesco cercano con los cetáceos."
+    },
+    "explication": "El análisis de genes mitocondriales y del genoma nuclear agrupa a los cetáceos con los artiodáctilos (ungulados de dedos pares), hasta el punto de que hoy se incluyen entre ellos, en los Cetartiodactyla; el hipopótamo es su pariente vivo más cercano.\n\nFuente: https://fr.wikipedia.org/wiki/Cetacea",
+    "astuce": "Whale + hippo: el clado Whippomorpha reúne ballenas e hipopótamos."
+  },
+  {
+    "id": "eb962b2b-e997-46b6-8c42-bb7c31b90e9b",
+    "statut": "traduite",
+    "enonce": "En biología evolutiva, ¿cómo se llama la idea de que todos los seres vivos descienden de un mismo antepasado?",
+    "reponse": "La ascendencia común",
+    "choix": [
+      "La ascendencia común",
+      "El creacionismo",
+      "El fijismo",
+      "El finalismo"
+    ],
+    "notesParChoix": null,
+    "explication": "Con El origen de las especies (1859), Darwin hizo de ella la explicación dominante de la diversidad de la vida. El código genético la respalda: es casi idéntico en todas las formas de vida conocidas, salvo pequeñas variaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Charles_Darwin",
+    "astuce": null
+  },
+  {
+    "id": "d0806d31-7f30-4703-aa0c-6967d8271e39",
+    "statut": "traduite",
+    "enonce": "¿En qué año nació la oveja Dolly, el primer mamífero clonado a partir de una célula somática adulta?",
+    "reponse": "1996",
+    "choix": [
+      "1996",
+      "1986",
+      "2003",
+      "1953"
+    ],
+    "notesParChoix": {
+      "1986": "Diez años antes de tiempo: la clonación de un mamífero a partir de una célula adulta se logró en 1996.",
+      "2003": "Demasiado tarde: es el año de su muerte, en febrero, a los seis años.",
+      "1953": "Más de cuarenta años antes de que naciera Dolly."
+    },
+    "explication": "Dolly nació el 5 de julio de 1996 en el Instituto Roslin, en Escocia, clonada por Ian Wilmut y Keith Campbell a partir del núcleo de una célula mamaria adulta.\n\nFuente: https://fr.wikipedia.org/wiki/Dolly_(brebis)",
+    "astuce": "1953, el ADN; 2003, el genoma humano; en medio, en 1996, la oveja Dolly."
+  },
+  {
+    "id": "82c6600c-740b-4499-ab30-a03e52c94085",
+    "statut": "traduite",
+    "enonce": "¿En qué año se redescubrió vivo por primera vez en época moderna el celacanto, pez considerado un fósil viviente?",
+    "reponse": "1938",
+    "choix": [
+      "1938",
+      "1859",
+      "1996",
+      "1953"
+    ],
+    "notesParChoix": {
+      "1859": "Es el año de publicación de «El origen de las especies» de Darwin, sin relación con el celacanto.",
+      "1996": "Es el año de nacimiento de la oveja clonada Dolly, sin relación con el celacanto.",
+      "1953": "Es el año del descubrimiento de la estructura del ADN, sin relación con el celacanto."
+    },
+    "explication": "El 22 de diciembre de 1938 se capturó frente a Sudáfrica un celacanto vivo (Latimeria chalumnae), cuando el grupo, conocido solo por fósiles, se daba por extinguido desde finales del Cretácico, hace unos 66 millones de años.\n\nFuente: https://fr.wikipedia.org/wiki/Coelacanthiformes",
+    "astuce": null
+  },
+  {
+    "id": "54f49c19-64ec-4814-b0b9-8f3a191dc26f",
+    "statut": "traduite",
+    "enonce": "La retina humana tiene unos 120 millones de bastones. ¿Cuántos conos tiene, aproximadamente?",
+    "reponse": "Unos 5 millones",
+    "choix": [
+      "Unos 5 millones",
+      "Unos 120 millones, tantos como bastones",
+      "Unos 500 millones",
+      "Unos 50 000"
+    ],
+    "notesParChoix": {
+      "Unos 120 millones, tantos como bastones": "Los conos son mucho menos numerosos que los bastones, en una proporción de uno a veinte aproximadamente.",
+      "Unos 500 millones": "Muy por encima del número real de conos, que es inferior al de bastones.",
+      "Unos 50 000": "Muy por debajo del número real: la retina humana tiene unos cinco millones de conos."
+    },
+    "explication": "La retina humana contiene unos 120 millones de bastones (visión nocturna, sin color) y solo unos 5 millones de conos (visión diurna, en color), es decir, unos 20 bastones por cada cono.\n\nFuente: https://fr.wikipedia.org/wiki/Rétine",
+    "astuce": "CONOS: cinco letras, cinco millones."
+  },
+  {
+    "id": "a655d490-80e2-4073-ab75-e876a8bb1e1c",
+    "statut": "traduite",
+    "enonce": "¿Por qué las plantas C4 (maíz, caña de azúcar, sorgo) tienen ventaja sobre las C3 en climas cálidos y secos?",
+    "reponse": "Pueden cerrar más sus estomas y así pierden menos agua",
+    "choix": [
+      "Pueden cerrar más sus estomas y así pierden menos agua",
+      "No necesitan ninguna luz para hacer la fotosíntesis",
+      "Nunca pierden agua por transpiración, a diferencia de las C3",
+      "Solo fijan el CO2 de noche, como las plantas crasas"
+    ],
+    "notesParChoix": {
+      "No necesitan ninguna luz para hacer la fotosíntesis": "Las plantas C4 siguen haciendo fotosíntesis y dependen de la luz, como las C3.",
+      "Nunca pierden agua por transpiración, a diferencia de las C3": "Pierden bastante menos agua, pero no cero; la transpiración persiste, reducida.",
+      "Solo fijan el CO2 de noche, como las plantas crasas": "Describe el metabolismo CAM de las crasas: separa las etapas en el tiempo (CO2 fijado de noche, usado de día), mientras el C4 las separa en el espacio, entre dos tipos de células."
+    },
+    "explication": "Su primera enzima, la PEP carboxilasa, capta el CO2 aunque escasee en la hoja: las plantas C4 siguen haciendo fotosíntesis con los estomas medio cerrados y pierden mucha menos agua por molécula de CO2 fijada.\n\nFuente: https://fr.wikipedia.org/wiki/Fixation_du_carbone_en_C4",
+    "astuce": "El maíz tiene una bomba de CO2: deja sus estomas entreabiertos y pierde poca agua al sol."
+  },
+  {
+    "id": "e931942b-5066-4512-b5fd-b3c1e48a1ea9",
+    "statut": "traduite",
+    "enonce": "¿Qué biólogo británico enunció a finales de los años 1950 el «dogma central» de la biología molecular: una vez en una proteína, la información genética no puede volver a salir?",
+    "reponse": "Francis Crick",
+    "choix": [
+      "Francis Crick",
+      "Jacques Monod",
+      "Sydney Brenner",
+      "Linus Pauling"
+    ],
+    "notesParChoix": {
+      "Jacques Monod": "Biólogo francés: el dogma central no es suyo.",
+      "Sydney Brenner": "Ayudó a retocar el texto publicado, pero el dogma central no es suyo.",
+      "Linus Pauling": "Químico estadounidense: el dogma central no es suyo."
+    },
+    "explication": "Crick lo expuso en septiembre de 1957 en una conferencia en Londres, publicada al año siguiente. Luego confesó haber entendido mal la palabra «dogma»: fue Jacques Monod quien le explicó su sentido.\n\nFuente: https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.2003243",
+    "astuce": "Crick, la otra mitad de Watson: tras la doble hélice, fijó el sentido ADN → ARN → proteína."
+  },
+  {
+    "id": "5f27f84a-1dde-490d-bebd-394226229e4f",
+    "statut": "traduite",
+    "enonce": "¿Qué biólogo, uno de los fundadores de la etología moderna, estudió la impronta en las aves, en particular en los gansos?",
+    "reponse": "Konrad Lorenz",
+    "choix": [
+      "Konrad Lorenz",
+      "Charles Darwin",
+      "Jean-Henri Fabre",
+      "Niko Tinbergen"
+    ],
+    "notesParChoix": {
+      "Charles Darwin": "Naturalista británico de El origen de las especies (1859), muerto en 1882: precursor del estudio del comportamiento, no el «padre» de los ansarinos.",
+      "Jean-Henri Fabre": "Entomólogo francés, precursor de la etología por sus observaciones de insectos, no de aves.",
+      "Niko Tinbergen": "Etólogo neerlandés, cofundador de la etología con Lorenz y Nobel de 1973 con él; la impronta de los ansarinos sigue siendo cosa de Lorenz."
+    },
+    "explication": "Lorenz se hizo célebre porque unos ansarinos lo «adoptaron» como madre justo al salir del huevo, ejemplo del fenómeno de la impronta. Sus trabajos sobre el comportamiento animal le valieron el Premio Nobel de Medicina de 1973, compartido con Nikolaas Tinbergen y Karl von Frisch.\n\nFuente: https://fr.wikipedia.org/wiki/Konrad_Lorenz",
+    "astuce": "Lorenz camina delante de sus gansos; Tinbergen, en cambio, observa espinosos."
+  },
+  {
+    "id": "84430b6d-0af9-48d3-9cdf-598c50f84142",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el orden de magnitud del número de pares de bases del genoma humano haploide?",
+    "reponse": "Unos 3200 millones",
+    "choix": [
+      "Unos 3200 millones",
+      "Unos 320 millones",
+      "Unos 32 000 millones",
+      "Unos 3,2 millones"
+    ],
+    "notesParChoix": {
+      "Unos 320 millones": "Tamaño más propio de genomas pequeños, como el de ciertos peces o insectos.",
+      "Unos 32 000 millones": "Diez veces más: es el tamaño del genoma del ajolote, uno de los mayores genomas animales secuenciados.",
+      "Unos 3,2 millones": "Mil veces menos: cercano al tamaño del genoma de algunas bacterias."
+    },
+    "explication": "El genoma humano haploide tiene algo más de 3000 millones de pares de bases repartidos en 23 cromosomas: la primera secuencia completa, T2T-CHM13, publicada en 2022, cuenta 3055 millones, sin el cromosoma Y.\n\nFuente: https://fr.wikipedia.org/wiki/Génome_humain",
+    "astuce": "A una letra por segundo, día y noche, leer tu genoma llevaría un siglo."
+  },
+  {
+    "id": "b34a07bc-72c5-40f8-9f00-21212276998f",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el órgano central del sistema circulatorio humano?",
+    "reponse": "El corazón",
+    "choix": [
+      "El corazón",
+      "El hígado",
+      "El pulmón",
+      "El riñón"
+    ],
+    "notesParChoix": null,
+    "explication": "El corazón humano late unas 100 000 veces al día y bombea más de 7500 litros de sangre por casi 100 000 km de vasos sanguíneos.\n\nFuente: https://my.clevelandclinic.org/health/body/circulatory-and-cardiovascular-system",
+    "astuce": null
+  },
+  {
+    "id": "f756d404-44ee-43ec-a0f5-97666dece1c9",
+    "statut": "traduite",
+    "enonce": "¿Qué órgano produce la bilis, necesaria para digerir las grasas?",
+    "reponse": "El hígado",
+    "choix": [
+      "El hígado",
+      "El páncreas",
+      "El estómago",
+      "La vesícula biliar"
+    ],
+    "notesParChoix": null,
+    "explication": "Parte de la bilis se almacena y concentra en la vesícula biliar entre comidas y luego se libera en el intestino. El hígado además depura la sangre y sabe regenerarse tras una lesión o la extirpación de parte de su volumen.\n\nFuente: https://fr.wikipedia.org/wiki/Foie",
+    "astuce": "La vesícula es solo un depósito: se vive sin ella, no sin el hígado que fabrica la bilis."
+  },
+  {
+    "id": "864a9dee-f821-4411-81a7-79bed219d972",
+    "statut": "traduite",
+    "enonce": "¿Cómo se transmite genéticamente el daltonismo rojo-verde, su forma más común?",
+    "reponse": "Recesivo, ligado al cromosoma X",
+    "choix": [
+      "Recesivo, ligado al cromosoma X",
+      "Dominante, ligado al cromosoma X",
+      "Recesivo, ligado al cromosoma Y",
+      "Dominante, autosómico (no ligado al sexo)"
+    ],
+    "notesParChoix": {
+      "Dominante, ligado al cromosoma X": "Si el alelo fuera dominante, las mujeres portadoras de una sola copia estarían siempre afectadas, lo que no se observa.",
+      "Recesivo, ligado al cromosoma Y": "El cromosoma Y no lleva los genes de los receptores del rojo y del verde, situados en el X.",
+      "Dominante, autosómico (no ligado al sexo)": "No explicaría la clara diferencia de frecuencia entre hombres y mujeres, típica de una herencia ligada al X."
+    },
+    "explication": "Los genes de los receptores del rojo y del verde están en el cromosoma X; el daltonismo rojo-verde se hereda así de forma recesiva ligada al X, lo que explica que sea mucho más frecuente en los hombres (un solo X) que en las mujeres.\n\nFuente: https://fr.wikipedia.org/wiki/Daltonisme",
+    "astuce": "Ligado al Y iría de padre a hijo; pero pasa de una madre, portadora sana, a su hijo."
+  },
+  {
+    "id": "b129af38-5158-47a3-9161-a66bf6701a4b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el hueso más pequeño del cuerpo humano, en el oído medio, que participa en la transmisión del sonido?",
+    "reponse": "El estribo",
+    "choix": [
+      "El estribo",
+      "El martillo",
+      "El yunque",
+      "El hueso lagrimal"
+    ],
+    "notesParChoix": {
+      "El martillo": "Primer huesecillo de la cadena, pegado al tímpano.",
+      "El yunque": "Huesecillo intermedio, entre el martillo y el estribo.",
+      "El hueso lagrimal": "Pequeño hueso de la cara, en la pared de la órbita: no está en el oído."
+    },
+    "explication": "Con apenas 3 mm, forma con el martillo y el yunque la cadena de huesecillos que transmite las vibraciones del tímpano al oído interno.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89trier_(os)",
+    "astuce": "Martillo, yunque, estribo: cuanto más adentro del oído, más pequeño el huesecillo."
+  },
+  {
+    "id": "69d94ae9-0926-41e5-9fa5-1b87f0ffde04",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el órgano más grande del cuerpo humano?",
+    "reponse": "La piel",
+    "choix": [
+      "La piel",
+      "El hígado",
+      "El pulmón",
+      "El intestino"
+    ],
+    "notesParChoix": {
+      "El hígado": "La víscera más voluminosa (cerca de 1,5 kg en adultos), pero es un órgano interno: la piel es más extensa y pesada.",
+      "El pulmón": "Su superficie interna de intercambio (unos 80 m²) supera la de la piel, pero por extensión propia y peso, el mayor órgano es la piel.",
+      "El intestino": "Su superficie interna de intercambio también supera la de la piel, pero por extensión propia y peso, el mayor órgano es la piel."
+    },
+    "explication": "La piel de una persona adulta cubre casi 2 m² y es además el órgano más pesado; es una barrera protectora esencial y sirve para regular la temperatura y percibir.\n\nFuente: https://fr.wikipedia.org/wiki/Peau",
+    "astuce": null
+  },
+  {
+    "id": "c27cc57f-2ffe-4ccc-8816-ddd71d1bc867",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el animal más grande que ha existido en la Tierra?",
+    "reponse": "La ballena azul",
+    "choix": [
+      "La ballena azul",
+      "El gran tiburón blanco",
+      "El elefante africano",
+      "El diplodocus"
+    ],
+    "notesParChoix": null,
+    "explication": "La ballena azul alcanza unos treinta metros y puede superar las 150 toneladas: pesa más que cualquier dinosaurio conocido, incluidos los mayores saurópodos.\n\nFuente: https://fr.wikipedia.org/wiki/Baleine_bleue",
+    "astuce": "El mayor de todos los tiempos aún nada: fuera del agua, semejante peso lo aplastaría."
+  },
+  {
+    "id": "75bf7cf9-f4be-4bbb-a45b-0aee727a12e0",
+    "statut": "traduite",
+    "enonce": "¿Qué insecto, al libar de flor en flor, asegura la mayor parte del transporte de polen del que dependen nuestras frutas y verduras?",
+    "reponse": "La abeja",
+    "choix": [
+      "La abeja",
+      "La hormiga",
+      "La mariquita",
+      "La mariposa"
+    ],
+    "notesParChoix": {
+      "La hormiga": "Visita las flores por el néctar, pero no está entre los grandes transportadores de polen de los cultivos.",
+      "La mariquita": "Muchas especies comen pulgones: se usa en control biológico, no para el polen.",
+      "La mariposa": "También liba y lleva polen, pero mucho menos que las abejas."
+    },
+    "explication": "Más del 70 % de los cultivos (casi todos los frutales, hortalizas y oleaginosas, el café, el cacao) dependen de un polinizador animal y suponen el 35 % del tonelaje de lo que comemos. Las abejas, silvestres y domésticas, son las principales obreras.\n\nFuente: https://fr.wikipedia.org/wiki/Pollinisation",
+    "astuce": "Sin abeja, adiós manzanas y cerezas: ella lleva el polen de flor en flor."
+  },
+  {
+    "id": "adf29521-e59f-4cc2-b312-af398c5468eb",
+    "statut": "traduite",
+    "enonce": "¿Qué modelo histórico (Emil Fischer, 1894) describe la especificidad entre una enzima y su sustrato como un encaje de formas rígidas?",
+    "reponse": "El modelo llave-cerradura",
+    "choix": [
+      "El modelo llave-cerradura",
+      "El modelo del ajuste inducido",
+      "El modelo de la inhibición alostérica",
+      "El modelo de Michaelis-Menten"
+    ],
+    "notesParChoix": {
+      "El modelo del ajuste inducido": "Modelo posterior (Koshland) que afina el de llave-cerradura al admitir flexibilidad del sitio activo, no el original de Fischer.",
+      "El modelo de la inhibición alostérica": "Describe la regulación de una enzima por una molécula unida a un sitio distinto del activo, no la especificidad enzima-sustrato.",
+      "El modelo de Michaelis-Menten": "Modelo cinético (Michaelis y Menten, 1913) que relaciona la velocidad de la reacción con la concentración de sustrato, no la forma del sitio activo."
+    },
+    "explication": "Fischer comparó la especificidad enzima-sustrato con una llave que entra en una cerradura precisa; después lo afinó el modelo del ajuste inducido (Koshland, 1958), en el que el sitio activo cambia ligeramente de forma al tocar el sustrato, como un guante que se adapta a la mano.\n\nFuente: https://fr.wikipedia.org/wiki/Enzyme",
+    "astuce": null
+  },
+  {
+    "id": "cc66576e-f5f4-418f-bbcb-5a390f5a4ccf",
+    "statut": "traduite",
+    "enonce": "¿Qué neurotransmisor se libera en la unión neuromuscular para desencadenar la contracción del músculo?",
+    "reponse": "La acetilcolina",
+    "choix": [
+      "La acetilcolina",
+      "La dopamina",
+      "La serotonina",
+      "El GABA"
+    ],
+    "notesParChoix": {
+      "La dopamina": "Neurotransmisor ligado sobre todo a los circuitos de recompensa y al control motor central, no a la unión neuromuscular.",
+      "La serotonina": "Interviene sobre todo en la regulación del ánimo y el sueño, no en la contracción muscular directa.",
+      "El GABA": "Principal neurotransmisor inhibidor del sistema nervioso central, lo opuesto al papel excitador de la acetilcolina en la unión neuromuscular."
+    },
+    "explication": "La acetilcolina, liberada por la neurona motora, se fija en receptores de la fibra muscular y provoca la despolarización que lleva a la contracción.\n\nFuente: https://fr.wikipedia.org/wiki/Plaque_motrice",
+    "astuce": "El bótox alisa las arrugas bloqueando la acetilcolina: el músculo ya no recibe órdenes."
+  },
+  {
+    "id": "55bda665-dc8a-4e1c-8a69-e54b190a6d4e",
+    "statut": "traduite",
+    "enonce": "¿Qué órgano vegetal se encarga sobre todo de absorber el agua y los nutrientes minerales del suelo?",
+    "reponse": "La raíz",
+    "choix": [
+      "La raíz",
+      "El tallo",
+      "La hoja",
+      "La flor"
+    ],
+    "notesParChoix": {
+      "El tallo": "Sostiene hojas y flores y conduce al resto de la planta el agua y los minerales que sacan las raíces.",
+      "La hoja": "Sede principal de la fotosíntesis: fabrica los azúcares de la planta, pero no saca nada del suelo.",
+      "La flor": "Órgano reproductor de las plantas con flores, sin papel en la absorción."
+    },
+    "explication": "La raíz fija la planta y saca del suelo agua y sales minerales. Cerca de su extremo, los pelos absorbentes multiplican la superficie de contacto con la tierra y optimizan la absorción.\n\nFuente: https://fr.wikipedia.org/wiki/Racine_(botanique)",
+    "astuce": null
+  },
+  {
+    "id": "17db731c-3a44-4151-aa0c-c800206416c8",
+    "statut": "traduite",
+    "enonce": "¿Qué primate es genéticamente el más cercano a la especie humana, con quien comparte en torno al 98-99 % del ADN?",
+    "reponse": "El chimpancé",
+    "choix": [
+      "El chimpancé",
+      "El gorila",
+      "El orangután",
+      "El babuino"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta cercanía genética, que incluye también al bonobo (el «chimpancé pigmeo», del mismo género, Pan), hace de estas dos especies los parientes vivos más cercanos de la humanidad en el árbol de la evolución.\n\nFuente: https://fr.wikipedia.org/wiki/Chimpanz%C3%A9",
+    "astuce": null
+  },
+  {
+    "id": "ecc8bc24-0990-4de2-950d-0e056bc79b85",
+    "statut": "traduite",
+    "enonce": "¿Qué sabio francés demostró el papel de los microorganismos en las enfermedades e inventó la vacuna contra la rabia?",
+    "reponse": "Louis Pasteur",
+    "choix": [
+      "Louis Pasteur",
+      "Claude Bernard",
+      "Alexandre Yersin",
+      "Robert Koch"
+    ],
+    "notesParChoix": null,
+    "explication": "Pasteur ideó también la pasteurización, un calentamiento que mata los microorganismos, pensado primero para conservar el vino y aplicado hoy a la leche.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_Pasteur",
+    "astuce": "Julio de 1885: PASTEUR salva a Joseph Meister, de 9 años, mordido por un perro rabioso."
+  },
+  {
+    "id": "f948aca3-fda4-4a4e-ab4b-ab40cc385aff",
+    "statut": "traduite",
+    "enonce": "¿Qué sabio ruso recibió el Premio Nobel de Fisiología o Medicina de 1904 por sus trabajos sobre la digestión?",
+    "reponse": "Iván Pávlov",
+    "choix": [
+      "Iván Pávlov",
+      "Iván Séchenov",
+      "Iliá Méchnikov",
+      "Nikolái Vavílov"
+    ],
+    "notesParChoix": {
+      "Iván Séchenov": "También fisiólogo ruso, muerto en 1905 sin haber recibido el Nobel.",
+      "Iliá Méchnikov": "También ruso, pero su Nobel de Fisiología o Medicina es de 1908, no de 1904.",
+      "Nikolái Vavílov": "Botánico y genetista, que nunca recibió un Nobel."
+    },
+    "explication": "Sus trabajos mostraron cómo el sistema nervioso controla las secreciones digestivas, como el jugo gástrico, y los movimientos del intestino.\n\nFuente: https://www.nobelprize.org/prizes/medicine/1904/pavlov/facts/",
+    "astuce": "Sus perros que salivan antes de comer vienen de ahí: Pávlov estudiaba primero la digestión."
+  },
+  {
+    "id": "f7ea2170-ec7a-4d5c-98f4-de282f0d0fb7",
+    "statut": "traduite",
+    "enonce": "¿Qué científico austríaco descubrió a principios del siglo XX el sistema de grupos sanguíneos ABO, que le valió el Nobel en 1930?",
+    "reponse": "Karl Landsteiner",
+    "choix": [
+      "Karl Landsteiner",
+      "Alexander Fleming",
+      "Robert Koch",
+      "Paul Ehrlich"
+    ],
+    "notesParChoix": {
+      "Alexander Fleming": "Médico británico, no austríaco: los grupos sanguíneos no son suyos.",
+      "Robert Koch": "Médico alemán, no austríaco: los grupos sanguíneos no son suyos.",
+      "Paul Ehrlich": "Científico alemán, no austríaco: el sistema ABO no es suyo."
+    },
+    "explication": "Landsteiner puso en evidencia los grupos sanguíneos mediante la reacción de hemaglutinación, un trabajo fundador para la seguridad de las transfusiones.\n\nFuente: https://fr.wikipedia.org/wiki/Karl_Landsteiner",
+    "astuce": "El Día Mundial del Donante de Sangre es el 14 de junio, cumpleaños de Landsteiner."
+  },
+  {
+    "id": "b8e3e8e4-896e-4c2b-aac9-3b21fcaa0569",
+    "statut": "traduite",
+    "enonce": "¿Qué científico austríaco descifró la «danza del meneo» de las abejas, que comunica dirección y distancia del alimento, lo que le valió el Nobel en 1973?",
+    "reponse": "Karl von Frisch",
+    "choix": [
+      "Karl von Frisch",
+      "Konrad Lorenz",
+      "Niko Tinbergen",
+      "Iván Pávlov"
+    ],
+    "notesParChoix": {
+      "Konrad Lorenz": "También austríaco y colaureado del mismo Nobel; describió la impronta de los gansos, pero la danza de las abejas no es suya.",
+      "Niko Tinbergen": "Cofundador de la etología moderna y colaureado del mismo Nobel, pero no quien descifró la danza.",
+      "Iván Pávlov": "Conocido por el condicionamiento clásico en el perro, sin relación con la comunicación de las abejas."
+    },
+    "explication": "Karl von Frisch mostró que la orientación del eje de la danza indica la dirección del alimento respecto al sol, y que la duración del recorrido con meneo indica la distancia; compartió el Premio Nobel de Fisiología o Medicina de 1973 con Konrad Lorenz y Niko Tinbergen.\n\nFuente: https://fr.wikipedia.org/wiki/Karl_von_Frisch ; https://en.wikipedia.org/wiki/Waggle_dance",
+    "astuce": "Lorenz y sus gansos, Tinbergen y sus espinosos; las abejas que bailan, von Frisch."
+  },
+  {
+    "id": "67db4514-3b03-4814-9f52-a16cba84a296",
+    "statut": "traduite",
+    "enonce": "¿Qué científico es considerado el padre de la genética moderna gracias a sus trabajos con guisantes (arvejas)?",
+    "reponse": "Gregor Mendel",
+    "choix": [
+      "Gregor Mendel",
+      "Charles Darwin",
+      "James Watson",
+      "Francis Crick"
+    ],
+    "notesParChoix": {
+      "Charles Darwin": "Autor de El origen de las especies (1859), sobre la evolución por selección natural, no de las leyes de la herencia.",
+      "James Watson": "Codescubridor con Francis Crick de la doble hélice del ADN (1953), Nobel en 1962.",
+      "Francis Crick": "Codescubridor con James Watson de la doble hélice del ADN (1953), Nobel en 1962."
+    },
+    "explication": "Monje y botánico, Mendel estableció ya en los años 1860 las leyes de la herencia cruzando miles de plantas de guisante, pero sus trabajos no se reconocieron hasta después de su muerte, a principios del siglo XX.\n\nFuente: https://fr.wikipedia.org/wiki/Gregor_Mendel",
+    "astuce": null
+  },
+  {
+    "id": "1a834a48-313c-425b-9b9d-9c4ff7398cdd",
+    "statut": "traduite",
+    "enonce": "¿Qué científico neerlandés del siglo XVII, al perfeccionar el microscopio, fue el primero en observar bacterias y protozoos?",
+    "reponse": "Antonie van Leeuwenhoek",
+    "choix": [
+      "Antonie van Leeuwenhoek",
+      "Robert Hooke",
+      "Louis Pasteur",
+      "Robert Koch"
+    ],
+    "notesParChoix": null,
+    "explication": "Autodidacta y comerciante de telas en Delft, fabricó sus propias lentes de altísima calidad para observar, desde los años 1670, bacterias y espermatozoides nunca vistos, a los que llamó «animálculos».\n\nFuente: https://fr.wikipedia.org/wiki/Antonie_van_Leeuwenhoek",
+    "astuce": "Hooke dio nombre a la célula en el corcho; Leeuwenhoek vio los primeros bichos vivos."
+  },
+  {
+    "id": "69d0b821-393a-439a-81cf-3d4787cf4c83",
+    "statut": "traduite",
+    "enonce": "¿Cuál es la diferencia entre la metamorfosis completa y la incompleta en los insectos?",
+    "reponse": "Solo la completa pasa por una fase de ninfa inmóvil",
+    "choix": [
+      "Solo la completa pasa por una fase de ninfa inmóvil",
+      "La incompleta es acuática, la completa terrestre",
+      "La completa solo afecta a insectos sin alas",
+      "Solo la incompleta pasa por una fase de ninfa inmóvil"
+    ],
+    "notesParChoix": {
+      "La incompleta es acuática, la completa terrestre": "El medio de vida no es el criterio; hay insectos acuáticos y terrestres en las dos categorías.",
+      "La completa solo afecta a insectos sin alas": "Muchos holometábolos alados (mariposas, escarabajos, abejas) tienen metamorfosis completa.",
+      "Solo la incompleta pasa por una fase de ninfa inmóvil": "Es al revés: la ninfa inmóvil (crisálida de la mariposa, pupa de la mosca) es la marca de la metamorfosis completa."
+    },
+    "explication": "En los holometábolos (mariposas, escarabajos...), la larva se transforma radicalmente en adulto pasando por una fase inmóvil; en los hemimetábolos (saltamontes, chinches...), la forma joven suele parecerse ya al adulto y crece por mudas sucesivas, sin fase inmóvil.\n\nFuente: https://fr.wikipedia.org/wiki/Métamorphose_(biologie)",
+    "astuce": "HOLO, «entero» en griego: en la pupa se rehace todo; sin ella, solo se crece."
+  },
+  {
+    "id": "d74c443f-066d-4d54-90c7-36585aaeea13",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el rango normal del pH de la sangre en el ser humano?",
+    "reponse": "De 7,35 a 7,45",
+    "choix": [
+      "De 7,35 a 7,45",
+      "De 6,80 a 7,00",
+      "De 7,80 a 8,20",
+      "De 6,50 a 7,00"
+    ],
+    "notesParChoix": {
+      "De 6,80 a 7,00": "Demasiado ácido: un pH tan bajo indica acidosis, consecuencia de un estado patológico grave.",
+      "De 7,80 a 8,20": "Demasiado básico: un pH así indicaría una alcalosis grave que pone la vida en peligro.",
+      "De 6,50 a 7,00": "Demasiado ácido: sería una acidosis grave, incompatible con un funcionamiento normal."
+    },
+    "explication": "La sangre humana es ligeramente básica y se mantiene con gran precisión entre 7,35 y 7,45 gracias a los sistemas tampón.\n\nFuente: https://fr.wikipedia.org/wiki/Plasma_sanguin",
+    "astuce": "Recuerda 7,4 con 0,05 de margen: por debajo, acidosis; por encima, alcalosis."
+  }
+]

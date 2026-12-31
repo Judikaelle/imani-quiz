@@ -1,0 +1,809 @@
+[
+  {
+    "id": "32a59885-8d60-4e4c-8880-35fdbb5c52ef",
+    "statut": "traduite",
+    "enonce": "¿Cuántos planetas tiene el sistema solar desde la reclasificación de Plutón en 2006?",
+    "reponse": "8",
+    "choix": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "notesParChoix": null,
+    "explication": "La Unión Astronómica Internacional redefinió en 2006 el concepto de planeta y excluyó a Plutón por no haber «limpiado su órbita» de otros cuerpos: pasó a ser un «planeta enano». Quedan ocho planetas: cuatro rocosos y cuatro gigantes.\n\nFuente: https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+    "astuce": null
+  },
+  {
+    "id": "f39bb67c-630d-4c93-897e-9db681ca3f06",
+    "statut": "traduite",
+    "enonce": "¿Cuántos sabores (tipos) de quarks incluye el modelo estándar de la física de partículas?",
+    "reponse": "6",
+    "choix": [
+      "6",
+      "4",
+      "8",
+      "12"
+    ],
+    "notesParChoix": {
+      "4": "Número inferior al real; solo se conocían cuatro sabores antes del descubrimiento de los quarks fondo (1977) y cima (1995).",
+      "8": "Número superior al recuento real de sabores de quarks del modelo estándar.",
+      "12": "Es el número de sabores de fermiones elementales (6 quarks + 6 leptones), no solo de quarks."
+    },
+    "explication": "Arriba, abajo, encanto, extraño, cima y fondo van por parejas, en tres generaciones: solo arriba y abajo forman parte de los protones y neutrones.\n\nFuente: https://fr.wikipedia.org/wiki/Quark",
+    "astuce": "Joyce daba tres («Three quarks for Muster Mark»): el modelo estándar tiene el doble."
+  },
+  {
+    "id": "0c234004-4834-46dc-9a66-8623bd143182",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la unidad de actividad radiactiva que equivale a una desintegración atómica por segundo?",
+    "reponse": "El becquerel",
+    "choix": [
+      "El becquerel",
+      "El curio",
+      "El gray",
+      "El sievert"
+    ],
+    "notesParChoix": null,
+    "explication": "Bautizada en honor del descubridor de la radiactividad, esta unidad del Sistema Internacional sustituyó al curio (mucho más grande).\n\nFuente: https://fr.wikipedia.org/wiki/Becquerel",
+    "astuce": "Un BECquerel, un solo picotazo por segundo, mientras el curio suma 37 000 millones."
+  },
+  {
+    "id": "1230a0d6-dc13-43f0-9e29-c413515df1d3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la energía que tiene un objeto por el hecho de estar en movimiento?",
+    "reponse": "La energía cinética",
+    "choix": [
+      "La energía cinética",
+      "La energía potencial",
+      "La energía térmica",
+      "La energía de enlace"
+    ],
+    "notesParChoix": null,
+    "explication": "Depende de la masa del objeto y del cuadrado de su velocidad: duplicar la velocidad cuadruplica esta energía.\n\nFuente: https://fr.wikipedia.org/wiki/%C3%89nergie_cin%C3%A9tique",
+    "astuce": "CINÉTICA, como CINE: del griego kinetikós, «que pone en movimiento»."
+  },
+  {
+    "id": "4231b0a2-f8b5-4eb0-8bf9-62d41c920a03",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el estudio científico del universo, las estrellas y los planetas?",
+    "reponse": "La astronomía",
+    "choix": [
+      "La astronomía",
+      "La astrología",
+      "La cosmología",
+      "La meteorología"
+    ],
+    "notesParChoix": {
+      "La astrología": "Creencia que atribuye a las configuraciones celestes influencia en los asuntos humanos; se considera una pseudociencia.",
+      "La cosmología": "Estudio del universo en su conjunto (origen, estructura, evolución), ligado a la astrofísica: no se ocupa de las estrellas y planetas uno por uno.",
+      "La meteorología": "Estudio de la atmósfera terrestre y sus fenómenos para prever el tiempo: nada que ver con los astros."
+    },
+    "explication": "No hay que confundirla con la astrología, una práctica adivinatoria sin base científica: la astronomía se apoya en la observación, la medición y teorías físicas verificables.\n\nFuente: https://fr.wikipedia.org/wiki/Astronomie",
+    "astuce": "AstroNOMÍA, del griego nomos, «ley»: busca las LEYES de los astros, no nuestro destino."
+  },
+  {
+    "id": "b6adfe71-d7df-411e-b2cd-a27edffb1caa",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la rama de la física que estudia los fenómenos a escala de átomos y partículas subatómicas, donde las leyes clásicas ya no sirven?",
+    "reponse": "La física cuántica",
+    "choix": [
+      "La física cuántica",
+      "La física estadística",
+      "La física nuclear",
+      "La física de plasmas"
+    ],
+    "notesParChoix": {
+      "La física estadística": "Explica el comportamiento de un sistema a nuestra escala (temperatura, presión) a partir de sus incontables componentes microscópicos.",
+      "La física nuclear": "Estudia solo el núcleo atómico y sus reacciones, y se apoya a su vez en la física cuántica.",
+      "La física de plasmas": "Estudia los plasmas, un estado de la materia hecho de iones y electrones, y bebe de varias otras ramas."
+    },
+    "explication": "Nacida a principios del siglo XX con los trabajos de Planck, Einstein, Bohr y Heisenberg, entre otros, sigue siendo una de las teorías más comprobadas experimentalmente y también de las más contrarias a la intuición.\n\nFuente: https://fr.wikipedia.org/wiki/Physique_quantique",
+    "astuce": "QUANTUM, «cuánto» en latín: a esta escala, la energía se cuenta por paquetes. CUÁNTICA."
+  },
+  {
+    "id": "2d852a65-2d52-4c6f-9028-76d086d8231a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la distancia entre dos crestas consecutivas de una onda periódica?",
+    "reponse": "La longitud de onda",
+    "choix": [
+      "La longitud de onda",
+      "La amplitud",
+      "La frecuencia",
+      "El periodo"
+    ],
+    "notesParChoix": {
+      "La amplitud": "La separación máxima entre una cresta y la posición de reposo: una altura, no la distancia de una cresta a la siguiente.",
+      "La frecuencia": "El número de oscilaciones por segundo, en hercios: a igual velocidad, cuanto más alta es, más corta es la longitud de onda.",
+      "El periodo": "Una duración, no una distancia: el tiempo entre el paso de dos crestas por un mismo punto. La longitud de onda es su equivalente en el espacio, su «periodo espacial»."
+    },
+    "explication": "Es inversamente proporcional a la frecuencia para una velocidad de propagación dada, y determina, por ejemplo, el color que percibimos en una onda de luz visible.\n\nFuente: https://fr.wikipedia.org/wiki/Longueur_d%27onde",
+    "astuce": "LONGITUD de onda, en metros, de cresta a cresta; el periodo, en cambio, se mide en segundos."
+  },
+  {
+    "id": "8303845b-b37b-4bc3-b6cc-7fa2fe6ddc2d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la desviación de una onda de luz al pasar de un medio a otro?",
+    "reponse": "La refracción",
+    "choix": [
+      "La refracción",
+      "La reflexión",
+      "La difracción",
+      "La interferencia"
+    ],
+    "notesParChoix": {
+      "La reflexión": "Cambio de dirección en la frontera entre dos medios, pero la onda se queda en su medio de origen, como en un espejo.",
+      "La difracción": "Comportamiento de una onda que se topa con un obstáculo o una abertura, sin cambiar de medio.",
+      "La interferencia": "También es un fenómeno ondulatorio, pero no se debe al paso de un medio a otro."
+    },
+    "explication": "Este cambio de dirección, causado por la distinta velocidad de la luz según el medio, explica por ejemplo que un palo metido en el agua parezca roto, o cómo funcionan las lentes.\n\nFuente: https://fr.wikipedia.org/wiki/R%C3%A9fraction",
+    "astuce": "ReFRACCIÓN, como FRACTURA: del latín refringere, «romper»; el rayo se quiebra."
+  },
+  {
+    "id": "a5e043f2-8611-4848-99d0-a7ef20ae542d",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la fuerza que se opone al movimiento relativo entre dos superficies en contacto?",
+    "reponse": "El rozamiento",
+    "choix": [
+      "El rozamiento",
+      "La tensión",
+      "La sustentación",
+      "La torsión"
+    ],
+    "notesParChoix": {
+      "La tensión": "Esfuerzo que sufre una cuerda o un sólido del que se tira por los dos extremos, como al jalar la soga.",
+      "La sustentación": "Fuerza que un fluido ejerce perpendicularmente al desplazamiento de un cuerpo: la que sostiene el ala de un avión.",
+      "La torsión": "Esfuerzo sobre una pieza retorcida por dos pares opuestos, como un trapo que se escurre."
+    },
+    "explication": "Es la fuerza que, entre otras cosas, los ingenieros intentan minimizar al diseñar rodamientos o maximizar al diseñar frenos.\n\nFuente: https://fr.wikipedia.org/wiki/Frottement",
+    "astuce": "ROZAMIENTO, como ROZARse las manos: las palmas se resisten una a otra y se calientan."
+  },
+  {
+    "id": "d368ea31-fc97-4702-abe1-c77377e1de8a",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la magnitud física que se define como el producto de la masa de un objeto por su velocidad?",
+    "reponse": "La cantidad de movimiento",
+    "choix": [
+      "La cantidad de movimiento",
+      "La energía cinética",
+      "La fuerza",
+      "La aceleración"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta magnitud, también llamada momento lineal, se conserva en todo sistema aislado: un principio fundamental para analizar las colisiones.\n\nFuente: https://fr.wikipedia.org/wiki/Quantit%C3%A9_de_mouvement",
+    "astuce": "CANTIDAD DE MOVIMIENTO: cuánta materia se MUEVE y a qué velocidad: masa × velocidad."
+  },
+  {
+    "id": "94a9119d-46a7-4653-9506-37b7262d63ee",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la magnitud física que mide la masa contenida en un volumen dado de una sustancia?",
+    "reponse": "La densidad absoluta",
+    "choix": [
+      "La densidad absoluta",
+      "La densidad relativa",
+      "El peso específico",
+      "La concentración"
+    ],
+    "notesParChoix": {
+      "La densidad relativa": "Cociente sin unidades entre la densidad de una sustancia y la del agua (o la del aire, si es un gas).",
+      "El peso específico": "Peso, y no masa, por unidad de volumen: se expresa en newtons por metro cúbico.",
+      "La concentración": "Masa de un soluto en relación con el volumen de la disolución que lo contiene, no con el de la propia sustancia."
+    },
+    "explication": "Como la densidad del hielo es menor que la del agua líquida, los icebergs flotan en lugar de hundirse.\n\nFuente: https://fr.wikipedia.org/wiki/Masse_volumique",
+    "astuce": "La densidad absoluta tiene unidad, kg/m³; la relativa, no: es una comparación con el agua."
+  },
+  {
+    "id": "2a758d56-ebbd-40c7-b55c-e6b8f703a274",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la magnitud, en julios por kelvin, que mide el calor que hay que dar a un cuerpo para subir su temperatura un kelvin?",
+    "reponse": "La capacidad térmica",
+    "choix": [
+      "La capacidad térmica",
+      "La conductividad térmica",
+      "La entalpía",
+      "El calor latente"
+    ],
+    "notesParChoix": null,
+    "explication": "Precisamente porque el agua tiene un calor específico muy alto, los climas costeros son más suaves que los continentales.\n\nFuente: https://fr.wikipedia.org/wiki/Capacit%C3%A9_thermique",
+    "astuce": "Antes se creía que el calor era un fluido que un cuerpo guarda como un vaso: de ahí CAPACIDAD."
+  },
+  {
+    "id": "e8944386-9ef7-449e-8f7d-3340a08f4589",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la frontera de un agujero negro más allá de la cual nada, ni siquiera la luz, puede escapar?",
+    "reponse": "El horizonte de sucesos",
+    "choix": [
+      "El horizonte de sucesos",
+      "La singularidad",
+      "La ergosfera",
+      "El disco de acreción"
+    ],
+    "notesParChoix": null,
+    "explication": "Más allá de esta frontera, la velocidad de escape supera a la de la luz, así que nada puede salir, ni siquiera la información, lo que aún plantea preguntas abiertas en física teórica.\n\nFuente: https://fr.wikipedia.org/wiki/Horizon_des_%C3%A9v%C3%A9nements",
+    "astuce": "Como el HORIZONTE en el mar: no se ve nada de lo que pasa más allá."
+  },
+  {
+    "id": "a478a7d8-27cf-4545-a178-67abf1620217",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la partícula elemental de la luz, el bosón que transmite la fuerza electromagnética?",
+    "reponse": "El fotón",
+    "choix": [
+      "El fotón",
+      "El electrón",
+      "El neutrino",
+      "El gluon"
+    ],
+    "notesParChoix": {
+      "El electrón": "Partícula de materia (un leptón) con carga negativa, no un bosón portador de fuerza.",
+      "El neutrino": "Leptón sin carga eléctrica: una partícula de materia, no un portador de fuerza.",
+      "El gluon": "También es un bosón, pero transmite la fuerza fuerte, que une a los quarks."
+    },
+    "explication": "Sin masa y siempre a la velocidad de la luz, esta partícula se comporta a la vez como onda y como corpúsculo.\n\nFuente: https://fr.wikipedia.org/wiki/Photon",
+    "astuce": "FOTón, del griego phôs, photós: la luz, como en FOTOgrafía."
+  },
+  {
+    "id": "d23ec46a-1684-4e24-9b96-8730187c7f99",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la propiedad de un material de recuperar su forma original tras deformarse, mientras no se supere cierto límite?",
+    "reponse": "La elasticidad",
+    "choix": [
+      "La elasticidad",
+      "La plasticidad",
+      "La ductilidad",
+      "La tenacidad"
+    ],
+    "notesParChoix": null,
+    "explication": "Pasado ese límite, la deformación es permanente: es lo que se llama la plasticidad del material.\n\nFuente: https://fr.wikipedia.org/wiki/D%C3%A9formation_%C3%A9lastique",
+    "astuce": "Un ELÁSTICO recupera su forma; plástico, del griego «modelar», conserva la que le das."
+  },
+  {
+    "id": "9ee084f7-8049-4142-be0c-87bcae87a3a4",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el campo físico que describe la atracción entre dos masas?",
+    "reponse": "El campo gravitatorio",
+    "choix": [
+      "El campo gravitatorio",
+      "El campo eléctrico",
+      "El campo magnético",
+      "El campo electromagnético"
+    ],
+    "notesParChoix": {
+      "El campo eléctrico": "Describe la acción entre cargas eléctricas, no la atracción entre masas.",
+      "El campo magnético": "Creado por imanes y corrientes, actúa sobre cargas en movimiento, no sobre las masas.",
+      "El campo electromagnético": "Reúne los campos eléctrico y magnético: lleva la interacción entre cargas, no la gravedad."
+    },
+    "explication": "Generado por cualquier masa, este campo explica tanto la caída de una manzana como la órbita de los planetas; la relatividad general de Einstein lo interpreta como una curvatura del espacio-tiempo producida por las masas.\n\nFuente: https://fr.wikipedia.org/wiki/Champ_gravitationnel",
+    "astuce": "Gravis, «pesado» en latín: las masas van con la gravedad; las cargas, con la electricidad."
+  },
+  {
+    "id": "f6e5751c-8480-4b43-9d00-d74c23cbfdea",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno ondulatorio por el que dos o más ondas superpuestas pueden sumarse o anularse entre sí?",
+    "reponse": "Las interferencias",
+    "choix": [
+      "Las interferencias",
+      "La difracción",
+      "La refracción",
+      "La polarización"
+    ],
+    "notesParChoix": null,
+    "explication": "Es el principio de los auriculares antirruido, que superponen al ruido una onda invertida para anularlo; las irisaciones de una fina capa de aceite son otro ejemplo.\n\nFuente: https://fr.wikipedia.org/wiki/Interf%C3%A9rence",
+    "astuce": "INTERFERENCIA, del latín inter y ferire: «herirse mutuamente», golpearse entre sí."
+  },
+  {
+    "id": "e18c6b6d-53ae-408e-a533-c2a1c13aff2b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno por el que la frecuencia percibida de una onda cambia según el movimiento relativo entre la fuente y quien la observa?",
+    "reponse": "El efecto Doppler",
+    "choix": [
+      "El efecto Doppler",
+      "El efecto fotoeléctrico",
+      "El efecto túnel",
+      "El efecto Coriolis"
+    ],
+    "notesParChoix": null,
+    "explication": "Este fenómeno explica que la sirena de una ambulancia suene más aguda al acercarse y más grave al alejarse.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_Doppler",
+    "astuce": "1845: unos músicos tocan en un tren que pasa y su nota cambia. Doppler tenía razón."
+  },
+  {
+    "id": "0ac06415-c454-443e-a65d-c8444883ec3e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el fenómeno por el que una onda cambia de dirección al rodear un obstáculo o pasar por una abertura pequeña?",
+    "reponse": "La difracción",
+    "choix": [
+      "La difracción",
+      "La reflexión",
+      "La refracción",
+      "La polarización"
+    ],
+    "notesParChoix": {
+      "La reflexión": "La onda rebota en la frontera entre dos medios y se queda en el medio de partida, como el eco: no rodea el obstáculo.",
+      "La refracción": "La onda cambia de dirección al pasar de un medio a otro donde su velocidad es distinta, no al rodear un obstáculo.",
+      "La polarización": "Describe la orientación preferente de las vibraciones de una onda, no un cambio de dirección de su propagación."
+    },
+    "explication": "Es lo que deja pasar el sonido por una puerta entreabierta: una onda rodea tanto mejor un obstáculo cuanto mayor es su longitud de onda respecto a él.\n\nFuente: https://fr.wikipedia.org/wiki/Diffraction",
+    "astuce": "REfracción: la onda cambia de medio. DIFracción: se DIFunde detrás del borde."
+  },
+  {
+    "id": "0a582f52-04ac-4b40-8206-4384c663cf86",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la radiación electromagnética invisible para el ojo humano, entre las microondas y la luz visible, que usan por ejemplo los mandos a distancia?",
+    "reponse": "Los infrarrojos",
+    "choix": [
+      "Los infrarrojos",
+      "Los ultravioletas",
+      "Los rayos X",
+      "Los rayos gamma"
+    ],
+    "notesParChoix": null,
+    "explication": "Esta radiación, que emite todo cuerpo caliente, también la aprovechan las cámaras térmicas para ver las diferencias de temperatura.\n\nFuente: https://fr.wikipedia.org/wiki/Infrarouge",
+    "astuce": "INFRArrojo: infra, «por debajo»: justo bajo el rojo visible, donde el ojo ya no ve."
+  },
+  {
+    "id": "110cc631-8bfd-402a-8f55-16480465c8b3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la transferencia de calor que se propaga a distancia mediante ondas electromagnéticas, sin contacto ni medio material?",
+    "reponse": "La radiación térmica",
+    "choix": [
+      "La radiación térmica",
+      "La conducción",
+      "La convección",
+      "La inducción"
+    ],
+    "notesParChoix": null,
+    "explication": "Este modo de transferencia permite que el calor del Sol atraviese el vacío del espacio y caliente la Tierra.\n\nFuente: https://fr.wikipedia.org/wiki/Rayonnement_thermique",
+    "astuce": "Al sol, te calientan sus RAYOS sin tocar nada: es la RADIACIÓN térmica."
+  },
+  {
+    "id": "7a9a94cb-ae1f-4353-8b5b-e422dbb6ea71",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un material que, por debajo de cierta temperatura crítica, conduce la electricidad sin ninguna resistencia?",
+    "reponse": "Un superconductor",
+    "choix": [
+      "Un superconductor",
+      "Un semiconductor",
+      "Un aislante",
+      "Un ferromagnético"
+    ],
+    "notesParChoix": {
+      "Un semiconductor": "Su conductividad es intermedia entre la de los metales y la de los aislantes, como el silicio de los chips: mantiene cierta resistencia.",
+      "Un aislante": "Impide el paso de la corriente en lugar de conducirla.",
+      "Un ferromagnético": "Un material como el hierro, atraído por los imanes o capaz de formarlos: es una propiedad magnética, no una conducción sin resistencia."
+    },
+    "explication": "Esta propiedad, descubierta en 1911, permite hacer levitar imanes y fabricar los potentísimos electroimanes de los aceleradores de partículas.\n\nFuente: https://fr.wikipedia.org/wiki/Supraconductivit%C3%A9",
+    "astuce": "SEMI conduce a medias, SUPER conduce por encima de todo: resistencia cero, con mucho frío."
+  },
+  {
+    "id": "7c50e68b-bfbd-4944-85d0-8aef63c83073",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama un movimiento que vuelve a pasar exactamente por los mismos estados a intervalos regulares, como el vaivén de un péndulo?",
+    "reponse": "Un movimiento periódico",
+    "choix": [
+      "Un movimiento periódico",
+      "Un movimiento uniforme",
+      "Un movimiento rectilíneo",
+      "Un movimiento caótico"
+    ],
+    "notesParChoix": {
+      "Un movimiento uniforme": "Un movimiento uniforme mantiene una velocidad constante; el péndulo, en cambio, acelera al bajar y frena al subir.",
+      "Un movimiento rectilíneo": "Un movimiento rectilíneo sigue una línea recta; el péndulo describe un arco de circunferencia.",
+      "Un movimiento caótico": "Un movimiento caótico nunca se repite de forma idéntica: todo lo contrario del vaivén regular de un péndulo."
+    },
+    "explication": "La duración de un ciclo completo se llama periodo, y su inverso es la frecuencia del movimiento.\n\nFuente: https://fr.wikipedia.org/wiki/Mouvement_p%C3%A9riodique",
+    "astuce": "PERIÓDICO como un PERIODO que vuelve: el péndulo pasa otra vez por el mismo sitio."
+  },
+  {
+    "id": "2fd33480-8912-4a64-8af1-21d08381ee36",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama una onda mecánica, como el sonido, hecha de compresiones y expansiones sucesivas en la misma dirección en que se propaga?",
+    "reponse": "Una onda longitudinal",
+    "choix": [
+      "Una onda longitudinal",
+      "Una onda transversal",
+      "Una onda estacionaria",
+      "Una onda electromagnética"
+    ],
+    "notesParChoix": null,
+    "explication": "En cambio, una onda transversal (como la luz o una cuerda que se sacude) vibra perpendicularmente a su dirección de propagación.\n\nFuente: https://fr.wikipedia.org/wiki/Onde_longitudinale",
+    "astuce": "LONGitudinal: la onda vibra a lo LARGO, en el sentido de su marcha; la transversal, de través."
+  },
+  {
+    "id": "a193bd8f-5d7d-44e8-85d2-6a6c11bfda0b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se define la semivida (o periodo de semidesintegración) de un isótopo radiactivo?",
+    "reponse": "Lo que tarda en desintegrarse la mitad de los núcleos",
+    "choix": [
+      "Lo que tarda en desintegrarse la mitad de los núcleos",
+      "Lo que tarda una muestra radiactiva en desaparecer del todo",
+      "Lo que tarda una partícula alfa en cruzar una hoja de papel",
+      "El tiempo entre dos desintegraciones de un mismo núcleo"
+    ],
+    "notesParChoix": {
+      "Lo que tarda una muestra radiactiva en desaparecer del todo": "Según el decaimiento exponencial teórico, una muestra radiactiva nunca desaparece del todo.",
+      "Lo que tarda una partícula alfa en cruzar una hoja de papel": "Describe un poder de penetración, que es otra cosa; y justamente una simple hoja de papel basta para frenar las partículas alfa.",
+      "El tiempo entre dos desintegraciones de un mismo núcleo": "La desintegración de un núcleo es un suceso único e instantáneo, no se repite."
+    },
+    "explication": "Tras cada semivida, la cantidad de material radiactivo que queda se divide por dos: un decaimiento exponencial que, en teoría, nunca llega a cero.\n\nFuente: https://fr.wikipedia.org/wiki/Décroissance_radioactive",
+    "astuce": "Carbono 14: 5730 años para que desaparezca la mitad de los núcleos, sea un gramo o una tonelada."
+  },
+  {
+    "id": "f228371e-8413-419d-a607-edb07559371c",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el objeto compacto, de unos cuatro millones de masas solares, que ocupa el centro de la Vía Láctea?",
+    "reponse": "Sagitario A*",
+    "choix": [
+      "Sagitario A*",
+      "Sagitario B2",
+      "Cygnus X-1",
+      "TON 618"
+    ],
+    "notesParChoix": {
+      "Sagitario B2": "Nube gigante de gas y polvo, vecina del centro galáctico, pero ni compacta ni central.",
+      "Cygnus X-1": "Agujero negro estelar de la constelación del Cisne, mucho menos masivo y lejos del centro galáctico.",
+      "TON 618": "Cuásar situado a unos diez mil millones de años luz, muy lejos de la Vía Láctea."
+    },
+    "explication": "Es un agujero negro: su masa se deduce de las órbitas de las estrellas que lo rozan, seguidas desde los años 1990, un trabajo premiado con el Nobel de Física 2020.\n\nFuente: https://fr.wikipedia.org/wiki/Sagittarius_A*",
+    "astuce": "El corazón galáctico se ve en SAGITARIO, y su fuente de radio más intensa toma la letra A."
+  },
+  {
+    "id": "af7a0901-6840-4ca6-965e-cfac0c5594a5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la galaxia que alberga el sistema solar?",
+    "reponse": "La Vía Láctea",
+    "choix": [
+      "La Vía Láctea",
+      "La galaxia de Andrómeda",
+      "La Gran Nube de Magallanes",
+      "La galaxia del Triángulo"
+    ],
+    "notesParChoix": {
+      "La galaxia de Andrómeda": "Gran galaxia espiral vecina, a unos 2,5 millones de años luz del Sol.",
+      "La Gran Nube de Magallanes": "Galaxia enana, satélite de la Vía Láctea.",
+      "La galaxia del Triángulo": "Galaxia espiral del Grupo Local, llamada también M33."
+    },
+    "explication": "La Vía Láctea es una galaxia espiral con entre 100 000 y 400 000 millones de estrellas; el sistema solar tarda unos 230 millones de años en darle una vuelta completa.\n\nFuente: https://fr.wikipedia.org/wiki/Voie_lact%C3%A9e",
+    "astuce": "«Galaxia» viene del griego gala, «leche»: la palabra nació de la Vía LÁCTEA, la nuestra."
+  },
+  {
+    "id": "96fa620c-2cab-4829-a18c-3b3426cec39d",
+    "statut": "traduite",
+    "enonce": "En los años 1970, ¿qué observación de Vera Rubin aporta una prueba decisiva de la existencia de la materia oscura?",
+    "reponse": "Las estrellas externas giran más rápido que según Newton",
+    "choix": [
+      "Las estrellas externas giran más rápido que según Newton",
+      "La luz de las galaxias lejanas se desplaza hacia el rojo",
+      "El fondo cósmico tiene leves variaciones de temperatura",
+      "Los cúmulos de galaxias se alejan cada vez más rápido"
+    ],
+    "notesParChoix": {
+      "La luz de las galaxias lejanas se desplaza hacia el rojo": "Es la observación de Hubble en 1929, prueba de la expansión del universo, no de la materia oscura.",
+      "El fondo cósmico tiene leves variaciones de temperatura": "Observación de satélites como COBE en los años 1990, sin relación directa con el trabajo de Rubin.",
+      "Los cúmulos de galaxias se alejan cada vez más rápido": "Es la prueba de la energía oscura, descubierta en 1998, un fenómeno distinto de la materia oscura."
+    },
+    "explication": "Rubin mide curvas de rotación galáctica que se mantienen «planas» en vez de caer al alejarse del centro, señal de una masa invisible que rodea a las galaxias.\n\nFuente: https://fr.wikipedia.org/wiki/Vera_Rubin",
+    "astuce": "Neptuno gira mucho más lento que Mercurio; en el borde de las galaxias, las estrellas no frenan."
+  },
+  {
+    "id": "87bbc086-30e3-4fe9-bd18-b3c0ea7b274c",
+    "statut": "traduite",
+    "enonce": "Desde 1983, el metro equivale a la distancia que recorre la luz en el vacío ¿durante qué fracción de segundo?",
+    "reponse": "1/299 792 458 de segundo",
+    "choix": [
+      "1/299 792 458 de segundo",
+      "1/1 000 000 de segundo",
+      "1/9 192 631 770 de segundo",
+      "1/300 000 000 de segundo"
+    ],
+    "notesParChoix": {
+      "1/1 000 000 de segundo": "Fracción arbitraria sin relación con la definición real del metro.",
+      "1/9 192 631 770 de segundo": "Es el número de periodos que define el propio segundo (transición del cesio 133), no la definición del metro.",
+      "1/300 000 000 de segundo": "Cercana al valor correcto, pero imprecisa; la definición oficial usa 299 792 458, no el redondeo 300 000 000."
+    },
+    "explication": "Adoptada por la 17.ª Conferencia General de Pesas y Medidas, esta definición sustituyó a la de 1960, basada en una línea del criptón 86, y fijó la velocidad de la luz en 299 792 458 m/s exactos. Desde 2019, el metro se define directamente a partir de ese valor de c, sin que su longitud cambie.\n\nFuente: https://fr.wikipedia.org/wiki/Mètre",
+    "astuce": "Denominador = c en m/s: casi 300 millones, sin redondear. 9 192 631 770 es el segundo."
+  },
+  {
+    "id": "c76a74d2-f7c6-4499-baea-7f15f6d0b98c",
+    "statut": "traduite",
+    "enonce": "Desde la última redefinición del Sistema Internacional de Unidades, la constante de Planck tiene un valor exacto fijado por convención. ¿Cuál es?",
+    "reponse": "6,626 070 15 × 10⁻³⁴ J·s",
+    "choix": [
+      "6,626 070 15 × 10⁻³⁴ J·s",
+      "6,674 30 × 10⁻¹¹ J·s",
+      "1,380 649 × 10⁻²³ J·s",
+      "9,109 383 × 10⁻³¹ J·s"
+    ],
+    "notesParChoix": {
+      "6,674 30 × 10⁻¹¹ J·s": "Este valor es el de la constante gravitacional G, que se expresa en otra unidad.",
+      "1,380 649 × 10⁻²³ J·s": "Este valor es el de la constante de Boltzmann, en julios por kelvin, fijada por la misma reforma.",
+      "9,109 383 × 10⁻³¹ J·s": "Este valor corresponde a la masa del electrón en kilogramos, no a una constante de Planck."
+    },
+    "explication": "Fijar su valor exacto permitió definir el kilogramo a partir de ella, y ya no por la masa del patrón de metal conservado en el pabellón de Breteuil.\n\nFuente: https://fr.wikipedia.org/wiki/Constante_de_Planck",
+    "astuce": "6,67 para G, 1,38 para Boltzmann, 9,11 para el electrón; h es 6,626 × 10⁻³⁴."
+  },
+  {
+    "id": "6e303023-99e4-416b-9cd9-babe8876cd11",
+    "statut": "traduite",
+    "enonce": "En 1851, ¿en qué monumento de París instala Léon Foucault su péndulo para demostrar la rotación de la Tierra ante el gran público?",
+    "reponse": "El Panteón",
+    "choix": [
+      "El Panteón",
+      "La torre Eiffel",
+      "Notre-Dame de París",
+      "El Observatorio de París"
+    ],
+    "notesParChoix": {
+      "La torre Eiffel": "Se construyó recién en 1889, mucho después de la demostración de 1851.",
+      "Notre-Dame de París": "Catedral emblemática de París, pero no acogió este experimento.",
+      "El Observatorio de París": "Foucault presenta allí su péndulo el 3 de febrero de 1851, pero a sabios invitados, en la sala meridiana: el gran público lo descubre en el Panteón."
+    },
+    "explication": "Foucault había probado primero su péndulo en el sótano de su casa y luego lo mostró a sabios invitados al Observatorio de París en febrero de 1851. Bajo la cúpula del Panteón, una esfera de 28 kg colgada de un hilo de 67 metros hace visible para todos la lenta deriva del plano de oscilación.\n\nFuente: https://fr.wikipedia.org/wiki/Pendule_de_Foucault",
+    "astuce": "PÉNdulo, PANteón: una vocal de diferencia entre el objeto y la cúpula que necesitaba."
+  },
+  {
+    "id": "78f10aa2-bfa1-4942-89e5-e9ff1c607c96",
+    "statut": "traduite",
+    "enonce": "En 1862, ¿con qué método experimental obtiene Léon Foucault una medida de la velocidad de la luz más precisa que la de Fizeau (rueda dentada, 1849)?",
+    "reponse": "Un espejo giratorio movido por una turbina de aire",
+    "choix": [
+      "Un espejo giratorio movido por una turbina de aire",
+      "Un prisma que separa la luz blanca en un espectro de colores",
+      "Un péndulo que mide la duración de la propagación de la luz",
+      "Un eclipse de las lunas de Júpiter observado con telescopio"
+    ],
+    "notesParChoix": {
+      "Un prisma que separa la luz blanca en un espectro de colores": "Este método ilustra la dispersión de la luz (Newton), no la medición de su velocidad.",
+      "Un péndulo que mide la duración de la propagación de la luz": "Foucault sí usa un péndulo, pero para demostrar la rotación terrestre, no para medir la velocidad de la luz.",
+      "Un eclipse de las lunas de Júpiter observado con telescopio": "Es el método que usó Ole Rømer ya en 1676, mucho antes de Foucault."
+    },
+    "explication": "Foucault ya había usado un espejo giratorio en 1850 para mostrar que la luz va más lenta en el agua que en el aire. En 1862 obtiene 298 000 km/s con un margen de 500 km/s, es decir, un 0,6 % menos que el valor actual de 299 792 km/s.\n\nFuente: https://fr.wikipedia.org/wiki/Léon_Foucault",
+    "astuce": "Foucault hace girar su espejo como loco: 400 vueltas por segundo."
+  },
+  {
+    "id": "958b12b0-7851-4403-af8a-fd133ebe570b",
+    "statut": "traduite",
+    "enonce": "En 1887, ¿qué físico alemán confirma experimentalmente la existencia de las ondas electromagnéticas predichas por Maxwell?",
+    "reponse": "Heinrich Hertz",
+    "choix": [
+      "Heinrich Hertz",
+      "Hermann von Helmholtz",
+      "Wilhelm Röntgen",
+      "Max Planck"
+    ],
+    "notesParChoix": {
+      "Hermann von Helmholtz": "Maestro de Hertz en Berlín, ya en 1879 lo animó a poner a prueba la teoría de Maxwell, pero el experimento es de su alumno.",
+      "Wilhelm Röntgen": "Descubrió los rayos X en 1895, un fenómeno distinto.",
+      "Max Planck": "Inició la física cuántica en 1900, sin relación con este descubrimiento de 1887."
+    },
+    "explication": "Con un emisor de chispas, Hertz demuestra en 1887 la producción y recepción de ondas electromagnéticas, lo que confirma la teoría de Maxwell; más tarde su nombre se daría a la unidad de frecuencia.\n\nFuente: https://fr.wikipedia.org/wiki/Heinrich_Hertz",
+    "astuce": "Las ondas de radio aún se llaman ondas HERTZianas: llevan el nombre de HERTZ."
+  },
+  {
+    "id": "01b7f39b-4e4a-4702-9a0f-1b8834901fb0",
+    "statut": "traduite",
+    "enonce": "En 1898, Pierre y Marie Curie descubren dos nuevos elementos químicos radiactivos al estudiar la pechblenda. ¿Cuáles?",
+    "reponse": "El polonio y el radio",
+    "choix": [
+      "El polonio y el radio",
+      "El uranio y el torio",
+      "El plutonio y el neptunio",
+      "El radón y el actinio"
+    ],
+    "notesParChoix": {
+      "El uranio y el torio": "Elementos radiactivos ya conocidos antes de los Curie, que de hecho los usaron como punto de partida.",
+      "El plutonio y el neptunio": "Elementos sintéticos descubiertos mucho después, en los años 1940.",
+      "El radón y el actinio": "Detectados justo después: el actinio, anunciado por André-Louis Debierne en 1899, y el radón, una «emanación» descrita en 1899-1900 (Rutherford y Owens, luego Dorn); ninguno de los dos por los Curie en 1898."
+    },
+    "explication": "El polonio, bautizado en honor de la Polonia natal de Marie Curie, se anuncia en julio de 1898, seguido del radio en diciembre del mismo año.\n\nFuente: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": "Polonio como Polonia, la patria de Marie; radio como radius, «rayo» en latín."
+  },
+  {
+    "id": "834218f1-1c72-498a-a12b-fc308f2d48b4",
+    "statut": "traduite",
+    "enonce": "En 1904, ¿qué físico propone el modelo atómico llamado del «pudin de pasas»?",
+    "reponse": "Joseph John Thomson",
+    "choix": [
+      "Joseph John Thomson",
+      "Ernest Rutherford",
+      "Niels Bohr",
+      "James Chadwick"
+    ],
+    "notesParChoix": {
+      "Ernest Rutherford": "Invalidó el modelo del pudin de pasas en 1911 al descubrir el núcleo atómico, pero no es su autor.",
+      "Niels Bohr": "Propuso en 1913 un modelo atómico con órbitas definidas, posterior y distinto del pudin de pasas.",
+      "James Chadwick": "Descubrió el neutrón en 1932, mucho después de este modelo."
+    },
+    "explication": "Thomson imagina un átomo en el que los electrones están repartidos como pasas en una «masa» de carga positiva. Rutherford lo invalida en 1911 al descubrir el núcleo atómico.\n\nFuente: https://fr.wikipedia.org/wiki/Mod%C3%A8le_atomique_de_Thomson",
+    "astuce": "Thomson descubrió el electrón en 1897: por eso los reparte por todas partes, como pasas en la masa."
+  },
+  {
+    "id": "2237c6ad-555a-4f7d-97f7-baf5b07aad83",
+    "statut": "traduite",
+    "enonce": "En 1915, el Nobel de Física se concede a un dúo único en la historia del premio: un padre y su hijo. ¿Quiénes son?",
+    "reponse": "William Henry Bragg y William Lawrence Bragg",
+    "choix": [
+      "William Henry Bragg y William Lawrence Bragg",
+      "Manne Siegbahn y Kai Siegbahn",
+      "Niels Bohr y Aage Bohr",
+      "J. J. Thomson y George Paget Thomson"
+    ],
+    "notesParChoix": {
+      "Manne Siegbahn y Kai Siegbahn": "Padre e hijo, ambos Nobel de Física, pero premiados por separado: Manne en 1924 por la espectroscopia de rayos X, Kai en 1981.",
+      "Niels Bohr y Aage Bohr": "Niels y Aage Bohr sí son padre e hijo, pero premiados en 1922 y 1975, no juntos en 1915.",
+      "J. J. Thomson y George Paget Thomson": "J. J. Thomson (1906) y su hijo George (1937) son padre e hijo, pero premiados por separado, no en 1915."
+    },
+    "explication": "William Henry Bragg y su hijo William Lawrence Bragg recibieron juntos el Nobel de Física 1915 por analizar estructuras cristalinas con rayos X. Con 25 años, William Lawrence Bragg sigue siendo la persona más joven en ganar un Nobel científico.\n\nFuente: https://fr.wikipedia.org/wiki/William_Lawrence_Bragg",
+    "astuce": "Los Bragg lo comparten todo: el apellido, el nombre William y el Nobel de Física 1915."
+  },
+  {
+    "id": "d831b571-c43d-461c-9856-451e7df1aa73",
+    "statut": "traduite",
+    "enonce": "En 1927, ¿qué principio formulado por Werner Heisenberg establece que es imposible conocer a la vez, con precisión arbitraria, la posición y la cantidad de movimiento de una partícula?",
+    "reponse": "El principio de incertidumbre",
+    "choix": [
+      "El principio de incertidumbre",
+      "El principio de exclusión de Pauli",
+      "El principio de complementariedad de Bohr",
+      "El principio de correspondencia"
+    ],
+    "notesParChoix": {
+      "El principio de exclusión de Pauli": "Enunciado en 1925, dice que dos fermiones no pueden ocupar el mismo estado cuántico: es un principio distinto.",
+      "El principio de complementariedad de Bohr": "Describe la dualidad onda-corpúsculo, un concepto distinto del límite de medida de Heisenberg.",
+      "El principio de correspondencia": "Relaciona la mecánica cuántica con la clásica a grandes escalas, sin relación con esta desigualdad."
+    },
+    "explication": "Se escribe Δx·Δp ≥ ℏ/2. A veces se habla de «principio de indeterminación»: el límite no se debe a la imperfección de las medidas, sino a una imposibilidad fundamental, pues la partícula no tiene posición y velocidad precisas antes de medirla.\n\nFuente: https://fr.wikipedia.org/wiki/Principe_d'incertitude",
+    "astuce": "Un Heisenberg parado sabe dónde está, pero no a qué velocidad va: nunca las dos cosas."
+  },
+  {
+    "id": "bc55b39d-848c-4f10-a1d6-c01fa7e5f323",
+    "statut": "traduite",
+    "enonce": "En 1928, Paul Dirac formula una ecuación relativista del electrón que lo llevará en 1931 a predecir la existencia ¿de qué?",
+    "reponse": "La antimateria",
+    "choix": [
+      "La antimateria",
+      "El bosón de Higgs",
+      "El neutrino",
+      "Los quarks"
+    ],
+    "notesParChoix": {
+      "El bosón de Higgs": "Lo predijeron recién en 1964 Peter Higgs y otros, varias décadas después de la ecuación de Dirac.",
+      "El neutrino": "Lo postuló Pauli en 1930, al margen del trabajo de Dirac sobre el electrón relativista.",
+      "Los quarks": "Concepto propuesto en 1964 por Gell-Mann, sin relación con la ecuación de Dirac de 1928."
+    },
+    "explication": "Su ecuación admite soluciones de energía negativa. Tras ver en ellas el protón, Dirac reconoce en 1931 una partícula nueva, de igual masa que el electrón y carga opuesta, a la que llama «antielectrón». Carl Anderson la observa en 1932: es el positrón.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Dirac",
+    "astuce": "El antielectrón de Dirac trabaja en el hospital: es la P del PET, de positrón."
+  },
+  {
+    "id": "0ce8a641-ab2d-461b-835f-09f6453f100b",
+    "statut": "traduite",
+    "enonce": "En 1929, Louis de Broglie recibe el Nobel de Física ¿por qué descubrimiento teórico?",
+    "reponse": "La naturaleza ondulatoria de los electrones",
+    "choix": [
+      "La naturaleza ondulatoria de los electrones",
+      "La teoría de la relatividad especial",
+      "El principio de incertidumbre",
+      "La ecuación de la función de onda"
+    ],
+    "notesParChoix": {
+      "La teoría de la relatividad especial": "Es la teoría de Einstein de 1905: De Broglie se sirvió de ella para construir su onda, pero no es su descubrimiento.",
+      "El principio de incertidumbre": "Es el principio que formuló Heisenberg en 1927, un descubrimiento distinto.",
+      "La ecuación de la función de onda": "Es la ecuación de Schrödinger de 1926, no el descubrimiento de De Broglie."
+    },
+    "explication": "Ya en 1923, De Broglie propone que toda partícula de materia tiene una onda asociada, y extiende a la materia la dualidad onda-corpúsculo: una hipótesis confirmada en 1927 que le vale el Nobel de 1929.\n\nFuente: https://fr.wikipedia.org/wiki/Louis_de_Broglie",
+    "astuce": "De Broglie pone la onda de la materia, Schrödinger su ecuación, Heisenberg su borrosidad."
+  },
+  {
+    "id": "2d3df025-8f90-444a-a704-36ce5ef15d57",
+    "statut": "traduite",
+    "enonce": "En 1929, ¿qué ley publica un astrónomo estadounidense, según la cual la velocidad a la que se aleja una galaxia es proporcional a su distancia?",
+    "reponse": "La ley de Hubble",
+    "choix": [
+      "La ley de Hubble",
+      "La ley de Wien",
+      "La ley de Kepler",
+      "La ley de Leavitt"
+    ],
+    "notesParChoix": {
+      "La ley de Wien": "Relaciona la temperatura de un cuerpo negro con la longitud de onda de su emisión máxima, sin relación con la expansión cósmica.",
+      "La ley de Kepler": "Describe el movimiento orbital de los planetas, formulada en el siglo XVII, mucho antes de Hubble.",
+      "La ley de Leavitt": "Relaciona el periodo de las cefeidas con su luminosidad: Hubble la usó para medir la distancia de las galaxias, no su velocidad."
+    },
+    "explication": "Publicada por Edwin Hubble en 1929, ya la había predicho en 1927 el belga Georges Lemaître; desde 2018 la Unión Astronómica Internacional recomienda llamarla «ley de Hubble-Lemaître». Dio la primera prueba observacional de la expansión del universo.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Hubble-Lemaître",
+    "astuce": "HUBBLE suena como «bubble», burbuja en inglés: la del universo que se hincha."
+  },
+  {
+    "id": "627a9a3e-506e-4370-b444-77e5a8d47770",
+    "statut": "traduite",
+    "enonce": "En 1930, para explicar la aparente no conservación de la energía en la desintegración beta, ¿qué partícula postula Wolfgang Pauli?",
+    "reponse": "El neutrino",
+    "choix": [
+      "El neutrino",
+      "El positrón",
+      "El bosón de Higgs",
+      "El quark"
+    ],
+    "notesParChoix": {
+      "El positrón": "Antipartícula del electrón, de carga positiva: Dirac la plantea en 1931 a partir de su ecuación de 1928 y Anderson la observa en 1932. Nada que ver con la partícula neutra de Pauli.",
+      "El bosón de Higgs": "Se predijo recién en 1964, más de tres décadas después de la hipótesis del neutrino de Pauli.",
+      "El quark": "Concepto propuesto en 1964 por Gell-Mann, más de treinta años después de la hipótesis de Pauli: no es la partícula que imaginaba en 1930."
+    },
+    "explication": "Pauli imagina una partícula neutra, casi indetectable, que se lleva la energía que falta: una hipótesis que Cowan y Reines no confirmaron hasta 1956.\n\nFuente: https://fr.wikipedia.org/wiki/Wolfgang_Pauli",
+    "astuce": "Neutrino, en italiano, es el «neutroncito»: una partícula neutra y casi inatrapable."
+  },
+  {
+    "id": "f5ee28ee-45f8-4073-bced-8d873c40f964",
+    "statut": "traduite",
+    "enonce": "En 1932, ¿qué físico estadounidense descubre el positrón estudiando huellas de rayos cósmicos en una cámara de niebla?",
+    "reponse": "Carl Anderson",
+    "choix": [
+      "Carl Anderson",
+      "Paul Dirac",
+      "Ernest Lawrence",
+      "Robert Millikan"
+    ],
+    "notesParChoix": {
+      "Paul Dirac": "Físico británico y teórico: la observación de 1932 no es suya.",
+      "Ernest Lawrence": "También es un físico estadounidense, pero el descubrimiento del positrón no es suyo.",
+      "Robert Millikan": "Anderson investigaba los rayos cósmicos bajo su dirección en Caltech, pero el descubrimiento es de Anderson."
+    },
+    "explication": "En sus fotografías, Anderson detecta huellas parecidas a las de los electrones, pero dejadas por partículas de carga opuesta; el hallazgo le vale la mitad del Nobel de Física 1936.\n\nFuente: https://fr.wikipedia.org/wiki/Carl_David_Anderson",
+    "astuce": "Dirac lo predijo en 1931; Anderson, discípulo de Millikan, lo fotografía en 1932."
+  },
+  {
+    "id": "ba488624-ee40-48f6-a4c6-93a4d87e4495",
+    "statut": "traduite",
+    "enonce": "En 1933, ¿qué astrónomo habla de «dunkle Materie» (materia oscura) tras observar un déficit de masa visible en el cúmulo de Coma Berenices?",
+    "reponse": "Fritz Zwicky",
+    "choix": [
+      "Fritz Zwicky",
+      "Edwin Hubble",
+      "Vera Rubin",
+      "Jan Oort"
+    ],
+    "notesParChoix": {
+      "Edwin Hubble": "Astrónomo conocido por la ley de la expansión del universo (1929), no por la masa que falta en Coma Berenices.",
+      "Vera Rubin": "Aportó en los años 1970 más pruebas con las curvas de rotación de las galaxias, después de Zwicky.",
+      "Jan Oort": "Astrónomo neerlandés que también sospechó una masa faltante, en 1932, pero cerca del Sol, no en un cúmulo de galaxias."
+    },
+    "explication": "El suizo observa que la masa dinámica del cúmulo, deducida de la velocidad de sus galaxias, parece 400 veces mayor que su masa luminosa, y postula una materia invisible; la comunidad astronómica lo ignorará durante décadas.\n\nFuente: https://fr.wikipedia.org/wiki/Matière_noire ; https://en.wikipedia.org/wiki/Dark_matter",
+    "astuce": "Zwicky llamaba a sus colegas «cabrones esféricos»: cabrones se miren por donde se miren."
+  },
+  {
+    "id": "82c0877e-f24d-4729-8288-cb38f140ffd2",
+    "statut": "traduite",
+    "enonce": "En 1955, el antiprotón se observa por primera vez en el Bevatrón de Berkeley. ¿Qué dos físicos reciben el Nobel de 1959 por este hallazgo?",
+    "reponse": "Emilio Segrè y Owen Chamberlain",
+    "choix": [
+      "Emilio Segrè y Owen Chamberlain",
+      "Carl Anderson y Robert Millikan",
+      "Enrico Fermi y Ernest Lawrence",
+      "Luis Álvarez y Donald Glaser"
+    ],
+    "notesParChoix": {
+      "Carl Anderson y Robert Millikan": "Anderson descubrió el positrón (1932) y Millikan midió la carga del electrón; ninguno de los dos descubrió el antiprotón.",
+      "Enrico Fermi y Ernest Lawrence": "Fermi construyó el primer reactor nuclear; Lawrence, inventor del ciclotrón, había hecho construir el Bevatrón, pero no dirigió el experimento que reveló allí el antiprotón.",
+      "Luis Álvarez y Donald Glaser": "Físicos reales de la misma época (cámara de burbujas, sobre todo), pero no premiados por el antiprotón."
+    },
+    "explication": "Ernest Lawrence había hecho construir el Bevatrón para alcanzar la energía necesaria para crear pares protón-antiprotón. Dos equipos buscaban allí el antiprotón: el de Edward Lofgren cedió su tiempo de haz al de Segrè y Chamberlain, que hizo la observación decisiva.\n\nFuente: https://www.aps.org/apsnews/2016/10/discovery-antiproton-announced-1955",
+    "astuce": "El antielectrón es de Anderson en 1932; el antiprotón, de Segrè y Chamberlain en 1955."
+  },
+  {
+    "id": "3731a5ea-b37f-4c89-a5ff-37586b53f297",
+    "statut": "traduite",
+    "enonce": "En 1956, ¿qué dos físicos detectan por primera vez el neutrino, cerca de un reactor nuclear?",
+    "reponse": "Clyde Cowan y Frederick Reines",
+    "choix": [
+      "Clyde Cowan y Frederick Reines",
+      "Wolfgang Pauli y Enrico Fermi",
+      "Carl Anderson y Victor Hess",
+      "Ernest Rutherford y James Chadwick"
+    ],
+    "notesParChoix": {
+      "Wolfgang Pauli y Enrico Fermi": "Pauli postuló el neutrino en 1930, y Fermi construyó su teoría y difundió el nombre, lanzado por Edoardo Amaldi, pero ninguno lo detectó experimentalmente.",
+      "Carl Anderson y Victor Hess": "Anderson descubrió el positrón (1932) y Hess los rayos cósmicos (1912), no el neutrino.",
+      "Ernest Rutherford y James Chadwick": "Rutherford y Chadwick trabajaron sobre el núcleo atómico y el neutrón, no sobre la detección del neutrino."
+    },
+    "explication": "Los estadounidenses Cowan y Reines detectan el antineutrino electrónico en 1956 cerca de un reactor nuclear, lo que confirma la existencia de la partícula que Pauli postuló ya en 1930.\n\nFuente: https://fr.wikipedia.org/wiki/Neutrino",
+    "astuce": "Pauli lo predice, Fermi lo bautiza; Cowan y Reines lo atrapan cerca de Savannah River."
+  }
+]

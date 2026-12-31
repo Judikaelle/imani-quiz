@@ -1,0 +1,805 @@
+[
+  {
+    "id": "b98c07b5-88b1-4028-a96b-08d75fc38b1e",
+    "statut": "traduite",
+    "enonce": "El Nobel de Física de 1927, que premia el descubrimiento del efecto Compton, se compartió con otro físico, premiado por un invento. ¿Quién es ese segundo galardonado?",
+    "reponse": "Charles Thomson Rees Wilson",
+    "choix": [
+      "Charles Thomson Rees Wilson",
+      "Ernest Rutherford",
+      "James Chadwick",
+      "Niels Bohr"
+    ],
+    "notesParChoix": {
+      "Ernest Rutherford": "Rutherford ganó el Nobel de Química de 1908, no el de Física de 1927.",
+      "James Chadwick": "Chadwick ganó el Nobel de Física de 1935 por descubrir el neutrón, no en 1927.",
+      "Niels Bohr": "Bohr ganó el Nobel de Física de 1922 por su modelo atómico, no en 1927."
+    },
+    "explication": "En 1927, el Nobel de Física se repartió entre Arthur Compton (efecto Compton) y C. T. R. Wilson (invención de la cámara de niebla, que hace visibles las trayectorias de las partículas cargadas).\n\nFuente: https://fr.wikipedia.org/wiki/Prix_Nobel_de_physique",
+    "astuce": "Wilson ideó su cámara de niebla ante las nubes del Ben Nevis, en Escocia."
+  },
+  {
+    "id": "e3ed05a6-8070-428a-a6fb-7e165c845747",
+    "statut": "traduite",
+    "enonce": "El Nobel de Física de 1965, por los fundamentos de la electrodinámica cuántica (QED), premia a Richard Feynman, a Julian Schwinger y ¿a qué físico japonés?",
+    "reponse": "Sin-Itiro Tomonaga",
+    "choix": [
+      "Sin-Itiro Tomonaga",
+      "Hideki Yukawa",
+      "Leo Esaki",
+      "Makoto Kobayashi"
+    ],
+    "notesParChoix": {
+      "Hideki Yukawa": "Yukawa ganó el Nobel de Física de 1949 por su teoría de las fuerzas nucleares (mesón), no en 1965.",
+      "Leo Esaki": "Esaki ganó el Nobel de Física de 1973 por el efecto túnel en semiconductores.",
+      "Makoto Kobayashi": "Kobayashi ganó el Nobel de Física de 2008 por la violación de la simetría CP."
+    },
+    "explication": "Tomonaga firmaba «Sin-Itiro», según la romanización oficial japonesa, también para el Nobel; la romanización Hepburn, más cercana a la pronunciación, escribe Shin'ichirō.\n\nFuente: https://fr.wikipedia.org/wiki/Sin-Itiro_Tomonaga",
+    "astuce": "Yukawa, primer Nobel japonés en 1949, fue su compañero en Kioto; Tomonaga lo sigue en 1965."
+  },
+  {
+    "id": "7e307850-458b-4fee-a461-7296bdb5fd04",
+    "statut": "traduite",
+    "enonce": "El reactor experimental internacional ITER, pensado para demostrar que la fusión nuclear a gran escala es viable, se construye ¿en qué municipio francés?",
+    "reponse": "Saint-Paul-lès-Durance",
+    "choix": [
+      "Saint-Paul-lès-Durance",
+      "Marcoule",
+      "La Hague",
+      "Fessenheim"
+    ],
+    "notesParChoix": {
+      "Marcoule": "Marcoule alberga instalaciones nucleares francesas, pero no el proyecto internacional ITER.",
+      "La Hague": "La Hague tiene una planta de reprocesamiento de combustible nuclear, sin relación con ITER.",
+      "Fessenheim": "Fessenheim es una central nuclear de fisión cerrada en 2020, distinta del proyecto de fusión ITER."
+    },
+    "explication": "ITER (International Thermonuclear Experimental Reactor) se construye junto al centro del CEA en Cadarache, en el municipio de Saint-Paul-lès-Durance, en las Bocas del Ródano.\n\nFuente: https://fr.wikipedia.org/wiki/ITER",
+    "astuce": "ITER, una obra de enDURANCE, abierta en 2010 en Saint-Paul-lès-DURANCE."
+  },
+  {
+    "id": "8dcb8230-36f4-45b5-ab44-466b2e325831",
+    "statut": "traduite",
+    "enonce": "El tercer principio de la termodinámica, formulado a principios del siglo XX, establece que es físicamente imposible alcanzar ¿qué en un número finito de operaciones?",
+    "reponse": "El cero absoluto de temperatura",
+    "choix": [
+      "El cero absoluto de temperatura",
+      "El equilibrio termodinámico perfecto",
+      "La entropía máxima de un sistema aislado",
+      "La velocidad de la luz en el vacío"
+    ],
+    "notesParChoix": {
+      "El equilibrio termodinámico perfecto": "El equilibrio termodinámico se puede alcanzar; según este principio, lo inalcanzable es el cero absoluto.",
+      "La entropía máxima de un sistema aislado": "La entropía máxima corresponde al segundo principio de la termodinámica, no al tercero.",
+      "La velocidad de la luz en el vacío": "Este límite corresponde a la relatividad especial, sin relación con el tercer principio."
+    },
+    "explication": "Planteado por Walther Nernst a partir de 1906 y reformulado por Max Planck en 1912, este principio fija en cero la entropía de un cristal perfecto a 0 kelvin; de ahí que se pueda acercar al cero absoluto, pero nunca alcanzarlo.\n\nFuente: https://fr.wikipedia.org/wiki/Troisi%C3%A8me_principe_de_la_thermodynamique",
+    "astuce": "Tercer principio, cuenta atrás sin fin: 3, 2, 1… y nunca el CERO absoluto."
+  },
+  {
+    "id": "0fcc8394-59d5-44af-a6de-fa3bb0e07598",
+    "statut": "traduite",
+    "enonce": "El weber, unidad del Sistema Internacional llamada así por el físico alemán Wilhelm Eduard Weber, ¿qué magnitud mide?",
+    "reponse": "El flujo magnético",
+    "choix": [
+      "El flujo magnético",
+      "La densidad de flujo magnético",
+      "La capacidad eléctrica",
+      "La resistencia eléctrica"
+    ],
+    "notesParChoix": {
+      "La densidad de flujo magnético": "Eso es lo que mide el tesla (weber por metro cuadrado), una unidad derivada distinta.",
+      "La capacidad eléctrica": "Eso es lo que mide el faradio, una magnitud eléctrica sin relación con el magnetismo.",
+      "La resistencia eléctrica": "Eso es lo que mide el ohmio, una magnitud eléctrica distinta del flujo magnético."
+    },
+    "explication": "Un weber es el flujo que, al atravesar un circuito de una sola espira, produce en él una fuerza electromotriz de 1 voltio si se anula de manera uniforme en 1 segundo.\n\nFuente: https://fr.wikipedia.org/wiki/Weber_(unité)",
+    "astuce": "Weber para el flujo, tesla para su densidad: un tesla es un weber por metro cuadrado."
+  },
+  {
+    "id": "78b57b02-2fc8-4b1c-b863-fa6784ade334",
+    "statut": "traduite",
+    "enonce": "Marie Curie es la única persona que ha recibido dos premios Nobel en dos disciplinas científicas distintas. ¿Cuáles?",
+    "reponse": "Física (1903) y Química (1911)",
+    "choix": [
+      "Física (1903) y Química (1911)",
+      "Física (1903) y Fisiología o Medicina (1911)",
+      "Química (1903) y Física (1911)",
+      "Física (1911) y Química (1921)"
+    ],
+    "notesParChoix": {
+      "Física (1903) y Fisiología o Medicina (1911)": "El segundo premio, en 1911, fue de Química, no de Fisiología o Medicina.",
+      "Química (1903) y Física (1911)": "Invierte el orden real: fue Física en 1903 y después Química en 1911.",
+      "Física (1911) y Química (1921)": "Fechas y orden equivocados; los años correctos son 1903 y 1911."
+    },
+    "explication": "Comparte el Nobel de Física de 1903 con Pierre Curie y Henri Becquerel por sus trabajos sobre la radiactividad, y luego recibe ella sola el de Química de 1911 por descubrir el radio y el polonio.\n\nFuente: https://fr.wikipedia.org/wiki/Marie_Curie",
+    "astuce": "Con Pierre en 1903: la Física; ella sola en 1911: la Química."
+  },
+  {
+    "id": "7b033772-d780-4941-9f73-499ff6a537d2",
+    "statut": "traduite",
+    "enonce": "De los tres tipos principales de radiación radiactiva, ¿cuál es la emisión de fotones muy energéticos, sin masa ni carga eléctrica?",
+    "reponse": "La radiación gamma",
+    "choix": [
+      "La radiación gamma",
+      "La radiación alfa",
+      "La radiación beta menos",
+      "La radiación beta más"
+    ],
+    "notesParChoix": {
+      "La radiación alfa": "Formada por núcleos de helio 4 (dos protones y dos neutrones), así que tiene masa y carga positiva.",
+      "La radiación beta menos": "Es la emisión de un electrón con un antineutrino, o sea, una partícula con carga negativa.",
+      "La radiación beta más": "Es la emisión de un positrón con un neutrino, o sea, una partícula con carga positiva."
+    },
+    "explication": "A diferencia de la radiación alfa (núcleos de helio) y la beta (electrones o positrones), la gamma es puramente electromagnética: además es la más penetrante de las tres, y solo la frenan varios centímetros de plomo.\n\nFuente: https://fr.wikipedia.org/wiki/Radioactivité",
+    "astuce": "Alfabeto griego, cada vez más ligera: alfa pesada, beta liviana, gamma, la 3.ª, no pesa nada."
+  },
+  {
+    "id": "bd0a98ec-03c2-4d68-aa47-46008ccc272b",
+    "statut": "traduite",
+    "enonce": "Durante la Primera Guerra Mundial, Paul Langevin crea un emisor-receptor de ultrasonidos para detectar submarinos, antecesor del sónar. ¿En qué fenómeno se basa?",
+    "reponse": "La piezoelectricidad del cuarzo",
+    "choix": [
+      "La piezoelectricidad del cuarzo",
+      "La radiactividad del radio",
+      "La fotoelectricidad del selenio",
+      "La termoelectricidad del bismuto"
+    ],
+    "notesParChoix": {
+      "La radiactividad del radio": "Pierre Curie descubrió la piezoelectricidad con su hermano Jacques, y el radio con Marie Curie; solo la primera permite emitir y captar ultrasonidos.",
+      "La fotoelectricidad del selenio": "El selenio transforma la luz en señal eléctrica; no emite ni capta ultrasonidos.",
+      "La termoelectricidad del bismuto": "El efecto termoeléctrico obtiene una tensión eléctrica de una diferencia de temperatura; no hace vibrar ningún cristal."
+    },
+    "explication": "Descubierta en 1880 por Jacques y Pierre Curie, la piezoelectricidad permite que una lámina de cuarzo emita ultrasonidos en el agua y capte su eco. Langevin la aprovecha desde 1917, pero su aparato no está listo hasta después de la guerra.\n\nFuente: https://fr.wikipedia.org/wiki/Paul_Langevin",
+    "astuce": "PIEZO viene del griego piézo, apretar: apretado, el CUARZO se carga de electricidad."
+  },
+  {
+    "id": "62a41f58-65e9-49b7-ba36-4b54a71efc1a",
+    "statut": "traduite",
+    "enonce": "¿Qué es la reflexión total interna, el fenómeno en el que se basan las fibras ópticas?",
+    "reponse": "Pasado un ángulo crítico, la luz se refleja por completo",
+    "choix": [
+      "Pasado un ángulo crítico, la luz se refleja por completo",
+      "La luz es absorbida por completo por un material opaco",
+      "Una onda cambia de dirección al rodear un obstáculo pequeño",
+      "La luz se separa en varios colores al cruzar un prisma"
+    ],
+    "notesParChoix": {
+      "La luz es absorbida por completo por un material opaco": "Describe la absorción, un fenómeno distinto de la reflexión total interna.",
+      "Una onda cambia de dirección al rodear un obstáculo pequeño": "Es la difracción, un fenómeno ondulatorio diferente.",
+      "La luz se separa en varios colores al cruzar un prisma": "Es la dispersión, ligada a la refracción, no a la reflexión total."
+    },
+    "explication": "Solo ocurre si la luz pasa a un medio con menor índice de refracción, del vidrio al aire, por ejemplo: pasado el ángulo crítico, ya no hay rayo refractado. En una fibra óptica, la luz se refleja así en las paredes casi sin pérdidas y recorre largas distancias.\n\nFuente: https://fr.wikipedia.org/wiki/Réflexion_totale",
+    "astuce": "Bajo el agua, mira la superficie de lado: un espejo. Pasado un ángulo, TODO vuelve, nada sale."
+  },
+  {
+    "id": "9245e06e-4801-44c7-9ff4-5c573da32a7f",
+    "statut": "traduite",
+    "enonce": "¿Qué explica las mareas de los océanos en la Tierra?",
+    "reponse": "La atracción gravitatoria de la Luna y del Sol",
+    "choix": [
+      "La atracción gravitatoria de la Luna y del Sol",
+      "El viento",
+      "La rotación de la Tierra por sí sola",
+      "Las corrientes marinas por sí solas"
+    ],
+    "notesParChoix": {
+      "El viento": "Levanta las olas, pero no la subida y bajada regular del mar que sigue a la Luna.",
+      "La rotación de la Tierra por sí sola": "Hace pasar cada costa bajo los abultamientos de agua que crean la Luna y el Sol, pero sola no genera ninguno.",
+      "Las corrientes marinas por sí solas": "Las grandes corrientes mueven el agua en horizontal; no hacen subir y bajar el mar al ritmo de la Luna."
+    },
+    "explication": "La Luna, mucho más cercana que el Sol, tiene el efecto dominante. Cuando Luna y Sol se alinean (luna nueva y luna llena), sus efectos se suman y producen las mareas vivas.\n\nFuente: https://fr.wikipedia.org/wiki/Mar%C3%A9e",
+    "astuce": "Dos bultos de agua, uno bajo la Luna y otro al lado opuesto: de ahí dos pleamares al día."
+  },
+  {
+    "id": "0b1bbc73-ee87-472d-8c35-0e930daf51e1",
+    "statut": "traduite",
+    "enonce": "¿Qué describe en óptica la ley de Malus, I = I₀cos²θ?",
+    "reponse": "La luz que deja pasar un polarizador según su orientación",
+    "choix": [
+      "La luz que deja pasar un polarizador según su orientación",
+      "La desviación de un rayo de luz al cambiar de medio",
+      "La dispersión de la luz blanca en un espectro de colores",
+      "La intensidad de un sonido según la distancia a su fuente"
+    ],
+    "notesParChoix": {
+      "La desviación de un rayo de luz al cambiar de medio": "Es la refracción, que describe la ley de Snell, no la de Malus.",
+      "La dispersión de la luz blanca en un espectro de colores": "Este fenómeno lo estudió Newton con un prisma, sin relación con la ley de Malus.",
+      "La intensidad de un sonido según la distancia a su fuente": "Pertenece a la acústica, un campo distinto de la óptica de polarización."
+    },
+    "explication": "Establecida por Étienne-Louis Malus a principios del siglo XIX, esta ley relaciona la intensidad que transmite un polarizador con el cuadrado del coseno del ángulo entre la polarización de la luz incidente y el eje del polarizador.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Malus",
+    "astuce": "Con Malus, si el polarizador está MAL puesto, llega menos luz."
+  },
+  {
+    "id": "8bc01a2b-1943-4434-9862-902bdf7454eb",
+    "statut": "traduite",
+    "enonce": "¿Qué son las líneas de Fraunhofer, que el óptico bávaro observa en el espectro de la luz solar en 1814?",
+    "reponse": "Líneas oscuras que revelan la composición del aire solar",
+    "choix": [
+      "Líneas oscuras que revelan la composición del aire solar",
+      "Líneas brillantes que producen las auroras polares",
+      "Las bandas de colores visibles de un arcoíris",
+      "Las franjas de interferencia que dan dos rendijas"
+    ],
+    "notesParChoix": {
+      "Líneas brillantes que producen las auroras polares": "Las auroras polares son un fenómeno luminoso distinto, sin relación con el espectro solar.",
+      "Las bandas de colores visibles de un arcoíris": "El arcoíris nace de la dispersión de la luz en gotas de agua, un fenómeno diferente.",
+      "Las franjas de interferencia que dan dos rendijas": "Es el resultado del experimento de Young, sin relación con las líneas de Fraunhofer."
+    },
+    "explication": "Wollaston había visto estas bandas negras ya en 1802; Fraunhofer cataloga 574 y las publica en 1817. Su sentido no aparece hasta 1859: Kirchhoff reconoce en ellas la huella de elementos químicos de las capas exteriores del Sol, y él y Bunsen identifican unos treinta.\n\nFuente: https://fr.wikipedia.org/wiki/Raies_de_Fraunhofer",
+    "astuce": "Los elementos del Sol se llevan cada uno su color: lo que falta deja una línea negra."
+  },
+  {
+    "id": "a3090144-374b-407c-a96e-d16b57d2bf50",
+    "statut": "traduite",
+    "enonce": "¿Qué dice la ley de Lenz sobre la corriente eléctrica inducida por la variación de un campo magnético?",
+    "reponse": "La corriente inducida se opone a la causa que la produce",
+    "choix": [
+      "La corriente inducida se opone a la causa que la produce",
+      "La corriente inducida amplifica la causa que la produce",
+      "La corriente inducida es proporcional a la resistencia",
+      "La corriente inducida no depende del sentido del cambio"
+    ],
+    "notesParChoix": {
+      "La corriente inducida amplifica la causa que la produce": "Es justo lo contrario de la ley de Lenz, que describe una oposición, no una amplificación.",
+      "La corriente inducida es proporcional a la resistencia": "Falso: según la ley de Ohm (U = R·I), a una tensión dada, cuanto mayor es la resistencia, menor es la corriente. La ley de Lenz, en cambio, da el sentido de la corriente.",
+      "La corriente inducida no depende del sentido del cambio": "Falso: el sentido del cambio del campo es justamente lo que determina el sentido de la corriente inducida según Lenz."
+    },
+    "explication": "Formulada por Heinrich Lenz en 1834, esta ley completa la de Faraday indicando el sentido de la corriente inducida, que se traduce en el signo negativo de la fórmula e = −dΦ/dt.\n\nFuente: https://fr.wikipedia.org/wiki/Loi_de_Lenz-Faraday",
+    "astuce": "Un imán que cae por un tubo de cobre baja a cámara lenta: la corriente que induce lo frena."
+  },
+  {
+    "id": "f1982925-29f8-489d-99a3-2f5f6a9bf031",
+    "statut": "traduite",
+    "enonce": "¿Cuál fue el primer satélite artificial enviado al espacio, por la URSS en 1957?",
+    "reponse": "Sputnik 1",
+    "choix": [
+      "Sputnik 1",
+      "Explorer 1",
+      "Vostok 1",
+      "Luna 1"
+    ],
+    "notesParChoix": null,
+    "explication": "Este lanzamiento del 4 de octubre de 1957 desató la carrera espacial con Estados Unidos en plena Guerra Fría: un simple pitido de radio desde la órbita bastó para provocar un terremoto político mundial.\n\nFuente: https://fr.wikipedia.org/wiki/Spoutnik_1",
+    "astuce": "SPUTNIK quería decir «compañero de viaje» en ruso antes de pasar a significar «satélite»."
+  },
+  {
+    "id": "dee8aaa0-1c28-426f-9c2f-3b5153b6d005",
+    "statut": "traduite",
+    "enonce": "¿Qué astrónomo formuló las leyes del movimiento de los planetas, en especial sus órbitas elípticas?",
+    "reponse": "Johannes Kepler",
+    "choix": [
+      "Johannes Kepler",
+      "Nicolás Copérnico",
+      "Galileo",
+      "Tycho Brahe"
+    ],
+    "notesParChoix": null,
+    "explication": "A principios del siglo XVII, Kepler se apoyó en las observaciones precisas de Tycho Brahe para demostrar que los planetas describen elipses, y no círculos perfectos como se creía desde la Antigüedad.\n\nFuente: https://fr.wikipedia.org/wiki/Johannes_Kepler",
+    "astuce": "Copérnico pone el Sol en el centro; Kepler después aplasta los círculos en elipses."
+  },
+  {
+    "id": "9b8f3bd8-255c-4605-b8f4-7fd20c35e73d",
+    "statut": "traduite",
+    "enonce": "¿Qué dúo hace en 1909, en la Universidad de Mánchester, el experimento en el que partículas alfa lanzadas contra una fina lámina de oro a veces rebotan hacia atrás?",
+    "reponse": "Hans Geiger y Ernest Marsden",
+    "choix": [
+      "Hans Geiger y Ernest Marsden",
+      "Niels Bohr y Henry Moseley",
+      "John Cockcroft y Ernest Walton",
+      "Otto Hahn y Lise Meitner"
+    ],
+    "notesParChoix": {
+      "Niels Bohr y Henry Moseley": "Ambos pasaron por el laboratorio de Rutherford en Mánchester, pero son famosos por otros trabajos: Bohr por el modelo del átomo, Moseley por los rayos X.",
+      "John Cockcroft y Ernest Walton": "Este dúo rompe átomos de litio en 1932 con su acelerador de protones, lo que le vale el Nobel de Física de 1951.",
+      "Otto Hahn y Lise Meitner": "Antiguos colegas en Berlín, ligados al descubrimiento de la fisión nuclear, que le vale el Nobel de 1944 solo a Hahn."
+    },
+    "explication": "El experimento se hace bajo la dirección de Ernest Rutherford: la mayoría de las partículas atraviesan el oro, pero algunas se desvían muchísimo. La carga positiva del átomo está, pues, en un volumen diminuto, el núcleo, que Rutherford describe en 1911.\n\nFuente: https://fr.wikipedia.org/wiki/Expérience_de_Rutherford",
+    "astuce": "El mismo GEIGER del contador Geiger, ayudado por el estudiante Ernest Marsden."
+  },
+  {
+    "id": "046999d7-8d3e-4ec7-a61c-c1762e73b917",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el enunciado del principio de Pascal, base de las prensas y los frenos hidráulicos?",
+    "reponse": "La presión aplicada a un líquido se transmite a todo él",
+    "choix": [
+      "La presión aplicada a un líquido se transmite a todo él",
+      "Un cuerpo sumergido recibe el peso del fluido desalojado",
+      "La presión de un gas es inversa a su volumen a T fija",
+      "Un fluido pierde presión cuando aumenta su velocidad"
+    ],
+    "notesParChoix": {
+      "Un cuerpo sumergido recibe el peso del fluido desalojado": "Es el principio de Arquímedes, un principio distinto.",
+      "La presión de un gas es inversa a su volumen a T fija": "Es la ley de Boyle-Mariotte, sin relación con el principio de Pascal.",
+      "Un fluido pierde presión cuando aumenta su velocidad": "Es el teorema de Bernoulli, un principio distinto."
+    },
+    "explication": "Este principio, enunciado por Blaise Pascal, explica que la presión se transmita íntegra en un fluido incompresible confinado, algo que aprovechan los sistemas hidráulicos.\n\nFuente: https://fr.wikipedia.org/wiki/Principe_de_Pascal",
+    "astuce": "Principio de Pascal, todo con P: la Presión en un Punto se Propaga Por todas Partes."
+  },
+  {
+    "id": "df7e4167-4bea-4667-898e-7f73aab984cd",
+    "statut": "traduite",
+    "enonce": "¿Cuál es el mayor satélite natural de Júpiter, que además es la luna más grande del sistema solar?",
+    "reponse": "Ganimedes",
+    "choix": [
+      "Ganimedes",
+      "Europa",
+      "Ío",
+      "Calisto"
+    ],
+    "notesParChoix": null,
+    "explication": "Ganimedes es incluso más grande que el planeta Mercurio. También es la única luna conocida con campo magnético propio.\n\nFuente: https://fr.wikipedia.org/wiki/Ganym%C3%A8de_(lune)",
+    "astuce": "Ganimedes, el más bello de los mortales, raptado por Zeus en forma de águila: la luna mayor."
+  },
+  {
+    "id": "0f90224a-591e-4066-bb36-bcba0269f8e7",
+    "statut": "traduite",
+    "enonce": "¿Cómo se titula la gran obra en cinco volúmenes con la que Pierre-Simon de Laplace sistematiza, entre 1799 y 1825, el estudio del movimiento de los astros heredado de Newton?",
+    "reponse": "Tratado de mecánica celeste",
+    "choix": [
+      "Tratado de mecánica celeste",
+      "Principia Mathematica",
+      "Exposición del sistema del mundo",
+      "Teoría analítica de las probabilidades"
+    ],
+    "notesParChoix": {
+      "Principia Mathematica": "Es la obra fundacional de Isaac Newton (1687), no de Laplace.",
+      "Exposición del sistema del mundo": "Obra divulgativa también de Laplace, pero distinta de su gran tratado técnico en cinco volúmenes.",
+      "Teoría analítica de las probabilidades": "Otra obra importante de Laplace, pero dedicada a las probabilidades, no a la mecánica celeste."
+    },
+    "explication": "Publicada en cinco volúmenes entre 1799 y 1825, esta obra convierte el enfoque geométrico de Newton en un análisis matemático riguroso del movimiento de los astros.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre-Simon_de_Laplace",
+    "astuce": null
+  },
+  {
+    "id": "b0aad2de-1546-4d47-b2a2-bfcd6ccb70d5",
+    "statut": "traduite",
+    "enonce": "¿Qué físico formuló en el siglo XIX una ley según la cual el calor que desprende un conductor eléctrico es proporcional al cuadrado de la intensidad de la corriente que lo atraviesa?",
+    "reponse": "James Prescott Joule",
+    "choix": [
+      "James Prescott Joule",
+      "André-Marie Ampère",
+      "Augustin Fresnel",
+      "Sadi Carnot"
+    ],
+    "notesParChoix": null,
+    "explication": "Joule descubre este calentamiento en 1840: desde entonces se llama efecto Joule. La unidad de energía, el julio, lleva su nombre en honor a sus trabajos sobre las relaciones entre calor, trabajo y energía.\n\nFuente: https://fr.wikipedia.org/wiki/Effet_Joule",
+    "astuce": "Tu tostadora y tu estufa calientan por «efecto JOULE»."
+  },
+  {
+    "id": "500eec41-72a9-4d22-b958-4e045974b480",
+    "statut": "traduite",
+    "enonce": "¿Qué físico introdujo en 1900 la idea de que la energía se emite en cantidades discretas (cuantos)?",
+    "reponse": "Max Planck",
+    "choix": [
+      "Max Planck",
+      "Werner Heisenberg",
+      "Erwin Schrödinger",
+      "Wolfgang Pauli"
+    ],
+    "notesParChoix": {
+      "Werner Heisenberg": "Físico alemán nacido en 1901, un año después de la hipótesis de Planck: se le debe el principio de incertidumbre.",
+      "Erwin Schrödinger": "Físico austriaco: su ecuación de la mecánica ondulatoria es de 1926.",
+      "Wolfgang Pauli": "Físico austriaco nacido en 1900, el mismo año de la hipótesis de Planck: es famoso por el principio de exclusión (Nobel 1945)."
+    },
+    "explication": "Este físico alemán, que intentaba explicar la radiación del cuerpo negro, recibe el Nobel de Física de 1918 por este hallazgo, que él mismo consideraba al principio una hipótesis puramente formal más que una realidad física.\n\nFuente: https://fr.wikipedia.org/wiki/Max_Planck",
+    "astuce": "El cuanto de energía es h × frecuencia, y esa h lleva su nombre: la constante de PLANCK."
+  },
+  {
+    "id": "e429b366-6321-4c54-b686-ab8a529e8b82",
+    "statut": "traduite",
+    "enonce": "¿Qué físico publicó en 1687 las tres leyes del movimiento que fundan la mecánica clásica?",
+    "reponse": "Isaac Newton",
+    "choix": [
+      "Isaac Newton",
+      "Galileo",
+      "Johannes Kepler",
+      "René Descartes"
+    ],
+    "notesParChoix": null,
+    "explication": "Expuestas en los «Philosophiæ naturalis principia mathematica», estas leyes describen la inercia, la relación entre fuerza y aceleración y el principio de acción y reacción. Se mantuvieron intactas más de dos siglos, hasta la relatividad.\n\nFuente: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": "Kepler describió las órbitas, Newton la fuerza que las sostiene; y la fuerza se mide en newtons."
+  },
+  {
+    "id": "5188c57d-dec5-44ab-82d9-976dc88f0557",
+    "statut": "traduite",
+    "enonce": "¿Qué físico enunció el principio de complementariedad en mecánica cuántica, según el cual una partícula puede comportarse como onda o como corpúsculo según el experimento?",
+    "reponse": "Niels Bohr",
+    "choix": [
+      "Niels Bohr",
+      "Erwin Schrödinger",
+      "Paul Dirac",
+      "Louis de Broglie"
+    ],
+    "notesParChoix": {
+      "Erwin Schrödinger": "Físico austriaco, autor de la ecuación de onda que lleva su nombre (1926) y del famoso gato (1935).",
+      "Paul Dirac": "Físico británico, autor de la ecuación relativista del electrón (1928), que lo llevó a predecir la antimateria.",
+      "Louis de Broglie": "Físico francés que extendió la dualidad onda-corpúsculo a toda la materia (tesis de 1924, Nobel 1929); la complementariedad es de Bohr."
+    },
+    "explication": "Este principio estuvo en el centro de los célebres debates entre Bohr y Einstein sobre la interpretación de la física cuántica en los años 1920-1930. Bohr lo convirtió en su emblema: un yin-yang en su escudo de armas, con el lema «Contraria sunt complementa», los contrarios se complementan.\n\nFuente: https://fr.wikipedia.org/wiki/Niels_Bohr",
+    "astuce": "Onda o corpúsculo según el experimento: la interpretación de Copenhague, la ciudad de Bohr."
+  },
+  {
+    "id": "20846f67-1ee6-4b90-a672-58ccab8cae86",
+    "statut": "traduite",
+    "enonce": "¿Qué físico alemán recibe en 1901 el primerísimo Nobel de Física, por descubrir los rayos X?",
+    "reponse": "Wilhelm Röntgen",
+    "choix": [
+      "Wilhelm Röntgen",
+      "Max Planck",
+      "Albert Einstein",
+      "Heinrich Hertz"
+    ],
+    "notesParChoix": {
+      "Max Planck": "Planck recibió el Nobel de Física de 1918, no el de 1901.",
+      "Albert Einstein": "Einstein recibió el Nobel de Física de 1921, por el efecto fotoeléctrico.",
+      "Heinrich Hertz": "Hertz, muerto en 1894, nunca recibió un Nobel; el premio aún no existía."
+    },
+    "explication": "Wilhelm Conrad Röntgen descubrió en 1895 estos rayos misteriosos, que llamó X como la incógnita de las matemáticas, y recibió en 1901 el primer Nobel de Física de la historia.\n\nFuente: https://fr.wikipedia.org/wiki/Wilhelm_Röntgen",
+    "astuce": "En alemán, los rayos X se llaman «rayos de Röntgen», por quien los descubrió."
+  },
+  {
+    "id": "56ec2291-b4f8-40a0-9e3b-7f016175f2f4",
+    "statut": "traduite",
+    "enonce": "¿Qué físico austriaco estableció la relación entre la entropía de un sistema físico y el número de sus estados microscópicos posibles?",
+    "reponse": "Ludwig Boltzmann",
+    "choix": [
+      "Ludwig Boltzmann",
+      "Ernst Mach",
+      "Erwin Schrödinger",
+      "Wolfgang Pauli"
+    ],
+    "notesParChoix": {
+      "Ernst Mach": "Físico austriaco del número de Mach y adversario científico de Boltzmann en la Universidad de Viena.",
+      "Erwin Schrödinger": "Físico austriaco de la ecuación de onda de la mecánica cuántica (1926) y del famoso gato.",
+      "Wolfgang Pauli": "Físico nacido en Viena, autor del principio de exclusión (1925), Nobel de Física 1945."
+    },
+    "explication": "Esta relación, que Max Planck escribió como S = k log W hacia 1900, está grabada en la tumba de Boltzmann en Viena. Sentó las bases de la física estadística.\n\nFuente: https://fr.wikipedia.org/wiki/Ludwig_Boltzmann",
+    "astuce": "En S = k log W, la k se llama constante de BOLTZMANN: su firma está en la fórmula."
+  },
+  {
+    "id": "8e8d199c-5ce6-4b25-88de-1c011d55c4f7",
+    "statut": "traduite",
+    "enonce": "¿Qué físico británico descubrió en 1831 la inducción electromagnética, el principio de los generadores eléctricos modernos?",
+    "reponse": "Michael Faraday",
+    "choix": [
+      "Michael Faraday",
+      "James Clerk Maxwell",
+      "William Thomson",
+      "Isaac Newton"
+    ],
+    "notesParChoix": {
+      "James Clerk Maxwell": "Nació en 1831, el año del descubrimiento; fue quien más tarde puso el electromagnetismo en ecuaciones (1865).",
+      "William Thomson": "El futuro Lord Kelvin solo tenía siete años en 1831; la escala absoluta de temperatura lleva su nombre.",
+      "Isaac Newton": "Físico inglés de la gravitación universal («Principia», 1687), muy anterior al electromagnetismo."
+    },
+    "explication": "Autodidacta de origen humilde, también está en el origen del concepto de campo electromagnético.\n\nFuente: https://fr.wikipedia.org/wiki/Michael_Faraday",
+    "astuce": "La inducción es la ley de Faraday-Lenz; Maxwell la puso en ecuaciones una generación después."
+  },
+  {
+    "id": "05a3195c-4a81-46fd-88e9-2c734bf88bef",
+    "statut": "traduite",
+    "enonce": "¿Qué físico danés propuso en 1913 un modelo del átomo con electrones en órbitas definidas?",
+    "reponse": "Niels Bohr",
+    "choix": [
+      "Niels Bohr",
+      "Werner Heisenberg",
+      "Ernest Rutherford",
+      "Erwin Schrödinger"
+    ],
+    "notesParChoix": null,
+    "explication": "Bohr propuso que los electrones giran alrededor del núcleo en órbitas estables con energías bien definidas, valores discretos y ya no continuos: un avance clave hacia la mecánica cuántica moderna, premiado con el Nobel de Física en 1922.\n\nFuente: https://fr.wikipedia.org/wiki/Niels_Bohr",
+    "astuce": "BOHR, como los electrones que giran en ORBita alrededor del núcleo."
+  },
+  {
+    "id": "fa18164a-9ee6-40a2-847e-851a9daa71e5",
+    "statut": "traduite",
+    "enonce": "¿Qué físico y sacerdote belga propuso en 1931 que el universo nació de un «átomo primitivo», hipótesis considerada la primera formulación del Big Bang?",
+    "reponse": "Georges Lemaître",
+    "choix": [
+      "Georges Lemaître",
+      "Edwin Hubble",
+      "Albert Einstein",
+      "Alexander Friedmann"
+    ],
+    "notesParChoix": {
+      "Edwin Hubble": "Astrónomo estadounidense, no un sacerdote belga: esta hipótesis no es suya.",
+      "Albert Einstein": "Nacido en Alemania, ni belga ni sacerdote, y la idea lo dejaba escéptico.",
+      "Alexander Friedmann": "Murió en 1925, seis años antes de esta hipótesis."
+    },
+    "explication": "En una breve carta publicada en Nature el 9 de mayo de 1931, Lemaître hace partir el universo de un único cuanto de energía, un átomo inestable cuya desintegración habría puesto en marcha la expansión. Cuando se lo contó a Einstein, este lo cortó: la idea le recordaba demasiado a la creación.\n\nFuente: https://fr.wikipedia.org/wiki/Georges_Lema%C3%AEtre",
+    "astuce": "El nombre Big Bang es de Fred Hoyle, que no lo creía (1949); la idea, del cura Lemaître."
+  },
+  {
+    "id": "50ec6bd4-e051-44cb-9766-e35e6a40db41",
+    "statut": "traduite",
+    "enonce": "¿Qué físico francés descubrió en 1896, casi por azar, la radiactividad natural del uranio mientras estudiaba la fosforescencia?",
+    "reponse": "Henri Becquerel",
+    "choix": [
+      "Henri Becquerel",
+      "Pierre Curie",
+      "Paul Langevin",
+      "Jean Perrin"
+    ],
+    "notesParChoix": {
+      "Pierre Curie": "Estudia con Marie Curie la radiación que descubrió Becquerel y aísla con ella el polonio y luego el radio.",
+      "Paul Langevin": "Físico del magnetismo, creó durante la Primera Guerra Mundial el antecesor del sónar.",
+      "Jean Perrin": "Nobel de Física 1926: sus experimentos sobre el movimiento browniano confirmaron la existencia de los átomos."
+    },
+    "explication": "Por este hallazgo, que funda la física nuclear, recibe la mitad del Nobel de Física de 1903; la otra mitad es para Pierre y Marie Curie, por sus investigaciones sobre esta radiación.\n\nFuente: https://fr.wikipedia.org/wiki/Henri_Becquerel",
+    "astuce": "La radiactividad se mide en BECQUERELS, por quien la descubrió."
+  },
+  {
+    "id": "93a0d17b-4242-4260-af90-760837a634b0",
+    "statut": "traduite",
+    "enonce": "¿Qué físico francés hizo en 1849 la primera medición terrestre bastante precisa de la velocidad de la luz con una rueda dentada?",
+    "reponse": "Hippolyte Fizeau",
+    "choix": [
+      "Hippolyte Fizeau",
+      "Léon Foucault",
+      "André-Marie Ampère",
+      "Augustin Fresnel"
+    ],
+    "notesParChoix": {
+      "Léon Foucault": "Midió la velocidad de la luz con un espejo giratorio, un método distinto de la rueda dentada (valor publicado en 1862).",
+      "André-Marie Ampère": "Padre de la electrodinámica, murió en 1836, trece años antes del experimento de la rueda dentada.",
+      "Augustin Fresnel": "Físico de la óptica ondulatoria, murió en 1827, mucho antes de cualquier medición terrestre de la velocidad de la luz."
+    },
+    "explication": "Su aparato hacía pasar un rayo de luz entre los dientes de una rueda en rápida rotación, en un trayecto de varios kilómetros, y permitía calcular la velocidad a partir del giro necesario para bloquear el regreso del rayo.\n\nFuente: https://fr.wikipedia.org/wiki/Hippolyte_Fizeau ; https://en.wikipedia.org/wiki/Foucault%27s_measurements_of_the_speed_of_light",
+    "astuce": "Fizeau la rueda dentada en 1849, Foucault el espejo giratorio en 1850: dos medidas de la luz."
+  },
+  {
+    "id": "b4cfd42f-3ea1-471f-9675-804d726ea5a0",
+    "statut": "traduite",
+    "enonce": "¿Qué físico indio, cuyo artículo sobre la estadística de los cuantos de luz Einstein tradujo e hizo publicar en 1924, dio su nombre a toda una familia de partículas subatómicas?",
+    "reponse": "Satyendranath Bose",
+    "choix": [
+      "Satyendranath Bose",
+      "C. V. Raman",
+      "Homi Bhabha",
+      "Meghnad Saha"
+    ],
+    "notesParChoix": null,
+    "explication": "En 1924, Bose envía a Einstein un artículo que obtiene la ley de Planck con una nueva forma de contar los cuantos de luz; Einstein lo traduce al alemán, lo hace publicar y luego extiende el método a los átomos. La estadística de Bose-Einstein describe las partículas que pueden ocupar el mismo estado cuántico a la vez; la palabra «bosón» se debe a Paul Dirac.\n\nFuente: https://fr.wikipedia.org/wiki/Satyendranath_Bose",
+    "astuce": "El nombre se esconde en la palabra: BOSón, de BOSE."
+  },
+  {
+    "id": "0827a0a8-7e89-4848-a65b-b63abb01531e",
+    "statut": "traduite",
+    "enonce": "¿Qué físico italoestadounidense dirigió la construcción de la primera pila atómica que funcionó (reactor nuclear), en Chicago en 1942?",
+    "reponse": "Enrico Fermi",
+    "choix": [
+      "Enrico Fermi",
+      "Robert Oppenheimer",
+      "Niels Bohr",
+      "Edward Teller"
+    ],
+    "notesParChoix": null,
+    "explication": "Este experimento, hecho en secreto en una cancha de squash bajo las gradas del estadio de fútbol americano de la Universidad de Chicago, demostró que era posible una reacción en cadena controlada.\n\nFuente: https://fr.wikipedia.org/wiki/Chicago_Pile-1",
+    "astuce": null
+  },
+  {
+    "id": "b5ae40c0-e88a-4625-8171-7365afed7f4d",
+    "statut": "traduite",
+    "enonce": "¿Qué físico neerlandés fue el primero en licuar el helio, en 1908, lo que abrió el camino a la criogenia moderna y al descubrimiento de la superconductividad?",
+    "reponse": "Heike Kamerlingh Onnes",
+    "choix": [
+      "Heike Kamerlingh Onnes",
+      "Christiaan Huygens",
+      "Hendrik Lorentz",
+      "Pieter Zeeman"
+    ],
+    "notesParChoix": null,
+    "explication": "Recibe el Nobel de Física de 1913 por sus trabajos sobre las propiedades de la materia a muy baja temperatura.\n\nFuente: https://fr.wikipedia.org/wiki/Heike_Kamerlingh_Onnes",
+    "astuce": "Lorentz y Zeeman, Nobel 1902 por la luz; el frío extremo, Nobel 1913: Kamerlingh Onnes."
+  },
+  {
+    "id": "626562be-4117-4de9-a7d3-aa43c03ed48d",
+    "statut": "traduite",
+    "enonce": "¿Qué físico soviético recibe en 1978 la mitad del Nobel de Física por sus trabajos sobre bajas temperaturas, como el descubrimiento de la superfluidez del helio en 1937?",
+    "reponse": "Piotr Kapitsa",
+    "choix": [
+      "Piotr Kapitsa",
+      "Lev Landau",
+      "Vitali Ginzburg",
+      "Andréi Sájarov"
+    ],
+    "notesParChoix": {
+      "Lev Landau": "Landau recibió solo el Nobel de Física de 1962 por sus teorías de la materia condensada, sobre todo del helio líquido. Fue Kapitsa quien logró su liberación en 1939, durante las Grandes Purgas.",
+      "Vitali Ginzburg": "Ginzburg recibió el Nobel de Física de 2003, con Abrikósov y Leggett, por la teoría de los superconductores y superfluidos.",
+      "Andréi Sájarov": "También físico, Sájarov recibió el Nobel de la Paz de 1975 por su lucha por los derechos humanos en la Unión Soviética."
+    },
+    "explication": "Retenido en la URSS en 1934 tras trece años en el laboratorio Cavendish, junto a Rutherford, Kapitsa descubre allí en 1937 que a muy baja temperatura el helio líquido fluye sin resistencia. El Nobel no le llega hasta cuarenta y un años después.\n\nFuente: https://fr.wikipedia.org/wiki/Piotr_Kapitsa ; https://www.nobelprize.org/prizes/physics/1978/kapitsa/biographical/",
+    "astuce": "Kapitsa descubre la superfluidez, Landau la explica; y Kapitsa lo sacó de las cárceles del NKVD."
+  },
+  {
+    "id": "0f25b401-e99a-4c47-8559-17e0d3de074c",
+    "statut": "traduite",
+    "enonce": "¿Qué físico británico dio su nombre a la escala absoluta de temperatura del Sistema Internacional, cuyo cero es el cero absoluto?",
+    "reponse": "Lord Kelvin",
+    "choix": [
+      "Lord Kelvin",
+      "James Watt",
+      "James Clerk Maxwell",
+      "Michael Faraday"
+    ],
+    "notesParChoix": null,
+    "explication": "Lord Kelvin, nacido William Thomson en Belfast en 1824, hizo toda su carrera en Glasgow; su título viene del Kelvin, el río que corre junto a la universidad. A diferencia de la Celsius, esta escala no tiene valores negativos: parte del cero absoluto, al que se puede acercar sin alcanzarlo jamás.\n\nFuente: https://fr.wikipedia.org/wiki/William_Thomson_(Lord_Kelvin) ; https://en.wikipedia.org/wiki/Lord_Kelvin",
+    "astuce": null
+  },
+  {
+    "id": "c845ecc4-1f38-429f-af9f-d4b51d0f6181",
+    "statut": "traduite",
+    "enonce": "¿Qué físico, que fue a curar su alergia al polen a la isla de Heligoland en junio de 1925, puso allí las bases de la mecánica matricial?",
+    "reponse": "Werner Heisenberg",
+    "choix": [
+      "Werner Heisenberg",
+      "Max Planck",
+      "Erwin Schrödinger",
+      "Paul Dirac"
+    ],
+    "notesParChoix": null,
+    "explication": "De vuelta en Gotinga, entrega su artículo a Max Born, que reconoce en él el lenguaje de las matrices; con Pascual Jordan, los tres obtienen la formulación completa antes de acabar 1925. Recibiría el Nobel de Física de 1932.\n\nFuente: https://fr.wikipedia.org/wiki/Mécanique_matricielle",
+    "astuce": "Schrödinger las ondas, Heisenberg las matrices: dos escrituras de una misma mecánica."
+  },
+  {
+    "id": "6b5c411d-2eb9-49d0-8085-d75baace8d1c",
+    "statut": "traduite",
+    "enonce": "¿Qué fenómeno luminoso, visible cerca de los polos, nace de la interacción del viento solar con el campo magnético de la Tierra?",
+    "reponse": "Las auroras polares",
+    "choix": [
+      "Las auroras polares",
+      "Los eclipses",
+      "Los arcoíris",
+      "Los halos"
+    ],
+    "notesParChoix": {
+      "Los eclipses": "Un eclipse se debe a que un astro se interpone delante de otro, no al viento solar.",
+      "Los arcoíris": "Luz del Sol reflejada en las gotas de lluvia: se ve donde llueve con sol.",
+      "Los halos": "Círculos de luz alrededor del Sol o la Luna: un efecto óptico, sin relación con el viento solar."
+    },
+    "explication": "Las partículas cargadas del viento solar, canalizadas hacia los polos por el campo magnético terrestre, excitan las moléculas de la atmósfera, que devuelven esa energía en forma de luz de colores.\n\nFuente: https://fr.wikipedia.org/wiki/Aurore_polaire",
+    "astuce": "AURORA significa alba: la aurora polar es un falso amanecer que se enciende de noche en los polos."
+  },
+  {
+    "id": "baa37219-d7b5-4b17-9773-4e47012c9c77",
+    "statut": "traduite",
+    "enonce": "¿Qué fenómeno óptico separa en colores, dentro de las gotas de lluvia, la luz blanca del Sol para formar el arcoíris?",
+    "reponse": "La dispersión",
+    "choix": [
+      "La dispersión",
+      "La difracción",
+      "La polarización",
+      "La absorción"
+    ],
+    "notesParChoix": {
+      "La difracción": "Desvía una onda en el borde de un obstáculo o una rendija: no es lo que separa los colores del arcoíris.",
+      "La polarización": "La luz del arcoíris sí está muy polarizada, por la reflexión en las gotas, pero eso no es lo que la colorea.",
+      "La absorción": "Retiene parte de la luz; el arcoíris, en cambio, nace de separar los colores que ya están en la luz blanca."
+    },
+    "explication": "En cada gota, la luz se desvía al entrar y al salir, y una reflexión interna la devuelve hacia atrás. La dispersión consiste en que esa desviación depende del color: el índice del agua es mayor para el azul que para el rojo, así que cada color sale con un ángulo algo distinto, de 40° a 42°.\n\nFuente: https://fr.wikipedia.org/wiki/Arc-en-ciel",
+    "astuce": "El arcoíris DISPERSA los colores del Sol, como un prisma: es la DISPERSIÓN."
+  },
+  {
+    "id": "922aad87-b5d9-4c81-bfb6-7f161c012be7",
+    "statut": "traduite",
+    "enonce": "¿Qué principio de la termodinámica dice que la entropía de un sistema aislado solo puede aumentar o mantenerse constante con el tiempo?",
+    "reponse": "El segundo principio de la termodinámica",
+    "choix": [
+      "El segundo principio de la termodinámica",
+      "El primer principio de la termodinámica",
+      "El principio cero de la termodinámica",
+      "El tercer principio de la termodinámica"
+    ],
+    "notesParChoix": {
+      "El primer principio de la termodinámica": "Enuncia la conservación de la energía, sin decir nada del sentido de las transformaciones.",
+      "El principio cero de la termodinámica": "Trata del equilibrio térmico entre sistemas, no de la entropía.",
+      "El tercer principio de la termodinámica": "El principio de Nernst trata de la materia cerca del cero absoluto."
+    },
+    "explication": "Este principio explica en particular por qué el calor pasa siempre del cuerpo caliente al frío y nunca al revés de forma espontánea.\n\nFuente: https://fr.wikipedia.org/wiki/Deuxi%C3%A8me_principe_de_la_thermodynamique",
+    "astuce": "El SEGUNDO principio da sentido a los SEGUNDOS: la entropía que crece es la flecha del tiempo."
+  },
+  {
+    "id": "895ac02e-082e-468f-8684-e01c803d1655",
+    "statut": "traduite",
+    "enonce": "¿Qué principio físico dice que todo cuerpo sumergido en un fluido recibe una fuerza vertical hacia arriba igual al peso del volumen de fluido desalojado?",
+    "reponse": "El principio de Arquímedes",
+    "choix": [
+      "El principio de Arquímedes",
+      "El principio de Pascal",
+      "El principio de Bernoulli",
+      "La ley de Stokes"
+    ],
+    "notesParChoix": {
+      "El principio de Pascal": "Una presión ejercida sobre un fluido se transmite a todo el fluido.",
+      "El principio de Bernoulli": "En un fluido en movimiento, si sube la velocidad, baja la presión.",
+      "La ley de Stokes": "Da la fuerza de arrastre de un fluido sobre una esfera que se desplaza."
+    },
+    "explication": "Este principio explica que un barco de acero, mucho más denso que el agua, consiga flotar.\n\nFuente: https://fr.wikipedia.org/wiki/Pouss%C3%A9e_d%27Archim%C3%A8de",
+    "astuce": "La leyenda del baño: Arquímedes grita «¡Eureka!» ante el agua que acaba de desalojar."
+  },
+  {
+    "id": "a884c41d-82f5-4c26-8402-dc8190211830",
+    "statut": "traduite",
+    "enonce": "¿Qué radiación, predicha en 1974, haría que los agujeros negros se fueran evaporando?",
+    "reponse": "La radiación de Hawking",
+    "choix": [
+      "La radiación de Hawking",
+      "La radiación de Cherenkov",
+      "La radiación de frenado",
+      "La radiación fósil"
+    ],
+    "notesParChoix": {
+      "La radiación de Cherenkov": "Luz que emite una partícula cargada más rápida que la luz en un medio: el resplandor azulado del agua en torno a un reactor nuclear.",
+      "La radiación de frenado": "Radiación (la «bremsstrahlung») creada al frenarse cargas eléctricas.",
+      "La radiación fósil": "Radiación emitida unos 380 000 años después del Big Bang, que llena todo el universo observable."
+    },
+    "explication": "Al combinar la mecánica cuántica y la relatividad general, el físico británico Stephen Hawking muestra en 1974 que los agujeros negros no son del todo negros: emiten una radiación térmica que, a muy largo plazo, los hace evaporarse. Es demasiado débil en los agujeros negros conocidos y aún no se ha podido detectar.\n\nFuente: https://fr.wikipedia.org/wiki/Évaporation_des_trous_noirs",
+    "astuce": "En su lápida, en Westminster, está la fórmula de la temperatura de un agujero negro: Hawking."
+  },
+  {
+    "id": "e914c455-b419-418f-9f0a-1f989de7c182",
+    "statut": "traduite",
+    "enonce": "¿Qué sabio italiano, padre del método científico experimental, perfeccionó el telescopio?",
+    "reponse": "Galileo",
+    "choix": [
+      "Galileo",
+      "Copérnico",
+      "Kepler",
+      "Tycho Brahe"
+    ],
+    "notesParChoix": null,
+    "explication": "Sus observaciones de las lunas de Júpiter y las fases de Venus, en 1610, dieron fuertes argumentos al modelo heliocéntrico de Copérnico, que defendió hasta ser condenado por la Inquisición en 1633.\n\nFuente: https://fr.wikipedia.org/wiki/Galil%C3%A9e_(savant)",
+    "astuce": "Los gemelos de teatro se llaman «de Galileo»: conservan el montaje de su anteojo."
+  },
+  {
+    "id": "96c48298-e978-4098-aaff-98b4d82fb52a",
+    "statut": "traduite",
+    "enonce": "¿Qué sabio neerlandés descubrió hacia 1621 la ley matemática que rige la desviación de la luz al pasar de un medio a otro?",
+    "reponse": "Willebrord Snell",
+    "choix": [
+      "Willebrord Snell",
+      "Christiaan Huygens",
+      "Antoni van Leeuwenhoek",
+      "Simon Stevin"
+    ],
+    "notesParChoix": {
+      "Christiaan Huygens": "También neerlandés, nacido en 1629: fue quien dio a conocer la ley de Snell y defendió su prioridad frente a los partidarios de Descartes.",
+      "Antoni van Leeuwenhoek": "Sabio de Delft (1632-1723), famoso por sus microscopios y sus primeras observaciones de microorganismos.",
+      "Simon Stevin": "Matemático flamenco muerto en 1620, conocido por exponer las fracciones decimales; Snell tradujo uno de sus libros."
+    },
+    "explication": "Snell no la publica: Descartes la da a conocer por su cuenta en 1637, en «La Dióptrica». El sabio Ibn Sahl ya la había descrito en el siglo X.\n\nFuente: https://fr.wikipedia.org/wiki/Lois_de_Snell-Descartes",
+    "astuce": "Es la ley de SNELL, que en Francia suman a Descartes: el neerlandés del dúo es Snell."
+  },
+  {
+    "id": "0907f383-8435-4161-a0e7-244dfad7ba3a",
+    "statut": "traduite",
+    "enonce": "¿Qué científico dio su nombre a la unidad de densidad de flujo magnético del Sistema Internacional?",
+    "reponse": "Nikola Tesla",
+    "choix": [
+      "Nikola Tesla",
+      "James Clerk Maxwell",
+      "Michael Faraday",
+      "André-Marie Ampère"
+    ],
+    "notesParChoix": {
+      "James Clerk Maxwell": "Dio su nombre a la unidad maxwell (flujo magnético en el sistema CGS), no al tesla.",
+      "Michael Faraday": "Dio su nombre al faradio, unidad de capacidad eléctrica, no al tesla.",
+      "André-Marie Ampère": "Dio su nombre al amperio, unidad de corriente eléctrica, no al tesla."
+    },
+    "explication": "La unidad tesla (símbolo T) honra al físico e ingeniero serbio-estadounidense Nikola Tesla, pionero de la corriente alterna. Una resonancia magnética común produce un campo de 1,5 a 3 teslas.\n\nFuente: https://fr.wikipedia.org/wiki/Tesla_(unité)",
+    "astuce": "Tesla inventó el motor de campo giratorio: el campo magnético lleva su nombre."
+  },
+  {
+    "id": "bea5bbed-7296-4d6c-96dc-9665c1d6e6b0",
+    "statut": "traduite",
+    "enonce": "¿Qué científico demostró con un prisma que la luz blanca está compuesta en realidad por todos los colores del espectro visible?",
+    "reponse": "Isaac Newton",
+    "choix": [
+      "Isaac Newton",
+      "Christiaan Huygens",
+      "Thomas Young",
+      "James Clerk Maxwell"
+    ],
+    "notesParChoix": null,
+    "explication": "Newton publica sus primeros experimentos con prismas en 1672 y los expone por completo en «Opticks» (1704): un segundo prisma recompone los colores en luz blanca, prueba de que el color está en la luz y no en el vidrio.\n\nFuente: https://fr.wikipedia.org/wiki/Isaac_Newton",
+    "astuce": null
+  }
+]

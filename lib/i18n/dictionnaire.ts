@@ -1,4 +1,5 @@
 import { en } from "./en";
+import { es } from "./es";
 import { type Dictionnaire, fr } from "./fr";
 import type { Langue } from "./langues";
 import type { Traduction } from "./types";
@@ -38,7 +39,7 @@ export function fusionner(ref: Dictionnaire, t: Traduction): Dictionnaire {
 }
 
 /** Les traductions inscrites ; le français, qui est la référence, n'y figure pas. */
-const traductions: Partial<Record<Langue, Traduction>> = { en };
+const traductions: Partial<Record<Langue, Traduction>> = { en, es };
 
 /** Une langue sans traduction inscrite rend le français. */
 export function dictionnaireAvec(langue: Langue, table: Partial<Record<Langue, Traduction>>): Dictionnaire {

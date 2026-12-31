@@ -24,7 +24,7 @@ const bonne = (extra: Partial<NouvelleQuestion> = {}): NouvelleQuestion => ({
   mnemonic: "Une astuce courte.",
   difficulty: "facile",
   factCheckNote: "Vérifiée contre deux sources.",
-  traductions: { en: anglaise() },
+  traductions: { en: anglaise(), es: anglaise() },
   ...extra,
 });
 
@@ -75,26 +75,27 @@ describe("defautsDe", () => {
   });
 });
 
-describe("la traduction anglaise", () => {
-  // Sans elle, la question ne sort jamais dans une partie en anglais — et
-  // rien ne le dit : le corpus anglais rétrécirait à chaque lot.
+describe("les traductions", () => {
+  // Sans elle, la question ne sort jamais dans une partie de cette langue —
+  // et rien ne le dit : son corpus rétrécirait à chaque lot.
   it("est exigée", () => {
     contient(defautsDe(bonne({ traductions: {} as never })), "pas de traduction en en");
+    contient(defautsDe(bonne({ traductions: { en: anglaise() } as never })), "pas de traduction en es");
   });
 
   it("doit être prête, pas « à adapter »", () => {
-    contient(defautsDe(bonne({ traductions: { en: anglaise({ statut: "a-adapter", raison: "jeu de mots" }) } })), "jeu de mots");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ statut: "a-adapter", raison: "jeu de mots" }), es: anglaise() } })), "jeu de mots");
   });
 
   it("garde quatre propositions, la bonne d'abord, une note par mauvaise", () => {
-    contient(defautsDe(bonne({ traductions: { en: anglaise({ reponse: "Chicago" }) } })), "en tête");
-    contient(defautsDe(bonne({ traductions: { en: anglaise({ choix: ["New York", "Boston", "Chicago"] }) } })), "3 propositions");
-    contient(defautsDe(bonne({ traductions: { en: anglaise({ notesParChoix: { "San Francisco": "N.", "Los Angeles": "N." } }) } })), "en : pas de note pour « Chicago »");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ reponse: "Chicago" }), es: anglaise() } })), "en tête");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ choix: ["New York", "Boston", "Chicago"] }), es: anglaise() } })), "3 propositions");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ notesParChoix: { "San Francisco": "N.", "Los Angeles": "N." } }), es: anglaise() } })), "en : pas de note pour « Chicago »");
   });
 
   it("a son explication et son astuce", () => {
-    contient(defautsDe(bonne({ traductions: { en: anglaise({ explication: "" }) } })), "en : pas d'explication");
-    contient(defautsDe(bonne({ traductions: { en: anglaise({ astuce: null }) } })), "en : pas d'astuce");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ explication: "" }), es: anglaise() } })), "en : pas d'explication");
+    contient(defautsDe(bonne({ traductions: { en: anglaise({ astuce: null }), es: anglaise() } })), "en : pas d'astuce");
   });
 });
 

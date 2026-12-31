@@ -1,3 +1,4 @@
+import { estLangue, type Langue } from "@/lib/i18n/langues";
 import { sorteDHote } from "@/lib/seo/public";
 
 /**
@@ -117,7 +118,7 @@ export function sourceDe(referent: unknown, utm: unknown, hote: string | null | 
 
 export interface Signal {
   etape: Etape;
-  langue: "fr" | "en";
+  langue: Langue;
   referent?: string;
   utm?: string;
 }
@@ -127,7 +128,7 @@ export function signalRecevable(corps: unknown): Signal | null {
   if (typeof corps !== "object" || corps === null) return null;
   const { etape, langue, referent, utm } = corps as Record<string, unknown>;
   if (!(ETAPES as readonly unknown[]).includes(etape) || etape === "pseudo") return null; // le pseudo s'écrit au serveur
-  if (langue !== "fr" && langue !== "en") return null;
+  if (!estLangue(langue)) return null;
   if (referent !== undefined && (typeof referent !== "string" || referent.length > 253)) return null;
   if (utm !== undefined && (typeof utm !== "string" || utm.length > 100)) return null;
   return { etape: etape as Etape, langue, referent, utm };

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Langue } from "@/lib/i18n/langues";
+import { LANGUES, type Langue } from "@/lib/i18n/langues";
 
 /**
  * Ce qu'on montre sans compte, et dans quelle langue.
@@ -8,16 +8,17 @@ import type { Langue } from "@/lib/i18n/langues";
  * recherche ou une IA ne lisait que l'écran de connexion. Cinq pages sont
  * désormais publiques — l'accueil, À propos, Accessibilité, Nouveautés, et
  * depuis le 10 décembre les questions (une page chacune) —, et
- * chacune a deux adresses : sans préfixe en français, sous `/en` en anglais.
+ * chacune a une adresse par langue : sans préfixe en français, sous `/en` en
+ * anglais, sous `/es` en espagnol.
  *
  * La langue suit l'ADRESSE pour qui n'a pas de session, et non le navigateur :
  * le robot de Google n'envoie pas d'`Accept-Language`, il aurait vu l'anglais
  * partout et jamais le français. Pas de redirection selon la langue non plus,
- * ce que Google déconseille : chaque page dit ses deux versions (`hreflang`),
+ * ce que Google déconseille : chaque page dit ses versions (`hreflang`),
  * et un lien sur la page permet de changer.
  *
  * Avec une session, rien ne change : le jeu suit la langue choisie dans les
- * Options, et les adresses en `/en` ramènent à l'adresse sans préfixe.
+ * Options, et les adresses à préfixe ramènent à l'adresse sans préfixe.
  */
 
 /** L'adresse qui fait foi ; tricky-quiz.vercel.app sert le même site en double. */
@@ -76,7 +77,13 @@ const estPublique = (chemin: string) => (PAGES_PUBLIQUES as readonly string[]).i
 /** L'adresse d'une page publique dans une langue. */
 export function adresseEn(chemin: string, langue: Langue): string {
   if (langue === "fr") return chemin;
-  return chemin === "/" ? "/en" : `/en${chemin}`;
+  return chemin === "/" ? `/${langue}` : `/${langue}${chemin}`;
+}
+
+/** Une adresse sans son préfixe, et la langue qu'il disait : `/es/a-propos` → `/a-propos`, es. Sans préfixe, le français. */
+function sansPrefixe(chemin: string): { base: string; langue: Langue } {
+  const langue = LANGUES.find((l) => l !== "fr" && (chemin === `/${l}` || chemin.startsWith(`/${l}/`)));
+  return langue ? { base: chemin.slice(langue.length + 1) || "/", langue } : { base: chemin, langue: "fr" };
 }
 
 /** Ce que l'adresse d'administration sert : le panneau, et les écrans de partie qu'il ouvre. */
@@ -84,18 +91,17 @@ const estDuPanneau = (chemin: string) => chemin === "/debug" || /^\/(debug|solo|
 
 /**
  * Où mener qui change de langue depuis une page publique : sa version dans
- * l'autre langue, puisqu'une page publique tient sa langue de son adresse et
+ * cette langue, puisqu'une page publique tient sa langue de son adresse et
  * non du cookie. `null` ailleurs : le cookie suffit, la page se redessine.
  */
 export function adresseApresChoix(chemin: string, langue: Langue): string | null {
-  const base = chemin === "/en" ? "/" : chemin.startsWith("/en/") ? chemin.slice(3) : chemin;
+  const { base } = sansPrefixe(chemin);
   return estPublique(base) ? adresseEn(base, langue) : null;
 }
 
 /** Où va une requête, selon son chemin, la présence d'une session et l'hôte. `/login` est traité avant. */
-export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "public", navigateurAnglais = false): Aiguillage {
-  const anglais = chemin === "/en" || chemin.startsWith("/en/");
-  const base = anglais ? chemin.slice(3) || "/" : chemin;
+export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "public", langueDuNavigateur?: Langue): Aiguillage {
+  const { base, langue } = sansPrefixe(chemin);
 
   if (hote === "public" && (base === "/debug" || base.startsWith("/debug/"))) return { type: "introuvable" };
   if ((hote === "administration" || hote === "preprod") && !session) return { type: "connexion", suite: base };
@@ -105,22 +111,21 @@ export function aiguiller(chemin: string, session: boolean, hote: SorteDHote = "
   if (hote === "administration" && !estDuPanneau(base)) return { type: "rediriger", vers: "/debug" };
 
   // L'accueil public n'a qu'une adresse, `/` : la page qui le rend ne se visite pas.
-  if (base === PAGE_D_ACCUEIL) return { type: "rediriger", vers: adresseEn("/", anglais ? "en" : "fr") };
+  if (base === PAGE_D_ACCUEIL) return { type: "rediriger", vers: adresseEn("/", langue) };
 
-  if (session) return anglais ? { type: "rediriger", vers: base } : { type: "suite" };
+  if (session) return langue !== "fr" ? { type: "rediriger", vers: base } : { type: "suite" };
 
   if (!estPublique(base)) return { type: "connexion", suite: base };
-  // Une première visite d'un navigateur qui ne demande pas le français arrive sur la version anglaise (Pierre, 16 décembre 2026).
-  if (navigateurAnglais && !anglais) return { type: "rediriger", vers: adresseEn(base, "en") };
-  const langue: Langue = anglais ? "en" : "fr";
+  // Une première visite d'un navigateur qui ne demande pas le français arrive sur la version de sa langue, l'anglais à défaut (Pierre, 16 décembre 2026).
+  if (langueDuNavigateur && langueDuNavigateur !== "fr" && langue === "fr") return { type: "rediriger", vers: adresseEn(base, langueDuNavigateur) };
   const vers = base === "/" ? PAGE_D_ACCUEIL : base;
   return vers === chemin ? { type: "suite", langue } : { type: "reecrire", vers, langue };
 }
 
-/** Le lien canonique d'une page publique, et ses deux versions. */
+/** Le lien canonique d'une page publique, et ses versions. */
 export function alternatesDe(chemin: string, langue: Langue): Metadata["alternates"] {
   return {
     canonical: adresseEn(chemin, langue),
-    languages: { fr: adresseEn(chemin, "fr"), en: adresseEn(chemin, "en"), "x-default": adresseEn(chemin, "fr") },
+    languages: { ...Object.fromEntries(LANGUES.map((l) => [l, adresseEn(chemin, l)])), "x-default": adresseEn(chemin, "fr") },
   };
 }

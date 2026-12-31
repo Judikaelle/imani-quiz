@@ -1,0 +1,837 @@
+[
+  {
+    "id": "ca3f43f3-a7a3-4f14-9196-8970bcd877d3",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo británico, a partir de su trabajo entre los ndembu de Zambia, teorizó la «communitas», ese vínculo igualitario que viven juntos quienes pasan un rito de paso?",
+    "reponse": "Victor Turner",
+    "choix": [
+      "Victor Turner",
+      "Arnold van Gennep",
+      "Edward Evans-Pritchard",
+      "Mary Douglas"
+    ],
+    "notesParChoix": {
+      "Arnold van Gennep": "No es a él a quien debemos la communitas.",
+      "Edward Evans-Pritchard": "Antropólogo británico también, pero la communitas no es suya.",
+      "Mary Douglas": "Antropóloga británica también, pero la communitas no es suya."
+    },
+    "explication": "Victor Turner (1920-1983), nacido en Glasgow, desarrolla la communitas en «El proceso ritual» (The Ritual Process, 1969).\n\nFuente: https://en.wikipedia.org/wiki/Communitas",
+    "astuce": "Van Gennep divide el rito en tres fases; Turner se instala en el umbral, donde nace la communitas."
+  },
+  {
+    "id": "b6ef78e9-b844-4f80-9f77-482e804c0850",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo británico, discípulo de Malinowski, firmó estudios pioneros sobre brujería y oráculos entre los azande (1937) y sobre la política de los nuer (1940), pueblos del actual Sudán del Sur?",
+    "reponse": "Edward Evans-Pritchard",
+    "choix": [
+      "Edward Evans-Pritchard",
+      "Alfred Radcliffe-Brown",
+      "Meyer Fortes",
+      "Victor Turner"
+    ],
+    "notesParChoix": {
+      "Alfred Radcliffe-Brown": "Fundador del funcionalismo estructural británico, sin trabajo de campo propio entre los nuer o los azande.",
+      "Meyer Fortes": "Coeditó con Evans-Pritchard «African Political Systems», pero su propio terreno fueron los tallensi de Ghana.",
+      "Victor Turner": "Hizo su trabajo de campo entre los ndembu de Zambia, no entre los nuer o los azande de Sudán."
+    },
+    "explication": "Formado en la London School of Economics, sobre todo con Seligman, hizo entre los azande su primer trabajo de campo, del que salió su tesis ya en 1927; su trilogía sobre los nuer y «African Political Systems», coeditado con Meyer Fortes, se volvieron clásicos de la antropología social británica.\n\nFuente: https://fr.wikipedia.org/wiki/Edward_Evan_Evans-Pritchard",
+    "astuce": "Turner, los ndembu; Fortes, los tallensi; los azande y los nuer son de Evans-Pritchard."
+  },
+  {
+    "id": "45030209-abcb-47c9-9793-cee1ecc6b735",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo británico-estadounidense publicó en 1961 un estudio ya clásico sobre los mbuti del bosque de Ituri, en la actual República Democrática del Congo?",
+    "reponse": "Colin Turnbull",
+    "choix": [
+      "Colin Turnbull",
+      "Napoleon Chagnon",
+      "Edward Evans-Pritchard",
+      "Meyer Fortes"
+    ],
+    "notesParChoix": {
+      "Napoleon Chagnon": "Antropólogo estadounidense especialista en los yanomami de la Amazonia, sin relación con los mbuti de África central.",
+      "Edward Evans-Pritchard": "Especialista en los nuer y los azande de Sudán, región y pueblos distintos de los mbuti de Ituri.",
+      "Meyer Fortes": "Antropólogo del parentesco entre los tallensi de Ghana, sin relación con el estudio de los mbuti."
+    },
+    "explication": "Colin Turnbull (1924-1994), antropólogo británico nacionalizado estadounidense, conoció el bosque de Ituri en 1951 y estudió allí a los mbuti; de ello salió «The Forest People» (1961), traducido al francés como «Le Peuple de la forêt» (1963).\n\nFuente: https://fr.wikipedia.org/wiki/Colin_Turnbull",
+    "astuce": "Los yanomami son de Chagnon; los nuer, de Evans-Pritchard; los mbuti de Ituri, de Turnbull."
+  },
+  {
+    "id": "313b1492-ad4c-49c9-983a-37233522796f",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo y sociólogo francés teorizó la «situación colonial» para analizar la dominación en África y comparte con Alfred Sauvy la paternidad de la expresión «tercer mundo»?",
+    "reponse": "Georges Balandier",
+    "choix": [
+      "Georges Balandier",
+      "Maurice Godelier",
+      "Marc Augé",
+      "Claude Lévi-Strauss"
+    ],
+    "notesParChoix": {
+      "Maurice Godelier": "Antropólogo marxista francés, especialista en economía y parentesco en Nueva Guinea, sin relación con la expresión «tercer mundo».",
+      "Marc Augé": "Antropólogo francés de los no lugares y la sobremodernidad, de una generación posterior a la de Balandier.",
+      "Claude Lévi-Strauss": "Fundador del estructuralismo, especialista en mitos y parentesco, sin relación con la noción de situación colonial."
+    },
+    "explication": "Georges Balandier (1920-2016), antropólogo y sociólogo francés, teorizó en 1951 la «situación colonial» para analizar la dominación en África. También se le atribuye, junto al demógrafo Alfred Sauvy, la expresión «tercer mundo», central en el vocabulario de la descolonización: Sauvy la usó primero, en L'Observateur del 14 de agosto de 1952, y Balandier la retomó en 1956 al presentar el cuaderno del INED «Le Tiers Monde». La expresión evoca el tercer estado de la Revolución.\n\nFuente: https://fr.wikipedia.org/wiki/Georges_Balandier",
+    "astuce": "Augé, los no lugares; Godelier, los baruya; la «situación colonial», Balandier."
+  },
+  {
+    "id": "6d2bd0a9-afb7-41b5-b8c9-cb7a6e570cad",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo y teórico de sistemas desarrolló el concepto de «doble vínculo» (double bind) en la comunicación?",
+    "reponse": "Gregory Bateson",
+    "choix": [
+      "Gregory Bateson",
+      "Erving Goffman",
+      "Franz Boas",
+      "Claude Lévi-Strauss"
+    ],
+    "notesParChoix": {
+      "Erving Goffman": "Sociólogo canadiense-estadounidense de la segunda escuela de Chicago, autor de «La presentación de la persona en la vida cotidiana» y de «Estigma».",
+      "Franz Boas": "Antropólogo estadounidense de origen alemán, padre de la antropología cultural estadounidense y del relativismo cultural.",
+      "Claude Lévi-Strauss": "Antropólogo francés, figura fundadora del estructuralismo y autor de «Tristes trópicos» (1955)."
+    },
+    "explication": "Con Donald Jackson, Jay Haley y John Weakland, lo expone en 1956, año en que se nacionalizó estadounidense, en «Hacia una teoría de la esquizofrenia»: dos órdenes contradictorias atrapan a quien las recibe, haga lo que haga.\n\nFuente: https://fr.wikipedia.org/wiki/Gregory_Bateson",
+    "astuce": "Su padre, que inventó la palabra «genética», lo llamó Gregory en honor a Gregor Mendel."
+  },
+  {
+    "id": "600637e5-1951-49bc-85ec-49e213bc6171",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo francés acuñó en 1992 el concepto de «no lugar» para los espacios de tránsito y consumo (aeropuertos, autopistas, supermercados)?",
+    "reponse": "Marc Augé",
+    "choix": [
+      "Marc Augé",
+      "Philippe Descola",
+      "Georges Balandier",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Philippe Descola": "Antropólogo francés de las ontologías (animismo, totemismo, analogismo, naturalismo), tema distinto de los no lugares.",
+      "Georges Balandier": "Teórico de la «situación colonial» y coinventor de la expresión «tercer mundo», sin relación con los no lugares.",
+      "Maurice Godelier": "Antropólogo marxista de la economía y el parentesco, con trabajo de campo en Nueva Guinea, tema distinto."
+    },
+    "explication": "En «Los no lugares. Introducción a una antropología de la sobremodernidad» (1992), Marc Augé (1935-2023), ya autor de «Un etnólogo en el metro», opone al lugar cargado de identidad, relaciones e historia el no lugar: un espacio de paso donde se permanece en el anonimato.\n\nFuente: https://fr.wikipedia.org/wiki/Non-lieu_(anthropologie)",
+    "astuce": "Descola se ocupa de naturaleza y cultura; Augé, de aeropuertos y autopistas."
+  },
+  {
+    "id": "7ba2a45a-cfe0-405e-8093-d77bed73879c",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo francés distingue, en «Más allá de naturaleza y cultura» (2005), cuatro ontologías: animismo, totemismo, analogismo y naturalismo?",
+    "reponse": "Philippe Descola",
+    "choix": [
+      "Philippe Descola",
+      "Marc Augé",
+      "Claude Lévi-Strauss",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Marc Augé": "Teórico de los no lugares y la sobremodernidad, tema distinto de las cuatro ontologías de Descola.",
+      "Claude Lévi-Strauss": "Teorizó el totemismo como sistema clasificatorio, pero sin la tipología de cuatro ontologías que elaboró después su discípulo Descola.",
+      "Maurice Godelier": "Antropólogo marxista de la economía y el parentesco, tema distinto de la tipología ontológica de Descola."
+    },
+    "explication": "Discípulo de Claude Lévi-Strauss, que dirigió su tesis sobre los achuar de la Amazonia ecuatoriana, Philippe Descola ocupó de 2000 a 2019 la cátedra de antropología de la naturaleza en el Collège de France. Su libro es una pieza clave del «giro ontológico» de la antropología.\n\nFuente: https://fr.wikipedia.org/wiki/Philippe_Descola",
+    "astuce": "Augé, los no lugares; Lévi-Strauss, las estructuras; las cuatro ontologías, Descola."
+  },
+  {
+    "id": "cbe911da-8a93-4d00-9a34-5c6871894089",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo marxista francés pasó siete años de campo entre los baruya de Nueva Guinea y combinó análisis estructural y materialismo histórico para estudiar economía, parentesco y poder?",
+    "reponse": "Maurice Godelier",
+    "choix": [
+      "Maurice Godelier",
+      "Pierre Clastres",
+      "Marshall Sahlins",
+      "Georges Balandier"
+    ],
+    "notesParChoix": {
+      "Pierre Clastres": "Antropólogo francés, pero su terreno fue Sudamérica, no los baruya.",
+      "Marshall Sahlins": "Antropólogo estadounidense, sin trabajo de campo entre los baruya.",
+      "Georges Balandier": "Antropólogo francés cuyo terreno fue África, no los baruya."
+    },
+    "explication": "Maurice Godelier (nacido en 1934) sacó de este trabajo una monografía ya clásica, «La producción de grandes hombres» (1982), sobre el poder y la dominación masculina entre los baruya, que fabricaban una moneda de sal.\n\nFuente: https://fr.wikipedia.org/wiki/Maurice_Godelier",
+    "astuce": "Clastres, contra el Estado; Balandier, lo colonial; Marx entre los baruya es Godelier."
+  },
+  {
+    "id": "ee67e08b-ca06-43b0-8a9f-a6743ae3c5f0",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo neozelandés, fundador de la antropología económica y sucesor de Malinowski en la London School of Economics, dedicó una decena de libros a la isla polinesia de Tikopia desde 1928?",
+    "reponse": "Raymond Firth",
+    "choix": [
+      "Raymond Firth",
+      "Derek Freeman",
+      "Marshall Sahlins",
+      "Douglas Oliver"
+    ],
+    "notesParChoix": null,
+    "explication": "Formado primero en economía, Firth sacó de sus investigaciones en Tikopia una serie de monografías muy detalladas; la primera, We, the Tikopia (1936), sigue siendo la más célebre.\n\nFuente: https://www.berose.fr/article1941.html",
+    "astuce": "Freeman se quedó con Samoa, contra Mead; Tikopia es de Firth, el discípulo de Malinowski."
+  },
+  {
+    "id": "2bd203ea-1aee-486e-b6f5-f8f2259df9b6",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, figura de Occupy Wall Street, publicó en 2011 «En deuda», sobre 5000 años de historia, donde cuestiona que el dinero naciera para sustituir al trueque?",
+    "reponse": "David Graeber",
+    "choix": [
+      "David Graeber",
+      "Marshall Sahlins",
+      "Karl Polanyi",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Marshall Sahlins": "Antropólogo estadounidense del Pacífico y de la economía «primitiva» («Economía de la Edad de Piedra»); dirigió la tesis de Graeber y firmó con él «Sobre los reyes» (2017), pero no «En deuda».",
+      "Karl Polanyi": "Economista y antropólogo económico austrohúngaro, autor de «La gran transformación», anterior a Graeber.",
+      "Maurice Godelier": "Antropólogo económico marxista francés, especialista en los baruya, sin relación con el libro sobre la deuda."
+    },
+    "explication": "Graeber invierte el orden habitual: antes del dinero, y antes del trueque, está la deuda. Las tablillas mesopotámicas llevan cuentas de créditos milenios antes de la primera moneda acuñada, y el trueque generalizado, que Adam Smith planteó como estado natural de la economía, no se observa en ninguna parte como sistema. De ahí una historia más moral que económica: las palabras de la deuda son las de la culpa y el pecado, y los reinos antiguos borraban periódicamente las cuentas para evitar que su población cayera en la servidumbre por deudas.\n\nFuente: https://fr.wikipedia.org/wiki/David_Graeber",
+    "astuce": "Es el autor de Trabajos de mierda: Graeber pasa de las deudas a los empleos inútiles."
+  },
+  {
+    "id": "3c2ea528-8829-4c2c-b5af-3b82b52a162e",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, fundador de la «escuela de Mánchester», abrió el camino al «análisis situacional» con «Analysis of a Social Situation in Modern Zululand» (1940)?",
+    "reponse": "Max Gluckman",
+    "choix": [
+      "Max Gluckman",
+      "Victor Turner",
+      "Meyer Fortes",
+      "Isaac Schapera"
+    ],
+    "notesParChoix": {
+      "Victor Turner": "Antropólogo británico, discípulo de Gluckman en Mánchester: desarrolló el análisis situacional entre los ndembu, pero ni fundó la escuela ni escribió ese texto de 1940.",
+      "Meyer Fortes": "Antropólogo nacido en Sudáfrica, profesor en Cambridge, conocido por sus trabajos sobre los tallensi de Ghana.",
+      "Isaac Schapera": "Antropólogo nacido en Sudáfrica, especialista en los tsuana («A Handbook of Tswana Law and Custom», 1938); no fundó la escuela de Mánchester."
+    },
+    "explication": "Tras un trabajo de campo en Zululandia de 1936 a 1938, Max Gluckman publicó en 1940 este artículo apodado «el Puente», porque parte de la inauguración de un puente en 1938: en él propone la noción de «situación social», en la que se inspirará el análisis situacional de Clyde Mitchell o Victor Turner. Profesor en Mánchester en 1949, fundó allí una escuela centrada en el estudio de casos y el análisis de conflictos en el África colonial en transformación.\n\nFuente: https://shs.cairn.info/revue-geneses-2008-3-page-119?lang=fr",
+    "astuce": "Turner, la liminalidad; Fortes, los tallensi; Schapera, los tsuana; el puente zulú, Gluckman."
+  },
+  {
+    "id": "e2229bc3-2d4e-4330-8006-f10bbda00f9f",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, primer titular de una cátedra de antropología en Oxford, dio en 1871 una de las primeras definiciones antropológicas de cultura y teorizó el animismo como la creencia más antigua?",
+    "reponse": "Edward Tylor",
+    "choix": [
+      "Edward Tylor",
+      "James Frazer",
+      "Lewis Henry Morgan",
+      "Franz Boas"
+    ],
+    "notesParChoix": {
+      "James Frazer": "Nacido en 1854, solo tenía diecisiete años en 1871: esa definición no es suya.",
+      "Lewis Henry Morgan": "Antropólogo estadounidense: ni la cátedra de Oxford ni la definición de 1871 son suyas.",
+      "Franz Boas": "Nacido en 1858, solo tenía trece años en 1871."
+    },
+    "explication": "Para él, la cultura es un «conjunto complejo que incluye el conocimiento, las creencias, las artes, la moral, las leyes, las costumbres» y cualquier otro hábito adquirido en sociedad; lo plantea en «Primitive Culture», su obra mayor.\n\nFuente: https://fr.wikipedia.org/wiki/Edward_Tylor",
+    "astuce": "Frazer, la magia de La rama dorada; Morgan, el parentesco; el animismo, Tylor."
+  },
+  {
+    "id": "a0ac5bbc-9e58-4ded-8e62-957b76a43721",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, considerado a menudo el padre de la antropología estadounidense moderna, comparó los cráneos de hijos de inmigrantes con los de sus padres para refutar las teorías raciales de su época?",
+    "reponse": "Franz Boas",
+    "choix": [
+      "Franz Boas",
+      "Bronisław Malinowski",
+      "Claude Lévi-Strauss",
+      "Marshall Sahlins"
+    ],
+    "notesParChoix": {
+      "Bronisław Malinowski": "Antropólogo polaco, pionero de la observación participante en el terreno.",
+      "Claude Lévi-Strauss": "Antropólogo francés, autor de Tristes trópicos (1955).",
+      "Marshall Sahlins": "Antropólogo estadounidense nacido en 1930, especialista en las sociedades del Pacífico: demasiado tardío para fundar la disciplina."
+    },
+    "explication": "Nacido en Alemania en 1858 y establecido en Estados Unidos, formó a una generación de antropólogos estadounidenses, entre ellos Margaret Mead y Ruth Benedict.\n\nFuente: https://fr.wikipedia.org/wiki/Franz_Boas",
+    "astuce": "Boas murió en 1942 durante un almuerzo, en brazos de un joven invitado: Claude Lévi-Strauss."
+  },
+  {
+    "id": "a0f6a197-26db-4d7c-b8e9-aac47a24e504",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, especialista en el parentesco entre los tallensi de Ghana, coeditó con Evans-Pritchard «African Political Systems» (1940), que clasifica las formas políticas africanas?",
+    "reponse": "Meyer Fortes",
+    "choix": [
+      "Meyer Fortes",
+      "Alfred Radcliffe-Brown",
+      "Bronisław Malinowski",
+      "Georges Balandier"
+    ],
+    "notesParChoix": {
+      "Alfred Radcliffe-Brown": "Firma el prefacio de «African Political Systems», pero no es su coeditor; su funcionalismo estructural inspiró a Fortes y a Evans-Pritchard.",
+      "Bronisław Malinowski": "Formó a Fortes y a Evans-Pritchard en la LSE, pero no coeditó «African Political Systems».",
+      "Georges Balandier": "Antropólogo francés del África colonial, de la generación siguiente, sin relación con esta obra británica de 1940."
+    },
+    "explication": "Con prefacio de Radcliffe-Brown, el libro reparte las ocho sociedades estudiadas en dos grupos: las que tienen un gobierno centralizado, como los zulúes, y las «sociedades sin Estado», como los tallensi. Nacido en Sudáfrica en 1906, Fortes hizo carrera en Inglaterra, hasta la cátedra de antropología social de Cambridge.\n\nFuente: https://archive.org/details/AfricanPoliticalSystems",
+    "astuce": null
+  },
+  {
+    "id": "a6bcd99c-ff1d-4718-8fbf-a8b36eec0797",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, especialista en el Pacífico, sostuvo en «Stone Age Economics» (1972) que los cazadores-recolectores, lejos de vivir en la miseria, satisfacían con facilidad necesidades limitadas?",
+    "reponse": "Marshall Sahlins",
+    "choix": [
+      "Marshall Sahlins",
+      "Claude Lévi-Strauss",
+      "Maurice Godelier",
+      "Pierre Clastres"
+    ],
+    "notesParChoix": {
+      "Claude Lévi-Strauss": "Fundador del estructuralismo, especialista en mitos y parentesco, sin tesis sobre la abundancia entre cazadores-recolectores.",
+      "Maurice Godelier": "Antropólogo marxista francés de la economía, con terreno entre los baruya de Nueva Guinea; su tesis es distinta de la de Sahlins.",
+      "Pierre Clastres": "Antropólogo francés de las sociedades «contra el Estado», especialista en Sudamérica: prologó la edición francesa del libro, pero la tesis es de Sahlins."
+    },
+    "explication": "En «Stone Age Economics» (1972), el estadounidense Marshall Sahlins hace de los cazadores-recolectores la «primera sociedad de la abundancia»: la abundancia se alcanza produciendo mucho, pero también deseando poco.\n\nFuente: https://fr.wikipedia.org/wiki/Âge_de_pierre,_âge_d'abondance",
+    "astuce": "Clastres, contra el Estado; Godelier, los baruya; la abundancia de la Edad de Piedra, Sahlins."
+  },
+  {
+    "id": "e4a68c33-6cd0-408d-9a8e-3006f9814526",
+    "statut": "traduite",
+    "enonce": "¿Qué chamán yanomami firmó con el etnólogo Bruce Albert «La caída del cielo» (2010), donde cuenta su vida y defiende el bosque de su pueblo?",
+    "reponse": "Davi Kopenawa",
+    "choix": [
+      "Davi Kopenawa",
+      "Raoni Metuktire",
+      "Ailton Krenak",
+      "Mário Juruna"
+    ],
+    "notesParChoix": {
+      "Raoni Metuktire": "Jefe del pueblo kayapó, no yanomami.",
+      "Ailton Krenak": "También escritor indígena de Brasil, pero no es yanomami.",
+      "Mário Juruna": "Jefe xavante, no yanomami."
+    },
+    "explication": "Preside la asociación yanomami Hutukara, con la que recibió en 2019 el premio Right Livelihood, a menudo llamado «Nobel alternativo».\n\nFuente: https://fr.wikipedia.org/wiki/Davi_Kopenawa",
+    "astuce": "Raoni lleva el disco labial kayapó; el chamán yanomami de La caída del cielo es Kopenawa."
+  },
+  {
+    "id": "59e98652-19ae-47dc-b55b-edcb60321813",
+    "statut": "traduite",
+    "enonce": "¿Quién sacó de sus estudios en Yucatán, iniciados en 1930, la teoría del «continuo folk-urbano» («The Folk Culture of Yucatan», 1941), de la sociedad tradicional aislada a la ciudad heterogénea?",
+    "reponse": "Robert Redfield",
+    "choix": [
+      "Robert Redfield",
+      "Robert Park",
+      "Oscar Lewis",
+      "Alfonso Villa Rojas"
+    ],
+    "notesParChoix": {
+      "Robert Park": "Sociólogo estadounidense de la escuela de Chicago y suegro de Redfield, que le sugirió la idea de sociedad folk, pero no hizo esas investigaciones.",
+      "Oscar Lewis": "Antropólogo estadounidense que reestudió Tepoztlán (1951) cuestionando la visión de Redfield; conocido por la «cultura de la pobreza».",
+      "Alfonso Villa Rojas": "Antropólogo mexicano, maestro de escuela formado por Redfield en Yucatán y coautor con él de «Chan Kom: A Maya Village» (1934)."
+    },
+    "explication": "Comparando una comunidad tribal, una aldea campesina, una ciudad de provincia y la capital, Mérida, Robert Redfield construye un continuo hipotético basado en el tamaño, el aislamiento y la homogeneidad de las sociedades estudiadas.\n\nFuente: https://www.encyclopedia.com/people/social-sciences-and-law/anthropology-biographies/robert-redfield",
+    "astuce": "Yerno de Robert Park, Redfield llevó la escuela de Chicago a las aldeas de Yucatán."
+  },
+  {
+    "id": "2104bb4c-1ace-4d63-9f91-c60f145fd4a5",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto, lanzado en 1966 en el coloquio «Man the Hunter», describe a los cazadores-recolectores, que cubren necesidades modestas dedicando de 3 a 5 horas al día a alimentarse?",
+    "reponse": "La «primera sociedad de la abundancia»",
+    "choix": [
+      "La «primera sociedad de la abundancia»",
+      "El «modo de producción doméstico»",
+      "La «economía de subsistencia mínima»",
+      "El «comunismo primitivo»"
+    ],
+    "notesParChoix": {
+      "El «modo de producción doméstico»": "Otro concepto de Sahlins, del mismo libro de 1972: producción organizada por hogares, que producen por debajo de sus posibilidades.",
+      "La «economía de subsistencia mínima»": "Es justo la imagen que el concepto desmiente: cazadores-recolectores luchando sin cesar para no morir de hambre.",
+      "El «comunismo primitivo»": "Noción de Marx y Engels, en el siglo XIX: la organización de las primeras sociedades humanas, no la abundancia de necesidades limitadas."
+    },
+    "explication": "El concepto es del antropólogo estadounidense Marshall Sahlins, que lo retoma en 1972 en «Stone Age Economics»: deseando poco, los cazadores-recolectores disponían de mucho ocio, lejos de la imagen de una vida al borde del hambre.\n\nFuente: https://fr.wikipedia.org/wiki/Âge_de_pierre,_âge_d'abondance",
+    "astuce": "Desear poco es tener bastante: Sahlins ve ahí una «vía zen» hacia la ABUNDANCIA."
+  },
+  {
+    "id": "8a909e07-dce2-40a7-b4b7-d0e11a8b0ab4",
+    "statut": "traduite",
+    "enonce": "¿Qué documental de Robert Flaherty de 1922, rodado entre inuit de Inukjuak, escenificó una caza con arpón en lugar de fusil y un medio iglú abierto para la cámara?",
+    "reponse": "Nanook of the North",
+    "choix": [
+      "Nanook of the North",
+      "Grass: A Nation's Battle for Life",
+      "Man of Aran",
+      "Tabu"
+    ],
+    "notesParChoix": {
+      "Grass: A Nation's Battle for Life": "Documental de 1925 de Merian C. Cooper y Ernest Schoedsack sobre la migración estacional de los bajtiaríes, en Persia.",
+      "Man of Aran": "Otra película de Flaherty, de 1934, rodada en las islas de Aran, en Irlanda; también escenificada en parte.",
+      "Tabu": "Película de 1931 dirigida por F. W. Murnau en los mares del Sur, coescrita con Flaherty."
+    },
+    "explication": "Conocido en español como «Nanuk, el esquimal», financiado por el comerciante de pieles Revillon Frères y a menudo presentado como el primer largometraje documental, hace actuar a Allakariallak, rebautizado «Nanook», que en realidad cazaba con fusil y ya conocía el gramófono que finge descubrir.\n\nFuente: https://publicdomainreview.org/collection/nanook-of-the-north/",
+    "astuce": null
+  },
+  {
+    "id": "4af71451-7b92-4ef7-92f5-ff2b55d22938",
+    "statut": "traduite",
+    "enonce": "¿Qué libro (1988) de una antropóloga británica, a partir de terrenos melanesios, critica categorías occidentales como el «individuo» y propone la persona «dividual», hecha de múltiples relaciones?",
+    "reponse": "The Gender of the Gift",
+    "choix": [
+      "The Gender of the Gift",
+      "Partial Connections",
+      "After Nature",
+      "Reproducing the Future"
+    ],
+    "notesParChoix": {
+      "Partial Connections": "Ensayo de Strathern de 1991 sobre cómo las sociedades tejen vínculos y sobre la comparación: tres años después de «The Gender of the Gift».",
+      "After Nature": "Libro de Strathern de 1992 sobre el parentesco inglés de finales del siglo XX, no sobre Melanesia.",
+      "Reproducing the Future": "Recopilación de Strathern de 1992 sobre el parentesco y las nuevas tecnologías reproductivas."
+    },
+    "explication": "Marilyn Strathern muestra en él que el género se define de forma distinta en Papúa Nueva Guinea que en el Reino Unido, y que la persona melanesia se concibe como un compuesto de relaciones sociales más que como un individuo autónomo.\n\nFuente: https://en.wikipedia.org/wiki/Marilyn_Strathern",
+    "astuce": "Tras el Ensayo sobre el don de Mauss, Strathern busca el GÉNERO del don: The Gender of the Gift."
+  },
+  {
+    "id": "41498a01-7741-4227-acd5-a41339b67f84",
+    "statut": "traduite",
+    "enonce": "¿Cómo se titula el libro de Ruth Benedict de 1946 sobre la cultura japonesa, escrito sin haber estado allí, con una «antropología a distancia» basada en libros, prensa y cine, durante la guerra del Pacífico?",
+    "reponse": "The Chrysanthemum and the Sword",
+    "choix": [
+      "The Chrysanthemum and the Sword",
+      "Patterns of Culture",
+      "Race: Science and Politics",
+      "Bushido: The Soul of Japan"
+    ],
+    "notesParChoix": {
+      "Patterns of Culture": "El libro más célebre de Benedict, pero de 1934: compara los kwakiutl, los zuñi y los dobu, no Japón.",
+      "Race: Science and Politics": "También de Benedict, de 1940, contra el racismo pseudocientífico; no trata de Japón.",
+      "Bushido: The Soul of Japan": "Escrito en inglés por el japonés Nitobe Inazō y publicado en 1899, presenta la moral de los samuráis; Benedict no es su autora."
+    },
+    "explication": "Encargado para comprender mejor al adversario japonés, el estudio recomendaba entre otras cosas mantener al emperador si Japón capitulaba; sigue siendo un clásico pese a los cambios posteriores de la sociedad japonesa. Su título opone las dos caras que atribuye a los japoneses: el crisantemo del esteta y la espada del guerrero.\n\nFuente: https://fr.wikipedia.org/wiki/Ruth_Benedict",
+    "astuce": "Bushido es del japonés Nitobe; la estadounidense que nunca fue a Japón firma el del crisantemo."
+  },
+  {
+    "id": "bf9a0420-bc7e-40d5-b00b-24f3b1b8f10e",
+    "statut": "traduite",
+    "enonce": "¿Cómo se titula la tesis, publicada en 1949, en la que un antropólogo francés, ayudado por el matemático André Weil, distingue el intercambio «restringido» del «generalizado» entre grupos de parentesco?",
+    "reponse": "Las estructuras elementales del parentesco",
+    "choix": [
+      "Las estructuras elementales del parentesco",
+      "El pensamiento salvaje",
+      "Tristes trópicos",
+      "Antropología estructural"
+    ],
+    "notesParChoix": {
+      "El pensamiento salvaje": "Ensayo publicado en 1962, trece años después de la tesis.",
+      "Tristes trópicos": "Libro publicado en 1955, seis años después de la tesis.",
+      "Antropología estructural": "Recopilación de artículos publicada en 1958."
+    },
+    "explication": "Presentada en la Sorbona en 1948 y publicada al año siguiente, la tesis incluye un apéndice en el que André Weil muestra que ciertas reglas matrimoniales obedecen a una estructura matemática de grupo.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Structures_élémentaires_de_la_parenté",
+    "astuce": "Primero el parentesco, en 1949; Tristes trópicos (1955) y El pensamiento salvaje (1962), después."
+  },
+  {
+    "id": "8a8bfbab-1f03-435c-b73e-729b683d53f4",
+    "statut": "traduite",
+    "enonce": "¿Qué etnógrafo francés teorizó, en «Los ritos de paso» (1909), las tres fases de los rituales que acompañan los cambios de estatus (nacimiento, iniciación, matrimonio, muerte)?",
+    "reponse": "Arnold van Gennep",
+    "choix": [
+      "Arnold van Gennep",
+      "Marcel Mauss",
+      "Georges Balandier",
+      "Claude Lévi-Strauss"
+    ],
+    "notesParChoix": {
+      "Marcel Mauss": "Teórico del don y el contradón, contemporáneo de van Gennep, pero sin la teoría de las tres fases rituales.",
+      "Georges Balandier": "Antropólogo francés del siglo XX, especialista en la situación colonial, posterior a van Gennep.",
+      "Claude Lévi-Strauss": "Fundador del estructuralismo, interesado en mitos y parentesco, no directamente en las tres fases de los ritos."
+    },
+    "explication": "Arnold van Gennep (1873-1957), etnógrafo francés, teorizó en «Los ritos de paso» (1909) la estructura en tres fases (separación, margen o fase liminar, agregación) común a los rituales que marcan cambios de estatus, teoría que después ahondó Victor Turner.\n\nFuente: https://fr.wikipedia.org/wiki/Arnold_van_Gennep",
+    "astuce": "Se VAN de un estado y entran en otro: VAN Gennep, el de los ritos de paso."
+  },
+  {
+    "id": "bb0a6b8f-2bff-4fbb-b626-fdeb80ea51c1",
+    "statut": "traduite",
+    "enonce": "¿Qué etnólogo y psicoanalista, considerado el fundador de la etnopsiquiatría, desarrolló el «etnopsicoanálisis complementarista», que articula psicoanálisis y antropología cultural?",
+    "reponse": "Georges Devereux",
+    "choix": [
+      "Georges Devereux",
+      "Roger Bastide",
+      "Tobie Nathan",
+      "Bruno Bettelheim"
+    ],
+    "notesParChoix": {
+      "Roger Bastide": "Sociólogo y antropólogo francés, especialista en Brasil, que ayudó a Devereux a entrar en la École pratique des hautes études.",
+      "Tobie Nathan": "Psicólogo francés nacido en El Cairo, discípulo de Devereux, que dirigió su tesis, y figura de la etnopsiquiatría en Francia.",
+      "Bruno Bettelheim": "Psicoanalista de origen austríaco, conocido por «La fortaleza vacía», sobre el autismo, y «Psicoanálisis de los cuentos de hadas»."
+    },
+    "explication": "Nacido en 1908 en Lugoj, entonces ciudad húngara, Georges Devereux vivió entre los mohaves de California, que, según decía, le hicieron entender mejor a Freud; sus cenizas fueron trasladadas allí.\n\nFuente: https://fr.wikipedia.org/wiki/Georges_Devereux",
+    "astuce": "Tobie Nathan fue el discípulo y Georges Devereux el maestro: la etnopsiquiatría empieza con él."
+  },
+  {
+    "id": "5c65e0f1-5db0-4d09-8f3d-aaede1322c7c",
+    "statut": "traduite",
+    "enonce": "¿Qué etnólogo francés, al frente de misiones en el país dogón (Malí) durante más de quince años, recogió la palabra del viejo cazador ciego Ogotemmêli en «Dios de agua» (1948)?",
+    "reponse": "Marcel Griaule",
+    "choix": [
+      "Marcel Griaule",
+      "Michel Leiris",
+      "Germaine Dieterlen",
+      "Jean Rouch"
+    ],
+    "notesParChoix": {
+      "Michel Leiris": "Secretario-archivero de la misión Dakar-Yibuti dirigida por Griaule, escribió «El África fantasmal» y publicó en 1948 un estudio sobre la lengua secreta de los dogones de Sanga, no «Dios de agua».",
+      "Germaine Dieterlen": "Estrecha colaboradora de Griaule entre los dogones, firmó con él «El zorro pálido» (1965), pero «Dios de agua» es solo de él.",
+      "Jean Rouch": "Etnólogo y cineasta, discípulo de Griaule, filmó las ceremonias dogonas del Sigui (1967-1974), pero no recogió la palabra de Ogotemmêli."
+    },
+    "explication": "Del 20 de octubre al 2 de diciembre de 1946, en Sanga, el viejo ciego Ogotemmêli, antiguo cazador, conversó con Marcel Griaule sobre los mitos de creación dogones. Publicado a finales de 1948, «Dios de agua» fue un éxito mundial, pese a las críticas de muchos etnólogos.\n\nFuente: https://www.universalis.fr/encyclopedie/dieu-d-eau/",
+    "astuce": "Leiris escribió el diario de la misión Dakar-Yibuti; su jefe era Griaule."
+  },
+  {
+    "id": "df6bd4c6-7c64-43c3-91b0-460002d79313",
+    "statut": "traduite",
+    "enonce": "¿Qué etnólogo, al frente de la misión franco-belga de 1934-1935 en la isla de Pascua, estableció que sus estatuas eran obra de los antepasados polinesios de sus habitantes, no de una civilización perdida?",
+    "reponse": "Alfred Métraux",
+    "choix": [
+      "Alfred Métraux",
+      "Thor Heyerdahl",
+      "Katherine Routledge",
+      "Paul Rivet"
+    ],
+    "notesParChoix": null,
+    "explication": "Alfred Métraux trabajó allí con el historiador del arte belga Henri Lavachery. La síntesis de Métraux, publicada en 1940, sigue siendo la obra de referencia sobre la cultura pascuense.\n\nFuente: https://www.universalis.fr/encyclopedie/ile-de-paques/4-de-memoire-de-pascuan/",
+    "astuce": "Heyerdahl veía los moáis llegados de América; Métraux, antes, los devolvía a los polinesios."
+  },
+  {
+    "id": "c8430193-abc5-4fcc-9799-255adccf6987",
+    "statut": "traduite",
+    "enonce": "¿Qué médico y antropólogo estadounidense, cofundador de Partners In Health, aplicó a la salud la «violencia estructural» para ver, sobre todo en Haití, cómo la desigualdad reparte las enfermedades?",
+    "reponse": "Paul Farmer",
+    "choix": [
+      "Paul Farmer",
+      "Arthur Kleinman",
+      "Didier Fassin",
+      "Nancy Scheper-Hughes"
+    ],
+    "notesParChoix": null,
+    "explication": "La noción viene de Johan Galtung y de la teología de la liberación; Farmer la convierte en herramienta clínica en Cange, en la meseta central de Haití, donde nace Partners In Health en 1987: el sida y la tuberculosis golpean primero a quienes la organización social expone.\n\nFuente: https://en.wikipedia.org/wiki/Paul_Farmer",
+    "astuce": "FARMER, «granjero» en inglés: Paul Farmer atendía al campesinado de la meseta central de Haití."
+  },
+  {
+    "id": "ba7ca0b4-d9b7-4f48-a188-b88b75538aa2",
+    "statut": "traduite",
+    "enonce": "¿Qué libro de antropología de 1961 presenta a los mbuti del bosque de Ituri (actual RD del Congo) como una sociedad relativamente armoniosa, en simbiosis con su entorno?",
+    "reponse": "The Forest People",
+    "choix": [
+      "The Forest People",
+      "The Mountain People",
+      "The Human Cycle",
+      "Wayward Servants"
+    ],
+    "notesParChoix": {
+      "The Mountain People": "Libro posterior del mismo autor sobre los ik de Uganda, a quienes pinta empujados al egoísmo por el hambre.",
+      "The Human Cycle": "Obra semiautobiográfica del mismo autor, publicada en 1983.",
+      "Wayward Servants": "Versión académica y ampliada de su tesis sobre los mismos mbuti, de 1965."
+    },
+    "explication": "Su autor muestra a los mbuti en una relación íntima y confiada con el bosque, al que consideran un ente benévolo; el libro, traducido al francés como Le Peuple de la forêt, contrasta mucho con su estudio posterior sobre los ik.\n\nFuente: https://en.wikipedia.org/wiki/The_Forest_People",
+    "astuce": null
+  },
+  {
+    "id": "27cbb525-240b-491a-807e-e794b0177b89",
+    "statut": "traduite",
+    "enonce": "¿Qué obra publica Alfred Métraux en 1958, tras investigaciones hechas sobre todo en Puerto Príncipe, al margen de una misión de desarrollo de la UNESCO en el valle de Marbial?",
+    "reponse": "El vudú haitiano",
+    "choix": [
+      "El vudú haitiano",
+      "La isla de Pascua",
+      "Los incas",
+      "Religiones y magias indígenas de América del Sur"
+    ],
+    "notesParChoix": null,
+    "explication": "Publicado en 1958, El vudú haitiano sigue siendo una referencia por su estudio del vudú como sistema religioso estructurado, situado en sus orígenes africanos y su relación con el catolicismo. Métraux observa estos ritos sobre todo en Puerto Príncipe, la capital, más que en Marbial, donde el culto era reprimido.\n\nFuente: https://fr.wikipedia.org/wiki/Alfred_Métraux",
+    "astuce": null
+  },
+  {
+    "id": "f9e94333-8372-48dd-a6be-d2e84ed2b26c",
+    "statut": "traduite",
+    "enonce": "¿Qué filósofo y antropólogo británico de origen checo sostuvo, en «Naciones y nacionalismo» (1983), que el nacionalismo nace de la industrialización, que exige una cultura estandarizada y educación de masas?",
+    "reponse": "Ernest Gellner",
+    "choix": [
+      "Ernest Gellner",
+      "Jack Goody",
+      "Fredrik Barth",
+      "Benedict Anderson"
+    ],
+    "notesParChoix": {
+      "Jack Goody": "También antropólogo británico, pero «Naciones y nacionalismo» no es suyo.",
+      "Fredrik Barth": "Antropólogo noruego, no británico de origen checo.",
+      "Benedict Anderson": "Historiador irlandés: su libro de 1983 sobre el nacionalismo no es «Naciones y nacionalismo»."
+    },
+    "explication": "Criado en Praga, Ernest Gellner (1925-1995) huyó a Inglaterra con su familia en 1939. Para él, el Estado moderno no es solo quien detenta la violencia legítima: es sobre todo quien detenta la educación legítima.\n\nFuente: https://fr.wikipedia.org/wiki/Ernest_Gellner",
+    "astuce": "1983, dos libros: Anderson imagina sus comunidades, Gellner hace nacer la nación de la fábrica."
+  },
+  {
+    "id": "858d95b8-35c3-4fc8-b0ae-755c25f7b3a1",
+    "statut": "traduite",
+    "enonce": "¿Qué sociólogo y etnólogo francés, muerto en combate en 1915, hizo estudios pioneros sobre la representación colectiva de la muerte y la preeminencia de la mano derecha, como oposición sagrado/profano?",
+    "reponse": "Robert Hertz",
+    "choix": [
+      "Robert Hertz",
+      "Marcel Mauss",
+      "Henri Hubert",
+      "Célestin Bouglé"
+    ],
+    "notesParChoix": {
+      "Marcel Mauss": "Sobrino de Durkheim y amigo de Hertz, teórico del don y el contradón; murió en 1950.",
+      "Henri Hubert": "Arqueólogo y sociólogo de las religiones, coautor con Mauss del Ensayo sobre el sacrificio; murió en 1927.",
+      "Célestin Bouglé": "Filósofo y sociólogo de la escuela durkheimiana, muerto en 1940."
+    },
+    "explication": "Discípulo de Durkheim y de Mauss, Robert Hertz publicó estos dos ensayos, ya clásicos, en 1907 y 1909; muchos ven en él un precursor del estructuralismo de Lévi-Strauss.\n\nFuente: https://en.wikipedia.org/wiki/Robert_Hertz",
+    "astuce": "Un Hertz para la mano derecha: Robert, el sociólogo, no Heinrich, el físico de las ondas."
+  },
+  {
+    "id": "c44df16e-58d5-4964-b6e5-bd59f203cfe1",
+    "statut": "traduite",
+    "enonce": "¿Qué economista y antropólogo, en el ensayo «La economía como proceso instituido» (1957), distingue un sentido «formal» y un sentido «sustantivo» de la economía?",
+    "reponse": "Karl Polanyi",
+    "choix": [
+      "Karl Polanyi",
+      "Marshall Sahlins",
+      "Marcel Mauss",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Marshall Sahlins": "Antropólogo estadounidense que ahondó después en la concepción sustantiva de la economía («Economía de la Edad de Piedra»).",
+      "Marcel Mauss": "Autor del «Ensayo sobre el don» y del concepto de «hecho social total».",
+      "Maurice Godelier": "Antropólogo francés, autor de «Racionalidad e irracionalidad en economía» (1966)."
+    },
+    "explication": "El sentido formal es la elección racional entre medios escasos; el sustantivo, la forma en que una sociedad asegura su subsistencia. Para Polanyi, aplicar el primero a sociedades antiguas o tribales es un anacronismo: así funda la corriente sustantivista de la antropología económica.\n\nFuente: https://fr.wikipedia.org/wiki/Substantivisme",
+    "astuce": "Karl Polanyi es la economía «incrustada» en la sociedad: el sentido sustantivo."
+  },
+  {
+    "id": "4b2bc56b-5fd8-40bd-a3f1-4e2d059d8b23",
+    "statut": "traduite",
+    "enonce": "¿Qué escritor y etnógrafo francés, de la misión Dakar-Yibuti (1931-1933), sacó de ese viaje el diario «El África fantasmal», donde la observación etnográfica deriva en confesión íntima?",
+    "reponse": "Michel Leiris",
+    "choix": [
+      "Michel Leiris",
+      "Marcel Griaule",
+      "Paul Rivet",
+      "Georges Henri Rivière"
+    ],
+    "notesParChoix": {
+      "Marcel Griaule": "Jefe de la misión Dakar-Yibuti y etnólogo de los dogones: él reclutó a Leiris, antes de romper con él al publicarse el diario.",
+      "Paul Rivet": "Director del museo de etnografía del Trocadero (futuro Museo del Hombre), que la misión debía enriquecer; no formó parte de la expedición.",
+      "Georges Henri Rivière": "Subdirector del museo del Trocadero, apoyó el fichaje de Leiris, sin formar parte de la expedición."
+    },
+    "explication": "Reclutado como secretario-archivero por Marcel Griaule, jefe de la misión Dakar-Yibuti, Michel Leiris publicó en 1934 «El África fantasmal», un diario de a bordo que evoluciona hacia la introspección personal.\n\nFuente: https://fr.wikipedia.org/wiki/Mission_Dakar-Djibouti",
+    "astuce": "Leiris, escritor de confesiones: tras El África fantasmal vendrá La edad de hombre, autorretrato."
+  },
+  {
+    "id": "ea056c71-3e01-4f2c-b9d2-f91b19e53558",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga formuló la paradoja de «guardar dando» (keeping-while-giving), en «Inalienable Possessions» (1992)?",
+    "reponse": "Annette Weiner",
+    "choix": [
+      "Annette Weiner",
+      "Marilyn Strathern",
+      "Nancy Munn",
+      "Louise Lamphere"
+    ],
+    "notesParChoix": {
+      "Marilyn Strathern": "Antropóloga británica, y este libro no es suyo.",
+      "Nancy Munn": "Antropóloga estadounidense también, pero esta paradoja no es suya.",
+      "Louise Lamphere": "Antropóloga estadounidense también, pero este libro no es suyo."
+    },
+    "explication": "En este libro, Weiner, antropóloga estadounidense, muestra que ciertos bienes, incluso cedidos, siguen ligados a su primer poseedor o deben volver a él: la reciprocidad es solo la superficie del intercambio, y esos bienes fundan jerarquías duraderas.\n\nFuente: https://en.wikipedia.org/wiki/Annette_Weiner",
+    "astuce": "En las Trobriand de Malinowski, Weiner ve lo que a él se le escapó: la riqueza de las mujeres."
+  },
+  {
+    "id": "c9d5a674-2004-44e0-9be1-dc612de5055f",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga estadounidense comparó, a principios de los años 1930, los temperamentos masculinos y femeninos en tres pueblos de Nueva Guinea: arapesh, mundugumor y chambuli?",
+    "reponse": "Margaret Mead",
+    "choix": [
+      "Margaret Mead",
+      "Ruth Benedict",
+      "Zora Neale Hurston",
+      "Ruth Landes"
+    ],
+    "notesParChoix": {
+      "Ruth Benedict": "También antropóloga estadounidense, pero no investigó entre estos tres pueblos.",
+      "Zora Neale Hurston": "Novelista y antropóloga estadounidense, que no investigó en Nueva Guinea.",
+      "Ruth Landes": "Antropóloga estadounidense que investigó en Brasil, en Bahía, no en Nueva Guinea."
+    },
+    "explication": "En «Sex and Temperament in Three Primitive Societies» (1935) describe hombres y mujeres igual de dulces entre los arapesh, igual de agresivos entre los mundugumor, y mujeres que llevan la economía entre los chambuli: para ella, estos temperamentos dependen más de la cultura que de la naturaleza.\n\nFuente: https://fr.wikipedia.org/wiki/Trois_soci%C3%A9t%C3%A9s_primitives_de_Nouvelle-Guin%C3%A9e",
+    "astuce": "Benedict escribió «El crisantemo y la espada»; Samoa y Nueva Guinea son de Mead."
+  },
+  {
+    "id": "25ffd5a3-a275-4ba3-aa6b-e66bf72c5a79",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga estadounidense propuso, en un célebre artículo de 1972 (reeditado en 1974), que asociar a las mujeres con la naturaleza y a los hombres con la cultura explica la subordinación femenina?",
+    "reponse": "Sherry Ortner",
+    "choix": [
+      "Sherry Ortner",
+      "Margaret Mead",
+      "Ruth Benedict",
+      "Mary Douglas"
+    ],
+    "notesParChoix": {
+      "Margaret Mead": "Antropóloga estadounidense anterior, pionera del estudio de los roles sexuales («Sex and Temperament», 1935, en Nueva Guinea), pero sin esta tesis naturaleza/cultura.",
+      "Ruth Benedict": "Antropóloga estadounidense de las configuraciones culturales («Patterns of Culture»), tema distinto del de Ortner.",
+      "Mary Douglas": "Antropóloga británica de lo puro y lo impuro, sin relación con la tesis naturaleza/cultura sobre el género."
+    },
+    "explication": "Sherry Ortner (nacida en 1941), antropóloga estadounidense, sostuvo en su artículo «Is Female to Male as Nature Is to Culture?» (publicado en 1972 en la revista Feminist Studies y en 1974 en la recopilación Woman, Culture, and Society) que la asociación simbólica universal de las mujeres con la naturaleza y de los hombres con la cultura ayudaría a explicar la subordinación generalizada de las mujeres, una tesis fundadora y desde entonces debatida de la antropología feminista.\n\nFuente: https://fr.wikipedia.org/wiki/Sherry_Ortner",
+    "astuce": "Douglas, la impureza; Benedict, Japón; Mead, Samoa; mujer-naturaleza y hombre-cultura: Ortner."
+  },
+  {
+    "id": "953a697d-3242-4cd5-aaac-6748737f7f2d",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga estadounidense, en «The Traffic in Women» (1975), une Marx, Lévi-Strauss y psicoanálisis para crear el «sistema sexo/género» y situar la opresión femenina en el parentesco?",
+    "reponse": "Gayle Rubin",
+    "choix": [
+      "Gayle Rubin",
+      "Sherry Ortner",
+      "Michelle Rosaldo",
+      "Eleanor Leacock"
+    ],
+    "notesParChoix": {
+      "Sherry Ortner": "Antropóloga estadounidense, autora de «Is Female to Male as Nature Is to Culture?» (1972, reeditado en 1974), sobre la asociación de las mujeres con la naturaleza.",
+      "Michelle Rosaldo": "Antropóloga estadounidense, especialista en los ilongot de Filipinas; codirigió «Woman, Culture, and Society» (1974).",
+      "Eleanor Leacock": "Antropóloga estadounidense marxista, que hizo una edición de «El origen de la familia» de Engels, autora de «Myths of Male Dominance» (1981)."
+    },
+    "explication": "Nacido de un trabajo de fin de grado escrito en la Universidad de Míchigan, donde Gayle Rubin seguía el curso de Marshall Sahlins, este ensayo define el sistema sexo/género como «el conjunto de disposiciones por las que una sociedad transforma la sexualidad biológica en productos de la actividad humana».\n\nFuente: https://fr.wikipedia.org/wiki/Gayle_Rubin",
+    "astuce": "Ortner opone mujer-naturaleza y hombre-cultura; el sistema sexo/género es de Rubin."
+  },
+  {
+    "id": "26caa7ed-c68c-4533-af4d-c5f2b7eec0e0",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga británica, en «The Gender of the Gift» (1988), mostró desde Papúa Nueva Guinea que las nociones occidentales de género e individuo no valen tal cual para las sociedades melanesias?",
+    "reponse": "Marilyn Strathern",
+    "choix": [
+      "Marilyn Strathern",
+      "Henrietta Moore",
+      "Mary Douglas",
+      "Audrey Richards"
+    ],
+    "notesParChoix": {
+      "Henrietta Moore": "Antropóloga británica, autora de «Feminism and Anthropology» (1988); sus terrenos son africanos (los marakwet de Kenia, Zambia), no melanesios.",
+      "Mary Douglas": "Antropóloga británica de las nociones de pureza e impureza («Pureza y peligro»), tema distinto.",
+      "Audrey Richards": "Antropóloga británica, discípula de Malinowski, conocida por sus trabajos sobre los bemba de Rodesia del Norte (actual Zambia), como «Chisungu» (1956)."
+    },
+    "explication": "Strathern publicó «The Gender of the Gift» en 1988 a partir de sus investigaciones en Melanesia, sobre todo entre los hagen de Papúa Nueva Guinea: la persona melanesia aparece allí como «un microcosmos de relaciones» más que como un individuo.\n\nFuente: https://en.wikipedia.org/wiki/Marilyn_Strathern",
+    "astuce": null
+  },
+  {
+    "id": "af5324cc-d1c5-4434-a8e5-69a0aacc08b8",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga británica, primera mujer presidenta del Royal Anthropological Institute, dedicó «Chisungu» (1956) al rito de iniciación femenina entre los bemba de Zambia?",
+    "reponse": "Audrey Richards",
+    "choix": [
+      "Audrey Richards",
+      "Mary Douglas",
+      "Phyllis Kaberry",
+      "Lucy Mair"
+    ],
+    "notesParChoix": null,
+    "explication": "Discípula de Malinowski, observó el chisungu entre los bemba a principios de los años 1930, cuando la antropología estaba dominada por hombres; su libro es un clásico de la antropología y de los estudios de género.\n\nFuente: https://www.berose.fr/article1303.html",
+    "astuce": "Douglas, la impureza; Kaberry, las aborígenes; el chisungu de los bemba, Audrey Richards."
+  },
+  {
+    "id": "549887d1-b71d-4579-bf30-744306a2b0aa",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga francesa mostró, en «Les Mots, la mort, les sorts» (1977), que la brujería del Bocage de Mayenne solo podía estudiarse dejándose atrapar por ella?",
+    "reponse": "Jeanne Favret-Saada",
+    "choix": [
+      "Jeanne Favret-Saada",
+      "Françoise Héritier",
+      "Germaine Tillion",
+      "Nicole Belmont"
+    ],
+    "notesParChoix": {
+      "Françoise Héritier": "Antropóloga de la «valencia diferencial de los sexos», que sucedió a Claude Lévi-Strauss en el Collège de France.",
+      "Germaine Tillion": "Etnóloga de los chauis del Aurés argelino y resistente deportada a Ravensbrück, honrada en el Panteón en 2015.",
+      "Nicole Belmont": "Antropóloga de la EHESS, especialista en el cuento y el folclore europeos."
+    },
+    "explication": "Jeanne Favret-Saada rompe con el ideal de distancia de la etnografía: en el Bocage, la palabra sobre la brujería solo se recoge entrando en el juego de las acusaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Mots,_la_Mort,_les_Sorts",
+    "astuce": "Héritier, entre los samo; Tillion, en el Aurés; la brujería del Bocage, Favret-Saada."
+  },
+  {
+    "id": "8e501fc6-7181-4c46-aafd-3145e1a5c233",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga, autora de «Pureza y peligro», estudió las nociones de pureza e impureza como sistemas de clasificación simbólica de las sociedades?",
+    "reponse": "Mary Douglas",
+    "choix": [
+      "Mary Douglas",
+      "Margaret Mead",
+      "Ruth Benedict",
+      "Françoise Héritier"
+    ],
+    "notesParChoix": {
+      "Margaret Mead": "Antropóloga estadounidense, conocida por «Adolescencia, sexo y cultura en Samoa».",
+      "Ruth Benedict": "Antropóloga estadounidense, autora de «Patterns of Culture» y de «El crisantemo y la espada» (1946).",
+      "Françoise Héritier": "Antropóloga francesa, sucesora de Lévi-Strauss en el Collège de France, autora de «Masculino/Femenino»."
+    },
+    "explication": "Muestra en él que la suciedad no es más que desorden respecto a un sistema de clasificación propio de cada cultura.\n\nFuente: https://fr.wikipedia.org/wiki/Mary_Douglas",
+    "astuce": "Mead, Samoa; Benedict, Japón; Héritier, lo masculino y femenino; la impureza, Douglas."
+  },
+  {
+    "id": "37929538-1f4b-400a-b172-7a8d447248d0",
+    "statut": "traduite",
+    "enonce": "¿Qué etnóloga francesa, especialista en los chauis del Aurés en los años 1930, analizó luego como etnóloga el sistema concentracionario nazi que sufrió en Ravensbrück?",
+    "reponse": "Germaine Tillion",
+    "choix": [
+      "Germaine Tillion",
+      "Denise Paulme",
+      "Andrée Viollis",
+      "Thérèse Rivière"
+    ],
+    "notesParChoix": {
+      "Denise Paulme": "Etnóloga africanista, especialista en los dogones y luego en los kissi y los bété, no en los chauis del Aurés.",
+      "Andrée Viollis": "Periodista y gran reportera, no etnóloga; resistente, pasó la guerra en Lyon y Dieulefit.",
+      "Thérèse Rivière": "Etnóloga, jefa de la misión de 1934-1936 entre los chauis del Aurés, donde Germaine Tillion la secundaba; no fue deportada: solo Ravensbrück las distingue."
+    },
+    "explication": "Discípula de Marcel Mauss y Louis Massignon, Germaine Tillion estudió a los chauis del Aurés en misiones entre 1934 y 1940. Deportada a Ravensbrück en 1943, emprendió allí el análisis «como etnóloga» del sistema concentracionario. Entró en el Panteón en 2015.\n\nFuente: https://fr.wikipedia.org/wiki/Germaine_Tillion",
+    "astuce": null
+  },
+  {
+    "id": "ca35a0a8-02ed-4e18-9211-338dbec70170",
+    "statut": "traduite",
+    "enonce": "¿Qué expresión, tomada del título de la tesis del antropólogo estadounidense Melville Herskovits (1923), designa el lugar central del ganado en las culturas pastoriles de África oriental?",
+    "reponse": "El complejo del ganado",
+    "choix": [
+      "El complejo del ganado",
+      "El totemismo bovino",
+      "El fetichismo pastoril",
+      "La economía del don bovino"
+    ],
+    "notesParChoix": {
+      "El totemismo bovino": "El totemismo liga un grupo a una especie emblema; no es el término de Herskovits.",
+      "El fetichismo pastoril": "No es el término de Herskovits: él habla de un «complejo», un conjunto de rasgos culturales organizados en torno al ganado.",
+      "La economía del don bovino": "Recuerda el «Ensayo sobre el don» de Marcel Mauss, pero no es el término de Herskovits."
+    },
+    "explication": "En «The Cattle Complex in East Africa», publicada en 1926, Herskovits ve en el ganado el elemento dominante de estas culturas: hay apego a los animales, se evita sacrificarlos fuera de los ritos, y el rebaño mide el prestigio y acompaña nacimiento, iniciación, matrimonio y duelo.\n\nFuente: https://en.wikipedia.org/wiki/Melville_J._Herskovits",
+    "astuce": "Entre los nuer, el joven iniciado recibe un buey y toma su nombre: todo un COMPLEJO del ganado."
+  },
+  {
+    "id": "9a673848-cdf9-4d4d-88de-a9eecd16c5b7",
+    "statut": "traduite",
+    "enonce": "¿Qué escritora y antropóloga estadounidense del Renacimiento de Harlem, formada en Barnard College, publicó en 1938 «Tell My Horse», sobre el vudú en Haití y Jamaica?",
+    "reponse": "Zora Neale Hurston",
+    "choix": [
+      "Zora Neale Hurston",
+      "Katherine Dunham",
+      "Elsie Clews Parsons",
+      "Ruth Landes"
+    ],
+    "notesParChoix": {
+      "Katherine Dunham": "Bailarina y antropóloga afroestadounidense, también en Haití y Jamaica en 1935-1936, pero formada en la Universidad de Chicago.",
+      "Elsie Clews Parsons": "Antropóloga y folclorista estadounidense, titulada en Barnard en 1896, conocida sobre todo por sus estudios de pueblos indígenas del suroeste.",
+      "Ruth Landes": "Antropóloga estadounidense, discípula de Ruth Benedict, conocida por «The City of Women» (1947), sobre el candomblé en Brasil."
+    },
+    "explication": "Dos becas Guggenheim, en 1936 y 1937, financiaron su trabajo en Jamaica y Haití, donde llegó a participar en ritos vudú junto a los fieles que estudiaba; también en Haití escribió su novela «Their Eyes Were Watching God» (1937).\n\nFuente: https://en.wikipedia.org/wiki/Zora_Neale_Hurston",
+    "astuce": "Katherine Dunham bailó el vudú de Haití; Hurston, novelista de Harlem, lo escribió."
+  },
+  {
+    "id": "c1a7a2fb-1287-412a-9410-735e20f31432",
+    "statut": "traduite",
+    "enonce": "Según la tipología de Raymond Boudon, ¿cómo se llaman las creencias sobre lo verdadero y lo falso que, al confrontarse con la realidad, resultan falsas o dudosas, como las de los ritos mágicos?",
+    "reponse": "Las creencias de tipo II",
+    "choix": [
+      "Las creencias de tipo II",
+      "Las creencias de tipo I",
+      "Las creencias de tipo III",
+      "Las creencias reflexivas"
+    ],
+    "notesParChoix": {
+      "Las creencias de tipo I": "Para Boudon, las creencias verdaderas, que los hechos confirman.",
+      "Las creencias de tipo III": "Para Boudon, las creencias normativas, que no son ni verdaderas ni falsas.",
+      "Las creencias reflexivas": "Noción de Dan Sperber, opuesta a las creencias intuitivas: no pertenece a la tipología de Boudon."
+    },
+    "explication": "Boudon distingue tres tipos: el tipo I, creencias verdaderas que los hechos confirman; el tipo II, falsas o dudosas; el tipo III, normativas, ni verdaderas ni falsas. Incluso para el tipo II sostiene que estas creencias suelen tener un componente racional en su contexto.\n\nFuente: https://www.persee.fr/doc/rfsoc_0035-2969_1996_num_37_1_7103",
+    "astuce": null
+  }
+]

@@ -1,0 +1,808 @@
+[
+  {
+    "id": "abb0a3de-0c4f-42c1-a868-651f9564ae0b",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la tendencia a juzgar otras culturas según las normas y los valores de la propia, tomada implícitamente como referencia superior?",
+    "reponse": "El etnocentrismo",
+    "choix": [
+      "El etnocentrismo",
+      "El relativismo cultural",
+      "La aculturación",
+      "El comunitarismo"
+    ],
+    "notesParChoix": {
+      "El relativismo cultural": "Lo contrario: comprender cada cultura según sus propias normas y valores, sin juzgarla desde la de uno.",
+      "La aculturación": "Proceso por el que un grupo adopta elementos culturales de otro a lo largo de un contacto prolongado.",
+      "El comunitarismo": "Tendencia de un grupo cultural, religioso o étnico a diferenciarse voluntariamente del resto de la sociedad."
+    },
+    "explication": "La antropología moderna se construyó en gran parte como reacción crítica a esta tendencia.\n\nFuente: https://fr.wikipedia.org/wiki/Ethnocentrisme",
+    "astuce": "EtnoCENTRISMO: la propia ETNIA puesta en el CENTRO, desde donde se juzga a todas las demás."
+  },
+  {
+    "id": "f9a61ea5-7ee6-481c-ab96-9590b39b1ce8",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el principio, central en antropología, según el cual cada cultura debe comprenderse y evaluarse según sus propias normas y no con la vara de otra?",
+    "reponse": "El relativismo cultural",
+    "choix": [
+      "El relativismo cultural",
+      "El etnocentrismo",
+      "El difusionismo",
+      "El evolucionismo social"
+    ],
+    "notesParChoix": null,
+    "explication": "Este principio se opone a las teorías evolucionistas del siglo XIX, que clasificaban las culturas en una única jerarquía de «civilización».\n\nFuente: https://fr.wikipedia.org/wiki/Relativisme_culturel",
+    "astuce": "Juzgar cada cultura RELATIVAmente a sus propias normas: eso es el RELATIVISMO cultural."
+  },
+  {
+    "id": "903ae5d6-3dfc-4bc1-94a3-b18775bcd8ff",
+    "statut": "traduite",
+    "enonce": "En antropología política oceánica, ¿cómo se llama el líder melanesio que adquiere y conserva su autoridad redistribuyendo riquezas y con generosidad, y no por herencia, concepto estudiado sobre todo por Marshall Sahlins?",
+    "reponse": "El «big man»",
+    "choix": [
+      "El «big man»",
+      "El gran man",
+      "El ariki",
+      "La jefatura"
+    ],
+    "notesParChoix": {
+      "El gran man": "Gran jefe tradicional de los bushinengués y de algunos amerindios de Guayana y Surinam: la Amazonia, no Melanesia.",
+      "El ariki": "Miembro de una jefatura hereditaria de Polinesia: autoridad por nacimiento, al contrario que el big man.",
+      "La jefatura": "Sistema de autoridad hereditario e institucionalizado, que Sahlins opone justamente al del big man, basado en el prestigio adquirido."
+    },
+    "explication": "«Big man» significa «gran hombre». En un artículo de 1963 convertido en clásico, Sahlins lo opone a la jefatura polinesia, donde la autoridad se fija de antemano por herencia; Douglas Oliver ya había descrito este sistema en 1955, en Bougainville.\n\nFuente: https://fr.wikipedia.org/wiki/Big_man_(anthropologie)",
+    "astuce": "El BIG MAN es el self-made man de Melanesia."
+  },
+  {
+    "id": "3cd854c1-a5e3-4bcc-8243-7255cbcb559f",
+    "statut": "traduite",
+    "enonce": "En antropología, ¿cómo se llama el conjunto de cambios culturales que resultan de un contacto continuo y directo entre dos grupos de culturas distintas, concepto definido en 1936 por tres antropólogos estadounidenses?",
+    "reponse": "La aculturación",
+    "choix": [
+      "La aculturación",
+      "El etnocentrismo",
+      "El sincretismo",
+      "La difusión cultural"
+    ],
+    "notesParChoix": {
+      "El etnocentrismo": "Tendencia a juzgar otras culturas según las normas de la propia, sin relación directa con el contacto cultural continuo.",
+      "El sincretismo": "Fusión de elementos culturales o religiosos de distintos orígenes en un sistema nuevo; posible resultado de la aculturación, pero no el concepto en sí.",
+      "La difusión cultural": "Propagación de un rasgo cultural de una sociedad a otra, mecanismo más general que la aculturación, que supone contacto directo y continuo."
+    },
+    "explication": "La palabra, usada ya en 1880 por el estadounidense John Wesley Powell, recibe su definición clásica en 1936 en un memorando del Social Science Research Council, propuesta por Robert Redfield, Ralph Linton y Melville Herskovits: los cambios pueden afectar a uno de los grupos o a los dos.\n\nFuente: https://fr.wikipedia.org/wiki/Acculturation",
+    "astuce": "A- viene del latín ad-, «hacia»: la ACulturación cambia una cultura al contacto con otra."
+  },
+  {
+    "id": "b3d4e583-48c7-4f63-b0c5-71073a78aa00",
+    "statut": "traduite",
+    "enonce": "¿Cómo llaman los antropólogos a la entrega de bienes (ganado, dinero...) de la familia del novio a la de la novia, muy extendida en África subsahariana, que no es una compra sino que sella una alianza entre linajes?",
+    "reponse": "La compensación matrimonial",
+    "choix": [
+      "La compensación matrimonial",
+      "El ajuar",
+      "La viudedad",
+      "El precio de la sangre"
+    ],
+    "notesParChoix": {
+      "El ajuar": "Ropa personal y de casa que la joven y las mujeres de su familia preparaban para su boda: viene del lado de la novia.",
+      "La viudedad": "Derecho de la viuda sobre parte de los bienes de su marido fallecido, y no una entrega a su familia.",
+      "El precio de la sangre": "Indemnización pagada a la familia de la víctima de un asesinato, como el wergeld de los francos: nada que ver con el matrimonio."
+    },
+    "explication": "Según el antropólogo Philippe Rospabé, esta entrega no equivale a comprar una esposa, sino que reconoce simbólicamente la deuda permanente que el marido contrae con los padres de la mujer.\n\nFuente: https://en.wikipedia.org/wiki/Bride_price",
+    "astuce": "La familia del novio COMPENSA la partida de la hija: es la COMPENSACIÓN matrimonial."
+  },
+  {
+    "id": "461149b4-ea3a-466e-ac9a-75caa769ddd5",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el conjunto de ritos que cumple el padre —a veces hasta simular los dolores del parto— durante el embarazo y el parto de su esposa, observado entre los caribes de las Antillas, en la Amazonia o en Borneo?",
+    "reponse": "La covada",
+    "choix": [
+      "La covada",
+      "El levirato",
+      "La circuncisión ritual",
+      "El sororato"
+    ],
+    "notesParChoix": {
+      "El levirato": "Matrimonio de una viuda con un hermano de su marido fallecido, para continuar el linaje de este.",
+      "La circuncisión ritual": "Extirpación ritual del prepucio, practicada al niño: nada que ver con la conducta del padre durante el embarazo.",
+      "El sororato": "Nuevo matrimonio de un viudo con una hermana de su esposa fallecida, a menudo relacionado con el levirato."
+    },
+    "explication": "La palabra viene del francés «couver», empollar. En el siglo XVII, el observador francés Charles de Rochefort describe estos ritos entre los caribes de las Antillas y anota que los campesinos de una provincia francesa llaman a eso «faire la couvade»; Tylor lo convierte en término antropológico en 1865. Frazer distingue dos formas: una dieta estricta del padre o la simulación misma del parto.\n\nFuente: https://www.universalis.fr/encyclopedie/couvade/",
+    "astuce": "Covada, de «covar», empollar: el padre incuba el nacimiento como una gallina sus huevos."
+  },
+  {
+    "id": "b463bcf5-89cc-4ad3-b3f9-7b7a4dfcf922",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llaman los movimientos religiosos melanesios, surgidos sobre todo durante y después de la Segunda Guerra Mundial, cuyo ejemplo más conocido —el movimiento John Frum en Vanuatu— espera el regreso de barcos o aviones cargados de bienes occidentales?",
+    "reponse": "Los cultos cargo",
+    "choix": [
+      "Los cultos cargo",
+      "Los cultos de posesión",
+      "El movimiento Ghost Dance",
+      "El movimiento Hauhau"
+    ],
+    "notesParChoix": {
+      "El movimiento Ghost Dance": "La Danza de los Espíritus, ritual religioso amerindio de finales del siglo XIX: nada de melanesio.",
+      "El movimiento Hauhau": "Otro nombre del Pai Mārire, religión maorí sincrética fundada en 1862 en Nueva Zelanda, por tanto polinesia."
+    },
+    "explication": "Nacidos del contacto con los bienes y tecnologías occidentales, en especial a través de las tropas estadounidenses durante la guerra, estos movimientos, como el de John Frum en Tanna, construyen pistas de aterrizaje y mástiles de bandera para atraer el regreso del «cargo».\n\nFuente: https://fr.wikipedia.org/wiki/Culte_du_cargo",
+    "astuce": "CARGO, el «cargamento» en inglés: estos cultos esperan el de los aviones y los barcos."
+  },
+  {
+    "id": "11c06022-a3b4-4409-a6cc-e28cf9858d76",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la religión cubana surgida del encuentro entre el culto yoruba de los orishas y el catolicismo colonial, en la que los orishas acabaron asociados a santos católicos?",
+    "reponse": "La santería",
+    "choix": [
+      "La santería",
+      "El candomblé",
+      "El vudú",
+      "El obeah"
+    ],
+    "notesParChoix": null,
+    "explication": "Nacida en Cuba del encuentro entre las creencias yorubas y el catolicismo —las cofradías africanas se vieron obligadas en 1792 a adoptar un santo católico equivalente a su orisha—, la santería ilustra un caso clásico de sincretismo religioso estudiado por la antropología afroamericana. Así, Changó tomó el rostro de santa Bárbara; en Brasil, su prima se llama candomblé.\n\nFuente: https://fr.wikipedia.org/wiki/Santeria",
+    "astuce": "SANTería, el «camino de los SANTOS»: en Cuba, cada orisha yoruba tomó el rostro de un santo."
+  },
+  {
+    "id": "1a541b18-55e9-4137-96ea-b8e7d48b80aa",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama el sistema de intercambio ceremonial descrito por Malinowski entre las islas Trobriand y los archipiélagos vecinos del Massim, donde collares de conchas rojas (soulava) y brazaletes blancos (mwali) circulan en sentidos opuestos según un circuito fijo?",
+    "reponse": "El kula",
+    "choix": [
+      "El kula",
+      "El potlatch",
+      "La moka",
+      "El hxaro"
+    ],
+    "notesParChoix": null,
+    "explication": "Descrito en Los argonautas del Pacífico occidental (1922), el kula une una veintena de comunidades del archipiélago de Massim: los collares viajan en el sentido de las agujas del reloj y los brazaletes en sentido contrario, reforzando las alianzas entre socios. El potlatch, en cambio, procede de la costa noroeste de América.\n\nFuente: https://en.wikipedia.org/wiki/Kula_ring",
+    "astuce": "Se habla del «anillo del kula»: collares y brazaletes dan vueltas en él sin detenerse."
+  },
+  {
+    "id": "9d87e4ab-4503-4e11-93d6-87f5dfdca937",
+    "statut": "traduite",
+    "enonce": "En el sistema de intercambio ceremonial descrito por Malinowski en las islas Trobriand, ¿qué hay que hacer con los collares y brazaletes de conchas recibidos?",
+    "reponse": "Ponerlos de nuevo en circulación al cabo de un tiempo",
+    "choix": [
+      "Ponerlos de nuevo en circulación al cabo de un tiempo",
+      "Destruirlos al cabo de cierto tiempo",
+      "Guardarlos para siempre como un bien personal",
+      "Cambiarlos únicamente por comida"
+    ],
+    "notesParChoix": {
+      "Destruirlos al cabo de cierto tiempo": "No se destruye nada: cada objeto recorre el anillo, en dos a diez años según Malinowski.",
+      "Guardarlos para siempre como un bien personal": "Es al revés: quien guarda un objeto más de uno o dos años ya pasa por avaro.",
+      "Cambiarlos únicamente por comida": "Un collar se cambia por un brazalete; el trueque de objetos útiles se hace aparte, sin confundirse con estos intercambios."
+    },
+    "explication": "Los collares (soulava) y los brazaletes (mwali) giran en sentidos opuestos, de isla en isla. Según Malinowski, guardar un objeto más de uno o dos años ya vale el reproche de avaricia: el prestigio está en haberlo tenido en las manos.\n\nFuente: https://fr.wikipedia.org/wiki/Kula_(Nouvelle-Guin%C3%A9e)",
+    "astuce": "El KULA es como un carrusel: collares y brazaletes nunca dejan de circular."
+  },
+  {
+    "id": "04695101-f786-45e6-a5f4-f39ef65366c9",
+    "statut": "traduite",
+    "enonce": "¿En qué obra fundadora (1922), dedicada al kula de los trobriandeses, Malinowski hace de la inmersión prolongada en el terreno el método de referencia de la antropología, lejos de la etnografía de segunda mano hecha «desde la veranda»?",
+    "reponse": "Los argonautas del Pacífico occidental",
+    "choix": [
+      "Los argonautas del Pacífico occidental",
+      "Sexo y represión en la sociedad salvaje",
+      "Una teoría científica de la cultura",
+      "Los jardines de coral"
+    ],
+    "notesParChoix": {
+      "Sexo y represión en la sociedad salvaje": "Libro de 1927, donde Malinowski discute la universalidad del complejo de Edipo de Freud: nada sobre el kula.",
+      "Una teoría científica de la cultura": "Colección de ensayos teóricos publicada en 1944, dos años después de su muerte: no es un trabajo de campo.",
+      "Los jardines de coral": "Última parte (1935) de su trilogía sobre los trobriandeses, dedicada a los vínculos entre agricultura y magia, no al kula."
+    },
+    "explication": "El kula es un sistema de intercambios ceremoniales: brazaletes y collares de conchas circulan entre una veintena de islas y unen a unos miles de personas. Para describirlo, Malinowski vivió entre los trobriandeses y aprendió su lengua, en vez de conformarse con relatos de informantes.\n\nFuente: https://fr.wikipedia.org/wiki/Bronis%C5%82aw_Malinowski",
+    "astuce": "Como Jasón y sus ARGONAUTAS, los trobriandeses del kula van de isla en isla en piragua."
+  },
+  {
+    "id": "7d122b31-b802-4c48-97ee-a69b248921f8",
+    "statut": "traduite",
+    "enonce": "En «La rama dorada», ¿cuáles son las dos leyes que su autor distingue dentro de la «magia simpática»?",
+    "reponse": "La ley de semejanza y la ley de contagio",
+    "choix": [
+      "La ley de semejanza y la ley de contagio",
+      "La ley del tabú y la ley del mana",
+      "La ley de reciprocidad y la ley de redistribución",
+      "La ley del tótem y la ley de la exogamia"
+    ],
+    "notesParChoix": null,
+    "explication": "Según Frazer, la magia homeopática se basa en la idea de que «lo semejante produce lo semejante», mientras que la magia contagiosa supone que los objetos que estuvieron en contacto siguen actuando unos sobre otros a distancia tras separarse.\n\nFuente: https://en.wikipedia.org/wiki/Sympathetic_magic",
+    "astuce": "El muñeco vudú: se PARECE a la víctima (semejanza) y lleva su pelo (contagio)."
+  },
+  {
+    "id": "4121a643-79a9-4e9e-b12a-d7e12c5220fe",
+    "statut": "traduite",
+    "enonce": "En «El totemismo en la actualidad» (1962), ¿qué tesis defiende Claude Lévi-Strauss sobre el totemismo?",
+    "reponse": "Solo clasifica: una «ilusión» de unidad de los etnólogos",
+    "choix": [
+      "Solo clasifica: una «ilusión» de unidad de los etnólogos",
+      "Es una etapa universal obligatoria de la evolución religiosa",
+      "Es el recuerdo del asesinato del padre de la horda primitiva",
+      "Es el vestigio de un culto a los antepasados del Paleolítico"
+    ],
+    "notesParChoix": {
+      "Es una etapa universal obligatoria de la evolución religiosa": "Es la visión evolucionista del siglo XIX: McLennan quería que toda la humanidad hubiera pasado por una etapa totémica. Lévi-Strauss ve justamente ahí la ilusión que hay que deshacer.",
+      "Es el recuerdo del asesinato del padre de la horda primitiva": "Es la tesis de Freud en «Tótem y tabú» (1913): el animal tótem ocupa el lugar del padre muerto por sus hijos. Lévi-Strauss solo ve en él una lógica de clasificación.",
+      "Es el vestigio de un culto a los antepasados del Paleolítico": "La definición clásica veía en el tótem un antepasado mítico del clan; Lévi-Strauss no busca ningún origen prehistórico y ve en él una manera de clasificar."
+    },
+    "explication": "Frente a los etnólogos del siglo XIX, que hacían de él una institución religiosa unificada, Lévi-Strauss afirma que el totemismo es una unidad artificial que solo existe en la mente del etnólogo: las diferencias entre especies animales sirven de modelo lógico para clasificar las diferencias entre grupos humanos, sin basarse en un parecido real.\n\nFuente: https://fr.wikipedia.org/wiki/Tot%C3%A9misme",
+    "astuce": "Las especies se eligen porque son «buenas para pensar», no «para comer»: el totemismo clasifica."
+  },
+  {
+    "id": "3c75c26a-51a6-4d6d-86e4-54071e8bd8dd",
+    "statut": "traduite",
+    "enonce": "En «Los ritos de paso» (1909), ¿cuáles son, en orden, las tres fases que definen la estructura general de un rito de paso?",
+    "reponse": "Separación, margen, agregación",
+    "choix": [
+      "Separación, margen, agregación",
+      "Purificación, sacrificio, comunión",
+      "Iniciación, prueba, entronización",
+      "Exclusión, prueba, rehabilitación"
+    ],
+    "notesParChoix": null,
+    "explication": "Van Gennep establece este esquema en tres partes como marco comparativo aplicable a la mayoría de los ritos de paso: primero se aísla a la persona de su grupo (separación), que atraviesa una fase liminal al margen de los estatus ordinarios (margen) antes de ser reintegrada (agregación).\n\nFuente: https://fr.wikipedia.org/wiki/Rite_de_passage",
+    "astuce": "Una puerta: se sale del cuarto, se está en el umbral, se entra: separación, margen, agregación."
+  },
+  {
+    "id": "ea40ede5-5f87-4e46-8386-94cd2ee467c0",
+    "statut": "traduite",
+    "enonce": "¿De qué antropólogo fue el diario íntimo de campo, publicado en 1967 con el título «A Diary in the Strict Sense of the Term», que causó escándalo por su franqueza?",
+    "reponse": "Bronisław Malinowski",
+    "choix": [
+      "Bronisław Malinowski",
+      "Claude Lévi-Strauss",
+      "Franz Boas",
+      "Edward Evans-Pritchard"
+    ],
+    "notesParChoix": {
+      "Claude Lévi-Strauss": "También fue antropólogo, pero este diario no es suyo.",
+      "Franz Boas": "También fue antropólogo, pero este diario no es suyo.",
+      "Edward Evans-Pritchard": "Antropólogo británico, ajeno a este diario."
+    },
+    "explication": "Escrito en polaco entre 1914 y 1918, hallado tras su muerte y publicado por su viuda, este diario revela sus deseos, sus estados de ánimo y su desprecio por quienes estudiaba. En francés se publicó en 1985 con el título «Journal d'ethnographe».\n\nFuente: https://en.wikipedia.org/wiki/A_Diary_in_the_Strict_Sense_of_the_Term",
+    "astuce": "El diario le hizo MAL a MALinowski: muchas personas lo vieron como un golpe a su memoria."
+  },
+  {
+    "id": "b02f180d-7cd4-4255-9097-f3936b89fc2e",
+    "statut": "traduite",
+    "enonce": "¿Qué anatomista y antropólogo de principios del siglo XX defendió la tesis «hiperdifusionista» según la cual todas las civilizaciones humanas derivarían, por difusión cultural, del antiguo Egipto?",
+    "reponse": "Grafton Elliot Smith",
+    "choix": [
+      "Grafton Elliot Smith",
+      "William Rivers",
+      "Fritz Graebner",
+      "Leo Frobenius"
+    ],
+    "notesParChoix": null,
+    "explication": "Nacido en Australia y afincado en Inglaterra, Grafton Elliot Smith hacía del antiguo Egipto el origen de la mayoría de los inventos, difundidos después por migrantes: negaba que invenciones similares (pirámides, momificación) hubieran podido surgir de forma independiente en varias civilizaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Grafton_Elliot_Smith",
+    "astuce": "GRAFTon, como «graft», injerto en inglés: parece que injertaba Egipto en todas las civilizaciones."
+  },
+  {
+    "id": "3ae357e4-856d-4368-af91-85df06b58298",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo desató en 1983 una larga controversia al publicar una dura crítica de «Adolescencia, sexo y cultura en Samoa», de Margaret Mead, acusándola de haberse dejado engañar por las bromas de jóvenes samoanas sobre la permisividad sexual local?",
+    "reponse": "Derek Freeman",
+    "choix": [
+      "Derek Freeman",
+      "Bradd Shore",
+      "Lowell Holmes",
+      "Ivan Brady"
+    ],
+    "notesParChoix": {
+      "Bradd Shore": "Antropólogo estadounidense, gran especialista en Samoa («Sala'ilua: A Samoan Mystery», 1982): respondió a Freeman en 1983, pero no lanzó el ataque.",
+      "Lowell Holmes": "Antropólogo de la Universidad Estatal de Wichita, especialista en Ta'u, en Samoa: respondió a Freeman ya en 1983 y luego en «Quest for the Real Samoa» (1987).",
+      "Ivan Brady": "Antropólogo que comentó la controversia, sobre todo en 1991 en Current Anthropology: no la desató."
+    },
+    "explication": "Freeman consideraba que Mead se había equivocado sobre la permisividad sexual samoana y había descuidado los factores biológicos; sin embargo, investigaciones posteriores, en especial las de Paul Shankman, revelaron serios sesgos en la argumentación del propio Freeman.\n\nFuente: https://www.sapiens.org/culture/derek-freeman-critic-margaret-mead/",
+    "astuce": "FREEman, como «free», libre: discutió la libertad sexual que Mead atribuía a las samoanas."
+  },
+  {
+    "id": "260349c1-3c23-4daa-9acd-924bf0e41ca1",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo propuso en 1969, en «Los grupos étnicos y sus fronteras», definir los grupos étnicos no por un contenido cultural fijo sino por las fronteras sociales que sus miembros mantienen activamente frente a otros grupos?",
+    "reponse": "Fredrik Barth",
+    "choix": [
+      "Fredrik Barth",
+      "Ernest Gellner",
+      "Jack Goody",
+      "Edward Tylor"
+    ],
+    "notesParChoix": {
+      "Ernest Gellner": "Antropólogo y filósofo británico, pero esta teoría de las fronteras étnicas no es suya.",
+      "Jack Goody": "Antropólogo británico, ajeno a esta teoría de las fronteras étnicas.",
+      "Edward Tylor": "Antropólogo británico del siglo XIX, un siglo anterior a la teoría de las fronteras étnicas de Barth."
+    },
+    "explication": "Fredrik Barth (1928-2016), antropólogo noruego, propuso en 1969 en «Ethnic Groups and Boundaries» definir los grupos étnicos no por un contenido cultural inmutable sino por las fronteras sociales, activas y negociadas, que sus miembros mantienen frente a otros grupos.\n\nFuente: https://fr.wikipedia.org/wiki/Fredrik_Barth",
+    "astuce": "BARth, como BARrera: para Fredrik Barth, la frontera es la que hace al grupo étnico."
+  },
+  {
+    "id": "ec5db5c3-04ab-405c-9f30-e4b449afd5ee",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo publicó en 1955 «Tristes trópicos», un relato que empieza con «Odio los viajes y los exploradores»?",
+    "reponse": "Claude Lévi-Strauss",
+    "choix": [
+      "Claude Lévi-Strauss",
+      "Marcel Mauss",
+      "Pierre Clastres",
+      "Maurice Godelier"
+    ],
+    "notesParChoix": {
+      "Marcel Mauss": "También fue un etnólogo francés, pero Tristes trópicos no es suyo.",
+      "Pierre Clastres": "Antropólogo francés, pero este relato de 1955 no es suyo.",
+      "Maurice Godelier": "Antropólogo francés, pero Tristes trópicos no es suyo."
+    },
+    "explication": "Publicado por Plon en la colección «Terre humaine», el libro narra sobre todo sus estancias entre pueblos originarios de Brasil —caduveos, bororos, nambikwaras— en los años 1930; el jurado Goncourt se disculpó por no poder premiarlo, al no ser una novela.\n\nFuente: https://fr.wikipedia.org/wiki/Tristes_Tropiques",
+    "astuce": "Unos vaqueros LEVI'S en los trópicos, ¡qué triste!: Tristes trópicos es de Lévi-Strauss."
+  },
+  {
+    "id": "4b462d44-a276-405e-bbe3-52201ea4bea6",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense propuso en los años 1960 una tipología evolucionista en cuatro etapas —banda, tribu, jefatura, Estado— que clasifica las sociedades según su grado creciente de complejidad política?",
+    "reponse": "Elman Service",
+    "choix": [
+      "Elman Service",
+      "Leslie White",
+      "Julian Steward",
+      "Morton Fried"
+    ],
+    "notesParChoix": {
+      "Leslie White": "Neoevolucionista estadounidense, medía la evolución de las culturas por la energía que captan y utilizan.",
+      "Julian Steward": "Conocido por la ecología cultural: su evolución «multilineal» se oponía a los modelos de etapas universales.",
+      "Morton Fried": "Propuso una escala rival: sociedades igualitarias, de rango, estratificadas y luego el Estado. Ni banda, ni tribu, ni jefatura."
+    },
+    "explication": "Presentada en «Primitive Social Organization» (1962), esta tipología clasifica las sociedades según su nivel de organización política. Su contemporáneo Morton Fried propuso otra, basada en las relaciones de poder y autoridad: sociedades igualitarias, de rango, estratificadas y luego el Estado.\n\nFuente: https://en.wikipedia.org/wiki/Elman_Service",
+    "astuce": "Un menú de cuatro SERVICIOS: banda, tribu, jefatura, Estado: la tipología de Elman Service."
+  },
+  {
+    "id": "63b793af-29a5-4194-b968-6179025361c9",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense publicó en 1956 «Body Ritual among the Nacirema», una sátira que describe a los estadounidenses como una tribu poco conocida (Nacirema = «American» al revés)?",
+    "reponse": "Horace Miner",
+    "choix": [
+      "Horace Miner",
+      "Clyde Kluckhohn",
+      "Hortense Powdermaker",
+      "David M. Schneider"
+    ],
+    "notesParChoix": {
+      "Clyde Kluckhohn": "Antropólogo estadounidense (1905-1960), conocido por sus largos estudios de campo con los navajos; no escribió la sátira de los nacirema.",
+      "Hortense Powdermaker": "Antropóloga estadounidense, conocida por sus estudios sobre los afroamericanos del sur rural y sobre Hollywood; no escribió esta sátira.",
+      "David M. Schneider": "Antropólogo estadounidense, especialista en parentesco y figura de la antropología simbólica; no escribió esta sátira."
+    },
+    "explication": "Publicado en junio de 1956 en American Anthropologist, es el artículo de la revista con más solicitudes de reimpresión y uno de los más descargados de la antropología; invita a volver la mirada etnográfica y el relativismo cultural hacia la propia sociedad.\n\nFuente: https://fr.wikipedia.org/wiki/Nacirema",
+    "astuce": "Horace MINER, como un MINERo: excavó bajo las certezas de la etnología con sus nacirema."
+  },
+  {
+    "id": "307fd238-3a0b-42b9-ae14-ae171d66bce0",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo estadounidense, en «Dulzura y poder» (1985), trazó la historia del azúcar para mostrar cómo las plantaciones coloniales antillanas, basadas en la esclavitud, moldearon los hábitos alimentarios y el capitalismo industrial europeo?",
+    "reponse": "Sidney Mintz",
+    "choix": [
+      "Sidney Mintz",
+      "Eric Wolf",
+      "Marshall Sahlins",
+      "David Graeber"
+    ],
+    "notesParChoix": {
+      "Eric Wolf": "Antropólogo de «Europa y la gente sin historia» (1982), sobre historia global: tema cercano pero distinto.",
+      "Marshall Sahlins": "Antropólogo de la «sociedad opulenta primitiva» de los cazadores-recolectores, tema distinto del azúcar colonial.",
+      "David Graeber": "Antropólogo de «En deuda: una historia alternativa de la economía» (2011), sobre la historia del dinero, tema distinto."
+    },
+    "explication": "Mintz publicó «Sweetness and Power» en 1985, obra fundadora de la antropología de la alimentación.\n\nFuente: https://en.wikipedia.org/wiki/Sidney_Mintz",
+    "astuce": "MINTZ suena a «mints», caramelos de menta en inglés: apellido dulce para quien estudió el azúcar."
+  },
+  {
+    "id": "d18e6825-1fac-46aa-b391-a30399074c0c",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo británico desarrolló el «método genealógico», que registra los lazos de parentesco de todos los miembros de una comunidad, durante la expedición de Cambridge al estrecho de Torres en 1898?",
+    "reponse": "W. H. R. Rivers",
+    "choix": [
+      "W. H. R. Rivers",
+      "Alfred Cort Haddon",
+      "Charles Gabriel Seligman",
+      "Bronisław Malinowski"
+    ],
+    "notesParChoix": {
+      "Alfred Cort Haddon": "Dirigía la expedición de 1898, pero el método es obra de otro de sus miembros.",
+      "Charles Gabriel Seligman": "También participó en la expedición, pero no es el autor de este método.",
+      "Bronisław Malinowski": "Nacido en 1884, tenía catorce años cuando se realizó la expedición."
+    },
+    "explication": "Psicólogo de formación, Rivers anotaba las genealogías de los isleños; así descubrió que sus términos de parentesco eran «clasificatorios»: un «hermano» podía designar a un primo.\n\nFuente: https://en.wikipedia.org/wiki/W._H._R._Rivers",
+    "astuce": "Como quien remonta un río hasta su fuente, RIVERS remontaba cada familia hasta sus antepasados."
+  },
+  {
+    "id": "5957dc66-b290-49a0-9a64-f405591550ad",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo francés teorizó, en «La sociedad contra el Estado», que ciertas sociedades llamadas primitivas se organizaban deliberadamente para impedir que surgiera un poder centralizado y coercitivo?",
+    "reponse": "Pierre Clastres",
+    "choix": [
+      "Pierre Clastres",
+      "Claude Lévi-Strauss",
+      "Marcel Mauss",
+      "Georges Balandier"
+    ],
+    "notesParChoix": {
+      "Claude Lévi-Strauss": "Fundador de la antropología estructural; dirigió el final de la tesis de Clastres, que luego tomó distancia del estructuralismo.",
+      "Marcel Mauss": "Considerado el padre de la antropología francesa, conocido por su teoría del don y el contradón.",
+      "Georges Balandier": "Etnólogo y sociólogo africanista, autor de una «Antropología política» (1967), pero no de «La sociedad contra el Estado»."
+    },
+    "explication": "Clastres se oponía a la visión evolucionista clásica según la cual el Estado sería la culminación natural y deseable de toda sociedad: para él, la ausencia de Estado en ciertas sociedades amazónicas respondía a una elección política activa, no a un simple atraso.\n\nFuente: https://fr.wikipedia.org/wiki/Pierre_Clastres",
+    "astuce": "CLASTRES, como iconoCLASTA: rompe la idea de que toda sociedad culmina en el Estado."
+  },
+  {
+    "id": "b9541715-914c-4308-9067-f0781ef01ca4",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo francés, en «Homo hierarchicus» (1966), analizó el sistema de castas de la India como expresión de una ideología holista basada en la jerarquía, que opone al individualismo igualitario de las sociedades occidentales modernas?",
+    "reponse": "Louis Dumont",
+    "choix": [
+      "Louis Dumont",
+      "Philippe Descola",
+      "Maurice Godelier",
+      "Georges Balandier"
+    ],
+    "notesParChoix": {
+      "Philippe Descola": "Antropólogo francés de las cuatro ontologías, tema distinto del sistema de castas indio.",
+      "Maurice Godelier": "Antropólogo marxista, con trabajo de campo en Nueva Guinea, sin obras centrales sobre las castas indias.",
+      "Georges Balandier": "Especialista en el África colonial, sin relación directa con el estudio de las castas de la India."
+    },
+    "explication": "Louis Dumont (1911-1998), antropólogo francés especialista en la India, analizó en «Homo hierarchicus» (1966) el sistema de castas como expresión de una ideología «holista» basada en la jerarquía, que opone a la ideología individualista e igualitaria de las sociedades occidentales modernas.\n\nFuente: https://fr.wikipedia.org/wiki/Homo_hierarchicus",
+    "astuce": "Louis DUMONT ve la sociedad de castas como un MONTE, ordenada de la cima a la base."
+  },
+  {
+    "id": "61f64901-bd3c-4268-a4d8-6558ab3297f7",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, polémico por su enfoque sociobiológico de la violencia guerrera, publicó en 1968 una etnografía de los yanomami de la Amazonia que se convirtió en éxito de ventas?",
+    "reponse": "Napoleon Chagnon",
+    "choix": [
+      "Napoleon Chagnon",
+      "Colin Turnbull",
+      "Claude Lévi-Strauss",
+      "Marshall Sahlins"
+    ],
+    "notesParChoix": {
+      "Colin Turnbull": "Antropólogo anglo-estadounidense de los mbuti de África central, un terreno distinto del de Chagnon en la Amazonia.",
+      "Claude Lévi-Strauss": "También hizo trabajo de campo en la Amazonia brasileña en los años 1930, pero su enfoque estructuralista difiere radicalmente de la sociobiología de Chagnon.",
+      "Marshall Sahlins": "Antropólogo estadounidense crítico de la sociobiología, especialista en el Pacífico más que en la Amazonia."
+    },
+    "explication": "Napoleon Chagnon (1938-2019), antropólogo estadounidense, publica en 1968 «Yanomamö: The Fierce People», etnografía de los yanomami de la que se vendió cerca de un millón de ejemplares. En 1988, en la revista Science, sostiene que los hombres que habían matado tienen más esposas e hijos: una lectura sociobiológica de la violencia muy discutida.\n\nFuente: https://fr.wikipedia.org/wiki/Napoleon_Chagnon",
+    "astuce": "Un nombre de emperador para el antropólogo de la guerra: NAPOLEON Chagnon."
+  },
+  {
+    "id": "b361f99e-ebf7-47b5-b9d0-4c53048ad5a4",
+    "statut": "traduite",
+    "enonce": "¿Qué antropólogo, en «Cerdos para los antepasados» (1968), mostró cómo los rituales de sacrificio de cerdos de los tsembaga maring de Nueva Guinea regulaban el equilibrio ecológico entre población humana, piara y recursos disponibles?",
+    "reponse": "Roy Rappaport",
+    "choix": [
+      "Roy Rappaport",
+      "Clifford Geertz",
+      "Victor Turner",
+      "Marshall Sahlins"
+    ],
+    "notesParChoix": {
+      "Clifford Geertz": "Antropólogo de la «descripción densa» y de las peleas de gallos en Bali, un método interpretativo distinto.",
+      "Victor Turner": "Antropólogo de los conceptos de liminalidad y communitas entre los ndembu de Zambia, no de la ecología ritual.",
+      "Marshall Sahlins": "Antropólogo de la abundancia entre los cazadores-recolectores, tema distinto de la ecología ritual de los tsembaga."
+    },
+    "explication": "Rappaport muestra que los tsembaga engordan sus cerdos hasta que la piara supera lo que su territorio puede sostener; la gran matanza ritual restablece entonces la proporción entre cerdos y personas y protege las tierras. El libro se considera la obra más citada de la antropología ecológica.\n\nFuente: https://en.wikipedia.org/wiki/Roy_Rappaport",
+    "astuce": "RappaPORT, como «aPORTar»: el rito aPORTa equilibrio entre cerdos, personas y tierras."
+  },
+  {
+    "id": "8a5cbbff-ba4b-4189-9cd1-eb6720100f1b",
+    "statut": "traduite",
+    "enonce": "¿Qué autor estadounidense publicó en 2000 «Darkness in El Dorado», un libro que acusaba a investigadores de haber agravado una epidemia de sarampión entre los yanomami, acusaciones desmentidas en gran parte desde entonces?",
+    "reponse": "Patrick Tierney",
+    "choix": [
+      "Patrick Tierney",
+      "Marvin Harris",
+      "Kenneth Good",
+      "Jared Diamond"
+    ],
+    "notesParChoix": {
+      "Marvin Harris": "Antropólogo estadounidense, teórico del materialismo cultural; no escribió este libro.",
+      "Kenneth Good": "Antropólogo estadounidense que vivió con los yanomami; el libro de Tierney lo cuestiona a él mismo.",
+      "Jared Diamond": "Geógrafo y biólogo estadounidense, autor de «Armas, gérmenes y acero» (1997)."
+    },
+    "explication": "Tierney acusaba sobre todo al antropólogo Napoleon Chagnon y al genetista James Neel. Una investigación de la Universidad de Michigan y luego los trabajos de la historiadora Alice Dreger concluyeron que sus acusaciones más graves carecían de fundamento; la Asociación Estadounidense de Antropología, que primero había respaldado algunas críticas, rescindió su informe en 2005.\n\nFuente: https://en.wikipedia.org/wiki/Darkness_in_El_Dorado",
+    "astuce": "TIERNEY suena a «tierno», pero su libro no tuvo nada de TIERNo con los investigadores."
+  },
+  {
+    "id": "a548e82f-f681-4aea-8f48-5489d023c9ba",
+    "statut": "traduite",
+    "enonce": "¿Qué investigador hizo más de dos años de trabajo de campo en Second Life, encarnado en un avatar, para escribir la etnografía «Coming of Age in Second Life» (2008)?",
+    "reponse": "Tom Boellstorff",
+    "choix": [
+      "Tom Boellstorff",
+      "Bonnie Nardi",
+      "T. L. Taylor",
+      "Daniel Miller"
+    ],
+    "notesParChoix": {
+      "Bonnie Nardi": "Investigadora estadounidense, autora de una etnografía de World of Warcraft, «My Life as a Night Elf Priest» (2010).",
+      "T. L. Taylor": "Socióloga estadounidense, autora de «Play Between Worlds» (2006), sobre el juego en línea EverQuest.",
+      "Daniel Miller": "Antropólogo británico, fundador del programa de antropología digital del University College London."
+    },
+    "explication": "Con el avatar «Tom Bukowski», el antropólogo Tom Boellstorff estudió a los residentes de Second Life como una cultura en sí misma, con los métodos clásicos de la etnografía; su editorial presenta el libro como la primera obra de antropología dedicada a ese mundo virtual.\n\nFuente: https://press.princeton.edu/books/paperback/9780691168340/coming-of-age-in-second-life",
+    "astuce": "Mismas iniciales en sus dos vidas: Tom Boellstorff fue Tom Bukowski en Second Life."
+  },
+  {
+    "id": "11e33ad0-9305-4a87-a961-ef30a5ebe667",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto acuña Claude Lévi-Strauss para designar la estructura de parentesco más simple, que no se reduce a la familia nuclear sino que incluye al tío materno?",
+    "reponse": "El átomo de parentesco",
+    "choix": [
+      "El átomo de parentesco",
+      "El complejo de Edipo estructural",
+      "El grupo de filiación",
+      "La célula agnaticia"
+    ],
+    "notesParChoix": null,
+    "explication": "Retomando el análisis de Radcliffe-Brown sobre el papel del tío materno, Lévi-Strauss muestra que la relación avuncular no es de dos términos sino que forma parte de un sistema global de cuatro relaciones orgánicamente unidas: hermano/hermana, marido/mujer, padre/hijo, tío materno/sobrino.\n\nFuente: https://www.persee.fr/doc/hom_0439-4216_1973_num_13_3_367355",
+    "astuce": "Átomo, del griego átomos, «indivisible»: la estructura de parentesco que ya no se puede reducir."
+  },
+  {
+    "id": "cf34260d-58de-4926-ba3f-772180b8cd68",
+    "statut": "traduite",
+    "enonce": "¿Qué concepto antropológico designa la fase intermedia de un rito de paso en la que la persona, «ni esto ni aquello», escapa temporalmente a las categorías sociales ordinarias?",
+    "reponse": "La liminalidad",
+    "choix": [
+      "La liminalidad",
+      "La communitas",
+      "La efervescencia colectiva",
+      "La anomia"
+    ],
+    "notesParChoix": {
+      "La communitas": "Para Turner, es el vínculo igualitario que une a quienes se inician durante esta fase, no la fase en sí.",
+      "La efervescencia colectiva": "Concepto de Émile Durkheim: la exaltación de un grupo reunido, que cohesiona a la comunidad; no es una etapa del rito de paso.",
+      "La anomia": "El estado de una sociedad que ya no reconoce reglas comunes, no una etapa de un rito."
+    },
+    "explication": "Victor Turner, a partir de su trabajo entre los ndembu de Zambia, prolonga el esquema en tres tiempos de Arnold van Gennep: durante esta fase, el sujeto del ritual ya no es miembro de la sociedad pero aún no se ha reintegrado. En ella ve nacer la communitas, un vínculo igualitario entre quienes se inician.\n\nFuente: https://fr.wikipedia.org/wiki/Victor_Turner",
+    "astuce": "LIMINALIDAD, del latín LIMEN, umbral: se está en el quicio de la puerta, ni dentro ni fuera."
+  },
+  {
+    "id": "a2763615-5e34-4466-bfd0-25956f96e024",
+    "statut": "traduite",
+    "enonce": "¿Qué cortometraje documental de los años 1950, rodado en Acra, filma el ritual de posesión de los hauka, que encarnan en trance las figuras del poder colonial?",
+    "reponse": "Los amos locos",
+    "choix": [
+      "Los amos locos",
+      "Yo, un negro",
+      "Jaguar",
+      "Las estatuas también mueren"
+    ],
+    "notesParChoix": {
+      "Yo, un negro": "Película de Jean Rouch estrenada en 1958: jóvenes nigerinos buscan trabajo en Treichville, un suburbio de Abiyán.",
+      "Jaguar": "Película de Jean Rouch rodada en 1954 y terminada en 1967: tres amigos parten a pie a buscar fortuna en la Costa de Oro.",
+      "Las estatuas también mueren": "Cortometraje de Chris Marker, Alain Resnais y Ghislain Cloquet (1953) sobre el arte africano y el colonialismo."
+    },
+    "explication": "Dirigida por el etnólogo Jean Rouch, la película fue prohibida por las administraciones coloniales, en Níger y luego en Ghana, antes de ganar un gran premio en la Bienal de Venecia en 1957.\n\nFuente: https://fr.wikipedia.org/wiki/Les_Ma%C3%AEtres_fous",
+    "astuce": "Los AMOS son los colonos que los hauka encarnan; LOCOS, por el frenesí del trance."
+  },
+  {
+    "id": "258fadfe-3e91-4639-852e-795f1133d040",
+    "statut": "traduite",
+    "enonce": "¿Qué ensayo de David Graeber (2011), éxito de ventas internacional, discute el relato económico clásico según el cual el dinero habría nacido para suplir los inconvenientes del trueque?",
+    "reponse": "En deuda: una historia alternativa de la economía",
+    "choix": [
+      "En deuda: una historia alternativa de la economía",
+      "Trabajos de mierda",
+      "El amanecer de todo",
+      "Fragmentos de antropología anarquista"
+    ],
+    "notesParChoix": null,
+    "explication": "Graeber sostiene que la deuda y el crédito preceden históricamente a la moneda acuñada, cuestionando el «mito del trueque» tan querido por los economistas clásicos; publicado en inglés en 2011 como Debt: The First 5,000 Years, el libro suscitó un amplio debate más allá del mundo académico.\n\nFuente: https://en.wikipedia.org/wiki/Debt:_The_First_5,000_Years",
+    "astuce": "Antes que el dinero, la DEUDA: el título de Graeber ya anuncia su tesis, «En deuda»."
+  },
+  {
+    "id": "2bbe80b0-a620-4b32-90bf-0e1e673193c4",
+    "statut": "traduite",
+    "enonce": "¿Qué historiador de las religiones, en un ensayo publicado en 1957, teorizó la noción de «hierofanía», es decir, la manifestación de lo sagrado a través de un objeto o fenómeno ordinario?",
+    "reponse": "Mircea Eliade",
+    "choix": [
+      "Mircea Eliade",
+      "James Frazer",
+      "Edward Tylor",
+      "Claude Lévi-Strauss"
+    ],
+    "notesParChoix": {
+      "James Frazer": "Antropólogo británico de «La rama dorada», síntesis comparada sobre magia y religión, no autor de la hierofanía.",
+      "Edward Tylor": "Antropólogo británico que teorizó el animismo como la forma más antigua de creencia religiosa.",
+      "Claude Lévi-Strauss": "Antropólogo estructuralista de los mitos y el parentesco, sin relación con el concepto de hierofanía."
+    },
+    "explication": "Eliade introduce este concepto ya en su «Tratado de historia de las religiones» (1949) y lo desarrolla en «Lo sagrado y lo profano», publicado primero en alemán en 1957 y luego en francés por Gallimard en 1965.\n\nFuente: https://fr.wikipedia.org/wiki/Hi%C3%A9rophanie",
+    "astuce": "ELIADE casi suena a ILÍADA, donde los dioses se muestran a los mortales: lo sagrado que se ve."
+  },
+  {
+    "id": "0b0c4c9d-ac4f-4006-b24e-73f5baf9e357",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga estadounidense, en «La seta del fin del mundo» (2015), sigue las cadenas globalizadas del hongo matsutake para desarrollar una etnografía «multiespecie» que va más allá de lo estrictamente humano?",
+    "reponse": "Anna Tsing",
+    "choix": [
+      "Anna Tsing",
+      "Donna Haraway",
+      "Eduardo Kohn",
+      "Marisol de la Cadena"
+    ],
+    "notesParChoix": null,
+    "explication": "Tsing recorre los bosques de Oregón, Japón, Yunnan y Finlandia para mostrar cómo humanos y no humanos se entrelazan en la economía del matsutake, hilo conductor de una reflexión sobre el resurgir de la vida en las ruinas del capitalismo. En español se publicó como «La seta del fin del mundo».\n\nFuente: https://en.wikipedia.org/wiki/The_Mushroom_at_the_End_of_the_World",
+    "astuce": "Tras Hiroshima, cuenta Anna Tsing, la primera vida en rebrotar fue, según se dice, un matsutake."
+  },
+  {
+    "id": "0fc8e48c-6ba2-43ca-b695-a178cf22a4fc",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga estadounidense, discípula de Franz Boas, es la autora de «El hombre y la cultura» (Patterns of Culture, 1934), que compara las configuraciones culturales de distintas sociedades?",
+    "reponse": "Ruth Benedict",
+    "choix": [
+      "Ruth Benedict",
+      "Margaret Mead",
+      "Mary Douglas",
+      "Zora Neale Hurston"
+    ],
+    "notesParChoix": null,
+    "explication": "También redactó, durante la Segunda Guerra Mundial, un estudio sobre la cultura japonesa encargado por el gobierno estadounidense.\n\nFuente: https://fr.wikipedia.org/wiki/Ruth_Benedict",
+    "astuce": "Su estudio de Japón es un clásico, El crisantemo y la espada (1946): Ruth Benedict."
+  },
+  {
+    "id": "a002f093-dc8d-45ad-93fe-72f30e44235d",
+    "statut": "traduite",
+    "enonce": "¿Qué antropóloga francesa acuñó el concepto de «valencia diferencial de los sexos» para designar la jerarquía entre lo masculino y lo femenino que encuentra en todas las sociedades?",
+    "reponse": "Françoise Héritier",
+    "choix": [
+      "Françoise Héritier",
+      "Germaine Tillion",
+      "Denise Paulme",
+      "Nicole-Claude Mathieu"
+    ],
+    "notesParChoix": {
+      "Germaine Tillion": "Etnóloga de los chauía del Aurés y resistente, ingresada en el Panteón en 2015.",
+      "Denise Paulme": "Africanista, autora de Organisation sociale des Dogon (1940).",
+      "Nicole-Claude Mathieu": "Antropóloga feminista materialista, autora de L'Anatomie politique (1991), sobre las categorizaciones del sexo."
+    },
+    "explication": "Héritier ve en ella la matriz de un pensamiento binario y jerarquizado (caliente/frío, seco/húmedo, alto/bajo), cuyo polo valorado siempre se asocia a lo masculino. Suma esta valencia a los tres pilares de la vida social descritos por Claude Lévi-Strauss: prohibición del incesto, reparto sexual de tareas y forma reconocida de unión sexual.\n\nFuente: https://fr.wikipedia.org/wiki/Françoise_Héritier",
+    "astuce": "HEREDERA (héritière) de Lévi-Strauss, lo sucede en el Collège de France en 1982: Héritier."
+  },
+  {
+    "id": "d04ad4df-fbf3-477d-a17b-0286df2f8330",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la composición en la que varias voces cantan la misma melodía, entrando cada una a su turno, desfasada respecto de la anterior?",
+    "reponse": "El canon",
+    "choix": [
+      "El canon",
+      "El rondó",
+      "El ostinato",
+      "El coral"
+    ],
+    "notesParChoix": {
+      "El rondó": "Forma en la que un estribillo vuelve entre estrofas: no hace entrar las voces una tras otra.",
+      "El ostinato": "Fórmula repetida obstinadamente a lo largo de una pieza: se repite, no se imita con desfase.",
+      "El coral": "Canto de asamblea luterano, que los fieles cantan juntos, sin entradas desfasadas."
+    },
+    "explication": "La primera voz, llamada antecedente, da la melodía que las siguientes retoman; la palabra viene del griego kanón, «regla»: la primera voz dicta la ley a las demás.\n\nFuente: https://fr.wikipedia.org/wiki/Canon_(musique)",
+    "astuce": "«Fray Santiago» se canta en CANON: cada voz sale a su turno."
+  },
+  {
+    "id": "cd6801ac-b393-4eef-9617-f923673dddb3",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la facultad de nombrar una nota musical con solo oírla, sin ninguna nota de referencia?",
+    "reponse": "El oído absoluto",
+    "choix": [
+      "El oído absoluto",
+      "El oído relativo",
+      "La amusia",
+      "La sinestesia"
+    ],
+    "notesParChoix": {
+      "El oído relativo": "Identifica una nota a partir de otra de referencia, reconociendo el intervalo que las separa.",
+      "La amusia": "Anomalía neurológica: la melodía y los acordes no se perciben o carecen de sentido, pese a una audición normal.",
+      "La sinestesia": "Fenómeno neurológico que asocia dos sentidos, como ver colores al oír sonidos."
+    },
+    "explication": "Poco común, se basa en una memoria a largo plazo de las alturas, forjada por un aprendizaje musical temprano; el oído relativo, en cambio, reconoce una nota a partir de otra de referencia.\n\nFuente: https://fr.wikipedia.org/wiki/Oreille_absolue",
+    "astuce": "El oído RELATIVO necesita una RELACIÓN con otra nota; el oído ABSOLUTO no la necesita."
+  },
+  {
+    "id": "d905fd98-a18f-49fb-8833-6901b7050bf1",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la postura del cuerpo, heredada de la escultura antigua, en la que el peso descansa sobre una sola pierna?",
+    "reponse": "El contrapposto",
+    "choix": [
+      "El contrapposto",
+      "El sfumato",
+      "El non finito",
+      "La sprezzatura"
+    ],
+    "notesParChoix": {
+      "El sfumato": "Técnica pictórica que difumina los contornos: nada que ver con una postura.",
+      "El non finito": "Lo inacabado de una escultura, voluntario o no, no una postura.",
+      "La sprezzatura": "Una naturalidad que oculta el arte, virtud del cortesano, no una postura de estatua."
+    },
+    "explication": "También llamado quiasmo, aparece en la escultura griega a principios del siglo V a. C. y da más vida a la estatua que una pose frontal; el Renacimiento italiano lo vuelve a poner de moda.\n\nFuente: https://fr.wikipedia.org/wiki/Contrapposto ; https://en.wikipedia.org/wiki/Contrapposto ; https://en.wikipedia.org/wiki/Kritios_Boy",
+    "astuce": "CONTRApposto, «opuesto» en italiano: la cadera sube de un lado, el hombro del otro."
+  },
+  {
+    "id": "980c896b-1931-4dc3-88a4-87aecda1e05c",
+    "statut": "traduite",
+    "enonce": "¿De qué país es capital Abu Dabi?",
+    "reponse": "Emiratos Árabes Unidos",
+    "choix": [
+      "Emiratos Árabes Unidos",
+      "Kuwait",
+      "Omán",
+      "Catar"
+    ],
+    "notesParChoix": null,
+    "explication": "Abu Dabi es la capital de la federación de los Emiratos Árabes Unidos, nacida en diciembre de 1971 de seis emiratos, a los que se unió un séptimo, Ras al-Jaima, en febrero de 1972. Su emirato ocupa más de cuatro quintas partes del territorio y concentra casi todo el petróleo: su soberano preside tradicionalmente la federación. Dubái, su vecina, es la ciudad más grande y famosa, pero se gobierna desde Abu Dabi.",
+    "astuce": "El Louvre abrió en 2017 un museo en los EMIRATOS, en una isla de la capital: el Louvre Abu Dabi."
+  },
+  {
+    "id": "3495e8e3-e059-49c3-a4d4-20a0f31cb31f",
+    "statut": "traduite",
+    "enonce": "Después del nacimiento, ¿qué vaso, a diferencia de todas las demás arterias del cuerpo, transporta sangre pobre en oxígeno?",
+    "reponse": "La arteria pulmonar",
+    "choix": [
+      "La arteria pulmonar",
+      "La aorta",
+      "La vena pulmonar",
+      "La carótida"
+    ],
+    "notesParChoix": {
+      "La aorta": "Al contrario, lleva sangre rica en oxígeno desde el ventrículo izquierdo a todo el organismo.",
+      "La vena pulmonar": "Es la que lleva sangre oxigenada (de los pulmones al corazón), al revés que la arteria pulmonar.",
+      "La carótida": "Arteria típica que lleva sangre oxigenada a la cabeza y el cerebro."
+    },
+    "explication": "La arteria pulmonar lleva la sangre desoxigenada del ventrículo derecho a los pulmones para oxigenarla: la excepción que demuestra que «arteria» indica un sentido de circulación (salir del corazón), no necesariamente un contenido en oxígeno. Antes de nacer, las arterias umbilicales del feto hacen lo mismo: llevan sangre pobre en oxígeno a la placenta.\n\nFuente: https://fr.wikipedia.org/wiki/Artère_pulmonaire",
+    "astuce": "La VENA VIENE al corazón, la arteria sale de él: aunque vaya a los pulmones con sangre usada."
+  },
+  {
+    "id": "e9fd4740-a9fe-44bb-9b45-0791c44f87ce",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la batalla final de la mitología nórdica, que marca la destrucción del mundo y la muerte de muchos dioses?",
+    "reponse": "El Ragnarök",
+    "choix": [
+      "El Ragnarök",
+      "El Valhalla",
+      "El Bifröst",
+      "El Niflheim"
+    ],
+    "notesParChoix": null,
+    "explication": "Pese a su dimensión apocalíptica, este relato también prevé una especie de renacimiento del mundo tras la catástrofe, de la mano de quienes sobreviven.\n\nFuente: https://fr.wikipedia.org/wiki/Ragnar%C3%B6k",
+    "astuce": "Ragnarök = ragna, «de los dioses», + rök, «destino»: el destino final de los dioses."
+  },
+  {
+    "id": "968d22ab-f836-4a84-ab21-83b7052d8ddb",
+    "statut": "traduite",
+    "enonce": "¿Cómo se llama la técnica pictórica, sistematizada en los años 1880, que yuxtapone pequeños toques de color puro en lugar de mezclarlos en la paleta?",
+    "reponse": "El puntillismo",
+    "choix": [
+      "El puntillismo",
+      "El cubismo",
+      "El fauvismo",
+      "El sfumato"
+    ],
+    "notesParChoix": {
+      "El cubismo": "Movimiento iniciado hacia 1907 por Picasso y Braque, que descompone los objetos en formas geométricas.",
+      "El fauvismo": "Movimiento de principios del siglo XX, en torno a Matisse, que antepone el color al dibujo, sin sistema de puntos.",
+      "El sfumato": "Técnica de Leonardo da Vinci, en La Gioconda: contornos difuminados con veladuras fundidas, lo contrario de toques separados."
+    },
+    "explication": "Georges Seurat hizo de ella un sistema y Paul Signac la teorizó con el nombre de divisionismo. Los pintores contaban con que el ojo del espectador mezclara los colores a distancia.\n\nFuente: https://fr.wikipedia.org/wiki/Pointillisme",
+    "astuce": "PUNTos de color puro, puestos uno junto a otro: eso es el PUNTillismo."
+  },
+  {
+    "id": "954a98c4-11a0-48db-b1de-45269d0a9c4c",
+    "statut": "traduite",
+    "enonce": "Después del nitrógeno y el oxígeno, ¿cuál es el tercer gas más abundante del aire seco, con cerca del 0,93 % del volumen?",
+    "reponse": "El argón",
+    "choix": [
+      "El argón",
+      "El dióxido de carbono",
+      "El helio",
+      "El neón"
+    ],
+    "notesParChoix": {
+      "El dióxido de carbono": "Solo representa en torno al 0,04 % del aire seco, mucho menos que el argón.",
+      "El helio": "Solo está presente en trazas ínfimas en la atmósfera.",
+      "El neón": "Solo está presente en trazas ínfimas en la atmósfera."
+    },
+    "explication": "El aire seco se compone de cerca de un 78,08 % de nitrógeno, un 20,95 % de oxígeno y un 0,93 % de argón, que es el tercer gas más abundante, muy por delante del dióxido de carbono (0,04 %).\n\nFuente: https://fr.wikipedia.org/wiki/Atmosph%C3%A8re_terrestre",
+    "astuce": "El aire seco se deletrea N, O, AR: nitrógeno, oxígeno y luego ARgón."
+  }
+]

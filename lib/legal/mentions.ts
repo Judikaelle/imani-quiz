@@ -156,4 +156,72 @@ export const MENTIONS: Record<Langue, { titre: string; accroche: string; misAJou
       },
     ],
   },
+  es: {
+    titre: "Aviso legal",
+    accroche: "Quién publica Imani Quiz, quién lo aloja y qué guarda el juego sobre ti.",
+    misAJour: "Actualizado el 17 de diciembre de 2026.",
+    sections: [
+      {
+        titre: "Publicación",
+        paragraphes: [
+          "Imani Quiz lo publica, a título no profesional, una persona particular que, como permite la ley francesa (artículo 6, III, 2 de la ley n.º 2004-575 del 21 de junio de 2004), ha elegido no hacer pública su identidad: el proveedor de alojamiento la conoce.",
+          `Contacto: ${CONTACT}.`,
+        ],
+      },
+      {
+        titre: "Alojamiento",
+        paragraphes: [
+          "El sitio está alojado por Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, Estados Unidos — vercel.com. Se sirve desde Dublín (Irlanda).",
+          "Los datos del juego los almacena Turso (ChiselStrike, Inc.), Estados Unidos — turso.tech.",
+        ],
+      },
+      {
+        titre: "Lo que guarda el juego",
+        paragraphes: [
+          "El apodo que eliges y lo que haces al jugar: tus respuestas, tus puntuaciones, tu figura, tus estadísticas.",
+          "Los comentarios que envías con «¿Algo que decir?» y las preguntas que señalas, con su motivo.",
+          "Tu dirección IP, solo para limitar los envíos repetidos (comentarios, avisos, conexiones).",
+          "Los errores del servidor, con la página afectada y el apodo de quien jugaba, para repararlos.",
+          "Una medición de audiencia anónima, para saber hasta dónde llega quien descubre el juego: las etapas alcanzadas (portada vista, pregunta de prueba jugada, apodo elegido, primera partida, partida terminada), el tipo de dispositivo (teléfono, tableta u ordenador), el nombre del sitio desde el que llegas — no la dirección de la página — y el idioma. No se vincula a tu apodo, ni a tu dirección IP, ni a los detalles de tu navegador.",
+          "Nada más: ni nombre, ni correo, ni género, ni fecha de nacimiento.",
+        ],
+      },
+      {
+        titre: "Para qué",
+        paragraphes: [
+          "Para que el juego funcione, devolverte tu progreso, corregir las preguntas, ver dónde se abandona al descubrirlo y protegerlo de los abusos. Es el interés legítimo de quien lo publica (artículo 6.1.f del RGPD). No se vende nada, nada sirve para publicidad, nada se comparte.",
+        ],
+      },
+      {
+        titre: "Durante cuánto tiempo",
+        paragraphes: [
+          "Tu sesión: un mes después de tu última visita.",
+          "Tus partidas: anonimizadas un año después de tu última actividad. Tu apodo pasa a ser «Anonyme» en todas partes; las puntuaciones se quedan, para no falsear las partidas de las demás personas.",
+          "Los comentarios y los avisos: borrados un año después de haberse tratado.",
+          "Las direcciones IP: borradas al cabo de 24 horas.",
+          "La medición de audiencia: borrada al cabo de 13 meses.",
+        ],
+      },
+      {
+        titre: "Cookies",
+        paragraphes: [
+          "Tres cookies, todas de este sitio: la de tu sesión, para jugar; la del idioma que has elegido (un año); y «tq-visite» (13 meses, nunca prolongada), un número sacado al azar que solo sirve para la medición de audiencia de arriba. No sigue nada fuera de Imani Quiz y no sirve para nada más: la CNIL exime este tipo de medición del consentimiento, así que no hay aviso de cookies. Tus demás ajustes (sonido, pantalla) se quedan en tu navegador. Sin publicidad, sin cookies de terceros.",
+          "Para que no se mida nada, activa «Do Not Track» o «Global Privacy Control» en tu navegador: el juego los respeta.",
+        ],
+      },
+      {
+        titre: "Tus derechos",
+        paragraphes: [
+          `Puedes pedir ver, corregir o borrar tus datos, u oponerte a su uso, escribiendo a ${CONTACT}. Como el juego solo conoce tu apodo, indícalo, junto con cuándo jugaste, más o menos.`,
+          "Si la respuesta no te convence, puedes acudir a la CNIL, la autoridad francesa de protección de datos (cnil.fr).",
+        ],
+      },
+      {
+        titre: "Enlaces y créditos",
+        paragraphes: [
+          "Los enlaces a GitHub y Ko-fi llevan a sitios que tienen sus propias reglas. Los emojis vienen de Firefox OS Emoji (© Mozilla, github.com/mozilla/fxemoji), y la tipografía Luciole es de Laurent Bourcellier y Jonathan Perez: ambos con licencia CC BY 4.0 (creativecommons.org/licenses/by/4.0).",
+        ],
+      },
+    ],
+  },
 };

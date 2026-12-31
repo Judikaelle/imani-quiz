@@ -1,0 +1,833 @@
+[
+  {
+    "id": "9f7b4962-8de9-48a5-a00d-9a6b36b8ec93",
+    "statut": "traduite",
+    "enonce": "¿Qué dios azteca y mesoamericano, representado como una serpiente emplumada, está asociado al viento, al conocimiento y al planeta Venus?",
+    "reponse": "Quetzalcóatl",
+    "choix": [
+      "Quetzalcóatl",
+      "Huitzilopochtli",
+      "Tláloc",
+      "Mictlantecuhtli"
+    ],
+    "notesParChoix": {
+      "Huitzilopochtli": "Dios azteca de la guerra y del Sol; su nombre significa «colibrí de la izquierda».",
+      "Tláloc": "Dios azteca del agua, la lluvia y el rayo.",
+      "Mictlantecuhtli": "Dios azteca de la muerte, «señor del Mictlán», lo más profundo del inframundo."
+    },
+    "explication": "Su figura tuvo un papel ambiguo en la conquista española: algunos relatos (cuya fiabilidad histórica hoy se discute) hablan de una confusión entre este dios esperado y la llegada de Hernán Cortés.\n\nFuente: https://en.wikipedia.org/wiki/Quetzalcoatl",
+    "astuce": "QUETZAL, el ave de largas plumas verdes, y COATL, la serpiente: la serpiente emplumada."
+  },
+  {
+    "id": "314bee63-bf62-433e-9693-b6b506a5ecfc",
+    "statut": "traduite",
+    "enonce": "¿Qué dios creador de Menfis, patrono de artesanos y constructores, habría concebido el mundo con el pensamiento de su corazón y le habría dado vida con la magia de su palabra?",
+    "reponse": "Ptah",
+    "choix": [
+      "Ptah",
+      "Jnum",
+      "Atum",
+      "Amón"
+    ],
+    "notesParChoix": {
+      "Jnum": "Modela los cuerpos humanos en un torno de alfarero, un mito de creación distinto.",
+      "Atum": "Dios creador de Heliópolis que se engendra a sí mismo.",
+      "Amón": "Dios oculto que llegó a ser rey de los dioses en Tebas."
+    },
+    "explication": "Venerado en Menfis como demiurgo supremo y patrono de artesanos, escultores y constructores egipcios, Ptah habría creado el universo con el pensamiento y la palabra, según la «teología menfita» que el faraón Shabaka hizo grabar en una estela.\n\nFuente: https://fr.wikipedia.org/wiki/Ptah",
+    "astuce": "«Egipto» viene de Hut-ka-Ptah, «templo del ka de Ptah» en Menfis: el dios dio nombre al país."
+  },
+  {
+    "id": "0b90ecfa-7505-4769-9412-25712775183a",
+    "statut": "traduite",
+    "enonce": "¿Qué dios creador primordial de Heliópolis, engendrado por sí mismo en las aguas del Nun, produjo con su semen o su saliva la primera pareja divina, Shu y Tefnut?",
+    "reponse": "Atum",
+    "choix": [
+      "Atum",
+      "Jepri",
+      "Geb",
+      "Ptah"
+    ],
+    "notesParChoix": {
+      "Jepri": "Forma del dios solar naciente, simbolizada por el escarabajo, asociada a Atum pero distinta.",
+      "Geb": "Dios de la tierra, nieto de Atum.",
+      "Ptah": "Demiurgo de Menfis, que crea el mundo con el pensamiento y la palabra, no con semen o saliva."
+    },
+    "explication": "Surgido solo de las aguas primordiales del Nun, Atum se creó a sí mismo y luego engendró a Shu (el aire) y Tefnut (la humedad), primera pareja divina de la Enéada heliopolitana, de la que descienden Osiris, Isis y Seth. También es el viejo sol del atardecer: Jepri por la mañana, Ra al mediodía y Atum al ocaso.\n\nFuente: https://fr.wikipedia.org/wiki/Atoum",
+    "astuce": "ATUM, «el completo»: su nombre viene de un verbo egipcio que significa «estar completo»."
+  },
+  {
+    "id": "0efe2260-3988-47d9-9236-2f6dc301ef72",
+    "statut": "traduite",
+    "enonce": "¿Qué dios galo, representado con astas de ciervo y sentado con las piernas cruzadas, sobre todo en el caldero de Gundestrup, está asociado al ciclo de la naturaleza y la fertilidad?",
+    "reponse": "Cernunnos",
+    "choix": [
+      "Cernunnos",
+      "Taranis",
+      "Sucellos",
+      "Esus"
+    ],
+    "notesParChoix": {
+      "Taranis": "Dios del trueno y del rayo, sin relación con las astas de ciervo.",
+      "Sucellos": "Dios galo del mazo, asociado a la agricultura y el bosque.",
+      "Esus": "Dios galo representado como leñador que tala un árbol en el pilar de los Nautas, miembro de la tríada de Lucano."
+    },
+    "explication": "Cernunnos, «el Cornudo», se representa con astas de ciervo, a menudo sentado con las piernas cruzadas y rodeado de animales. Solo el pilar de los Nautas, en París, une su nombre a su imagen; la figura cornuda del caldero de Gundestrup, probablemente fabricado entre 150 a. C. y el comienzo de nuestra era, se le atribuye por convención y sigue siendo su imagen más célebre.\n\nFuente: https://fr.wikipedia.org/wiki/Cernunnos",
+    "astuce": "CERnunnos suena a CÉRvido: es el dios con astas de ciervo."
+  },
+  {
+    "id": "5679371a-ec3d-4aa1-94e2-c0df7617abe7",
+    "statut": "traduite",
+    "enonce": "¿Qué dios griego de la guerra, menos venerado que su homólogo romano Marte, era temido sobre todo por su brutalidad y su gusto por la matanza?",
+    "reponse": "Ares",
+    "choix": [
+      "Ares",
+      "Hefesto",
+      "Apolo",
+      "Hermes"
+    ],
+    "notesParChoix": {
+      "Hefesto": "Dios del fuego y la forja. En la Odisea atrapa con una red a su esposa Afrodita y a su amante, Ares.",
+      "Apolo": "Dios de la luz, las artes y la adivinación, no de la guerra.",
+      "Hermes": "Mensajero de los dioses, protector de viajeros, mercaderes y ladrones."
+    },
+    "explication": "A diferencia de Atenea, diosa de la guerra estratégica y reflexiva, Ares encarnaba la violencia bruta y caótica del combate, lo que lo hacía poco popular incluso entre los demás olímpicos: en la Ilíada, su propio padre Zeus le espeta «Te odio más que a ningún dios de los que habitan el Olimpo».\n\nFuente: https://fr.wikipedia.org/wiki/Ar%C3%A8s",
+    "astuce": "Quita la M a MARS, el nombre latino de Marte, y queda ARS: casi ARES, su doble griego."
+  },
+  {
+    "id": "c717a77b-dc9d-4b97-b242-60b9c3b0f0fe",
+    "statut": "traduite",
+    "enonce": "¿Qué dios griego del inframundo, a menudo confundido sin razón con el diablo cristiano, reina sobre los muertos sin ser considerado maligno?",
+    "reponse": "Hades",
+    "choix": [
+      "Hades",
+      "Crono",
+      "Tánatos",
+      "Caronte"
+    ],
+    "notesParChoix": null,
+    "explication": "Al contrario de lo que se cree, Hades no es un dios del mal en la mitología griega, sino simplemente el guardián imparcial del reino de los muertos; Caronte, en cambio, es el barquero que hace cruzar el Aqueronte (la Estigia, en los autores latinos) a las almas.\n\nFuente: https://fr.wikipedia.org/wiki/Had%C3%A8s",
+    "astuce": "Caronte REMA, Hades REINA: el barquero no es el rey de los muertos."
+  },
+  {
+    "id": "7c4d1f99-61a1-4749-9c8f-1049f3099497",
+    "statut": "traduite",
+    "enonce": "¿Qué dios griego del sueño, hermano gemelo de Tánatos (la Muerte), vive según Ovidio en una cueva silenciosa y oscura?",
+    "reponse": "Hipnos",
+    "choix": [
+      "Hipnos",
+      "Morfeo",
+      "Fobétor",
+      "Oneiros"
+    ],
+    "notesParChoix": {
+      "Morfeo": "Hijo de Hipnos en Ovidio, adopta en sueños la apariencia de las personas: es un dios de los sueños.",
+      "Fobétor": "Otro hijo de Hipnos en Ovidio, llamado también Ícelo: aparece en sueños con forma animal.",
+      "Oneiros": "Personifica el sueño que se sueña, como los Oneiros, no el acto de dormir."
+    },
+    "explication": "Su hijo Morfeo, dios de los sueños, dio nombre a la morfina, sustancia usada para inducir un estado parecido al sueño profundo y aliviar el dolor.\n\nFuente: https://fr.wikipedia.org/wiki/Hypnos",
+    "astuce": "La HIPNOsis y los HIPNÓticos deben su nombre a HIPNOS, el dios que adormece."
+  },
+  {
+    "id": "9f39e2be-5933-4813-9c78-0167e48549c4",
+    "statut": "traduite",
+    "enonce": "¿Qué dios hindú de la guerra, hijo de Shiva, que cabalga un pavo real, se venera también como Murugan en el sur de la India?",
+    "reponse": "Kartikeya",
+    "choix": [
+      "Kartikeya",
+      "Ganesha",
+      "Indra",
+      "Varuna"
+    ],
+    "notesParChoix": {
+      "Ganesha": "Hermano de Kartikeya, dios con cabeza de elefante, ligado a la sabiduría y los comienzos.",
+      "Indra": "Rey de los devas, dios del trueno, sin filiación con Shiva.",
+      "Varuna": "Dios védico del orden cósmico y de las aguas."
+    },
+    "explication": "También llamado Skanda, Kartikeya manda el ejército de los dioses; a veces se lo representa con seis cabezas. Murugan, su nombre tamil, significa «el muchacho».\n\nFuente: https://fr.wikipedia.org/wiki/K%C3%A2rttikeya",
+    "astuce": "KARTIKeya, «hijo de las KRITTIKA»: las Pléyades personificadas, sus nodrizas."
+  },
+  {
+    "id": "477f24cc-2511-4274-ba7d-a38f68f01cd8",
+    "statut": "traduite",
+    "enonce": "¿Qué dios irlandés del mar posee un velo de niebla que vuelve invisible (el féth fíada) y una barca que se guía sin remos?",
+    "reponse": "Manannán mac Lir",
+    "choix": [
+      "Manannán mac Lir",
+      "Nuada",
+      "Lir",
+      "Dagda"
+    ],
+    "notesParChoix": {
+      "Nuada": "El dios rey de los Tuatha Dé Danann, llamado «del brazo de plata» tras perder un brazo en combate: un soberano, no un dios del mar.",
+      "Lir": "También dios del mar, pero es el padre: «mac Lir» significa «hijo de Lir». Un rey Lir es además el padre de los Hijos de Lir, convertidos en cisnes.",
+      "Dagda": "Dios druida del caldero de la abundancia."
+    },
+    "explication": "Manannán mac Lir, «hijo del mar», reina sobre el mar y parte del Otro Mundo; su barca se guía sola y él se oculta bajo el féth fíada, un velo de niebla que vuelve invisible. La tradición de la isla de Man lo hace su primer rey: la isla le debería el nombre, a menos que sea al revés.\n\nFuente: https://fr.wikipedia.org/wiki/Manannan_Mac_Lir",
+    "astuce": "MANannán lleva la isla de MAN en el nombre: dicen que la esconde bajo su manto de niebla."
+  },
+  {
+    "id": "86477cac-6323-46cc-b1ce-918fc6e86767",
+    "statut": "traduite",
+    "enonce": "¿Qué dios maya de la lluvia y del rayo era especialmente venerado en las zonas agrícolas de la península de Yucatán?",
+    "reponse": "Chaac",
+    "choix": [
+      "Chaac",
+      "Kukulkán",
+      "Ah Puch",
+      "Itzamná"
+    ],
+    "notesParChoix": {
+      "Kukulkán": "La serpiente emplumada de los mayas, el equivalente del Quetzalcóatl azteca.",
+      "Ah Puch": "Dios maya de la muerte, a menudo representado como un esqueleto.",
+      "Itzamná": "Dios del cielo, inventor de la escritura y los libros."
+    },
+    "explication": "Representado con una larga nariz curva como una trompa, se lo invocaba en ceremonias para asegurar abundantes cosechas de maíz.\n\nFuente: https://fr.wikipedia.org/wiki/Chaac",
+    "astuce": "¡CHAAC! hace su hacha de rayo al golpear las nubes, y cae la lluvia."
+  },
+  {
+    "id": "415809f5-ad50-404d-b93e-2ab0ea5f972b",
+    "statut": "traduite",
+    "enonce": "¿Qué dios nórdico ciego, manipulado por Loki, mató sin querer a su hermano con una rama de muérdago, lo único que no había jurado no hacerle daño?",
+    "reponse": "Höd",
+    "choix": [
+      "Höd",
+      "Vidar",
+      "Vali",
+      "Heimdall"
+    ],
+    "notesParChoix": {
+      "Vidar": "Hijo de Odín destinado a vengarlo en el Ragnarök, sin relación con la muerte de Baldr.",
+      "Vali": "Hijo de Odín engendrado para vengar a Baldr matando a Höd, no el autor del crimen.",
+      "Heimdall": "Guardián del puente Bifröst, de vista y oído excepcionales, ajeno a este episodio."
+    },
+    "explication": "Como todos los seres habían jurado no dañar a Baldr, salvo el muérdago, juzgado demasiado insignificante para pedírselo, Loki fabricó un proyectil de muérdago y guio el brazo del dios ciego Höd para que atravesara y matara a su hermano Baldr.\n\nFuente: https://fr.wikipedia.org/wiki/Höd",
+    "astuce": "Heimdall lo ve todo, Höd no ve nada: en la mano del ciego pone Loki el muérdago."
+  },
+  {
+    "id": "9ec3171d-cdea-4af0-8e46-0d1a0525e9e9",
+    "statut": "traduite",
+    "enonce": "¿Qué dios nórdico de la guerra y la justicia sacrificó su mano en las fauces de un lobo monstruoso para que los demás dioses pudieran encadenarlo?",
+    "reponse": "Tyr",
+    "choix": [
+      "Tyr",
+      "Heimdall",
+      "Vidar",
+      "Ull"
+    ],
+    "notesParChoix": {
+      "Heimdall": "Guardián del puente Bifröst, encargado de tocar el Gjallarhorn en el Ragnarök; no dejó nada al lobo.",
+      "Vidar": "Dios silencioso, hijo de Odín: es él quien mata al lobo en el Ragnarök para vengar a su padre.",
+      "Ull": "Dios de la caza y del invierno, arquero y esquiador, ajeno al encadenamiento del lobo."
+    },
+    "explication": "Este sacrificio, consentido como prenda de buena fe ante el lobo desconfiado, es para la Edda la prueba de su valentía; los poetas escandinavos lo llaman el «dios manco».\n\nFuente: https://fr.wikipedia.org/wiki/Týr",
+    "astuce": "TUESday, en inglés, es el día de TYR, como el martes el de Marte: dos dioses de la guerra."
+  },
+  {
+    "id": "77c7b75a-69e9-48ca-adfa-6613618f8f47",
+    "statut": "traduite",
+    "enonce": "¿Qué dios nórdico, tuerto y capaz de sacrificarse, es padre de Thor y jefe de los dioses Ases?",
+    "reponse": "Odín",
+    "choix": [
+      "Odín",
+      "Loki",
+      "Balder",
+      "Freyr"
+    ],
+    "notesParChoix": {
+      "Loki": "Dios de la travesura y la discordia, hijo del gigante Farbauti, acogido entre los Ases por Odín: no es padre de Thor.",
+      "Balder": "Hijo de Odín y Frigg, dios de la belleza y la luz: un medio hermano de Thor.",
+      "Freyr": "Dios de la prosperidad y la fertilidad, del grupo de los Vanes, no de los Ases."
+    },
+    "explication": "Odín habría sacrificado un ojo para beber de la fuente de Mímir, que da la sabiduría, y se habría colgado nueve días del árbol del mundo para adquirir el conocimiento de las runas.\n\nFuente: https://fr.wikipedia.org/wiki/Odin",
+    "astuce": "El padre antes que el hijo: WEDNESday, día de Woden (Odín), precede a THURSday, día de Thor."
+  },
+  {
+    "id": "d4c66d8b-4ae6-4a1d-b595-deef07c9a1da",
+    "statut": "traduite",
+    "enonce": "¿Qué dios nórdico, guardián de los dioses, tiene fama de oír crecer la hierba y ver a cientos de kilómetros?",
+    "reponse": "Heimdall",
+    "choix": [
+      "Heimdall",
+      "Tyr",
+      "Vidar",
+      "Bragi"
+    ],
+    "notesParChoix": null,
+    "explication": "Según la profecía, es él quien tocará el cuerno Gjallarhorn para anunciar a los dioses el comienzo del Ragnarök.\n\nFuente: https://fr.wikipedia.org/wiki/Heimdall",
+    "astuce": "HeimdALL lleva «all», «todo» en inglés: lo oye todo, hasta crecer la hierba."
+  },
+  {
+    "id": "3c55c823-1ce1-4bf3-8aa2-7780661d55ea",
+    "statut": "traduite",
+    "enonce": "¿Qué dios romano corresponde al dios griego Ares?",
+    "reponse": "Marte",
+    "choix": [
+      "Marte",
+      "Júpiter",
+      "Neptuno",
+      "Vulcano"
+    ],
+    "notesParChoix": {
+      "Júpiter": "Rey de los dioses romanos, equivalente del griego Zeus.",
+      "Neptuno": "Dios romano de los mares, equivalente del griego Poseidón.",
+      "Vulcano": "Dios romano del fuego y la forja, equivalente del griego Hefesto."
+    },
+    "explication": "Ambos dioses de la guerra, no tenían el mismo prestigio: entre los griegos, Ares solía ser despreciado como una divinidad brutal y poco querida, mientras que Marte ocupaba un lugar mucho más honorable en Roma, pues la leyenda lo hace padre de Rómulo y Remo, fundadores de la ciudad.\n\nFuente: https://fr.wikipedia.org/wiki/Mars_(mythologie)",
+    "astuce": "Marte, el planeta rojo como la sangre derramada: el equivalente romano de Ares, dios de la guerra."
+  },
+  {
+    "id": "0321db49-dcce-4589-9972-c06c8afcdfab",
+    "statut": "traduite",
+    "enonce": "¿Qué dios romano de los viajes, el comercio y los ladrones, mensajero de los dioses, equivale al griego Hermes?",
+    "reponse": "Mercurio",
+    "choix": [
+      "Mercurio",
+      "Vulcano",
+      "Neptuno",
+      "Jano"
+    ],
+    "notesParChoix": null,
+    "explication": "Mensajero de sandalias aladas, heredadas de la mitología griega, dio nombre al planeta que más rápido orbita el Sol, bautizado así por la velocidad de su recorrido por el cielo.\n\nFuente: https://fr.wikipedia.org/wiki/Mercure_(mythologie)",
+    "astuce": "MERCurio, como MERCado: es el dios romano del comercio."
+  },
+  {
+    "id": "7d94fc41-a04a-4b7f-bfd8-a637915e6328",
+    "statut": "traduite",
+    "enonce": "¿Qué dios romano del fuego y la forja, equivalente del Hefesto griego, forjaba las armas de los dioses?",
+    "reponse": "Vulcano",
+    "choix": [
+      "Vulcano",
+      "Marte",
+      "Mercurio",
+      "Neptuno"
+    ],
+    "notesParChoix": {
+      "Marte": "Dios romano de la guerra, identificado con el Ares griego.",
+      "Mercurio": "Dios romano del comercio y mensajero de los dioses, asimilado al Hermes griego.",
+      "Neptuno": "Dios romano de las aguas, asimilado al Poseidón griego."
+    },
+    "explication": "Los romanos situaban su forja bajo el Etna o en las islas Eolias, donde trabajaba con los cíclopes: allí forjaba el rayo de Júpiter y las armas de Eneas. Se lo decía cojo, un defecto que los artistas antiguos solían atenuar en sus representaciones.\n\nFuente: https://fr.wikipedia.org/wiki/Vulcain_(mythologie)",
+    "astuce": "Vulcano dio nombre a los VOLCANES: lógico para un dios de la forja y el fuego."
+  },
+  {
+    "id": "887b09e9-5cee-4a1a-85c0-da470cdfdcce",
+    "statut": "traduite",
+    "enonce": "¿Qué dios romano del vino y las fiestas equivale al griego Dioniso?",
+    "reponse": "Baco",
+    "choix": [
+      "Baco",
+      "Vulcano",
+      "Marte",
+      "Fauno"
+    ],
+    "notesParChoix": {
+      "Vulcano": "Dios romano del fuego y la forja, identificado con el griego Hefesto.",
+      "Marte": "Dios romano de la guerra, identificado con el griego Ares.",
+      "Fauno": "Dios romano de bosques y campos, asimilado al griego Pan."
+    },
+    "explication": "Las «bacanales» en su honor causaron escándalo en Roma en 186 a. C.: sin prohibir el culto, el Senado lo puso bajo su control, y cada reunión debía obtener su autorización.\n\nFuente: https://fr.wikipedia.org/wiki/Bacchus",
+    "astuce": "Una BACanal, juerga desenfrenada, lleva todavía el nombre de BACO."
+  },
+  {
+    "id": "5b58125d-2c1f-471f-96c0-f5ef02fa4b2b",
+    "statut": "traduite",
+    "enonce": "¿Qué dios romano, rey de los dioses, equivale al griego Zeus?",
+    "reponse": "Júpiter",
+    "choix": [
+      "Júpiter",
+      "Neptuno",
+      "Plutón",
+      "Saturno"
+    ],
+    "notesParChoix": {
+      "Neptuno": "Dios romano del mar, equivalente del griego Poseidón, hermano de Zeus.",
+      "Plutón": "Dios romano del inframundo, equivalente del griego Hades, otro hermano de Zeus.",
+      "Saturno": "Equivalente romano de Crono, el titán padre de Zeus: es el padre de Júpiter, no su doble."
+    },
+    "explication": "El planeta más grande del sistema solar lleva su nombre, en consonancia con su posición de jefe supremo del panteón romano.\n\nFuente: https://fr.wikipedia.org/wiki/Jupiter_(mythologie)",
+    "astuce": "JÚPITER es «Zeus padre»: el mismo compuesto indoeuropeo, «Cielo padre», que el griego Zeus patêr."
+  },
+  {
+    "id": "03b5da06-9adf-47c6-839c-79e0f8dd2b73",
+    "statut": "traduite",
+    "enonce": "¿Qué dios eslavo de la tormenta y el trueno, armado con un hacha y flechas de rayo, fue la principal divinidad de los eslavos orientales antes de cristianizarse la Rus de Kiev?",
+    "reponse": "Perun",
+    "choix": [
+      "Perun",
+      "Veles",
+      "Svarog",
+      "Dazhbog"
+    ],
+    "notesParChoix": {
+      "Veles": "Dios eslavo del ganado, las riquezas y el mundo subterráneo, no de la tormenta.",
+      "Svarog": "Dios eslavo del fuego celeste y la forja, a veces visto como padre de los demás dioses.",
+      "Dazhbog": "Dios eslavo solar, a veces visto como hijo de Svarog, sin relación con el trueno."
+    },
+    "explication": "Dios de la tormenta, el trueno y los guerreros, Perun se impuso como la divinidad preeminente del panteón eslavo oriental a finales del siglo X, antes de que el príncipe Vladímir mandara destruir su estatua al cristianizar la Rus de Kiev en 988-989.\n\nFuente: https://fr.wikipedia.org/wiki/Péroun",
+    "astuce": "En polaco, «piorun» quiere decir «rayo»: Perun es el Thor de los eslavos."
+  },
+  {
+    "id": "2cd4eb92-58dc-4626-9644-fd46c08413a6",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio del sol, a menudo con cabeza de halcón coronada por un disco solar, cruza el cielo cada día en una barca?",
+    "reponse": "Ra",
+    "choix": [
+      "Ra",
+      "Horus",
+      "Amón",
+      "Atón"
+    ],
+    "notesParChoix": {
+      "Horus": "También halcón, normalmente con la doble corona; como Horajty, con el disco, se funde con Ra en Ra-Horajty. Pero la barca que cruza el cielo es la de Ra.",
+      "Amón": "Dios de Tebas, «el Oculto», representado como un hombre con dos altas plumas; solo se vuelve solar al fundirse con Ra como Amón-Ra.",
+      "Atón": "El propio disco solar, cuyo culto impuso Akenatón: se lo representa como un disco con rayos terminados en manos (antes de Akenatón, a veces como un hombre con cabeza de halcón, como Ra)."
+    },
+    "explication": "Según el mito, cada noche Ra debía enfrentarse a la serpiente del caos Apofis al cruzar el mundo subterráneo, antes de renacer triunfante al alba del día siguiente.\n\nFuente: https://fr.wikipedia.org/wiki/R%C3%A2",
+    "astuce": "Ra es la palabra egipcia para «sol»: el dios lleva el nombre del astro."
+  },
+  {
+    "id": "445943d0-397f-47d9-85ac-1cd1fc48c21f",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio con cabeza de halcón está asociado al cielo y al poder real?",
+    "reponse": "Horus",
+    "choix": [
+      "Horus",
+      "Anubis",
+      "Seth",
+      "Osiris"
+    ],
+    "notesParChoix": {
+      "Anubis": "Dios del embalsamamiento y señor de las necrópolis, un hombre con cabeza de chacal: nada de halcón.",
+      "Seth": "Rival de Horus por el trono de Egipto, dios del desierto y del caos; tiene la cabeza del «animal de Seth», de hocico fino y orejas erguidas, no de halcón.",
+      "Osiris": "Rey mítico de Egipto convertido en soberano del más allá, representado como un hombre momificado; es el padre de Horus."
+    },
+    "explication": "Horus es el dios protector de los faraones, cuyo poder real se cree que emana directamente de él; su ojo (el udyat) sigue siendo un símbolo de protección muy popular.\n\nFuente: https://fr.wikipedia.org/wiki/Horus",
+    "astuce": "Horus viene del egipcio Hor, «el superior», «el lejano»: el halcón que planea sobre todo."
+  },
+  {
+    "id": "41f9d689-30d8-4fc5-99e7-502b845f6288",
+    "statut": "traduite",
+    "enonce": "¿Qué dios egipcio, un enano barbudo de rostro grotesco, protegía a las embarazadas, los recién nacidos y los hogares de malos espíritus y pesadillas?",
+    "reponse": "Bes",
+    "choix": [
+      "Bes",
+      "Min",
+      "Jonsu",
+      "Heka"
+    ],
+    "notesParChoix": {
+      "Min": "Dios egipcio de la fertilidad masculina y las cosechas, representado itifálico, distinto de Bes.",
+      "Jonsu": "Dios lunar egipcio, hijo de Amón y Mut, asociado al tiempo más que al hogar.",
+      "Heka": "Personificación egipcia de la propia magia, una fuerza divina más que un protector del hogar."
+    },
+    "explication": "Representado como un enano barbudo de rostro leonino, a menudo bailando o tocando música, Bes velaba por las embarazadas y los partos, protegía el sueño y alejaba a los espíritus malignos de los hogares egipcios.\n\nFuente: https://fr.wikipedia.org/wiki/Bès",
+    "astuce": "BES se esconde en «beBÉS»: el enano grotesco velaba por los recién nacidos."
+  },
+  {
+    "id": "a31eb4a4-6f01-4d1e-b13f-4e3a921255ed",
+    "statut": "traduite",
+    "enonce": "¿Qué dios, al principio una divinidad local de Tebas, se fusionó con el dios solar Ra para convertirse en la divinidad suprema del imperio egipcio en el Imperio Nuevo?",
+    "reponse": "Amón",
+    "choix": [
+      "Amón",
+      "Ptah",
+      "Osiris",
+      "Seth"
+    ],
+    "notesParChoix": {
+      "Ptah": "Demiurgo de Menfis, uno de los tres grandes dioses de Egipto con Ra y Amón, pero sin fusionarse con Ra.",
+      "Osiris": "Dios de los muertos, rey del más allá, venerado sobre todo en Abidos: no es el dios de Tebas.",
+      "Seth": "Dios del caos, nunca fusionado con Ra como soberano supremo."
+    },
+    "explication": "Primero dios local tebano, Amón llegó a ser «rey de los dioses» y luego se fusionó con Ra para formar Amón-Ra, divinidad suprema del imperio egipcio en el Imperio Nuevo.\n\nFuente: https://fr.wikipedia.org/wiki/Amon",
+    "astuce": "AMÓN, «el Oculto», se esconde en TutankAMÓN, faraón del Imperio Nuevo."
+  },
+  {
+    "id": "87bf22cd-830d-4fd5-8119-1c255a658243",
+    "statut": "traduite",
+    "enonce": "¿Qué hijo de Agamenón, para vengar la muerte de su padre, mató a su propia madre Clitemnestra y a su amante Egisto, antes de ser perseguido por las erinias?",
+    "reponse": "Orestes",
+    "choix": [
+      "Orestes",
+      "Pílades",
+      "Menelao",
+      "Telémaco"
+    ],
+    "notesParChoix": {
+      "Pílades": "Fiel compañero y primo de Orestes, cómplice pero no autor del crimen.",
+      "Menelao": "Hermano de Agamenón, rey de Esparta y esposo de Helena.",
+      "Telémaco": "Hijo de Ulises, sin relación con los Atridas."
+    },
+    "explication": "Empujado por el oráculo de Apolo a vengar a su padre, Orestes mató a Clitemnestra y a Egisto, y fue perseguido por las erinias hasta que el tribunal del Areópago de Atenas lo absolvió.\n\nFuente: https://fr.wikipedia.org/wiki/Oreste",
+    "astuce": "La ORESTíada de Esquilo lleva su nombre: ORESTEs, el hijo vengador de Agamenón."
+  },
+  {
+    "id": "020685be-bb40-4fa3-81d4-de893978f9e6",
+    "statut": "traduite",
+    "enonce": "¿Qué guerrero del Mahabharata, hijo del dios sol Surya y de Kunti, nacido fuera del matrimonio y abandonado al nacer, fue un gran arquero antes de luchar contra sus medio hermanos Pandava?",
+    "reponse": "Karna",
+    "choix": [
+      "Karna",
+      "Arjuna",
+      "Bhima",
+      "Yudhishthira"
+    ],
+    "notesParChoix": {
+      "Arjuna": "Tercer hermano Pandava, arquero guiado por Krishna, medio hermano y adversario de Karna.",
+      "Bhima": "Segundo hermano Pandava, famoso por su fuerza hercúlea más que por el arco.",
+      "Yudhishthira": "Mayor de los Pandava, famoso por su rectitud, pierde el reino jugando a los dados."
+    },
+    "explication": "Nacido de la unión secreta de Kunti y el dios Surya antes de que ella se casara, Karna fue abandonado en las aguas de un río y criado por un cochero. Convertido en un arquero temible, combatió junto a los Kaurava contra los Pandava sin saber durante mucho tiempo que era su medio hermano; uno de ellos, Arjuna, acabó matándolo.\n\nFuente: https://fr.wikipedia.org/wiki/Karna",
+    "astuce": "KARNA, «oreja» en sánscrito: nació con pendientes de oro, regalo del Sol."
+  },
+  {
+    "id": "8218fcd3-1e09-4809-ac32-d270a52d990d",
+    "statut": "traduite",
+    "enonce": "¿Qué gigante marino de la mitología nórdica, esposo de la diosa Rán, recibe a los dioses en grandes banquetes y posee un caldero gigante para hacer cerveza?",
+    "reponse": "Ægir",
+    "choix": [
+      "Ægir",
+      "Njord",
+      "Surtr",
+      "Thrym"
+    ],
+    "notesParChoix": {
+      "Njord": "Dios vane del mar y el viento, padre de Freyr y Freyja, distinto de Ægir.",
+      "Surtr": "También gigante, pero ajeno al mar y a los banquetes de los dioses.",
+      "Thrym": "Rey de los gigantes de escarcha que roba el martillo de Thor, otro mito."
+    },
+    "explication": "Personificación del mar, Ægir organiza grandes banquetes en los que recibe a los dioses y fabrica la cerveza en un caldero inmenso que Thor y Tyr fueron a buscar a casa del gigante Hymir. Es esposo de Rán y padre de nueve hijas que personifican las olas.\n\nFuente: https://fr.wikipedia.org/wiki/Ægir",
+    "astuce": "Thorgal, héroe del cómic, se apellida ÆGIRsson: «hijo de Ægir», el gigante del mar."
+  },
+  {
+    "id": "991202ab-d2da-4c1d-859e-08b8705374af",
+    "statut": "traduite",
+    "enonce": "¿Qué gigante griego de cien ojos, encargado por Hera de vigilar a la ninfa Ío convertida en ternera, acabó muerto a manos de Hermes?",
+    "reponse": "Argos",
+    "choix": [
+      "Argos",
+      "Tifón",
+      "Briareo",
+      "Orión"
+    ],
+    "notesParChoix": {
+      "Tifón": "Monstruo colosal, «padre de todos los monstruos», fulminado por Zeus y encerrado bajo el Etna.",
+      "Briareo": "Uno de los tres hecatónquiros: cincuenta cabezas y cien brazos, no cien ojos.",
+      "Orión": "Cazador gigante, convertido en constelación por Zeus."
+    },
+    "explication": "Tras su muerte, Hera habría puesto sus cien ojos en la cola de su animal favorito, el pavo real, lo que según la leyenda explica los dibujos de su plumaje.\n\nFuente: https://fr.wikipedia.org/wiki/Argos_(Panopt%C3%A8s)",
+    "astuce": "Tener «ojos de ARGOS» es vigilarlo todo: así de atento era el gigante."
+  },
+  {
+    "id": "c0ae3c8d-3993-42c7-a1f9-5fabba6c05bd",
+    "statut": "traduite",
+    "enonce": "¿Qué gigante primordial de la mitología nórdica, muerto por Odín y sus hermanos, dio origen al mundo al ser desmembrado (su carne formó la tierra y su sangre los mares)?",
+    "reponse": "Ymir",
+    "choix": [
+      "Ymir",
+      "Surtr",
+      "Thrym",
+      "Skrymir"
+    ],
+    "notesParChoix": null,
+    "explication": "Este mito de creación por desmembramiento de un ser primordial tiene ecos en otras tradiciones indoeuropeas antiguas.\n\nFuente: https://fr.wikipedia.org/wiki/Ymir",
+    "astuce": "YMIR esconde MIR, «mundo» en ruso: su nombre parece anunciar el mundo salido de su cuerpo."
+  },
+  {
+    "id": "ed3d7e36-f89b-4cb0-b415-ce14c94793ae",
+    "statut": "traduite",
+    "enonce": "¿Qué gigante, rey legendario de Britania, mandó que le cortaran la cabeza tras ser herido de muerte en Irlanda, y esta siguió hablando antes de ser enterrada en Londres para proteger la isla?",
+    "reponse": "Bran el Bendito",
+    "choix": [
+      "Bran el Bendito",
+      "Math fab Mathonwy",
+      "Pwyll",
+      "Gwydion"
+    ],
+    "notesParChoix": {
+      "Math fab Mathonwy": "Rey mago de Gwynedd, tío de Gwydion, asociado a la creación de Blodeuwedd.",
+      "Pwyll": "Príncipe de Dyfed, sin relación con este episodio irlandés.",
+      "Gwydion": "Mago galés, sobrino de Math, mezclado en la historia de Lleu, ajeno a esta leyenda."
+    },
+    "explication": "Herido en el pie por una lanza envenenada en una guerra en Irlanda, el gigante Bran el Bendito ordenó a sus compañeros que le cortaran la cabeza y la enterraran en Londres, mirando hacia Francia, para proteger la isla; su cabeza siguió hablando y acompañándolos durante ochenta y siete años.\n\nFuente: https://fr.wikipedia.org/wiki/Bran_le_Béni",
+    "astuce": "BRAN significa «cuervo»: como los cuervos de la Torre de Londres, su cabeza vigila la isla."
+  },
+  {
+    "id": "94c2e022-e4c4-4ba7-b1c2-3f1f60c759c0",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe de la mitología griega, servido como comida a los dioses por su propio padre, volvió a la vida con un hombro de marfil?",
+    "reponse": "Pélope",
+    "choix": [
+      "Pélope",
+      "Enómao",
+      "Mírtilo",
+      "Atreo"
+    ],
+    "notesParChoix": {
+      "Enómao": "Rey de Pisa vencido por Pélope en la carrera de carros.",
+      "Mírtilo": "Cochero que traiciona a Enómao y luego muere a manos de Pélope.",
+      "Atreo": "Hijo de Pélope, rey de Micenas."
+    },
+    "explication": "Descuartizado y servido a los dioses por su padre Tántalo, Pélope resucitó con un hombro de marfil en sustitución del que se había comido Deméter.\n\nFuente: https://fr.wikipedia.org/wiki/Pélops",
+    "astuce": "El PELOPoneso es en griego la «isla de PÉLOPE»: el héroe del hombro de marfil le dio nombre."
+  },
+  {
+    "id": "90aba608-0ea0-490f-a1fd-765163281516",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe del ciclo del Úlster, nacido como Sétanta, recibió su nombre legendario tras matar al perro guardián del herrero Culann y ofrecerse a sustituirlo?",
+    "reponse": "Cú Chulainn",
+    "choix": [
+      "Cú Chulainn",
+      "Conchobar",
+      "Fergus",
+      "Conall Cernach"
+    ],
+    "notesParChoix": {
+      "Conchobar": "Rey del Úlster, tío de Cú Chulainn.",
+      "Fergus": "Antiguo rey del Úlster, exiliado, aliado de la reina Medb.",
+      "Conall Cernach": "Otro gran guerrero del Úlster, compañero de Cú Chulainn."
+    },
+    "explication": "Fue el druida Cathbad quien le dio ese nombre; formado en combate por la guerrera Scáthach, el héroe sufría un furor guerrero que lo transformaba, el ríastrad.\n\nFuente: https://fr.wikipedia.org/wiki/Cúchulainn",
+    "astuce": "CHULAINN es CULANN: en irlandés, cú significa perro; Cú Chulainn es el perro de Culann."
+  },
+  {
+    "id": "8431cf82-626c-48e6-962b-1eff594f5aed",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe griego tuvo que realizar doce trabajos imposibles para expiar una falta cometida en un arrebato de locura?",
+    "reponse": "Heracles",
+    "choix": [
+      "Heracles",
+      "Teseo",
+      "Jasón",
+      "Perseo"
+    ],
+    "notesParChoix": {
+      "Teseo": "Héroe de Atenas, vencedor del Minotauro y, antes, de bandidos como Procusto.",
+      "Jasón": "Jefe de los argonautas, enviado por Pelias a buscar el vellocino de oro a la Cólquida.",
+      "Perseo": "Vencedor de Medusa y salvador de Andrómeda."
+    },
+    "explication": "Enloquecido por la diosa Hera, Heracles (el Hércules de los romanos) había matado a su propia familia: sus doce trabajos, como matar al león de Nemea o limpiar los establos de Augías, fueron la penitencia impuesta por el oráculo de Delfos.\n\nFuente: https://fr.wikipedia.org/wiki/H%C3%A9racl%C3%A8s",
+    "astuce": "Una tarea sobrehumana se sigue llamando «trabajo de HÉRCULES»."
+  },
+  {
+    "id": "7777e0d7-24d1-4926-9d06-fce4ea58cbb2",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe griego tuvo que enfrentarse a la Quimera después de que un rey que lo había acogido lo enviara a llevar a su suegro una carta sellada pidiendo su muerte?",
+    "reponse": "Belerofonte",
+    "choix": [
+      "Belerofonte",
+      "Perseo",
+      "Teseo",
+      "Jasón"
+    ],
+    "notesParChoix": {
+      "Perseo": "Mata a Medusa, un episodio distinto.",
+      "Teseo": "Se enfrenta al Minotauro, no a la Quimera.",
+      "Jasón": "Parte en busca del vellocino de oro."
+    },
+    "explication": "Enviado por Preto, rey de Argos, a llevar una carta a Ióbates, rey de Licia, que pedía su muerte, Belerofonte recibió el encargo de matar a la Quimera; lo consiguió gracias a Pegaso.\n\nFuente: https://fr.wikipedia.org/wiki/Bellérophon",
+    "astuce": "BELErofonte lleva sin saberlo su propia sentencia: el BÉLico reto de la Quimera lo espera."
+  },
+  {
+    "id": "7de69d74-c758-40fe-a110-0b32c0f4624c",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe griego tiene fama de ser invulnerable en todo el cuerpo salvo en el talón?",
+    "reponse": "Aquiles",
+    "choix": [
+      "Aquiles",
+      "Hércules",
+      "Ulises",
+      "Perseo"
+    ],
+    "notesParChoix": {
+      "Hércules": "Nombre romano de Heracles, el héroe de los doce trabajos.",
+      "Ulises": "Rey de Ítaca, héroe de la Odisea; es él quien descubrió a Aquiles escondido en la corte de Licomedes.",
+      "Perseo": "Héroe de Argos, vencedor de la gorgona Medusa."
+    },
+    "explication": "Su madre Tetis lo habría sumergido en la Estigia sujetándolo por el talón, único punto que quedó vulnerable: Aquiles morirá de una flecha justo ahí durante la guerra de Troya.\n\nFuente: https://fr.wikipedia.org/wiki/Achille",
+    "astuce": "Un punto débil es un «talón de AQUILES»."
+  },
+  {
+    "id": "618a0816-67c3-443c-9f23-b4882f0cb2ef",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe griego, famoso por su astucia, tardó diez años en volver a casa, un periplo narrado en la Odisea?",
+    "reponse": "Ulises",
+    "choix": [
+      "Ulises",
+      "Aquiles",
+      "Áyax",
+      "Agamenón"
+    ],
+    "notesParChoix": {
+      "Aquiles": "Héroe de la Ilíada, muerto ante Troya: nunca emprendió el regreso.",
+      "Áyax": "Vencido por Ulises en la disputa por las armas de Aquiles, Áyax, hijo de Telamón, enloquece y se quita la vida.",
+      "Agamenón": "Jefe del ejército griego; de vuelta a Micenas, lo asesina Egisto, amante de su esposa Clitemnestra."
+    },
+    "explication": "Su viaje de regreso a Ítaca lo enfrentó al cíclope Polifemo, a las sirenas hechiceras y a la maga Circe; el sustantivo «odisea» viene directamente del título de esta epopeya.\n\nFuente: https://fr.wikipedia.org/wiki/Ulysse",
+    "astuce": "Ulises se llama Odiseo en griego: la ODISEA lleva su nombre."
+  },
+  {
+    "id": "555cd0f8-8926-4c9d-b9a4-acaedaa32214",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe irlandés, futuro jefe de la Fianna, recibió todo el saber del mundo al chuparse el pulgar, quemado con el Salmón del conocimiento que cocinaba para su maestro?",
+    "reponse": "Fionn mac Cumhaill",
+    "choix": [
+      "Fionn mac Cumhaill",
+      "Cú Chulainn",
+      "Oisín",
+      "Diarmuid Ua Duibhne"
+    ],
+    "notesParChoix": {
+      "Cú Chulainn": "Héroe del ciclo del Úlster, distinto del ciclo feniano.",
+      "Oisín": "Hijo de Fionn, poeta legendario de la Fianna.",
+      "Diarmuid Ua Duibhne": "Guerrero de la Fianna, célebre por su huida con Gráinne."
+    },
+    "explication": "El poeta Finegas llevaba siete años acechando ese salmón del Boyne: quien primero probara su carne recibiría todo el saber del mundo. El joven Fionn, encargado de cocinarlo, se quemó el pulgar y se lo chupó; más tarde fue el jefe legendario de la Fianna.\n\nFuente: https://fr.wikipedia.org/wiki/Saumon_de_la_sagesse",
+    "astuce": "Fionn, o FINN, suena a «FIN»: el héroe que lo sabe todo hasta el fin al chuparse el pulgar."
+  },
+  {
+    "id": "93310fc6-c2a0-4701-80d7-4b412081e4e6",
+    "statut": "traduite",
+    "enonce": "¿Qué héroe troyano, hijo del mortal Anquises y la diosa Afrodita, huyó de Troya en llamas cargando a su padre antes de fundar el linaje que llevaría a Roma?",
+    "reponse": "Eneas",
+    "choix": [
+      "Eneas",
+      "Anténor",
+      "Héctor",
+      "Príamo"
+    ],
+    "notesParChoix": {
+      "Anténor": "Otro superviviente troyano, fundador legendario de Padua según la tradición.",
+      "Héctor": "Principal defensor de Troya, muerto por Aquiles antes de la caída de la ciudad.",
+      "Príamo": "Rey de Troya, muerto durante la toma de la ciudad."
+    },
+    "explication": "Hijo de Anquises y Afrodita, Eneas escapó de la Troya incendiada cargando a su padre a la espalda; su viaje, narrado en la Eneida de Virgilio, lo lleva a Italia, donde sus descendientes fundarán Roma.\n\nFuente: https://fr.wikipedia.org/wiki/Énée",
+    "astuce": "ENEas se esconde en la ENEida, la epopeya de Virgilio que va de las ruinas de Troya a Roma."
+  },
+  {
+    "id": "41851314-fb27-4f2d-b6fa-565aa81b8333",
+    "statut": "traduite",
+    "enonce": "¿Qué monstruo de la mitología griega, mitad hombre y mitad toro, estaba encerrado en un laberinto cretense?",
+    "reponse": "El Minotauro",
+    "choix": [
+      "El Minotauro",
+      "La Esfinge",
+      "La Quimera",
+      "Cerbero"
+    ],
+    "notesParChoix": {
+      "La Esfinge": "Monstruo con cuerpo de león, rostro de mujer y alas de ave, que aterrorizó Tebas hasta que Edipo resolvió su enigma.",
+      "La Quimera": "Monstruo que escupe fuego, mitad león y mitad cabra con cola de serpiente, muerto en Licia por Belerofonte a lomos de Pegaso.",
+      "Cerbero": "Perro de tres cabezas que guarda la entrada del inframundo; Heracles lo capturó en sus trabajos."
+    },
+    "explication": "Nacido de la unión contra natura entre la reina Pasífae y un toro, el Minotauro acabó muerto por el héroe ateniense Teseo, que salió del laberinto gracias al hilo que le dio Ariadna.\n\nFuente: https://fr.wikipedia.org/wiki/Minotaure",
+    "astuce": "Minotauro significa «toro de Minos», el rey de Creta."
+  },
+  {
+    "id": "371ff692-a59e-41ec-a02c-6e76727afac6",
+    "statut": "traduite",
+    "enonce": "¿Qué monstruo gigantesco, hijo de Gea y Tártaro, estuvo a punto de derrocar a Zeus antes de ser vencido por el rayo y sepultado bajo el Etna?",
+    "reponse": "Tifón",
+    "choix": [
+      "Tifón",
+      "Briareo",
+      "Encélado",
+      "Orión"
+    ],
+    "notesParChoix": {
+      "Briareo": "Uno de los hecatónquiros, aliados de Zeus contra los titanes.",
+      "Encélado": "Gigante de la Gigantomaquia, aplastado por Atenea bajo Sicilia; Virgilio también lo muestra fulminado bajo el Etna, pero fue Tifón quien casi derroca a Zeus.",
+      "Orión": "Cazador gigante convertido en constelación."
+    },
+    "explication": "Tifón, último vástago de Gea engendrado con Tártaro para vengar a los titanes según Hesíodo (tras la derrota de los gigantes, según Apolodoro), se enfrentó a Zeus en un combate titánico antes de ser abatido por el rayo y enterrado bajo el monte Etna.\n\nFuente: https://fr.wikipedia.org/wiki/Typhon_(mythologie)",
+    "astuce": "Tifón, como el tifón: un gigante tempestad, padre de los vientos violentos, que casi derroca a Zeus."
+  },
+  {
+    "id": "7702e028-f0d1-47aa-92c9-bb2eea7fd522",
+    "statut": "traduite",
+    "enonce": "¿Qué personaje de la mitología griega, condenado a ver alejarse la comida y el agua cada vez que intenta tomarlas, ha dado nombre a un suplicio psicológico?",
+    "reponse": "Tántalo",
+    "choix": [
+      "Tántalo",
+      "Sísifo",
+      "Ixión",
+      "Titio"
+    ],
+    "notesParChoix": {
+      "Sísifo": "Fundador mítico de Corinto, condenado a empujar eternamente una roca que vuelve a caer antes de la cima.",
+      "Ixión": "Lápita que Zeus ató a una rueda en llamas en el Tártaro por haber deseado a Hera.",
+      "Titio": "Gigante condenado a que dos buitres le roan eternamente el hígado en el Tártaro."
+    },
+    "explication": "Según una de las versiones del mito, la de Ovidio, su crimen fue servir a su propio hijo, Pélope, como comida a los dioses para poner a prueba su omnisciencia. De ahí viene el «suplicio de Tántalo»: desear con ansia lo que no está al alcance.\n\nFuente: https://fr.wikipedia.org/wiki/Tantale_fils_de_Zeus",
+    "astuce": "El metal TANTALIO, sumergido en ácido, no lo absorbe: como el rey en el agua, sin beber."
+  },
+  {
+    "id": "dc194be5-1804-4cc2-a4e9-3e110c3ccfa5",
+    "statut": "traduite",
+    "enonce": "¿Qué faraón egipcio instauró brevemente, en el siglo XIV a. C., un culto casi monoteísta centrado en el disco solar?",
+    "reponse": "Akenatón",
+    "choix": [
+      "Akenatón",
+      "Tutankamón",
+      "Ramsés II",
+      "Tutmosis III"
+    ],
+    "notesParChoix": null,
+    "explication": "Este culto a Atón, el disco solar divinizado, trastocaba siglos de politeísmo egipcio; fue abandonado poco después de la muerte del faraón por sus sucesores, entre ellos Tutankamón.\n\nFuente: https://fr.wikipedia.org/wiki/Akhenaton",
+    "astuce": "AkenATÓN lleva ATÓN en el nombre; TutankATÓN, en cambio, lo cambió por AMÓN."
+  },
+  {
+    "id": "c3eb6760-8d1f-4136-93be-eef2b1bed994",
+    "statut": "traduite",
+    "enonce": "¿Qué primer avatar de Vishnu, con forma de pez, avisa a Manu de un diluvio inminente y lo guía hacia la salvación?",
+    "reponse": "Matsya",
+    "choix": [
+      "Matsya",
+      "Kurma",
+      "Varaha",
+      "Narasimha"
+    ],
+    "notesParChoix": {
+      "Kurma": "Segundo avatar de Vishnu, una tortuga que sostiene el monte Mandara.",
+      "Varaha": "Tercer avatar, un jabalí que rescata la Tierra hundida.",
+      "Narasimha": "Cuarto avatar, mitad hombre y mitad león, mata al demonio Hiranyakashipu."
+    },
+    "explication": "En el Shatapatha Brahmana, Manu encuentra un pececillo en un río; ya crecido, este le manda construir un barco y lo conduce hasta el Himalaya, un diluvio a menudo comparado con el de Noé.\n\nFuente: https://fr.wikipedia.org/wiki/Matsya",
+    "astuce": "MATSYA como Matsyasana, la postura del PEZ en yoga: matsya significa «pez» en sánscrito."
+  },
+  {
+    "id": "9ab9572d-74ed-41fc-ac16-9b6361198a81",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de Micenas, para vengarse del adulterio de su hermano Tiestes, mató a los hijos de este y se los sirvió en un banquete?",
+    "reponse": "Atreo",
+    "choix": [
+      "Atreo",
+      "Tántalo",
+      "Egisto",
+      "Agamenón"
+    ],
+    "notesParChoix": {
+      "Tántalo": "Rey de Lidia o de Frigia y abuelo de Atreo, sirvió a los dioses la carne de su propio hijo, Pélope.",
+      "Egisto": "Hijo de Tiestes, vengará a su padre matando a Atreo.",
+      "Agamenón": "Hijo de Atreo, rey de Micenas en la guerra de Troya."
+    },
+    "explication": "Su esposa Aérope era amante de Tiestes; al final del festín, Atreo mostró a su hermano las manos y los pies de sus hijos, desencadenando una maldición familiar que perseguirá a los Atridas.\n\nFuente: https://fr.wikipedia.org/wiki/Atrée",
+    "astuce": "Agamenón y Menelao son los ATRidas, del linaje de ATReo: la estirpe maldita lleva su nombre."
+  },
+  {
+    "id": "0ee56322-9c2c-4d92-9594-f9c7ec02383b",
+    "statut": "traduite",
+    "enonce": "¿Qué rey de los Tuatha Dé Danann, en la mitología celta irlandesa, se asocia a la abundancia y la sabiduría y posee un caldero inagotable?",
+    "reponse": "El Dagda",
+    "choix": [
+      "El Dagda",
+      "Lug",
+      "Nuada",
+      "Ogma"
+    ],
+    "notesParChoix": null,
+    "explication": "Su nombre significa literalmente «el buen dios» en irlandés antiguo, en alusión a su dominio de muchos campos más que a alguna virtud moral.\n\nFuente: https://fr.wikipedia.org/wiki/Dagda",
+    "astuce": "Glotón con maza: los fomorianos le sirvieron un hoyo lleno de gachas, y el Dagda lo vació."
+  }
+]

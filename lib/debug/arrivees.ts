@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import { ETAPES, type Etape } from "@/lib/arrivee/arrivee";
 import { getDuelDb } from "@/lib/duel/db";
+import { LANGUES } from "@/lib/i18n/langues";
 import { type Periode, periodePrecedente } from "./periode";
 
 /**
@@ -85,7 +86,7 @@ export function analyserLeTunnel(lignes: LigneDuTunnel[], depuis: number | null)
           ? [...sources.slice(0, SOURCES_MONTREES), { cle: `${autres.length} autres`, n: ETAPES.map((_, i) => autres.reduce((s, a) => s + a.n[i], 0)) }]
           : sources,
       },
-      { titre: "Langue", lignes: repartir(actuelles, "langue", ["fr", "en"]) },
+      { titre: "Langue", lignes: repartir(actuelles, "langue", LANGUES) },
     ],
   };
 }
