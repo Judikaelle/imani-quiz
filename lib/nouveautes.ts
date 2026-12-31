@@ -73,6 +73,12 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
         en: "On phones, the **Practice** title **fits inside its frame**.",
         es: "En el teléfono, el título del **Entrenamiento** **cabe en su marco**.",
       },
+      {
+        sorte: "corrige",
+        fr: "Les **sons** s'entendent **dès l'accueil**, avant même de choisir un pseudo.",
+        en: "**Sounds** now play **right from the home page**, before you even pick a nickname.",
+        es: "Los **sonidos** se oyen **desde la portada**, antes incluso de elegir un apodo.",
+      },
     ],
   },
   {

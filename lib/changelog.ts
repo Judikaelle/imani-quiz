@@ -142,6 +142,25 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.8.1",
+    date: "2026-12-31",
+    heure: "22:15",
+    pousseur: "Pierre",
+    title: "Les sons ne coûtent plus une page chacun",
+    titleEn: "Sounds no longer cost a page each",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les sons s'entendent dès l'accueil**, avant d'avoir choisi un pseudo : sans session, chacun était redirigé vers l'écran de connexion et restait muet.",
+        en: "**Sounds now play from the home page**, before you pick a nickname: without a session, each one was sent to the login screen and stayed silent.",
+      },
+      {
+        kind: "correctif", coulisses: true,
+        text: "**Un son ne fait plus calculer une page chez Vercel** : le proxy gardait `/audio/`, et ses 24 sons renvoyaient chacun vers `/login` sans session, ou vers `/debug` sur l'administration — 23 tableaux de bord calculés pour une seule visite, 18 s de calcul. Les deux pages faisaient les trois quarts du calcul relevé sur une demi-heure, quand Vercel annonce 90 % des quatre heures du mois consommées. `/audio/` et `/decors/` ne passent plus par le proxy.",
+      },
+    ],
+  },
+  {
     version: "1.8.0",
     date: "2026-12-31",
     heure: "21:50",

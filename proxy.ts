@@ -85,9 +85,13 @@ export const config = {
     // Et la police des emojis (public/fonts) : les pages publiques la lisent
     // aussi, et la redirection la remplaçait par des carrés vides.
     //
+    // Et les sons et les images du décor (public/audio, public/decors) :
+    // redirigé, chaque son faisait calculer une page entière, /login sans
+    // session et /debug sur l'administration, vingt-quatre par visite (31 décembre 2026).
+    //
     // Et ce que lisent les robots et les aperçus de liens — robots.txt,
     // sitemap.xml, llms.txt, le manifeste, l'image d'aperçu : derrière la connexion,
     // ils recevaient la page de connexion (audit du 8 décembre 2026).
-    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt|manifest.webmanifest|opengraph-image|api/parcours/copie|api/multi/|api/royale/|api/sante|api/conservation|api/arrivee|fonts/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml|llms.txt|manifest.webmanifest|opengraph-image|api/parcours/copie|api/multi/|api/royale/|api/sante|api/conservation|api/arrivee|fonts/|audio/|decors/).*)",
   ],
 };

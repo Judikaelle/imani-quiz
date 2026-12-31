@@ -34,6 +34,15 @@ describe("le garde d'authentification", () => {
     assert.equal(motif.test("/fonts/firefox-emoji.woff2"), false);
   });
 
+  it("laisse passer les sons et les images du décor", () => {
+    // Redirigé, chaque son faisait calculer une page entière : /login sans
+    // session, /debug sur l'adresse d'administration — vingt-quatre par visite,
+    // les trois quarts du calcul relevé le 31 décembre 2026.
+    for (const chemin of ["/audio/duel-fx/win.webm", "/audio/duel-menu/theme.webm", "/decors/fleur.webp"]) {
+      assert.equal(motif.test(chemin), false, `${chemin} ne doit pas être gardé`);
+    }
+  });
+
   it("laisse passer ce que Next sert pour lui-même", () => {
     for (const chemin of ["/_next/static/chunk.js", "/_next/image"]) {
       assert.equal(motif.test(chemin), false, `${chemin} ne doit pas être gardé`);
