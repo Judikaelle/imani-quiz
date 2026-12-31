@@ -142,6 +142,26 @@ export const KIND_TONE: Record<ChangeKind, string> = {
 /** La plus récente en tête. */
 export const CHANGELOG: Release[] = [
   {
+    version: "1.7.1",
+    date: "2026-12-31",
+    heure: "21:28",
+    pousseur: "Pierre",
+    title: "Chaque matière a sa part",
+    titleEn: "Every subject gets its share",
+    entries: [
+      {
+        kind: "correctif",
+        text: "**Les matières choisies sortent à parts égales**, à une question près : le tirage mêlait toutes leurs questions, et la géographie, deux fois plus fournie, pouvait prendre la moitié d'une partie. Vaut pour tous les modes, Playoffs et rallonges de la Battle Royale compris ; une matière à sec laisse sa part aux autres.",
+        en: "**The subjects you pick come up equally often**, give or take one question: the draw mixed all their questions together, and geography, twice as large, could take half a game.",
+      },
+      {
+        kind: "ajout",
+        text: "**Tableau de bord : les matières de la période** — questions posées, leur part, réponses et réussite, avec la taille du corpus en regard.",
+        coulisses: true,
+      },
+    ],
+  },
+  {
     version: "1.7.0",
     date: "2026-12-31",
     heure: "20:45",

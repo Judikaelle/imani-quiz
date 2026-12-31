@@ -26,7 +26,10 @@ describe("les réponses de la période", () => {
   let cleanup: () => void;
   before(async () => {
     ({ cleanup } = await useTestDb());
-    await seedThemes([{ slug: "cg-rep", name: "Rép", questions: 2 }]);
+    await seedThemes([
+      { slug: "cg-rep", name: "Rép", questions: 2 },
+      { slug: "cg-muet", name: "Muet", questions: 3 },
+    ]);
   });
   after(() => cleanup());
 
@@ -65,6 +68,15 @@ describe("les réponses de la période", () => {
       { certitude: null, n: 1, justes: 0 },
       { certitude: "low", n: 3, justes: 3 },
       { certitude: "certain", n: 5, justes: 1 },
+    ]);
+
+    // Une partie de trois questions, quittée à la deuxième ; un salon jamais lancé ; la séance et celle de debug.
+    await db.run(sql`update partie set question_ids = '["cg-rep-q0","cg-rep-q1","cg-muet-q0"]', current_index = 1 where id = 'rep-p'`);
+    await db.run(sql`insert into partie (id, code, host_username, question_ids, status) values ('rep-salon', 'REPS', 'pierre', '["cg-muet-q1"]', 'waiting')`);
+    await db.run(sql`update solo_session set question_ids = '["cg-rep-q1"]' where id in ('rep-s', 'rep-debug')`);
+    assert.deepEqual((await chargerLesReponses({ debut: now - 3_600_000, fin: now + 60_000 })).matieres, [
+      { slug: "cg-rep", nom: "Rép", corpus: 2, tirages: 3, n: 9, justes: 4 },
+      { slug: "cg-muet", nom: "Muet", corpus: 3, tirages: 0, n: 0, justes: 0 },
     ]);
 
     const avant = await chargerLesReponses({ debut: now - 7_200_000, fin: now - 3_600_000 });

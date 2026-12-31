@@ -7,6 +7,7 @@ import { getDuelDb } from "@/lib/duel/db";
 import { mettreEnCache, questionsEnCache } from "@/lib/duel/cache-questions";
 import type { Langue } from "@/lib/i18n/langues";
 import { estBot } from "@/lib/multi/bots";
+import { slugsDeMatieres } from "@/lib/quiz/matieres";
 import { collectQuestionIdsWithTypes, matchesTheme, shuffled, type QuestionDuTirage, type SessionQuestion } from "@/lib/quiz/queries";
 
 /**
@@ -45,6 +46,31 @@ async function corpusPourLeTirage(mode: "qcm" | "libre", theme: string | null, l
       // questions traduites — pas celles « à adapter », pas les autres.
       (langue === "fr" || q.langues.has(langue)),
   );
+}
+
+/**
+ * `count` questions de `pool`, à parts égales entre les matières choisies — à
+ * une question près, et une matière à sec laisse sa part aux autres.
+ *
+ * Le tirage se faisait sur toutes leurs questions mêlées : une matière pesait
+ * sa taille, et sur six matières Pierre a joué six géographies sur dix
+ * (31 décembre 2026). Sans choix, ou avec une seule, rien ne change.
+ */
+function tirerAPartsEgales(pool: readonly QuestionDuTirage[], theme: string | null, count: number): string[] {
+  const matieres = slugsDeMatieres(theme);
+  if (matieres.length < 2) return shuffled(pool).slice(0, count).map((q) => q.id);
+  // Mêlées, pour que la question de trop ne tombe pas toujours sur la même.
+  const piles = shuffled(matieres).map((m) => shuffled(pool.filter((q) => matchesTheme(q.types, m))));
+  // Un ensemble : une question peut relever de deux des matières choisies.
+  const tirees = new Set<string>();
+  while (tirees.size < count && piles.some((pile) => pile.length > 0)) {
+    for (const pile of piles) {
+      let q = pile.pop();
+      while (q && tirees.has(q.id)) q = pile.pop();
+      if (q && tirees.size < count) tirees.add(q.id);
+    }
+  }
+  return shuffled([...tirees]);
 }
 
 /**
@@ -133,15 +159,11 @@ export async function pickDuelQuestions(
     const used = new Set(recent.slice(0, keep).flat());
     const fresh = pool.filter((q) => !used.has(q.id));
     if (fresh.length >= count) {
-      return shuffled(fresh)
-        .slice(0, count)
-        .map((q) => q.id);
+      return tirerAPartsEgales(fresh, theme, count);
     }
   }
 
-  return shuffled(pool)
-    .slice(0, count)
-    .map((q) => q.id);
+  return tirerAPartsEgales(pool, theme, count);
 }
 
 /**
@@ -207,9 +229,11 @@ export async function lotHorsPartie(
       .map((q) => q.id);
   }
   const tout = await corpusPourLeTirage(mode, theme, langue);
-  return shuffled(tout.filter((q) => !posees.has(q.id)))
-    .slice(0, taille)
-    .map((q) => q.id);
+  return tirerAPartsEgales(
+    tout.filter((q) => !posees.has(q.id)),
+    theme,
+    taille,
+  );
 }
 
 /**

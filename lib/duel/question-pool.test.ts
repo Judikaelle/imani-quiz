@@ -18,6 +18,9 @@ before(async () => {
   await seedThemes([
     { slug: THEME, name: "Cailloux", questions: 10 },
     { slug: GALETS, name: "Galets", questions: 10 },
+    { slug: "cg-montagne", name: "Montagne", questions: 200 },
+    { slug: "cg-mare", name: "Mare", questions: 20 },
+    { slug: "cg-goutte", name: "Goutte", questions: 1 },
   ]);
 });
 
@@ -176,5 +179,26 @@ describe("le lot qui rallonge une partie en cours", () => {
       `le lot est sorti du pool de démonstration : ${lot.join(", ")}`,
     );
     assert.ok(!lot.includes("demo-1") && !lot.includes("demo-2"));
+  });
+});
+
+describe("plusieurs matières choisies", () => {
+  const parMatiere = (ids: string[], slugs: string[]) => slugs.map((s) => ids.filter((id) => id.startsWith(`${s}-q`)).length);
+
+  it("ont la même part, à une question près, quelle que soit leur taille", async () => {
+    const slugs = ["cg-montagne", "cg-mare", GALETS];
+    for (let essai = 0; essai < 20; essai++) {
+      const parts = parMatiere(await pickDuelQuestions(10, "qcm", slugs.join(","), [], "fr"), slugs);
+      assert.deepEqual([...parts].sort(), [3, 3, 4], `essai ${essai} : ${parts}`);
+      const lot = parMatiere(await lotHorsPartie(9, "qcm", slugs.join(","), []), slugs);
+      assert.deepEqual(lot, [3, 3, 3], `le lot d'une royale : ${lot}`);
+    }
+  });
+
+  it("laissent leur part aux autres quand elles sont à sec, sans doublon", async () => {
+    const slugs = ["cg-montagne", "cg-goutte"];
+    const ids = await pickDuelQuestions(10, "qcm", slugs.join(","), [], "fr");
+    assert.equal(new Set(ids).size, 10);
+    assert.deepEqual(parMatiere(ids, slugs), [9, 1]);
   });
 });

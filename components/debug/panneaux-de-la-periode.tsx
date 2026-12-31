@@ -326,6 +326,52 @@ function Colonne({ titre, vide, children }: { titre: string; vide: string; child
   );
 }
 
+/** Ce que chaque matière a donné : ce qui sort, et ce qui se réussit. */
+function Matieres({ matieres }: { matieres: Reponses["matieres"] }) {
+  const tirages = matieres.reduce((s, m) => s + m.tirages, 0);
+  const max = Math.max(1, ...matieres.map((m) => m.tirages));
+  return (
+    <div className="overflow-x-auto border-b border-(--trait)" data-matieres-de-la-periode="">
+      <table className="w-full border-collapse">
+        <thead>
+          <tr>
+            <th className={TH}>Matière</th>
+            <th className={`${TH} text-right`}>Questions posées</th>
+            <th className={`${TH} w-[24%] max-[700px]:hidden`}>Leur part</th>
+            <th className={`${TH} text-right`}>Réponses</th>
+            <th className={`${TH} text-right`}>Réussite</th>
+            <th className={`${TH} text-right`}>Au corpus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {matieres.map((m) => (
+            <tr key={m.slug}>
+              <td className={TD}>{m.nom}</td>
+              <td className={`${TD} text-right tabular-nums`}>{fr.format(m.tirages)}</td>
+              <td className={`${TD} max-[700px]:hidden`}>
+                <span className="grid grid-cols-[minmax(0,1fr)_44px] items-center gap-2 text-[12.5px]">
+                  <span className="h-2 rounded-full bg-(--plan-2)">
+                    <span className="block h-full rounded-full bg-(--violet)" style={{ width: `${(m.tirages / max) * 100}%` }} />
+                  </span>
+                  <span className="text-right text-(--doux) tabular-nums">{taux(m.tirages, tirages)}</span>
+                </span>
+              </td>
+              <td className={`${TD} text-right tabular-nums`}>{fr.format(m.n)}</td>
+              <td className={`${TD} text-right tabular-nums`}>
+                {m.n >= MIN_REPONSES ? taux(m.justes, m.n) : <span className="text-(--pale)">—</span>}
+              </td>
+              <td className={`${TD} text-right text-(--doux) tabular-nums`}>{fr.format(m.corpus)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className={`${NOTE} border-t border-(--trait)`}>
+        Une question posée à une table compte une fois, quel que soit le nombre de personnes. La réussite se dit à partir de {MIN_REPONSES} réponses.
+      </p>
+    </div>
+  );
+}
+
 export function QuestionsDeLaPeriode({ r, periode }: { r: Reponses; periode: Periode }) {
   const justes = (q: { n: number; justes: number }) => `${fr.format(q.justes)} juste${q.justes >= 2 ? "s" : ""} sur ${fr.format(q.n)} · ${taux(q.justes, q.n)}`;
   const assez = `Aucune question n’a ${MIN_REPONSES} réponses sur la période.`;
@@ -357,6 +403,7 @@ export function QuestionsDeLaPeriode({ r, periode }: { r: Reponses; periode: Per
           ))}
         </Colonne>
       </div>
+      <Matieres matieres={r.matieres} />
       <div className="px-[18px] py-3">
         <p className={`${TITRE} mb-2`}>Ce que vaut la mise : à chaque certitude, combien de bonnes réponses</p>
         {r.certitudes.length === 0 ? (

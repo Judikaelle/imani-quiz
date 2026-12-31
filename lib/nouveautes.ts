@@ -47,6 +47,11 @@ export const NOUVEAUTES: JourDeNouveautes[] = [
         en: "At the same table, **everyone reads the questions in their own language**, French or English.",
       },
       {
+        sorte: "corrige",
+        fr: "Plusieurs matières choisies ? **Chacune sort autant que les autres**.",
+        en: "Picked several subjects? **Each one comes up as often as the others**.",
+      },
+      {
         sorte: "ameliore",
         fr: "Fin de partie plus simple : **l'album d'autocollants s'en va**.",
         en: "A simpler end of game: **the sticker album is gone**.",
